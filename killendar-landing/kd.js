@@ -190,7 +190,7 @@
       { src: 'screenshots/08.png', desc: 'Recently deleted, Greed theme - anything deleted in the last 30 days, one click to restore it' },
       { src: 'screenshots/09.png', desc: 'Killendars, Sepulchre theme - every calendar file in the folder, with its last automatic backup' },
       { src: 'screenshots/10.png', desc: 'Date settings, Malaise theme - work days and hours, the holiday calendar and a second time zone' },
-      { src: 'screenshots/11.png', desc: 'Themes, Black theme with the teal accent - thirteen themes, accents and Film Grain' },
+      { src: 'screenshots/11.png', desc: 'Themes, Black theme with the teal accent - fourteen themes, accents and Film Grain' },
       { src: 'screenshots/12.png', desc: 'A printed month - appointments in their category colors, with the color key at the top' }
     ];
     SHOTS.forEach(function (shot, idx) {

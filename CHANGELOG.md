@@ -10,6 +10,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 - The encrypted calendar engine is updated to SQLCipher 4.20.0 (SQLite 3.54.1). Existing calendars and passwords open unchanged.
 
+### Added
+
+- Trash Polka, a new theme under 98SE: black with a tattoo-style ink background in your accent color, from eight accents with Blood red as the default. Under a Windows high contrast theme the ink steps aside for the system colors.
+
 ## [1.5.0] - 2026-11-16
 
 Killendar 1.5.0 adds a sentence box for new appointments, an open time finder and a Year view, gives appointments the family's card menu, hardens how it loads its database engine and checks updates, fixes a long list of data, keyboard and layout bugs, and lets a deleted template come back with Undo.

@@ -54,7 +54,7 @@ namespace Killendar.Services
     /// finish the job without Killendar owning a PDF layout engine.
     ///
     /// The page carries its own theme and accent switchers, KillerScan's report pattern
-    /// (Export.cs there is the reference): all thirteen family palettes are embedded as CSS variable
+    /// (Export.cs there is the reference): all fourteen family palettes are embedded as CSS variable
     /// blocks, the page opens in whatever theme the app was in when it exported, and the reader's
     /// choice persists in localStorage. No network, no dependencies - the file stays a single
     /// self-contained page.
