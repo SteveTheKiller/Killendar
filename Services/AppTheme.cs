@@ -22,6 +22,8 @@ namespace Killendar.Services
             // killendar.net are all built on Dark's #DD504B, so Dark is the first-run theme.
             ThemeManager.SetDefaults(Theme.Dark, dark: Accent.Red, light: Accent.Green, black: Accent.Red, se98: Accent.Blue);
             ThemeManager.AppTokens = AppTokens;
+            // Trash Polka's background ink on every dialog, picker and flyout, not just the main window.
+            Controls.ThemeMotif.EnableForAllWindows();
             // Dialog caption icon (Controls/DialogChrome.cs host setup). Unset, ConfirmDialog,
             // FileDialog and DialogTitleBar all hid their icon.
             Controls.DialogChrome.AppName = AppInfo.DisplayName;

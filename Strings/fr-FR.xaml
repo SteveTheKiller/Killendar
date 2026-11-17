@@ -623,6 +623,7 @@
     <sys:String x:Key="Str_Theme_Sepulchre">Sépulcre</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">Délire</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Deuil</sys:String>
+    <sys:String x:Key="Str_Theme_TrashPolka">Trash Polka</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">Grain de film</sys:String>
     <sys:String x:Key="Str_Btn_Select">Sélectionner un dossier</sys:String>
     <sys:String x:Key="Str_TT_DataFolder">Changer le dossier de Killendar</sys:String>

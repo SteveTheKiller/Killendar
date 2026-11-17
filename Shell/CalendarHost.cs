@@ -155,8 +155,12 @@ namespace Killendar.Shell
             // weekday axis and Week's day labels directly on the window background instead of
             // trapping them in a second full-size card. Agenda still uses the ordinary card.
             bool ownsSurface = which is "Month" or "Week" or "Day";
+            // Trash Polka: the card carries the pane ink only while it is the card. Month, Week and
+            // Day paint their own body surface, which carries the ink instead (MonthView,
+            // TimeGridView), so the card steps aside before it turns transparent.
             if (ownsSurface)
             {
+                Controls.ThemeMotif.SetPart(ContentPane, Controls.MotifPart.None);
                 ContentPane.Background = Brushes.Transparent;
                 ContentPane.BorderThickness = new Thickness(0);
                 ContentPaneGrain.Visibility = Visibility.Collapsed;
@@ -164,6 +168,8 @@ namespace Killendar.Shell
             else
             {
                 ContentPane.SetResourceReference(Border.BackgroundProperty, "ContentPaneBrush");
+                Controls.ThemeMotif.SetBaseBrush(ContentPane, "ContentPaneBrush");
+                Controls.ThemeMotif.SetPart(ContentPane, Controls.MotifPart.Window);
                 ContentPane.BorderThickness = new Thickness(1);
                 ContentPaneGrain.Visibility = Visibility.Visible;
             }

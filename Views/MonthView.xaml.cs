@@ -415,6 +415,7 @@ namespace Killendar.Views
 
             MonthSilhouette.Data = geometry;
             MonthSilhouetteGrain.Data = geometry;
+            MonthSilhouetteInk.Clip = geometry;
         }
 
         private void BuildWeekdayHeader()

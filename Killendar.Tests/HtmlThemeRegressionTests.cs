@@ -11,13 +11,14 @@ namespace Killendar.Tests
     public sealed class HtmlThemeRegressionTests
     {
         [Fact]
-        public void BuildIncludesAllThirteenThemesAndTheClassicThemeSelection()
+        public void BuildIncludesAllFourteenThemesAndTheClassicThemeSelection()
         {
             string html = BuildCalendar();
 
             Assert.Contains("html.theme-se98{", html);
             Assert.Contains("['se98','98SE'", html);
-            Assert.Equal(13, Regex.Matches(html, @"html\.theme-[a-z0-9]+\{").Count);
+            Assert.Contains("html.theme-trashpolka{", html);
+            Assert.Equal(14,Regex.Matches(html, @"html\.theme-[a-z0-9]+\{").Count);
             foreach (Theme theme in Enum.GetValues(typeof(Theme)))
                 Assert.Contains("['" + theme.ToString().ToLowerInvariant() + "','", html);
         }

@@ -29,7 +29,8 @@
         <ResourceDictionary Source="/Killendar;component/Controls/OverlayScrollViewer.xaml"/>
     </Window.Resources>
 
-    <Grid x:Name="FrameHost">
+    <!-- Trash Polka: the window background carries the background ink (Controls/ThemeMotif.cs). -->
+    <Grid x:Name="FrameHost" icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="BackgroundBrush">
     <!-- Opacity 0: Chrome.cs FadeInContent brings RootGrid up on Loaded. -->
     <Grid x:Name="RootGrid" Opacity="0" Margin="{DynamicResource WindowFramePadding}">
         <Grid.RowDefinitions>
@@ -40,7 +41,8 @@
 
         <!-- ================= TITLE BAR ================= -->
         <!-- ZIndex 1 so the wordmark's drips can hang into the top of the content row below. -->
-        <Grid Grid.Row="0" Background="{DynamicResource TitleBarBrush}" Panel.ZIndex="1">
+        <Grid Grid.Row="0" Background="{DynamicResource TitleBarBrush}" Panel.ZIndex="1"
+              icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="TitleBarBrush">
             <Border IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}">
                 <Border.Background>
                     <ImageBrush x:Name="TitleGrainBrush" TileMode="Tile" ViewportUnits="Absolute"
@@ -126,7 +128,8 @@
 
         <!-- ================= CONTENT ================= -->
         <!-- Chrome tier behind the content row so the side margins carry the grain. -->
-        <Border Grid.Row="1" Background="{DynamicResource BackgroundBrush}">
+        <Border Grid.Row="1" Background="{DynamicResource BackgroundBrush}"
+                icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="BackgroundBrush">
             <Border IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}"
                     Background="{DynamicResource GrainTileBrush}"/>
         </Border>
@@ -327,7 +330,10 @@
                      robs one edge - at ShadowDepth 3 the upward reach measured only ~2px. This works
                      downward only because the footer is at Panel.ZIndex -1 and no longer paints over
                      it; that was the original reason a depth was needed at all. -->
+                <!-- Trash Polka: the card carries the pane ink as a whole (CalendarHost turns it off
+                     for the views that paint their own body surface). -->
                 <Border x:Name="ContentPane"
+                        icons:ThemeMotif.Part="Window" icons:ThemeMotif.BaseBrush="ContentPaneBrush"
                         Grid.Row="1" Background="{DynamicResource ContentPaneBrush}" BorderBrush="{DynamicResource PaneBorderBrush}"
                         BorderThickness="{DynamicResource ContentPaneBaseBorderThickness}"
                         CornerRadius="{DynamicResource PanelCornerRadius}" Margin="{DynamicResource ContentPaneMargin}" Panel.ZIndex="10">
@@ -858,7 +864,8 @@
              declared after the calendar row - used to paint over the shadow and swallow it
              entirely. Negative rather than raising the calendar row, because the About overlay is
              declared after this and has to stay on top of everything. -->
-        <Border Grid.Row="2" Panel.ZIndex="-1" Background="{DynamicResource FooterBackgroundBrush}">
+        <Border Grid.Row="2" Panel.ZIndex="-1" Background="{DynamicResource FooterBackgroundBrush}"
+                icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="FooterBackgroundBrush">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>

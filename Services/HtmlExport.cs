@@ -375,6 +375,9 @@ namespace Killendar.Services
             new("greed",    "#002115", "#002e1c", "#3fbf6f", "#fffde8", "#e0d49a", "#a89f74", "#0f4a30", "#001a10"),
             new("cyanotic", "#001a28", "#00263a", "#3aa0d8", "#fffde8", "#e0d49a", "#a89f74", "#183450", "#001420"),
             new("se98", "#c0c0c0", "#c0c0c0", "#004f00", "#000000", "#404040", "#4f4f4f", "#808080", "#ffffff"),
+            // Trash Polka: Dark's neutrals on an ink-black window with the Blood accent. The tattoo
+            // ink is an app-only paint and is not part of the export.
+            new("trashpolka", "#000000", "#333333", "#D7263D", "#e0e0e0", "#a3a3a3", "#858585", "#2e2e2e", "#161616"),
             new("ectoplasm", "linear-gradient(90deg,#5e1764 0%,#25232b 100%)", "#314548", "#ead900", "#f4f4f0", "#d7d7cf", "#b4b6b1", "#109fa3", "#293c3f"),
             new("decay", "linear-gradient(90deg,#3b3f46 0%,#50564b 100%)", "#514e48", "#d1c8aa", "#f2f4f3", "#d8cfb5", "#cdc7bd", "#6b705c", "#403f3b"),
             new("mourning", "#3b3642", "#34373e", "#ffa9bd", "#f4f4f0", "#d7d7cf", "#b4b6b1", "#756b79", "#554c5d"),
@@ -410,7 +413,7 @@ namespace Killendar.Services
         {
             var b = new StringBuilder();
             b.Append("var DEFAULT_THEME='").Append(current).AppendLine("';");
-            b.AppendLine("var THEMES=[['dark','Dark','#3a3a3a'],['light','Light','#e8e8e8'],['black','Black','#000000'],['blood','Blood','#4a1f20'],['greed','Greed','#0a5234'],['cyanotic','Cyanotic','#0a4a6e'],['se98','98SE','#c0c0c0'],['ectoplasm','Ectoplasm','#314548'],['decay','Decay','#514e48'],['mourning','Mourning','#34373e'],['sepulchre','Sepulchre','#454039'],['delirium','Delirium','#3e3c50'],['malaise','Malaise','#3f4947']];");
+            b.AppendLine("var THEMES=[['dark','Dark','#3a3a3a'],['light','Light','#e8e8e8'],['black','Black','#000000'],['blood','Blood','#4a1f20'],['greed','Greed','#0a5234'],['cyanotic','Cyanotic','#0a4a6e'],['se98','98SE','#c0c0c0'],['trashpolka','Trash Polka','#121212'],['ectoplasm','Ectoplasm','#314548'],['decay','Decay','#514e48'],['mourning','Mourning','#34373e'],['sepulchre','Sepulchre','#454039'],['delirium','Delirium','#3e3c50'],['malaise','Malaise','#3f4947']];");
             b.AppendLine("var sw=document.getElementById('themesw');");
             b.AppendLine("function setTheme(t){if(!THEMES.some(function(a){return a[0]===t}))t=DEFAULT_THEME;document.documentElement.className='theme-'+t;try{localStorage.setItem('kdTheme',t)}catch(e){}var k=sw.children;for(var i=0;i<k.length;i++){var active=k[i].getAttribute('data-t')===t;k[i].className=active?'active':'';k[i].setAttribute('aria-pressed',String(active));}}");
             b.AppendLine("THEMES.forEach(function(a){var x=document.createElement('button');x.type='button';x.title=a[1];x.setAttribute('aria-label',a[1]);x.setAttribute('aria-pressed','false');x.setAttribute('data-t',a[0]);x.style.background=a[2];x.onclick=function(){setTheme(a[0])};sw.appendChild(x);});");
