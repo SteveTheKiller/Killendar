@@ -26,5 +26,6 @@
   <ItemGroup>
     <Reference Include="System.Net.Http" />
     <ProjectReference Include="..\Killendar.csproj" />
+    <None Include="Fixtures\*.kdb" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
