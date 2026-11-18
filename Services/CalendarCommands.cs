@@ -43,7 +43,7 @@ namespace Killendar.Services
                 if (!store.IsOpen || input.ValueKind != JsonValueKind.Object ||
                     input.EnumerateObject().Any(p => p.Name != "title" && p.Name != "start" &&
                         p.Name != "end" && p.Name != "allDay" && p.Name != "location" &&
-                        p.Name != "description" && p.Name != "categories"))
+                        p.Name != "description" && p.Name != "categories" && p.Name != "requestId"))
                     return Error("Open and unlock a Killendar, then provide valid appointment fields.");
 
                 if (!RequiredText(input, "title", 200, out var title) ||
@@ -77,9 +77,20 @@ namespace Killendar.Services
                     Location = location!.Trim(), Description = description!.Trim(),
                     Categories = EventStore.NormalizeCategories(categories)
                 };
+                if (input.TryGetProperty("requestId", out var key))
+                {
+                    if (key.ValueKind != JsonValueKind.String || !Guid.TryParseExact(key.GetString(), "D", out var requestId) || requestId == Guid.Empty)
+                        return Error("requestId must be a nonzero UUID.");
+                    return store.AddAppointmentOnce(appointment, requestId);
+                }
                 store.Add(appointment);
                 if (store.LoadError != null) return Error("Killendar could not save the appointment: " + store.LoadError);
-                return JsonSerializer.Serialize(new
+                return AppointmentResponse(appointment);
+            }
+            catch (JsonException) { return Error("The appointment request is not valid JSON."); }
+        }
+
+        internal static string AppointmentResponse(CalendarEvent appointment) => JsonSerializer.Serialize(new
                 {
                     id = appointment.Id,
                     title = appointment.Title,
@@ -87,9 +98,6 @@ namespace Killendar.Services
                     end = appointment.End.ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture),
                     allDay = appointment.AllDay
                 });
-            }
-            catch (JsonException) { return Error("The appointment request is not valid JSON."); }
-        }
 
         private static bool RequiredText(JsonElement input, string name, int max, out string? value)
         {

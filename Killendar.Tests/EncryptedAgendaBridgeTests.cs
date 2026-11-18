@@ -86,6 +86,33 @@ namespace Killendar.Tests
             finally { Console.SetOut(previousOut); Console.SetError(previousError); server.Dispose(); await served; }
         }
 
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AppointmentRetryReturnsItsReceiptAfterReopening(bool encrypted)
+        {
+            string root = Path.Combine(Path.GetTempPath(), "killendar-appointment-retry-" + Guid.NewGuid().ToString("N"));
+            string calendar = Path.Combine(root, "fixture.kcal");
+            var store = new EventStore();
+            const string request = """{"requestId":"591231b9-7268-4714-a352-803822b07104","title":"Retry fixture","start":"2026-11-13T09:00","end":"2026-11-13T10:00"}""";
+            try
+            {
+                store.Open(calendar);
+                if (encrypted) store.SetPassword("isolated retry fixture password");
+                string receipt = CalendarCommands.Create(store, request);
+                using var result = JsonDocument.Parse(receipt);
+                Assert.True(result.RootElement.TryGetProperty("id", out _), receipt);
+                store.Close();
+                if (encrypted) store.Open(calendar, "isolated retry fixture password");
+                else store.Open(calendar);
+                Assert.Equal(receipt, CalendarCommands.Create(store, request));
+                Assert.Contains("different appointment", CalendarCommands.Create(store, request.Replace("Retry fixture", "Changed fixture")));
+                using var agenda = JsonDocument.Parse(CalendarCommands.Create(store, """{"command":"agenda","date":"2026-11-13","days":1,"limit":10}"""));
+                Assert.Equal(1, agenda.RootElement.GetArrayLength());
+            }
+            finally { store.Close(); if (Directory.Exists(root)) Directory.Delete(root, true); }
+        }
+
         [Fact]
         public async Task AgendaReadsTheUnlockedEncryptedCalendarThroughThePipe()
         {

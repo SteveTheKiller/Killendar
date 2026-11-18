@@ -279,6 +279,50 @@ namespace Killendar.Services
             Commit(() => Upsert(ev));
         });
 
+        internal string AddAppointmentOnce(CalendarEvent ev, Guid requestId)
+        {
+            string? response = null;
+            Recorded(() =>
+            {
+                using var sha = System.Security.Cryptography.SHA256.Create();
+                string fingerprint = Convert.ToBase64String(sha.ComputeHash(
+                    System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(new
+                    { ev.Title, ev.Start, ev.End, ev.AllDay, ev.Location, ev.Description, ev.Categories })));
+                ev.Created = ev.Modified = DateTime.UtcNow;
+                FitMonthWeek(ev);
+                bool saved = Commit(() =>
+                {
+                    using var transaction = _db!.BeginTransaction();
+                    using var command = _db.CreateCommand();
+                    command.Transaction = transaction;
+                    command.CommandText = "CREATE TABLE IF NOT EXISTS appointment_requests (id TEXT PRIMARY KEY, fingerprint TEXT NOT NULL, response TEXT NOT NULL)";
+                    command.ExecuteNonQuery();
+                    command.CommandText = "SELECT fingerprint, response FROM appointment_requests WHERE id = $id";
+                    command.Parameters.AddWithValue("$id", requestId.ToString("D"));
+                    using (var reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            response = reader.GetString(0) == fingerprint ? reader.GetString(1)
+                                : System.Text.Json.JsonSerializer.Serialize(new { error = "This requestId belongs to a different appointment." });
+                            return;
+                        }
+                    }
+                    string receipt = CalendarCommands.AppointmentResponse(ev);
+                    Upsert(ev);
+                    command.CommandText = "INSERT INTO appointment_requests (id, fingerprint, response) VALUES ($id, $fingerprint, $response)";
+                    command.Parameters.AddWithValue("$fingerprint", fingerprint);
+                    command.Parameters.AddWithValue("$response", receipt);
+                    command.ExecuteNonQuery();
+                    transaction.Commit();
+                    _events.Add(ev);
+                    response = receipt;
+                });
+                if (!saved) response = null;
+            });
+            return response ?? System.Text.Json.JsonSerializer.Serialize(new { error = "Killendar could not save the appointment: " + LoadError });
+        }
+
         public void Update(CalendarEvent ev) => Recorded(() => UpdateRow(ev));
 
         private void UpdateRow(CalendarEvent ev)
