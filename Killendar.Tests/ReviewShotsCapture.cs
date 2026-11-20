@@ -119,10 +119,9 @@ namespace Killendar.Tests
                 });
                 var root = (FrameworkElement)window.Content;
 
-                var menu = KillerFamily.Controls.CardBuilder.Menu(280);
-                typeof(MainWindow).GetMethod("AddTemplateItems", Instance)!.Invoke(window, new object[] { menu, new DateTime(2026, 11, 12) });
-                var delete = menu.Items.OfType<MenuItem>().Single(i => (string)i.Header == "Delete template");
-                var item = delete.Items.OfType<MenuItem>().Single(i => (string)i.Header == "Weekly review");
+                var tiles = (System.Collections.Generic.List<KillerFamily.Controls.CardTile>)typeof(MainWindow).GetMethod("TemplateTiles", Instance)!.Invoke(window, new object[] { new DateTime(2026, 11, 12) })!;
+                var delete = tiles.Single(t => t.Caption == "Delete template");
+                var item = delete.Flyout!.OfType<MenuItem>().Single(i => (string)i.Header == "Weekly review");
                 item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
 
                 for (int i = 0; i < 10; i++) { Pump(); Thread.Sleep(50); }

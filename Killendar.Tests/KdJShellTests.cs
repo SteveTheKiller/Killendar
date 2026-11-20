@@ -175,10 +175,9 @@ namespace Killendar.Tests
             var undo = (Button)w.FindName("StatusUndoBtn")!;
             Assert.Equal(Visibility.Collapsed, undo.Visibility);
 
-            var menu = KillerFamily.Controls.CardBuilder.Menu(280);
-            typeof(MainWindow).GetMethod("AddTemplateItems", Instance)!.Invoke(w, new object[] { menu, new DateTime(2026, 11, 12) });
-            var delete = menu.Items.OfType<MenuItem>().Single(i => (string)i.Header == "Delete template");
-            var item = delete.Items.OfType<MenuItem>().Single(i => (string)i.Header == "Weekly review");
+            var tiles = (System.Collections.Generic.List<KillerFamily.Controls.CardTile>)typeof(MainWindow).GetMethod("TemplateTiles", Instance)!.Invoke(w, new object[] { new DateTime(2026, 11, 12) })!;
+            var delete = tiles.Single(t => t.Caption == "Delete template");
+            var item = delete.Flyout!.OfType<MenuItem>().Single(i => (string)i.Header == "Weekly review");
             item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
 
             Assert.Empty(store.ListTemplates());

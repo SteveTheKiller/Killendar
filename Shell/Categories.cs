@@ -85,13 +85,15 @@ namespace Killendar.Shell
                 RefreshCategoryChips();
             });
             PaintCategoryChip(chip, name);
-            // The chip's card: the category's name, then making it primary, then the dialog.
-            var menu = KillerFamily.Controls.CardBuilder.Menu(240);
-            menu.Items.Add(KillerFamily.Controls.CardBuilder.Header(name));
-            menu.Items.Add(KillerFamily.Controls.CardBuilder.Row(Loc("Str_Cat_MakePrimary"), null, char.ConvertFromUtf32(0xE734),
-                () => BuildCategoryChips(EventStore.WithPrimaryCategory(ReadCategoryChips(), name))));
-            menu.Items.Add(new Separator());
-            menu.Items.Add(KillerFamily.Controls.CardBuilder.Row(Loc("Str_Cat_Title"), null, char.ConvertFromUtf32(0xE8FD), OpenCategoriesDialog));
+            // The chip's card: the category's name, then making it primary and the Categories dialog.
+            var menu = Controls.KillendarCards.Menu();
+            menu.Items.Add(Controls.KillendarCards.Header(menu, name));
+            menu.Items.Add(Controls.KillendarCards.Grid(menu,
+            [
+                new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE734), Loc("Str_Cat_MakePrimary"), null,
+                    () => BuildCategoryChips(EventStore.WithPrimaryCategory(ReadCategoryChips(), name))) { Shown = Loc("Str_Card_ShownPrimary") },
+                new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE8FD), Loc("Str_Cat_Title"), null, OpenCategoriesDialog),
+            ]));
             chip.ContextMenu = menu;
             return chip;
         }

@@ -6,13 +6,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.5.1] - Unreleased
 
+Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into the family's tile cards with their shortcuts shown, adds New folder to the file dialog and updates the encrypted calendar engine.
+
 ### Changed
 
+- Right-click menus are now tile cards: appointments, empty days and hour slots, month chips, categories, the lock, panel detail, sidebar side, templates, Month mode, and the Killendars window's calendar and folder menus. Each action is a glyph tile with its shortcut on it, Delete sits in the card header, and an action that does not apply stays in place, dimmed.
+- Lists inside a card, such as the idle lock times, templates and backups, open from a tile beside it.
+- Theme backgrounds are prepared in the background after start, so switching themes is quicker.
 - The encrypted calendar engine is updated to SQLCipher 4.20.0 (SQLite 3.54.1). Existing calendars and passwords open unchanged.
 
 ### Added
 
 - Trash Polka, a new theme under 98SE: black with a tattoo-style ink background in your accent color, from eight accents with Blood red as the default. Under a Windows high contrast theme the ink steps aside for the system colors.
+- New folder in the file dialog, with a check that the name is one Windows accepts.
 
 ## [1.5.0] - 2026-11-16
 

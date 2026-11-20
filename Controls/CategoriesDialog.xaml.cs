@@ -103,15 +103,25 @@ namespace Killendar.Controls
             };
             row.MouseDoubleClick += (_, _) => BeginRename(grid, label, name);
 
-            // The category's card: its name on top, then Rename, Color and Delete in the strip.
-            var menu = KillerFamily.Controls.CardBuilder.Menu(260);
-            menu.Items.Add(KillerFamily.Controls.CardBuilder.Header(name));
-            menu.Items.Add(KillerFamily.Controls.CardBuilder.QuickStrip(name, new[]
+            // The category's card: its name on top with Delete at its right, then Rename and Color.
+            var menu = KillendarCards.Menu();
+            menu.Items.Add(KillendarCards.Header(menu, name, null, Loc("Str_TT_CatDelete"), "Delete", () => DeleteCategory(name)));
+            menu.Items.Add(KillendarCards.Grid(menu,
+            [
+                new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE70F), Loc("Str_TT_CatRename"), "F2", () => BeginRename(grid, label, name)),
+                new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE790), Loc("Str_TT_CatRecolor"), null, () => RecolorCategory(name))
+                    { Shown = Loc("Str_Color_Name") },
+            ]));
+            // The open card is its own popup, so the dialog never sees these keys; the card answers the
+            // keys its tiles show.
+            menu.PreviewKeyDown += (_, e) =>
             {
-                new KillerFamily.Controls.CardAction(char.ConvertFromUtf32(0xE70F), Loc("Str_Ctx_Rename"), Loc("Str_TT_CatRename"), "F2", () => BeginRename(grid, label, name)),
-                new KillerFamily.Controls.CardAction(char.ConvertFromUtf32(0xE790), Loc("Str_Color_Name"), Loc("Str_TT_CatRecolor"), null, () => RecolorCategory(name)),
-                new KillerFamily.Controls.CardAction(char.ConvertFromUtf32(0xE74D), Loc("Str_Ctx_Delete"), Loc("Str_TT_CatDelete"), "Delete", () => DeleteCategory(name)),
-            }));
+                if (Keyboard.Modifiers != ModifierKeys.None || (e.Key != Key.F2 && e.Key != Key.Delete)) return;
+                e.Handled = true;
+                menu.IsOpen = false;
+                if (e.Key == Key.F2) BeginRename(grid, label, name);
+                else DeleteCategory(name);
+            };
             row.ContextMenu = menu;
             return row;
         }

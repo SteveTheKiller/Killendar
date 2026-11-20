@@ -39,14 +39,14 @@ namespace Killendar.Tests
         public void TheExtensionRunsOnTheBuiltCard() => OnSta(() =>
         {
             int extended = 0;
-            var chip = CalendarChrome.Chip(Event(), _ => { }, extendCard: m => { extended++; m.Items.Add(new MenuItem { Header = "extra" }); });
+            var chip = CalendarChrome.Chip(Event(), _ => { }, extendCard: (_, tiles) => { extended++; tiles.Add(new KillerFamily.Controls.CardTile("\uE710", "extra", null, null)); });
             Assert.Equal(0, extended);
 
             Open(chip);
             Open(chip);
 
             Assert.Equal(1, extended);
-            Assert.Equal("extra", ((MenuItem)chip.ContextMenu!.Items[chip.ContextMenu.Items.Count - 1]).Header);
+            Assert.Contains(Killendar.Controls.KillendarCards.Buttons(chip.ContextMenu!), b => System.Windows.Automation.AutomationProperties.GetName(b) == "extra");
         });
 
         [Fact]

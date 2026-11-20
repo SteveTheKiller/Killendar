@@ -126,6 +126,14 @@ namespace Killendar
             Services.ThemeManager.ThemeChanged += KillerFamily.Theming.AccentShadow.Refresh;
             Controls.TextInputMenu.Register();   // family menu on every text box (Controls/TextInputMenu.cs)
             Controls.AltDrag.Register();   // Alt+drag moves any window (Controls/AltDrag.cs)
+            // The motif cache builder: a windowless child the main window starts at idle priority
+            // (Controls/ThemeMotif.cs). It exits here, before the single-instance claim and before any
+            // calendar opens, so a prewarm never starts a second Killendar.
+            if (Controls.ThemeMotif.TryRunCacheBuilder(e.Args, Services.AppInfo.DisplayName) is int builderExit)
+            {
+                Shutdown(builderExit);
+                return;
+            }
             var cliArgs = KillerFamily.CommandLine.CommandLineEntry.GetArguments(args, ["agenda", "create"]);
             if (cliArgs != null)
             {
@@ -268,6 +276,9 @@ namespace Killendar
             if (KillerFamily.Deployment.StartupRegistration.HasMinimizedArgument(args))
                 KillerFamily.Deployment.StartupRegistration.StartMinimized(MainWindow);
             MainWindow.Show();
+            // Fills the motif disk cache in the background so a first switch to Trash Polka decodes
+            // instead of rendering.
+            Controls.ThemeMotif.PrewarmWhenIdle(MainWindow);
         }
 
         protected override void OnExit(ExitEventArgs e)

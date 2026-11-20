@@ -1,5 +1,6 @@
 using System.Linq;
 using System;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -132,14 +133,14 @@ namespace Killendar.Shell
         /// automatic locks; without one it goes straight to setting a password, as before.</summary>
         private void ShowLockMenu()
         {
-            // A family card: the two actions as rows, then the automatic locks.
-            var menu = KillerFamily.Controls.CardBuilder.Menu(280);
+            // A family tile card: Lock now and the password change, then the automatic locks: the idle
+            // times as a flyout tile, and locking with Windows as an on/off tile.
+            var menu = Controls.KillendarCards.Menu();
             FlyoutPlacement.AttachTopRight(menu);   // the pane's top-right corner, 8px in
-            var lockNow = KillerFamily.Controls.CardBuilder.Row(Loc("Str_Lock_Now"), "Ctrl+L", char.ConvertFromUtf32(0xE72E), LockAndAsk);
-            var change = KillerFamily.Controls.CardBuilder.Row(Loc("Str_Lock_Change"), null, char.ConvertFromUtf32(0xE8D7), () => _security.ToggleLock());
+            menu.Items.Add(Controls.KillendarCards.Header(menu, Loc("Str_KS_Lock")));
 
-            var idle = new MenuItem { Header = Loc("Str_Lock_Idle"), Icon = char.ConvertFromUtf32(0xE823) };
             int current = AutoLock.IdleMinutes(Settings.Get(AutoLock.IdleSetting));
+            var idleRows = new List<object>();
             foreach (int minutes in new[] { 0 }.Concat(AutoLock.IdleChoices))
             {
                 var choice = new MenuItem
@@ -149,21 +150,18 @@ namespace Killendar.Shell
                     IsChecked = minutes == current,
                 };
                 choice.Click += (_, _) => Settings.Set(AutoLock.IdleSetting, minutes.ToString());
-                idle.Items.Add(choice);
+                idleRows.Add(choice);
             }
-            var withWindows = new MenuItem
-            {
-                Header = Loc("Str_Lock_WithWindows"),
-                IsCheckable = true,
-                IsChecked = Settings.Get(AutoLock.WindowsSetting) == "1",
-            };
-            withWindows.Click += (_, _) => Settings.Set(AutoLock.WindowsSetting, withWindows.IsChecked ? "1" : "0");
-
-            menu.Items.Add(lockNow);
-            menu.Items.Add(change);
-            menu.Items.Add(new Separator());
-            menu.Items.Add(idle);
-            menu.Items.Add(withWindows);
+            bool withWindows = Settings.Get(AutoLock.WindowsSetting) == "1";
+            menu.Items.Add(Controls.KillendarCards.Grid(menu,
+            [
+                new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE72E), Loc("Str_Lock_Now"), "Ctrl+L", LockAndAsk),
+                new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE8D7), Loc("Str_Lock_Change"), null, () => _security.ToggleLock()) { Shown = Loc("Str_Card_ShownPassword") },
+                Controls.KillendarCards.Flyout(char.ConvertFromUtf32(0xE823), Loc("Str_Lock_Idle"), null, idleRows) with { Shown = Loc("Str_Card_ShownWhenIdle") },
+                new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE7EF), Loc("Str_Lock_WithWindows"), null,
+                    () => Settings.Set(AutoLock.WindowsSetting, withWindows ? "0" : "1")) { Checked = withWindows, Shown = Loc("Str_Card_ShownWithWindows") },
+            ]));
+            Controls.KillendarCards.Keys(menu, (System.Windows.Input.Key.L, System.Windows.Input.ModifierKeys.Control, LockAndAsk));
             menu.IsOpen = true;
         }
     }

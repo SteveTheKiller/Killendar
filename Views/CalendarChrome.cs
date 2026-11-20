@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Automation.Peers;
@@ -8,6 +9,7 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using KillerFamily.Controls;
+using Killendar.Controls;
 using Killendar.Models;
 using KillerFamily.Accessibility;
 
@@ -64,10 +66,6 @@ namespace Killendar.Views
         internal static Action<CalendarEvent>? EditRequested;
         internal static Action<CalendarEvent>? DuplicateRequested;
         internal static Action<CalendarEvent>? DeleteRequested;
-
-        /// <summary>Marks the card's quick strip, whose bottom rule already separates it from the
-        /// rows under it, so a view adding rows does not draw a second line (AddRowGroup).</summary>
-        private const string QuickStripTag = "CardQuickStrip";
 
         private static int _density;
 
@@ -131,7 +129,7 @@ namespace Killendar.Views
         /// </summary>
         internal static Border Chip(CalendarEvent ev, Action<CalendarEvent> onClick,
                                     bool compact = true, bool showTime = false, bool wrap = false,
-                                    bool showEndTime = false, Action<ContextMenu>? extendCard = null)
+                                    bool showEndTime = false, Action<ContextMenu, List<CardTile>>? extendCard = null)
         {
             bool other = ev.SourceCalendar.Length > 0;
             string? category = other ? null : Services.CategoryManager.PrimaryOf(ev);
@@ -227,12 +225,7 @@ namespace Killendar.Views
                 onClick(ev);
             };
 
-            LazyCard(chip, () =>
-            {
-                var card = AppointmentCard(ev, other, onClick);
-                extendCard?.Invoke(card);
-                return card;
-            });
+            LazyCard(chip, () => AppointmentCard(ev, other, onClick, extendCard));
 
             // wrap: the whole title, however long, instead of one trimmed line. The sidebar day
             // agenda asks for this at higher densities; the grid views never do - a wrapping
@@ -266,43 +259,42 @@ namespace Killendar.Views
         }
 
         /// <summary>
-        /// The appointment's right-click card (the family card menu): its title and time, a strip
-        /// of Open, Edit, Duplicate and Delete, then the rows. One date of a series also carries
-        /// "Edit the series": dragging or editing a chip only ever moves that date, so
-        /// rescheduling the SERIES gets its own door (2026-07-31). Another Killendar's appointment
-        /// is read only, so its strip offers Open alone. The chip's own card wins over the day
-        /// cell's add-appointment menu because it is the closer one.
+        /// The appointment's right-click card (a family tile card): its title and time in the header with
+        /// Delete at its right, then Open, Edit, Duplicate and Edit the series as tiles. Dragging or editing
+        /// a chip only ever moves that date, so rescheduling the SERIES gets its own tile (2026-07-31); on a
+        /// single appointment it stays in its place, dimmed. Another Killendar's appointment is read only, so
+        /// only Open is live there. A view adds its own tiles after these through extendCard (month: Add
+        /// appointment and Shrink or Expand). The chip's own card wins over the day cell's card because it
+        /// is the closer one.
         /// </summary>
-        internal static ContextMenu AppointmentCard(CalendarEvent ev, bool other, Action<CalendarEvent> onClick)
+        internal static ContextMenu AppointmentCard(CalendarEvent ev, bool other, Action<CalendarEvent> onClick,
+                                                    Action<ContextMenu, List<CardTile>>? extendCard = null)
         {
             string L(string key) => Services.LocaleManager.Loc(key);
             string title = string.IsNullOrWhiteSpace(ev.Title) ? L("Str_Cal_NoTitle") : ev.Title;
             string meta = string.IsNullOrWhiteSpace(ev.Location) ? ev.TimeLabel : ev.TimeLabel + "  ·  " + ev.Location;
             if (other) meta = ev.SourceCalendar + "  ·  " + meta;
 
-            var menu = CardBuilder.Menu(300);
-            menu.Items.Add(CardBuilder.Header(title, meta));
+            var menu = KillendarCards.Menu();
+            menu.Items.Add(KillendarCards.Header(menu, title, meta,
+                L("Str_Ctx_Delete"), "Ctrl+Delete", () => DeleteRequested?.Invoke(ev), deleteEnabled: !other));
 
-            var actions = new List<CardAction>
+            // E8E5 opens, E70F edits this date, E8C8 copies, and E8EE (repeat) edits the whole series, so
+            // no two tiles share a glyph.
+            var tiles = new List<CardTile>
             {
-                new(Glyph(0xE8E5), L("Str_Ctx_Open"), L("Str_Ctx_OpenAppointment"), "Enter", () => onClick(ev)),
+                new(Glyph(0xE8E5), L("Str_Ctx_OpenAppointment"), "Enter", () => onClick(ev)) { Shown = L("Str_Ctx_Open") },
+                new(Glyph(0xE70F), L("Str_Side_Edit"), null, () => EditRequested?.Invoke(ev), Enabled: !other) { Shown = L("Str_Btn_Edit") },
+                new(Glyph(0xE8C8), L("Str_Ctx_Duplicate"), "Ctrl+D", () => DuplicateRequested?.Invoke(ev), Enabled: !other),
+                new(Glyph(0xE8EE), L("Str_Ctx_EditSeries"), null, () => EditSeriesRequested?.Invoke(ev),
+                    Enabled: !other && ev.SeriesId != null),
             };
-            if (!other)
-            {
-                actions.Add(new(Glyph(0xE70F), L("Str_Btn_Edit"), L("Str_Side_Edit"), null, () => EditRequested?.Invoke(ev)));
-                actions.Add(new(Glyph(0xE8C8), L("Str_Ctx_Duplicate"), L("Str_Ctx_Duplicate"), "Ctrl+D", () => DuplicateRequested?.Invoke(ev)));
-                actions.Add(new(Glyph(0xE74D), L("Str_Ctx_Delete"), L("Str_Ctx_Delete"), "Ctrl+Delete", () => DeleteRequested?.Invoke(ev)));
-            }
-            var strip = CardBuilder.QuickStrip(title, actions);
-            strip.Tag = QuickStripTag;
-            menu.Items.Add(strip);
-
-            if (ev.SeriesId != null && !other)
-                menu.Items.Add(CardBuilder.Row(L("Str_Ctx_EditSeries"), null, Glyph(0xE70F), () => EditSeriesRequested?.Invoke(ev)));
+            extendCard?.Invoke(menu, tiles);
+            menu.Items.Add(KillendarCards.Grid(menu, tiles));
             if (!other)
             {
                 // The open card is its own popup, so the window never sees these keys; the card
-                // runs the keys its strip shows on its own appointment.
+                // runs the keys its tiles show on its own appointment.
                 menu.PreviewKeyDown += (_, e) =>
                 {
                     if (AppointmentKeyAction(e.Key, Keyboard.Modifiers) is not { } action) return;
@@ -353,15 +345,6 @@ namespace Killendar.Views
             };
         }
 
-        /// <summary>Starts a new group of rows at the end of a menu: a separator, except straight
-        /// under a card's quick strip, whose own bottom rule already draws that line.</summary>
-        internal static void AddRowGroup(ContextMenu menu)
-        {
-            if (menu.Items.Count == 0) return;
-            if (menu.Items[menu.Items.Count - 1] is MenuItem { Tag: QuickStripTag }) return;
-            menu.Items.Add(new Separator());
-        }
-
         /// <summary>An MDL2 glyph as a string, built from its codepoint for the reason MenuGlyph
         /// gives.</summary>
         private static string Glyph(int codepoint) => char.ConvertFromUtf32(codepoint);
@@ -375,16 +358,26 @@ namespace Killendar.Views
         /// </summary>
         internal static ContextMenu DayMenu(DateTime at, Action<DateTime> onAdd, bool timed = false)
         {
-            var menu = CardBuilder.Menu(260);
+            var menu = KillendarCards.Menu();
             // The weekday on top, as the day view's own label leads with it, then the date in the
             // user's chosen format and, for an hour slot, its time.
             string date = Services.DateFormatManager.Format(at);
-            menu.Items.Add(CardBuilder.Header(
+            menu.Items.Add(KillendarCards.Header(menu,
                 System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetDayName(at.DayOfWeek),
                 timed ? date + "  ·  " + Services.DateFormatManager.Time(at) : date));
             // E710 is Add, the same glyph the New button on the toolbar carries. N matches the
             // "N" binding in ShortcutsOverlay.cs KsAll; Ctrl+N is only the compatibility alias.
-            menu.Items.Add(CardBuilder.Row(Services.LocaleManager.Loc("Str_Ctx_AddAppointment"), "N", Glyph(0xE710), () => onAdd(at)));
+            menu.Items.Add(KillendarCards.Grid(menu,
+                [new CardTile(Glyph(0xE710), Services.LocaleManager.Loc("Str_Ctx_AddAppointment"), "N", () => onAdd(at))]));
+            // The open card is its own popup, so the window never sees N; the card answers the key its
+            // tile shows.
+            menu.PreviewKeyDown += (_, e) =>
+            {
+                if (e.Key != Key.N || Keyboard.Modifiers != ModifierKeys.None) return;
+                e.Handled = true;
+                menu.IsOpen = false;
+                onAdd(at);
+            };
             return menu;
         }
 

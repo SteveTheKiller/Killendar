@@ -23,11 +23,10 @@ namespace Killendar.Tests
             Assert.Equal("CardMenu", ResourceKeyOf(card));
             Assert.Equal(System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetDayName(at.DayOfWeek),
                 AutomationProperties.GetName((MenuItem)card.Items[0]));
-            var meta = (TextBlock)((StackPanel)((MenuItem)card.Items[0]).Header).Children[1];
-            Assert.Contains(Services.DateFormatManager.Time(at), meta.Text);
-            var add = (MenuItem)card.Items[1];
-            Assert.Equal("N", add.InputGestureText);
-            add.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            Assert.Contains(Services.DateFormatManager.Time(at), Meta(card).Text);
+            var add = System.Linq.Enumerable.Single(Killendar.Controls.KillendarCards.Buttons(card));
+            Assert.Equal("N", AutomationProperties.GetAcceleratorKey(add));
+            add.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
             Assert.Equal(at, added);
         });
 
@@ -36,9 +35,19 @@ namespace Killendar.Tests
         {
             var at = new DateTime(2026, 11, 18, 9, 0, 0);
             var card = CalendarChrome.DayMenu(at, _ => { });
-            var meta = (TextBlock)((StackPanel)((MenuItem)card.Items[0]).Header).Children[1];
-            Assert.Equal(Services.DateFormatManager.Format(at), meta.Text);
+            Assert.Equal(Services.DateFormatManager.Format(at), Meta(card).Text);
         });
+
+        // The dim line under the card's title.
+        private static TextBlock Meta(ContextMenu card) =>
+            System.Linq.Enumerable.ElementAt(System.Linq.Enumerable.OfType<TextBlock>(Descendants((DependencyObject)((MenuItem)card.Items[0]).Header)), 1);
+
+        private static System.Collections.Generic.IEnumerable<DependencyObject> Descendants(DependencyObject root)
+        {
+            yield return root;
+            foreach (var child in System.Linq.Enumerable.OfType<DependencyObject>(LogicalTreeHelper.GetChildren(root)))
+                foreach (var d in Descendants(child)) yield return d;
+        }
 
         // CardBuilder.Menu sets the style by resource reference; with no Controls.xaml merged
         // here the reference is the evidence.

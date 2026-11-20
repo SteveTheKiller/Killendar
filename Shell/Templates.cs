@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using KillerFamily.Controls;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -15,13 +17,13 @@ namespace Killendar.Shell
 
         private void TemplatesBtn_Click(object sender, RoutedEventArgs e)
         {
-            var menu = KillerFamily.Controls.CardBuilder.Menu(280);
+            var menu = Controls.KillendarCards.Menu();
             menu.PlacementTarget = TemplatesBtn;
             menu.Placement = PlacementMode.Top;
-            menu.Items.Add(KillerFamily.Controls.CardBuilder.Header(Loc("Str_TT_Templates")));
-            menu.Items.Add(KillerFamily.Controls.CardBuilder.Row(Loc("Str_Tpl_Save"), null, char.ConvertFromUtf32(0xE74E), () => _appointments.SaveTemplate()));
-            menu.Items.Add(new Separator());
-            AddTemplateItems(menu, EditorDay());
+            menu.Items.Add(Controls.KillendarCards.Header(menu, Loc("Str_TT_Templates")));
+            var tiles = new List<CardTile> { new("\uE74E", Loc("Str_Tpl_Save"), null, () => _appointments.SaveTemplate()) };
+            tiles.AddRange(TemplateTiles(EditorDay()));
+            menu.Items.Add(Controls.KillendarCards.Grid(menu, tiles));
             menu.IsOpen = true;
         }
 
@@ -29,23 +31,20 @@ namespace Killendar.Shell
         private DateTime EditorDay() =>
             Features.AppointmentEditor.TryParseDate(FieldStartDate.Text, out var day) ? day.Date : _calendar.Anchor.Date;
 
-        /// <summary>One entry per template, then Delete template for each.</summary>
-        private void AddTemplateItems(ItemsControl menu, DateTime day)
+        /// <summary>Two flyout tiles: New from template, with one row per template, and Delete
+        /// template, with the same rows. With no templates both stay in place, dimmed, and say so.</summary>
+        private List<CardTile> TemplateTiles(DateTime day)
         {
             var templates = _store.ListTemplates();
-            if (templates.Count == 0)
-            {
-                menu.Items.Add(new MenuItem { Header = Loc("Str_Tpl_None"), IsEnabled = false });
-                return;
-            }
+            string none = Loc("Str_Tpl_None");
+            var use = new List<object>();
             foreach (var template in templates)
             {
-                var use = new MenuItem { Header = template.Title, Icon = char.ConvertFromUtf32(0xE8A5) };
-                use.Click += (_, _) => _appointments.NewFromTemplate(template, day);
-                menu.Items.Add(use);
+                var item = new MenuItem { Header = template.Title };
+                item.Click += (_, _) => _appointments.NewFromTemplate(template, day);
+                use.Add(item);
             }
-            menu.Items.Add(new Separator());
-            var delete = new MenuItem { Header = Loc("Str_Tpl_Delete"), Icon = char.ConvertFromUtf32(0xE74D) };
+            var delete = new List<object>();
             foreach (var template in templates)
             {
                 var item = new MenuItem { Header = template.Title };
@@ -57,9 +56,14 @@ namespace Killendar.Shell
                     StatusText.Text = string.Format(Loc("Str_Status_TplDeleted"), name);
                     OfferTemplateUndo(template);
                 };
-                delete.Items.Add(item);
+                delete.Add(item);
             }
-            menu.Items.Add(delete);
+            bool any = templates.Count > 0;
+            return
+            [
+                Controls.KillendarCards.Flyout("\uE8A5", Loc("Str_Tpl_NewFrom"), null, use) with { Hint = any ? null : none, Shown = Loc("Str_Card_ShownFromTemplate") },
+                Controls.KillendarCards.Flyout("\uE74D", Loc("Str_Tpl_Delete"), null, delete) with { Hint = any ? null : none },
+            ];
         }
 
         private CalendarEvent? _undoTemplate;
@@ -108,13 +112,13 @@ namespace Killendar.Shell
         /// <summary>The New button's right-click: start from a template on the day in view.</summary>
         private void InitTemplateMenu()
         {
-            NewEventBtn.ContextMenu = KillerFamily.Controls.CardBuilder.Menu(280);
+            NewEventBtn.ContextMenu = Controls.KillendarCards.Menu();
             NewEventBtn.ContextMenuOpening += (_, e) =>
             {
                 var menu = NewEventBtn.ContextMenu;
-                menu.Items.Clear();
-                menu.Items.Add(KillerFamily.Controls.CardBuilder.Header(Loc("Str_Tpl_NewFrom"), Killendar.Services.DateFormatManager.Format(_calendar.Anchor.Date)));
-                AddTemplateItems(menu, _calendar.Anchor.Date);
+                Controls.KillendarCards.Prepare(menu);
+                menu.Items.Add(Controls.KillendarCards.Header(menu, Loc("Str_Tpl_NewFrom"), Killendar.Services.DateFormatManager.Format(_calendar.Anchor.Date)));
+                menu.Items.Add(Controls.KillendarCards.Grid(menu, TemplateTiles(_calendar.Anchor.Date)));
             };
         }
     }

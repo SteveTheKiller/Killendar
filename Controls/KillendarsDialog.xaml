@@ -52,30 +52,7 @@
                                  PreviewKeyDown="KcList_PreviewKeyDown"
                                  PreviewMouseRightButtonDown="KcList_PreviewMouseRightButtonDown">
                             <ListBox.ContextMenu>
-                                <ContextMenu Opened="RowMenu_Opened" Style="{DynamicResource CardMenu}" MinWidth="324" MaxWidth="324">
-                                    <MenuItem Header="{DynamicResource Str_Ctx_Open}" Click="Open_Click" InputGestureText="Enter">
-                                        <MenuItem.Icon><a11y:Glyph Text="&#xE8E5;" FontFamily="Segoe MDL2 Assets"/></MenuItem.Icon>
-                                    </MenuItem>
-                                    <Separator/>
-                                    <MenuItem x:Name="RenameMenu" Header="{DynamicResource Str_Ctx_Rename}" Click="RenameMenu_Click" InputGestureText="F2">
-                                        <MenuItem.Icon><a11y:Glyph Text="&#xE70F;" FontFamily="Segoe MDL2 Assets"/></MenuItem.Icon>
-                                    </MenuItem>
-                                    <MenuItem x:Name="DeleteMenu" Header="{DynamicResource Str_Ctx_Delete}" Click="Delete_Click" InputGestureText="Delete">
-                                        <MenuItem.Icon><a11y:Glyph Text="&#xE74D;" FontFamily="Segoe MDL2 Assets"/></MenuItem.Icon>
-                                    </MenuItem>
-                                    <MenuItem Header="{DynamicResource Str_Ctx_CopyFile}" Click="CopyFileMenu_Click"
-                                              ToolTip="{DynamicResource Str_TT_CopyFile}">
-                                        <MenuItem.Icon><a11y:Glyph Text="&#xE8C8;" FontFamily="Segoe MDL2 Assets"/></MenuItem.Icon>
-                                    </MenuItem>
-                                    <MenuItem Header="{DynamicResource Str_Ctx_Reveal}" Click="RevealMenu_Click">
-                                        <MenuItem.Icon><a11y:Glyph Text="&#xE838;" FontFamily="Segoe MDL2 Assets"/></MenuItem.Icon>
-                                    </MenuItem>
-                                    <Separator/>
-                                    <!-- Filled with the selected calendar's backups as the menu opens. -->
-                                    <MenuItem x:Name="RestoreBackupMenu" Header="{DynamicResource Str_Ctx_RestoreBackup}">
-                                        <MenuItem.Icon><a11y:Glyph Text="&#xE81C;" FontFamily="Segoe MDL2 Assets"/></MenuItem.Icon>
-                                    </MenuItem>
-                                </ContextMenu>
+                                <ContextMenu Opened="RowMenu_Opened" Style="{DynamicResource CardMenu}" MinWidth="320" MaxWidth="320"/>
                             </ListBox.ContextMenu>
                             <ListBox.ItemContainerStyle>
                                 <Style TargetType="ListBoxItem">
@@ -133,17 +110,7 @@
                                 Style="{StaticResource SurfaceButton}" FontFamily="Segoe MDL2 Assets"
                                 Width="34" Padding="0">
                             <Button.ContextMenu>
-                                <ContextMenu x:Name="StorageMenu" Placement="Top" Style="{DynamicResource CardMenu}" MinWidth="324" MaxWidth="324">
-                                    <MenuItem Header="{DynamicResource Str_Menu_OpenDataFolder}" Click="Explorer_Click">
-                                        <MenuItem.Icon><a11y:Glyph Text="&#xE838;" FontFamily="Segoe MDL2 Assets"/></MenuItem.Icon>
-                                    </MenuItem>
-                                    <MenuItem Header="{DynamicResource Str_Menu_ChooseDataFolder}" Click="Folder_Click">
-                                        <MenuItem.Icon><a11y:Glyph Text="&#xE8B7;" FontFamily="Segoe MDL2 Assets"/></MenuItem.Icon>
-                                    </MenuItem>
-                                    <MenuItem Header="{DynamicResource Str_Menu_PortableDataFolder}" Click="PortableFolder_Click">
-                                        <MenuItem.Icon><a11y:Glyph Text="&#xE7C3;" FontFamily="Segoe MDL2 Assets"/></MenuItem.Icon>
-                                    </MenuItem>
-                                </ContextMenu>
+                                <ContextMenu x:Name="StorageMenu" Placement="Top" Style="{DynamicResource CardMenu}" MinWidth="320" MaxWidth="320"/>
                             </Button.ContextMenu>
                         </Button>
                     </StackPanel>

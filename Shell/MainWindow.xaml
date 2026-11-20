@@ -272,22 +272,7 @@
                                 Padding="12,4" Margin="0" Click="ViewTab_Click" Tag="Month"
                                 ContextMenuOpening="TabMonth_ContextMenuOpening">
                             <Button.ContextMenu>
-                                <ContextMenu x:Name="MonthModeMenu" Opened="MonthModeMenu_Opened">
-                                    <MenuItem x:Name="MonthCalendarModeItem"
-                                              Header="{DynamicResource Str_MonthMode_Calendar}"
-                                              IsCheckable="True" Click="MonthCalendarMode_Click">
-                                        <MenuItem.Icon>
-                                            <a11y:Glyph Text="&#xE787;" FontFamily="Segoe MDL2 Assets"/>
-                                        </MenuItem.Icon>
-                                    </MenuItem>
-                                    <MenuItem x:Name="MonthRollingModeItem"
-                                              Header="{DynamicResource Str_MonthMode_Rolling}"
-                                              IsCheckable="True" Click="MonthRollingMode_Click">
-                                        <MenuItem.Icon>
-                                            <a11y:Glyph Text="&#xE8FD;" FontFamily="Segoe MDL2 Assets"/>
-                                        </MenuItem.Icon>
-                                    </MenuItem>
-                                </ContextMenu>
+                                <ContextMenu x:Name="MonthModeMenu"/>
                             </Button.ContextMenu>
                         </Button>
                         <!-- The Month button's mode choice, made visible. The same menu also opens on a

@@ -1,4 +1,6 @@
 using System;
+using KillerFamily.Controls;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Windows;
@@ -113,14 +115,10 @@ namespace Killendar.Controls
         }
         private string? _lockedFile;
 
-        private const string RowCardHeaderTag = "RowCardHeader";
-
         private void ShowAllowedActions(string? name)
         {
             var allowed = AllowedFor(name);
             DeleteBtn.IsEnabled = allowed.CanDelete;
-            RenameMenu.IsEnabled = allowed.CanRename;
-            DeleteMenu.IsEnabled = allowed.CanDelete;
         }
 
         /// <summary>Which row actions the dialog offers for <paramref name="name"/> while
@@ -344,29 +342,58 @@ namespace Killendar.Controls
         private void RowMenu_Opened(object sender, RoutedEventArgs e)
         {
             ShowAllowedActions(SelectedFile);
-            // The card is named for the calendar it acts on: a fresh header each time it opens.
-            if (sender is ContextMenu card)
-            {
-                if (card.Items.Count > 0 && card.Items[0] is MenuItem { Tag: RowCardHeaderTag }) card.Items.RemoveAt(0);
-                if (SelectedFile is string shown)
-                {
-                    var header = KillerFamily.Controls.CardBuilder.Header(Path.GetFileNameWithoutExtension(shown));
-                    header.Tag = RowCardHeaderTag;
-                    card.Items.Insert(0, header);
-                }
-            }
-            RestoreBackupMenu.Items.Clear();
+            if (sender is ContextMenu card) BuildRowCard(card);
+        }
+
+        /// <summary>The row card, named for the calendar it acts on and rebuilt each time it opens:
+        /// Delete in the header, then Open, Rename, Copy file, Show in Explorer and the backups.
+        /// A locked calendar keeps Rename and Delete in place, dimmed.</summary>
+        internal void BuildRowCard(ContextMenu card)
+        {
+            KillendarCards.Prepare(card);
+            var allowed = AllowedFor(SelectedFile);
+            string title = SelectedFile is string shown ? Path.GetFileNameWithoutExtension(shown) : Loc("Str_Ctx_Open");
+            var run = new RoutedEventArgs();
+            card.Items.Add(KillendarCards.Header(card, title, null, Loc("Str_Ctx_Delete"), "Delete",
+                () => Delete_Click(this, run), allowed.CanDelete));
             var backups = SelectedFile is string name
                 ? EventStore.ListBackupsFor(Path.Combine(EventStore.DataDir, name))
                 : [];
+            var rows = new List<object>();
             foreach (var backup in backups)
             {
                 var item = new MenuItem { Header = BackupTime(backup.Taken), Tag = backup.Path };
                 item.Click += RestoreBackup_Click;
-                RestoreBackupMenu.Items.Add(item);
+                rows.Add(item);
             }
-            if (backups.Count == 0)
-                RestoreBackupMenu.Items.Add(new MenuItem { Header = Loc("Str_Kc_NoBackups"), IsEnabled = false });
+            card.Items.Add(KillendarCards.Grid(card, new[]
+            {
+                new CardTile("\uE8E5", Loc("Str_Ctx_Open"), "Enter", () => Open_Click(this, run)),
+                new CardTile("\uE70F", Loc("Str_Ctx_Rename"), "F2", () => RenameMenu_Click(this, run), Enabled: allowed.CanRename),
+                new CardTile("\uE8C8", Loc("Str_Ctx_CopyFile"), null, () => CopyFileMenu_Click(this, run)) { Hint = Loc("Str_TT_CopyFile") },
+                new CardTile("\uE838", Loc("Str_Ctx_Reveal"), null, () => RevealMenu_Click(this, run)) { Shown = Loc("Str_Card_ShownExplorer") },
+                KillendarCards.Flyout("\uE81C", Loc("Str_Ctx_RestoreBackup"), null, rows)
+                    with { Hint = rows.Count == 0 ? Loc("Str_Kc_NoBackups") : null, Shown = Loc("Str_Card_ShownBackups") },
+            }));
+            // Enter stays with the focused tile, which starts on Open.
+            var keys = new List<(Key, ModifierKeys, Action)>();
+            if (allowed.CanRename) keys.Add((Key.F2, ModifierKeys.None, () => RenameMenu_Click(this, run)));
+            if (allowed.CanDelete) keys.Add((Key.Delete, ModifierKeys.None, () => Delete_Click(this, run)));
+            KillendarCards.Keys(card, keys.ToArray());
+        }
+
+        /// <summary>The storage card: open, choose or go portable, each tile with the full wording as its tooltip.</summary>
+        private void BuildStorageCard()
+        {
+            KillendarCards.Prepare(StorageMenu);
+            var run = new RoutedEventArgs();
+            StorageMenu.Items.Add(KillendarCards.Header(StorageMenu, Loc("Str_TT_StorageOptions")));
+            StorageMenu.Items.Add(KillendarCards.Grid(StorageMenu, new[]
+            {
+                new CardTile("\uE838", Loc("Str_Menu_OpenDataFolder"), null, () => Explorer_Click(this, run)) { Shown = Loc("Str_Kc_ShownOpenFolder") },
+                new CardTile("\uE8B7", Loc("Str_Menu_ChooseDataFolder"), null, () => Folder_Click(this, run)) { Shown = Loc("Str_Kc_ShownChooseFolder") },
+                new CardTile("\uE7C3", Loc("Str_Menu_PortableDataFolder"), null, () => PortableFolder_Click(this, run)) { Shown = Loc("Str_Kc_ShownPortableFolder") },
+            }));
         }
 
         /// <summary>A backup comes back as a calendar of its own beside the original, never over
@@ -429,6 +456,7 @@ namespace Killendar.Controls
 
         private void Storage_Click(object sender, RoutedEventArgs e)
         {
+            BuildStorageCard();
             StorageMenu.PlacementTarget = StorageBtn;
             StorageMenu.IsOpen = true;
         }

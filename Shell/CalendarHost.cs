@@ -206,18 +206,27 @@ namespace Killendar.Shell
             if (sender is Button b && b.Tag is string tag) _calendar.SelectView(tag);
         }
 
-        private void MonthModeMenu_Opened(object sender, RoutedEventArgs e)
+        /// <summary>The Month mode card: Calendar month and Rolling weeks as checked tiles. R switches
+        /// to whichever mode is not active, so that is the tile that shows it.</summary>
+        private void BuildMonthModeMenu()
         {
+            var menu = Controls.KillendarCards.Prepare(MonthModeMenu);
+            menu.Items.Add(Controls.KillendarCards.Header(menu, Loc("Str_KS_Month")));
             bool rolling = _calendar.MonthRollingMode;
-            MonthCalendarModeItem.IsChecked = !rolling;
-            MonthRollingModeItem.IsChecked = rolling;
-            // R switches to whichever mode is not active, so that is the item that shows it.
-            MonthCalendarModeItem.InputGestureText = rolling ? "R" : "";
-            MonthRollingModeItem.InputGestureText = rolling ? "" : "R";
+            menu.Items.Add(Controls.KillendarCards.Grid(menu, new[]
+            {
+                new KillerFamily.Controls.CardTile("\uE787", Loc("Str_MonthMode_Calendar"), rolling ? "R" : null,
+                    () => _calendar.SetMonthRollingMode(false)) { Checked = !rolling },
+                new KillerFamily.Controls.CardTile("\uE8FD", Loc("Str_MonthMode_Rolling"), rolling ? null : "R",
+                    () => _calendar.SetMonthRollingMode(true)) { Checked = rolling },
+            }));
+            Controls.KillendarCards.Keys(menu, (System.Windows.Input.Key.R, System.Windows.Input.ModifierKeys.None,
+                () => _calendar.SetMonthRollingMode(!rolling)));
         }
 
         private void MonthModeBtn_Click(object sender, RoutedEventArgs e)
         {
+            BuildMonthModeMenu();
             Controls.FlyoutPlacement.AttachBelowRight(MonthModeMenu, MonthModeBtn);
             MonthModeMenu.IsOpen = true;
         }
@@ -236,12 +245,6 @@ namespace Killendar.Shell
             _calendar.SelectView("Month");
             _calendar.SetMonthRollingMode(!_calendar.MonthRollingMode);
         }
-
-        private void MonthCalendarMode_Click(object sender, RoutedEventArgs e)
-            => _calendar.SetMonthRollingMode(false);
-
-        private void MonthRollingMode_Click(object sender, RoutedEventArgs e)
-            => _calendar.SetMonthRollingMode(true);
 
         private void PrevBtn_Click(object sender, RoutedEventArgs e) => _calendar.Move(-1);
 

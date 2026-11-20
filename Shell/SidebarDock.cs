@@ -103,21 +103,23 @@ namespace Killendar.Shell
         {
             if (!SidebarDockMenuApplies(e.OriginalSource as DependencyObject, sender)) return;
 
-            var menu = new ContextMenu { Style = TryFindResource(typeof(ContextMenu)) as Style };
-            menu.Items.Add(new MenuItem { Header = Loc("Str_Sidebar"), IsEnabled = false });
+            var menu = Controls.KillendarCards.Menu();
+            menu.Items.Add(Controls.KillendarCards.Header(menu, Loc("Str_Sidebar")));
+            var tiles = new System.Collections.Generic.List<KillerFamily.Controls.CardTile>();
             foreach (bool right in new[] { false, true })
             {
-                var item = new MenuItem
-                {
-                    Header = Loc(right ? "Str_Sidebar_Right" : "Str_Sidebar_Left"),
-                    IsCheckable = true,
-                    IsChecked = right == _sidebarRight,
-                    InputGestureText = right ? "Alt+Shift+Right" : "Alt+Shift+Left",
-                    Icon = PaneSideIcon(right ? Dock.Right : Dock.Left),
-                };
-                item.Click += (_, _) => SelectSidebarSide(right);
-                menu.Items.Add(item);
+                bool side = right;
+                tiles.Add(new KillerFamily.Controls.CardTile(
+                    (right ? SidebarSide.Right : SidebarSide.Left).TileGlyph(),
+                    Loc(right ? "Str_Sidebar_Right" : "Str_Sidebar_Left"),
+                    right ? "Alt+Shift+Right" : "Alt+Shift+Left",
+                    () => SelectSidebarSide(side)) { Checked = right == _sidebarRight });
             }
+            menu.Items.Add(Controls.KillendarCards.Grid(menu, tiles));
+            var altShift = ModifierKeys.Alt | ModifierKeys.Shift;
+            Controls.KillendarCards.Keys(menu,
+                (Key.Left, altShift, () => SelectSidebarSide(false)),
+                (Key.Right, altShift, () => SelectSidebarSide(true)));
             menu.PlacementTarget = (UIElement)sender;
             menu.IsOpen = true;
             e.Handled = true;
@@ -136,37 +138,5 @@ namespace Killendar.Shell
                     return false;
             return true;
         }
-
-        /// <summary>
-        /// A small window with its sidebar shaded on the given side, the icon for a side menu's
-        /// items. Drawn in the item's text color, read the way a glyph icon reads it, so it
-        /// follows the highlight; a checked item shows its checkmark in this slot instead.
-        /// </summary>
-        private static FrameworkElement PaneSideIcon(Dock side)
-        {
-            var frame = new Border { BorderThickness = new Thickness(1) };
-            frame.SetBinding(Border.BorderBrushProperty, InheritedForeground());
-            bool across = side == Dock.Top || side == Dock.Bottom;
-            var bar = new Border
-            {
-                Width = across ? double.NaN : 3,
-                Height = across ? 3 : double.NaN,
-                HorizontalAlignment = side == Dock.Right ? HorizontalAlignment.Right
-                                    : side == Dock.Left ? HorizontalAlignment.Left : HorizontalAlignment.Stretch,
-                VerticalAlignment = side == Dock.Bottom ? VerticalAlignment.Bottom
-                                  : side == Dock.Top ? VerticalAlignment.Top : VerticalAlignment.Stretch,
-            };
-            bar.SetBinding(Border.BackgroundProperty, InheritedForeground());
-            var icon = new Grid { Width = 12, Height = 10, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left };
-            icon.Children.Add(frame);
-            icon.Children.Add(bar);
-            return icon;
-        }
-
-        private static System.Windows.Data.Binding InheritedForeground() => new System.Windows.Data.Binding
-        {
-            Path = new PropertyPath(System.Windows.Documents.TextElement.ForegroundProperty),
-            RelativeSource = System.Windows.Data.RelativeSource.Self,
-        };
     }
 }

@@ -622,34 +622,23 @@ namespace Killendar.Views
         /// rail control a visible purpose without pretending a month grid has hourly subdivisions.
         /// Tooltips retain the full title/time/location at every level.
         /// </summary>
-        /// <summary>Month's own rows under the shared appointment card: add on this day, and
-        /// shrink or expand. Runs when the card first opens, never at render.</summary>
+        /// <summary>Month's own tiles on the shared appointment card: add on this day, and shrink
+        /// or expand. Runs when the card first opens, never at render.</summary>
         /// <paramref name="day"/> is the cell the chip sits in, which for a bar that spans weeks
         /// is that week's first day of it, not the appointment's start.
-        private void ExtendChipCard(ContextMenu menu, Guid shrinkKey, bool shrunk, DateTime day)
+        private void ExtendChipCard(ContextMenu menu, System.Collections.Generic.List<KillerFamily.Controls.CardTile> tiles,
+                                    Guid shrinkKey, bool shrunk, DateTime day)
         {
-            CalendarChrome.AddRowGroup(menu);
-            var add = new MenuItem
-            {
-                Header = Services.LocaleManager.Loc("Str_Ctx_AddAppointment"),
-                Icon = CalendarChrome.MenuGlyph(0xE710),
-                InputGestureText = "N",
-            };
-            add.Click += (_, _) => SlotSelected?.Invoke(day.Date.AddHours(9));
-            menu.Items.Add(add);
-            var sizeItem = new MenuItem
-            {
-                Header = Services.LocaleManager.Loc(shrunk ? "Str_Ctx_Expand" : "Str_Ctx_Shrink"),
-                // Chevron-down expands detail; chevron-up collapses it. These are known MDL2
-                // glyphs, unlike the old codepoints which rendered as a stray letter on Windows.
-                Icon = CalendarChrome.MenuGlyph(shrunk ? 0xE70D : 0xE70E),
-                InputGestureText = "Ctrl+Shift+M",
-            };
-            sizeItem.Click += (_, _) => ToggleAppointmentSize(shrinkKey);
-            menu.Items.Add(sizeItem);
+            // E710 is Add, as on the day cell's card. Chevron-down expands detail and chevron-up
+            // collapses it.
+            tiles.Add(new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE710),
+                Services.LocaleManager.Loc("Str_Ctx_AddAppointment"), "N", () => SlotSelected?.Invoke(day.Date.AddHours(9))));
+            tiles.Add(new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(shrunk ? 0xE70D : 0xE70E),
+                Services.LocaleManager.Loc(shrunk ? "Str_Ctx_Expand" : "Str_Ctx_Shrink"), "Ctrl+Shift+M",
+                () => ToggleAppointmentSize(shrinkKey)));
             menu.PreviewKeyDown += (_, e) =>
             {
-                // N is the Add row's key, as it is on the day cell's card.
+                // N is the Add tile's key, as it is on the day cell's card.
                 if (e.Key == Key.N && Keyboard.Modifiers == ModifierKeys.None)
                 {
                     e.Handled = true;
@@ -672,7 +661,7 @@ namespace Killendar.Views
             bool shrunk = _shrunkAppointments.Contains(shrinkKey);
             int detail = shrunk ? 0 : CalendarChrome.Density;
             var chip = CalendarChrome.Chip(ev, OnChipClick,
-                showTime: detail == 2, showEndTime: false, extendCard: menu => ExtendChipCard(menu, shrinkKey, shrunk, day));
+                showTime: detail == 2, showEndTime: false, extendCard: (menu, tiles) => ExtendChipCard(menu, tiles, shrinkKey, shrunk, day));
             chip.KeyDown += (_, e) =>
             {
                 if (e.Key != Key.M ||

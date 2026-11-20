@@ -5,6 +5,8 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using Killendar.Controls;
+using KillerFamily.Controls;
 using Killendar.Models;
 using Killendar.Views;
 using Xunit;
@@ -12,8 +14,8 @@ using Xunit;
 namespace Killendar.Tests
 {
     /// <summary>An appointment's right-click menu is a family card: the appointment's own title on
-    /// top, a strip of Open, Edit, Duplicate and Delete, then the rows. Another Killendar's
-    /// appointment is read only, so its strip offers Open alone.</summary>
+    /// top with Delete in the header, then tiles for Open, Edit, Duplicate and the series. Another
+    /// Killendar's appointment is read only, so only Open stays lit.</summary>
     [Collection("Calendar settings")]
     public sealed class AppointmentCardTests
     {
@@ -34,16 +36,19 @@ namespace Killendar.Tests
             var card = CalendarChrome.AppointmentCard(Appointment(), other: false, _ => { });
 
             Assert.Equal("Dentist", AutomationProperties.GetName((MenuItem)card.Items[0]));
-            Assert.Equal(["Enter", "", "Ctrl+D", "Ctrl+Delete"],
-                StripButtons(card).Select(b => AutomationProperties.GetAcceleratorKey(b)).ToArray());
-            Assert.Contains("(Ctrl+D)", (string)StripButtons(card)[2].ToolTip);
+            Assert.Equal("Ctrl+Delete", AutomationProperties.GetAcceleratorKey(HeaderDelete(card)!));
+            Assert.Equal(["Enter", "", "Ctrl+D", ""],
+                Tiles(card).Select(b => AutomationProperties.GetAcceleratorKey(b)).ToArray());
+            Assert.Contains("(Ctrl+D)", (string)Tiles(card)[2].ToolTip);
         });
 
         [Fact]
         public void AnotherKillendarsAppointmentOffersOpenAlone() => OnSta(() =>
         {
             var card = CalendarChrome.AppointmentCard(Appointment("Work"), other: true, _ => { });
-            Assert.Single(StripButtons(card));
+            Assert.Single(Tiles(card), b => b.IsEnabled);
+            Assert.True(Tiles(card)[0].IsEnabled);
+            Assert.False(HeaderDelete(card)!.IsEnabled);
         });
 
         [Fact]
@@ -51,12 +56,12 @@ namespace Killendar.Tests
         {
             var plain = CalendarChrome.AppointmentCard(Appointment(), other: false, _ => { });
             var dated = CalendarChrome.AppointmentCard(Appointment(series: Guid.NewGuid()), other: false, _ => { });
-            Assert.Equal(2, plain.Items.Count);
-            Assert.Equal(3, dated.Items.Count);
+            Assert.False(Tiles(plain)[3].IsEnabled);
+            Assert.True(Tiles(dated)[3].IsEnabled);
         });
 
         [Fact]
-        public void TheStripRunsTheActionForThisAppointment() => OnSta(() =>
+        public void TheTilesRunTheActionForThisAppointment() => OnSta(() =>
         {
             var ev = Appointment();
             CalendarEvent? opened = null, deleted = null, copied = null;
@@ -66,8 +71,10 @@ namespace Killendar.Tests
             {
                 CalendarChrome.DeleteRequested = e => deleted = e;
                 CalendarChrome.DuplicateRequested = e => copied = e;
-                var buttons = StripButtons(CalendarChrome.AppointmentCard(ev, other: false, e => opened = e));
-                foreach (var b in buttons) b.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+                var card = CalendarChrome.AppointmentCard(ev, other: false, e => opened = e);
+                Click(Tiles(card)[0]);
+                Click(Tiles(card)[2]);
+                Click(HeaderDelete(card)!);
             }
             finally
             {
@@ -80,19 +87,20 @@ namespace Killendar.Tests
         });
 
         [Fact]
-        public void RowsAddedUnderTheStripDrawNoSecondRule() => OnSta(() =>
+        public void TheCardHoldsTilesAndNoTextRows() => OnSta(() =>
         {
-            var card = CalendarChrome.AppointmentCard(Appointment(), other: false, _ => { });
-            CalendarChrome.AddRowGroup(card);
-            Assert.IsNotType<Separator>(card.Items[card.Items.Count - 1]);
-
-            var series = CalendarChrome.AppointmentCard(Appointment(series: Guid.NewGuid()), other: false, _ => { });
-            CalendarChrome.AddRowGroup(series);
-            Assert.IsType<Separator>(series.Items[series.Items.Count - 1]);
+            var card = CalendarChrome.AppointmentCard(Appointment(series: Guid.NewGuid()), other: false, _ => { });
+            Assert.Equal(2, card.Items.Count);
+            Assert.DoesNotContain(card.Items.OfType<object>(), i => i is Separator);
         });
 
-        private static Button[] StripButtons(ContextMenu card) =>
-            ((UniformGrid)((Border)((MenuItem)card.Items[1]).Header).Child).Children.OfType<Button>().ToArray();
+        private static void Click(Button b) => b.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+
+        private static Button? HeaderDelete(ContextMenu card) =>
+            KillendarCards.Buttons(card).FirstOrDefault(b => Equals(b.Tag, KillendarCards.HeaderDeleteTag));
+
+        private static Button[] Tiles(ContextMenu card) =>
+            KillendarCards.Buttons(card).Where(b => !Equals(b.Tag, KillendarCards.HeaderDeleteTag)).ToArray();
 
         private static void OnSta(Action body)
         {

@@ -38,12 +38,13 @@ namespace Killendar.Tests
             var (bar, day) = SecondBar(view);
             DateTime? added = null;
             view.SlotSelected += d => added = d;
-            var add = OpenCard(bar).Items.OfType<MenuItem>().Single(i => i.InputGestureText == "N");
-            add.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            var add = Killendar.Controls.KillendarCards.Buttons(OpenCard(bar))
+                .Single(b => System.Windows.Automation.AutomationProperties.GetAcceleratorKey(b) == "N");
+            add.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
             Assert.Equal(day.AddHours(9), added);
         });
 
-        // UI-005: the Add row shows N, so N in the open card adds on that day.
+        // UI-005: the Add tile shows N, so N in the open card adds on that day.
         [Fact]
         public void NInTheCardAddsOnTheChipsDay() => WithMonth((view, store) =>
         {

@@ -44,7 +44,7 @@ namespace Killendar.Shell
             // Right-click (or the menu key) offers the day panel's detail levels.
             // Opened here rather than by the context menu service, which would place it at the
             // pointer: it hangs off the pane like the other rail flyouts (DateSettingsMenu).
-            DensityBtn.ContextMenu = new ContextMenu();
+            DensityBtn.ContextMenu = Controls.KillendarCards.Menu();
             DensityBtn.ContextMenuOpening += (_, e) =>
             {
                 e.Handled = true;
@@ -58,20 +58,22 @@ namespace Killendar.Shell
 
         private void BuildPanelDetailMenu(ContextMenu menu)
         {
-            menu.Items.Clear();
-            menu.Items.Add(new MenuItem { Header = Loc("Str_Density_PanelHead"), IsEnabled = false });
+            Controls.KillendarCards.Prepare(menu);
+            menu.Items.Add(Controls.KillendarCards.Header(menu, Loc("Str_Density_PanelHead")));
+            // Roomiest first, each level its own glyph, the current one checked.
+            string[] glyphs = ["\uE8BC", "\uE8FD", "\uE8A4", "\uE8A9"];
+            var tiles = new System.Collections.Generic.List<KillerFamily.Controls.CardTile>();
             for (int level = CalendarChrome.MaxDensity; level >= 0; level--)
             {
                 int chosen = level;
-                var item = new MenuItem
+                tiles.Add(new KillerFamily.Controls.CardTile(glyphs[level], Loc(PanelDetailKeys[level]), null,
+                    () => ApplySidebarDensity(chosen))
                 {
-                    Header = Loc(PanelDetailKeys[level]),
-                    IsCheckable = true,
-                    IsChecked = level == _sidebarDensity,
-                };
-                item.Click += (_, _) => ApplySidebarDensity(chosen);
-                menu.Items.Add(item);
+                    Checked = level == _sidebarDensity,
+                    Shown = level == 0 ? Loc("Str_Card_ShownOneLine") : null,
+                });
             }
+            menu.Items.Add(Controls.KillendarCards.Grid(menu, tiles));
             Controls.FlyoutPlacement.Attach(menu, DensityBtn);
         }
 
