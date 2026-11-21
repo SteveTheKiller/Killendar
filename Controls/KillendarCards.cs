@@ -20,7 +20,9 @@ namespace Killendar.Controls
     /// 3. Most used first, destructive last; Delete on a card for one thing sits in the header.
     /// 4. A tile that only sometimes applies stays in its place, dimmed, so the rows never shift.
     /// 5. No text rows: everything is a tile, or a flyout tile for a list such as the idle lock times.
-    /// Killendar's cards are small, so they stay fixed (no CardEdit).
+    /// 6. The big action card (the appointment card) is customizable through the kit's CardEdit (EditableGrid): a
+    /// pencil moves tiles between the card and its Hidden drawer, saved per card in settings. Pickers, one- to
+    /// three-tile cards and cards refilled in place on every open stay fixed.
     /// </summary>
     internal static class KillendarCards
     {
@@ -125,6 +127,42 @@ namespace Killendar.Controls
             return slot;
         }
 
+        /// <summary>
+        /// A customizable tile grid (kit CardEdit): the tiles named in <paramref name="locked"/> always show, the ones
+        /// in <paramref name="hiddenByDefault"/> start in the Hidden drawer, and the layout is saved under
+        /// Card.<paramref name="name"/>.Layout. Tiles are named by Id when they have one, by glyph otherwise.
+        /// Use it only on a card built fresh each time, since the kit hooks the card's own events.
+        /// </summary>
+        public static MenuItem EditableGrid(ContextMenu card, string name, string[] locked, string[] hiddenByDefault,
+            params IEnumerable<CardTile>[] groups)
+        {
+            string setting = "Card." + name + ".Layout";
+            var edit = new CardEdit(() => Settings.Get(setting) is { Length: > 0 } saved ? saved : null,
+                value => Settings.Set(setting, value ?? ""))
+            {
+                Locked = t => locked.Contains(t.Id ?? t.Glyph),
+                DefaultHidden = t => hiddenByDefault.Contains(t.Id ?? t.Glyph),
+                EditTip = Loc("Str_Card_Edit"),
+                DoneTip = Loc("Str_Btn_Done"),
+                ResetTip = Loc("Str_Card_EditReset"),
+                ResetLabel = Loc("Str_Card_EditResetShort"),
+                HiddenLabel = Loc("Str_Card_Hidden"),
+                HiddenHint = Loc("Str_Card_HiddenHint"),
+                LockedTip = Loc("Str_Card_AlwaysShown"),
+                MovedText = Loc("Str_Card_Moved"),
+            };
+            var tiles = groups.SelectMany(g => g).ToList();
+            var strip = CardBuilder.TileGroups(card, Loc("Str_Card_Quick"),
+                tiles.Count > 0 ? new[] { (IEnumerable<CardTile>)tiles } : Array.Empty<IEnumerable<CardTile>>(), edit);
+            var slot = CardBuilder.Slot(strip, new Thickness(0));
+            AutomationProperties.SetName(slot, Loc("Str_Card_Quick"));
+            return slot;
+        }
+
+        /// <summary>Whether the card is in edit mode (or just left it): the kit keeps it open then, and the card's
+        /// own shortcuts stand aside so Enter, Space, Delete and Alt+arrows reach the tiles being moved.</summary>
+        public static bool Editing(ContextMenu card) => card.StaysOpen;
+
         /// <summary>A tile that opens a list beside itself. The rows are taken out of whatever held them.</summary>
         public static CardTile Flyout(string glyph, string caption, string? keys, IEnumerable<object> rows, bool enabled = true)
         {
@@ -146,6 +184,7 @@ namespace Killendar.Controls
             if (hooked) return;
             card.PreviewKeyDown += (_, e) =>
             {
+                if (Editing(card)) return;
                 var key = e.Key == Key.System ? e.SystemKey : e.Key;
                 foreach (var (k, mods, run) in (((Key, ModifierKeys, Action)[]?)card.GetValue(KeysProperty)) ?? [])
                 {

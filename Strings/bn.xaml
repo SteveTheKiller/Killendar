@@ -427,6 +427,13 @@
     <sys:String x:Key="Str_Card_ShownFromTemplate">টেমপ্লেট থেকে</sys:String>
     <sys:String x:Key="Str_Card_ShownExplorer">এক্সপ্লোরার</sys:String>
     <sys:String x:Key="Str_Card_ShownWhenIdle">নিষ্ক্রিয় হলে</sys:String>
+    <sys:String x:Key="Str_Card_Edit">এই কার্ড কাস্টমাইজ করুন</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">ডিফল্টে ফিরিয়ে নিন</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">রিসেট</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">লুকানো</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">লুকাতে একটি টাইল এখানে টেনে আনুন</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">সবসময় দেখানো হয়</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}, {2}টির মধ্যে {1} নম্বর অবস্থান</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">নতুন ফোল্ডার (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">নতুন ফোল্ডার</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">ফোল্ডারের একটি নাম লিখুন।</sys:String>

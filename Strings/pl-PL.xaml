@@ -144,6 +144,13 @@
     <sys:String x:Key="Str_Card_ShownFromTemplate">Z szablonu</sys:String>
     <sys:String x:Key="Str_Card_ShownExplorer">Eksplorator</sys:String>
     <sys:String x:Key="Str_Card_ShownWhenIdle">Przy bezczynności</sys:String>
+    <sys:String x:Key="Str_Card_Edit">Dostosuj tę kartę</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">Przywróć domyślne</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">Resetuj</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">Ukryte</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">Przeciągnij tu kafelek, aby go ukryć</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">Zawsze widoczne</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}, pozycja {1} z {2}</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Nowy folder (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Nowy folder</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Wpisz nazwę folderu.</sys:String>

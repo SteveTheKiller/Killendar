@@ -35,16 +35,25 @@
                     <Grid><Border x:Name="borderRing" IsHitTestVisible="False" CornerRadius="{Binding CornerRadius, ElementName=border}" BorderThickness="{Binding BorderThickness, ElementName=border}" BorderBrush="{Binding Background, ElementName=border}" Margin="{Binding Margin, ElementName=border}" Visibility="{Binding Visibility, ElementName=border}" Opacity="{Binding Opacity, ElementName=border}"/><Border x:Name="border" Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{DynamicResource SmallCornerRadius}" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter x:Name="caption" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            CornerRadius="{DynamicResource SmallCornerRadius}">
+                        <Grid>
+                            <!-- Grain over the hover fill, under the caption, as on menu rows and card tiles. Inside
+                                 the outline, so the outline stays clean. -->
+                            <Border x:Name="ChipGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource SmallCornerRadius}"
+                                    Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                            <ContentPresenter x:Name="caption" Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
                     </Border></Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="border" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
+                            <Setter TargetName="ChipGrain" Property="Visibility" Value="Visible"/>
                             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                         </Trigger>
-                        <!-- After IsMouseOver so hovering a checked chip does not undo the fill. -->
+                        <!-- After IsMouseOver so hovering a checked chip does not undo the fill. The grain belongs
+                             to the hover fill only, so the checked fill drops it. -->
                         <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="ChipGrain" Property="Visibility" Value="Collapsed"/>
                             <Setter TargetName="border" Property="Background" Value="{DynamicResource PrimaryFillBrush}"/>
                             <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}"/>
@@ -128,24 +137,32 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bd" Background="{TemplateBinding Background}"
-                            CornerRadius="{DynamicResource SmallCornerRadius}" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter x:Name="content" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Grid>
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                CornerRadius="{DynamicResource SmallCornerRadius}"/>
+                        <!-- Grain over the hover fill, under the label, as on menu rows and card tiles. It belongs to
+                             the hover fill only: the pressed and selected fills drop it. -->
+                        <Border x:Name="ViewTabGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource SmallCornerRadius}"
+                                Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                        <ContentPresenter x:Name="content" Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center">
                             <ContentPresenter.Effect>
                                 <DropShadowEffect Color="Black" BlurRadius="4" ShadowDepth="2" Direction="270"
                                                   Opacity="{DynamicResource IconShadowOpacity}"/>
                             </ContentPresenter.Effect>
                         </ContentPresenter>
-                    </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
+                            <Setter TargetName="ViewTabGrain" Property="Visibility" Value="Visible"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+                            <Setter TargetName="ViewTabGrain" Property="Visibility" Value="Collapsed"/>
                         </Trigger>
                         <Trigger Property="CommandParameter" Value="selected">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource CalendarViewSelectedBrush}"/>
+                            <Setter TargetName="ViewTabGrain" Property="Visibility" Value="Collapsed"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.4"/>

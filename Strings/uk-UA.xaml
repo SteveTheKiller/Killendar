@@ -494,6 +494,13 @@
     <sys:String x:Key="Str_Card_ShownFromTemplate">З шаблону</sys:String>
     <sys:String x:Key="Str_Card_ShownExplorer">Провідник</sys:String>
     <sys:String x:Key="Str_Card_ShownWhenIdle">У разі простою</sys:String>
+    <sys:String x:Key="Str_Card_Edit">Налаштувати цю картку</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">Скинути до типових</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">Скинути</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">Приховані</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">Перетягніть плитку сюди, щоб приховати її</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">Завжди показано</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}, позиція {1} з {2}</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Нова папка (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Нова папка</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Введіть назву папки.</sys:String>

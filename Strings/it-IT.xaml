@@ -453,6 +453,13 @@
     <sys:String x:Key="Str_Card_ShownFromTemplate">Da modello</sys:String>
     <sys:String x:Key="Str_Card_ShownExplorer">Esplora file</sys:String>
     <sys:String x:Key="Str_Card_ShownWhenIdle">Se inattivo</sys:String>
+    <sys:String x:Key="Str_Card_Edit">Personalizza questa scheda</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">Ripristina predefiniti</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">Ripristina</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">Nascosti</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">Trascina qui un riquadro per nasconderlo</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">Sempre visibile</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}, posizione {1} di {2}</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Nuova cartella (Ctrl+Maiusc+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Nuova cartella</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Digita un nome per la cartella.</sys:String>

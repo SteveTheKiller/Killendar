@@ -427,6 +427,13 @@
     <sys:String x:Key="Str_Card_ShownFromTemplate">从模板</sys:String>
     <sys:String x:Key="Str_Card_ShownExplorer">资源管理器</sys:String>
     <sys:String x:Key="Str_Card_ShownWhenIdle">空闲时</sys:String>
+    <sys:String x:Key="Str_Card_Edit">自定义此卡片</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">恢复默认</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">重置</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">已隐藏</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">将磁贴拖到此处即可隐藏</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">始终显示</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}，第 {1} 个，共 {2} 个</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">新建文件夹 (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">新建文件夹</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">请输入文件夹名称。</sys:String>

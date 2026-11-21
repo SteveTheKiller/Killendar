@@ -465,6 +465,13 @@
   <sys:String x:Key="Str_Card_ShownFromTemplate">Từ mẫu</sys:String>
   <sys:String x:Key="Str_Card_ShownExplorer">Explorer</sys:String>
   <sys:String x:Key="Str_Card_ShownWhenIdle">Khi không dùng</sys:String>
+  <sys:String x:Key="Str_Card_Edit">Tùy chỉnh thẻ này</sys:String>
+  <sys:String x:Key="Str_Card_EditReset">Đặt lại mặc định</sys:String>
+  <sys:String x:Key="Str_Card_EditResetShort">Đặt lại</sys:String>
+  <sys:String x:Key="Str_Card_Hidden">Đã ẩn</sys:String>
+  <sys:String x:Key="Str_Card_HiddenHint">Kéo một ô vào đây để ẩn</sys:String>
+  <sys:String x:Key="Str_Card_AlwaysShown">Luôn hiển thị</sys:String>
+  <sys:String x:Key="Str_Card_Moved">{0}, vị trí {1} trên {2}</sys:String>
   <sys:String x:Key="Str_TT_NewFolder">Thư mục mới (Ctrl+Shift+N)</sys:String>
   <sys:String x:Key="Str_FD_NewFolder">Thư mục mới</sys:String>
   <sys:String x:Key="Str_FD_FolderEmpty">Hãy nhập tên cho thư mục.</sys:String>

@@ -13,12 +13,15 @@ Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into th
 - Right-click menus are now tile cards: appointments, empty days and hour slots, month chips, categories, the lock, panel detail, sidebar side, templates, Month mode, and the Killendars window's calendar and folder menus. Each action is a glyph tile with its shortcut on it, Delete sits in the card header, and an action that does not apply stays in place, dimmed.
 - Lists inside a card, such as the idle lock times, templates and backups, open from a tile beside it.
 - Theme backgrounds are prepared in the background after start, so switching themes is quicker.
+- The view tabs and the repeat and weekday chips show the film grain over their hover fill, the way menu rows and card tiles do.
+- Trash Polka check boxes and radio wells are solid black.
 - The encrypted calendar engine is updated to SQLCipher 4.20.0 (SQLite 3.54.1). Existing calendars and passwords open unchanged.
 
 ### Added
 
 - Trash Polka, a new theme under 98SE: black with a tattoo-style ink background in your accent color, from eight accents with Blood red as the default. Under a Windows high contrast theme the ink steps aside for the system colors.
 - New folder in the file dialog, with a check that the name is one Windows accepts.
+- The appointment card is customizable: its pencil moves tiles between the card and a Hidden drawer, by drag or with Alt+arrow keys, and Reset returns the starting layout.
 
 ## [1.5.0] - 2026-11-16
 

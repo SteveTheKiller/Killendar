@@ -1200,7 +1200,7 @@
                                     </Border.Effect>
                                 </Border>
                                 <Border Background="{DynamicResource AboutPanelBrush}"
-                                        BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1"
+                                        BorderBrush="{DynamicResource AboutPanelEdgeBrush}" BorderThickness="1"
                                         CornerRadius="{DynamicResource ControlCornerRadius}">
                                     <Grid>
                                         <!-- The pane owns an opaque surface brush, so it must own

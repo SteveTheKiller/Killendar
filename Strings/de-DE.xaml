@@ -427,6 +427,13 @@
     <sys:String x:Key="Str_Card_ShownFromTemplate">Aus Vorlage</sys:String>
     <sys:String x:Key="Str_Card_ShownExplorer">Explorer</sys:String>
     <sys:String x:Key="Str_Card_ShownWhenIdle">Bei Leerlauf</sys:String>
+    <sys:String x:Key="Str_Card_Edit">Diese Karte anpassen</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">Auf Standard zurücksetzen</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">Zurücksetzen</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">Ausgeblendet</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">Kachel hierher ziehen, um sie auszublenden</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">Immer sichtbar</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}, Position {1} von {2}</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Neuer Ordner (Strg+Umschalt+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Neuer Ordner</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Geben Sie einen Namen für den Ordner ein.</sys:String>

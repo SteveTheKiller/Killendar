@@ -494,6 +494,13 @@
     <sys:String x:Key="Str_Card_ShownFromTemplate">Sablonból</sys:String>
     <sys:String x:Key="Str_Card_ShownExplorer">Intéző</sys:String>
     <sys:String x:Key="Str_Card_ShownWhenIdle">Tétlenségkor</sys:String>
+    <sys:String x:Key="Str_Card_Edit">Kártya testreszabása</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">Alapértelmezés visszaállítása</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">Visszaállítás</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">Rejtett</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">Húzzon ide egy csempét az elrejtéséhez</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">Mindig látható</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}, {1}. hely, összesen {2}</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Új mappa (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Új mappa</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Adjon nevet a mappának.</sys:String>

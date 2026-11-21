@@ -427,6 +427,13 @@
     <sys:String x:Key="Str_Card_ShownFromTemplate">Ze šablony</sys:String>
     <sys:String x:Key="Str_Card_ShownExplorer">Průzkumník</sys:String>
     <sys:String x:Key="Str_Card_ShownWhenIdle">Při nečinnosti</sys:String>
+    <sys:String x:Key="Str_Card_Edit">Přizpůsobit tuto kartu</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">Obnovit výchozí</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">Obnovit</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">Skryté</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">Přetažením dlaždice sem ji skryjete</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">Vždy zobrazeno</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}, pozice {1} z {2}</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Nová složka (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Nová složka</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Zadejte název složky.</sys:String>

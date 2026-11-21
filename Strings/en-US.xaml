@@ -494,6 +494,13 @@
     <sys:String x:Key="Str_Card_ShownFromTemplate">From template</sys:String>
     <sys:String x:Key="Str_Card_ShownExplorer">Explorer</sys:String>
     <sys:String x:Key="Str_Card_ShownWhenIdle">When idle</sys:String>
+    <sys:String x:Key="Str_Card_Edit">Customize this card</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">Reset to default</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">Reset</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">Hidden</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">Drag a tile here to hide it</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">Always shown</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}, position {1} of {2}</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">New folder (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">New folder</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Type a name for the folder.</sys:String>

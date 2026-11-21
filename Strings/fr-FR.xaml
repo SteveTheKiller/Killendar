@@ -427,6 +427,13 @@
     <sys:String x:Key="Str_Card_ShownFromTemplate">Depuis un modèle</sys:String>
     <sys:String x:Key="Str_Card_ShownExplorer">Explorateur</sys:String>
     <sys:String x:Key="Str_Card_ShownWhenIdle">Si inactif</sys:String>
+    <sys:String x:Key="Str_Card_Edit">Personnaliser cette carte</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">Rétablir les valeurs par défaut</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">Réinitialiser</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">Masqués</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">Faites glisser une tuile ici pour la masquer</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">Toujours affiché</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}, position {1} sur {2}</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Nouveau dossier (Ctrl+Maj+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Nouveau dossier</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Saisissez un nom pour le dossier.</sys:String>

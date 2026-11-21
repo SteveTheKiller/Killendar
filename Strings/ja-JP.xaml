@@ -427,6 +427,13 @@
     <sys:String x:Key="Str_Card_ShownFromTemplate">テンプレートから</sys:String>
     <sys:String x:Key="Str_Card_ShownExplorer">エクスプローラー</sys:String>
     <sys:String x:Key="Str_Card_ShownWhenIdle">アイドル時</sys:String>
+    <sys:String x:Key="Str_Card_Edit">このカードをカスタマイズ</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">既定に戻す</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">リセット</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">非表示</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">非表示にするにはタイルをここにドラッグ</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">常に表示</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}、{2} 個中 {1} 番目</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">新しいフォルダー (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">新しいフォルダー</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">フォルダーの名前を入力してください。</sys:String>

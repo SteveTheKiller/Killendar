@@ -427,6 +427,13 @@
     <sys:String x:Key="Str_Card_ShownFromTemplate">從範本</sys:String>
     <sys:String x:Key="Str_Card_ShownExplorer">檔案總管</sys:String>
     <sys:String x:Key="Str_Card_ShownWhenIdle">閒置時</sys:String>
+    <sys:String x:Key="Str_Card_Edit">自訂此卡片</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">還原為預設</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">重設</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">已隱藏</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">將圖格拖曳到此處即可隱藏</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">一律顯示</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}，第 {1} 個，共 {2} 個</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">新增資料夾 (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">新增資料夾</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">請輸入資料夾名稱。</sys:String>

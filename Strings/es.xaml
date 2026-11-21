@@ -427,6 +427,13 @@
     <sys:String x:Key="Str_Card_ShownFromTemplate">Desde plantilla</sys:String>
     <sys:String x:Key="Str_Card_ShownExplorer">Explorador</sys:String>
     <sys:String x:Key="Str_Card_ShownWhenIdle">Al estar inactivo</sys:String>
+    <sys:String x:Key="Str_Card_Edit">Personalizar esta tarjeta</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">Restablecer valores predeterminados</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">Restablecer</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">Ocultos</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">Arrastra un mosaico aquí para ocultarlo</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">Siempre visible</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}, posición {1} de {2}</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Nueva carpeta (Ctrl+Mayús+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Nueva carpeta</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Escribe un nombre para la carpeta.</sys:String>

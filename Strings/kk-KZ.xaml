@@ -494,6 +494,13 @@
     <sys:String x:Key="Str_Card_ShownFromTemplate">Үлгіден</sys:String>
     <sys:String x:Key="Str_Card_ShownExplorer">Explorer</sys:String>
     <sys:String x:Key="Str_Card_ShownWhenIdle">Әрекетсіз кезде</sys:String>
+    <sys:String x:Key="Str_Card_Edit">Бұл картаны баптау</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">Әдепкіге қайтару</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">Қалпына келтіру</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">Жасырын</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">Жасыру үшін тақтаны осында сүйреңіз</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">Әрқашан көрсетіледі</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}, {2} ішінен {1}-орын</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Жаңа қалта (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Жаңа қалта</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Қалтаның атауын енгізіңіз.</sys:String>

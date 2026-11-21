@@ -290,14 +290,16 @@ namespace Killendar.Views
                     Enabled: !other && ev.SeriesId != null),
             };
             extendCard?.Invoke(menu, tiles);
-            menu.Items.Add(KillendarCards.Grid(menu, tiles));
+            // Customizable (kit CardEdit): Open always shows and Delete stays in the header. Every tile starts on
+            // the card, since even month's six make two full rows.
+            menu.Items.Add(KillendarCards.EditableGrid(menu, "Appointment", [Glyph(0xE8E5)], [], tiles));
             if (!other)
             {
                 // The open card is its own popup, so the window never sees these keys; the card
                 // runs the keys its tiles show on its own appointment.
                 menu.PreviewKeyDown += (_, e) =>
                 {
-                    if (AppointmentKeyAction(e.Key, Keyboard.Modifiers) is not { } action) return;
+                    if (KillendarCards.Editing(menu) || AppointmentKeyAction(e.Key, Keyboard.Modifiers) is not { } action) return;
                     e.Handled = true;
                     menu.IsOpen = false;
                     action(ev);

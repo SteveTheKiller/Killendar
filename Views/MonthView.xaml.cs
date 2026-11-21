@@ -635,9 +635,10 @@ namespace Killendar.Views
                 Services.LocaleManager.Loc("Str_Ctx_AddAppointment"), "N", () => SlotSelected?.Invoke(day.Date.AddHours(9))));
             tiles.Add(new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(shrunk ? 0xE70D : 0xE70E),
                 Services.LocaleManager.Loc(shrunk ? "Str_Ctx_Expand" : "Str_Ctx_Shrink"), "Ctrl+Shift+M",
-                () => ToggleAppointmentSize(shrinkKey)));
+                () => ToggleAppointmentSize(shrinkKey)) { Id = "shrink" });   // one name for both glyphs on a customized card
             menu.PreviewKeyDown += (_, e) =>
             {
+                if (Controls.KillendarCards.Editing(menu)) return;
                 // N is the Add tile's key, as it is on the day cell's card.
                 if (e.Key == Key.N && Keyboard.Modifiers == ModifierKeys.None)
                 {
