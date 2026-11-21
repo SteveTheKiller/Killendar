@@ -159,9 +159,9 @@ namespace Killendar.Controls
             return slot;
         }
 
-        /// <summary>Whether the card is in edit mode (or just left it): the kit keeps it open then, and the card's
-        /// own shortcuts stand aside so Enter, Space, Delete and Alt+arrows reach the tiles being moved.</summary>
-        public static bool Editing(ContextMenu card) => card.StaysOpen;
+        /// <summary>Whether the card is in edit mode: the card's own shortcuts stand aside so Enter, Space, Delete and
+        /// Alt+arrows reach the tiles being moved, and come back the moment Done ends editing.</summary>
+        public static bool Editing(ContextMenu card) => CardBuilder.IsEditing(card);
 
         /// <summary>A tile that opens a list beside itself. The rows are taken out of whatever held them.</summary>
         public static CardTile Flyout(string glyph, string caption, string? keys, IEnumerable<object> rows, bool enabled = true)
