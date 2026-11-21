@@ -8,6 +8,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into the family's tile cards with their shortcuts shown, adds New folder to the file dialog and updates the encrypted calendar engine.
 
+### Fixed
+
+- Theme and language menu labels line up with their radio buttons and check boxes again, instead of sitting a pixel high.
+- The theme and language menus keep 8px between their rows and the card edge on every side, and the language menu's divider has the same gap on each side.
+
 ### Changed
 
 - Right-click menus are now tile cards: appointments, empty days and hour slots, month chips, categories, the lock, panel detail, sidebar side, templates, Month mode, and the Killendars window's calendar and folder menus. Each action is a glyph tile with its shortcut on it, Delete sits in the card header, and an action that does not apply stays in place, dimmed.

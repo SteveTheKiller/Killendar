@@ -67,6 +67,7 @@ namespace Killendar.Services
         private static FileSystemWatcher? _watcher;
         private static System.Windows.Threading.DispatcherTimer? _reloadDebounce;
         private static bool _externalLoadedOnce;
+        private static ResourceDictionary? _lastExternal;
 
         /// <summary>Call once at startup, after ThemeManager.Initialize, to restore the saved locale,
         /// or on first run the one matching the Windows display language.</summary>
@@ -83,6 +84,17 @@ namespace Killendar.Services
             }
             ApplyInternal(_current);
         }
+
+        /// <summary>Setup and uninstall: apply the saved language, else the Windows display
+        /// language, without saving a choice. The first normal start saves it.</summary>
+        internal static void InitializeForSetup()
+        {
+            _current = SetupLocale(ThemeManager.GetSetting("Locale"), CultureInfo.CurrentUICulture);
+            ApplyInternal(_current);
+        }
+
+        internal static Locale SetupLocale(string? saved, CultureInfo culture)
+            => ParseSaved(saved) ?? LocaleForCulture(culture);
 
         /// <summary>
         /// The saved "Locale" setting, including names an app stored before the enum was unified:
@@ -232,9 +244,10 @@ namespace Killendar.Services
             if (ExternalFile is not null)
             {
                 if (TryApplyExternal()) { EnsureWatcher(); return; }
-                if (!_externalLoadedOnce)
-                    MessageBox.Show($"Could not load the translation file:\n{ExternalFile}\n\nCheck the path and the file's XML, then start {AppInfo.DisplayName} again.",
-                                    $"{AppInfo.DisplayName} --lang-file", MessageBoxButton.OK, MessageBoxImage.Warning);
+                // Unreadable for a moment (mid-save): the last good file stays applied, as it
+                // does on a live reload, and the watcher picks up the finished save.
+                if (_lastExternal is not null) { SetOverride(_lastExternal); EnsureWatcher(); return; }
+                if (!_externalLoadedOnce) ShowExternalFailure();
                 // Fall through to the normal locale so the app still comes up usable.
             }
 
@@ -283,6 +296,23 @@ namespace Killendar.Services
             return 2;
         }
 
+        /// <summary>The family dialog, not a raw MessageBox, for a --lang-file that will not load.
+        /// It can come up during startup before any app window exists, so it carries the installer
+        /// theme, and the app is kept from shutting down when this, its only window, closes.</summary>
+        private static void ShowExternalFailure()
+        {
+            var app = Application.Current;
+            var mode = app?.ShutdownMode ?? ShutdownMode.OnLastWindowClose;
+            if (app != null) app.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+            try
+            {
+                new Controls.ConfirmDialog("Could not load the translation file",
+                    $"{ExternalFile}\n\nCheck the path and the file's XML, then start {AppInfo.DisplayName} again.",
+                    "OK", installer: true, notice: true).ShowDialog();
+            }
+            finally { if (app != null) app.ShutdownMode = mode; }
+        }
+
         /// <summary>Loads <see cref="ExternalFile"/> into the override slot. False on any parse or
         /// IO failure; during live reload the last good version simply stays applied, since a
         /// text editor mid-save routinely produces momentarily unreadable or invalid XML.</summary>
@@ -308,6 +338,7 @@ namespace Killendar.Services
                         && (entry.Value is not string text || FitsFormat((string)english, text)))
                         rd[entry.Key] = entry.Value;
                 SetOverride(rd);
+                _lastExternal = rd;
                 _externalLoadedOnce = true;
                 return true;
             }
