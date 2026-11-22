@@ -49,7 +49,7 @@ namespace Killendar.Controls
 
         // Everything a painted brush depends on. The window size is not in it: the pinned piece never reads it, so a
         // pane whose own place is unchanged keeps its brush through a window resize.
-        private readonly record struct PaintKey(MotifPart Part, Color Accent, Color Base, Rect Pane, double Opacity, Drawing Piece);
+        private readonly record struct PaintKey(MotifPart Part, Color Accent, Color Base, Rect Pane, Size Local, double Opacity, Drawing Piece);
 
         /// <summary>
         /// Inherited: set on the second document pane in split view. Its <c>Window</c> parts (the card and its active
@@ -77,6 +77,44 @@ namespace Killendar.Controls
 
         public static string? GetMotifBrush(DependencyObject element) => (string?)element.GetValue(MotifBrushProperty);
         public static void SetMotifBrush(DependencyObject element, string? value) => element.SetValue(MotifBrushProperty, value);
+
+        /// <summary>
+        /// A working screen (a terminal, the text editor, a monitor tile, a tool's table): the element shows its stretch of
+        /// the sleeve at ScreenOpacity, fainter than a pane, because it is read line by line.
+        /// </summary>
+        public static readonly DependencyProperty ScreenProperty = DependencyProperty.RegisterAttached(
+            "Screen", typeof(bool), typeof(ThemeMotif), new PropertyMetadata(false, OnBaseBrushChanged));
+
+        public static bool GetScreen(DependencyObject element) => (bool)element.GetValue(ScreenProperty);
+        public static void SetScreen(DependencyObject element, bool value) => element.SetValue(ScreenProperty, value);
+
+        /// <summary>
+        /// A tile on a dashboard (a monitor tile and the graph well inside it): the darker face sits on the lighter page,
+        /// so its ink shows at CellOpacity, fainter again than a screen's. Takes precedence over Screen.
+        /// </summary>
+        public static readonly DependencyProperty CellProperty = DependencyProperty.RegisterAttached(
+            "Cell", typeof(bool), typeof(ThemeMotif), new PropertyMetadata(false, OnBaseBrushChanged));
+
+        public static bool GetCell(DependencyObject element) => (bool)element.GetValue(CellProperty);
+        public static void SetCell(DependencyObject element, bool value) => element.SetValue(CellProperty, value);
+
+        /// <summary>
+        /// The page a document is written on (the note): the element keeps its part's place and piece, but shows it at
+        /// TrashPolkaInk.PageOpacity. Takes precedence over the part's own opacity, Screen and Cell.
+        /// </summary>
+        public static readonly DependencyProperty PageProperty = DependencyProperty.RegisterAttached(
+            "Page", typeof(bool), typeof(ThemeMotif), new PropertyMetadata(false, OnBaseBrushChanged));
+
+        public static bool GetPage(DependencyObject element) => (bool)element.GetValue(PageProperty);
+        public static void SetPage(DependencyObject element, bool value) => element.SetValue(PageProperty, value);
+
+        /// <summary>The rendered view of a document, like Page but at TrashPolkaInk.PreviewOpacity, so the user can set
+        /// the two apart.</summary>
+        public static readonly DependencyProperty PreviewProperty = DependencyProperty.RegisterAttached(
+            "Preview", typeof(bool), typeof(ThemeMotif), new PropertyMetadata(false, OnBaseBrushChanged));
+
+        public static bool GetPreview(DependencyObject element) => (bool)element.GetValue(PreviewProperty);
+        public static void SetPreview(DependencyObject element, bool value) => element.SetValue(PreviewProperty, value);
 
         private static readonly Dictionary<MotifPart, (Color Accent, Size Size, Drawing Piece)> Pieces = [];
 
@@ -241,17 +279,28 @@ namespace Killendar.Controls
             HookRelease();
             element.Loaded -= OnLoaded;
             element.SizeChanged -= Refresh;
+            element.IsVisibleChanged -= OnVisibleChanged;
             element.Unloaded -= OnUnloaded;
             Detach(element);
             if ((MotifPart)e.NewValue == MotifPart.None) { Restore(element); return; }
             element.Loaded += OnLoaded;
             element.SizeChanged += Refresh;
+            element.IsVisibleChanged += OnVisibleChanged;
             element.Unloaded += OnUnloaded;
             if (element.IsLoaded)
             {
                 Attach(element);
                 Paint(element);
             }
+        }
+
+        // A repaint that lands while the element is collapsed has no size to paint and leaves the plain background. WPF
+        // raises no SizeChanged when the element comes back at the size it had before it was collapsed, so showing it
+        // again is the cue to paint, once layout has given it its size.
+        private static void OnVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (sender is not FrameworkElement element || e.NewValue is not true) return;
+            element.Dispatcher.BeginInvoke(() => Paint(element), System.Windows.Threading.DispatcherPriority.Loaded);
         }
 
         private static void OnLoaded(object sender, RoutedEventArgs e)
@@ -651,22 +700,29 @@ namespace Killendar.Controls
             Size window;
             Transform? unflip = null;
             // Popups float free of the window, so they draw from their own corner; everything else is pinned to it.
-            if (part is MotifPart.Popup)
+            // A pane surface inside a popup (a gray swatch in a flyout) has the window as its owner but is not under the
+            // window's root, so it has no place there and draws from its own corner too; pinning it threw.
+            var host = Window.GetWindow(element);
+            if (part is MotifPart.Popup || host is { Content: FrameworkElement outside } && !outside.IsAncestorOf(element))
             {
                 pane = new Rect(0, 0, element.ActualWidth, element.ActualHeight);
                 window = pane.Size;
             }
             else
             {
-                if (Window.GetWindow(element) is not { Content: FrameworkElement root } host) return;
+                if (host is not { Content: FrameworkElement root }) return;
                 (pane, unflip) = MotifPlacement.PlaceInWindow(element, root);
                 window = new Size(root.ActualWidth, root.ActualHeight);
             }
 
             double opacity = part switch
             {
+                _ when GetPreview(element) => TrashPolkaInk.PreviewOpacity,
+                _ when GetPage(element) => TrashPolkaInk.PageOpacity,
                 MotifPart.Chrome => TrashPolkaInk.BackgroundOpacity,
                 MotifPart.Popup => TrashPolkaInk.PopupOpacity,
+                _ when GetCell(element) => TrashPolkaInk.CellOpacity,
+                _ when GetScreen(element) => TrashPolkaInk.ScreenOpacity,
                 _ => TrashPolkaInk.PaneOpacity,
             };
             var size = InkSize(element);
@@ -711,9 +767,18 @@ namespace Killendar.Controls
                 piece = cached.Piece;
                 VectorPaints++;
             }
-            var stamp = new PaintKey(part, accent.Color, baseBrush.Color, pane, opacity, piece);
+            // The element's own size is in the stamp too: under a new app size an element that fills its window keeps the
+            // same place in root units but not in its own, and its old brush would stay at the old scale.
+            var stamp = new PaintKey(part, accent.Color, baseBrush.Color, pane, element.RenderSize, opacity, piece);
             if (element.GetValue(PaintedProperty) is PaintKey painted && painted == stamp) return;
-            var brush = TrashPolkaMotif.Compose(baseBrush.Color, piece, pane, window, scale: TrashPolkaInk.Scale, opacity: opacity);
+            // The brush is drawn in the element's own units, but its place in the window is in the root's. Under the app
+            // size (ScaleHost's LayoutTransform) one element unit covers several root units, so the place and the piece's
+            // scale are taken back into element units; read in root units, every element showed its own shifted stretch
+            // of the image and an active tab broke from its page at the join.
+            double units = element.ActualWidth > 0 ? pane.Width / element.ActualWidth : 1;
+            var local = Math.Abs(units - 1) < 1e-9 ? pane
+                : new Rect(pane.X / units, pane.Y / units, element.ActualWidth, element.ActualHeight);
+            var brush = TrashPolkaMotif.Compose(baseBrush.Color, piece, local, window, scale: TrashPolkaInk.Scale / units, opacity: opacity);
             if (unflip is not null)
             {
                 if (brush.IsFrozen) brush = brush.Clone();
