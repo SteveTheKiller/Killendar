@@ -23,7 +23,8 @@ namespace Killendar.Shell
             InitializeComponent();
             Controls.SidebarEdgeFade.Attach(EditorScroll);
             Controls.SidebarEdgeFade.Attach(AgendaScroll);
-            _tray = KillerFamily.Shell.CloseToTray.Attach(this, Services.AppInfo.DisplayName, Loc, () => AboutController.CloseToTrayEnabled);
+            _tray = KillerFamily.Shell.CloseToTray.Attach(this, Services.AppInfo.DisplayName, Loc, () => AboutController.CloseToTrayEnabled,
+                brand: () => KillerFamily.Shell.CloseToTray.Brand(new Controls.AppIcon { Source = WordmarkTitleIcon.Source }, "The ", "Killendar"));
             new KillerFamily.Accessibility.OverlayFocus(this).Track(ShortcutsOverlay, AboutOverlay);
             var titleFrames = System.Windows.Media.Imaging.BitmapDecoder.Create(
                 new System.Uri("pack://application:,,,/Resources/kd-icon.ico"),

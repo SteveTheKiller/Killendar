@@ -15,8 +15,11 @@ Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into th
 - Confirm dialogs size to what they say, so a short prompt is narrower. The heading sits a few pixels higher, with more room above the checkboxes, and on 98SE the dialog is spaced like a Win98 message box.
 - On 98SE the theme and language menus pack their rows like Win98 menus, tab titles sit centered, and the window frame is the 4px Win98 sizing frame.
 - Menus, cards and drop-down lists opened inside a pane keep all four corners rounded.
+- A sidebar menu too tall for the window fits inside it and scrolls, instead of running past the window's foot.
 
 ### Changed
+
+- The tray icon's card shows The Killendar logo over one row of tiles, Open and then Exit.
 
 - Right-click menus are now tile cards: appointments, empty days and hour slots, month chips, categories, the lock, panel detail, sidebar side, templates, Month mode, and the Killendars window's calendar and folder menus. Each action is a glyph tile with its shortcut on it, Delete sits in the card header, and an action that does not apply stays in place, dimmed.
 - Lists inside a card, such as the idle lock times, templates and backups, open from a tile beside it.
