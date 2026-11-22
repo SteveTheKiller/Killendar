@@ -12,6 +12,8 @@ Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into th
 
 - Theme and language menu labels line up with their radio buttons and check boxes again, instead of sitting a pixel high.
 - The theme and language menus keep 8px between their rows and the card edge on every side, and the language menu's divider has the same gap on each side.
+- Confirm dialogs size to what they say, so a short prompt is narrower. The heading sits a few pixels higher, with more room above the checkboxes, and on 98SE the dialog is spaced like a Win98 message box.
+- On 98SE tab titles sit centered, and the window frame is the 4px Win98 sizing frame.
 
 ### Changed
 
