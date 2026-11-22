@@ -717,6 +717,8 @@
     <sys:String x:Key="Str_Color_SatValue">彩度と明るさ</sys:String>
     <sys:String x:Key="Str_Color_Hue">色相</sys:String>
     <sys:String x:Key="Str_Scroll_Up">上へスクロール</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">前の月</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">次の月</sys:String>
     <sys:String x:Key="Str_Scroll_Down">下へスクロール</sys:String>
     <sys:String x:Key="Str_Scroll_Left">左へスクロール</sys:String>
     <sys:String x:Key="Str_Scroll_Right">右へスクロール</sys:String>

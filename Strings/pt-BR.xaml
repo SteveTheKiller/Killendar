@@ -743,6 +743,8 @@
     <sys:String x:Key="Str_Color_SatValue">Saturação e brilho</sys:String>
     <sys:String x:Key="Str_Color_Hue">Matiz</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Rolar para cima</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Mês anterior</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Próximo mês</sys:String>
     <sys:String x:Key="Str_Scroll_Down">Rolar para baixo</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Rolar para a esquerda</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Rolar para a direita</sys:String>

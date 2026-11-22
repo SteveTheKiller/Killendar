@@ -717,6 +717,8 @@
     <sys:String x:Key="Str_Color_SatValue">Saturation et luminosité</sys:String>
     <sys:String x:Key="Str_Color_Hue">Teinte</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Défiler vers le haut</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Mois précédent</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Mois suivant</sys:String>
     <sys:String x:Key="Str_Scroll_Down">Défiler vers le bas</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Défiler vers la gauche</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Défiler vers la droite</sys:String>

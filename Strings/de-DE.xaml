@@ -717,6 +717,8 @@
     <sys:String x:Key="Str_Color_SatValue">Sättigung und Helligkeit</sys:String>
     <sys:String x:Key="Str_Color_Hue">Farbton</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Nach oben scrollen</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Vorheriger Monat</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Nächster Monat</sys:String>
     <sys:String x:Key="Str_Scroll_Down">Nach unten scrollen</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Nach links scrollen</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Nach rechts scrollen</sys:String>

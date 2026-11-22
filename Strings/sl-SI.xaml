@@ -666,6 +666,8 @@ Killendar se bo ponovno zagnal z namestitvenega mesta.</sys:String>
     <sys:String x:Key="Str_Color_SatValue">Nasičenost in svetlost</sys:String>
     <sys:String x:Key="Str_Color_Hue">Odtenek</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Pomakni navzgor</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Prejšnji mesec</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Naslednji mesec</sys:String>
     <sys:String x:Key="Str_Scroll_Down">Pomakni navzdol</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Pomakni levo</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Pomakni desno</sys:String>

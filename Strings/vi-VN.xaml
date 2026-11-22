@@ -711,6 +711,8 @@ Killendar sẽ khởi động lại từ vị trí đã cài đặt.</sys:String
     <sys:String x:Key="Str_Color_SatValue">Độ bão hòa và độ sáng</sys:String>
     <sys:String x:Key="Str_Color_Hue">Sắc độ</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Cuộn lên</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Tháng trước</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Tháng sau</sys:String>
     <sys:String x:Key="Str_Scroll_Down">Cuộn xuống</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Cuộn sang trái</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Cuộn sang phải</sys:String>
