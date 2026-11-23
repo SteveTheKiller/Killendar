@@ -33,6 +33,7 @@ Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into th
 - Trash Polka, a new theme under 98SE: black with a tattoo-style ink background in your accent color, from eight accents with Blood red as the default. Under a Windows high contrast theme the ink steps aside for the system colors.
 - New folder in the file dialog, with a check that the name is one Windows accepts.
 - The appointment card is customizable: its pencil moves tiles between the card and a Hidden drawer, by drag or with Alt+arrow keys, and Reset returns the starting layout.
+- Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.
 
 ## [1.5.0] - 2026-11-16
 
