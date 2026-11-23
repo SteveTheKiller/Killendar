@@ -33,7 +33,7 @@ var I18N = {
       b3a: "Month, week, day and agenda, sharing one prev / next / today.",
       b3b: "Overlapping appointments lay out side by side, never hidden.",
       b3c: "<b>Color categories</b> you define, painting every view.",
-      b3d: "Fourteen themes, twenty languages, single-key shortcuts.",
+      b3d: "Fourteen themes, twenty-two languages, single-key shortcuts.",
       dl: "Download", dlwin: "Download for Windows", gh: "Source on GitHub",
       navTech: "Technical", navAbout: "About",
       note: "Install or run portable. Free, open source, GPLv3.<br>No account, no subscription, no sync service.<br>No telemetry is sent and no ads... ever.",
@@ -48,7 +48,7 @@ var I18N = {
       f4p: "SQLCipher at rest: AES-256, per-page HMAC-SHA512, its own key derivation. Opt-in, so with no\npassword the file stays plain SQLite.",
       f5h: "iCalendar in and out",
       f5p: "Import and export written against RFC 5545 by Killendar's own parser. Categories travel\nwith an appointment through both.<code>.ics</code> import / export",
-      f6h: "Fourteen themes, twenty languages",
+      f6h: "Fourteen themes, twenty-two languages",
       f6p: "Every theme switchable while it runs. Dark, Light, Black, 98SE and Trash Polka each take eight accent hues, so there are 49 looks in all. Single-key\nshortcuts that stand down while you are typing in a field.",
       f7h: "Portable or installed",
       f7p: "Run it off a USB stick, or let it install itself per-user or for everyone on the machine.\nKeep the calendar beside the executable for a self-contained copy. A silent install path exists for winget, Chocolatey and RMM.",
@@ -66,7 +66,7 @@ var I18N = {
       app_h: "The app",
       app_p1: "<b>Killendar</b> is a native Windows calendar that ships as a single self-contained executable. Install it or run it portable. There is no service to register, no account, and no subscription. Hand someone the .exe and they have a calendar.",
       app_p2: "Your appointments live in one <b>.kcal</b> file in your own profile. It is an ordinary SQLite database, so it is yours to read, back up, move, or open with any SQLite tool. Set a password and the whole file is encrypted at rest with SQLCipher; leave it off and it stays plain SQLite. Either way nothing leaves the machine, because there is nowhere for it to go.",
-      app_p3: "It does month, week, day and agenda views, color categories you define yourself, and iCalendar import and export so whatever you put in can come back out. Fourteen themes, twenty languages, and a keyboard shortcut for everything, because a tool you have to go looking for with the mouse costs you the time it was meant to save.",
+      app_p3: "It does month, week, day and agenda views, color categories you define yourself, and iCalendar import and export so whatever you put in can come back out. Fourteen themes, twenty-two languages, and a keyboard shortcut for everything, because a tool you have to go looking for with the mouse costs you the time it was meant to save.",
       app_p4: "Much of what it does next will be driven by what people ask for. The <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> page is open to anyone, and suggestions genuinely shape where it goes. Killendar is free software under the <b>GPL-3.0</b> license, and the <a href=\"technical.html\">Technical</a> page has the deep details.",
       contact_h: "Contact &amp; links",
       contact_p: "Find me, file a bug, or just say hi:",
@@ -3496,94 +3496,94 @@ I18N.pt = {
 
 /* Language count update: twenty locales. */
 if (I18N["vi"]) Object.assign(I18N["vi"], {
- "app_p3": "Ứng dụng có các chế độ xem theo tháng, tuần, ngày và lịch trình, các danh mục màu do bạn tự xác định, cùng tính năng nhập và xuất iCalendar để mọi dữ liệu bạn đưa vào đều có thể được lấy ra. Mười bốn giao diện, hai mươi ngôn ngữ và phím tắt cho mọi thao tác, bởi một công cụ khiến bạn phải dùng chuột để tìm kiếm sẽ làm mất chính khoảng thời gian mà nó được tạo ra để tiết kiệm.",
- "b3d": "Mười bốn giao diện, hai mươi ngôn ngữ và các phím tắt một phím.",
- "f6h": "Mười bốn giao diện, hai mươi ngôn ngữ"
+ "app_p3": "Ứng dụng có các chế độ xem theo tháng, tuần, ngày và lịch trình, các danh mục màu do bạn tự xác định, cùng tính năng nhập và xuất iCalendar để mọi dữ liệu bạn đưa vào đều có thể được lấy ra. Mười bốn giao diện, hai mươi hai ngôn ngữ và phím tắt cho mọi thao tác, bởi một công cụ khiến bạn phải dùng chuột để tìm kiếm sẽ làm mất chính khoảng thời gian mà nó được tạo ra để tiết kiệm.",
+ "b3d": "Mười bốn giao diện, hai mươi hai ngôn ngữ và các phím tắt một phím.",
+ "f6h": "Mười bốn giao diện, hai mươi hai ngôn ngữ"
 });
 if (I18N["hu"]) Object.assign(I18N["hu"], {
- "app_p3": "Havi, heti, napi és napirend nézetet ad, saját maga által meghatározott színkategóriákat, valamint iCalendar importálást és exportálást, hogy amit betesz, ki is jöhessen. Tizennégy téma, 20 nyelv, és billentyűparancs mindenre, mert az az eszköz, amelyet egérrel kell megkeresni, pontosan azt az időt veszi el, amelyet meg kellett volna spórolnia.",
- "b3d": "Tizennégy téma, 20 nyelv, egygombos gyorsbillentyűk.",
- "f6h": "Tizennégy téma, 20 nyelv"
+ "app_p3": "Havi, heti, napi és napirend nézetet ad, saját maga által meghatározott színkategóriákat, valamint iCalendar importálást és exportálást, hogy amit betesz, ki is jöhessen. Tizennégy téma, 22 nyelv, és billentyűparancs mindenre, mert az az eszköz, amelyet egérrel kell megkeresni, pontosan azt az időt veszi el, amelyet meg kellett volna spórolnia.",
+ "b3d": "Tizennégy téma, 22 nyelv, egygombos gyorsbillentyűk.",
+ "f6h": "Tizennégy téma, 22 nyelv"
 });
 if (I18N["es"]) Object.assign(I18N["es"], {
- "app_p3": "Tiene vistas de mes, semana, día y agenda, categorías de color que defines tú mismo, e importación y exportación de iCalendar para que todo lo que metas pueda volver a salir. Catorce temas, 20 idiomas y un atajo de teclado para todo, porque una herramienta que tienes que ir a buscar con el ratón te cuesta el tiempo que venía a ahorrarte.",
- "b3d": "Catorce temas, 20 idiomas, atajos de una sola tecla.",
- "f6h": "Catorce temas, 20 idiomas"
+ "app_p3": "Tiene vistas de mes, semana, día y agenda, categorías de color que defines tú mismo, e importación y exportación de iCalendar para que todo lo que metas pueda volver a salir. Catorce temas, 22 idiomas y un atajo de teclado para todo, porque una herramienta que tienes que ir a buscar con el ratón te cuesta el tiempo que venía a ahorrarte.",
+ "b3d": "Catorce temas, 22 idiomas, atajos de una sola tecla.",
+ "f6h": "Catorce temas, 22 idiomas"
 });
 if (I18N["fr"]) Object.assign(I18N["fr"], {
- "app_p3": "Il propose les vues mois, semaine, jour et agenda, des catégories de couleur que vous définissez vous-même, et l'import et l'export iCalendar pour que tout ce que vous y mettez puisse en ressortir. Quatorze thèmes, 20 langues et un raccourci clavier pour tout, parce qu'un outil qu'il faut aller chercher à la souris vous coûte le temps qu'il devait vous faire gagner.",
- "b3d": "Quatorze thèmes, 20 langues, raccourcis à une seule touche.",
- "f6h": "Quatorze thèmes, 20 langues"
+ "app_p3": "Il propose les vues mois, semaine, jour et agenda, des catégories de couleur que vous définissez vous-même, et l'import et l'export iCalendar pour que tout ce que vous y mettez puisse en ressortir. Quatorze thèmes, 22 langues et un raccourci clavier pour tout, parce qu'un outil qu'il faut aller chercher à la souris vous coûte le temps qu'il devait vous faire gagner.",
+ "b3d": "Quatorze thèmes, 22 langues, raccourcis à une seule touche.",
+ "f6h": "Quatorze thèmes, 22 langues"
 });
 if (I18N["de"]) Object.assign(I18N["de"], {
- "app_p3": "Er kann Monats-, Wochen-, Tages- und Agenda-Ansicht, selbst angelegte Farbkategorien sowie iCalendar-Import und -Export, damit alles, was Sie hineingeben, auch wieder herauskommt. Vierzehn Designs, 20 Sprachen und ein Tastenkürzel für alles, denn ein Werkzeug, das Sie mit der Maus erst suchen müssen, kostet Sie genau die Zeit, die es sparen sollte.",
- "b3d": "Vierzehn Designs, 20 Sprachen, Einzeltasten-Kürzel.",
- "f6h": "Vierzehn Designs, 20 Sprachen"
+ "app_p3": "Er kann Monats-, Wochen-, Tages- und Agenda-Ansicht, selbst angelegte Farbkategorien sowie iCalendar-Import und -Export, damit alles, was Sie hineingeben, auch wieder herauskommt. Vierzehn Designs, 22 Sprachen und ein Tastenkürzel für alles, denn ein Werkzeug, das Sie mit der Maus erst suchen müssen, kostet Sie genau die Zeit, die es sparen sollte.",
+ "b3d": "Vierzehn Designs, 22 Sprachen, Einzeltasten-Kürzel.",
+ "f6h": "Vierzehn Designs, 22 Sprachen"
 });
 if (I18N["cs"]) Object.assign(I18N["cs"], {
- "app_p3": "Umí zobrazení měsíce, týdne, dne a agendy, barevné kategorie, které si definujete sami, a import i export iCalendaru, aby všechno, co do něj vložíte, mohlo zase ven. Čtrnáct motivů, 20 jazyků a klávesová zkratka na všechno, protože nástroj, který musíte hledat myší, vás stojí přesně ten čas, který měl ušetřit.",
- "b3d": "Čtrnáct motivů, 20 jazyků, jednoklávesové zkratky.",
- "f6h": "Čtrnáct motivů, 20 jazyků"
+ "app_p3": "Umí zobrazení měsíce, týdne, dne a agendy, barevné kategorie, které si definujete sami, a import i export iCalendaru, aby všechno, co do něj vložíte, mohlo zase ven. Čtrnáct motivů, 22 jazyků a klávesová zkratka na všechno, protože nástroj, který musíte hledat myší, vás stojí přesně ten čas, který měl ušetřit.",
+ "b3d": "Čtrnáct motivů, 22 jazyků, jednoklávesové zkratky.",
+ "f6h": "Čtrnáct motivů, 22 jazyků"
 });
 if (I18N["tr"]) Object.assign(I18N["tr"], {
- "app_p3": "Ay, hafta, gün ve ajanda görünümleri, kendi tanımladığınız renk kategorileri ve koyduğunuz her şeyin geri çıkabilmesi için iCalendar içe ve dışa aktarma sunar. On dört tema, 20 dil ve her şey için bir klavye kısayolu; çünkü fareyle aramanız gereken bir araç, size kazandırması gereken zamana mal olur.",
- "b3d": "On dört tema, 20 dil, tek tuşlu kısayollar.",
- "f6h": "On dört tema, 20 dil"
+ "app_p3": "Ay, hafta, gün ve ajanda görünümleri, kendi tanımladığınız renk kategorileri ve koyduğunuz her şeyin geri çıkabilmesi için iCalendar içe ve dışa aktarma sunar. On dört tema, 22 dil ve her şey için bir klavye kısayolu; çünkü fareyle aramanız gereken bir araç, size kazandırması gereken zamana mal olur.",
+ "b3d": "On dört tema, 22 dil, tek tuşlu kısayollar.",
+ "f6h": "On dört tema, 22 dil"
 });
 if (I18N["ja"]) Object.assign(I18N["ja"], {
- "app_p3": "月・週・日・予定一覧の表示、自分で決めるカラーカテゴリ、そして入れたものがそのまま取り出せる iCalendar の読み込みと書き出しを備えています。テーマ十四種、20 か国語、そしてすべての操作にキーボードショートカット。マウスで探しに行かなければならない道具は、節約するはずだった時間をかえって奪ってしまうからです。",
- "b3d": "テーマ十四種、20 か国語、ワンキーのショートカット。",
- "f6h": "テーマ十四種、20 か国語"
+ "app_p3": "月・週・日・予定一覧の表示、自分で決めるカラーカテゴリ、そして入れたものがそのまま取り出せる iCalendar の読み込みと書き出しを備えています。テーマ十四種、22 か国語、そしてすべての操作にキーボードショートカット。マウスで探しに行かなければならない道具は、節約するはずだった時間をかえって奪ってしまうからです。",
+ "b3d": "テーマ十四種、22 か国語、ワンキーのショートカット。",
+ "f6h": "テーマ十四種、22 か国語"
 });
 if (I18N["pl"]) Object.assign(I18N["pl"], {
- "app_p3": "Ma widoki miesiąca, tygodnia, dnia i agendy, kolorowe kategorie definiowane przez ciebie oraz import i eksport iCalendar, żeby to, co włożysz, mogło wyjść z powrotem. Czternaście motywów, 20 języków i skrót klawiaturowy do wszystkiego, bo narzędzie, którego trzeba szukać myszą, kosztuje cię dokładnie ten czas, który miało oszczędzić.",
- "b3d": "Czternaście motywów, 20 języków, skróty jednym klawiszem.",
- "f6h": "Czternaście motywów, 20 języków"
+ "app_p3": "Ma widoki miesiąca, tygodnia, dnia i agendy, kolorowe kategorie definiowane przez ciebie oraz import i eksport iCalendar, żeby to, co włożysz, mogło wyjść z powrotem. Czternaście motywów, 22 języki i skrót klawiaturowy do wszystkiego, bo narzędzie, którego trzeba szukać myszą, kosztuje cię dokładnie ten czas, który miało oszczędzić.",
+ "b3d": "Czternaście motywów, 22 języki, skróty jednym klawiszem.",
+ "f6h": "Czternaście motywów, 22 języki"
 });
 if (I18N["bn"]) Object.assign(I18N["bn"], {
- "app_p3": "এতে আছে মাস, সপ্তাহ, দিন ও সূচি ভিউ, নিজের সংজ্ঞা দেওয়া রঙের বিভাগ, আর iCalendar ইমপোর্ট ও এক্সপোর্ট - যা ঢোকান, তা আবার বেরিয়েও আসতে পারে। চোদ্দটি থিম, ২০টি ভাষা, আর সবকিছুর জন্য কীবোর্ড শর্টকাট; কারণ যে টুল মাউস দিয়ে খুঁজে বের করতে হয়, সেটি যে সময় বাঁচানোর কথা ছিল সেই সময়ই কেড়ে নেয়।",
- "b3d": "চোদ্দটি থিম, ২০টি ভাষা, এক-কী শর্টকাট।",
- "f6h": "চোদ্দটি থিম, ২০টি ভাষা"
+ "app_p3": "এতে আছে মাস, সপ্তাহ, দিন ও সূচি ভিউ, নিজের সংজ্ঞা দেওয়া রঙের বিভাগ, আর iCalendar ইমপোর্ট ও এক্সপোর্ট - যা ঢোকান, তা আবার বেরিয়েও আসতে পারে। চোদ্দটি থিম, ২২টি ভাষা, আর সবকিছুর জন্য কীবোর্ড শর্টকাট; কারণ যে টুল মাউস দিয়ে খুঁজে বের করতে হয়, সেটি যে সময় বাঁচানোর কথা ছিল সেই সময়ই কেড়ে নেয়।",
+ "b3d": "চোদ্দটি থিম, ২২টি ভাষা, এক-কী শর্টকাট।",
+ "f6h": "চোদ্দটি থিম, ২২টি ভাষা"
 });
 if (I18N["zh-CN"]) Object.assign(I18N["zh-CN"], {
- "app_p3": "它有月、周、日和日程视图，有你自己定义的颜色类别，还有 iCalendar 导入导出，放进去的东西都能再拿出来。十四套主题、20 种语言，每件事都有键盘快捷键 - 因为一个还得用鼠标去找的工具，会把它本该替你省下的时间又花掉。",
- "b3d": "十四套主题、20 种语言、单键快捷键。",
- "f6h": "十四套主题，20 种语言"
+ "app_p3": "它有月、周、日和日程视图，有你自己定义的颜色类别，还有 iCalendar 导入导出，放进去的东西都能再拿出来。十四套主题、22 种语言，每件事都有键盘快捷键 - 因为一个还得用鼠标去找的工具，会把它本该替你省下的时间又花掉。",
+ "b3d": "十四套主题、22 种语言、单键快捷键。",
+ "f6h": "十四套主题，22 种语言"
 });
 if (I18N["zh-TW"]) Object.assign(I18N["zh-TW"], {
- "app_p3": "它有月、週、日和行程檢視，有你自己定義的顏色類別，還有 iCalendar 匯入匯出，放進去的東西都能再拿出來。十四套主題、20 種語言，每件事都有鍵盤快速鍵 - 因為一個還得用滑鼠去找的工具，會把它本該替你省下的時間又花掉。",
- "b3d": "十四套佈景主題、20 種語言、單鍵快速鍵。",
- "f6h": "十四套主題，20 種語言"
+ "app_p3": "它有月、週、日和行程檢視，有你自己定義的顏色類別，還有 iCalendar 匯入匯出，放進去的東西都能再拿出來。十四套主題、22 種語言，每件事都有鍵盤快速鍵 - 因為一個還得用滑鼠去找的工具，會把它本該替你省下的時間又花掉。",
+ "b3d": "十四套佈景主題、22 種語言、單鍵快速鍵。",
+ "f6h": "十四套主題，22 種語言"
 });
 if (I18N["it"]) Object.assign(I18N["it"], {
- "app_p3": "Offre le viste mese, settimana, giorno e agenda, categorie di colore che definisci tu stesso, e importazione ed esportazione iCalendar così quello che metti dentro può tornare fuori. Quattordici temi, 20 lingue e una scorciatoia da tastiera per tutto, perché uno strumento che devi andare a cercare con il mouse ti costa il tempo che doveva farti risparmiare.",
- "b3d": "Quattordici temi, 20 lingue, scorciatoie a tasto singolo.",
- "f6h": "Quattordici temi, 20 lingue"
+ "app_p3": "Offre le viste mese, settimana, giorno e agenda, categorie di colore che definisci tu stesso, e importazione ed esportazione iCalendar così quello che metti dentro può tornare fuori. Quattordici temi, 22 lingue e una scorciatoia da tastiera per tutto, perché uno strumento che devi andare a cercare con il mouse ti costa il tempo che doveva farti risparmiare.",
+ "b3d": "Quattordici temi, 22 lingue, scorciatoie a tasto singolo.",
+ "f6h": "Quattordici temi, 22 lingue"
 });
 if (I18N["ru"]) Object.assign(I18N["ru"], {
- "app_p3": "Он умеет виды месяца, недели, дня и расписания, цветовые категории, которые вы задаёте сами, и импорт и экспорт iCalendar, чтобы всё, что вы в него положили, могло выйти обратно. Четырнадцать тем, 20 языков и сочетание клавиш для всего, потому что инструмент, который приходится искать мышью, отнимает то самое время, которое должен был сэкономить.",
- "b3d": "Четырнадцать тем, 20 языков, сочетания из одной клавиши.",
- "f6h": "Четырнадцать тем, 20 языков"
+ "app_p3": "Он умеет виды месяца, недели, дня и расписания, цветовые категории, которые вы задаёте сами, и импорт и экспорт iCalendar, чтобы всё, что вы в него положили, могло выйти обратно. Четырнадцать тем, 22 языка и сочетание клавиш для всего, потому что инструмент, который приходится искать мышью, отнимает то самое время, которое должен был сэкономить.",
+ "b3d": "Четырнадцать тем, 22 языка, сочетания из одной клавиши.",
+ "f6h": "Четырнадцать тем, 22 языка"
 });
 if (I18N["kk"]) Object.assign(I18N["kk"], {
- "app_p3": "Ол ай, апта, күн және күн тәртібі көріністерін, өзіңіз белгілейтін түсті санаттарды және iCalendar импорты мен экспортын жасайды, сондықтан ішіне салғаныңыз қайтып шыға алады. Он төрт тақырып, 20 тіл және бәріне пернелік тіркесім, өйткені тінтуірмен іздеуге тура келетін құрал үнемдеуге тиіс уақытыңызды алып кетеді.",
- "b3d": "Он төрт тақырып, 20 тіл, жалғыз пернелік тіркесімдер.",
- "f6h": "Он төрт тақырып, 20 тіл"
+ "app_p3": "Ол ай, апта, күн және күн тәртібі көріністерін, өзіңіз белгілейтін түсті санаттарды және iCalendar импорты мен экспортын жасайды, сондықтан ішіне салғаныңыз қайтып шыға алады. Он төрт тақырып, 22 тіл және бәріне пернелік тіркесім, өйткені тінтуірмен іздеуге тура келетін құрал үнемдеуге тиіс уақытыңызды алып кетеді.",
+ "b3d": "Он төрт тақырып, 22 тіл, жалғыз пернелік тіркесімдер.",
+ "f6h": "Он төрт тақырып, 22 тіл"
 });
 if (I18N["uk"]) Object.assign(I18N["uk"], {
- "app_p3": "Він уміє подання місяця, тижня, дня та розкладу, кольорові категорії, які ви задаєте самі, й імпорт та експорт iCalendar, щоб усе, що ви в нього поклали, могло вийти назад. Чотирнадцять тем, 20 мов і комбінація клавіш для всього, бо інструмент, який доводиться шукати мишею, забирає той самий час, який мав заощадити.",
- "b3d": "Чотирнадцять тем, 20 мов, комбінації з однієї клавіші.",
- "f6h": "Чотирнадцять тем, 20 мов"
+ "app_p3": "Він уміє подання місяця, тижня, дня та розкладу, кольорові категорії, які ви задаєте самі, й імпорт та експорт iCalendar, щоб усе, що ви в нього поклали, могло вийти назад. Чотирнадцять тем, 22 мови і комбінація клавіш для всього, бо інструмент, який доводиться шукати мишею, забирає той самий час, який мав заощадити.",
+ "b3d": "Чотирнадцять тем, 22 мови, комбінації з однієї клавіші.",
+ "f6h": "Чотирнадцять тем, 22 мови"
 });
 if (I18N["nb"]) Object.assign(I18N["nb"], {
- "app_p3": "Den har måneds-, uke-, dags- og agendavisning, fargekategorier du definerer selv, og iCalendar-import og -eksport slik at alt du legger inn også kan komme ut igjen. Fjorten temaer, 20 språk og en hurtigtast for alt, for et verktøy du må lete etter med musen koster deg akkurat den tiden det skulle spare.",
- "b3d": "Fjorten temaer, 20 språk, snarveier med én tast.",
- "f6h": "Fjorten temaer, 20 språk"
+ "app_p3": "Den har måneds-, uke-, dags- og agendavisning, fargekategorier du definerer selv, og iCalendar-import og -eksport slik at alt du legger inn også kan komme ut igjen. Fjorten temaer, 22 språk og en hurtigtast for alt, for et verktøy du må lete etter med musen koster deg akkurat den tiden det skulle spare.",
+ "b3d": "Fjorten temaer, 22 språk, snarveier med én tast.",
+ "f6h": "Fjorten temaer, 22 språk"
 });
 if (I18N["pt"]) Object.assign(I18N["pt"], {
- "app_p3": "Ele tem visualizações de mês, semana, dia e agenda, categorias de cor que você mesmo define e importação e exportação de iCalendar para que tudo o que você colocar possa sair de volta. Catorze temas, 20 idiomas e um atalho de teclado para tudo, porque uma ferramenta que você precisa procurar com o mouse custa exatamente o tempo que deveria economizar.",
- "b3d": "Catorze temas, 20 idiomas, atalhos de uma tecla só.",
- "f6h": "Catorze temas, 20 idiomas"
+ "app_p3": "Ele tem visualizações de mês, semana, dia e agenda, categorias de cor que você mesmo define e importação e exportação de iCalendar para que tudo o que você colocar possa sair de volta. Catorze temas, 22 idiomas e um atalho de teclado para tudo, porque uma ferramenta que você precisa procurar com o mouse custa exatamente o tempo que deveria economizar.",
+ "b3d": "Catorze temas, 22 idiomas, atalhos de uma tecla só.",
+ "f6h": "Catorze temas, 22 idiomas"
 });
 
 // Current release site facts.
@@ -5512,7 +5512,7 @@ I18N.sl = {
   "b3a": "Mesec, teden, dan in dnevni red s skupnimi gumbi za prejšnje obdobje, naslednje obdobje in danes.",
   "b3b": "Prekrivajoči se dogodki so prikazani drug ob drugem in nikoli skriti.",
   "b3c": "Lastne <b>barvne kategorije</b> obarvajo dogodke v vseh pogledih.",
-  "b3d": "Štirinajst tem, dvajset jezikov in bližnjice z eno tipko.",
+  "b3d": "Štirinajst tem, dvaindvajset jezikov in bližnjice z eno tipko.",
   "dlwin": "Prenesi za Windows",
   "note": "Namesti ali zaženi v prenosnem načinu. Brezplačno, odprtokodno, GPLv3.<br/>Brez računa, naročnine in storitve za sinhronizacijo.<br/>Brez pošiljanja telemetrije in brez oglasov. Za vedno.",
   "f1h": "Mesec, teden, dan, dnevni red",
@@ -5525,7 +5525,7 @@ I18N.sl = {
   "f4p": "SQLCipher šifrira shranjene podatke z AES-256, HMAC-SHA512 za vsako stran in lastno izpeljavo ključa.\nŠifriranje je izbirno; brez gesla datoteka ostane navadna zbirka SQLite.",
   "f5h": "Uvoz in izvoz iCalendar",
   "f5p": "Uvoz in izvoz sta napisana neposredno po RFC 5545 z Killendarjevim lastnim razčlenjevalnikom. Kategorije se\nv obeh smereh prenašajo skupaj z dogodkom. Uvoz in izvoz <code>.ics</code>",
-  "f6h": "Štirinajst tem, dvajset jezikov",
+  "f6h": "Štirinajst tem, dvaindvajset jezikov",
   "f6p": "Vse teme lahko zamenjaš med delovanjem. Temna, Svetla, Črna, 98SE in Trash Polka ponujajo po osem poudarjenih barv, skupaj torej 49 videzov. Bližnjice z eno tipko\nmed vnosom besedila ne delujejo. V meniju tem lahko vklopiš ali izklopiš filmsko zrno.",
   "f7h": "Prenosen ali nameščen",
   "f7p": "Zaženi ga s ključka USB ali ga namesti za svoj račun oziroma vse uporabnike računalnika.\nKoledar lahko hraniš ob izvršljivi datoteki za samostojno prenosno kopijo. Podprta je tiha namestitev za winget, Chocolatey in RMM.",
@@ -5540,7 +5540,7 @@ I18N.sl = {
   "app_h": "Program",
   "app_p1": "<b>Killendar</b> je koledar za Windows, ki je na voljo kot ena samostojna izvršljiva datoteka. Namesti ga ali zaženi v prenosnem načinu. Brez registracije storitve, računa in naročnine. Nekomu predaš datoteko .exe in že ima koledar.",
   "app_p2": "Nešifrirane datoteke .kcal lahko odpreš z orodji SQLite. Šifrirane datoteke zahtevajo SQLCipher in geslo. Program podatke obdeluje lokalno, brez telemetrije in samodejnega nalaganja. Preverjanje posodobitev, prenosi in omrežne funkcije, ki jih sam izbereš, vzpostavljajo zunanje povezave.",
-  "app_p3": "Ponuja mesečni, tedenski in dnevni pogled ter dnevni red, lastne barvne kategorije in uvoz ter izvoz iCalendar, zato lahko vse vnesene podatke tudi izvoziš. Štirinajst tem, dvajset jezikov in bližnjica za vsako dejanje. Iskanje orodja z miško ti namreč jemlje čas, ki naj bi ti ga prihranilo.",
+  "app_p3": "Ponuja mesečni, tedenski in dnevni pogled ter dnevni red, lastne barvne kategorije in uvoz ter izvoz iCalendar, zato lahko vse vnesene podatke tudi izvoziš. Štirinajst tem, dvaindvajset jezikov in bližnjica za vsako dejanje. Iskanje orodja z miško ti namreč jemlje čas, ki naj bi ti ga prihranilo.",
   "app_p4": "Nadaljnji razvoj bo v veliki meri odvisen od želja uporabnikov. Stran <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" rel=\"noopener\" target=\"_blank\">GitHub issues</a> je odprta za vse in predlogi vplivajo na smer razvoja. Killendar je brezplačna programska oprema z licenco <b>GPL-3.0</b>. Podrobnosti najdeš na strani <a href=\"technical.html\">Tehnične podrobnosti</a>.",
   "contact_h": "Stik in povezave",
   "contact_p": "Poišči me, prijavi napako ali samo pozdravi:",
