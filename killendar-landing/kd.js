@@ -340,7 +340,7 @@
   // The hero-info card carries no data-i18n on purpose - release.ps1 rewrites it by matching
   // the literal English label spans. Values may contain markup; they are our own strings.
 
-  var LANGS = ['en', 'es', 'fr', 'de', 'cs', 'tr', 'vi', 'ja', 'pl', 'bn', 'zh-CN', 'zh-TW', 'hu', 'it', 'ru', 'uk', 'nb', 'pt', 'kk', 'sl'];
+  var LANGS = ['en', 'es', 'fr', 'de', 'cs', 'tr', 'vi', 'ja', 'pl', 'bn', 'zh-CN', 'zh-TW', 'hu', 'it', 'ru', 'uk', 'nb', 'pt', 'kk', 'sl', 'sv', 'ko'];
 
   // Flag SVGs, KillerPDF's kp.js set verbatim; the toggle wears the chosen language's flag.
   var FLAGS = {
@@ -365,7 +365,10 @@
     pt: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#009c3b"/><polygon points="12,3.5 21.5,12 12,20.5 2.5,12" fill="#ffdf00"/><circle cx="12" cy="12" r="4.6" fill="#002776"/></svg>',
     // Sun over a soaring steppe eagle: four crossed bars make the rays, the disc covers their
     // middle, and the bird is one polygon - the same trick the tr star uses.
-    kk: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#00AFCA"/><g fill="#FEC50C"><rect x="11.65" y="5.2" width="0.7" height="9.6"/><rect x="11.65" y="5.2" width="0.7" height="9.6" transform="rotate(45 12 10)"/><rect x="11.65" y="5.2" width="0.7" height="9.6" transform="rotate(90 12 10)"/><rect x="11.65" y="5.2" width="0.7" height="9.6" transform="rotate(135 12 10)"/><circle cx="12" cy="10" r="3.4"/><polygon points="12,16.2 14,17.2 18,17 21.5,17.8 17.5,18.4 14.5,19.2 12.6,18.6 12,19.8 11.4,18.6 9.5,19.2 6.5,18.4 2.5,17.8 6,17 10,17.2"/></g></svg>'
+    kk: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#00AFCA"/><g fill="#FEC50C"><rect x="11.65" y="5.2" width="0.7" height="9.6"/><rect x="11.65" y="5.2" width="0.7" height="9.6" transform="rotate(45 12 10)"/><rect x="11.65" y="5.2" width="0.7" height="9.6" transform="rotate(90 12 10)"/><rect x="11.65" y="5.2" width="0.7" height="9.6" transform="rotate(135 12 10)"/><circle cx="12" cy="10" r="3.4"/><polygon points="12,16.2 14,17.2 18,17 21.5,17.8 17.5,18.4 14.5,19.2 12.6,18.6 12,19.8 11.4,18.6 9.5,19.2 6.5,18.4 2.5,17.8 6,17 10,17.2"/></g></svg>',
+    sv: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#006aa7"/><rect x="7" width="4" height="24" fill="#fecc00"/><rect y="10" width="24" height="4" fill="#fecc00"/></svg>',
+    // Taegeuk in the middle, a trigram in each corner; solid bars are one rect, broken bars two.
+    ko: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#fff"/><g transform="rotate(34 12 12)"><circle cx="12" cy="12" r="5.2" fill="#0047a0"/><path d="M6.8 12a5.2 5.2 0 0 1 10.4 0a2.6 2.6 0 0 0-5.2 0a2.6 2.6 0 0 1-5.2 0Z" fill="#cd2e3a"/></g><g fill="#000"><g transform="translate(4.3 4.3) rotate(-45)"><rect x="-1.8" y="-1.75" width="3.6" height=".7"/><rect x="-1.8" y="-.35" width="3.6" height=".7"/><rect x="-1.8" y="1.05" width="3.6" height=".7"/></g><g transform="translate(4.3 19.7) rotate(45)"><rect x="-1.8" y="-1.75" width="3.6" height=".7"/><rect x="-1.8" y="-.35" width="1.5" height=".7"/><rect x=".3" y="-.35" width="1.5" height=".7"/><rect x="-1.8" y="1.05" width="3.6" height=".7"/></g><g transform="translate(19.7 4.3) rotate(45)"><rect x="-1.8" y="-1.75" width="1.5" height=".7"/><rect x=".3" y="-1.75" width="1.5" height=".7"/><rect x="-1.8" y="-.35" width="3.6" height=".7"/><rect x="-1.8" y="1.05" width="1.5" height=".7"/><rect x=".3" y="1.05" width="1.5" height=".7"/></g><g transform="translate(19.7 19.7) rotate(-45)"><rect x="-1.8" y="-1.75" width="1.5" height=".7"/><rect x=".3" y="-1.75" width="1.5" height=".7"/><rect x="-1.8" y="-.35" width="1.5" height=".7"/><rect x=".3" y="-.35" width="1.5" height=".7"/><rect x="-1.8" y="1.05" width="1.5" height=".7"/><rect x=".3" y="1.05" width="1.5" height=".7"/></g></g></svg>'
   };
 
   // kd-i18n.js sets a plain global. Falling back to an empty table means a page that somehow
@@ -631,7 +634,7 @@
     fr: 'Grain de film', hu: 'Filmszemcse', it: 'Grana pellicola', ja: 'フィルムグレイン',
     kk: 'Пленка түйіршігі', nb: 'Filmkorn', no: 'Filmkorn', pl: 'Ziarno filmowe', pt: 'Granulação de filme',
     ru: 'Зернистость плёнки', sl: 'Filmska zrnatost', tr: 'Film greni', uk: 'Зернистість плівки',
-    vi: 'Hạt phim', 'zh-hant': '底片顆粒', 'zh-hans': '胶片颗粒'
+    vi: 'Hạt phim', 'zh-hant': '底片顆粒', 'zh-hans': '胶片颗粒', sv: 'Filmkorn', ko: '필름 그레인'
   };
   var box = null, text = null;
   function apply(on) {
