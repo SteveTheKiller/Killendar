@@ -1004,14 +1004,12 @@
                 </Style>
             </Grid.Resources>
 
-            <!-- Stretch with a margin, NOT Center, and capped by MaxWidth. Centered, the card sized
-                 itself to the keyboard map's natural width and the window simply clipped whatever
-                 did not fit - the right-hand keys were cut off on a narrow window. Stretched, the
-                 card is at most MaxWidth on a wide window (so it stays a card, not a full-width
-                 band) and shrinks with the window below that, which is what gives the Viewbox
-                 inside something smaller to scale the keyboard into. (2026-07-30) -->
+            <!-- Centered with a margin and capped by MaxWidth, so the card wraps its content instead of
+                 filling the cap and leaving the list and keyboard in empty space (Steve 2026-11-23). The
+                 map's DownOnly Viewbox and the list's disabled horizontal scroll still get the window's
+                 width as their limit, so a narrow window shrinks the card rather than clipping keys. -->
             <Grid x:Name="ShortcutCardGrid"
-                  VerticalAlignment="Center" HorizontalAlignment="Stretch" Margin="24"
+                  VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24"
                   MaxHeight="620"
                   MouseLeftButtonDown="ShortcutsCard_Click">
                 <Border Background="{DynamicResource OverlayWindowBrush}" CornerRadius="{DynamicResource PanelCornerRadius}" IsHitTestVisible="False">
