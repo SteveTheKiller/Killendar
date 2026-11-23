@@ -16,7 +16,7 @@
     <docsUrl>https://github.com/SteveTheKiller/Killendar/blob/main/README.md</docsUrl>
     <bugTrackerUrl>https://github.com/SteveTheKiller/Killendar/issues</bugTrackerUrl>
     <tags>calendar appointments reminders icalendar ics encrypted sqlite portable</tags>
-    <summary>Open-source calendar for Windows with repeating appointments, reminders, color categories, four views, twenty languages and optional encryption.</summary>
+    <summary>Open-source calendar for Windows with repeating appointments, reminders, color categories, four views, twenty-two languages and optional encryption.</summary>
     <description>Free and open-source calendar for Windows with no account, no sync and no telemetry. Your appointments live in a single .kcal file on your own machine, an ordinary SQLite database until you put a password on it. Install or run portable.
 
 - Four views, month, week, day and agenda, with one shared previous / next / today control; month zooms from one to six visible weeks and draws multi-day appointments as continuous runs
@@ -33,7 +33,7 @@
 - As many Killendars as you like, work, on-call, family, each its own .kcal file with its own password or none, kept in the default profile folder, another folder you choose, or beside the portable executable; show others beside the open one, each in its own color and read only
 - An agenda command line, and KillerMCP can read the agenda and create appointments
 - Fourteen themes including a full 98SE recreation; Dark, Light, Black, 98SE and Trash Polka each carry eight accent colors for 49 looks in all
-- Localized in twenty languages, switchable without a restart
+- Localized in twenty-two languages, switchable without a restart
 - Keyboard driven with single-key shortcuts and a full shortcut overlay on F1, with list and visual keyboard views
 - Verified code signing shown in the About card, checked with WinVerifyTrust rather than read off the file
 - One self-contained Windows EXE of about 6.5 MB, no runtime install; runs portable, self-installs per-user without UAC or machine-wide with /silent for scripted deployment, and uninstalls without deleting your appointments

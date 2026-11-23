@@ -22,7 +22,7 @@ Import and export written against RFC 5545. Categories travel with an appointmen
 Signed, and checkable
 The About card shows the publisher, the certificate thumbprint and the running exe's SHA-256, validated with WinVerifyTrust rather than just read off the file.
 
-Fourteen themes, twenty languages
+Fourteen themes, twenty-two languages
 Every theme switchable while it runs. Dark, Light, Black, 98SE and Trash Polka each take eight accent hues, so there are 49 looks in all. Single-key shortcuts that stand down while you are typing in a field. The theme menu can turn Film Grain on or off.","ঐচ্ছিক এনক্রিপশনসহ ক্যালেন্ডার, অ্যাকাউন্ট বা সিঙ্ক ছাড়াই।
 
 ইনস্টল করুন বা পোর্টেবল চালান। ফ্রি, ওপেন সোর্স, GPLv3। অ্যাকাউন্ট নেই, সাবস্ক্রিপশন নেই, সিঙ্ক সার্ভিস নেই। কোনো টেলিমেট্রি পাঠানো হয় না, বিজ্ঞাপনও নেই... কখনও না।
@@ -45,7 +45,7 @@ iCalendar আসা-যাওয়া
 স্বাক্ষরিত এবং যাচাইযোগ্য
 সম্পর্কে কার্ডে প্রকাশক, সার্টিফিকেটের থাম্বপ্রিন্ট ও চলন্ত exe-এর SHA-256 দেখায়, শুধু ফাইল থেকে পড়ে নয়, WinVerifyTrust দিয়ে যাচাই করে।
 
-চোদ্দটি থিম, ২০টি ভাষা
+চোদ্দটি থিম, ২২টি ভাষা
 প্রতিটি থিম চলন্ত অবস্থায় বদলানো যায়, পাঁচটিতে (Dark, Light, Black, 98SE ও Trash Polka) আটটি অ্যাকসেন্ট রঙ। এক-কী শর্টকাট, যা ফিল্ডে টাইপ করার সময় সরে দাঁড়ায়। থিম মেনু থেকে ফিল্ম গ্রেইন চালু বা বন্ধ করা যায়।","Kalendář s volitelným šifrováním, bez účtu a synchronizace.
 
 Nainstalujte, nebo používejte přenosně. Zdarma, open source, GPLv3. Bez účtu, bez předplatného, bez synchronizační služby. Žádná telemetrie, žádné reklamy... nikdy.
@@ -68,7 +68,7 @@ Import a export napsané podle RFC 5545. Kategorie cestují se schůzkou oběma 
 Podepsaný a ověřitelný
 Karta O aplikaci ukazuje vydavatele, otisk certifikátu a SHA-256 běžícího exe, ověřené přes WinVerifyTrust, ne jen přečtené ze souboru.
 
-Čtrnáct motivů, 20 jazyků
+Čtrnáct motivů, 22 jazyků
 Každý motiv lze přepnout za běhu. Dark, Light, Black, 98SE a Trash Polka mají po osmi akcentových barvách, celkem 49 vzhledů. Jednoklávesové zkratky, které se odmlčí, když píšete do pole. Nabídka motivů umožňuje zapnout nebo vypnout filmové zrno.","Ein Kalender mit optionaler Verschlüsselung, ohne Konto und Synchronisierung.
 
 Installieren oder portabel nutzen. Kostenlos, Open Source, GPLv3. Kein Konto, kein Abo, kein Sync-Dienst. Keine Telemetrie und keine Werbung... niemals.
@@ -91,7 +91,7 @@ Import und Export gegen RFC 5545 geschrieben. Kategorien reisen in beide Richtun
 Signiert und nachprüfbar
 Die Info-Karte zeigt Herausgeber, Zertifikat-Fingerabdruck und den SHA-256 der laufenden Exe, validiert mit WinVerifyTrust statt nur aus der Datei gelesen.
 
-Vierzehn Designs, 20 Sprachen
+Vierzehn Designs, 22 Sprachen
 Jedes Design zur Laufzeit wechselbar. Dark, Light, Black, 98SE und Trash Polka tragen je acht Akzentfarben, also 49 Looks insgesamt. Einzeltasten-Kürzel, die pausieren, während Sie in ein Feld tippen. Im Themenmenü lässt sich Filmkorn ein- oder ausschalten.","Un calendario con cifrado opcional, sin cuenta ni sincronización.
 
 Instálalo o úsalo portátil. Gratis, código abierto, GPLv3. Sin cuenta, sin suscripción, sin servicio de sincronización. No se envía telemetría y no hay anuncios... nunca.
@@ -114,7 +114,7 @@ Importación y exportación escritas contra RFC 5545. Las categorías viajan con
 Firmado y comprobable
 La tarjeta Acerca de muestra el editor, la huella del certificado y el SHA-256 del exe en ejecución, validado con WinVerifyTrust en lugar de solo leerlo del archivo.
 
-Catorce temas, 20 idiomas
+Catorce temas, 22 idiomas
 Cada tema se cambia en marcha. Dark, Light, Black, 98SE y Trash Polka admiten ocho acentos cada uno, 49 aspectos en total. Atajos de una tecla que se apartan mientras escribes en un campo. El menú de temas permite activar o desactivar Grano de película.","Un calendrier avec chiffrement facultatif, sans compte ni synchronisation.
 
 Installez-le ou utilisez-le portable. Gratuit, open source, GPLv3. Sans compte, sans abonnement, sans service de synchronisation. Aucune télémétrie envoyée et aucune pub... jamais.
@@ -137,7 +137,7 @@ Import et export écrits contre la RFC 5545. Les catégories voyagent avec le re
 Signé, et vérifiable
 La carte À propos montre l'éditeur, l'empreinte du certificat et le SHA-256 de l'exe en cours, validé avec WinVerifyTrust plutôt que simplement lu dans le fichier.
 
-Quatorze thèmes, 20 langues
+Quatorze thèmes, 22 langues
 Chaque thème se change en cours d'exécution. Dark, Light, Black, 98SE et Trash Polka prennent chacun huit accents, soit 49 apparences en tout. Des raccourcis à une touche qui s'effacent pendant que vous tapez dans un champ. Le menu des thèmes permet d'activer ou de désactiver le grain de film.","Naptár választható titkosítással, fiók és szinkronizálás nélkül.
 
 Telepítse vagy futtassa a hordozható eszközt. Ingyenes, nyílt forráskódú, GPLv3. Nincs fiók, nincs előfizetés, nincs szinkronizálási szolgáltatás. Nem küldenek telemetriát és nincsenek hirdetések... soha.
@@ -160,7 +160,7 @@ Az RFC 5545-re írt import és exportálás. Kategóriák utazás időpont egyez
 Aláírva, ellenőrizhető
 A Névjegy kártya a kiadót, a tanúsítvány ujjlenyomatát és a futó exe-ket mutatja SHA-256, a WinVerifyTrust segítségével érvényesítve, nem csak a fájlt olvasva.
 
-Tizennégy téma, 20 nyelv
+Tizennégy téma, 22 nyelv
 Minden téma váltható futás közben. A Sötét, Világos, Fekete, a 98SE és a Trash Polka mindegyik nyolc hangsúlyos árnyalattal rendelkezik, így összesen 49 megjelenés érhető el. Egygombos parancsikonok, amelyek leállnak a mezőbe való beírás közben. A témamenüben be- és kikapcsolható a filmszemcsézettség.","Un calendario con cifratura facoltativa, senza account né sincronizzazione.
 
 Installalo o usalo portatile. Gratuito, open source, GPLv3. Nessun account, nessun abbonamento, nessun servizio di sincronizzazione. Nessuna telemetria inviata e nessuna pubblicità... mai.
@@ -183,7 +183,7 @@ Importazione ed esportazione scritte sull'RFC 5545. Le categorie viaggiano con u
 Firmato, e verificabile
 La scheda Informazioni mostra l'editore, l'impronta del certificato e lo SHA-256 dell'exe in esecuzione, convalidati con WinVerifyTrust invece che semplicemente letti dal file.
 
-Quattordici temi, 20 lingue
+Quattordici temi, 22 lingue
 Ogni tema si cambia mentre l'app è in esecuzione. Scuro, Chiaro, Nero, 98SE e Trash Polka prendono ciascuno otto tinte di accento, quindi 49 aspetti in tutto. Scorciatoie a tasto singolo che si fermano mentre scrivi in un campo. Il menu dei temi permette di attivare o disattivare la grana della pellicola.","暗号化を選べるカレンダー。アカウントや同期は不要です。
 
 インストールしてもポータブルでも。無料、オープンソース、GPLv3。アカウントなし、サブスクなし、同期サービスなし。テレメトリは送信せず、広告も... 永遠になし。
@@ -206,7 +206,7 @@ iCalendar の出入り
 署名済み、検証可能
 バージョン情報カードは発行元、証明書の拇印、実行中の exe の SHA-256 を表示し、ファイルから読むだけでなく WinVerifyTrust で検証します。
 
-テーマ十四種、20 か国語
+テーマ十四種、22 か国語
 どのテーマも実行中に切り替え可能。Dark、Light、Black、98SE、Trash Polka はそれぞれ八色のアクセントを持ち、合計 49 通り。入力中は遠慮するワンキーショートカット。 テーマメニューでフィルムグレインをオンまたはオフにできます。","Қосымша шифрлауы бар, тіркелгісіз және синхрондаусыз күнтізбе.
 
 Орнатыңыз немесе портативті түрде іске қосыңыз. Тегін, ашық бастапқы код, GPLv3. Тіркелгісіз, жазылымсыз, синхрондау қызметінсіз. Ешқандай телеметрия жіберілмейді және жарнама жоқ... ешқашан.
@@ -229,7 +229,7 @@ iCalendar кіріс пен шығыс
 Қол қойылған және тексерілетін
 Бағдарлама туралы карточкасы жариялаушыны, сертификат саусақ ізін және іске қосылған exe файлының SHA-256 мәнін көрсетеді, олар файлдан жай оқылмай, WinVerifyTrust арқылы тексеріледі.
 
-Он төрт тақырып, 20 тіл
+Он төрт тақырып, 22 тіл
 Әр тақырыпты жұмыс кезінде ауыстыруға болады. Қараңғы, Ашық, Қара, 98SE және Trash Polka сегіз акцент реңкінен алады, сондықтан барлығы 49 түр шығады. Өрісте теріп отырғанда әрекет етпейтін жалғыз пернелік тіркесімдер. Тақырыптар мәзірінде пленка түйіршігін қосуға немесе өшіруге болады.","En kalender med valgfri kryptering, uten konto eller synkronisering.
 
 Installer eller kjør bærbart. Gratis, åpen kildekode, GPLv3. Ingen konto, intet abonnement, ingen synkroniseringstjeneste. Ingen telemetri sendes og ingen reklame... aldri.
@@ -252,7 +252,7 @@ Import og eksport er skrevet direkte mot RFC 5545. Kategorier følger med en avt
 Signert, og kan sjekkes
 Om-kortet viser utgiveren, sertifikatets avtrykk og SHA-256 for exe-filen som kjører, validert med WinVerifyTrust i stedet for bare lest fra filen.
 
-Fjorten temaer, 20 språk
+Fjorten temaer, 22 språk
 Hvert tema kan byttes mens appen kjører. Mørk, Lys, Svart, 98SE og Trash Polka tar hver åtte aksentfarger, så det blir 49 utseender til sammen. Hurtigtaster med én tast som holder seg unna mens du skriver i et felt. Temamenyen kan slå filmkorn av eller på.","Kalendarz z opcjonalnym szyfrowaniem, bez konta i synchronizacji.
 
 Zainstaluj lub uruchom przenośnie. Za darmo, open source, GPLv3. Bez konta, bez subskrypcji, bez usługi synchronizacji. Żadna telemetria nie jest wysyłana i żadnych reklam... nigdy.
@@ -275,7 +275,7 @@ Import i eksport napisane według RFC 5545. Kategorie podróżują ze spotkaniem
 Podpisany i sprawdzalny
 Karta O aplikacji pokazuje wydawcę, odcisk certyfikatu i SHA-256 działającego exe, zweryfikowane przez WinVerifyTrust, a nie tylko odczytane z pliku.
 
-Czternaście motywów, 20 języków
+Czternaście motywów, 22 języki
 Każdy motyw przełączysz w trakcie działania. Dark, Light, Black, 98SE i Trash Polka mają po osiem kolorów akcentu, łącznie 49 wyglądów. Skróty jednym klawiszem, które ustępują, gdy piszesz w polu. Menu motywów pozwala włączyć lub wyłączyć ziarno filmowe.","Um calendário com criptografia opcional, sem conta nem sincronização.
 
 Instale ou execute em modo portátil. Gratuito, código aberto, GPLv3. Sem conta, sem assinatura, sem serviço de sincronização. Nenhuma telemetria é enviada e nunca há anúncios.
@@ -298,7 +298,7 @@ Importação e exportação escritas direto sobre a RFC 5545. As categorias acom
 Assinado e verificável
 O cartão Sobre mostra o editor, a impressão digital do certificado e o SHA-256 do exe em execução, validados com WinVerifyTrust em vez de apenas lidos do arquivo.
 
-Catorze temas, 20 idiomas
+Catorze temas, 22 idiomas
 Todos os temas podem ser trocados com o aplicativo em uso. Escuro, Claro, Preto, 98SE e Trash Polka aceitam oito tons de destaque cada, somando 49 visuais. Atalhos de tecla única que se desativam enquanto você digita em um campo. O menu de temas permite ativar ou desativar o grão de filme.","Календарь с необязательным шифрованием, без аккаунта и синхронизации.
 
 Установите или запустите портативно. Бесплатно, открытый исходный код, GPLv3. Без учётной записи, без подписки, без службы синхронизации. Никакой телеметрии и никакой рекламы... никогда.
@@ -321,7 +321,7 @@ iCalendar на входе и на выходе
 Подписан и проверяем
 Карточка о программе показывает издателя, отпечаток сертификата и SHA-256 запущенного exe, проверенный через WinVerifyTrust, а не просто считанный из файла.
 
-Четырнадцать тем, 20 языков
+Четырнадцать тем, 22 языка
 Любую тему можно сменить на ходу. Тёмная, Светлая, Чёрная, 98SE и Trash Polka берут по восемь оттенков акцента, так что всего получается 49 видов. Сочетания из одной клавиши, которые отступают, пока вы печатаете в поле. В меню тем можно включить или выключить зернистость плёнки.","İsteğe bağlı şifrelemeli, hesap ve eşitleme gerektirmeyen bir takvim.
 
 Kurun ya da taşınabilir çalıştırın. Ücretsiz, açık kaynak, GPLv3. Hesap yok, abonelik yok, senkronizasyon servisi yok. Telemetri gönderilmez ve reklam yok... asla.
@@ -344,7 +344,7 @@ iCalendar girer ve çıkar
 İmzalı ve doğrulanabilir
 Hakkında kartı yayımcıyı, sertifika parmak izini ve çalışan exe'nin SHA-256'sını gösterir; dosyadan okunmak yerine WinVerifyTrust ile doğrulanır.
 
-On dört tema, 20 dil
+On dört tema, 22 dil
 Her tema çalışırken değiştirilebilir; Dark, Light, Black, 98SE ve Trash Polka sekizer vurgu rengi taşır, toplam 49 görünüm. Bir alana yazarken kenara çekilen tek tuşlu kısayollar. Tema menüsünden Film Tanesi açılıp kapatılabilir.","Календар із необов'язковим шифруванням, без облікового запису й синхронізації.
 
 Установіть або запустіть портативно. Безкоштовно, відкритий вихідний код, GPLv3. Без облікового запису, без підписки, без служби синхронізації. Жодної телеметрії і жодної реклами... ніколи.
@@ -367,7 +367,7 @@ iCalendar на вході й на виході
 Підписано й можна перевірити
 Картка про програму показує видавця, відбиток сертифіката та SHA-256 запущеного exe, перевірений через WinVerifyTrust, а не просто зчитаний із файлу.
 
-Чотирнадцять тем, 20 мов
+Чотирнадцять тем, 22 мови
 Будь-яку тему можна змінити на ходу. Темна, Світла, Чорна, 98SE та Trash Polka беруть по вісім відтінків акценту, тож загалом виходить 49 виглядів. Комбінації з однієї клавіші, які відступають, поки ви друкуєте в полі. У меню тем можна ввімкнути або вимкнути зернистість плівки.","Lịch có mã hóa tùy chọn, không cần tài khoản hay đồng bộ hóa.
 
 Cài đặt hoặc chạy bản di động. Miễn phí, mã nguồn mở, GPLv3. Không cần tài khoản, không thuê bao, không dịch vụ đồng bộ. Không gửi dữ liệu đo từ xa và không có quảng cáo... mãi mãi.
@@ -390,7 +390,7 @@ Tính năng nhập và xuất được xây dựng theo RFC 5545. Các danh mụ
 Được ký và có thể xác minh
 Thẻ Giới thiệu hiển thị nhà phát hành, dấu vân tay chứng chỉ và SHA-256 của tệp exe đang chạy, được xác thực bằng WinVerifyTrust thay vì chỉ đọc thông tin từ tệp.
 
-Mười bốn giao diện, hai mươi ngôn ngữ
+Mười bốn giao diện, hai mươi hai ngôn ngữ
 Có thể chuyển đổi mọi giao diện ngay khi ứng dụng đang chạy. Dark, Light, Black, 98SE và Trash Polka đều có tám màu nhấn, tạo nên tổng cộng 49 diện mạo. Các phím tắt một phím sẽ tự vô hiệu hóa khi bạn đang nhập vào một trường. Menu chủ đề cho phép bật hoặc tắt hạt phim.","可选择加密的日历，不需要账户或同步。
 
 安装或便携运行。免费、开源、GPLv3。无账户、无订阅、无同步服务。不发送遥测，没有广告... 永远。
@@ -413,7 +413,7 @@ iCalendar 进出自如
 已签名，可验证
 关于卡片显示发布者、证书指纹和运行中 exe 的 SHA-256，用 WinVerifyTrust 验证而不是只从文件里读。
 
-十四套主题，20 种语言
+十四套主题，22 种语言
 每套主题运行中即可切换。Dark、Light、Black、98SE 和 Trash Polka 各有八种强调色，共 49 种外观。单键快捷键在你输入时自动避让。 主题菜单可开启或关闭胶片颗粒。","可選擇加密的行事曆，不需要帳戶或同步。
 
 安裝或隨身執行。免費、開源、GPLv3。無帳戶、無訂閱、無同步服務。不傳送遙測，沒有廣告... 永遠。
@@ -436,7 +436,7 @@ iCalendar 進出自如
 已簽署，可驗證
 關於卡片顯示發行者、憑證指紋和執行中 exe 的 SHA-256，用 WinVerifyTrust 驗證而不是只從檔案裡讀。
 
-十四套主題，20 種語言
+十四套主題，22 種語言
 每套主題執行中即可切換。Dark、Light、Black、98SE 和 Trash Polka 各有八種強調色，共 49 種外觀。單鍵快速鍵在你輸入時自動讓開。 主題選單可開啟或關閉膠片顆粒。","Koledar z izbirnim šifriranjem, brez računa in sinhronizacije.
 
 Namesti ali zaženi v prenosnem načinu. Brezplačno, odprtokodno, GPLv3. Brez računa, naročnine in storitve za sinhronizacijo. Brez pošiljanja telemetrije in brez oglasov. Za vedno.
@@ -459,7 +459,7 @@ Uvoz in izvoz sta napisana neposredno po RFC 5545. Kategorije se v obeh smereh p
 Podpisan in preverljiv
 Kartica o programu prikaže izdajatelja, prstni odtis potrdila in SHA-256 zagnane datoteke exe. Podpis preveri z WinVerifyTrust, ne le prebere iz datoteke.
 
-Štirinajst tem, dvajset jezikov
+Štirinajst tem, dvaindvajset jezikov
 Vse teme lahko zamenjaš med delovanjem. Temna, Svetla, Črna, 98SE in Trash Polka ponujajo po osem poudarjenih barv, skupaj torej 49 videzov. Bližnjice z eno tipko med vnosom besedila ne delujejo. V meniju tem lahko vklopiš ali izklopiš filmsko zrno.","En kalender med valfri kryptering, utan konto och utan synkronisering.
 
 Installera eller kör portabelt. Gratis, öppen källkod, GPLv3. Inget konto, ingen prenumeration, ingen synkroniseringstjänst. Ingen telemetri skickas och inga annonser... någonsin.
@@ -482,7 +482,7 @@ Import och export skrivna enligt RFC 5545. Kategorier följer med en händelse g
 Signerad och kontrollerbar
 Om-kortet visar utgivaren, certifikatets tumavtryck och SHA-256 för den körande exe-filen, validerat med WinVerifyTrust i stället för att bara läsas från filen.
 
-Fjorton teman, tjugo språk
+Fjorton teman, tjugotvå språk
 Varje tema kan bytas medan programmet körs. Mörkt, Ljust, Svart, 98SE och Trash Polka har åtta accentfärger vardera, så det blir 49 utseenden totalt. Enkla kortkommandon med en tangent som viker sig medan du skriver i ett fält. Temamenyn kan slå på eller av Filmkorn.","암호화를 선택할 수 있고, 계정과 동기화가 필요 없는 캘린더입니다.
 
 설치해서 사용하거나 포터블로 실행하세요. 무료, 오픈 소스, GPLv3. 계정 없음, 구독 없음, 동기화 서비스 없음. 텔레메트리는 전송되지 않으며 광고도... 영원히 없습니다.
@@ -505,13 +505,13 @@ iCalendar 가져오기와 내보내기
 서명되어 있고 확인 가능
 정보 카드에는 게시자, 인증서 지문, 실행 중인 exe의 SHA-256이 표시되며, 파일에서 읽기만 하는 것이 아니라 WinVerifyTrust로 검증합니다.
 
-14가지 테마, 20개 언어
+14가지 테마, 22개 언어
 모든 테마는 실행 중에 전환할 수 있습니다. Dark, Light, Black, 98SE, Trash Polka는 각각 8가지 강조 색상을 지원하므로 모두 49가지 스타일이 있습니다. 필드에 입력하는 동안에는 작동을 멈추는 한 키 단축키를 지원합니다. 테마 메뉴에서 필름 그레인을 켜거나 끌 수 있습니다."
 WhatsNew,Text,"Killendar 1.4.1 closes security gaps in the command pipes and the updater, and saves dates the same way in every Windows region. It asks before unsaved appointment input is lost, fixes import, export, drag and keyboard problems, and makes install, update and uninstall recover cleanly when something fails. The install and uninstall messages now follow the chosen language.","Killendar 1.4.1 কমান্ড পাইপ ও আপডেটারের নিরাপত্তা ত্রুটি দূর করে এবং প্রতিটি Windows অঞ্চলে তারিখ একইভাবে সংরক্ষণ করে। অ্যাপয়েন্টমেন্টের অসংরক্ষিত লেখা হারানোর আগে এটি জিজ্ঞেস করে, ইমপোর্ট, এক্সপোর্ট, ড্র্যাগ ও কীবোর্ডের সমস্যা ঠিক করে, এবং কিছু ব্যর্থ হলে ইনস্টল, আপডেট ও আনইনস্টল পরিষ্কারভাবে স্বাভাবিক অবস্থায় ফিরে আসে। ইনস্টল ও আনইনস্টলের বার্তা এখন নির্বাচিত ভাষা অনুসরণ করে।","Killendar 1.4.1 uzavírá bezpečnostní mezery v příkazových rourách a aktualizátoru a ukládá data stejně v každém regionu Windows. Zeptá se, než byste přišli o neuložený vstup schůzky, opravuje potíže s importem, exportem, přetahováním a klávesnicí a instalace, aktualizace i odinstalace se po chybě čistě zotaví. Zprávy instalace a odinstalace nyní respektují zvolený jazyk.","Killendar 1.4.1 schließt Sicherheitslücken in den Befehls-Pipes und im Updater und speichert Datumsangaben in jeder Windows-Region gleich. Es fragt nach, bevor nicht gespeicherte Termineingaben verloren gehen, behebt Probleme bei Import, Export, Ziehen und Tastatur, und Installation, Update und Deinstallation erholen sich sauber, wenn etwas fehlschlägt. Die Meldungen bei Installation und Deinstallation folgen jetzt der gewählten Sprache.","Killendar 1.4.1 cierra brechas de seguridad en las canalizaciones de comandos y en el actualizador, y guarda las fechas igual en todas las regiones de Windows. Pregunta antes de perder lo que escribes en una cita sin guardar, corrige problemas de importación, exportación, arrastre y teclado, y la instalación, la actualización y la desinstalación se recuperan sin problemas cuando algo falla. Los mensajes de instalación y desinstalación ahora siguen el idioma elegido.","Killendar 1.4.1 comble des failles de sécurité dans les canaux de commande et le programme de mise à jour, et enregistre les dates de la même façon dans toutes les régions de Windows. Il demande confirmation avant que la saisie d'un rendez-vous non enregistrée ne soit perdue, corrige des problèmes d'import, d'export, de glisser-déposer et de clavier, et l'installation, la mise à jour et la désinstallation se rétablissent proprement en cas d'échec. Les messages d'installation et de désinstallation suivent désormais la langue choisie.","A Killendar 1.4.1 lezárja a biztonsági réseket a parancscsövekben és a frissítőben, és minden Windows-régióban ugyanúgy menti a dátumokat. Rákérdez, mielőtt egy mentetlen találkozóbevitel elveszne, javítja az importálás, exportálás, húzás és billentyűzet hibáit, a telepítés, a frissítés és az eltávolítás pedig tisztán helyreáll, ha valami elromlik. A telepítési és eltávolítási üzenetek mostantól a kiválasztott nyelvet követik.","Killendar 1.4.1 chiude falle di sicurezza nelle pipe dei comandi e nell'aggiornatore, e salva le date allo stesso modo in ogni area geografica di Windows. Chiede conferma prima di perdere quanto digitato in un appuntamento non salvato, corregge problemi di importazione, esportazione, trascinamento e tastiera, e installazione, aggiornamento e disinstallazione si riprendono senza problemi quando qualcosa fallisce. I messaggi di installazione e disinstallazione ora seguono la lingua scelta.",Killendar 1.4.1 では、コマンドパイプとアップデーターのセキュリティ上の問題を修正し、日付をすべての Windows 地域設定で同じ形式で保存します。未保存の予定の入力が失われる前に確認を表示し、インポート、エクスポート、ドラッグ、キーボードの不具合を修正しました。インストール、更新、アンインストールは、失敗しても正常な状態に戻ります。インストールとアンインストールのメッセージは、選んだ言語で表示されます。,"Killendar 1.4.1 пәрмен арналары мен жаңартқыштағы қауіпсіздік олқылықтарын жабады және күндерді әр Windows аймағында бірдей сақтайды. Сақталмаған кездесу мәліметі жоғалмас бұрын сұрайды, импорт, экспорт, сүйреу және пернетақта ақауларын түзетеді, ал орнату, жаңарту және жою бірдеңе сәтсіз болса таза қалпына келеді. Орнату және жою хабарлары енді таңдалған тілде көрсетіледі.","Killendar 1.4.1 tetter sikkerhetshull i kommandorørene og oppdateringsprogrammet, og lagrer datoer på samme måte i alle Windows-regioner. Den spør før ulagret avtaleinnskriving går tapt, fikser problemer med import, eksport, dra-og-slipp og tastatur, og installasjon, oppdatering og avinstallering kommer seg rent tilbake når noe feiler. Meldingene ved installasjon og avinstallering følger nå det valgte språket.","Killendar 1.4.1 zamyka luki bezpieczeństwa w potokach poleceń i aktualizatorze oraz zapisuje daty tak samo w każdym regionie Windows. Pyta, zanim niezapisane dane spotkania zostaną utracone, naprawia problemy z importem, eksportem, przeciąganiem i klawiaturą, a instalacja, aktualizacja i odinstalowanie czysto wracają do normy, gdy coś się nie powiedzie. Komunikaty instalacji i odinstalowania stosują się teraz do wybranego języka.","O Killendar 1.4.1 fecha brechas de segurança nos pipes de comando e no atualizador e salva as datas do mesmo jeito em todas as regiões do Windows. Ele pergunta antes de perder o que foi digitado em um compromisso não salvo, corrige problemas de importação, exportação, arrastar e teclado, e a instalação, a atualização e a desinstalação se recuperam sem problemas quando algo falha. As mensagens de instalação e desinstalação agora seguem o idioma escolhido.","Killendar 1.4.1 закрывает бреши в безопасности командных каналов и обновления и одинаково сохраняет даты в любом регионе Windows. Он спрашивает, прежде чем потерять несохранённый ввод встречи, исправляет проблемы с импортом, экспортом, перетаскиванием и клавиатурой, а установка, обновление и удаление чисто восстанавливаются при сбое. Сообщения установки и удаления теперь используют выбранный язык.","Killendar 1.4.1, komut kanallarındaki ve güncelleyicideki güvenlik açıklarını kapatır ve tarihleri her Windows bölgesinde aynı biçimde kaydeder. Kaydedilmemiş randevu girdisi kaybolmadan önce sorar, içe aktarma, dışa aktarma, sürükleme ve klavye sorunlarını giderir; kurulum, güncelleme ve kaldırma bir şey başarısız olduğunda temiz biçimde toparlanır. Kurulum ve kaldırma iletileri artık seçilen dili izler.","Killendar 1.4.1 закриває прогалини в безпеці командних каналів і засобу оновлення та однаково зберігає дати в будь-якому регіоні Windows. Він питає, перш ніж втратити незбережене введення зустрічі, виправляє проблеми з імпортом, експортом, перетягуванням і клавіатурою, а встановлення, оновлення й видалення чисто відновлюються після збою. Повідомлення встановлення та видалення тепер відповідають вибраній мові.","Killendar 1.4.1 vá các lỗ hổng bảo mật trong đường ống lệnh và trình cập nhật, đồng thời lưu ngày theo cùng một cách ở mọi khu vực của Windows. Ứng dụng hỏi trước khi mất nội dung cuộc hẹn chưa lưu, sửa lỗi nhập, xuất, kéo thả và bàn phím, còn cài đặt, cập nhật và gỡ cài đặt sẽ phục hồi gọn gàng khi có sự cố. Thông báo khi cài đặt và gỡ cài đặt nay theo ngôn ngữ đã chọn.",Killendar 1.4.1 修复了命令管道和更新程序中的安全漏洞，并让日期在每个 Windows 区域设置下都以相同方式保存。未保存的约会输入即将丢失时会先询问，修复了导入、导出、拖动和键盘方面的问题，安装、更新和卸载失败后也能干净地恢复。安装和卸载消息现在会跟随所选语言。,Killendar 1.4.1 修補了命令管道與更新程式中的安全漏洞，並讓日期在每個 Windows 地區設定下都以相同方式儲存。未儲存的約會輸入即將遺失時會先詢問，修正了匯入、匯出、拖曳和鍵盤方面的問題，安裝、更新和解除安裝失敗後也能乾淨地復原。安裝與解除安裝訊息現在會依照所選語言顯示。,"Killendar 1.4.1 zapre varnostne vrzeli v ukaznih cevovodih in posodobitvenem programu ter datume shranjuje enako v vsaki regiji sistema Windows. Vpraša, preden bi se izgubil neshranjen vnos dogodka, odpravlja težave z uvozom, izvozom, vlečenjem in tipkovnico, namestitev, posodobitev in odstranitev pa se ob napaki čisto obnovijo. Sporočila med namestitvijo in odstranitvijo zdaj sledijo izbranemu jeziku.","Killendar 1.4.1 täpper till säkerhetsluckor i kommandorören och uppdateraren och sparar datum på samma sätt i alla Windows-regioner. Det frågar innan osparad inmatning av händelser går förlorad, åtgärdar problem med import, export, dragning och tangentbord, och gör att installation, uppdatering och avinstallation återhämtar sig rent när något misslyckas. Meddelandena vid installation och avinstallation följer nu det valda språket.","Killendar 1.4.1은 명령 파이프와 업데이터의 보안 허점을 막고, 모든 Windows 지역에서 날짜를 같은 방식으로 저장합니다. 저장하지 않은 일정 입력이 사라지기 전에 확인하며, 가져오기, 내보내기, 끌기, 키보드 문제를 수정하고, 설치, 업데이트, 제거가 실패해도 깔끔하게 복구되도록 했습니다. 설치 및 제거 메시지는 이제 선택한 언어를 따릅니다."
 ProductFeatures1,Text,"Month, week, day and agenda, sharing one prev / next / today.","মাস, সপ্তাহ, দিন ও সূচি - একই আগের / পরের / আজ ভাগ করে নেয়।","Měsíc, týden, den a agenda se společným předchozí / další / dnes.","Monat, Woche, Tag und Agenda mit einem gemeinsamen Zurück / Weiter / Heute.","Mes, semana, día y agenda, compartiendo un solo anterior / siguiente / hoy.","Mois, semaine, jour et agenda, partageant un seul précédent / suivant / aujourd'hui.","Hónap, hét, nap és napirend, egy előző / következő / mai megosztása.","Mese, settimana, giorno e agenda, con un unico precedente / successivo / oggi.",月・週・日・予定一覧が、前へ / 次へ / 今日を共有します。,"Ай, апта, күн және күн тәртібі, ортақ артқа / алға / бүгін батырмаларымен.","Måned, uke, dag og agenda, med felles forrige / neste / i dag.","Miesiąc, tydzień, dzień i agenda ze wspólnym poprzedni / następny / dziś.","Mês, semana, dia e pauta, compartilhando o mesmo anterior / próximo / hoje.","Месяц, неделя, день и расписание с общими кнопками назад / вперёд / сегодня.","Ay, hafta, gün ve ajanda; tek bir önceki / sonraki / bugün paylaşır.","Місяць, тиждень, день і розклад зі спільними кнопками назад / вперед / сьогодні.","Tháng, tuần, ngày và lịch biểu, cùng dùng các nút trước / tiếp / hôm nay.",月、周、日、日程，共用一组上一个 / 下一个 / 今天。,月、週、日、行程，共用一組上一個 / 下一個 / 今天。,"Mesec, teden, dan in dnevni red s skupnimi gumbi za prejšnje obdobje, naslednje obdobje in danes.","Månad, vecka, dag och agenda, med gemensam föregående / nästa / idag.","월, 주, 일, 일정 목록이 하나의 이전 / 다음 / 오늘을 공유합니다."
 ProductFeatures2,Text,"Overlapping appointments lay out side by side, never hidden.","ওভারল্যাপ অ্যাপয়েন্টমেন্ট পাশাপাশি বসে, কখনও লুকায় না।","Překrývající se schůzky leží vedle sebe, nikdy skryté.","Überlappende Termine stehen nebeneinander, nie versteckt.","Las citas solapadas se colocan lado a lado, nunca ocultas.","Les rendez-vous qui se chevauchent s'affichent côte à côte, jamais cachés.","Az egymást átfedő találkozók egymás mellett helyezkednek el, soha nem rejtve.","Gli appuntamenti sovrapposti si dispongono fianco a fianco, mai nascosti.",重なる予定は横に並び、隠れません。,"Қабаттасқан кездесулер қатар орналасады, ешқашан жасырылмайды.","Overlappende avtaler legges side om side, aldri skjult.","Nakładające się spotkania stają obok siebie, nigdy nie są ukryte.","Compromissos sobrepostos ficam lado a lado, nunca escondidos.",Пересекающиеся встречи раскладываются рядом и никогда не прячутся.,"Çakışan randevular yan yana dizilir, asla gizlenmez.","Зустрічі, що перетинаються, розкладаються поруч і ніколи не ховаються.",Các cuộc hẹn trùng giờ được xếp cạnh nhau và không bao giờ bị che khuất.,重叠的约会并排显示，从不遮挡。,重疊的約會並排顯示，從不遮擋。,Prekrivajoči se dogodki so prikazani drug ob drugem in nikoli skriti.,"Överlappande händelser läggs sida vid sida, aldrig dolda.",겹치는 일정은 나란히 배치되어 가려지지 않습니다.
 ProductFeatures3,Text,"Color categories you define, painting every view.",আপনার সংজ্ঞায়িত রঙের বিভাগ প্রতিটি ভিউ রাঙায়।,"Barevné kategorie, které si definujete a které barví každé zobrazení.","Farbkategorien, die Sie selbst anlegen und die jede Ansicht färben.","Categorías de color que tú defines, pintando cada vista.","Des catégories de couleur que vous définissez, peignant chaque vue.",Az Ön által meghatározott színkategóriák minden nézetet lefestenek.,"Categorie di colore che definisci tu, che colorano ogni vista.",自分で定義するカラーカテゴリがすべての表示を彩ります。,Өзіңіз белгілейтін түсті санаттар әр көріністі бояйды.,"Fargekategorier du definerer selv, som farger hver visning.","Kolorowe kategorie, które sam definiujesz, malują każdy widok.",Categorias de cor definidas por você pintam todas as visões.,"Цветовые категории, которые задаёте вы, раскрашивают каждый вид.",Kendi tanımladığınız renk kategorileri her görünümü boyar.,"Кольорові категорії, які задаєте ви, розфарбовують кожне подання.","Danh mục màu do bạn định nghĩa, được hiển thị trong mọi chế độ xem.",你自己定义的颜色类别，给每个视图上色。,你自己定義的顏色類別，給每個檢視上色。,Lastne barvne kategorije obarvajo dogodke v vseh pogledih.,Färgkategorier som du själv skapar och som färgar varje vy.,직접 정의하는 색상 카테고리가 모든 보기에 색을 입힙니다.
-ProductFeatures4,Text,"Fourteen themes, twenty languages, single-key shortcuts.","চোদ্দটি থিম, ২০টি ভাষা, এক-কী শর্টকাট।","Čtrnáct motivů, 20 jazyků, jednoklávesové zkratky.","Vierzehn Designs, 20 Sprachen, Einzeltasten-Kürzel.","Catorce temas, 20 idiomas, atajos de una sola tecla.","Quatorze thèmes, 20 langues, raccourcis à une seule touche.","Tizennégy téma, 20 nyelv, egygombos gyorsbillentyűk.","Quattordici temi, 20 lingue, scorciatoie a tasto singolo.",テーマ十四種、20 か国語、ワンキーのショートカット。,"Он төрт тақырып, 20 тіл, жалғыз пернелік тіркесімдер.","Fjorten temaer, 20 språk, snarveier med én tast.","Czternaście motywów, 20 języków, skróty jednym klawiszem.","Catorze temas, 20 idiomas, atalhos de uma tecla só.","Четырнадцать тем, 20 языков, сочетания из одной клавиши.","On dört tema, 20 dil, tek tuşlu kısayollar.","Чотирнадцять тем, 20 мов, комбінації з однієї клавіші.","Mười bốn giao diện, hai mươi ngôn ngữ và các phím tắt một phím.",十四套主题、20 种语言、单键快捷键。,十四套佈景主題、20 種語言、單鍵快速鍵。,"Štirinajst tem, dvajset jezikov in bližnjice z eno tipko.","Fjorton teman, tjugo språk, kortkommandon med en tangent.","14가지 테마, 20개 언어, 한 키 단축키."
+ProductFeatures4,Text,"Fourteen themes, twenty-two languages, single-key shortcuts.","চোদ্দটি থিম, ২২টি ভাষা, এক-কী শর্টকাট।","Čtrnáct motivů, 22 jazyků, jednoklávesové zkratky.","Vierzehn Designs, 22 Sprachen, Einzeltasten-Kürzel.","Catorce temas, 22 idiomas, atajos de una sola tecla.","Quatorze thèmes, 22 langues, raccourcis à une seule touche.","Tizennégy téma, 22 nyelv, egygombos gyorsbillentyűk.","Quattordici temi, 22 lingue, scorciatoie a tasto singolo.",テーマ十四種、22 か国語、ワンキーのショートカット。,"Он төрт тақырып, 22 тіл, жалғыз пернелік тіркесімдер.","Fjorten temaer, 22 språk, snarveier med én tast.","Czternaście motywów, 22 języki, skróty jednym klawiszem.","Catorze temas, 22 idiomas, atalhos de uma tecla só.","Четырнадцать тем, 22 языка, сочетания из одной клавиши.","On dört tema, 22 dil, tek tuşlu kısayollar.","Чотирнадцять тем, 22 мови, комбінації з однієї клавіші.","Mười bốn giao diện, hai mươi hai ngôn ngữ và các phím tắt một phím.",十四套主题、22 种语言、单键快捷键。,十四套佈景主題、22 種語言、單鍵快速鍵。,"Štirinajst tem, dvaindvajset jezikov in bližnjice z eno tipko.","Fjorton teman, tjugotvå språk, kortkommandon med en tangent.","14가지 테마, 22개 언어, 한 키 단축키."
 ProductFeatures5,Text,Set a password and the file is encrypted at rest with SQLCipher.,পাসওয়ার্ড দিলে ফাইলটি SQLCipher দিয়ে স্টোরেজে এনক্রিপ্টেড থাকে।,Nastavte heslo a soubor je šifrovaný v klidu pomocí SQLCipher.,"Passwort setzen, und die Datei ist mit SQLCipher im Ruhezustand verschlüsselt.",Pon una contraseña y el archivo queda cifrado en reposo con SQLCipher.,Mettez un mot de passe et le fichier est chiffré au repos avec SQLCipher.,"Állítson be egy jelszót, és a fájl nyugalmi állapotban titkosítva lesz az SQLCipher segítségével.",Imposta una password e il file è cifrato a riposo con SQLCipher.,パスワードを設定すると、ファイルは SQLCipher で保存時に暗号化されます。,"Құпия сөз қойсаңыз, файл SQLCipher арқылы дискіде шифрланады.","Sett et passord, så er filen kryptert i hvile med SQLCipher.","Ustaw hasło, a plik jest szyfrowany w spoczynku przez SQLCipher.",Defina uma senha e o arquivo fica criptografado em repouso com SQLCipher.,"Задайте пароль, и файл будет зашифрован на диске с помощью SQLCipher.","Bir parola belirleyin, dosya SQLCipher ile bekleme halinde şifrelenir.","Задайте пароль, і файл буде зашифровано на диску за допомогою SQLCipher.",Đặt mật khẩu và tệp sẽ được mã hóa khi lưu trữ bằng SQLCipher.,设个密码，文件就由 SQLCipher 静态加密。,設個密碼，檔案就由 SQLCipher 靜態加密。,Nastavi geslo in datoteka bo šifrirana na disku s SQLCipher.,Ange ett lösenord så krypteras filen i vila med SQLCipher.,암호를 설정하면 파일이 SQLCipher로 저장 시 암호화됩니다.
 ProductFeatures6,Text,"AES-256, per-page HMAC-SHA512, SQLCipher's own key derivation.","AES-256, প্রতি পৃষ্ঠায় HMAC-SHA512, SQLCipher-এর নিজস্ব কী ডেরিভেশন।","AES-256, HMAC-SHA512 na stránku, vlastní odvození klíče SQLCipheru.","AES-256, HMAC-SHA512 pro Seite, SQLCiphers eigene Schlüsselableitung.","AES-256, HMAC-SHA512 por página y la derivación de clave del propio SQLCipher.","AES-256, HMAC-SHA512 par page, la dérivation de clé de SQLCipher lui-même.","AES-256, oldalankénti HMAC-SHA512, az SQLCipher saját kulcsának levezetése.","AES-256, HMAC-SHA512 per pagina, la derivazione di chiave di SQLCipher stesso.",AES-256、ページごとの HMAC-SHA512、SQLCipher 自身の鍵導出。,"AES-256, әр бетке HMAC-SHA512, SQLCipher-дің өз кілт шығару әдісі.","AES-256, HMAC-SHA512 per side og SQLCiphers egen nøkkelavledning.","AES-256, HMAC-SHA512 na stronę i własna derywacja klucza SQLCipher.","AES-256, HMAC-SHA512 por página, derivação de chave própria do SQLCipher.","AES-256, HMAC-SHA512 для каждой страницы, собственная выработка ключа SQLCipher.","AES-256, sayfa başına HMAC-SHA512, SQLCipher'ın kendi anahtar türetmesi.","AES-256, HMAC-SHA512 для кожної сторінки, власне вироблення ключа SQLCipher.","AES-256, HMAC-SHA512 trên từng trang, cùng cơ chế dẫn xuất khóa riêng của SQLCipher.",AES-256、每页 HMAC-SHA512、SQLCipher 自带的密钥派生。,AES-256、每頁 HMAC-SHA512、SQLCipher 自帶的金鑰派生。,"AES-256, HMAC-SHA512 za vsako stran in izpeljava ključa, ki jo zagotavlja SQLCipher.","AES-256, HMAC-SHA512 per sida, SQLCiphers egen nyckelhärledning.","AES-256, 페이지별 HMAC-SHA512, SQLCipher 자체 키 파생."
 ProductFeatures7,Text,"Opt-in: no password leaves it plain SQLite, readable by anything.","ঐচ্ছিক: পাসওয়ার্ড না থাকলে সাধারণ SQLite, যেকোনো কিছু দিয়ে পড়া যায়।","Volitelné: bez hesla zůstává obyčejné SQLite, čitelné čímkoli.","Opt-in: ohne Passwort bleibt es normales SQLite, für alles lesbar.","Opcional: sin contraseña queda como SQLite normal, legible por cualquier cosa.","Optionnel : sans mot de passe, il reste du SQLite ordinaire, lisible par tout.","Opt-in: semmilyen jelszó nem hagyja sima SQLite-t, bármivel olvasható.","Opzionale: senza password resta SQLite in chiaro, leggibile da qualsiasi cosa.",任意選択：パスワードなしなら普通の SQLite のまま、何でも読めます。,"Қалауыңызша: құпия сөзсіз ол кәдімгі SQLite күйінде қалады, кез келген нәрсе оқи алады.","Valgfritt: uten passord forblir den vanlig SQLite, lesbar for hva som helst.","Opcjonalnie: bez hasła plik pozostaje zwykłym SQLite, czytelnym dla wszystkiego.","Opcional: sem senha, o arquivo continua em SQLite puro, legível por qualquer programa.","По желанию: без пароля это обычный SQLite, читаемый чем угодно.","İsteğe bağlı: parola yoksa düz SQLite kalır, her şeyle okunur.","За бажанням: без пароля це звичайний SQLite, який читається чим завгодно.",Tùy chọn bật: không đặt mật khẩu thì tệp vẫn là SQLite thuần và công cụ nào cũng có thể đọc.,可选：不设密码就是普通 SQLite，什么都能读。,可選：不設密碼就是普通 SQLite，什麼都能讀。,"Po izbiri: brez gesla ostane navadna zbirka SQLite, berljiva z običajnimi orodji.","Aktivt val: utan lösenord förblir filen vanlig SQLite, läsbar för vad som helst.",선택 사항: 암호가 없으면 일반 SQLite로 유지되어 무엇으로든 읽을 수 있습니다.
