@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('kcal-theme');if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,black:1}[t]){var v=localStorage.getItem('kcal-accent');if(v)d.style.setProperty('--accent',v);}}}catch(e){}
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('kcal-theme');if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,black:1,trashpolka:1}[t]){var v=localStorage.getItem('kcal-accent');if(v)d.style.setProperty('--accent',v);}}}catch(e){}
 var bg={dark:'#1c1c1c',light:'#dcdcdc',black:'#000000',blood:'#240c0d',greed:'#002115',cyanotic:'#001a28',ectoplasm:'#314548',decay:'#514e48',malaise:'#3f4947',sepulchre:'#454039',delirium:'#3e3c50',mourning:'#3b3642'};d.style.backgroundColor=bg[t]||bg.dark;})();</script>
 <link rel="preload" href="brand/KillerSans-Regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Punktype.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Lacquer-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,7 +18,7 @@ var bg={dark:'#1c1c1c',light:'#dcdcdc',black:'#000000',blood:'#240c0d',greed:'#0
 <meta property="og:image" content="https://killendar.net/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script defer src="https://koya.thekiller.net/script.js" data-website-id="158a903b-5f16-45b9-98c6-9c8eab4a519f"></script>
-<link rel="stylesheet" href="kd.css?v=25">
+<link rel="stylesheet" href="kd.css?v=26">
 <style>
 .content-inner { max-width: 1440px; margin: 0 auto; padding: 26px 28px 50px; }
 .page-sub { text-align: center; color: var(--muted); font-size: 14.5px; margin: 0 0 30px; }
@@ -108,6 +108,7 @@ html[data-theme="light"] .kbd-group h4 { text-shadow: none; }
 <button class="swatch sw-sepulchre" data-theme="sepulchre" title="Sepulchre"></button>
 <button class="swatch sw-delirium" data-theme="delirium" title="Delirium"></button>
 <button class="swatch sw-mourning" data-theme="mourning" title="Mourning"></button>
+<button class="swatch sw-trashpolka" data-theme="trashpolka" title="Trash Polka"></button>
 </div>
 <div class="acc-fly accent-switch" id="accentSwitch">
 <button class="acc-toggle" id="accentToggle" aria-haspopup="true" aria-expanded="false" title="Accent color"></button>
@@ -601,6 +602,7 @@ eight, so the fourteen themes come to 49 looks in all; the other nine carry thei
 })();
 </script>
 <script src="kd-i18n.js?v=12"></script>
-<script src="kd.js?v=17"></script>
+<script src="trash-polka.js?v=1"></script>
+<script src="kd.js?v=18"></script>
 </body>
 </html>

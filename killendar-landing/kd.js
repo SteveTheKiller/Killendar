@@ -9,7 +9,9 @@
 (function () {
   'use strict';
 
-  var THEMES = ['dark', 'light', 'black', 'blood', 'greed', 'cyanotic', 'ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning'];
+  var THEMES = ['dark', 'light', 'black', 'blood', 'greed', 'cyanotic', 'ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning', 'trashpolka'];
+  // Trash Polka takes an accent too, but keeps its own, stored apart from the neutral families.
+  var TP_ACCENT_KEY = 'kcal-tp-accent';
   var THEMED = ['blood', 'greed', 'cyanotic', 'ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning'];  // fixed-color wordmark art
 
   // Per-family accents. Each neutral defines its own red, and Dark's #DD504B is the one the
@@ -17,7 +19,9 @@
   var ACCENTS = {
     dark:  { Red: '#FF7C77', Orange: '#E8962C', Yellow: '#EAD900', Green: '#22BB56', Teal: '#1FB8A8', Blue: '#50AEE8', Purple: '#C08FE6', Magenta: '#FF6CD1' },
     light: { Red: '#931A1A', Orange: '#E8962C', Yellow: '#F2C500', Green: '#1B5E20', Teal: '#095E5B', Blue: '#165883', Purple: '#5A1690', Magenta: '#A3006E' },
-    black: { Red: '#FF3131', Orange: '#FF910A', Yellow: '#FFEB00', Green: '#00FF66', Teal: '#0AFFE7', Blue: '#298DFF', Purple: '#C34AFF', Magenta: '#FF2BBD' }
+    black: { Red: '#FF3131', Orange: '#FF910A', Yellow: '#FFEB00', Green: '#00FF66', Teal: '#0AFFE7', Blue: '#298DFF', Purple: '#C34AFF', Magenta: '#FF2BBD' },
+    // Trash Polka: hover and pressed stay on the base color, like the app.
+    trashpolka: { Red: '#D7263D', Orange: '#EE7B22', Yellow: '#EED500', Green: '#7A9A3A', Teal: '#1E9A96', Blue: '#3A6FD0', Purple: '#8A4CC2', Magenta: '#E4588E' }
   };
   var DEFAULT_ACCENT = 'Red';
 
@@ -30,7 +34,8 @@
 
   function theme() { return root.getAttribute('data-theme') || 'dark'; }
   function hasAccents(t) { return Object.prototype.hasOwnProperty.call(ACCENTS, t); }
-  function accentName() { return read('kcal-accent-name') || DEFAULT_ACCENT; }
+  function accentKey(t) { return t === 'trashpolka' ? TP_ACCENT_KEY : 'kcal-accent-name'; }
+  function accentName() { return read(accentKey(theme())) || DEFAULT_ACCENT; }
 
   function buildThemeFlyout() {
     var group = document.querySelector('.topbar .tgrp');
@@ -93,7 +98,8 @@
   function applyAccent(name) {
     var t = theme(), sw = $('accentSwitch');
     root.toggleAttribute('data-yellow-outline', t === 'light' && hasAccents(t) && (name === 'Yellow' || name === 'Orange'));
-    ['dark', 'light', 'black'].forEach(function (neutralTheme) {
+    ['dark', 'light', 'black', 'trashpolka'].forEach(function (neutralTheme) {
+      if ((neutralTheme === 'trashpolka') !== (t === 'trashpolka')) return;
       var preview = ACCENTS[neutralTheme][name] || ACCENTS[neutralTheme][DEFAULT_ACCENT];
       document.querySelectorAll('.sw-' + neutralTheme).forEach(function (dot) {
         dot.style.setProperty('--sw-accent', neutralTheme === 'light' && name === 'Yellow' ? 'linear-gradient(#FFF5A3, #FFD43B)' : fillOf(preview));
@@ -105,6 +111,7 @@
       root.style.removeProperty('--btn-text');
       root.style.removeProperty('--accent-text');
       if (sw) sw.hidden = true;    // .accent-switch[hidden] keeps the layout slot, so nothing shifts
+      if (window.TrashPolka) window.TrashPolka.clear();
       updateLogos();
       return;
     }
@@ -115,7 +122,8 @@
     root.style.setProperty('--btn-text', readableOn(fillOf(hex)));
     root.style.setProperty('--accent-text', readableOn(hex));
     store('kcal-accent', hex);
-    store('kcal-accent-name', name);
+    store(accentKey(t), name);
+    if (window.TrashPolka) { if (t === 'trashpolka') window.TrashPolka.apply(hex); else window.TrashPolka.clear(); }
     paintAccents();
     updateLogos();
   }
@@ -135,7 +143,8 @@
       // Three variants, not two. Black is its own family with its own six hexes (its red is
       // #FF2929, not dark's #DD504B), so using the dark art there would put a wordmark on the
       // page whose accent disagreed with every other accent on it.
-      var variant = (t === 'light') ? 'light' : (t === 'black') ? 'black' : 'dark';
+      // Trash Polka has no wordmark art of its own yet, so it uses the Black one in its accent.
+      var variant = (t === 'light') ? 'light' : (t === 'black' || t === 'trashpolka') ? 'black' : 'dark';
       var color = hasAccents(t) ? accentName().toLowerCase() : DEFAULT_ACCENT.toLowerCase();
       src = 'brand/killendar-logo-' + variant + '-' + color + '.svg';
     }
