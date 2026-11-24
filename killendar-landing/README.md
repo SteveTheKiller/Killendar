@@ -23,7 +23,7 @@ spacing, grain, scrollbars and pane treatment are the family's rather than a rei
 | `_headers` | Cloudflare security headers, including the CSP. |
 | `robots.txt`, `sitemap.xml` | All three pages are listed. |
 | `grain.png` | The family texture, byte-identical to shell-landing's. |
-| `og-image.png` | 1200x630, generated from the real icon and the real wordmark font. |
+| `og-image.jpg` | 1200x630, generated from the real icon and the real wordmark font. JPEG at quality 88 keeps it near 200KB, small enough for every link unfurler. |
 | `brand/` | `kd-icon.png`, `kd-icon.ico`, the Punktype, Lacquer and Killer Sans TTFs the wordmark and headings render in (licenses beside them), and the wordmark SVGs. |
 
 The wordmark is an `<img>`, not styled text, matching the rest of the family. `brand/` holds 18
