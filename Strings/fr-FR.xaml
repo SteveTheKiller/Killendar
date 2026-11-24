@@ -722,4 +722,13 @@
     <sys:String x:Key="Str_Scroll_Down">Défiler vers le bas</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Défiler vers la gauche</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Défiler vers la droite</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">Nouveautés de la {0}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">Compris</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">Sécurité</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">Corrigé</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">Modifié</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">Ajouté</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">Supprimé</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">Obsolète</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Afficher les nouveautés après les mises à jour</sys:String>
 </ResourceDictionary>

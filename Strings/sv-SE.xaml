@@ -747,4 +747,13 @@
     <sys:String x:Key="Str_Scroll_Down">Rulla nedåt</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Rulla åt vänster</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Rulla åt höger</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">Nyheter i {0}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">Uppfattat</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">Säkerhet</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">Åtgärdat</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">Ändrat</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">Tillagt</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">Borttaget</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">Föråldrat</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Visa ändringslogg efter uppdateringar</sys:String>
 </ResourceDictionary>

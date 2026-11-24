@@ -749,4 +749,13 @@
     <sys:String x:Key="Str_Scroll_Down">Прокрутить вниз</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Прокрутить влево</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Прокрутить вправо</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">Что нового в {0}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">Понятно</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">Безопасность</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">Исправлено</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">Изменено</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">Добавлено</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">Удалено</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">Устарело</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Показывать список изменений после обновлений</sys:String>
 </ResourceDictionary>

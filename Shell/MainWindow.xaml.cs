@@ -25,7 +25,7 @@ namespace Killendar.Shell
             Controls.SidebarEdgeFade.Attach(AgendaScroll);
             _tray = KillerFamily.Shell.CloseToTray.Attach(this, Services.AppInfo.DisplayName, Loc, () => AboutController.CloseToTrayEnabled,
                 brand: () => KillerFamily.Shell.CloseToTray.Brand(new Controls.AppIcon { Source = WordmarkTitleIcon.Source }, "The ", "Killendar"));
-            new KillerFamily.Accessibility.OverlayFocus(this).Track(ShortcutsOverlay, AboutOverlay);
+            new KillerFamily.Accessibility.OverlayFocus(this).Track(ShortcutsOverlay, AboutOverlay, WhatsNewOverlay);
             var titleFrames = System.Windows.Media.Imaging.BitmapDecoder.Create(
                 new System.Uri("pack://application:,,,/Resources/kd-icon.ico"),
                 System.Windows.Media.Imaging.BitmapCreateOptions.None,
@@ -66,6 +66,10 @@ namespace Killendar.Shell
                     if (string.Equals(Settings.Get("AppointmentSidebarOpen"), "1",
                                       System.StringComparison.Ordinal))
                         RestoreSidebarPanel();
+                    // Once after an update, the new version's changelog (Shell/WhatsNew.cs). The
+                    // unlock prompt above is modal, so the calendar is open by now. This runs ahead
+                    // of the update check, so an update offer never covers it.
+                    ShowWhatsNewAfterUpdate();
                     // After the unlock prompt, so an update offer never stacks on it (About.cs).
                     _about.CheckOnStartup();
                 }), System.Windows.Threading.DispatcherPriority.Background);

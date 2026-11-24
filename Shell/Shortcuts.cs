@@ -60,6 +60,9 @@ namespace Killendar.Shell
                 return;
             }
 
+            // The What's new card is modal: Esc closes it and the app's shortcuts wait behind it.
+            if (WhatsNewOwnsKey(e)) return;
+
             if (AboutOverlay.Visibility == Visibility.Visible || ShortcutsOverlay.Visibility == Visibility.Visible)
             {
                 if (e.Key == Key.Escape)

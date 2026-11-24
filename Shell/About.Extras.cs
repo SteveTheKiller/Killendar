@@ -5,7 +5,8 @@ namespace Killendar.Shell
 {
     /// <summary>
     /// APP-OWNED: the rows Killendar's About card adds to the shared core (Shell/About.cs): Start with
-    /// Windows, Close to tray and Copy diagnostics, plus the frame dimming behind an open overlay.
+    /// Windows, Close to tray and Copy diagnostics, plus the frame dimming behind an open overlay
+    /// and the What's new card's hooks.
     /// Kept out of the kit drift check (KillerHarness family/kit-owned.json).
     /// </summary>
     public partial class MainWindow : IAboutStartup, IAboutTray
@@ -34,6 +35,20 @@ namespace Killendar.Shell
             {
                 StatusText.Text = Loc("Str_About_DiagnosticsFailed");   // another program is holding the clipboard
             }
+        }
+
+        // The What's new card (Shell/WhatsNew.cs) waits for an open calendar. A canceled unlock
+        // prompt shuts the app down but returns into the startup code, and a skipped run records
+        // nothing, so the card still shows on the next start. Demo screenshots stay clean.
+        partial void SkipWhatsNew(ref bool skip) => skip |= App.IsDemo || !_store.IsOpen;
+
+        // One overlay at a time: the shortcuts and About cards step aside for What's new. They
+        // collapse at once, as the footer version does it, so a fade landing later never brightens
+        // the classic frame behind the new card.
+        partial void ShowingWhatsNew()
+        {
+            ShortcutsOverlay.Visibility = Visibility.Collapsed;
+            AboutOverlay.Visibility = Visibility.Collapsed;
         }
 
         // The classic frame dims behind an open overlay and comes back when it closes.

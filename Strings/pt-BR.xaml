@@ -748,4 +748,13 @@
     <sys:String x:Key="Str_Scroll_Down">Rolar para baixo</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Rolar para a esquerda</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Rolar para a direita</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">Novidades da {0}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">Entendi</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">Segurança</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">Corrigido</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">Alterado</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">Adicionado</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">Removido</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">Obsoleto</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Mostrar as novidades após atualizações</sys:String>
 </ResourceDictionary>
