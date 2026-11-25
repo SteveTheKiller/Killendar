@@ -15,6 +15,7 @@ Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into th
 - A Killendar file from someone else is checked before it opens. A damaged file, or one carrying triggers or views that Killendar never creates, is refused, and its schema cannot run functions with side effects.
 - A new or changed calendar password must be at least 8 characters. Unlocking a calendar that already has a shorter one still works.
 - Setting a password says that copies saved before it, such as old backups, deleted files or sync history, may still be readable on disk.
+- Updates are accepted only when they are signed with the publisher's own signing key. A certificate that merely carries the publisher's name is refused.
 
 ### Fixed
 

@@ -89,6 +89,9 @@ namespace Killendar.Services
             if (!guardEmitted && !elevated)
                 script.AppendLine("try {").AppendLine(Guard).AppendLine("} catch {")
                     .AppendLine("    try { [IO.File]::AppendAllText($plan.Report, [Environment]::NewLine + 'The update helper could not load: ' + $_.Exception.Message) } catch { }")
+                    // The helper runs with PSModulePath cut down to PowerShell's own folder; the app gets the user's back.
+                    .AppendLine("    if ($env:KillerOriginalPSModulePath) { $env:PSModulePath = $env:KillerOriginalPSModulePath }")
+                    .AppendLine("    Remove-Item -LiteralPath Env:KillerOriginalPSModulePath -ErrorAction SilentlyContinue")
                     .AppendLine("    if (Test-Path -LiteralPath $plan.Target) { try { if ($plan.Reopen) { Start-Process -FilePath $plan.Target -ArgumentList $plan.Reopen } else { Start-Process -FilePath $plan.Target } } catch { } }")
                     .AppendLine("    exit 1").AppendLine("}");
             else if (!guardEmitted) script.AppendLine(Guard);
@@ -100,8 +103,14 @@ namespace Killendar.Services
                 script.AppendLine("$publicationLease=$null;$publicationLeaseOwned=$false;try {");
                 script.AppendLine("$publicationLease=New-Object Threading.Mutex($false,$plan.LifecycleMutex)");
                 script.AppendLine("try{$publicationLeaseOwned=$publicationLease.WaitOne(0)}catch [Threading.AbandonedMutexException]{$publicationLeaseOwned=$true}");
-                script.AppendLine("if(-not $publicationLeaseOwned){[IO.File]::AppendAllText($plan.Report,[Environment]::NewLine+'Another KillerTools install or update is running, so this update was not applied.');if($plan.ShowReport){try{& $ops.ShowReport $plan.Report}catch{}};exit 1618}");
-                script.AppendLine("$originalImage=$null;try{$originalImage=& $ops.OpenImage $plan.Target;if((& $ops.HashStream $originalImage) -ne $plan.OriginalHash){throw 'The installed image changed before update publication.'}}catch{[IO.File]::AppendAllText($plan.Report,[Environment]::NewLine+'The original installation is missing or changed, so this update was not applied. '+$_.Exception.Message);if($plan.ShowReport){try{& $ops.ShowReport $plan.Report}catch{}};exit 1618}finally{if($null -ne $originalImage){$originalImage.Dispose()}}");
+                // Both refusals come after the app has closed for the update, so each one reopens
+                // whatever copy is installed, through the same Recover a failed publication uses.
+                // Neither has recorded the installed copy's certificate yet, and Recover refuses a
+                // copy it cannot identify, so CaptureOriginal records it first (an unsigned copy
+                // still fails there and is not started). A missing copy has nothing to reopen.
+                script.AppendLine("if(-not $publicationLeaseOwned){[IO.File]::AppendAllText($plan.Report,[Environment]::NewLine+'Another KillerTools install or update is running, so this update was not applied.');if($plan.ShowReport){try{& $ops.ShowReport $plan.Report}catch{}};if(& $ops.Exists $plan.Target){try{& $ops.CaptureOriginal $plan}catch{};try{& $ops.Recover $plan}catch{}};exit 1618}");
+                script.AppendLine("$originalImage=$null;$imageRefused=$false;try{$originalImage=& $ops.OpenImage $plan.Target;if((& $ops.HashStream $originalImage) -ne $plan.OriginalHash){throw 'The installed image changed before update publication.'}}catch{[IO.File]::AppendAllText($plan.Report,[Environment]::NewLine+'The original installation is missing or changed, so this update was not applied. '+$_.Exception.Message);if($plan.ShowReport){try{& $ops.ShowReport $plan.Report}catch{}};$imageRefused=$true}finally{if($null -ne $originalImage){$originalImage.Dispose()}}");
+                script.AppendLine("if($imageRefused){if(& $ops.Exists $plan.Target){try{& $ops.CaptureOriginal $plan}catch{};try{& $ops.Recover $plan}catch{}};exit 1618}");
             }
             // Whatever the mode, a failed publication reopens the copy that is installed (after the
             // report, where one is shown): the user is not left with the app closed. The elevated
@@ -246,8 +255,11 @@ function Invoke-UpdateImagePublication {
     }
     # A warning replaces the report's text and the report stays; otherwise it goes with the rest.
     $leftovers = @($plan.Download, $plan.Staged, $plan.Backup, $plan.Restore)
+    $kept = ''
     if ($null -ne $warning) {
-        try { & $ops.Report $plan.Report ($warning + [Environment]::NewLine + 'Target: ' + $plan.Target + [Environment]::NewLine + 'Manual download: ' + $plan.Releases) } catch { }
+        $kept = $warning + [Environment]::NewLine + 'Target: ' + $plan.Target + [Environment]::NewLine + 'Manual download: ' + $plan.Releases
+        try { & $ops.Report $plan.Report $kept } catch { }
+        $kept += [Environment]::NewLine
     }
     else { $leftovers += $plan.Report }
     foreach ($path in $leftovers) {
@@ -257,8 +269,9 @@ function Invoke-UpdateImagePublication {
     # administrator from another account, no desktop), and that must never report a finished
     # update as failed or leave its backup behind (2026-10-28 review, DEP-002). The verified image
     # and its parents stay held until the launch has created a process or definitively failed.
+    # A relaunch failure is written after any warning above, never over it.
     try { & $ops.Relaunch $plan }
-    catch { try { & $ops.Report $plan.Report ('Update completed, but automatic relaunch failed: ' + $_.Exception.Message) } catch { } }
+    catch { try { & $ops.Report $plan.Report ($kept + 'Update completed, but automatic relaunch failed: ' + $_.Exception.Message) } catch { } }
     finally {
         $image.Dispose()
         $parents.Dispose()
@@ -555,7 +568,8 @@ $ops.Releases = { param($url)
         }
 
         /// <summary>The guard script for this app: the template with its per-app task prefix filled in.</summary>
-        internal static string Guard => _guard ??= GuardTemplate.Replace("__KILLER_TASK_PREFIX__", TaskPrefix(AppInfo.DisplayName));
+        internal static string Guard => _guard ??= GuardTemplate.Replace("__KILLER_TASK_PREFIX__", TaskPrefix(AppInfo.DisplayName))
+            .Replace("__KILLER_PUBLISHER_KEYS__", string.Join(",", ReleaseIdentity.PublisherPublicKeys));
         private static string? _guard;
 
         // Compiled by Windows PowerShell 5.1, so it stays within C# 5. TrustedUpdate.Publication emits
@@ -681,9 +695,16 @@ public static class KillerUpdateGuard {
         }
     }
     public static bool VerifyTrust(Func<uint, uint, uint> nativeVerify) {
+        bool elevated = true;
+        try { elevated = new WindowsPrincipal(WindowsIdentity.GetCurrent()).IsInRole(WindowsBuiltInRole.Administrator); } catch { }
+        return VerifyTrust(nativeVerify, !elevated);
+    }
+    // An elevated helper never accepts a signature whose revocation check could not finish.
+    public static bool VerifyTrust(Func<uint, uint, uint> nativeVerify, bool allowOfflineRetry) {
         uint status = nativeVerify(1, 0x80);
         if (status == 0) return true;
-        return status == 0x80092013 && nativeVerify(0, 0x1010) == 0;
+        // CRYPT_E_REVOCATION_OFFLINE or CERT_E_REVOCATION_FAILURE: the revocation server could not be reached.
+        return allowOfflineRetry && (status == 0x80092013 || status == 0x800B010E) && nativeVerify(0, 0x1010) == 0;
     }
     // The signer certificate held in the provider data of the WinVerifyTrust call whose state the
     // data block points at (WTD_STATEACTION_VERIFY). False when the file has no signer.
@@ -701,10 +722,22 @@ public static class KillerUpdateGuard {
         IntPtr context = Marshal.ReadIntPtr(entry, IntPtr.Size);
         if (context == IntPtr.Zero) return false;
         using (var certificate = new X509Certificate2(context)) {
+            // A certificate that only carries the publisher's name is no signer of this app.
+            string key;
+            using (var sha = System.Security.Cryptography.SHA256.Create())
+                key = BitConverter.ToString(sha.ComputeHash(certificate.GetPublicKey())).Replace("-", "");
+            if (!PublisherKey(key)) return false;
             thumbprint = certificate.Thumbprint ?? "";
             subject = certificate.GetNameInfo(X509NameType.SimpleName, false);
         }
         return true;
+    }
+    // ReleaseIdentity.PublisherPublicKeys, filled in when the guard is emitted.
+    public static bool PublisherKey(string keySha256) {
+        if (string.IsNullOrEmpty(keySha256)) return false;
+        foreach (string pinned in "__KILLER_PUBLISHER_KEYS__".Split(','))
+            if (string.Equals(pinned, keySha256.Trim(), StringComparison.OrdinalIgnoreCase)) return true;
+        return false;
     }
     private static void CloseVerification(IntPtr dataPtr, ref Guid action) {
         var data = (TrustData)Marshal.PtrToStructure(dataPtr, typeof(TrustData));

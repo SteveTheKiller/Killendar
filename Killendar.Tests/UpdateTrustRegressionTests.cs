@@ -52,7 +52,8 @@ namespace Killendar.Tests
         {
             var incoming = new AssemblyName("Killendar") { Version = new Version(9, 0, 0, 0) };
             ReleaseIdentity.Verify(incoming, "9.0.0", new Version(1, 4, 1),
-                (true, ReleasePublisher), (true, ReleasePublisher), requireInstalledSignature: true);
+                (true, ReleasePublisher), (true, ReleasePublisher), requireInstalledSignature: true,
+                incomingKey: "E09F43EEE1DF45D4FDE291303F671C978DFC992E59FAD9DF29367B7223F0A83B");
         }
 
         [Theory]

@@ -82,7 +82,7 @@ namespace Killendar.Services
         }
 
         /// <summary>Asks GitHub for the latest release tag and returns it only when it is newer than
-        /// <paramref name="current"/>, as "v1.2.3". Null when there is nothing newer, or on any
+        /// <paramref name="current"/>, as its tag reads ("v1.2.3" or "1.2.3"). Null when there is nothing newer, or on any
         /// failure: with no internet this has to stay quiet. Times out fast.</summary>
         internal static async Task<string?> CheckAsync(Version? current)
         {
@@ -436,7 +436,9 @@ namespace Killendar.Services
             bool elevate = target.Machine || !platform.CanWrite(Path.GetDirectoryName(replaced)!);
             string script = PackageHelperScript(download, replaced, target, elevate, self.Id, self.StartTime.ToUniversalTime().Ticks);
             var start = HelperStart(script);
-            if (elevate) start.Verb = "runas";
+            // ShellExecute hands an elevated child this environment, so it must carry nothing that
+            // loads code into the runtime.
+            if (elevate) { ElevatedStart.RefuseInjectedEnvironment(); start.Verb = "runas"; }
             if (platform.Start(start) is null)
                 throw new IOException("The update helper did not start. Download retained at: " + download);
         }
@@ -488,7 +490,7 @@ namespace Killendar.Services
                 UseShellExecute = true,
                 WorkingDirectory = Path.GetTempPath()
             };
-            if (elevate) start.Verb = "runas";
+            if (elevate) { ElevatedStart.RefuseInjectedEnvironment(); start.Verb = "runas"; }
             if (platform.Start(start) is null)
                 throw new IOException("The update installer did not start. Download retained at: " + download);
         }
