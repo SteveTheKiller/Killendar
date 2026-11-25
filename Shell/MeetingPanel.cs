@@ -59,7 +59,7 @@ namespace Killendar.Shell
 
         private void JoinMeeting_Click(object sender, RoutedEventArgs e)
         {
-            if (_meetingLink != null && MeetingInfo.SafeLink(_meetingLink)) WebLink.Open(_meetingLink);
+            if (_meetingLink != null && MeetingInfo.LaunchUri(_meetingLink) is { } uri) WebLink.Open(uri);
         }
     }
 }

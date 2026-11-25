@@ -11,6 +11,7 @@ Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into th
 ### Security
 
 - A repeating invite in a time zone that claims to start centuries ago no longer slows every repaint. Its count is worked out per clock change instead of walking every date since it began.
+- Join opens the checked, normalized meeting address, and a link with spaces or quotes in it is not offered at all.
 
 ### Fixed
 

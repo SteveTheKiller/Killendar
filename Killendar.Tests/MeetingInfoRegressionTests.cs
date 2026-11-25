@@ -46,8 +46,20 @@ namespace Killendar.Tests
         [InlineData("URL:javascript:alert(1)", null)]
         [InlineData("URL:file:///C:/Windows/System32/calc.exe", null)]
         [InlineData(@"URL:\\server\share\run.exe", null)]
+        [InlineData("URL:https://teams.microsoft.com/x\" --flag", null)]
+        [InlineData("URL:https://meet.example.com/a b", null)]
+        [InlineData("URL:https://meet.example.com/a\tb", null)]
+        [InlineData("URL:https://Meet.Example.com/abc", "https://meet.example.com/abc")]
         public void OnlyWebLinksCanBeJoined(string kept, string? link)
             => Assert.Equal(link, MeetingInfo.From(Imported(kept, "ORGANIZER:mailto:a@example.com"))!.Link);
+
+        [Theory]
+        [InlineData("https://teams.microsoft.com/x\" --flag", null)]
+        [InlineData("https://meet.example.com/a%20b", "https://meet.example.com/a%20b")]
+        [InlineData("https://Meet.Example.com/abc", "https://meet.example.com/abc")]
+        [InlineData("mailto:a@example.com", null)]
+        public void JoinHandsTheShellOnlyTheNormalizedAddress(string raw, string? launched)
+            => Assert.Equal(launched, MeetingInfo.LaunchUri(raw));
 
         [Fact]
         public void FindsAMeetingLinkInTheLocation()

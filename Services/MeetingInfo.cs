@@ -85,17 +85,18 @@ namespace Killendar.Services
                                        value.Trim().Equals("CONFIDENTIAL", StringComparison.OrdinalIgnoreCase);
                         break;
                     default:
-                        if (info.Link == null && Array.IndexOf(LinkProperties, name) >= 0 && SafeLink(value.Trim()))
-                            info.Link = value.Trim();
+                        if (info.Link == null && Array.IndexOf(LinkProperties, name) >= 0)
+                            info.Link = LaunchUri(value.Trim());
                         break;
                 }
             }
             if (!meeting) return null;
             if (info.Link == null)
                 foreach (var text in new[] { ev.Location, ev.Description })
-                    if (!string.IsNullOrEmpty(text) && MeetingHost.Match(text) is { Success: true } m && SafeLink(m.Value))
+                    if (!string.IsNullOrEmpty(text) && MeetingHost.Match(text) is { Success: true } m &&
+                        LaunchUri(m.Value.TrimEnd('.', ',', ')', ';')) is { } found)
                     {
-                        info.Link = m.Value.TrimEnd('.', ',', ')', ';');
+                        info.Link = found;
                         break;
                     }
             return info;
@@ -103,10 +104,20 @@ namespace Killendar.Services
 
         /// <summary>Only an absolute http or https address with a host: nothing that runs a
         /// program, opens a file or a share, or executes script.</summary>
-        public static bool SafeLink(string url) =>
-            Uri.TryCreate(url, UriKind.Absolute, out var uri) &&
-            (uri.Scheme == Uri.UriSchemeHttps || uri.Scheme == Uri.UriSchemeHttp) &&
-            !string.IsNullOrEmpty(uri.Host) && !uri.IsUnc;
+        public static bool SafeLink(string url) => LaunchUri(url) != null;
+
+        /// <summary>The normalized address to hand the shell, or null when the text is not a
+        /// plain web link. Raw text with spaces, quotes or control characters is refused
+        /// rather than escaped, so nothing the invite wrote reaches a browser's command line.</summary>
+        public static string? LaunchUri(string url)
+        {
+            if (string.IsNullOrEmpty(url) || url.Any(c => char.IsWhiteSpace(c) || char.IsControl(c) || c == '"'))
+                return null;
+            if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) ||
+                (uri.Scheme != Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeHttp) ||
+                string.IsNullOrEmpty(uri.Host) || uri.IsUnc) return null;
+            return uri.AbsoluteUri;
+        }
 
         public static bool IsFree(CalendarEvent ev) =>
             ev.KeptProperties.Any(line =>
