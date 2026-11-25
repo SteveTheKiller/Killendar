@@ -383,6 +383,7 @@
     <sys:String x:Key="Str_Status_PwChanged">Lösenordet har ändrats</sys:String>
     <sys:String x:Key="Str_Status_PwRemoved">Lösenordet har tagits bort - den här Killendar-filen är inte längre krypterad</sys:String>
     <sys:String x:Key="Str_Status_PwMismatch">De två lösenorden stämmer inte överens</sys:String>
+    <sys:String x:Key="Str_Status_PwTooShort">Lösenordet måste vara minst {0} tecken långt</sys:String>
     <sys:String x:Key="Str_Status_PwFailed">Det gick inte att ändra lösenordet: {0}</sys:String>
     <sys:String x:Key="Str_Status_PwBackupKept">Lösenordet har ändrats, men den tidigare kopian kunde inte tas bort: {0}</sys:String>
     <sys:String x:Key="Str_Status_PwPlainBackupKept">Den här Killendar-filen är nu krypterad, men den tidigare okrypterade kopian kunde inte tas bort. Ta bort den själv: {0}</sys:String>

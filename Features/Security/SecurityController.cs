@@ -512,6 +512,11 @@ namespace Killendar.Features
                         _host.SetStatus(_host.Loc("Str_Status_PwMismatch"));
                         return;
                     }
+                    if (PasswordRules.TooShort(dlg.Password))
+                    {
+                        _host.SetStatus(string.Format(_host.Loc("Str_Status_PwTooShort"), PasswordRules.MinimumLength));
+                        return;
+                    }
                     var outcome = _store.SetPassword(dlg.Password);
                     _password = dlg.Password;
                     outcome = AfterPasswordChange(outcome, _password);
@@ -531,6 +536,11 @@ namespace Killendar.Features
                     if (dlg.Password != dlg.PasswordConfirm)
                     {
                         _host.SetStatus(_host.Loc("Str_Status_PwMismatch"));
+                        return;
+                    }
+                    if (!string.IsNullOrEmpty(dlg.Password) && PasswordRules.TooShort(dlg.Password))
+                    {
+                        _host.SetStatus(string.Format(_host.Loc("Str_Status_PwTooShort"), PasswordRules.MinimumLength));
                         return;
                     }
                     var outcome = _store.SetPassword(string.IsNullOrEmpty(dlg.Password) ? null : dlg.Password);
