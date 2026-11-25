@@ -168,7 +168,7 @@ namespace Killendar
             if (e.Args.Length > 0 &&
                 string.Equals(e.Args[0], "/silent", StringComparison.OrdinalIgnoreCase))
             {
-                Shutdown(DoSilentInstall());
+                Shutdown(RunElevatedMode(DoSilentInstall));
                 return;
             }
 
@@ -185,14 +185,16 @@ namespace Killendar
                     SetupLocale.Apply(LocaleManager.Initialize);   // the prompt in the saved language
                 }
                 Controls.TaskbarIdentity.UseUninstall();
-                Shutdown(e.Args.Length <= 2 ? Uninstall(silent, e.Args.Length == 2 ? e.Args[1] : null)
-                    : KillerFamily.Deployment.InstallerExitCodes.SecurityRejected);
+                // Only the elevated copy takes the door check; a per-user uninstall is not elevated.
+                Func<int> uninstall = () => Uninstall(silent, e.Args.Length == 2 ? e.Args[1] : null);
+                Shutdown(e.Args.Length > 2 ? KillerFamily.Deployment.InstallerExitCodes.SecurityRejected
+                    : KillerFamily.Deployment.InstallerExitCodes.IsElevated() ? RunElevatedMode(uninstall) : uninstall());
                 return;
             }
 
             if (e.Args.Length > 0 && string.Equals(e.Args[0], "/remove-machine-conflict", StringComparison.OrdinalIgnoreCase))
             {
-                Shutdown(RemoveMachineInstallConflict());
+                Shutdown(RunElevatedMode(RemoveMachineInstallConflict));
                 return;
             }
 

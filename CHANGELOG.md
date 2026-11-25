@@ -16,6 +16,7 @@ Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into th
 - A new or changed calendar password must be at least 8 characters. Unlocking a calendar that already has a shorter one still works.
 - Setting a password says that copies saved before it, such as old backups, deleted files or sync history, may still be readable on disk.
 - Updates are accepted only when they are signed with the publisher's own signing key. A certificate that merely carries the publisher's name is refused.
+- Installs, uninstalls and repairs that run as administrator refuse to start when the environment sets a variable that can load code into them, such as COR_PROFILER or DOTNET_ROOT. The all-users install copies the program that is actually running, never whatever file now sits at its path, and checks it is signed with the publisher's key.
 
 ### Fixed
 
