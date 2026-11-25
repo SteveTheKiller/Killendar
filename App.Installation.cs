@@ -6,10 +6,6 @@ using System.Windows;
 using Killendar.Services;
 using Microsoft.Win32;
 
-// Every DllImport in Killendar names a Windows DLL, so none may resolve from beside the exe.
-// SQLCipher's native DLL is loaded by full path (SqlCipherBootstrap), not through a DllImport here.
-[assembly: System.Runtime.InteropServices.DefaultDllImportSearchPaths(System.Runtime.InteropServices.DllImportSearchPath.System32)]
-
 namespace Killendar
 {
     /// <summary>The older-over-newer check shared by the per-user and all-users install paths.</summary>
@@ -135,7 +131,6 @@ namespace Killendar
             {
                 try
                 {
-                    ElevatedStart.RefuseInjectedEnvironment();
                     using var p = Process.Start(new ProcessStartInfo(current, "/remove-machine-conflict")
                     { UseShellExecute = true, Verb = "runas" });
                     if (p == null) return;
@@ -206,31 +201,16 @@ namespace Killendar
         {
             bool exists = File.Exists(installedExe);
             var installed = exists ? CodeSignature.GetSignerInfo(installedExe) : (false, "", "");
-            var incoming = CodeSignature.GetVerifiedSigner(heldSource);
-            CheckInstallSource(exists, (installed.Item1, installed.Item2), (incoming.valid, incoming.subject), incoming.key);
+            var incoming = CodeSignature.GetSignerInfo(heldSource);
+            CheckInstallSource(exists, (installed.Item1, installed.Item2), (incoming.valid, incoming.subject));
         }
 
         /// <summary>A first install has no installed copy to match, so the incoming file only has to
-        /// carry a valid signature from the publisher on a pinned key. Read as an unsigned installed
-        /// copy instead, it fell to the development-build rule and refused the signed release (1.4.1).</summary>
+        /// carry a valid signature from the publisher. Read as an unsigned installed copy instead, it
+        /// fell to the development-build rule and refused the signed release (1.4.1).</summary>
         internal static void CheckInstallSource(bool installedExists, (bool valid, string subject) installed,
-            (bool valid, string subject) incoming, string? incomingKey)
-            => ReleaseIdentity.VerifySigner(installedExists ? installed : incoming, incoming, false, incomingKey: incomingKey);
-
-        /// <summary>Every elevated mode goes through here: the door check (<see cref="ElevatedStart.Enter"/>)
-        /// first, and a refusal there is the installer's security exit code, with nothing run.</summary>
-        internal static int RunElevatedMode(Action enter, Func<int> mode)
-        {
-            try { enter(); }
-            catch (Exception ex)
-            {
-                Console.Error.WriteLine("Administrator operation refused: " + ex.Message);
-                return KillerFamily.Deployment.InstallerExitCodes.SecurityRejected;
-            }
-            return mode();
-        }
-
-        private static int RunElevatedMode(Func<int> mode) => RunElevatedMode(ElevatedStart.Enter, mode);
+            (bool valid, string subject) incoming)
+            => ReleaseIdentity.VerifySigner(installedExists ? installed : incoming, incoming, false);
 
         private static bool ConfirmDowngrade(string runningExe, string installedExe)
             => InstallDowngrade.Accepted(runningExe, installedExe,
@@ -244,7 +224,6 @@ namespace Killendar
         {
             try
             {
-                ElevatedStart.RefuseInjectedEnvironment();
                 var psi = new ProcessStartInfo(Process.GetCurrentProcess().MainModule!.FileName, "/silent")
                 {
                     UseShellExecute = true,
@@ -305,7 +284,7 @@ namespace Killendar
                 // The same per-folder lease the update helpers take, so an install and an update
                 // of one folder never publish over each other.
                 using var installLease = KillerFamily.Deployment.InstallerExitCodes.Acquire(AppName, installDir);
-                var (valid, _, _, _) = CodeSignature.GetVerifiedSigner(Process.GetCurrentProcess().MainModule!.FileName);
+                var (valid, _, _) = CodeSignature.GetSignerInfo();
                 if (!valid)
                 {
                     Console.Error.WriteLine("Silent install refused: EXE has no valid Authenticode signature.");
@@ -325,11 +304,11 @@ namespace Killendar
                     try { File.SetAttributes(installExe, FileAttributes.Normal); } catch { }
                 }
                 // The image this process mapped, read through a handle that blocks writers and
-                // renames, published only as a hash-matched copy signed on the publisher's pinned
-                // key (KSH-SEC-02). Copying by path would install whatever sits at that path now.
+                // renames, and published only as a hash-matched copy signed by the publisher. A copy
+                // by path would install whatever another user put at that path (KSH-SEC-02).
                 if (File.Exists(installExe))
                 {
-                    var installed = CodeSignature.GetVerifiedSigner(installExe);
+                    var installed = CodeSignature.GetSignerInfo(installExe);
                     if (installed.valid && !CodeSignature.SamePublisher(installed.subject, ReleaseIdentity.PublisherCommonName))
                         throw new System.Security.SecurityException("The installed copy is not signed by the publisher.");
                 }
@@ -476,17 +455,13 @@ namespace Killendar
         {
             return UninstallWorkflow.RequestElevation(machine,
                 KillerFamily.Deployment.InstallerExitCodes.IsElevated,
-                () =>
+                () => Process.Start(new ProcessStartInfo(
+                    Process.GetCurrentProcess().MainModule!.FileName,
+                    (silent ? "/uninstall-silent " : "/uninstall ") + operationId)
                 {
-                    ElevatedStart.RefuseInjectedEnvironment();
-                    return Process.Start(new ProcessStartInfo(
-                        Process.GetCurrentProcess().MainModule!.FileName,
-                        (silent ? "/uninstall-silent " : "/uninstall ") + operationId)
-                    {
-                        UseShellExecute = true,
-                        Verb = "runas",
-                    });
-                }, ex =>
+                    UseShellExecute = true,
+                    Verb = "runas",
+                }), ex =>
                 {
                     // The console line is a package-manager log and stays English.
                     if (silent) Console.Error.WriteLine("Uninstall could not request administrator access:\n" + ex.Message);
@@ -504,11 +479,6 @@ namespace Killendar
             bool machine = args[1] == "machine";
             if (machine && !KillerFamily.Deployment.InstallerExitCodes.IsElevated())
                 return KillerFamily.Deployment.InstallerExitCodes.AccessDenied;
-            return machine ? RunElevatedMode(() => RunUninstallWorker(args, machine)) : RunUninstallWorker(args, machine);
-        }
-
-        private static int RunUninstallWorker(string[] args, bool machine)
-        {
             int result = new DeferredUninstall().RunWorker(Process.GetCurrentProcess().MainModule!.FileName,
                 UninstallStagingRoot(machine), machine ? MachineInstallDir : InstallDir, OwnedUninstallFiles(machine),
                 machine, args[2], () => RemoveUninstallMetadata(machine),

@@ -13,8 +13,7 @@ Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into th
 - A repeating invite in a time zone that claims to start centuries ago no longer slows every repaint. Its count is worked out per clock change instead of walking every date since it began.
 - Join opens the checked, normalized meeting address, and a link with spaces or quotes in it is not offered at all.
 - A Killendar file from someone else is checked before it opens. A damaged file, or one carrying triggers or views that Killendar never creates, is refused, and its schema cannot run functions with side effects.
-- Updates are accepted only when they are signed with the publisher's own signing key. A certificate that merely carries the publisher's name is refused.
-- Installs, uninstalls and repairs that run as administrator refuse to start when the environment sets a variable that can load code into them, such as COR_PROFILER or DOTNET_ROOT. The all-users install copies the program that is actually running, never whatever file now sits at its path, and checks it is signed with the publisher's key.
+- The all-users install copies the program that is actually running, never whatever file another user has since put at its path.
 
 ### Fixed
 

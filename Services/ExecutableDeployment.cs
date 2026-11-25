@@ -78,19 +78,21 @@ namespace Killendar.Services
         /// actually mapped (<see cref="OpenRunningImage"/>), never whatever file now sits at the
         /// path it started from, and publishes the copy only when its bytes hash to the held image.
         /// With <paramref name="requireSignature"/> the copy must also carry a valid signature from
-        /// the release publisher on a pinned key (<see cref="ReleaseIdentity.IsPublisherKey"/>), so
-        /// another signed program can never land under the app's registration. Pass false only for
-        /// an unsigned development build.
+        /// the release publisher, so another signed program can never land under the app's
+        /// registration. Pass false only for an unsigned development build.
         /// </summary>
         internal static void InstallRunningImage(string destination, bool requireSignature)
         {
             using var image = OpenRunningImage();
+            // Started from the installed location: the held image is the destination, and the
+            // handle that denies deletion would make the replace fail.
+            string? existing = FinalNtPath(Path.GetFullPath(destination));
+            if (existing != null && string.Equals(existing, FinalNtPath(image.SafeFileHandle), StringComparison.OrdinalIgnoreCase)) return;
             Install(image, destination, new FileOperations(), staged =>
             {
                 if (!requireSignature) return;
-                var signer = CodeSignature.GetVerifiedSigner(staged);
-                if (!signer.valid || !CodeSignature.SamePublisher(signer.subject, ReleaseIdentity.PublisherCommonName)
-                    || !ReleaseIdentity.IsPublisherKey(signer.key))
+                var signer = CodeSignature.GetSignerInfo(staged);
+                if (!signer.valid || !CodeSignature.SamePublisher(signer.subject, ReleaseIdentity.PublisherCommonName))
                     throw new SecurityException("The installed copy is not signed by the publisher.");
             });
         }
@@ -120,6 +122,24 @@ namespace Killendar.Services
                 return new FileStream(handle, FileAccess.Read);
             }
             catch { handle.Dispose(); throw; }
+        }
+
+        private static string FinalNtPath(SafeFileHandle handle)
+        {
+            var final = new char[32768];
+            uint length = GetFinalPathNameByHandleW(handle, final, (uint)final.Length, 2 /* VOLUME_NAME_NT */);
+            if (length == 0 || length >= final.Length) throw new Win32Exception(Marshal.GetLastWin32Error());
+            return new string(final, 0, (int)length);
+        }
+
+        /// <summary>The NT path of the file at <paramref name="path"/> after links are followed, or
+        /// null when nothing is there. Opened for attributes only, so it never conflicts with a
+        /// handle that denies writers or deletion.</summary>
+        private static string? FinalNtPath(string path)
+        {
+            using var handle = CreateFileW(path, 0x80 /* FILE_READ_ATTRIBUTES */, 7 /* share read, write, delete */,
+                IntPtr.Zero, 3 /* OPEN_EXISTING */, 0, IntPtr.Zero);
+            return handle.IsInvalid ? null : FinalNtPath(handle);
         }
 
         private static string MappedName(IntPtr module)
