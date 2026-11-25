@@ -192,6 +192,7 @@ namespace Killendar.Services
                 using var probe = db.CreateCommand();
                 probe.CommandText = "SELECT count(*) FROM sqlite_master";
                 probe.ExecuteScalar();
+                RefuseUntrustedSchema(db);
 
                 // Initialize privately so a schema or decoding failure cannot expose a usable
                 // looking connection or appointments from the previous calendar.
@@ -241,6 +242,7 @@ namespace Killendar.Services
                     probe.CommandText = "PRAGMA query_only = ON; SELECT count(*) FROM sqlite_master";
                     probe.ExecuteScalar();
                 }
+                RefuseUntrustedSchema(db);
                 _db = db;
                 _file = path;
                 LoadIntoMemory();
@@ -254,6 +256,33 @@ namespace Killendar.Services
                 SqliteConnection.ClearAllPools();
                 throw;
             }
+        }
+
+        /// <summary>
+        /// A .kcal can come from anyone, so its schema is treated as data, not as code to run.
+        /// Functions with side effects are kept out of schema objects, oversized cells are
+        /// caught, a damaged file is refused, and a file carrying triggers or views is refused
+        /// before the app writes anything that could fire them. Killendar never creates either.
+        /// </summary>
+        private static void RefuseUntrustedSchema(SqliteConnection db)
+        {
+            using (var pragmas = db.CreateCommand())
+            {
+                pragmas.CommandText = "PRAGMA trusted_schema = OFF; PRAGMA cell_size_check = ON;";
+                pragmas.ExecuteNonQuery();
+            }
+            using (var objects = db.CreateCommand())
+            {
+                objects.CommandText = "SELECT type, name FROM sqlite_master WHERE type IN ('trigger', 'view') LIMIT 1";
+                using var reader = objects.ExecuteReader();
+                if (reader.Read())
+                    throw new InvalidDataException("This Killendar file contains a " + reader.GetString(0) +
+                        " (" + reader.GetString(1) + ") that Killendar never creates, so it was not opened.");
+            }
+            using var check = db.CreateCommand();
+            check.CommandText = "PRAGMA quick_check(1)";
+            if (check.ExecuteScalar() is not string result || result != "ok")
+                throw new InvalidDataException("This Killendar file is damaged and was not opened.");
         }
 
         /// <summary>
