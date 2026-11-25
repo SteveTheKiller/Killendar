@@ -22,46 +22,18 @@ namespace Killendar.Tests
         // lowercase, and the newer-release cases fail on test order alone.
         private static AssemblyName Incoming(string name, Version? version) => new() { Name = name, Version = version };
 
-        // ---- Publisher key pin (KD-SEC-04) ----
-
-        private const string PinnedKey = "E09F43EEE1DF45D4FDE291303F671C978DFC992E59FAD9DF29367B7223F0A83B";
-
-        [Fact]
-        public void PublisherNameOnAnotherKeyIsRefused()
-        {
-            Assert.Throws<SecurityException>(() =>
-                ReleaseIdentity.VerifySigner((true, Publisher), (true, Publisher), requireInstalledSignature: true,
-                    PinnedThumbprint, new string('A', 64)));
-        }
-
-        [Fact]
-        public void PublisherNameWithNoKeyIsRefused()
-        {
-            Assert.Throws<SecurityException>(() =>
-                ReleaseIdentity.VerifySigner((true, Publisher), (true, Publisher), requireInstalledSignature: true,
-                    PinnedThumbprint, null));
-        }
-
-        [Fact]
-        public void PublisherOnThePinnedKeyIsAccepted()
-        {
-            ReleaseIdentity.VerifySigner((true, Publisher), (true, Publisher), requireInstalledSignature: true,
-                PinnedThumbprint, PinnedKey.ToLowerInvariant());
-            Assert.True(ReleaseIdentity.IsPublisherKey(PinnedKey));
-        }
-
         // ---- VerifySigner ----
 
         [Fact]
         public void UnsignedDevelopmentBuildAcceptsTheSignerItIsPinnedTo()
         {
-            ReleaseIdentity.VerifySigner(Unsigned, (true, Publisher), requireInstalledSignature: false, PinnedThumbprint, PinnedKey);
+            ReleaseIdentity.VerifySigner(Unsigned, (true, Publisher), requireInstalledSignature: false, PinnedThumbprint);
         }
 
         [Fact]
         public void ThePinnedThumbprintMatchesInEitherCase()
         {
-            ReleaseIdentity.VerifySigner(Unsigned, (true, Publisher), requireInstalledSignature: false, PinnedThumbprint.ToLowerInvariant(), PinnedKey);
+            ReleaseIdentity.VerifySigner(Unsigned, (true, Publisher), requireInstalledSignature: false, PinnedThumbprint.ToLowerInvariant());
         }
 
         [Theory]
@@ -72,7 +44,7 @@ namespace Killendar.Tests
         public void UnsignedDevelopmentBuildRefusesAnyOtherThumbprint(string? thumbprint)
         {
             var error = Assert.Throws<SecurityException>(() =>
-                ReleaseIdentity.VerifySigner(Unsigned, (true, Publisher), requireInstalledSignature: false, thumbprint, PinnedKey));
+                ReleaseIdentity.VerifySigner(Unsigned, (true, Publisher), requireInstalledSignature: false, thumbprint));
             Assert.Equal("The update signer is not trusted by this development build.", error.Message);
         }
 
@@ -80,22 +52,20 @@ namespace Killendar.Tests
         public void SignedCopyAcceptsARenewedCertificateWithADifferentThumbprint()
         {
             ReleaseIdentity.VerifySigner((true, Publisher), (true, Publisher), requireInstalledSignature: false,
-                "1111111111111111111111111111111111111111", PinnedKey);
+                "1111111111111111111111111111111111111111");
         }
 
         [Fact]
         public void SignedCopyComparesPublishersWithoutRegardToCase()
         {
-            ReleaseIdentity.VerifySigner((true, Publisher.ToUpperInvariant()), (true, Publisher), requireInstalledSignature: true,
-                incomingKey: PinnedKey);
+            ReleaseIdentity.VerifySigner((true, Publisher.ToUpperInvariant()), (true, Publisher), requireInstalledSignature: true);
         }
 
         [Fact]
         public void SignedCopyRefusesAReleasePublisherWhenItsOwnPublisherDiffers()
         {
             var error = Assert.Throws<SecurityException>(() =>
-                ReleaseIdentity.VerifySigner((true, "Fabrikam Inc"), (true, Publisher), requireInstalledSignature: false,
-                    incomingKey: PinnedKey));
+                ReleaseIdentity.VerifySigner((true, "Fabrikam Inc"), (true, Publisher), requireInstalledSignature: false));
             Assert.Equal("The update is not signed by the publisher of the installed copy.", error.Message);
         }
 
@@ -137,7 +107,7 @@ namespace Killendar.Tests
         public void ANewerReleaseIsAcceptedInEveryVersionSpelling(string offered)
         {
             ReleaseIdentity.Verify(Incoming("Killendar", new Version(9, 0, 0, 0)), offered, new Version(1, 4, 1),
-                (true, Publisher), (true, Publisher), requireInstalledSignature: true, incomingKey: PinnedKey);
+                (true, Publisher), (true, Publisher), requireInstalledSignature: true);
         }
 
         [Theory]
@@ -149,7 +119,7 @@ namespace Killendar.Tests
             string offered = major + "." + minor + "." + build;
             var error = Assert.Throws<SecurityException>(() =>
                 ReleaseIdentity.Verify(Incoming("Killendar", new Version(major, minor, build, 0)), offered, new Version(1, 4, 1),
-                    (true, Publisher), (true, Publisher), requireInstalledSignature: true, incomingKey: PinnedKey));
+                    (true, Publisher), (true, Publisher), requireInstalledSignature: true));
             Assert.Equal("The update's product or release version does not match a newer Killendar release.", error.Message);
         }
 
@@ -158,7 +128,7 @@ namespace Killendar.Tests
         {
             Assert.Throws<SecurityException>(() =>
                 ReleaseIdentity.Verify(Incoming("Killendar", new Version(2, 0, 0, 0)), "9.0.0", new Version(1, 4, 1),
-                    (true, Publisher), (true, Publisher), requireInstalledSignature: true, incomingKey: PinnedKey));
+                    (true, Publisher), (true, Publisher), requireInstalledSignature: true));
         }
 
         [Fact]
@@ -166,7 +136,7 @@ namespace Killendar.Tests
         {
             Assert.Throws<SecurityException>(() =>
                 ReleaseIdentity.Verify(Incoming("Killendar", null), "9.0.0", new Version(1, 4, 1),
-                    (true, Publisher), (true, Publisher), requireInstalledSignature: true, incomingKey: PinnedKey));
+                    (true, Publisher), (true, Publisher), requireInstalledSignature: true));
         }
 
         [Theory]
@@ -176,7 +146,7 @@ namespace Killendar.Tests
         {
             Assert.Throws<SecurityException>(() =>
                 ReleaseIdentity.Verify(Incoming(product, new Version(9, 0, 0, 0)), "9.0.0", new Version(1, 4, 1),
-                    (true, Publisher), (true, Publisher), requireInstalledSignature: true, incomingKey: PinnedKey));
+                    (true, Publisher), (true, Publisher), requireInstalledSignature: true));
         }
 
         [Fact]

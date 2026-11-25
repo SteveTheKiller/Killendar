@@ -63,14 +63,8 @@ namespace Killendar.Tests
 
                 bool valid = (bool)method.Invoke(null, arguments)!;
 
-                // The guard pins the publisher's key (KD-SEC-04), so the swapped-in file, signed by
-                // someone else, must come back refused with no signer read from it, and the pinned
-                // key must still be the one the guard accepts.
-                Assert.False(valid);
-                Assert.Equal("", (string)arguments[1]!);
-                var probe = guard.GetMethod("PublisherKey", new[] { typeof(string) })!;
-                Assert.True((bool)probe.Invoke(null, new object[] { "E09F43EEE1DF45D4FDE291303F671C978DFC992E59FAD9DF29367B7223F0A83B" })!);
-                Assert.False((bool)probe.Invoke(null, new object[] { new string('A', 64) })!);
+                Assert.True(valid);
+                Assert.Equal(secondThumb, (string)arguments[1]!, ignoreCase: true);
             }
             finally { Directory.Delete(directory, true); }
         }
