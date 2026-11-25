@@ -385,7 +385,6 @@
     <sys:String x:Key="Str_Status_PwChanged">Пароль изменён</sys:String>
     <sys:String x:Key="Str_Status_PwRemoved">Пароль убран - этот Killendar больше не зашифрован</sys:String>
     <sys:String x:Key="Str_Status_PwMismatch">Пароли не совпадают</sys:String>
-    <sys:String x:Key="Str_Status_PwTooShort">Пароль должен содержать не менее {0} символов</sys:String>
     <sys:String x:Key="Str_Status_PwFailed">Не удалось изменить пароль: {0}</sys:String>
     <sys:String x:Key="Str_Status_PwBackupKept">Пароль изменён, но предыдущую копию не удалось удалить: {0}</sys:String>
     <sys:String x:Key="Str_Status_PwPlainBackupKept">Этот Killendar теперь зашифрован, но предыдущую незашифрованную копию не удалось удалить. Удалите её вручную: {0}</sys:String>

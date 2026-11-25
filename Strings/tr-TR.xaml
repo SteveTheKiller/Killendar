@@ -328,7 +328,6 @@
     <sys:String x:Key="Str_Status_PwChanged">Parola değiştirildi</sys:String>
     <sys:String x:Key="Str_Status_PwRemoved">Parola kaldırıldı - bu Killendar artık şifreli değil</sys:String>
     <sys:String x:Key="Str_Status_PwMismatch">İki parola birbiriyle uyuşmuyor</sys:String>
-    <sys:String x:Key="Str_Status_PwTooShort">Parola en az {0} karakter olmalıdır</sys:String>
     <sys:String x:Key="Str_Status_PwFailed">Parola değiştirilemedi: {0}</sys:String>
     <sys:String x:Key="Str_Status_PwBackupKept">Parola değiştirildi ancak önceki kopya kaldırılamadı: {0}</sys:String>
     <sys:String x:Key="Str_Status_PwPlainBackupKept">Bu Killendar artık şifreli ancak şifrelenmemiş önceki kopya kaldırılamadı. Kendiniz silin: {0}</sys:String>
