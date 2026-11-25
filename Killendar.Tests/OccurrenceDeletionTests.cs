@@ -41,9 +41,8 @@ namespace Killendar.Tests
                 Assert.NotNull(store.LoadError);
                 Assert.Equal("Edited occurrence", Assert.Single(store.GetOnDay(start.AddDays(1))).Title);
                 Assert.Empty(store.Events.Single(e => !e.IsOverride).SkipDates);
-                store.Close();
-                store.Open(path);
-                Assert.Equal("Edited occurrence", Assert.Single(store.GetOnDay(start.AddDays(1))).Title);
+                // Opening refuses a file with a trigger (KD-SEC-03), so the planted fault goes
+                // before the reopen that checks what reached the disk.
                 using (var db = new SqliteConnection("Data Source=" + path))
                 {
                     db.Open();
@@ -51,6 +50,9 @@ namespace Killendar.Tests
                     cmd.CommandText = "DROP TRIGGER reject_master";
                     cmd.ExecuteNonQuery();
                 }
+                store.Close();
+                store.Open(path);
+                Assert.Equal("Edited occurrence", Assert.Single(store.GetOnDay(start.AddDays(1))).Title);
                 int changes = 0;
                 store.Changed += () => changes++;
                 store.DeleteOccurrence(store.GetOnDay(start.AddDays(1)).Single());

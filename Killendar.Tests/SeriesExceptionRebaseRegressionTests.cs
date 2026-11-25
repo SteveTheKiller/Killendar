@@ -122,6 +122,9 @@ namespace Killendar.Tests
             Assert.Equal(1, changes);
             Assert.Equal(new DateTime(2026, 1, 5, 9, 0, 0), master.Start);
             AssertOriginalSeries(store);
+            // Opening refuses a file with a trigger (KD-SEC-03), so the planted fault goes before
+            // the reopen that checks what reached the disk.
+            fixture.Execute("DROP TRIGGER reject_write");
             fixture.Reopen();
             AssertOriginalSeries(store);
         }

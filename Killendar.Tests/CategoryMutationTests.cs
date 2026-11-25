@@ -33,11 +33,13 @@ namespace Killendar.Tests
             Assert.Equal(CategoryManager.OrphanHex, CategoryManager.HexOf("Important"));
             Assert.Equal("Red, Blue", Assert.Single(fixture.Store.Events).Categories);
             string path = fixture.Store.FilePath;
+            // Opening refuses a file with a trigger (KD-SEC-03), so the planted fault goes before
+            // the reopen that checks what reached the disk.
+            Execute(path, "DROP TRIGGER reject_definition");
             fixture.Store.Close();
             fixture.Store.Open(path);
             Assert.Equal(color, CategoryManager.HexOf("Red"));
             Assert.Equal("Red, Blue", Assert.Single(fixture.Store.Events).Categories);
-            Execute(path, "DROP TRIGGER reject_definition");
             changes = 0;
 
             if (delete) fixture.Store.DeleteCategory("Red"); else fixture.Store.RenameCategory("Red", "Important");
@@ -70,11 +72,11 @@ namespace Killendar.Tests
                 Assert.Contains(store.ListCategories(), c => c.Name == "Red");
                 Assert.DoesNotContain(store.ListCategories(), c => c.Name == "Important");
                 Assert.All(store.GetOnDay(day), e => Assert.Equal("Red, Blue", e.Categories));
+                Execute(path, "DROP TRIGGER reject_second");
                 store.Close();
                 store.Open(path);
                 Assert.Contains(store.ListCategories(), c => c.Name == "Red");
                 Assert.All(store.GetOnDay(day), e => Assert.Equal("Red, Blue", e.Categories));
-                Execute(path, "DROP TRIGGER reject_second");
                 if (delete) store.DeleteCategory("Red"); else store.RenameCategory("Red", "Important");
                 Assert.Null(store.LoadError);
                 Assert.DoesNotContain(store.ListCategories(), c => c.Name == "Red");
