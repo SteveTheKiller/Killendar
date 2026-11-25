@@ -8,6 +8,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into the family's tile cards with their shortcuts shown, adds New folder to the file dialog and updates the encrypted calendar engine.
 
+### Security
+
+- A repeating invite in a time zone that claims to start centuries ago no longer slows every repaint. Its count is worked out per clock change instead of walking every date since it began.
+
 ### Fixed
 
 - The keyboard shortcuts card fits its list and keyboard map, instead of stretching to its widest size and leaving them in empty space.

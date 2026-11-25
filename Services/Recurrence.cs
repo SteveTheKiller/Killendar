@@ -427,6 +427,8 @@ namespace Killendar.Services
             throw new InvalidOperationException("The original recurrence occurrence could not be located in its source time basis.");
         }
 
+        internal const int MaxCandidatesPerExpansion = 100_000;
+
         private static IEnumerable<CalendarEvent> ExpandTimeBasis(CalendarEvent master, DateTime from, DateTime to)
         {
             var duration = master.End.ToUniversalTime() - master.Start.ToUniversalTime();
@@ -439,9 +441,12 @@ namespace Killendar.Services
             var stop = new DateTime(to.Ticks + Math.Min(margin, DateTime.MaxValue.Ticks - to.Ticks));
             var skips = new HashSet<DateTime>();
             foreach (var day in master.SkipDates) skips.Add(day.Date);
+            int walked = 0;
             foreach (var candidate in TimeBasisStarts(master, jump))
             {
                 if (candidate.Start >= stop || (master.RepeatCount > 0 && candidate.Number > master.RepeatCount)) yield break;
+                // Backstop for a range far wider than any view asks for.
+                if (++walked > MaxCandidatesPerExpansion) yield break;
                 DateTime utc;
                 DateTime endUtc;
                 try
@@ -474,15 +479,90 @@ namespace Killendar.Services
             var zone = master.RepeatTimeBasis == RecurrenceTimeBasis.SourceZone
                 ? TZConvert.GetTimeZoneInfo(master.RepeatZoneId) : null;
             bool countValid = zone != null && master.RepeatCount > 0;
-            long number = 0;
-            // COUNT applies to valid local times, so a range jump must include earlier gaps
-            // in its accounting. Explicit DTSTART keeps its separate gap interpretation.
-            foreach (var candidate in Starts(pattern, interval, countValid ? pattern.Start : jumpTo))
+            long skipped = -1;
+            // COUNT applies to valid local times, so a range jump must subtract the pattern
+            // dates that fell in earlier gaps. Those can only sit near a clock change, so they
+            // are counted per transition instead of walking every date since the series began.
+            // Explicit DTSTART keeps its separate gap interpretation.
+            foreach (var candidate in Starts(pattern, interval, jumpTo))
             {
-                if (zone != null && candidate.Start.Ticks != pattern.Start.Ticks &&
-                    zone.IsInvalidTime(DateTime.SpecifyKind(candidate.Start, DateTimeKind.Unspecified))) continue;
-                yield return (candidate.Start, countValid ? ++number : candidate.Number);
+                if (countValid && skipped < 0)
+                    skipped = GapStartsBefore(pattern, interval, zone!, candidate.Start);
+                if (zone != null && IsGapStart(pattern, zone, candidate.Start))
+                {
+                    if (countValid) skipped++;
+                    continue;
+                }
+                yield return (candidate.Start, countValid ? candidate.Number - skipped : candidate.Number);
             }
+        }
+
+        private static bool IsGapStart(CalendarEvent pattern, TimeZoneInfo zone, DateTime start) =>
+            start.Ticks != pattern.Start.Ticks &&
+            zone.IsInvalidTime(DateTime.SpecifyKind(start, DateTimeKind.Unspecified));
+
+        /// <summary>
+        /// How many pattern dates before <paramref name="limit"/> fall in a gap the clocks
+        /// skipped. Only dates within a couple of days of a transition or a rule boundary are
+        /// tested, which keeps a series that began in year 1 as cheap as one from last week.
+        /// </summary>
+        private static long GapStartsBefore(CalendarEvent pattern, int interval, TimeZoneInfo zone, DateTime limit)
+        {
+            if (limit <= pattern.Start) return 0;
+            var gaps = new HashSet<long>();
+            foreach (var window in TransitionWindows(zone, pattern.Start.Year, limit.Year))
+            {
+                if (window.End <= pattern.Start || window.Start >= limit) continue;
+                foreach (var candidate in Starts(pattern, interval, window.Start))
+                {
+                    if (candidate.Start >= window.End || candidate.Start >= limit) break;
+                    if (candidate.Start >= pattern.Start && IsGapStart(pattern, zone, candidate.Start))
+                        gaps.Add(candidate.Start.Ticks);
+                }
+            }
+            return gaps.Count;
+        }
+
+        private static IEnumerable<(DateTime Start, DateTime End)> TransitionWindows(TimeZoneInfo zone, int firstYear, int lastYear)
+        {
+            foreach (var rule in zone.GetAdjustmentRules())
+            {
+                // A base offset change between rules can open a gap at the rule boundary.
+                yield return Around(rule.DateStart);
+                if (rule.DateEnd.Date < DateTime.MaxValue.Date) yield return Around(rule.DateEnd.Date.AddDays(1));
+                int from = Math.Max(firstYear, rule.DateStart.Year);
+                int to = Math.Min(lastYear, rule.DateEnd.Year);
+                for (int year = from; year <= to; year++)
+                {
+                    var start = TransitionDay(rule.DaylightTransitionStart, year);
+                    if (start.HasValue) yield return Around(start.Value);
+                    var end = TransitionDay(rule.DaylightTransitionEnd, year);
+                    if (end.HasValue) yield return Around(end.Value);
+                }
+            }
+        }
+
+        private static (DateTime Start, DateTime End) Around(DateTime day)
+        {
+            day = day.Date;
+            var start = day.Ticks > TimeSpan.TicksPerDay * 2 ? day.AddDays(-2) : DateTime.MinValue;
+            var end = DateTime.MaxValue.Ticks - day.Ticks > TimeSpan.TicksPerDay * 3 ? day.AddDays(3) : DateTime.MaxValue;
+            return (start, end);
+        }
+
+        private static DateTime? TransitionDay(TimeZoneInfo.TransitionTime transition, int year)
+        {
+            try
+            {
+                if (transition.IsFixedDateRule)
+                    return new DateTime(year, transition.Month, Math.Min(transition.Day, DateTime.DaysInMonth(year, transition.Month)));
+                var first = new DateTime(year, transition.Month, 1);
+                int offset = ((int)transition.DayOfWeek - (int)first.DayOfWeek + 7) % 7;
+                var day = first.AddDays(offset + (transition.Week - 1) * 7);
+                while (day.Month != transition.Month) day = day.AddDays(-7);
+                return day;
+            }
+            catch (ArgumentOutOfRangeException) { return null; }
         }
 
         /// <summary>
