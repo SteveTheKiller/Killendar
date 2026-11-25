@@ -336,6 +336,7 @@
     <sys:String x:Key="Str_Status_PwChanged">Geslo je spremenjeno</sys:String>
     <sys:String x:Key="Str_Status_PwRemoved">Geslo je odstranjeno. Ta Killendar ni več šifriran</sys:String>
     <sys:String x:Key="Str_Status_PwMismatch">Gesli se ne ujemata</sys:String>
+    <sys:String x:Key="Str_Pw_PlainCopies">Prej shranjene kopije, na primer stare varnostne kopije, izbrisane datoteke ali zgodovina sinhronizacije, so na disku morda še vedno berljive.</sys:String>
     <sys:String x:Key="Str_Status_PwTooShort">Geslo mora imeti vsaj {0} znakov</sys:String>
     <sys:String x:Key="Str_Status_PwFailed">Gesla ni bilo mogoče spremeniti: {0}</sys:String>
     <sys:String x:Key="Str_Status_PwBackupKept">Geslo je spremenjeno, vendar prejšnje kopije ni bilo mogoče odstraniti: {0}</sys:String>

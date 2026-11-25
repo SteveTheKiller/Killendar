@@ -384,6 +384,7 @@
     <sys:String x:Key="Str_Status_PwChanged">Құпия сөз өзгертілді</sys:String>
     <sys:String x:Key="Str_Status_PwRemoved">Құпия сөз алынды - бұл Killendar енді шифрланбаған</sys:String>
     <sys:String x:Key="Str_Status_PwMismatch">Екі құпия сөз сәйкес келмейді</sys:String>
+    <sys:String x:Key="Str_Pw_PlainCopies">Бұрын сақталған көшірмелер, мысалы ескі сақтық көшірмелер, жойылған файлдар немесе синхрондау тарихы, дискіде әлі де оқылуы мүмкін.</sys:String>
     <sys:String x:Key="Str_Status_PwTooShort">Құпия сөз кемінде {0} таңбадан тұруы керек</sys:String>
     <sys:String x:Key="Str_Status_PwFailed">Құпия сөзді өзгерту мүмкін болмады: {0}</sys:String>
     <sys:String x:Key="Str_Status_PwBackupKept">Құпия сөз өзгертілді, бірақ алдыңғы көшірмені алу мүмкін болмады: {0}</sys:String>

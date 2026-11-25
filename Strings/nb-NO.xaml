@@ -384,6 +384,7 @@
     <sys:String x:Key="Str_Status_PwChanged">Passordet er endret</sys:String>
     <sys:String x:Key="Str_Status_PwRemoved">Passordet er fjernet - denne Killendar-filen er ikke lenger kryptert</sys:String>
     <sys:String x:Key="Str_Status_PwMismatch">De to passordene er ikke like</sys:String>
+    <sys:String x:Key="Str_Pw_PlainCopies">Kopier lagret tidligere, for eksempel gamle sikkerhetskopier, slettede filer eller synkroniseringshistorikk, kan fortsatt være lesbare på disken.</sys:String>
     <sys:String x:Key="Str_Status_PwTooShort">Passordet må ha minst {0} tegn</sys:String>
     <sys:String x:Key="Str_Status_PwFailed">Kunne ikke endre passordet: {0}</sys:String>
     <sys:String x:Key="Str_Status_PwBackupKept">Passordet er endret, men den forrige kopien kunne ikke fjernes: {0}</sys:String>

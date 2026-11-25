@@ -384,6 +384,7 @@
     <sys:String x:Key="Str_Status_PwChanged">Jelszó megváltozott</sys:String>
     <sys:String x:Key="Str_Status_PwRemoved">Jelszó eltávolítva - ez a Killendar már nincs titkosítva</sys:String>
     <sys:String x:Key="Str_Status_PwMismatch">A két jelszó nem egyezik</sys:String>
+    <sys:String x:Key="Str_Pw_PlainCopies">A korábban mentett másolatok, például régi biztonsági mentések, törölt fájlok vagy a szinkronizálási előzmények, továbbra is olvashatók lehetnek a lemezen.</sys:String>
     <sys:String x:Key="Str_Status_PwTooShort">A jelszónak legalább {0} karakterből kell állnia</sys:String>
     <sys:String x:Key="Str_Status_PwFailed">Nem sikerült megváltoztatni a jelszót: {0}</sys:String>
     <sys:String x:Key="Str_Status_PwBackupKept">Jelszó megváltozott, de az előző másolatot nem sikerült eltávolítani: {0}</sys:String>

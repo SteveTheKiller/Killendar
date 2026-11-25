@@ -328,6 +328,7 @@
     <sys:String x:Key="Str_Status_PwChanged">পাসওয়ার্ড বদলানো হয়েছে</sys:String>
     <sys:String x:Key="Str_Status_PwRemoved">পাসওয়ার্ড সরানো হয়েছে - এই Killendar আর এনক্রিপ্ট করা নয়</sys:String>
     <sys:String x:Key="Str_Status_PwMismatch">দুটি পাসওয়ার্ড মিলছে না</sys:String>
+    <sys:String x:Key="Str_Pw_PlainCopies">আগে সংরক্ষিত কপি, যেমন পুরোনো ব্যাকআপ, মুছে ফেলা ফাইল বা সিঙ্ক ইতিহাস, এখনও ডিস্কে পড়া যেতে পারে।</sys:String>
     <sys:String x:Key="Str_Status_PwTooShort">পাসওয়ার্ডে অন্তত {0}টি অক্ষর থাকতে হবে</sys:String>
     <sys:String x:Key="Str_Status_PwFailed">পাসওয়ার্ড বদলানো যায়নি: {0}</sys:String>
     <sys:String x:Key="Str_Status_PwBackupKept">পাসওয়ার্ড বদলানো হয়েছে, কিন্তু আগের কপিটি সরানো যায়নি: {0}</sys:String>

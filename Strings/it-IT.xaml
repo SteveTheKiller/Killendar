@@ -357,6 +357,7 @@
     <sys:String x:Key="Str_Status_PwChanged">Password cambiata</sys:String>
     <sys:String x:Key="Str_Status_PwRemoved">Password rimossa - questo Killendar non è più cifrato</sys:String>
     <sys:String x:Key="Str_Status_PwMismatch">Le due password non coincidono</sys:String>
+    <sys:String x:Key="Str_Pw_PlainCopies">Le copie salvate in precedenza, come vecchi backup, file eliminati o la cronologia di sincronizzazione, potrebbero essere ancora leggibili sul disco.</sys:String>
     <sys:String x:Key="Str_Status_PwTooShort">La password deve contenere almeno {0} caratteri</sys:String>
     <sys:String x:Key="Str_Status_PwFailed">Impossibile cambiare la password: {0}</sys:String>
     <sys:String x:Key="Str_Status_PwBackupKept">Password cambiata, ma non è stato possibile rimuovere la copia precedente: {0}</sys:String>

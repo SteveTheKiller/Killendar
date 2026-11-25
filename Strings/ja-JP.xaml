@@ -328,6 +328,7 @@
     <sys:String x:Key="Str_Status_PwChanged">パスワードを変更しました</sys:String>
     <sys:String x:Key="Str_Status_PwRemoved">パスワードを削除しました - この Killendar は暗号化されていません</sys:String>
     <sys:String x:Key="Str_Status_PwMismatch">2 つのパスワードが一致しません</sys:String>
+    <sys:String x:Key="Str_Pw_PlainCopies">古いバックアップ、削除したファイル、同期の履歴など、これより前に保存されたコピーはディスク上で読み取れる場合があります。</sys:String>
     <sys:String x:Key="Str_Status_PwTooShort">パスワードは {0} 文字以上にしてください</sys:String>
     <sys:String x:Key="Str_Status_PwFailed">パスワードを変更できませんでした: {0}</sys:String>
     <sys:String x:Key="Str_Status_PwBackupKept">パスワードを変更しましたが、以前のコピーを削除できませんでした: {0}</sys:String>

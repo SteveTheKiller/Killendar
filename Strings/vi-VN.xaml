@@ -364,6 +364,7 @@
   <sys:String x:Key="Str_Status_PwChanged">Đã đổi mật khẩu</sys:String>
   <sys:String x:Key="Str_Status_PwRemoved">Đã xóa mật khẩu. Killendar này không còn được mã hóa</sys:String>
   <sys:String x:Key="Str_Status_PwMismatch">Hai mật khẩu không khớp</sys:String>
+  <sys:String x:Key="Str_Pw_PlainCopies">Các bản sao đã lưu trước đây, như bản sao lưu cũ, tệp đã xóa hoặc lịch sử đồng bộ, có thể vẫn đọc được trên ổ đĩa.</sys:String>
   <sys:String x:Key="Str_Status_PwTooShort">Mật khẩu phải có ít nhất {0} ký tự</sys:String>
   <sys:String x:Key="Str_Status_PwFailed">Không thể đổi mật khẩu: {0}</sys:String>
   <sys:String x:Key="Str_Status_PwBackupKept">Đã đổi mật khẩu nhưng không thể xóa bản sao trước đó: {0}</sys:String>
