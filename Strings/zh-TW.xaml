@@ -328,7 +328,6 @@
     <sys:String x:Key="Str_Status_PwChanged">密碼已變更</sys:String>
     <sys:String x:Key="Str_Status_PwRemoved">密碼已移除 - 此 Killendar 不再加密</sys:String>
     <sys:String x:Key="Str_Status_PwMismatch">兩次輸入的密碼不一致</sys:String>
-    <sys:String x:Key="Str_Pw_PlainCopies">先前儲存的副本，例如舊備份、已刪除的檔案或同步記錄，可能仍可在磁碟上讀取。</sys:String>
     <sys:String x:Key="Str_Status_PwTooShort">密碼長度至少需要 {0} 個字元</sys:String>
     <sys:String x:Key="Str_Status_PwFailed">無法變更密碼：{0}</sys:String>
     <sys:String x:Key="Str_Status_PwBackupKept">密碼已變更，但無法移除先前的副本：{0}</sys:String>

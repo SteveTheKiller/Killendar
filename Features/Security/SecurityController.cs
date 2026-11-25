@@ -502,8 +502,7 @@ namespace Killendar.Features
                 {
                     var dlg = new PasswordDialog(
                         _host.Loc("Str_Pw_SetHead"),
-                        // Deleting the old plaintext does not wipe it, so say where it may linger.
-                        _host.Loc("Str_Pw_SetBody") + " " + _host.Loc("Str_Pw_PlainCopies"),
+                        _host.Loc("Str_Pw_SetBody"),
                         _host.Loc("Str_Btn_Encrypt"),
                         showConfirm: true, showHint: true) { Owner = _host.Window };
                     dlg.ShowDialog();

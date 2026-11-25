@@ -328,7 +328,6 @@
     <sys:String x:Key="Str_Status_PwChanged">Heslo změněno</sys:String>
     <sys:String x:Key="Str_Status_PwRemoved">Heslo odebráno - tento Killendar již není zašifrovaný</sys:String>
     <sys:String x:Key="Str_Status_PwMismatch">Hesla se neshodují</sys:String>
-    <sys:String x:Key="Str_Pw_PlainCopies">Dříve uložené kopie, například staré zálohy, smazané soubory nebo historie synchronizace, mohou být na disku stále čitelné.</sys:String>
     <sys:String x:Key="Str_Status_PwTooShort">Heslo musí mít alespoň {0} znaků</sys:String>
     <sys:String x:Key="Str_Status_PwFailed">Heslo nelze změnit: {0}</sys:String>
     <sys:String x:Key="Str_Status_PwBackupKept">Heslo změněno, ale předchozí kopii nelze odebrat: {0}</sys:String>

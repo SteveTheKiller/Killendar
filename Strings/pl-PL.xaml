@@ -442,7 +442,6 @@
     <sys:String x:Key="Str_Status_PwChanged">Hasło zostało zmienione</sys:String>
     <sys:String x:Key="Str_Status_PwRemoved">Hasło usunięto - ten Killendar nie jest już zaszyfrowany</sys:String>
     <sys:String x:Key="Str_Status_PwMismatch">Hasła nie są zgodne</sys:String>
-    <sys:String x:Key="Str_Pw_PlainCopies">Kopie zapisane wcześniej, na przykład stare kopie zapasowe, usunięte pliki lub historia synchronizacji, mogą nadal być czytelne na dysku.</sys:String>
     <sys:String x:Key="Str_Status_PwTooShort">Hasło musi mieć co najmniej {0} znaków</sys:String>
     <sys:String x:Key="Str_Status_PwFailed">Nie można zmienić hasła: {0}</sys:String>
     <sys:String x:Key="Str_Status_PwBackupKept">Hasło zostało zmienione, ale nie można usunąć poprzedniej kopii: {0}</sys:String>

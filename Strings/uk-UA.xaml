@@ -384,7 +384,6 @@
     <sys:String x:Key="Str_Status_PwChanged">Пароль змінено</sys:String>
     <sys:String x:Key="Str_Status_PwRemoved">Пароль видалено - цей Killendar більше не зашифровано</sys:String>
     <sys:String x:Key="Str_Status_PwMismatch">Паролі не збігаються</sys:String>
-    <sys:String x:Key="Str_Pw_PlainCopies">Копії, збережені раніше, наприклад старі резервні копії, видалені файли чи історія синхронізації, можуть і далі читатися з диска.</sys:String>
     <sys:String x:Key="Str_Status_PwTooShort">Пароль має містити щонайменше {0} символів</sys:String>
     <sys:String x:Key="Str_Status_PwFailed">Не вдалося змінити пароль: {0}</sys:String>
     <sys:String x:Key="Str_Status_PwBackupKept">Пароль змінено, але попередню копію не вдалося видалити: {0}</sys:String>
