@@ -5,7 +5,8 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
-    <Thickness x:Key="AboutBodyMargin">8,10,8,18</Thickness>
+    <!-- 4 in from the card's sides, the family gutter (8 until KillerPDF 1.9.7). -->
+    <Thickness x:Key="AboutBodyMargin">4,10,4,18</Thickness>
     <Thickness x:Key="AboutCaptionCloseMargin">0,0,0,0</Thickness>    <Visibility x:Key="AboutCaptionVisibility">Collapsed</Visibility>
     <Visibility x:Key="AboutModernCloseVisibility">Visible</Visibility>
     <sys:Double x:Key="AboutShadowOpacity">0.6</sys:Double>
@@ -33,9 +34,9 @@
     <Visibility x:Key="ShortcutCaptionVisibility">Collapsed</Visibility>
     <Visibility x:Key="ShortcutModernHeaderVisibility">Visible</Visibility>
     <FontWeight x:Key="SidebarHeadingWeight">Normal</FontWeight>
-    <GridLength x:Key="TitleBarGridLength">32</GridLength>
-    <Thickness x:Key="ContentPaneMargin">0,0,8,0</Thickness>
-    <Thickness x:Key="TitleLogoMargin">4,4,0,0</Thickness>
+    <!-- The family's 29px bar, and the calendar card 4px in from the window, the family gutter. -->
+    <GridLength x:Key="TitleBarGridLength">29</GridLength>
+    <Thickness x:Key="ContentPaneMargin">0,0,4,0</Thickness>
     <SolidColorBrush x:Key="FooterBevelDarkBrush" Color="#00FFFFFF" po:Freeze="True"/>
     <SolidColorBrush x:Key="FooterBevelLightBrush" Color="#00FFFFFF" po:Freeze="True"/>
 </ResourceDictionary>

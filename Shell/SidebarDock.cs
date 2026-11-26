@@ -94,7 +94,7 @@ namespace Killendar.Shell
                 ContentPane.SetResourceReference(MarginProperty, "ContentPaneMargin");
                 return;
             }
-            Thickness inset = TryFindResource("ContentPaneMargin") is Thickness t ? t : new Thickness(0, 0, 8, 0);
+            Thickness inset = TryFindResource("ContentPaneMargin") is Thickness t ? t : new Thickness(0, 0, 4, 0);
             ContentPane.Margin = new Thickness(inset.Right, inset.Top, inset.Left, inset.Bottom);
         }
 

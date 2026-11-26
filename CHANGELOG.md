@@ -30,10 +30,12 @@ Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into th
 - A Trash Polka tab keeps its ink after it moves, instead of turning gray.
 - The arrow on a card tile is as bright as its label.
 - Under the 98SE Yellow accent, a turned-on card tile shows dark text.
-- The Killendar name in the title bar draws with ClearType like KillerPDF's file name. A dialog's title after the wordmark uses the same font and color, instead of a grayscale copy of it.
+- The Killendar name in the title bar draws with ClearType like KillerPDF's file name, on the wordmark's baseline. A dialog's title after the wordmark uses the same font and color, instead of a grayscale copy of it.
 
 ### Changed
 
+- The title bar is 29px, as in KillerPDF, so the wordmark's drips meet the toolbar. The calendar card, the What's new notes and the About card sit 4px in from the edge instead of 8.
+- Confirm dialogs have 16px around their text and buttons instead of 24.
 - Dialog buttons, card toggles and segment buttons carry less padding at their sides.
 - The tray icon's card shows The Killendar logo over one row of tiles, Open and then Exit.
 

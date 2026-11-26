@@ -21,7 +21,7 @@
         PreviewKeyDown="Window_PreviewKeyDown" PreviewMouseDown="Window_PreviewMouseDown">
 
     <shell:WindowChrome.WindowChrome>
-        <shell:WindowChrome CaptionHeight="32" ResizeBorderThickness="8" CornerRadius="0"
+        <shell:WindowChrome CaptionHeight="29" ResizeBorderThickness="8" CornerRadius="0"
                             GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
     </shell:WindowChrome.WindowChrome>
 
@@ -53,8 +53,8 @@
             <!-- Wordmark: "The" in the text color, "Killendar" 1.3x and bold in the accent.
                  Blurred dark copy underneath is the soft drop shadow. -->
             <StackPanel x:Name="LogoBar" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center"
-                        Margin="{DynamicResource TitleLogoMargin}" Background="Transparent"
-                        Visibility="{DynamicResource WordmarkVisibility}"
+                        Margin="{DynamicResource TitleLogoMargin}" RenderTransform="{DynamicResource TitleLogoTransform}"
+                        Background="Transparent" Visibility="{DynamicResource WordmarkVisibility}"
                         shell:WindowChrome.IsHitTestVisibleInChrome="True"
                         PreviewMouseWheel="LogoBar_MouseWheel"
                         MouseLeftButtonDown="LogoBar_MouseLeftButtonDown">
@@ -167,11 +167,11 @@
                      title bar reads as continuing down into the menu bar. The buttons then sit on
                      the app surface rather than on a lighter panel, and the card can start at the date
                      header - which is what lets the header's top edge carry a shadow.
-                     Right margin 18 = the card's 8px inset plus the toolbar's own 10, so the view
+                     Right margin 14 = the card's 4px inset plus the toolbar's own 10, so the view
                      buttons line up with the card's right edge.
                      Bottom margin 6 is the gap between the buttons and the card below - the row
                      used to be exactly as tall as a large icon button, so there was none. -->
-                <Grid x:Name="ToolbarGrid" Grid.Row="0" Margin="10,2,18,6" Background="Transparent">
+                <Grid x:Name="ToolbarGrid" Grid.Row="0" Margin="10,2,14,6" Background="Transparent">
                     <!-- Right-click anywhere on the bar picks the icon/text style. Built in
                          Shell/ToolbarStyle.cs. Background must be Transparent, not null, or the
                          Grid gets no mouse events and the menu never opens. -->
@@ -1433,8 +1433,9 @@
                             </StackPanel>
                         </Grid>
 
-                        <!-- The notes pane: 8px in from the card, lifted and beveled like the About info pane. -->
-                        <Grid Grid.Row="2" Margin="8,0,8,8">
+                        <!-- The notes pane: 4px in from the card (the family gutter, 8 until KillerPDF 1.9.7),
+                             lifted and beveled like the About info pane. -->
+                        <Grid Grid.Row="2" Margin="4,0,4,4">
                             <Border Background="{DynamicResource AboutPanelBrush}" CornerRadius="{DynamicResource ControlCornerRadius}" IsHitTestVisible="False">
                                 <Border.Effect>
                                     <DropShadowEffect Color="Black" BlurRadius="14" ShadowDepth="2" Direction="270" Opacity="{DynamicResource FlyoutShadowOpacity}"/>

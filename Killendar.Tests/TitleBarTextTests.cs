@@ -48,6 +48,49 @@ namespace Killendar.Tests
 
             AssertFileNameFace(label);
             AssertClearType(label);
+            Assert.Equal("{DynamicResource FileNameTransform}", (string?)label.Attribute("RenderTransform"));
+        }
+
+        /// <summary>KillerPDF 1.9.7's title block on its 29px bar: logo margin 4,0 with a 3px logo shift,
+        /// file name margin 16,3 and a 1px drop, so title text sits on the wordmark's baseline. Nothing
+        /// else may set those keys; Killendar's own 0 shift and 4,4 logo were drift. The title row, the
+        /// drag band and the card gutter follow the same bar, or the row stays 32 and the toolbar drops.</summary>
+        [Fact]
+        public void TheTitleBlockIsKillerPdfsWithNoOverrides()
+        {
+            var root = Root();
+            var manager = File.ReadAllText(Path.Combine(root, "Services", "ThemeManager.cs"));
+            Assert.Contains("SetIfAbsent(\"TitleBarHeight\", 29.0);", manager);
+            Assert.Contains("? combined[\"TitleBarPadding\"] : new Thickness(4, 0, 0, 0));", manager);
+            Assert.Contains("new TranslateTransform(0, captionLogo ? 0 : 3);", manager);
+            Assert.Contains("new TranslateTransform(0, flatTitle ? 0 : 1);", manager);
+            Assert.Contains("SetIfAbsent(\"FileNameMargin\", new Thickness(16, flatTitle ? 0 : 3, 12, 0));", manager);
+
+            var window = XDocument.Load(Path.Combine(root, "Shell", "MainWindow.xaml"));
+            Assert.Equal("{DynamicResource TitleLogoTransform}", (string?)Named(window, "LogoBar").Attribute("RenderTransform"));
+            var defaults = XDocument.Load(Path.Combine(root, "Themes", "App", "Defaults.xaml"));
+            string Key(string key) => defaults.Root!.Elements().Single(e => (string?)e.Attribute(X + "Key") == key).Value;
+            Assert.Equal("29", Key("TitleBarGridLength"));
+            Assert.Equal("0,0,4,0", Key("ContentPaneMargin"));
+            Assert.Contains("chrome.CaptionHeight = bar;", File.ReadAllText(Path.Combine(root, "Shell", "Chrome.Extras.cs")));
+            foreach (var theme in Directory.GetFiles(Path.Combine(root, "Themes"), "*.xaml"))
+            {
+                var bar = System.Text.RegularExpressions.Regex.Match(File.ReadAllText(theme), "x:Key=\"TitleBarHeight\"[^>]*>([0-9.]+)<");
+                if (bar.Success && !theme.EndsWith("98SE.xaml", StringComparison.Ordinal))
+                    Assert.True(bar.Groups[1].Value == "29", theme + " sets TitleBarHeight " + bar.Groups[1].Value);
+            }
+
+            var others = Directory.GetFiles(Path.Combine(root, "Themes"), "*.xaml", SearchOption.AllDirectories)
+                .Concat(Directory.GetFiles(Path.Combine(root, "Services"), "*.cs"))
+                .Where(f => !f.EndsWith("ThemeManager.cs", StringComparison.Ordinal));
+            foreach (var file in others)
+            {
+                var text = File.ReadAllText(file);
+                foreach (var key in new[] { "FileNameTransform", "FileNameMargin" })
+                    Assert.False(text.Contains("\"" + key + "\""), file + " sets " + key);
+                if (!file.EndsWith("98SE.xaml", StringComparison.Ordinal))
+                    Assert.False(text.Contains("\"TitleLogoMargin\""), file + " sets TitleLogoMargin");
+            }
         }
 
         [Fact]

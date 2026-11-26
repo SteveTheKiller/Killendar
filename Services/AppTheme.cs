@@ -48,13 +48,7 @@ namespace Killendar.Services
             // Sidebar headings are headings too: Lacquer at its regular weight (it has no bold cut).
             // 98SE keeps Courier New bold (the weight is in Themes/App).
             ThemeManager.SetIfAbsent(d, "SidebarHeadingFont", se98 ? new FontFamily("Courier New") : ThemeManager.LacquerHeadingStack);
-            // The title bar name sits on the wordmark baseline in Killendar's frame without a shift.
-            if (!d.Contains("FileNameTransform"))
-            {
-                var shift = new TranslateTransform(0, 0);
-                shift.Freeze();
-                d["FileNameTransform"] = shift;
-            }
+            // No FileNameTransform or TitleLogoMargin here: the title bar keeps KillerPDF's block from ThemeManager.
         }
 
         private static Color Shade(Color c, double keep) =>
