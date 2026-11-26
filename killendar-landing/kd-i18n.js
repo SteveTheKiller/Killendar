@@ -3758,6 +3758,44 @@ if (I18N["kk"]) Object.assign(I18N["kk"], { "tk_sidebar_side": "Бүйірлік
 if (I18N["uk"]) Object.assign(I18N["uk"], { "tk_sidebar_side": "Перемістити бічну панель ліворуч / праворуч" });
 if (I18N["nb"]) Object.assign(I18N["nb"], { "tk_sidebar_side": "Flytt sidepanelet til venstre / høyre" });
 if (I18N["pt"]) Object.assign(I18N["pt"], { "tk_sidebar_side": "Mover barra lateral para a esquerda / direita" });
+if (I18N["en"]) Object.assign(I18N["en"], { "tk_alt_move": "Move the window" });
+if (I18N["vi"]) Object.assign(I18N["vi"], { "tk_alt_move": "Di chuyển cửa sổ" });
+if (I18N["hu"]) Object.assign(I18N["hu"], { "tk_alt_move": "Az ablak áthelyezése" });
+if (I18N["es"]) Object.assign(I18N["es"], { "tk_alt_move": "Mover la ventana" });
+if (I18N["fr"]) Object.assign(I18N["fr"], { "tk_alt_move": "Déplacer la fenêtre" });
+if (I18N["de"]) Object.assign(I18N["de"], { "tk_alt_move": "Fenster verschieben" });
+if (I18N["cs"]) Object.assign(I18N["cs"], { "tk_alt_move": "Přesunout okno" });
+if (I18N["tr"]) Object.assign(I18N["tr"], { "tk_alt_move": "Pencereyi taşı" });
+if (I18N["ja"]) Object.assign(I18N["ja"], { "tk_alt_move": "ウィンドウを移動" });
+if (I18N["pl"]) Object.assign(I18N["pl"], { "tk_alt_move": "Przenieś okno" });
+if (I18N["bn"]) Object.assign(I18N["bn"], { "tk_alt_move": "উইন্ডো সরান" });
+if (I18N["zh-CN"]) Object.assign(I18N["zh-CN"], { "tk_alt_move": "移动窗口" });
+if (I18N["zh-TW"]) Object.assign(I18N["zh-TW"], { "tk_alt_move": "移動視窗" });
+if (I18N["it"]) Object.assign(I18N["it"], { "tk_alt_move": "Sposta la finestra" });
+if (I18N["ru"]) Object.assign(I18N["ru"], { "tk_alt_move": "Переместить окно" });
+if (I18N["kk"]) Object.assign(I18N["kk"], { "tk_alt_move": "Терезені жылжыту" });
+if (I18N["uk"]) Object.assign(I18N["uk"], { "tk_alt_move": "Перемістити вікно" });
+if (I18N["nb"]) Object.assign(I18N["nb"], { "tk_alt_move": "Flytt vinduet" });
+if (I18N["pt"]) Object.assign(I18N["pt"], { "tk_alt_move": "Mover a janela" });
+if (I18N["en"]) Object.assign(I18N["en"], { "tk_alt_resize": "Resize the window from the nearest edge or corner" });
+if (I18N["vi"]) Object.assign(I18N["vi"], { "tk_alt_resize": "Đổi kích thước cửa sổ từ cạnh hoặc góc gần nhất" });
+if (I18N["hu"]) Object.assign(I18N["hu"], { "tk_alt_resize": "Az ablak átméretezése a legközelebbi széltől vagy saroktól" });
+if (I18N["es"]) Object.assign(I18N["es"], { "tk_alt_resize": "Cambiar el tamaño de la ventana desde el borde o la esquina más cercanos" });
+if (I18N["fr"]) Object.assign(I18N["fr"], { "tk_alt_resize": "Redimensionner la fenêtre depuis le bord ou le coin le plus proche" });
+if (I18N["de"]) Object.assign(I18N["de"], { "tk_alt_resize": "Fenstergröße vom nächsten Rand oder der nächsten Ecke aus ändern" });
+if (I18N["cs"]) Object.assign(I18N["cs"], { "tk_alt_resize": "Změnit velikost okna od nejbližšího okraje nebo rohu" });
+if (I18N["tr"]) Object.assign(I18N["tr"], { "tk_alt_resize": "Pencereyi en yakın kenardan veya köşeden yeniden boyutlandır" });
+if (I18N["ja"]) Object.assign(I18N["ja"], { "tk_alt_resize": "最も近い端または角からウィンドウのサイズを変更" });
+if (I18N["pl"]) Object.assign(I18N["pl"], { "tk_alt_resize": "Zmień rozmiar okna od najbliższej krawędzi lub narożnika" });
+if (I18N["bn"]) Object.assign(I18N["bn"], { "tk_alt_resize": "নিকটতম কিনারা বা কোণ থেকে উইন্ডোর আকার বদলান" });
+if (I18N["zh-CN"]) Object.assign(I18N["zh-CN"], { "tk_alt_resize": "从最近的边缘或角落调整窗口大小" });
+if (I18N["zh-TW"]) Object.assign(I18N["zh-TW"], { "tk_alt_resize": "從最近的邊緣或角落調整視窗大小" });
+if (I18N["it"]) Object.assign(I18N["it"], { "tk_alt_resize": "Ridimensiona la finestra dal bordo o dall'angolo più vicino" });
+if (I18N["ru"]) Object.assign(I18N["ru"], { "tk_alt_resize": "Изменить размер окна от ближайшего края или угла" });
+if (I18N["kk"]) Object.assign(I18N["kk"], { "tk_alt_resize": "Терезе өлшемін ең жақын жиектен не бұрыштан өзгерту" });
+if (I18N["uk"]) Object.assign(I18N["uk"], { "tk_alt_resize": "Змінити розмір вікна від найближчого краю або кута" });
+if (I18N["nb"]) Object.assign(I18N["nb"], { "tk_alt_resize": "Endre størrelsen på vinduet fra nærmeste kant eller hjørne" });
+if (I18N["pt"]) Object.assign(I18N["pt"], { "tk_alt_resize": "Redimensionar a janela pela borda ou pelo canto mais próximo" });
 
 // MCP page, chrome labels, hero labels, contact cards and screenshot captions. Later blocks win.
 Object.assign(I18N["vi"], {
@@ -5732,6 +5770,8 @@ I18N.sl = {
   "tk_66": "DATOTEKA",
   "tk_70": "POMOČ",
   "tk_sidebar_side": "Premakni stransko vrstico levo / desno",
+  "tk_alt_move": "Premakni okno",
+  "tk_alt_resize": "Spremeni velikost okna od najbližjega roba ali kota",
   "ui_theme": "Tema",
   "ui_choose_theme": "Izberi temo",
   "ui_accent": "Barva poudarka",

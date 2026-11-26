@@ -515,6 +515,8 @@
     <sys:String x:Key="Str_Sidebar_Left">বাঁ দিকে</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">ডান দিকে</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">সাইডবার বাঁয়ে / ডানে</sys:String>
+    <sys:String x:Key="Str_KS_AltMove">উইন্ডো সরান</sys:String>
+    <sys:String x:Key="Str_KS_AltResize">নিকটতম প্রান্ত বা কোণ থেকে উইন্ডোর আকার বদলান</sys:String>
     <sys:String x:Key="Str_KS_Import">একটি ক্যালেন্ডার ফাইল ইমপোর্ট করুন</sys:String>
     <sys:String x:Key="Str_KS_Export">ক্যালেন্ডার এক্সপোর্ট করুন</sys:String>
     <sys:String x:Key="Str_KS_ThisList">এই শর্টকাট তালিকা</sys:String>

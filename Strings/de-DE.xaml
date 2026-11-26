@@ -515,6 +515,8 @@
     <sys:String x:Key="Str_Sidebar_Left">Links</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Rechts</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Seitenleiste links / rechts</sys:String>
+    <sys:String x:Key="Str_KS_AltMove">Fenster verschieben</sys:String>
+    <sys:String x:Key="Str_KS_AltResize">Fenstergröße vom nächsten Rand oder der nächsten Ecke aus ändern</sys:String>
     <sys:String x:Key="Str_KS_Import">Eine Kalenderdatei importieren</sys:String>
     <sys:String x:Key="Str_KS_Export">Den Kalender exportieren</sys:String>
     <sys:String x:Key="Str_KS_ThisList">Diese Kürzelliste</sys:String>

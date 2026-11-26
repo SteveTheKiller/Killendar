@@ -513,6 +513,8 @@ Killendar se bo ponovno zagnal z namestitvenega mesta.</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Levo</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Desno</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Premakni stransko vrstico levo / desno</sys:String>
+    <sys:String x:Key="Str_KS_AltMove">Premakni okno</sys:String>
+    <sys:String x:Key="Str_KS_AltResize">Spremeni velikost okna z najbližjega roba ali kota</sys:String>
     <sys:String x:Key="Str_KS_SaveAppt">Shrani dogodek, ki ga urejaš</sys:String>
     <sys:String x:Key="Str_KS_DeleteAppt">Izbriši dogodek, ki ga urejaš</sys:String>
     <sys:String x:Key="Str_KS_AllDay">Med urejanjem preklopi celodnevni dogodek</sys:String>

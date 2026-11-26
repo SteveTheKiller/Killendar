@@ -582,6 +582,8 @@
     <sys:String x:Key="Str_Sidebar_Left">왼쪽</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">오른쪽</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">사이드바를 왼쪽 / 오른쪽으로 이동</sys:String>
+    <sys:String x:Key="Str_KS_AltMove">창 이동</sys:String>
+    <sys:String x:Key="Str_KS_AltResize">가장 가까운 가장자리나 모서리에서 창 크기 조정</sys:String>
     <sys:String x:Key="Str_KS_SaveAppt">편집 중인 일정 저장</sys:String>
     <sys:String x:Key="Str_KS_DeleteAppt">편집 중인 일정 삭제</sys:String>
     <sys:String x:Key="Str_KS_AllDay">편집 중 종일 전환</sys:String>

@@ -516,6 +516,8 @@
     <sys:String x:Key="Str_Sidebar_Left">Lewa</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Prawa</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Przesuń pasek boczny w lewo/w prawo</sys:String>
+    <sys:String x:Key="Str_KS_AltMove">Przesuń okno</sys:String>
+    <sys:String x:Key="Str_KS_AltResize">Zmień rozmiar okna od najbliższej krawędzi lub rogu</sys:String>
     <sys:String x:Key="Str_KS_SaveAppt">Zapisz edytowane spotkanie</sys:String>
     <sys:String x:Key="Str_KS_DeleteAppt">Usuń edytowane spotkanie</sys:String>
     <sys:String x:Key="Str_KS_AllDay">Przełącz tryb całodniowy podczas edycji</sys:String>
