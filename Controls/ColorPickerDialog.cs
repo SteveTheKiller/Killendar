@@ -5,6 +5,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -17,7 +18,9 @@ namespace Killendar.Controls
     /// KillerPDF): saturation/value square + hue strip, RGB and HTML-hex inputs, a desktop-wide
     /// crosshair eyedropper, and a row of 9 user swatches persisted app-wide ("UserSwatches"
     /// setting). Replace overwrites one slot with the current color; Reset restores defaults.
-    /// Opaque RGB only. Used by CategoriesDialog to pick a category's color.
+    /// Opaque RGB only. Used by CategoriesDialog to pick a category's color. The layout and the
+    /// wordmark caption follow KillerPDF 1.9.7's ColorPDF picker; Killendar's caption reads
+    /// ColorPicker.
     ///
     /// Built in code rather than XAML because it is kit furniture: it carries its own templates
     /// so it drops into any app in the family without needing entries in that app's Controls.xaml.
@@ -34,18 +37,28 @@ namespace Killendar.Controls
 
         private bool _updating;                // guards the field<->thumb<->preview sync from feedback loops
         private Border _svArea = null!;
+        private Grid _svGrid = null!;
         private Canvas _svThumb = null!;
-        private Border _hueThumb = null!;
+        private FrameworkElement _hueThumb = null!;
         private Rectangle _svHue = null!;
         private TextBox _rBox = null!, _gBox = null!, _bBox = null!, _hexBox = null!;
         private Border _newSwatch = null!;
-        private WrapPanel _savedRow = null!;
+        private UniformGrid _savedRow = null!;
         private Border _replaceBtn = null!;
         private bool _replaceArmed;            // when on, the next swatch click is overwritten, not selected
 
+        // SvW is only the fallback before layout; the square takes whatever width the strip leaves.
         private const int SvW = 220, SvH = 170, HueW = 18;
-        private const int SwatchCell = 24, SwatchCols = 9, SwatchMax = 9;   // one clean row of 9 fixed slots
+        private const double HueThumbH = 12;
+        private const int SwatchCols = 9, SwatchMax = 9;   // one clean row of 9 fixed slots
+        // KillerPDF's values block: 24px fields with a 6px gap, a 44px preview and eyedropper row.
+        private const double FieldHeight = 24, InputGap = 6, SwatchRowHeight = 44, SwatchGap = 6;
         private const string SavedKey = "UserSwatches";
+
+        /// <summary>The caption, in the wordmark style KillerPDF's ColorPDF picker uses.</summary>
+        internal const string CaptionTitle = "ColorPicker";
+        // Assembly-qualified so it resolves from a test host too, where the entry assembly differs.
+        private static readonly Uri ColorIconUri = new("pack://application:,,,/Killendar;component/Resources/color-icon.ico");
 
         // First-run / Reset palette: the family accent hexes plus useful extras, white last. The
         // first six are the same values EventStore seeds the default categories with.
@@ -70,7 +83,10 @@ namespace Killendar.Controls
 
         public ColorPickerDialog(Window? owner, Color initial)
         {
-            Title = "Killendar - " + L("Str_Color_Name", "Color");
+            Title = CaptionTitle;
+            System.Windows.Automation.AutomationProperties.SetAutomationId(this, "ColorPickerDialog");
+            // The caption is a wordmark, so a screen reader still hears what the window is for.
+            System.Windows.Automation.AutomationProperties.SetName(this, L("Str_Dlg_PickColor", "Pick a color"));
             Width = 300;
             SizeToContent = SizeToContent.Height;
             WindowStyle = WindowStyle.None;
@@ -107,7 +123,8 @@ namespace Killendar.Controls
                 card.Effect = new System.Windows.Media.Effects.DropShadowEffect
                 { Color = Colors.Black, BlurRadius = 18, ShadowDepth = 3, Direction = 270, Opacity = shadowOpacity };
             }
-            var panel = new StackPanel { Margin = new Thickness(18, 14, 18, 16) };
+            // Top 4: the square sits as close under the caption band as KillerPDF's does.
+            var panel = new StackPanel { Margin = new Thickness(18, 4, 18, 16) };
             // Film grain over the card, same treatment as ConfirmDialog.
             var root = new Grid();
             if (Application.Current.TryFindResource("GrainTileBrush") is Brush grain)
@@ -117,43 +134,57 @@ namespace Killendar.Controls
                 grainLayer.SetResourceReference(Border.CornerRadiusProperty, "PanelCornerRadius");
                 root.Children.Add(grainLayer);
             }
-            root.Children.Add(panel);
             card.Child = root;
             Content = card;
             Opacity = 0;
             Loaded += (_, _) => Anim.FadeIn(this);
 
-            // Accent heading, draggable like the family dialog title bars.
-            var title = new TextBlock
-            {
-                Text = L("Str_Dlg_PickColor", "Pick a color"),
-                FontSize = 14, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 12),
-                Cursor = DragCursors.Open
-            };
-            KillerFamily.Theming.HeadingAccent.SetEnabled(title, true);
-            title.MouseLeftButtonDown += (_, e) =>
+            // A real caption band across the top of the card, draggable like the family dialog
+            // title bars, carrying the ColorPicker wordmark and the family close X.
+            var titleBand = new Border { Padding = new Thickness(14, 0, 0, 0), Cursor = DragCursors.Open };
+            titleBand.SetResourceReference(Border.BackgroundProperty, "DialogTitleBarBrush");
+            titleBand.SetResourceReference(FrameworkElement.HeightProperty, "DialogTitleBarHeight");
+            titleBand.MouseLeftButtonDown += (_, e) =>
             {
                 if (e.ButtonState != MouseButtonState.Pressed) return;
                 DragCursors.BeginDrag();
                 try { DragMove(); } catch { } finally { DragCursors.EndDrag(); }
             };
-            panel.Children.Add(title);
+            // Color in the neutral run and Picker in the accent, with the color wheel icon.
+            var caption = DialogChrome.Wordmark("", CaptionTitle, 5, ColorIconUri);
+            var close = DialogChrome.CloseGlyph(L("Str_Btn_Cancel", "Cancel"), () => { DialogResult = false; Close(); });
+            var bandGrid = new Grid();
+            bandGrid.Children.Add(caption);
+            bandGrid.Children.Add(close);
+            titleBand.Child = bandGrid;
 
-            // SV square + hue strip
-            var pickRow = new StackPanel { Orientation = Orientation.Horizontal };
-            _svHue = new Rectangle { Width = SvW, Height = SvH };
-            var svWhite = new Rectangle { Width = SvW, Height = SvH, IsHitTestVisible = false,
+            var cardRows = new Grid();
+            cardRows.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            cardRows.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+            Grid.SetRow(titleBand, 0);
+            cardRows.Children.Add(titleBand);
+            Grid.SetRow(panel, 1);
+            cardRows.Children.Add(panel);
+            root.Children.Add(cardRows);
+
+            // SV square + hue strip. The strip docks right and the square fills the rest, so the
+            // strip always meets the right margin whatever width the card leaves (KillerPDF's layout).
+            var pickRow = new DockPanel { LastChildFill = true };
+            _svHue = new Rectangle { Height = SvH };
+            var svWhite = new Rectangle { Height = SvH, IsHitTestVisible = false,
                 Fill = new LinearGradientBrush(Color.FromArgb(255, 255, 255, 255), Color.FromArgb(0, 255, 255, 255), 0) };
-            var svBlack = new Rectangle { Width = SvW, Height = SvH, IsHitTestVisible = false,
+            var svBlack = new Rectangle { Height = SvH, IsHitTestVisible = false,
                 Fill = new LinearGradientBrush(Color.FromArgb(0, 0, 0, 0), Color.FromArgb(255, 0, 0, 0), 90) };
-            _svThumb = new Canvas { Width = SvW, Height = SvH, IsHitTestVisible = false };
+            _svThumb = new Canvas { Height = SvH, IsHitTestVisible = false };
             var svDot = new Ellipse { Width = 12, Height = 12, Stroke = Brushes.White, StrokeThickness = 2, Fill = Brushes.Transparent,
                 Effect = new System.Windows.Media.Effects.DropShadowEffect { Color = Colors.Black, BlurRadius = 2, ShadowDepth = 0, Opacity = 0.8 } };
             _svThumb.Children.Add(svDot);
-            var svGrid = new Grid { Width = SvW, Height = SvH };
+            _svGrid = new Grid { Height = SvH };
+            var svGrid = _svGrid;
             svGrid.Children.Add(_svHue); svGrid.Children.Add(svWhite); svGrid.Children.Add(svBlack); svGrid.Children.Add(_svThumb);
+            svGrid.SizeChanged += (_, _) => SyncFromHsv();
             // ClipToBounds off so the indicator dot shows fully when it sits at an edge/corner.
-            _svArea = new Border { Width = SvW, Height = SvH, CornerRadius = new CornerRadius(3), ClipToBounds = false,
+            _svArea = new Border { Height = SvH + 2, CornerRadius = new CornerRadius(3), ClipToBounds = false,
                 BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1), Child = svGrid, Cursor = Cursors.Cross };
             _svArea.MouseLeftButtonDown += (s, e) => { _svArea.Focus(); _svArea.CaptureMouse(); SvPick(e.GetPosition(svGrid)); };
             _svArea.MouseMove += (s, e) => { if (e.LeftButton == MouseButtonState.Pressed) SvPick(e.GetPosition(svGrid)); };
@@ -166,18 +197,18 @@ namespace Killendar.Controls
                 SyncFromHsv();
                 e.Handled = true;
             };
-            pickRow.Children.Add(_svArea);
 
             var hueRect = new Rectangle { Width = HueW, Height = SvH, Fill = HueStripBrush() };
-            _hueThumb = new Border { Width = HueW + 6, Height = 6, BorderBrush = Brushes.White, BorderThickness = new Thickness(1.5),
-                Background = R("PrimaryBrush"), CornerRadius = new CornerRadius(2), IsHitTestVisible = false };
-            var hueCanvas = new Canvas { Width = HueW + 6, Height = SvH };
+            // KillerPDF's handle: the theme's slider thumb turned on its side, overhanging 3px each side.
+            _hueThumb = SliderThumbHandle(HueW + 6, HueThumbH);
+            var hueCanvas = new Canvas { Width = HueW, Height = SvH };
             Canvas.SetLeft(_hueThumb, -3);
             hueCanvas.Children.Add(_hueThumb);
-            var hueGrid = new Grid { Margin = new Thickness(8, 0, 0, 0) };
+            var hueGrid = new Grid();
             hueGrid.Children.Add(hueRect); hueGrid.Children.Add(hueCanvas);
+            // The gap sits outside the border so the outline hugs the strip.
             var hueArea = new Border { Child = hueGrid, Cursor = Cursors.SizeNS, CornerRadius = new CornerRadius(3),
-                BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1) };
+                BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1), Margin = new Thickness(8, 0, 0, 0) };
             hueArea.MouseLeftButtonDown += (s, e) => { hueArea.Focus(); hueArea.CaptureMouse(); HuePick(e.GetPosition(hueRect)); };
             hueArea.MouseMove += (s, e) => { if (e.LeftButton == MouseButtonState.Pressed) HuePick(e.GetPosition(hueRect)); };
             hueArea.MouseLeftButtonUp += (s, e) => hueArea.ReleaseMouseCapture();
@@ -189,63 +220,89 @@ namespace Killendar.Controls
                 SyncFromHsv();
                 e.Handled = true;
             };
+            DockPanel.SetDock(hueArea, Dock.Right);
             pickRow.Children.Add(hueArea);
+            pickRow.Children.Add(_svArea);
             panel.Children.Add(pickRow);
 
-            // RGB + hex + preview + eyedropper
-            var inputRow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 12, 0, 0) };
-            _newSwatch = new Border { Width = 34, Height = 34, CornerRadius = new CornerRadius(3),
-                BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1), Margin = new Thickness(0, 0, 10, 0) };
-            inputRow.Children.Add(_newSwatch);
-            _rBox = NumBox(); _gBox = NumBox(); _bBox = NumBox();
-            inputRow.Children.Add(FieldGroup("R", _rBox, L("Str_Color_Red", "Red")));
-            inputRow.Children.Add(FieldGroup("G", _gBox, L("Str_Color_Green", "Green")));
-            inputRow.Children.Add(FieldGroup("B", _bBox, L("Str_Color_Blue", "Blue")));
+            // Values in two even rows under the square, as KillerPDF lays them out: the preview and a
+            // wide eyedropper side by side, then Hex, R, G and B with small captions over the boxes.
+            var topRow = new Grid { Margin = new Thickness(0, 12, 0, 0) };
+            topRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            topRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(InputGap) });
+            topRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            _newSwatch = new Border { Height = SwatchRowHeight, CornerRadius = new CornerRadius(3),
+                BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1) };
+            topRow.Children.Add(_newSwatch);
             var eyedrop = new Button
             {
-                Width = 28, Height = 22, Margin = new Thickness(8, 14, 0, 0),
+                Height = SwatchRowHeight, HorizontalAlignment = HorizontalAlignment.Stretch,
                 Background = R("BackgroundBrush"), BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1),
+                // No Cursor here: the crosshair belongs to the capture window that opens on click.
                 Content = CrosshairIcon(), ToolTip = L("Str_TT_Eyedropper", "Pick a color from anywhere on screen"),
-                Cursor = Cursors.Cross, Template = MakeBtnTemplate()
+                Template = MakeBtnTemplate()
             };
+            System.Windows.Automation.AutomationProperties.SetName(eyedrop, L("Str_TT_Eyedropper", "Pick a color from anywhere on screen"));
             eyedrop.Click += (_, _) => RunEyedropper();
-            inputRow.Children.Add(eyedrop);
-            panel.Children.Add(inputRow);
+            Grid.SetColumn(eyedrop, 2);
+            topRow.Children.Add(eyedrop);
+            panel.Children.Add(topRow);
 
-            var hexRow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 8, 0, 0) };
-            hexRow.Children.Add(new TextBlock { Text = "Hex", Foreground = R("MutedTextBrush"), FontSize = 11,
-                VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 6, 0) });
-            _hexBox = MakeTextBox(96);
+            var fieldRow = new Grid { Margin = new Thickness(0, 8, 0, 0) };
+            fieldRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(2, GridUnitType.Star) });
+            for (int i = 0; i < 3; i++)
+            {
+                fieldRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(InputGap) });
+                fieldRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            }
+            _hexBox = MakeTextBox(double.NaN);
             _hexBox.MaxLength = 7;
-            System.Windows.Automation.AutomationProperties.SetName(_hexBox, L("Str_Color_Hex", "Hex color"));
             _hexBox.LostFocus += (_, _) => CommitHex();
             _hexBox.KeyDown += (_, e) => { if (e.Key == Key.Enter) CommitHex(); };
-            hexRow.Children.Add(_hexBox);
-            panel.Children.Add(hexRow);
+            fieldRow.Children.Add(FieldGroup("Hex", _hexBox, L("Str_Color_Hex", "Hex color")));
+            _rBox = NumBox(); _gBox = NumBox(); _bBox = NumBox();
+            var rgb = new[]
+            {
+                FieldGroup("R", _rBox, L("Str_Color_Red", "Red")),
+                FieldGroup("G", _gBox, L("Str_Color_Green", "Green")),
+                FieldGroup("B", _bBox, L("Str_Color_Blue", "Blue")),
+            };
+            for (int i = 0; i < rgb.Length; i++)
+            {
+                Grid.SetColumn(rgb[i], 2 + i * 2);
+                fieldRow.Children.Add(rgb[i]);
+            }
+            panel.Children.Add(fieldRow);
 
-            // Swatch header: Replace (assign current color to a slot) left, Reset far right.
-            var swHeader = new Grid { Margin = new Thickness(0, 12, 0, 5), Width = SwatchCols * SwatchCell };
+            // Saved swatches: nine even cells across the full width, then Replace and Reset as an
+            // even pair under them, the same height as the fields above.
+            _savedRow = new UniformGrid { Columns = SwatchCols, Rows = 1,
+                Margin = new Thickness(-SwatchGap / 2, 12, -SwatchGap / 2, 0) };
+            panel.Children.Add(_savedRow);
+            var swActions = new Grid { Margin = new Thickness(0, InputGap, 0, 0) };
+            swActions.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            swActions.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(InputGap) });
+            swActions.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             _replaceBtn = Chip(L("Str_Btn_Replace", "Replace"), L("Str_TT_ReplaceSwatch", "Click, then click a swatch to set it to the current color"),
                 () => { _replaceArmed = !_replaceArmed; UpdateReplaceChip(); RebuildSavedRow(); });
-            _replaceBtn.HorizontalAlignment = HorizontalAlignment.Left;
             var resetBtn = Chip(L("Str_Btn_Reset", "Reset"), L("Str_TT_ResetSwatches", "Reset swatches to defaults"),
                 () => { StoreSaved([.. DefaultSwatches]); _replaceArmed = false; UpdateReplaceChip(); RebuildSavedRow(); });
-            resetBtn.HorizontalAlignment = HorizontalAlignment.Right;
-            swHeader.Children.Add(_replaceBtn);
-            swHeader.Children.Add(resetBtn);
-            panel.Children.Add(swHeader);
-            _savedRow = new WrapPanel { Width = SwatchCols * SwatchCell };
-            panel.Children.Add(_savedRow);
+            Grid.SetColumn(resetBtn, 2);
+            swActions.Children.Add(_replaceBtn);
+            swActions.Children.Add(resetBtn);
+            panel.Children.Add(swActions);
             UpdateReplaceChip();
             RebuildSavedRow();
 
             // OK / Cancel - the shared family button styles (OutlineButton = primary).
-            var btnRow = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 14, 0, 0) };
+            var btnRow = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 16, 0, 0) };
             var cancel = new Button { Content = L("Str_Btn_Cancel", "Cancel"), Width = 74, IsCancel = true,
                 Style = Application.Current.TryFindResource("SurfaceButton") as Style };
             cancel.Click += (_, _) => { DialogResult = false; Close(); };
             var ok = new Button { Content = "OK", Width = 74, Margin = new Thickness(8, 0, 0, 0), IsDefault = true,
                 Style = Application.Current.TryFindResource("OutlineButton") as Style };
+            System.Windows.Automation.AutomationProperties.SetAutomationId(cancel, "PickerCancel");
+            System.Windows.Automation.AutomationProperties.SetAutomationId(ok, "PickerOK");
             ok.Click += (_, _) => Accept();
             btnRow.Children.Add(cancel); btnRow.Children.Add(ok);
             panel.Children.Add(btnRow);
@@ -255,7 +312,8 @@ namespace Killendar.Controls
 
         // ---- Interaction ----
 
-        private void SvPick(Point p) { _s = Clamp01(p.X / SvW); _v = Clamp01(1 - p.Y / SvH); SyncFromHsv(); }
+        private double SvWidth => _svGrid.ActualWidth > 0 ? _svGrid.ActualWidth : SvW;
+        private void SvPick(Point p) { _s = Clamp01(p.X / SvWidth); _v = Clamp01(1 - p.Y / SvH); SyncFromHsv(); }
         private void HuePick(Point p) { _h = Clamp01(p.Y / SvH) * 360; SyncFromHsv(); }
         private void CommitHex() { if (TryParseHex(_hexBox.Text, out Color c)) SetFromColor(c); else SyncFromHsv(); }
         private void CommitRgb()
@@ -273,9 +331,9 @@ namespace Killendar.Controls
             _updating = true;
             var c = HsvToRgb(_h, _s, _v);
             _svHue.Fill = new SolidColorBrush(HsvToRgb(_h, 1, 1));
-            Canvas.SetLeft((UIElement)_svThumb.Children[0], _s * SvW - 6);
+            Canvas.SetLeft((UIElement)_svThumb.Children[0], _s * SvWidth - 6);
             Canvas.SetTop((UIElement)_svThumb.Children[0], (1 - _v) * SvH - 6);
-            Canvas.SetTop(_hueThumb, Math.Max(0, Math.Min(SvH - 6, _h / 360.0 * SvH - 3)));   // keep the handle inside the strip
+            Canvas.SetTop(_hueThumb, Math.Max(0, Math.Min(SvH - HueThumbH, _h / 360.0 * SvH - HueThumbH / 2)));   // keep the handle inside the strip
             _rBox.Text = c.R.ToString(); _gBox.Text = c.G.ToString(); _bBox.Text = c.B.ToString();
             _hexBox.Text = $"#{c.R:X2}{c.G:X2}{c.B:X2}";
             _newSwatch.Background = new SolidColorBrush(c);
@@ -347,7 +405,8 @@ namespace Killendar.Controls
             {
                 var c = saved[i];
                 int idx = i;
-                var sw = new Border { Width = 20, Height = 20, CornerRadius = new CornerRadius(3), Margin = new Thickness(0, 0, 4, 4),
+                // Each swatch fills its ninth of the row, as KillerPDF's do.
+                var sw = new Border { Height = 22, CornerRadius = new CornerRadius(3), Margin = new Thickness(SwatchGap / 2, 0, SwatchGap / 2, 0),
                     Background = new SolidColorBrush(c), BorderThickness = new Thickness(_replaceArmed ? 2 : 1), Cursor = Cursors.Hand,
                     ToolTip = _replaceArmed
                         ? L("Str_TT_SwatchReplace", "Click to set this swatch to the current color")
@@ -374,19 +433,20 @@ namespace Killendar.Controls
 
         // ---- Small themed control builders ----
 
-        /// <summary>A short visible label over the box; screen readers get the full name.</summary>
+        /// <summary>A short caption over the box; screen readers get the full name.</summary>
         private StackPanel FieldGroup(string label, TextBox box, string name)
         {
             System.Windows.Automation.AutomationProperties.SetName(box, name);
-            var sp = new StackPanel { Margin = new Thickness(0, 0, 6, 0) };
-            sp.Children.Add(new TextBlock { Text = label, Foreground = R("MutedTextBrush"), FontSize = 10, HorizontalAlignment = HorizontalAlignment.Center });
+            var sp = new StackPanel();
+            sp.Children.Add(new TextBlock { Text = label, Foreground = R("MutedTextBrush"), FontSize = 11, Margin = new Thickness(1, 0, 0, 3),
+                TextTrimming = TextTrimming.CharacterEllipsis });
             sp.Children.Add(box);
             return sp;
         }
 
         private TextBox NumBox()
         {
-            var b = MakeTextBox(34);
+            var b = MakeTextBox(double.NaN);
             b.MaxLength = 3;
             b.TextAlignment = TextAlignment.Center;
             b.LostFocus += (_, _) => CommitRgb();
@@ -394,9 +454,11 @@ namespace Killendar.Controls
             return b;
         }
 
+        // NaN stretches the box across its grid cell.
         private TextBox MakeTextBox(double width) => new()
         {
-            Width = width, Height = 22, VerticalContentAlignment = VerticalAlignment.Center,
+            Width = width, HorizontalAlignment = double.IsNaN(width) ? HorizontalAlignment.Stretch : HorizontalAlignment.Left,
+            Height = FieldHeight, VerticalContentAlignment = VerticalAlignment.Center,
             Background = R("BackgroundBrush"), Foreground = R("TextBrush"),
             BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1),
             CaretBrush = R("TextBrush"), SelectionBrush = R("PrimaryBrush"),
@@ -406,16 +468,56 @@ namespace Killendar.Controls
             ContextMenu = Application.Current.TryFindResource("TextInputContextMenu") as ContextMenu
         };
 
-        // A crosshair/target glyph drawn in vectors, matching the family look.
+        /// <summary>
+        /// KillerPDF's DarkSliderThumb, drawn here because the kit's slider thumb is inline in
+        /// ThinSlider and has no key: an accent frame around the scroll thumb gray, and the raised
+        /// Win98 knob on a theme that draws the classic caption.
+        /// </summary>
+        private static FrameworkElement SliderThumbHandle(double width, double height)
+        {
+            var handle = new Grid { Width = width, Height = height, IsHitTestVisible = false };
+            var modern = new Border { Padding = new Thickness(1.5), CornerRadius = new CornerRadius(2) };
+            modern.SetResourceReference(Border.BackgroundProperty, "RadioAccent");
+            var inner = new Border { CornerRadius = new CornerRadius(0.5) };
+            inner.SetResourceReference(Border.BackgroundProperty, "ScrollThumbHoverBrush");
+            modern.Child = inner;
+            var classic = new Grid();
+            var face = new Border();
+            face.SetResourceReference(Border.BackgroundProperty, "SurfaceBrush");
+            classic.Children.Add(face);
+            foreach (var (key, edge, inset) in new[]
+                     {
+                         ("BevelLightBrush", new Thickness(1, 1, 0, 0), 0.0), ("BevelOuterDarkBrush", new Thickness(0, 0, 1, 1), 0.0),
+                         ("BevelInnerLightBrush", new Thickness(1, 1, 0, 0), 1.0), ("BevelDarkBrush", new Thickness(0, 0, 1, 1), 1.0),
+                     })
+            {
+                var ring = new Border { BorderThickness = edge, Margin = new Thickness(inset) };
+                ring.SetResourceReference(Border.BorderBrushProperty, key);
+                classic.Children.Add(ring);
+            }
+            bool se98 = Application.Current.TryFindResource("UseDialogCaption") is true;
+            modern.Visibility = se98 ? Visibility.Collapsed : Visibility.Visible;
+            classic.Visibility = se98 ? Visibility.Visible : Visibility.Collapsed;
+            handle.Children.Add(modern);
+            handle.Children.Add(classic);
+            return handle;
+        }
+
+        // A crosshair/target glyph drawn in vectors, big enough to read as a tool on the wide button.
         private UIElement CrosshairIcon()
         {
-            var g = new Grid { Width = 14, Height = 14 };
-            var fg = R("TextBrush");
-            g.Children.Add(new Rectangle { Width = 1.4, Fill = fg, HorizontalAlignment = HorizontalAlignment.Center });
-            g.Children.Add(new Rectangle { Height = 1.4, Fill = fg, VerticalAlignment = VerticalAlignment.Center });
-            g.Children.Add(new Ellipse { Width = 8, Height = 8, Stroke = fg, StrokeThickness = 1.4,
+            var g = new Grid { Width = 26, Height = 26 };
+            var vertical = new Rectangle { Width = 2, HorizontalAlignment = HorizontalAlignment.Center };
+            var horizontal = new Rectangle { Height = 2, VerticalAlignment = VerticalAlignment.Center };
+            var ring = new Ellipse { Width = 15, Height = 15, StrokeThickness = 2,
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
-                Fill = Brushes.Transparent });
+                Fill = Brushes.Transparent };
+            foreach (var shape in new Shape[] { vertical, horizontal, ring })
+                shape.SetBinding(shape is Ellipse ? Shape.StrokeProperty : Shape.FillProperty,
+                    new Binding("Foreground") { RelativeSource = new RelativeSource(RelativeSourceMode.FindAncestor, typeof(Button), 1) });
+            g.Children.Add(vertical);
+            g.Children.Add(horizontal);
+            g.Children.Add(ring);
             return g;
         }
 
@@ -436,12 +538,15 @@ namespace Killendar.Controls
             };
         }
 
+        /// <summary>A swatch action chip, stretched to its half of the even pair under the
+        /// swatches and as tall as the fields above.</summary>
         private Border Chip(string text, string tip, Action invoke)
         {
-            var b = new Border { Height = 20, MinWidth = 22, CornerRadius = new CornerRadius(3), Cursor = Cursors.Hand,
+            var b = new Border { Height = FieldHeight, CornerRadius = new CornerRadius(3), Cursor = Cursors.Hand,
                 BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1), Background = R("PaneBrush"),
                 Padding = new Thickness(6, 0, 6, 0), ToolTip = tip,
                 Child = new TextBlock { Text = text, Foreground = R("TextBrush"), FontSize = 11,
+                    TextTrimming = TextTrimming.CharacterEllipsis,
                     HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } };
             // Unified hover, respecting Replace's armed highlight.
             b.MouseEnter += (_, _) => { if (b != _replaceBtn || !_replaceArmed) b.Background = R("InputBorderBrush"); };
@@ -465,7 +570,7 @@ namespace Killendar.Controls
 
         private static ControlTemplate MakeBtnTemplate()
         {
-            var bf = new FrameworkElementFactory(typeof(Border));
+            var bf = new FrameworkElementFactory(typeof(Border), "face");
             foreach (var pair in new[] { (Border.BackgroundProperty, "Background"), (Border.BorderBrushProperty, "BorderBrush"), (Border.BorderThicknessProperty, "BorderThickness") })
                 bf.SetBinding(pair.Item1, new Binding(pair.Item2) { RelativeSource = new RelativeSource(RelativeSourceMode.TemplatedParent) });
             bf.SetValue(Border.CornerRadiusProperty, new CornerRadius(4));
@@ -473,7 +578,15 @@ namespace Killendar.Controls
             cp.SetValue(ContentPresenter.HorizontalAlignmentProperty, HorizontalAlignment.Center);
             cp.SetValue(ContentPresenter.VerticalAlignmentProperty, VerticalAlignment.Center);
             bf.AppendChild(cp);
-            return new ControlTemplate(typeof(Button)) { VisualTree = bf };
+            var t = new ControlTemplate(typeof(Button)) { VisualTree = bf };
+            // The crosshair rests in the accent, as KillerPDF's does, so the eyedropper reads as a tool.
+            var normal = new Trigger { Property = ButtonBase.IsPressedProperty, Value = false };
+            normal.Setters.Add(new Setter(Control.ForegroundProperty, R("PrimaryBrush")));
+            t.Triggers.Add(normal);
+            var hover = new Trigger { Property = UIElement.IsMouseOverProperty, Value = true };
+            hover.Setters.Add(new Setter(Border.BackgroundProperty, R("InputBorderBrush"), "face"));
+            t.Triggers.Add(hover);
+            return t;
         }
 
         private static LinearGradientBrush HueStripBrush()

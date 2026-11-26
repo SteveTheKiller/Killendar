@@ -38,6 +38,9 @@ Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into th
 - Confirm dialogs have 16px around their text and buttons instead of 24.
 - Dialog buttons, card toggles and segment buttons carry less padding at their sides.
 - The tray icon's card shows The Killendar logo over one row of tiles, Open and then Exit.
+- The color picker has the same title bar as the other dialogs, with KillerPDF's color wheel icon and a ColorPicker wordmark in the theme's colors.
+- The color picker's fields are laid out in even rows, as in KillerPDF. The preview and a larger eyedropper sit side by side, then Hex, R, G and B under small captions, with Replace and Reset as an even pair under the swatches.
+- The color picker's hue strip reaches the right edge, and its handle is the theme's slider thumb. The color square sits closer to the title.
 
 - Right-click menus are now tile cards: appointments, empty days and hour slots, month chips, categories, the lock, panel detail, sidebar side, templates, Month mode, and the Killendars window's calendar and folder menus. Each action is a glyph tile with its shortcut on it, Delete sits in the card header, and an action that does not apply stays in place, dimmed.
 - Lists inside a card, such as the idle lock times, templates and backups, open from a tile beside it.
