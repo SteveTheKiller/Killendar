@@ -94,7 +94,8 @@
                 <TextBlock x:Name="TitleKillendarLabel" Visibility="Collapsed"
                            Foreground="{DynamicResource FilenameBrush}" FontFamily="{DynamicResource FileNameFont}"
                            FontSize="{DynamicResource FileNameFontSize}" RenderTransform="{DynamicResource FileNameTransform}"
-                           TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" Margin="12,0,6,0"
+                           TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType"
+                           RenderOptions.ClearTypeHint="Enabled" VerticalAlignment="Center" Margin="12,0,6,0"
                            MaxWidth="220" TextTrimming="CharacterEllipsis"
                            Cursor="Hand" ToolTip="{DynamicResource Str_TT_Killendars}"
                            MouseLeftButtonUp="ActiveKillendarLabel_Click"/>
