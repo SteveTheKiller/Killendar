@@ -34,6 +34,7 @@ Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into th
 
 ### Changed
 
+- The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.
 - The title bar is 29px, as in KillerPDF, so the wordmark's drips meet the toolbar. The calendar card, the What's new notes and the About card sit 4px in from the edge instead of 8.
 - Confirm dialogs have 16px around their text and buttons instead of 24.
 - Dialog buttons, card toggles and segment buttons carry less padding at their sides.
