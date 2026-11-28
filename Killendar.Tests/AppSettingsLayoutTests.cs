@@ -63,9 +63,21 @@ namespace Killendar.Tests
             var heading = Assert.Single(xaml.Descendants(), e => e.Name.LocalName == "Style"
                 && (string?)e.Attribute(X + "Key") == "SettingsHeading");
             Assert.Contains(heading.Elements(), s => (string?)s.Attribute("Property") == "Margin" && (string?)s.Attribute("Value") == "0,0,0,6");
+            // Every option is a SettingsCheck row, the ThemeCheck row that lights up under the pointer;
+            // its own padding spaces the rows.
+            var check = Assert.Single(xaml.Descendants(), e => e.Name.LocalName == "Style"
+                && (string?)e.Attribute(X + "Key") == "SettingsCheck");
+            Assert.Equal("{StaticResource ThemeCheck}", (string?)check.Attribute("BasedOn"));
             var rows = xaml.Descendants().Where(e => e.Name.LocalName == "CheckBox").ToArray();
             Assert.Equal(6, rows.Length);
-            Assert.Equal(4, rows.Count(r => (string?)r.Attribute("Margin") == "0,6,0,0"));
+            Assert.All(rows, r => Assert.Equal("{StaticResource SettingsCheck}", (string?)r.Attribute("Style")));
+            Assert.All(rows, r => Assert.Null(r.Attribute("Margin")));
+            // Behavior is the left column; Close sits at the foot of the Startup column.
+            var headings = xaml.Descendants().Where(e => (string?)e.Attribute("Style") == "{StaticResource SettingsHeading}").ToArray();
+            Assert.Equal("{DynamicResource Str_Settings_Behavior}", (string?)headings[0].Attribute("Text"));
+            var close = Assert.Single(xaml.Descendants(), e => (string?)e.Attribute(X + "Name") == "CloseButton");
+            Assert.Equal("Bottom", (string?)close.Attribute("DockPanel.Dock"));
+            Assert.Equal("2", (string?)close.Parent!.Attribute("Grid.Column"));
         }
 
         [Fact]

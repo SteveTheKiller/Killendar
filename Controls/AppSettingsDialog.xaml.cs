@@ -21,7 +21,7 @@ namespace Killendar.Controls
             Loaded += (_, _) =>
             {
                 Anim.FadeIn(RootBorder);
-                StartupUpdateCheckBox.Focus();
+                CloseToTrayBox.Focus();
             };
         }
 
