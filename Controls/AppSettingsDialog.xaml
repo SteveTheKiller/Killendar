@@ -23,14 +23,7 @@
             <Setter Property="Foreground" Value="{DynamicResource DimTextBrush}"/>
             <Setter Property="FontSize" Value="11"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
-            <Setter Property="Margin" Value="0,0,0,4"/>
-        </Style>
-        <Style x:Key="SettingsBox" TargetType="Border">
-            <Setter Property="Background" Value="{DynamicResource PaneBrush}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource PaneBorderBrush}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}"/>
-            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
         </Style>
     </Window.Resources>
 
@@ -46,13 +39,12 @@
                 <kui:DialogTitleBar Grid.Row="0" Subtitle="{DynamicResource Str_Settings_Title}" CloseRequested="Close_Click"/>
 
                 <StackPanel Grid.Row="1" Margin="8,8,8,8">
-                    <!-- Startup and Behavior side by side. Headings share the first row and the boxes
-                         the second, so the two boxes are always the same height. Tab runs down the
-                         left box, then down the right. -->
+                    <!-- Startup and Behavior side by side in a plain window, no boxes. Tab runs down
+                         the left column, then the right. -->
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="4"/>
+                            <ColumnDefinition Width="16"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
@@ -60,8 +52,7 @@
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
                         <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}"/>
-                        <Border Grid.Row="1" Style="{StaticResource SettingsBox}">
-                            <StackPanel>
+                            <StackPanel Grid.Row="1">
                                 <CheckBox x:Name="StartupUpdateCheckBox" FontSize="11">
                                     <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
                                 </CheckBox>
@@ -74,11 +65,9 @@
                                     <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
                                 </CheckBox>
                             </StackPanel>
-                        </Border>
 
                         <TextBlock Grid.Column="2" Text="{DynamicResource Str_Settings_Behavior}" Style="{StaticResource SettingsHeading}"/>
-                        <Border Grid.Column="2" Grid.Row="1" Style="{StaticResource SettingsBox}">
-                            <StackPanel>
+                            <StackPanel Grid.Column="2" Grid.Row="1">
                                 <CheckBox x:Name="CloseToTrayBox" FontSize="11"
                                           ToolTip="{DynamicResource Str_About_CloseToTrayHint}">
                                     <TextBlock Text="{DynamicResource Str_About_CloseToTray}" TextWrapping="Wrap"/>
@@ -88,13 +77,12 @@
                                     <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
                                 </CheckBox>
                                 <!-- Which service answers address lookups is on the tooltip, so the two
-                                     boxes keep the same number of rows. -->
+                                     columns keep the same number of rows. -->
                                 <CheckBox x:Name="PhotonLookupBox" FontSize="11" Margin="0,6,0,0"
                                           ToolTip="{DynamicResource Str_About_PhotonPrivacy}">
                                     <TextBlock Text="{DynamicResource Str_About_PhotonLookup}" TextWrapping="Wrap"/>
                                 </CheckBox>
                             </StackPanel>
-                        </Border>
                     </Grid>
 
                     <!-- Footer: Close on the right; Esc closes too. -->

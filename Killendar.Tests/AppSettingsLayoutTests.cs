@@ -56,13 +56,13 @@ namespace Killendar.Tests
                 && (string?)e.Attribute("Margin") == "8,8,8,8");
             var columns = xaml.Descendants().Where(e => e.Name.LocalName == "ColumnDefinition")
                 .Select(e => (string?)e.Attribute("Width")).ToArray();
-            Assert.Equal(new[] { "*", "4", "*" }, columns);
-            var box = Assert.Single(xaml.Descendants(), e => e.Name.LocalName == "Style"
+            Assert.Equal(new[] { "*", "16", "*" }, columns);
+            // A plain window: no boxes around the settings.
+            Assert.DoesNotContain(xaml.Descendants(), e => e.Name.LocalName == "Style"
                 && (string?)e.Attribute(X + "Key") == "SettingsBox");
-            Assert.Contains(box.Elements(), s => (string?)s.Attribute("Property") == "Padding" && (string?)s.Attribute("Value") == "8");
             var heading = Assert.Single(xaml.Descendants(), e => e.Name.LocalName == "Style"
                 && (string?)e.Attribute(X + "Key") == "SettingsHeading");
-            Assert.Contains(heading.Elements(), s => (string?)s.Attribute("Property") == "Margin" && (string?)s.Attribute("Value") == "0,0,0,4");
+            Assert.Contains(heading.Elements(), s => (string?)s.Attribute("Property") == "Margin" && (string?)s.Attribute("Value") == "0,0,0,6");
             var rows = xaml.Descendants().Where(e => e.Name.LocalName == "CheckBox").ToArray();
             Assert.Equal(6, rows.Length);
             Assert.Equal(4, rows.Count(r => (string?)r.Attribute("Margin") == "0,6,0,0"));
