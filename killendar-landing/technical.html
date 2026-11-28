@@ -280,7 +280,8 @@ base: { Esc:['help','Close the shortcut overlay, About card or appointment panel
 ctrl: { N:['appt','New appointment here'], I:['file','Import an .ics file'], E:['file','Export to .ics'],
   F:['nav','Search appointments'], G:['nav','Go to a date'], D:['appt','Duplicate the appointment being edited'],
   Z:['appt','Undo the last change to an appointment'], Y:['appt','Redo'], L:['file','Lock the Killendar'],
-  Enter:['appt','Save the appointment being edited'], Del:['appt','Delete the appointment being edited, with confirmation'] },
+  Enter:['appt','Save the appointment being edited'], Del:['appt','Delete the appointment being edited, with confirmation'],
+  Comma:['help','App Settings'] },
 alt: { A:['appt','Toggle all day while editing'], R:['appt','Open repeat options while editing'],
   Up:['appt','Move the appointment being edited by 15 minutes or a day'], Down:['appt','Move the appointment being edited by 15 minutes or a day'],
   Left:['nav','Back through the views you visited, or move the appointment being edited a day'], Right:['nav','Forward through the views you visited, or move the appointment being edited a day'] },
@@ -297,7 +298,7 @@ var KBK = { 'Month view':'tk_50', 'Week view':'tk_51', 'Day view':'tk_52', 'Agen
   'Shrink or expand the focused appointment in month view':'tk_65', 'Import an .ics file':'tk_67',
   'Export to .ics':'tk_68', 'Search appointments':'tk_kd_search', 'Go to a date':'tk_kd_goto',
   'Duplicate the appointment being edited':'tk_kd_dup', 'Move the appointment being edited by 15 minutes or a day':'tk_kd_nudge',
-  'Undo the last change to an appointment':'tk_kd_undo', 'Redo':'tk_kd_redo', 'Lock the Killendar':'tk_kd_lock', 'Film Grain':'tk_film_grain', 'Move sidebar left / right':'tk_sidebar_side',
+  'Undo the last change to an appointment':'tk_kd_undo', 'Redo':'tk_kd_redo', 'Lock the Killendar':'tk_kd_lock', 'App Settings':'tk_kd_settings', 'Film Grain':'tk_film_grain', 'Move sidebar left / right':'tk_sidebar_side',
   'Close the shortcut overlay, About card or appointment panel':'kbm_close', 'This shortcut list':'kbm_list',
   'Reload the open Killendar from disk':'kbm_reload', 'About card':'kbm_about', 'New appointment here':'kbm_new',
   'Appointment panel':'kbm_panel', 'Previous month, week or day':'kbm_prev', 'Next month, week or day':'kbm_next',
@@ -444,6 +445,7 @@ window.addEventListener('resize', fit);
 <div class="kbd-group"><h4 data-i18n="tk_70">HELP</h4>
 <div class="kbd-row"><span class="k">F1</span><span class="d" data-i18n="tk_71">The shortcuts overlay, with this same map and list in the app</span></div>
 <div class="kbd-row"><span class="k">F12</span><span class="d" data-i18n="tk_72">About card - version, signature, exe hash, update check</span></div>
+<div class="kbd-row"><span class="k">Ctrl+,</span><span class="d" data-i18n="tk_kd_settings">App Settings</span></div>
 <div class="kbd-row"><span class="k">Esc</span><span class="d" data-i18n="tk_73">Close the shortcut overlay, About card or appointment panel. Works even while typing.</span></div>
 </div>
 </div>

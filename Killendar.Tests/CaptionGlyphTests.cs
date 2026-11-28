@@ -61,6 +61,7 @@ namespace Killendar.Tests
         [InlineData("SearchDialog.xaml")]
         [InlineData("QuickAddDialog.xaml")]
         [InlineData("FreeTimeDialog.xaml")]
+        [InlineData("AppSettingsDialog.xaml")]
         public void DialogUsesTheSharedCardAndTitleBar(string file)
         {
             var xaml = XDocument.Load(Path.Combine(Root(), "Controls", file));

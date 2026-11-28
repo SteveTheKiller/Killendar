@@ -15,9 +15,8 @@ using System.Windows;
 // as a maps search URL and the app's involvement ends there. Nothing leaves the machine until
 // somebody deliberately clicks this button.
 //
-// An opt-in Photon (Komoot) type-ahead is the planned second half - off by default, with the
-// switch on the About card next to the signature and the exe hash, which is where "may this
-// talk to the network" belongs. See BACKLOG.md in the folder above the repos.
+// The opt-in Photon (Komoot) type-ahead is the second half (LocationLookup.cs). It is off by
+// default, and its switch is Address suggestions in App Settings (Ctrl+,, Shell/AppSettings.cs).
 // ============================================================
 namespace Killendar.Shell
 {

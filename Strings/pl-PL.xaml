@@ -215,6 +215,9 @@
     <sys:String x:Key="Str_Fld_From">OD</sys:String>
     <sys:String x:Key="Str_Fld_Through">DO</sys:String>
     <sys:String x:Key="Str_TT_OpenInMaps">Otwórz tę lokalizację na mapie</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Ustawienia aplikacji</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Uruchamianie</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Zachowanie</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">Podpowiedzi adresów</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">Używaj usługi Photon/Komoot</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">Kopiuj diagnostykę</sys:String>

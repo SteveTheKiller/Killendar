@@ -6,8 +6,8 @@ using Xunit;
 
 namespace Killendar.Tests
 {
-    /// <summary>Copy diagnostics sits in the About card the way KillerShell's Clear all Data does:
-    /// a small dim mono link at the right end of the settings, not an outlined button under them.</summary>
+    /// <summary>Copy diagnostics sits in the About card as a small dim mono link at the right,
+    /// not an outlined button. The Photon note rides on its App Settings checkbox.</summary>
     public sealed class AboutFooterLinkTests
     {
         [Fact]
@@ -28,14 +28,14 @@ namespace Killendar.Tests
             Assert.Contains("DimTextBrush", link.ToString());
         }
 
-        /// <summary>The Photon note rides on the checkbox's tooltip, so no extra line pushes the
-        /// right column taller than the left and the settings rows line up.</summary>
+        /// <summary>The Photon note rides on the App Settings checkbox's tooltip, so no extra line
+        /// pushes the Behavior box taller than the Startup box and the rows line up.</summary>
         [Fact]
         public void PhotonNoteIsTheCheckboxTooltip()
         {
             XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
-            var xaml = XDocument.Load(Path.Combine(Root(), "Shell", "MainWindow.xaml"));
-            var toggle = Assert.Single(xaml.Descendants(), e => (string?)e.Attribute(x + "Name") == "PhotonLookupToggle");
+            var xaml = XDocument.Load(Path.Combine(Root(), "Controls", "AppSettingsDialog.xaml"));
+            var toggle = Assert.Single(xaml.Descendants(), e => (string?)e.Attribute(x + "Name") == "PhotonLookupBox");
             Assert.Equal("{DynamicResource Str_About_PhotonPrivacy}", (string?)toggle.Attribute("ToolTip"));
             Assert.DoesNotContain(xaml.Descendants(), e => e.Name.LocalName == "TextBlock"
                 && (string?)e.Attribute("Text") == "{DynamicResource Str_About_PhotonPrivacy}");

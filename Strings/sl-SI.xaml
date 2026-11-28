@@ -60,6 +60,9 @@
     <sys:String x:Key="Str_Toolbar_TextUnder">Besedilo pod ikonami</sys:String>
     <sys:String x:Key="Str_Toolbar_TextOnly">Samo besedilo</sys:String>
     <sys:String x:Key="Str_TT_OpenInMaps">Odpri to lokacijo na zemljevidu</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Nastavitve aplikacije</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Zagon</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Vedenje</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">Predlogi naslovov</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">Uporabi storitev Photon/Komoot</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">Kopiraj diagnostiko</sys:String>

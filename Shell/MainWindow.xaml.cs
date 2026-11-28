@@ -104,12 +104,13 @@ namespace Killendar.Shell
             ApplyShortcutTooltips();   // ShortcutsOverlay.cs - the keys on every bound button
         }
 
-        /// <summary>The family rail order (RailOrder.cs): theme, language and shortcuts hold the
-        /// rail's corner, and the other rail buttons can be dragged into any order.</summary>
+        /// <summary>The family rail order (RailOrder.cs): the settings gear, theme, language and
+        /// shortcuts hold the rail's corner, gear outermost, and the other rail buttons can be
+        /// dragged into any order.</summary>
         private void InitRailOrder()
         {
             RailOrder.Attach(RailStack,
-                new FrameworkElement[] { ThemeButton, LangButton, ShortcutsButton },
+                new FrameworkElement[] { SettingsButton, ThemeButton, LangButton, ShortcutsButton },
                 new FrameworkElement[] { CategoriesButton, DensityBtn, DateSettingsButton },
                 Settings.Get("RailOrder"), value => Settings.Set("RailOrder", value));
         }

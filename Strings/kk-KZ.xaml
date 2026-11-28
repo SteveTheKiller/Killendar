@@ -76,6 +76,9 @@
     <sys:String x:Key="Str_Toolbar_TextUnder">Мәтін белгішелердің астында</sys:String>
     <sys:String x:Key="Str_Toolbar_TextOnly">Тек мәтін</sys:String>
     <sys:String x:Key="Str_TT_OpenInMaps">Бұл орынды картадан ашу</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Қолданба параметрлері</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Іске қосу</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Әрекет</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">Мекенжай ұсыныстары</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">Photon/Komoot қызметін пайдалану</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">Диагностиканы көшіру</sys:String>

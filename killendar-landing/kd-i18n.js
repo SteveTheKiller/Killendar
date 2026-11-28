@@ -6514,3 +6514,27 @@ Object.assign(I18N["ko"] || (I18N["ko"] = {}), {
  "mcp_version": "버전",
  "mcp_store": "Microsoft Store에서 KillerMCP 받기"
 });
+
+// 1.5.1 technical page: Ctrl+, opens App Settings.
+if (I18N["en"]) Object.assign(I18N["en"], {"tk_kd_settings": "App Settings"});
+if (I18N["vi"]) Object.assign(I18N["vi"], {"tk_kd_settings": "Cài đặt ứng dụng"});
+if (I18N["hu"]) Object.assign(I18N["hu"], {"tk_kd_settings": "Alkalmazásbeállítások"});
+if (I18N["es"]) Object.assign(I18N["es"], {"tk_kd_settings": "Configuración de la aplicación"});
+if (I18N["fr"]) Object.assign(I18N["fr"], {"tk_kd_settings": "Paramètres de l'application"});
+if (I18N["de"]) Object.assign(I18N["de"], {"tk_kd_settings": "App-Einstellungen"});
+if (I18N["cs"]) Object.assign(I18N["cs"], {"tk_kd_settings": "Nastavení aplikace"});
+if (I18N["tr"]) Object.assign(I18N["tr"], {"tk_kd_settings": "Uygulama Ayarları"});
+if (I18N["ja"]) Object.assign(I18N["ja"], {"tk_kd_settings": "アプリの設定"});
+if (I18N["pl"]) Object.assign(I18N["pl"], {"tk_kd_settings": "Ustawienia aplikacji"});
+if (I18N["bn"]) Object.assign(I18N["bn"], {"tk_kd_settings": "অ্যাপ সেটিংস"});
+if (I18N["zh-CN"]) Object.assign(I18N["zh-CN"], {"tk_kd_settings": "应用设置"});
+if (I18N["zh-TW"]) Object.assign(I18N["zh-TW"], {"tk_kd_settings": "應用程式設定"});
+if (I18N["it"]) Object.assign(I18N["it"], {"tk_kd_settings": "Impostazioni app"});
+if (I18N["ru"]) Object.assign(I18N["ru"], {"tk_kd_settings": "Параметры приложения"});
+if (I18N["kk"]) Object.assign(I18N["kk"], {"tk_kd_settings": "Қолданба параметрлері"});
+if (I18N["uk"]) Object.assign(I18N["uk"], {"tk_kd_settings": "Параметри застосунку"});
+if (I18N["nb"]) Object.assign(I18N["nb"], {"tk_kd_settings": "Appinnstillinger"});
+if (I18N["pt"]) Object.assign(I18N["pt"], {"tk_kd_settings": "Configurações do aplicativo"});
+if (I18N["sl"]) Object.assign(I18N["sl"], {"tk_kd_settings": "Nastavitve aplikacije"});
+if (I18N["sv"]) Object.assign(I18N["sv"], {"tk_kd_settings": "Appinställningar"});
+if (I18N["ko"]) Object.assign(I18N["ko"], {"tk_kd_settings": "앱 설정"});

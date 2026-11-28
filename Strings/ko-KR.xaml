@@ -75,6 +75,9 @@
     <sys:String x:Key="Str_Toolbar_TextUnder">아이콘 아래에 텍스트</sys:String>
     <sys:String x:Key="Str_Toolbar_TextOnly">텍스트만</sys:String>
     <sys:String x:Key="Str_TT_OpenInMaps">이 장소를 지도에서 열기</sys:String>
+    <sys:String x:Key="Str_Settings_Title">앱 설정</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">시작</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">동작</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">주소 제안</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">Photon/Komoot 서비스 사용</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">진단 정보 복사</sys:String>

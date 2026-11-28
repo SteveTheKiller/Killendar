@@ -84,6 +84,13 @@ namespace Killendar.Shell
                     e.Handled = true;
                     return;
                 }
+                // Ctrl+, works over a card too, the way F12 does: the card steps aside first.
+                if (ctrlShortcut && e.Key == Key.OemComma)
+                {
+                    ShowAppSettings();
+                    e.Handled = true;
+                    return;
+                }
                 // Let the focused overlay control handle its own input. Film grain is the
                 // existing global action that remains safe while a modal card is visible.
                 if (!(alt && shift && !ctrl && e.SystemKey == Key.G)) return;
@@ -212,6 +219,10 @@ namespace Killendar.Shell
                     case Key.L: LockShortcut();          e.Handled = true; return;   // Lock.cs
                     case Key.F: OpenSearch();            e.Handled = true; return;   // Search.cs
                     case Key.G: OpenSearch();            e.Handled = true; return;   // the same box takes a date
+                    // Ctrl+comma: App Settings (AppSettings.cs), the settings key the family shares.
+                    // Only plain Ctrl reaches this switch, and it returns, so the bare comma below
+                    // (previous month, week or day) never sees it, even with focus in a text box.
+                    case Key.OemComma: ShowAppSettings(); e.Handled = true; return;
                     // A text box keeps its own Ctrl+Z, and an open editor holds a copy of the row
                     // an undo might rewrite, so calendar undo waits until neither is in the way.
                     case Key.Z when !TypingInField() && !editingAppointment: UndoRedo(undo: true);  e.Handled = true; return;

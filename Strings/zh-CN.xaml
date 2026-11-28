@@ -658,6 +658,9 @@
     <sys:String x:Key="Str_TT_DataFolder">更改 Killendar 文件夹</sys:String>
     <sys:String x:Key="Str_Fld_From">从</sys:String>
     <sys:String x:Key="Str_Fld_Through">至</sys:String>
+    <sys:String x:Key="Str_Settings_Title">应用设置</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">启动</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">行为</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">地址建议</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">使用 Photon/Komoot 服务</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">复制诊断信息</sys:String>

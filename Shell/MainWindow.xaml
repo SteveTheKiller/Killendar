@@ -376,9 +376,9 @@
                                     Click="SidebarToggle_Click"
                                     ToolTip="{DynamicResource Str_TT_PanelShow}"/>
 
-                            <!-- The family rail order (RailOrder.cs): theme, language and shortcuts
-                                 hold the bottom edge in that order; the buttons above them can be
-                                 dragged into any order. -->
+                            <!-- The family rail order (RailOrder.cs): the settings gear, theme,
+                                 language and shortcuts hold the bottom edge in that order; the
+                                 buttons above them can be dragged into any order. -->
                             <StackPanel x:Name="RailStack" VerticalAlignment="Bottom" Margin="0,0,0,6">
 
                                 <Button x:Name="CategoriesButton" Style="{StaticResource RailButton}"
@@ -433,7 +433,7 @@
                                      a control's ContextMenu property, which is what LangMenu does
                                      and what the XamlParseException was about. -->
                                 <Button x:Name="ThemeButton" Style="{StaticResource RailButton}"
-                                        Click="ThemeButton_Click" Content="&#xE790;"
+                                        Click="ThemeButton_Click" Content="&#xE790;" Margin="0,0,0,10"
                                         ToolTip="{DynamicResource Str_TT_Theme}">
                                     <Button.ContextMenu>
                                         <ContextMenu x:Name="ThemeMenu">
@@ -463,6 +463,13 @@
                                         </ContextMenu>
                                     </Button.ContextMenu>
                                 </Button>
+                                <!-- E713, the standard gear: App Settings, Ctrl+, (Shell/AppSettings.cs).
+                                     The very bottom of the rail, directly below Theme. Its tooltip
+                                     and shortcut are set in ShortcutsOverlay.cs with the other keys. -->
+                                <Button x:Name="SettingsButton" Style="{StaticResource RailButton}"
+                                        Click="SettingsButton_Click" Content="&#xE713;"
+                                        AutomationProperties.Name="{DynamicResource Str_Settings_Title}"
+                                        ToolTip="{DynamicResource Str_Settings_Title}"/>
                             </StackPanel>
                         </Grid>
                     </Border>
@@ -1247,68 +1254,14 @@
                                 <Border Panel.ZIndex="20" IsHitTestVisible="False" Margin="{DynamicResource PaneBevelInnerMargin}" BorderBrush="{DynamicResource PaneBevelLight2Brush}" BorderThickness="{DynamicResource PaneBevel2DarkThickness}"/>
                             </Grid>
 
-                            <!-- About options belong below the raised identity pane, matching the
-                                 shared KillerPDF/Killer Tools About hierarchy. -->
+                            <!-- The app-wide settings that sat here moved to App Settings (Ctrl+, or
+                                 the rail gear, Shell/AppSettings.cs). Copy diagnostics stays: it is a
+                                 support link about this copy of the app, not a setting, so it keeps
+                                 its corner under the identity pane. -->
                             <Grid Margin="0,12,0,0" Width="{Binding ActualWidth, ElementName=AboutInfoGrid}">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="12"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
-                                <StackPanel Grid.Column="0">
-                                <CheckBox x:Name="AboutStartupUpdateCheck"
-                                          FontSize="11" Margin="0,0,0,6"
-                                          Click="AboutStartupUpdateCheck_Click">
-                                    <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <CheckBox x:Name="AboutStartWithWindows"
-                                          FontSize="11" Margin="0,0,0,6"
-                                          Click="AboutStartWithWindows_Click">
-                                    <TextBlock Text="{DynamicResource Str_About_StartWithWindows}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <!-- The What's new card's own box, so a user who cleared it can turn it
-                                     back on (Shell/WhatsNew.cs keeps the two in step). -->
-                                <CheckBox x:Name="AboutWhatsNewCheck"
-                                          FontSize="11" Margin="0,0,0,6"
-                                          Click="AboutWhatsNewCheck_Click">
-                                    <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                                </StackPanel>
-                                <StackPanel Grid.Column="2">
-                                <CheckBox x:Name="AboutShowShortcutsInMenus" FontSize="11" Margin="0,0,0,6"
-                                          IsChecked="{Binding Source={x:Static kl:ShortcutHints.Current}, Path=Enabled, Mode=TwoWay}">
-                                    <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <!-- Which service answers address lookups is on the tooltip, so the two
-                                     columns stay the same height and the rows line up. -->
-                                <CheckBox x:Name="PhotonLookupToggle"
-                                          ToolTip="{DynamicResource Str_About_PhotonPrivacy}"
-                                          FontSize="11" Margin="0,0,0,6"
-                                          Checked="PhotonLookupToggle_Changed"
-                                          Unchecked="PhotonLookupToggle_Changed">
-                                    <TextBlock Text="{DynamicResource Str_About_PhotonLookup}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                                </StackPanel>
-                                <!-- Close to tray with Copy diagnostics on the same line, the way KillerShell
-                                     sets its last setting beside Clear all Data. -->
-                                <Grid Grid.Row="1" Grid.ColumnSpan="3">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <CheckBox x:Name="AboutCloseToTray"
-                                          ToolTip="{DynamicResource Str_About_CloseToTrayHint}"
-                                          FontSize="11"
-                                          Click="AboutCloseToTray_Click">
-                                    <TextBlock Text="{DynamicResource Str_About_CloseToTray}" TextWrapping="Wrap"/>
-                                </CheckBox>
                                 <!-- Diagnostics.cs: copied only on this click, never sent; no appointment text, names, paths or links. -->
-                                <TextBlock Grid.Column="1" FontFamily="{DynamicResource MonoFont}" FontSize="10"
-                                           HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0,0,0"
+                                <TextBlock FontFamily="{DynamicResource MonoFont}" FontSize="10"
+                                           HorizontalAlignment="Right" VerticalAlignment="Center"
                                            ToolTip="{DynamicResource Str_About_DiagnosticsHint}">
                                     <Hyperlink TextDecorations="None" Cursor="Hand" Click="AboutDiagnostics_Click">
                                         <Hyperlink.Style>
@@ -1324,7 +1277,6 @@
                                         <Run Text="{DynamicResource Str_About_CopyDiagnostics}"/>
                                     </Hyperlink>
                                 </TextBlock>
-                                </Grid>
                             </Grid>
 
                             <Button x:Name="AboutUpdateButton" Visibility="Collapsed" Margin="0,14,0,0"

@@ -658,6 +658,9 @@
     <sys:String x:Key="Str_TT_DataFolder">變更儲存資料庫的資料夾</sys:String>
     <sys:String x:Key="Str_Fld_From">從</sys:String>
     <sys:String x:Key="Str_Fld_Through">至</sys:String>
+    <sys:String x:Key="Str_Settings_Title">應用程式設定</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">啟動</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">行為</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">地址建議</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">使用 Photon/Komoot 服務</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">複製診斷資訊</sys:String>

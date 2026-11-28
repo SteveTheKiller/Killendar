@@ -77,6 +77,9 @@
     <sys:String x:Key="Str_Toolbar_TextUnder">Подписи под значками</sys:String>
     <sys:String x:Key="Str_Toolbar_TextOnly">Только подписи</sys:String>
     <sys:String x:Key="Str_TT_OpenInMaps">Открыть это место на карте</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Параметры приложения</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Запуск</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Поведение</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">Подсказки адресов</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">Использовать сервис Photon/Komoot</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">Копировать диагностику</sys:String>

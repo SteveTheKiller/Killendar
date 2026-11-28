@@ -77,8 +77,8 @@ Killendar does not send reminders to your phone or email, and it cannot remind y
 ## Privacy
 
 - No account, no sync and no telemetry. Your appointments never leave your computer unless you export them.
-- The only connection Killendar makes on its own is a check for updates at startup. You can turn it off in About.
-- **Address suggestions** in the location box use the Photon service from Komoot and are off until you turn them on in About. When on, what you type in the location box is sent to Photon.
+- The only connection Killendar makes on its own is a check for updates at startup. You can turn it off in App Settings (Ctrl+,).
+- **Address suggestions** in the location box use the Photon service from Komoot and are off until you turn them on in App Settings (Ctrl+,). When on, what you type in the location box is sent to Photon.
 - **Copy diagnostics** in About copies a short report for a support request: the version, Windows, your settings and how many appointments, repeats, reminders and backups there are. It contains no appointment text, names, attendee addresses, passwords, file or folder paths, or links, and Killendar sends nothing. You paste it where you choose.
 - Opening a meeting link from an appointment is always your click, and only web (http and https) links open.
 

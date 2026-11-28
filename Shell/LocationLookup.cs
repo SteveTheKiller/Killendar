@@ -39,6 +39,10 @@ namespace Killendar.Shell
         private void InitLocationLookup()
         {
             _photonEnabled = Settings.Get("PhotonLookup") == "1";
+            // The box is the detached value App Settings binds to (Shell/AppSettings.cs); a change
+            // from either side saves it here.
+            PhotonLookupToggle.Checked += PhotonLookupToggle_Changed;
+            PhotonLookupToggle.Unchecked += PhotonLookupToggle_Changed;
             PhotonLookupToggle.IsChecked = _photonEnabled;
             _photonDelay.Tick += async (_, _) =>
             {

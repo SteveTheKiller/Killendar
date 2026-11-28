@@ -12,6 +12,17 @@ namespace Killendar.Features.About
     /// <summary>APP-OWNED: Killendar's hooks into the shared About controller.</summary>
     internal sealed partial class AboutController
     {
+        /// <summary>Fills the App Settings window (Shell/AppSettings.cs) with what the settings and
+        /// the registry hold right now. The About card carried these rows once; it shows none of
+        /// them now.</summary>
+        internal void ShowSettings()
+        {
+            _host.StartupUpdateCheck = StartupCheckEnabled;
+            if (_host is IAboutStartup startup)
+                startup.StartWithWindows = KillerFamily.Deployment.StartupRegistration.IsEnabled(Services.AppInfo.DisplayName);
+            if (_host is IAboutTray tray) tray.CloseToTray = CloseToTrayEnabled;
+        }
+
         // No startup update prompt under --demo, so captures stay clean.
         partial void SkipStartupCheck(ref bool skip) => skip |= App.IsDemo;
 

@@ -75,6 +75,9 @@
     <sys:String x:Key="Str_Toolbar_TextUnder">Text under ikoner</sys:String>
     <sys:String x:Key="Str_Toolbar_TextOnly">Endast text</sys:String>
     <sys:String x:Key="Str_TT_OpenInMaps">Öppna platsen i kartor</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Appinställningar</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Start</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Beteende</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">Adressförslag</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">Använd tjänsten Photon/Komoot</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">Kopiera diagnostik</sys:String>

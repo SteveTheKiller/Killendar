@@ -119,7 +119,9 @@ namespace Killendar.Tests
                 ((Button)window.FindName("NewEventBtn")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 var title = (TextBox)window.FindName("FieldTitle");
                 title.Text = "Unsaved location editor";
-                var toggle = (CheckBox)window.FindName("PhotonLookupToggle");
+                // The switch lives in App Settings now; MainWindow keeps a detached box for it.
+                var toggle = (CheckBox)typeof(MainWindow).GetField("PhotonLookupToggle",
+                    BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(window)!;
                 toggle.IsChecked = false;
                 int offCalls = 0;
                 const string results = "{\"features\":[{\"properties\":{\"name\":\"First Avenue\"}},{\"properties\":{\"name\":\"Second Avenue\"}}]}";

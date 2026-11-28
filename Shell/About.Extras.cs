@@ -4,21 +4,17 @@ using Killendar.Features.About;
 namespace Killendar.Shell
 {
     /// <summary>
-    /// APP-OWNED: the rows Killendar's About card adds to the shared core (Shell/About.cs): Start with
-    /// Windows, Close to tray and Copy diagnostics, plus the frame dimming behind an open overlay
-    /// and the What's new card's hooks.
+    /// APP-OWNED: what Killendar adds to the shared About core (Shell/About.cs): Copy diagnostics,
+    /// the Start with Windows and Close to tray values for App Settings (Shell/AppSettings.cs),
+    /// the frame dimming behind an open overlay and the What's new card's hooks.
     /// Kept out of the kit drift check (KillerHarness family/kit-owned.json).
     /// </summary>
     public partial class MainWindow : IAboutStartup, IAboutTray
     {
-        bool IAboutStartup.StartWithWindows { set => AboutStartWithWindows.IsChecked = value; }
-        bool IAboutTray.CloseToTray         { set => AboutCloseToTray.IsChecked = value; }
-
-        private void AboutStartWithWindows_Click(object sender, RoutedEventArgs e)
-            => _about.SetStartWithWindows(AboutStartWithWindows.IsChecked == true);
-
-        private void AboutCloseToTray_Click(object sender, RoutedEventArgs e)
-            => _about.SetCloseToTray(AboutCloseToTray.IsChecked == true);
+        // AboutController reports what the registry and the settings actually hold through these,
+        // so a refused write unchecks the box again. With App Settings shut there is nothing to show.
+        bool IAboutStartup.StartWithWindows { set { if (_appSettings is { } s) s.StartWithWindowsBox.IsChecked = value; } }
+        bool IAboutTray.CloseToTray         { set { if (_appSettings is { } s) s.CloseToTrayBox.IsChecked = value; } }
 
         // The version line is a hyperlink here, so a click, Enter or a screen reader's Invoke
         // all open the release notes.

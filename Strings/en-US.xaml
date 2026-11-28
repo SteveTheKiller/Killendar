@@ -76,6 +76,9 @@
     <sys:String x:Key="Str_Toolbar_TextUnder">Text under icons</sys:String>
     <sys:String x:Key="Str_Toolbar_TextOnly">Text only</sys:String>
     <sys:String x:Key="Str_TT_OpenInMaps">Open this location in maps</sys:String>
+    <sys:String x:Key="Str_Settings_Title">App Settings</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Startup</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Behavior</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">Address suggestions</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">Use Photon/Komoot service</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">Copy diagnostics</sys:String>

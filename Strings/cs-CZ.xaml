@@ -658,6 +658,9 @@
     <sys:String x:Key="Str_TT_DataFolder">Změnit složku Killendaru</sys:String>
     <sys:String x:Key="Str_Fld_From">OD</sys:String>
     <sys:String x:Key="Str_Fld_Through">DO</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Nastavení aplikace</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Spuštění</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Chování</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">Návrhy adres</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">Používat službu Photon/Komoot</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">Kopírovat diagnostiku</sys:String>

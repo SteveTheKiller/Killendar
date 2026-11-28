@@ -658,6 +658,9 @@
     <sys:String x:Key="Str_TT_DataFolder">Datenordner ändern, in dem die Datenbanken gespeichert werden</sys:String>
     <sys:String x:Key="Str_Fld_From">VON</sys:String>
     <sys:String x:Key="Str_Fld_Through">BIS</sys:String>
+    <sys:String x:Key="Str_Settings_Title">App-Einstellungen</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Start</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Verhalten</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">Adressvorschläge</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">Photon/Komoot-Dienst verwenden</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">Diagnose kopieren</sys:String>

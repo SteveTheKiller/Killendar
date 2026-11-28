@@ -85,7 +85,7 @@ namespace Killendar.Tests
                         Assert.Equal(Visibility.Visible, overlay.Visibility);
                     }
                     UIElement control = overlay == about
-                        ? (UIElement)window.FindName("AboutStartupUpdateCheck")
+                        ? (UIElement)window.FindName("AboutPublisherBlock")
                         : (UIElement)window.FindName("KsViewList");
                     Assert.False(Press(control, source, Key.Tab).Handled);
                     Assert.False(Press(control, source, Key.Enter).Handled);

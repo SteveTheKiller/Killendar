@@ -658,6 +658,9 @@
     <sys:String x:Key="Str_TT_DataFolder">Cambiar la carpeta de Killendar</sys:String>
     <sys:String x:Key="Str_Fld_From">DESDE</sys:String>
     <sys:String x:Key="Str_Fld_Through">HASTA</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Configuración de la aplicación</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Inicio</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Comportamiento</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">Sugerencias de direcciones</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">Usar el servicio Photon/Komoot</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">Copiar diagnóstico</sys:String>

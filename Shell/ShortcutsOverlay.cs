@@ -91,6 +91,9 @@ namespace Killendar.Shell
 
             new("F1",       "Str_KS_ThisList", KsCat.Help, false, "F1"),
             new("F12",      "Str_KS_About",    KsCat.Help, false, "F12"),
+            // App Settings (AppSettings.cs), the family settings key. Plain Ctrl, so it never
+            // collides with the bare comma that steps back a month, week or day.
+            new("Ctrl+,",   "Str_Settings_Title", KsCat.Help, true, "Comma"),
             new("Esc",      "Str_KS_Close",    KsCat.Help, false, "Esc"),
         ];
 
@@ -143,6 +146,7 @@ namespace Killendar.Shell
             RefreshNavigationTooltips();
             SidebarToggleBtn.ToolTip = PanelToggleTip();
             VersionLabel.ToolTip = WithShortcut(Loc("Str_TT_About"), "Str_KS_About");
+            SettingsButton.ToolTip = WithShortcut(Loc("Str_Settings_Title"), "Str_Settings_Title");
             SaveAppointmentBtn.ToolTip = WithShortcut(Loc("Str_Btn_Save"), "Str_KS_SaveAppt");
             DeleteAppointmentBtn.ToolTip = WithShortcut(Loc("Str_Btn_Delete"), "Str_KS_DeleteAppt");
             AllDayToggle.ToolTip = WithShortcut(Loc("Str_KS_AllDay"), "Str_KS_AllDay");

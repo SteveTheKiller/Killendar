@@ -658,6 +658,9 @@
     <sys:String x:Key="Str_TT_DataFolder">Killendar klasörünü değiştir</sys:String>
     <sys:String x:Key="Str_Fld_From">BAŞLANGIÇ</sys:String>
     <sys:String x:Key="Str_Fld_Through">BİTİŞ</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Uygulama Ayarları</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Başlangıç</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Davranış</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">Adres önerileri</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">Photon/Komoot hizmetini kullan</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">Tanılamayı kopyala</sys:String>

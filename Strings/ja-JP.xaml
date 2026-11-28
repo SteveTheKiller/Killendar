@@ -658,6 +658,9 @@
     <sys:String x:Key="Str_TT_DataFolder">Killendar フォルダーを変更</sys:String>
     <sys:String x:Key="Str_Fld_From">開始</sys:String>
     <sys:String x:Key="Str_Fld_Through">終了</sys:String>
+    <sys:String x:Key="Str_Settings_Title">アプリの設定</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">スタートアップ</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">動作</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">住所候補</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">Photon/Komoot サービスを使用</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">診断情報をコピー</sys:String>

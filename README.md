@@ -26,7 +26,7 @@ How importing, repeats, reminders, backups, privacy and the command line work is
 - Keyboard driven with single-key shortcuts; full keyboard shortcut overlay on F1 with list and visual keyboard views
 - Runs portable, or self-installs per-user (no UAC) or machine-wide (`/silent` for scripted deployment); uninstalls cleanly and never deletes your appointments
 - Verified code signing shown in the About card, checked with WinVerifyTrust rather than just read off the file
-- Local-only: no account and no telemetry. The only connection it makes on its own is a check for updates at startup, which you can turn off in About. Copy diagnostics in About gives a support report with no appointment content, names, addresses or paths, and sends nothing
+- Local-only: no account and no telemetry. The only connection it makes on its own is a check for updates at startup, which you can turn off in App Settings (Ctrl+,). Copy diagnostics in About gives a support report with no appointment content, names, addresses or paths, and sends nothing
 
 ## Screenshots
 
