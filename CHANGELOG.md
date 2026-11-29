@@ -17,6 +17,7 @@ Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into th
 
 ### Fixed
 
+- In Light, text fields have a darker edge, so they stand out from the window.
 - The keyboard shortcuts card fits its list and keyboard map, instead of stretching to its widest size and leaving them in empty space.
 - Theme and language menu labels line up with their radio buttons and check boxes again, instead of sitting a pixel high.
 - The theme and language menus keep 8px between their rows and the card edge on every side, and the language menu's divider has the same gap on each side.
@@ -51,7 +52,6 @@ Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into th
 - The view tabs and the repeat and weekday chips show the film grain over their hover fill, the way menu rows and card tiles do.
 - Trash Polka check boxes and radio wells are solid black.
 - The encrypted calendar engine is updated to SQLCipher 4.20.0 (SQLite 3.54.1). Existing calendars and passwords open unchanged.
-- The About card's info panel sits 8px from the card's sides and foot, without the tall gap underneath.
 - The title text's shadow on Light is soft, as in the rest of the family, instead of the dark themes' heavier one.
 - The language menu shows a round flag before each language, and a dropdown that opens upward squares the corners where it meets its box.
 - Confirmation boxes size to their message, and the file dialog and cards scroll 40px per wheel line, as in the rest of the family.
