@@ -916,7 +916,7 @@
                                MouseLeftButtonUp="VersionLabel_Click"/>
                     <!-- Shown only when running from outside the installed location; opens the install dialog. -->
                     <TextBlock x:Name="PortableBadge" Visibility="Collapsed" Text="{DynamicResource Str_Portable}"
-                               ToolTip="{DynamicResource Str_Btn_Install}" kfc:FooterLink.Click="Install_Click"
+                               ToolTip="{DynamicResource Str_Btn_Install}" kfc:FooterLink.IsLink="True" kfc:FooterLink.Click="Install_Click"
                                Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}"
                                FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" Margin="0,0,12,0"/>
                     <!-- 25px trailing margin ends the copyright 8px before the corner grip (family standard). -->
