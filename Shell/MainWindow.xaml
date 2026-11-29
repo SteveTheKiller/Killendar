@@ -1287,8 +1287,8 @@
 
         <!-- ================= WHAT'S NEW OVERLAY (Shell/WhatsNew.cs) =================
              Once after an update, this version's changelog. It wears the About card's look. The
-             header row carries the icon, wordmark, title and the buttons, so the notes pane below
-             sits 8px in from the card, lifted like the About info pane. -->
+             header row is the title bar, as in KillerPDF, with the buttons on its right, and the
+             notes pane below sits 4px in from the card, lifted like the About info pane. -->
         <Grid x:Name="WhatsNewOverlay" Grid.RowSpan="3" Panel.ZIndex="9100" Visibility="Collapsed"
               Background="#88000000" MouseLeftButtonDown="WhatsNewOverlay_Click" MouseRightButtonDown="WhatsNewOverlay_Click">
             <Grid VerticalAlignment="Center" HorizontalAlignment="Center" Width="560" Margin="40"
@@ -1309,7 +1309,7 @@
                         <Border Grid.RowSpan="3" IsHitTestVisible="False" CornerRadius="{DynamicResource PanelCornerRadius}"
                                 Opacity="{DynamicResource GrainOpacity}" Background="{DynamicResource GrainTileBrush}"/>
 
-                        <Border Grid.Row="0" Height="20" Panel.ZIndex="3"
+                        <Border x:Name="WhatsNewCaption" Grid.Row="0" Height="20" Panel.ZIndex="3"
                                 Visibility="{DynamicResource AboutCaptionVisibility}"
                                 Background="{DynamicResource DialogTitleBarBrush}">
                             <Grid Margin="4,0,2,0">
@@ -1325,37 +1325,42 @@
                             </Grid>
                         </Border>
 
-                        <!-- Header: icon and wordmark on the left, the choice and Got it on the right. The
-                             version title is the notes' first line, which keeps this bar short. -->
-                        <Grid Grid.Row="1" Margin="12,8,10,8">
+                        <!-- Header: the app's title bar, as in KillerPDF. One row of its height with the
+                             title bar's icon and wordmark copied verbatim (the icon's source is set with the
+                             title bar's in MainWindow.xaml.cs), and the choice and Got it on the right. The
+                             version title is the notes pane's heading. 98SE names the card in its caption
+                             band above, so the logo follows the title bar's WordmarkVisibility and drops out. -->
+                        <Grid x:Name="WhatsNewHeader" Grid.Row="1" Height="{DynamicResource TitleBarHeight}" Margin="0,0,6,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <icons:AppIcon Grid.Column="0" Source="pack://application:,,,/Resources/kd-icon.ico"
-                                   Width="40" Height="40" Margin="0,0,12,0" VerticalAlignment="Center"
-                                   RenderOptions.BitmapScalingMode="NearestNeighbor">
-                                <icons:AppIcon.Effect>
-                                    <DropShadowEffect Color="Black" BlurRadius="10" ShadowDepth="2" Direction="270" Opacity="{DynamicResource IconShadowOpacity}"/>
-                                </icons:AppIcon.Effect>
-                            </icons:AppIcon>
-                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                <!-- The About card's wordmark, at the About card's sizes. -->
-                                <Grid HorizontalAlignment="Left">
-                                    <TextBlock FontFamily="{DynamicResource WordmarkFont}" Margin="1,2,0,0" IsHitTestVisible="False"
-                                               Opacity="{DynamicResource WordmarkShadowOpacity}"><TextBlock.Effect><BlurEffect Radius="2"/></TextBlock.Effect><Run Text="The " FontSize="17.21" Foreground="#C0000000"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Killendar" FontSize="25.85" Foreground="#C0000000"/></TextBlock>
-                                    <TextBlock FontFamily="{DynamicResource WordmarkFont}" Margin="1,2,0,0" IsHitTestVisible="False"
-                                               Opacity="{DynamicResource WordmarkAccentShadowOpacity}"><TextBlock.Effect><BlurEffect Radius="3"/></TextBlock.Effect><Run Text="The " FontSize="17.21" Foreground="Transparent"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Killendar" FontSize="25.85" Foreground="Black"/></TextBlock>
-                                    <TextBlock theme:Bevel.Enabled="True" FontFamily="{DynamicResource WordmarkFont}"><Run Text="The " FontSize="17.21" Foreground="{DynamicResource TextBrush}"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Killendar" FontSize="25.85" Foreground="{DynamicResource AccentLogo}"/></TextBlock>
+                            <StackPanel x:Name="WhatsNewLogo" Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                        Margin="{DynamicResource TitleLogoMargin}" RenderTransform="{DynamicResource TitleLogoTransform}"
+                                        Visibility="{DynamicResource WordmarkVisibility}" IsHitTestVisible="False">
+                                <icons:AppIcon x:Name="WhatsNewTitleIcon"
+                                       Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
+                                       Margin="{DynamicResource TitleIconMargin}" VerticalAlignment="Center"
+                                       RenderOptions.BitmapScalingMode="NearestNeighbor" IsHitTestVisible="False"/>
+                                <Grid Margin="0,-18,0,-22" VerticalAlignment="Center">
+                                    <Grid.RenderTransform><TranslateTransform Y="-5"/></Grid.RenderTransform>
+                                    <TextBlock FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"
+                                               Margin="1,2,0,0" IsHitTestVisible="False"
+                                               Opacity="{DynamicResource WordmarkShadowOpacity}"><TextBlock.Effect><BlurEffect Radius="3"/></TextBlock.Effect><Run Text="The " Foreground="#D8000000"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Killendar" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="#D8000000"/></TextBlock>
+                                    <TextBlock FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"
+                                               Margin="1,2,0,0" IsHitTestVisible="False"
+                                               Opacity="{DynamicResource WordmarkAccentShadowOpacity}"><TextBlock.Effect><BlurEffect Radius="3"/></TextBlock.Effect><Run Text="The " Foreground="Transparent"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Killendar" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="Black"/></TextBlock>
+                                    <TextBlock theme:Bevel.Enabled="True" FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"><Run Text="The " Foreground="{DynamicResource TextBrush}"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Killendar" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="{DynamicResource AccentLogo}"/></TextBlock>
                                 </Grid>
                             </StackPanel>
-                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                                <CheckBox x:Name="WhatsNewShowCheck" VerticalAlignment="Center" Margin="0,0,12,0"
-                                          FontSize="11" Click="WhatsNewShowCheck_Click">
+                            <StackPanel x:Name="WhatsNewActions" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                <CheckBox x:Name="WhatsNewShowCheck" VerticalAlignment="Center" Margin="0,0,12,0" Padding="8,0,0,0"
+                                          Style="{StaticResource ThemeCheck}" FontSize="11"
+                                          Click="WhatsNewShowCheck_Click">
                                     <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}"/>
                                 </CheckBox>
-                                <Button x:Name="WhatsNewGotIt" Style="{StaticResource OutlineButton}" Padding="16,6"
+                                <Button x:Name="WhatsNewGotIt" Style="{StaticResource OutlineButton}" Padding="12,3" FontSize="12"
                                         VerticalAlignment="Center" Click="WhatsNewClose_Click">
                                     <TextBlock Text="{DynamicResource Str_WhatsNew_GotIt}"
                                                FontFamily="{DynamicResource UiFont}" FontSize="12" FontWeight="SemiBold"
@@ -1364,9 +1369,9 @@
                             </StackPanel>
                         </Grid>
 
-                        <!-- The notes pane: 4px in from the card (the family gutter, 8 until KillerPDF 1.9.7),
-                             lifted and beveled like the About info pane. -->
-                        <Grid Grid.Row="2" Margin="4,0,4,4">
+                        <!-- The notes pane: 4px in from the card, lifted and beveled like the About info pane.
+                             Its top margin (About.Extras.cs) leaves the gap above the header's icon below it too. -->
+                        <Grid x:Name="WhatsNewNotes" Grid.Row="2" Margin="4,0,4,4">
                             <Border Background="{DynamicResource AboutPanelBrush}" CornerRadius="{DynamicResource ControlCornerRadius}" IsHitTestVisible="False">
                                 <Border.Effect>
                                     <DropShadowEffect Color="Black" BlurRadius="14" ShadowDepth="2" Direction="270" Opacity="{DynamicResource FlyoutShadowOpacity}"/>

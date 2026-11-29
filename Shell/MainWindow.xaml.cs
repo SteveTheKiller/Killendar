@@ -30,7 +30,8 @@ namespace Killendar.Shell
                 new System.Uri("pack://application:,,,/Resources/kd-icon.ico"),
                 System.Windows.Media.Imaging.BitmapCreateOptions.None,
                 System.Windows.Media.Imaging.BitmapCacheOption.OnLoad).Frames;
-            foreach (var icon in new[] { WordmarkTitleIcon, PlainTitleIcon })
+            // The What's new card's header copies the title bar, so its icon is the same frame.
+            foreach (var icon in new[] { WordmarkTitleIcon, PlainTitleIcon, WhatsNewTitleIcon })
             {
                 icon.Source = titleFrames[0];
             }
