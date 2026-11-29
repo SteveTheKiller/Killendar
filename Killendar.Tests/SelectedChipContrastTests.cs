@@ -123,7 +123,13 @@ namespace Killendar.Tests
                             checkedStates++;
                         }
                     }
-                    Assert.Equal(41, checkedStates);
+                    // Every theme the picker offers, times the accents it offers: all of them for an
+                    // accent family, its one baked palette otherwise. Derived so a new theme or accent is
+                    // covered without editing a count.
+                    int accentCount = Enum.GetValues(typeof(Accent)).Length;
+                    int expectedStates = Enum.GetValues(typeof(Theme)).Cast<Theme>()
+                        .Sum(t => ThemeManager.SupportsAccents(t) ? accentCount : 1);
+                    Assert.Equal(expectedStates, checkedStates);
                 }
             }
             finally { window?.Close(); app.Shutdown(); }
