@@ -157,10 +157,9 @@ namespace Killendar
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
             Controls.GrainTexture.Publish();   // install and uninstall dialogs open before any main window
 
-            // Render on the CPU so the window is not black over console-session
-            // screen-sharing tools (ScreenConnect, Kaseya LiveConnect, VNC, TeamViewer).
-            System.Windows.Media.RenderOptions.ProcessRenderMode =
-                System.Windows.Interop.RenderMode.SoftwareOnly;
+            // Render on the CPU only when a console-session screen-sharing tool (ScreenConnect,
+            // Kaseya LiveConnect, VNC, TeamViewer) would show the window black; the GPU draws otherwise.
+            Services.RenderModeService.Apply();
 
             // Silent install: Killendar.exe /silent
             // No UI. With admin rights (winget/choco/RMM) it installs machine-wide to Program

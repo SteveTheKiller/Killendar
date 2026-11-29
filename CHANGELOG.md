@@ -56,6 +56,7 @@ Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into th
 - Confirmation boxes size to their message, and the file dialog and cards scroll 40px per wheel line, as in the rest of the family.
 - The portable copy's PORTABLE link sits in the footer between the version and the copyright, as text instead of a button, and still opens the install dialog.
 - The version, PORTABLE and copyright links in the footer brighten and underline under the pointer and dim while clicked.
+- Killendar draws on the graphics card again, and falls back to software drawing only when a remote-control tool such as ScreenConnect or TeamViewer is running. Scrolling the What's new notes and other long views no longer stutters.
 
 ### Added
 
