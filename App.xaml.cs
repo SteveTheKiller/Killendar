@@ -17,6 +17,14 @@ namespace Killendar
 {
     public partial class App : Application
     {
+        // Card header lines too long for the card fade, scroll once after the card opens and again under the
+        // pointer, like a tab title; set here so the tests get it too.
+        static App() => KillerFamily.Controls.CardBuilder.LineScroll = clip =>
+        {
+            Controls.TabTitleScroll.SetHoverSource(clip, clip);
+            Controls.TabTitleScroll.PlayWhenShown(clip);
+        };
+
         private const string RegKey = @"Software\Killendar";
         private const string UninstallKey =
             @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Killendar";

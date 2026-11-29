@@ -58,6 +58,14 @@ Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into th
 - The portable copy's PORTABLE link sits in the footer between the version and the copyright, as text instead of a button, and still opens the install dialog.
 - The version, PORTABLE and copyright links in the footer brighten under the pointer, without an underline, and dim while clicked.
 - Killendar draws on the graphics card again, and falls back to software drawing only when a remote-control tool such as ScreenConnect or TeamViewer is running. Scrolling the What's new notes and other long views no longer stutters.
+- A divider separates every card's header from its tiles, and card dividers and menu separators fade out toward their ends.
+- A card header line too long to fit fades out at its end instead of ending in an ellipsis. It scrolls to show the rest once after the card opens and again when you point at it, as tab titles do.
+- A card tile's caption wraps in full instead of stopping after two lines, and a card widens its tiles when one word, such as a long Russian or German one, is wider than a tile.
+- Every button fills with the selection color while pressed, including calendar days, card segments and toggles, check rows, column headings and the window's caption buttons.
+- The horizontal scrollbar floats over scrolling views, as the vertical one does, instead of taking its own strip along the bottom. 98SE keeps its Windows 98 bar row.
+- Under 98SE, secondary buttons such as Cancel stand raised like the main button beside them. The main button is Windows 98 gray with black text instead of the accent color, and every button sinks when pressed.
+- Under 98SE, the button Enter presses has Windows 98's black frame, and button bevels meet at their inner corners as Windows 98 draws them.
+- Under 98SE, the app icon in a dialog's title bar is 19px instead of 16, so it fills the bar.
 
 ### Added
 

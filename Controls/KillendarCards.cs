@@ -54,23 +54,15 @@ namespace Killendar.Controls
         }
 
         /// <summary>
-        /// The card's header: its title, an optional dim line under it, and, on a card for one thing, that
-        /// thing's Delete as an icon button at the right end.
+        /// The card's header, the kit's (CardBuilder.Header): an optional icon at the left, its title, up to two
+        /// dim lines under it that fade and scroll when too long (App sets CardBuilder.LineScroll), a divider
+        /// under it, and, on a card for one thing, that thing's Delete as an icon button at the right end.
         /// </summary>
         public static MenuItem Header(ContextMenu card, string title, string? meta = null,
-            string? deleteName = null, string? deleteKeys = null, Action? delete = null, bool deleteEnabled = true)
+            string? deleteName = null, string? deleteKeys = null, Action? delete = null, bool deleteEnabled = true,
+            FrameworkElement? icon = null, string? detail = null)
         {
-            var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-            var head = new TextBlock { Text = title, FontSize = 14, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
-            head.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            text.Children.Add(head);
-            if (!string.IsNullOrEmpty(meta))
-            {
-                var sub = new TextBlock { Text = meta, FontSize = 11, Margin = new Thickness(0, 1, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis };
-                sub.SetResourceReference(TextBlock.ForegroundProperty, "DimTextBrush");
-                text.Children.Add(sub);
-            }
-            var dock = new DockPanel { LastChildFill = true };
+            Button? deleteButton = null;
             if (delete != null && deleteName != null)
             {
                 var button = new Button
@@ -86,8 +78,7 @@ namespace Killendar.Controls
                 ToolTipService.SetShowOnDisabled(button, true);
                 var run = delete;
                 button.Click += (_, _) => { card.IsOpen = false; run(); };
-                DockPanel.SetDock(button, Dock.Right);
-                dock.Children.Add(button);
+                deleteButton = button;
                 card.SetValue(DeleteButtonProperty, button);
                 if (!(bool)card.GetValue(WatchedProperty))
                 {
@@ -107,10 +98,7 @@ namespace Killendar.Controls
                     };
                 }
             }
-            dock.Children.Add(text);
-            var slot = CardBuilder.Slot(dock, new Thickness(4, 2, 4, 6));
-            AutomationProperties.SetName(slot, title);
-            return slot;
+            return CardBuilder.Header(title, meta, icon, detail, deleteButton);
         }
 
         /// <summary>
