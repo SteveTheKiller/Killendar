@@ -8,7 +8,7 @@
         xmlns:icons="clr-namespace:Killendar.Controls"
         xmlns:kui="clr-namespace:Killendar.Controls"
         Title="Killendar"
-        Width="380" SizeToContent="Height"
+        Width="372" SizeToContent="Height"
         WindowStartupLocation="Manual" Topmost="True" ShowActivated="False"
         WindowStyle="None"
         AllowsTransparency="True"
@@ -30,7 +30,7 @@
 
                 <kui:DialogTitleBar Grid.Row="0" CloseRequested="Close_Click"/>
 
-                <StackPanel Grid.Row="1" Margin="12,8,12,8">
+                <StackPanel Grid.Row="1" Margin="8,8,8,8">
                     <TextBlock x:Name="HeadingText" Text="{DynamicResource Str_Rem_Head}"
                                theme:HeadingAccent.Enabled="True"
                                FontFamily="{DynamicResource HeadingFont}" FontSize="18"
@@ -41,7 +41,7 @@
                 </StackPanel>
 
                 <StackPanel Grid.Row="2" Orientation="Horizontal"
-                            HorizontalAlignment="Right" Margin="12,0,12,12">
+                            HorizontalAlignment="Right" Margin="8,0,8,8">
                     <Button x:Name="OpenButton" Content="{DynamicResource Str_Rem_Open}" Click="Open_Click"
                             Style="{StaticResource SurfaceButton}"
                             Height="28" MinWidth="80" Padding="12,2" Margin="0,0,8,0"/>

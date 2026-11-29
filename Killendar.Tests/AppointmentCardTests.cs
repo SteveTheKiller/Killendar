@@ -99,8 +99,10 @@ namespace Killendar.Tests
         private static Button? HeaderDelete(ContextMenu card) =>
             KillendarCards.Buttons(card).FirstOrDefault(b => Equals(b.Tag, KillendarCards.HeaderDeleteTag));
 
+        // The tiles leave out the header's Delete and the kit's customize pencil, which every editable card carries.
         private static Button[] Tiles(ContextMenu card) =>
-            KillendarCards.Buttons(card).Where(b => !Equals(b.Tag, KillendarCards.HeaderDeleteTag)).ToArray();
+            KillendarCards.Buttons(card).Where(b => !Equals(b.Tag, KillendarCards.HeaderDeleteTag)
+                && !Equals(b.ToolTip, Killendar.Services.LocaleManager.Loc("Str_Card_Edit"))).ToArray();
 
         private static void OnSta(Action body)
         {

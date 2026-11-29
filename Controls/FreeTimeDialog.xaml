@@ -8,7 +8,7 @@
         xmlns:icons="clr-namespace:Killendar.Controls"
         xmlns:kui="clr-namespace:Killendar.Controls"
         Title="Killendar"
-        Width="540" SizeToContent="Height"
+        Width="532" SizeToContent="Height"
         WindowStartupLocation="CenterOwner"
         WindowStyle="None"
         AllowsTransparency="True"
@@ -29,7 +29,7 @@
 
                 <kui:DialogTitleBar Grid.Row="0" CloseRequested="Close_Click"/>
 
-                <StackPanel Grid.Row="1" Margin="12,8,12,12">
+                <StackPanel Grid.Row="1" Margin="8,8,8,8">
                     <TextBlock Text="{DynamicResource Str_Free_Length}" FontSize="11"
                                Foreground="{DynamicResource DimTextBrush}" Margin="0,0,0,4"/>
                     <StackPanel x:Name="LengthRow" Orientation="Horizontal" Margin="0,0,0,10"/>
