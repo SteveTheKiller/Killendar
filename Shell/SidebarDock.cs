@@ -73,16 +73,6 @@ namespace Killendar.Shell
             ToolbarGrid.Margin = _sidebarRight ? new Thickness(18, 2, 10, 6) : new Thickness(10, 2, 18, 6);
             ApplyCalendarInset();
 
-            // The footer centers its badge over the calendar, so its columns mirror too.
-            var footer = FooterCenterGrid.ColumnDefinitions;
-            if (footer.Count == 3 && (footer[0].Width.IsStar != _sidebarRight))
-            {
-                var parts = new[] { footer[2], footer[1], footer[0] };
-                footer.Clear();
-                foreach (ColumnDefinition col in parts) footer.Add(col);
-            }
-            Grid.SetColumn(PortableBadgeHost, _sidebarRight ? 0 : 2);
-
             Controls.FlyoutPlacement.UsePane(ContentPane, _sidebarRight ? SidebarSide.Right : SidebarSide.Left);
         }
 
