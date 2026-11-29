@@ -5,8 +5,8 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
-    <!-- 4 in from the card's sides, the family gutter (8 until KillerPDF 1.9.7). -->
-    <Thickness x:Key="AboutBodyMargin">4,10,4,18</Thickness>
+    <!-- 8 in from the card's sides and foot, as KillerPDF's About: no chin. -->
+    <Thickness x:Key="AboutBodyMargin">8,10,8,8</Thickness>
     <Thickness x:Key="AboutCaptionCloseMargin">0,0,0,0</Thickness>    <Visibility x:Key="AboutCaptionVisibility">Collapsed</Visibility>
     <Visibility x:Key="AboutModernCloseVisibility">Visible</Visibility>
     <sys:Double x:Key="AboutShadowOpacity">0.6</sys:Double>

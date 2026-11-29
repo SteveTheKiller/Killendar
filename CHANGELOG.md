@@ -50,6 +50,8 @@ Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into th
 - The view tabs and the repeat and weekday chips show the film grain over their hover fill, the way menu rows and card tiles do.
 - Trash Polka check boxes and radio wells are solid black.
 - The encrypted calendar engine is updated to SQLCipher 4.20.0 (SQLite 3.54.1). Existing calendars and passwords open unchanged.
+- The About card's info panel sits 8px from the card's sides and foot, without the tall gap underneath.
+- The title text's shadow on Light is soft, as in the rest of the family, instead of the dark themes' heavier one.
 
 ### Added
 
