@@ -17,6 +17,7 @@ Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into th
 
 ### Fixed
 
+- Silent installation works when the installer is first started through an 8.3 short path, as winget can do.
 - In Light, text fields have a darker edge, so they stand out from the window.
 - The keyboard shortcuts card fits its list and keyboard map, instead of stretching to its widest size and leaving them in empty space.
 - Theme and language menu labels line up with their radio buttons and check boxes again, instead of sitting a pixel high.
