@@ -102,6 +102,7 @@ $dirty = git status --porcelain
 if ($dirty) { Fail "Working tree is not clean. Commit or stash first:`n$($dirty -join "`n")" }
 
 git fetch origin $defaultBranch --quiet
+if ($LASTEXITCODE -ne 0) { Fail 'Could not fetch the default branch from origin.' }
 $local = (git rev-parse HEAD).Trim()
 $remote = (git rev-parse "origin/$defaultBranch").Trim()
 if ($local -ne $remote) { Fail "Local $defaultBranch and origin/$defaultBranch differ. Push or pull first." }
@@ -448,9 +449,9 @@ if ($DryRun) {
 } else {
     $siteDirty = git status --porcelain killendar-landing README.md
     if ($siteDirty) {
-        git add killendar-landing README.md
+        git add -- @docFiles
         if ($LASTEXITCODE -ne 0) { Fail 'Could not stage landing page / README updates' }
-        git commit -m "v${Version}: site and README release info" --quiet
+        git commit --only @docFiles -m "v${Version} - docs: update site and README release info" --quiet
         if ($LASTEXITCODE -ne 0) { Fail 'Could not commit landing page / README updates' }
         git push origin $defaultBranch --quiet
         if ($LASTEXITCODE -ne 0) { Fail 'Landing page / README commit failed to push' }
