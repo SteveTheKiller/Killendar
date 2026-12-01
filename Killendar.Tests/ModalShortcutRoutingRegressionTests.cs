@@ -76,7 +76,7 @@ namespace Killendar.Tests
                     about.Visibility = shortcuts.Visibility = Visibility.Collapsed;
                     overlay.Visibility = Visibility.Visible;
                     foreach (Key key in new[] { Key.N, Key.T, Key.Left, Key.Right, Key.M,
-                        Key.W, Key.D, Key.A, Key.R, Key.B, Key.F5 })
+                        Key.W, Key.D, Key.A, Key.R, Key.F9, Key.F5 })
                     {
                         Press(window, source, key);
                         Assert.Equal("Unsaved appointment", title.Text);

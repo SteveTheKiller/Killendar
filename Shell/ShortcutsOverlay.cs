@@ -72,7 +72,7 @@ namespace Killendar.Shell
             new("N",        "Str_KS_New",      KsCat.Appt, false, "N"),
             new("Q",        "Str_KS_QuickAdd", KsCat.Appt, false, "Q"),
             new("O",        "Str_KS_FreeTime", KsCat.Nav,  false, "O"),
-            new("B",        "Str_KS_Panel",    KsCat.Appt, false, "B"),
+            new("F9",       "Str_KS_Panel",    KsCat.Appt, false, "F9"),
             new("Ctrl+N",   "Str_KS_New",      KsCat.Appt, true,  "N"),
             new("Ctrl+Enter", "Str_KS_SaveAppt", KsCat.Appt, true, "Enter"),
             new("Ctrl+Delete", "Str_KS_DeleteAppt", KsCat.Appt, true, "Del"),

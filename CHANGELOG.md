@@ -17,7 +17,6 @@ Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into th
 
 ### Fixed
 
-- Release metadata commits use the required format, and a failed source fetch stops the release.
 - Silent installation works when the installer is first started through an 8.3 short path, as winget can do.
 - In Light, text fields have a darker edge, so they stand out from the window.
 - The keyboard shortcuts card fits its list and keyboard map, instead of stretching to its widest size and leaving them in empty space.
@@ -42,6 +41,7 @@ Killendar 1.5.1 adds the Trash Polka theme, turns every right-click menu into th
 - The title bar is 29px, as in KillerPDF, so the wordmark's drips meet the toolbar. The calendar card, the What's new notes and the About card sit 4px in from the edge instead of 8.
 - Confirm dialogs have 16px around their text and buttons instead of 24.
 - Dialog buttons, card toggles and segment buttons carry less padding at their sides.
+- F9 opens and closes the appointment panel, as the sidebar key does in KillerPDF and the other apps, instead of B.
 - The tray icon's card shows The Killendar logo over one row of tiles, Open and then Exit.
 - The color picker has the same title bar as the other dialogs, with KillerPDF's color wheel icon and a ColorPicker wordmark in the theme's colors.
 - The color picker's fields are laid out in even rows, as in KillerPDF. The preview and a larger eyedropper sit side by side, then Hex, R, G and B under small captions, with Replace and Reset as an even pair under the swatches.

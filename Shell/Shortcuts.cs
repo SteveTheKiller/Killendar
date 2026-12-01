@@ -287,7 +287,8 @@ namespace Killendar.Shell
                 case Key.D5: _calendar.SelectView("Year");   break;
                 case Key.R:      ToggleMonthMode(); break;
 
-                case Key.B:      SidebarToggle_Click(this, new RoutedEventArgs()); break;
+                // F9 is the family's sidebar key (KillerShell alone keeps Alt+B, its F9 is Task Manager).
+                case Key.F9:     if (!e.IsRepeat) SidebarToggle_Click(this, new RoutedEventArgs()); break;
                 case Key.F5:     _security.ReloadActive(); break;
 
                 // Family standard, and it is the same in every app: F1 is the shortcuts overlay,
