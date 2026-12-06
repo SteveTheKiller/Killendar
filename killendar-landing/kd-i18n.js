@@ -6538,3 +6538,33 @@ if (I18N["pt"]) Object.assign(I18N["pt"], {"tk_kd_settings": "Configurações do
 if (I18N["sl"]) Object.assign(I18N["sl"], {"tk_kd_settings": "Nastavitve aplikacije"});
 if (I18N["sv"]) Object.assign(I18N["sv"], {"tk_kd_settings": "Appinställningar"});
 if (I18N["ko"]) Object.assign(I18N["ko"], {"tk_kd_settings": "앱 설정"});
+
+/* Landing feature tabs: the group labels over the front page's feature cards. */
+(function () {
+  var k = ["grp_views", "grp_files", "grp_setup"];
+  var t = {
+    "en": ["Views &amp; categories", "Encryption &amp; files", "Install &amp; themes"],
+    "ru": ["Виды &amp; категории", "Шифрование &amp; файлы", "Установка &amp; темы"],
+    "it": ["Viste &amp; categorie", "Crittografia &amp; file", "Installazione &amp; temi"],
+    "hu": ["Nézetek &amp; kategóriák", "Titkosítás &amp; fájlok", "Telepítés &amp; témák"],
+    "pl": ["Widoki &amp; kategorie", "Szyfrowanie &amp; pliki", "Instalacja &amp; motywy"],
+    "cs": ["Zobrazení &amp; kategorie", "Šifrování &amp; soubory", "Instalace &amp; motivy"],
+    "es": ["Vistas &amp; categorías", "Cifrado &amp; archivos", "Instalación &amp; temas"],
+    "de": ["Ansichten &amp; Kategorien", "Verschlüsselung &amp; Dateien", "Installation &amp; Designs"],
+    "fr": ["Vues &amp; catégories", "Chiffrement &amp; fichiers", "Installation &amp; thèmes"],
+    "tr": ["Görünümler &amp; kategoriler", "Şifreleme &amp; dosyalar", "Kurulum &amp; temalar"],
+    "zh-TW": ["檢視與類別", "加密與檔案", "安裝與主題"],
+    "zh-CN": ["视图与类别", "加密与文件", "安装与主题"],
+    "bn": ["ভিউ ও বিভাগ", "এনক্রিপশন ও ফাইল", "ইনস্টল ও থিম"],
+    "ja": ["ビューとカテゴリ", "暗号化とファイル", "インストールとテーマ"],
+    "kk": ["Көріністер &amp; санаттар", "Шифрлау &amp; файлдар", "Орнату &amp; тақырыптар"],
+    "vi": ["Chế độ xem &amp; danh mục", "Mã hóa &amp; tệp", "Cài đặt &amp; giao diện"],
+    "uk": ["Подання &amp; категорії", "Шифрування &amp; файли", "Встановлення &amp; теми"],
+    "nb": ["Visninger &amp; kategorier", "Kryptering &amp; filer", "Installasjon &amp; temaer"],
+    "pt": ["Visualizações &amp; categorias", "Criptografia &amp; arquivos", "Instalação &amp; temas"],
+    "sl": ["Pogledi &amp; kategorije", "Šifriranje &amp; datoteke", "Namestitev &amp; teme"],
+    "sv": ["Vyer &amp; kategorier", "Kryptering &amp; filer", "Installation &amp; teman"],
+    "ko": ["보기와 범주", "암호화와 파일", "설치와 테마"]
+  };
+  Object.keys(t).forEach(function (l) { if (I18N[l]) { for (var i = 0; i < k.length; i++) I18N[l][k[i]] = t[l][i]; } });
+})(); /* end landing feature tabs */

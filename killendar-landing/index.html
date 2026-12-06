@@ -26,8 +26,7 @@ var bg={dark:'#1c1c1c',light:'#dcdcdc',black:'#000000',blood:'#240c0d',greed:'#0
 <meta name="twitter:description" content="A calendar you can encrypt, with no account, no sync, and no telemetry. Free and open source, GPLv3.">
 <meta name="twitter:image" content="https://killendar.net/og-image.jpg">
 <script defer src="https://koya.thekiller.net/script.js" data-website-id="158a903b-5f16-45b9-98c6-9c8eab4a519f"></script>
-<link rel="stylesheet" href="kd.css?v=27">
-<link rel="stylesheet" href="feature-carousel.css?v=4">
+<link rel="stylesheet" href="kd.css?v=28">
 <style>
 /* ---- Page-specific (landing) ---- */
 .content-inner { max-width: 1100px; margin: 0 auto; padding: 0 28px 50px; }
@@ -102,9 +101,11 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 .package-commands code { font: 13px/1.6 Consolas, 'Courier New', monospace; white-space: pre; user-select: all; }
 .package-commands .manager { color: var(--accent); font-weight: 700; }
 .package-commands .verb { color: var(--text2); }
+.shotfade { --shot-ratio: 1440 / 900; }
 </style>
+<link rel="stylesheet" href="landing-tabs.css?v=1">
 </head>
-<body>
+<body class="kp-tabbed" data-tabs="home">
 
 <div class="topbar">
 <a href="index.html" class="tb-home" title="Killendar">
@@ -181,15 +182,13 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <div class="content-scroll">
 <div class="content-inner">
 
-<section class="hero">
+<section class="hero2">
+<div class="hero2-copy">
 <div class="hero-lockup">
 <span class="hero-icon-frame"><img class="hero-icon" src="brand/kd-logo.png" alt="" aria-hidden="true" width="230" height="230"></span>
 <span class="hero-wordmark-frame"><img class="wm-logo" src="brand/killendar-logo-dark-red.svg" alt="The Killendar"></span>
 </div>
 <p class="tagline" data-i18n="tag">A calendar with optional encryption, no account and no synchronization.</p>
-
-<div class="hero-grid">
-<div class="hero-cta">
 <div class="cta-row">
 <a class="download-btn" href="https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar.exe"><svg viewBox="0 0 24 24"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z"/></svg><span data-i18n="dlwin">Download for Windows</span></a>
 </div>
@@ -198,64 +197,52 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <pre><code><span class="manager">winget</span> <span class="verb">install</span> killendar</code></pre>
 <pre><code><span class="manager">choco</span> <span class="verb">install</span> killendar</code></pre>
 </div>
-<a class="gh-btn" href="https://github.com/SteveTheKiller/Killendar"><svg viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg><span data-i18n="gh">Source on GitHub</span></a>
-</div>
-
-<div class="hero-info">
+<div class="b-links"><a href="https://github.com/SteveTheKiller/Killendar"><svg viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg><span data-i18n="gh">Source on GitHub</span></a></div>
+<div class="b-facts">
 <div class="row"><span class="k">version</span>&nbsp;<span class="v">Killendar v1.5.0</span></div>
 <div class="row"><span class="k">released</span>&nbsp;<span class="v">2026-11-16</span></div>
 <div class="row"><span class="k">platform</span>&nbsp;<span class="v">Windows 10/11 x64</span></div>
 <div class="row"><span class="k">runtime</span>&nbsp;<span class="v">.NET Framework 4.8</span></div>
 <div class="row"><span class="k">size</span>&nbsp;<span class="v">6.52 MB exe</span></div>
 <div class="row"><span class="k">sha256</span>&nbsp;<span class="v hash">7F677EB1185B70479E1D3FBC1EBEAFD6<br>23336CB278160E0CDE4B4F48E2689B77</span></div>
-<p class="note" data-i18n="note">Install or run portable. Free, open source, GPLv3.<br>No account, no subscription, no sync service.<br>No telemetry is sent and no ads... ever.</p>
 </div>
 </div>
-<div class="hero-blurbs">
-<div class="blurb">
-<h3 data-i18n="b3h">Four views, one control</h3>
-<ul class="blurb-list">
-<li data-i18n="b3a">Month, week, day and agenda, sharing one prev / next / today.</li>
-<li data-i18n="b3b">Overlapping appointments lay out side by side, never hidden.</li>
-<li data-i18n="b3c"><b>Color categories</b> you define, painting every view.</li>
-<li data-i18n="b3d">Fourteen themes, twenty-two languages, single-key shortcuts.</li>
-</ul>
-</div>
-<div class="blurb">
-<h3 data-i18n="b1h">Encrypted, if you want it</h3>
-<ul class="blurb-list">
-<li data-i18n="b1a">Set a password and the file is <b>encrypted at rest</b> with SQLCipher.</li>
-<li data-i18n="b1b">AES-256, per-page HMAC-SHA512, SQLCipher's own key derivation.</li>
-<li data-i18n="b1c">Opt-in: no password leaves it plain SQLite, readable by anything.</li>
-<li data-i18n="b1d">One password per calendar - keep work locked and the family one open.</li>
-</ul>
-</div>
-<div class="blurb">
-<h3 data-i18n="b2h">It is just a file</h3>
-<ul class="blurb-list">
-<li data-i18n="b2a">One <b>.kcal</b> file is your whole calendar, in your profile or a folder you choose.</li>
-<li data-i18n="b2b">An ordinary SQLite database - back it up by copying it.</li>
-<li data-i18n="b2c">Unencrypted .kcal files can be opened with SQLite tools. Encrypted files require SQLCipher and the password.</li>
-<li data-i18n="b2d">Import and export <b>.ics</b> for everything else.</li>
-</ul>
+<div class="hero2-shots">
+<button class="shotfade" type="button">
+<img class="on" src="screenshots/02.png" data-idx="2" alt="" width="1440" height="900">
+<img src="screenshots/04.png" data-idx="4" alt="" width="1366" height="840">
+<img src="screenshots/06.png" data-idx="6" alt="" width="1440" height="900">
+<img src="screenshots/03.png" data-idx="3" alt="" width="1366" height="860">
+<img src="screenshots/07.png" data-idx="7" alt="" width="1366" height="860">
+<img src="screenshots/10.png" data-idx="10" alt="" width="1440" height="900">
+</button>
+<div class="feature-rail" role="tablist">
+<button class="feature-tab" type="button" role="tab" aria-selected="true">1</button>
+<button class="feature-tab" type="button" role="tab" aria-selected="false">2</button>
+<button class="feature-tab" type="button" role="tab" aria-selected="false">3</button>
+<button class="feature-tab" type="button" role="tab" aria-selected="false">4</button>
+<button class="feature-tab" type="button" role="tab" aria-selected="false">5</button>
+<button class="feature-tab" type="button" role="tab" aria-selected="false">6</button>
 </div>
 </div>
 </section>
 
-<section class="features">
-<h2 data-i18n="feats">What it does</h2>
-<div class="feature-grid">
+<section class="features2" aria-labelledby="features-title">
+<h2 class="sec-h" id="features-title" data-i18n="feats">What it does</h2>
+<div class="tabs" role="tablist">
+<button class="tab on" type="button" role="tab" id="grp-tab-0" aria-controls="grp-0" aria-selected="true" data-tab="0" data-i18n="grp_views">Views &amp; categories</button>
+<button class="tab" type="button" role="tab" id="grp-tab-1" aria-controls="grp-1" aria-selected="false" data-tab="1" data-i18n="grp_files">Encryption &amp; files</button>
+<button class="tab" type="button" role="tab" id="grp-tab-2" aria-controls="grp-2" aria-selected="false" data-tab="2" data-i18n="grp_setup">Install &amp; themes</button>
+</div>
+<div class="feature-stage first-on">
+<div class="tabpanel on" data-panel="0" id="grp-0" role="tabpanel" aria-labelledby="grp-tab-0">
+<button class="fx-shot" type="button"><img src="screenshots/01.png" data-idx="1" alt="" width="1440" height="900" loading="lazy"></button>
+<div class="fx-list">
 
 <div class="feature-card">
 <h3 data-i18n="f1h">Month, week, day, agenda</h3>
 <p data-i18n="f1p">Overlapping appointments lay out side by side in lanes, so a double-booked hour shows both.
 All-day entries get their own strip above the hour grid. Month view zooms from one to six weeks and keeps multi-day runs connected.</p>
-</div>
-
-<div class="feature-card">
-<h3 data-i18n="f4h">Optional encryption</h3>
-<p data-i18n="f4p">SQLCipher at rest: AES-256, per-page HMAC-SHA512, its own key derivation. Opt-in, so with no
-password the file stays plain SQLite.</p>
 </div>
 
 <div class="feature-card">
@@ -270,6 +257,18 @@ password, or none.<code>.kcal</code> files</p>
 first one colors it in every view. Renaming updates every appointment at once.</p>
 </div>
 
+</div>
+</div>
+<div class="tabpanel" data-panel="1" id="grp-1" role="tabpanel" aria-labelledby="grp-tab-1">
+<button class="fx-shot" type="button"><img src="screenshots/09.png" data-idx="9" alt="" width="1366" height="860" loading="lazy"></button>
+<div class="fx-list">
+
+<div class="feature-card">
+<h3 data-i18n="f4h">Optional encryption</h3>
+<p data-i18n="f4p">SQLCipher at rest: AES-256, per-page HMAC-SHA512, its own key derivation. Opt-in, so with no
+password the file stays plain SQLite.</p>
+</div>
+
 <div class="feature-card">
 <h3 data-i18n="f5h">iCalendar in and out</h3>
 <p data-i18n="f5p">Import and export written against RFC 5545 by Killendar's own parser. Categories travel
@@ -281,6 +280,12 @@ with an appointment through both.<code>.ics</code> import / export</p>
 <p data-i18n="f8p">The About card shows the publisher, the certificate thumbprint and the running exe's
 SHA-256, validated with WinVerifyTrust rather than just read off the file.</p>
 </div>
+
+</div>
+</div>
+<div class="tabpanel" data-panel="2" id="grp-2" role="tabpanel" aria-labelledby="grp-tab-2">
+<button class="fx-shot" type="button"><img src="screenshots/11.png" data-idx="11" alt="" width="1366" height="860" loading="lazy"></button>
+<div class="fx-list">
 
 <div class="feature-card">
 <h3 data-i18n="f7h">Portable or installed</h3>
@@ -295,17 +300,17 @@ shortcuts that stand down while you are typing in a field. The theme menu can tu
 </div>
 
 </div>
+</div>
+</div>
+</section>
+
+<section class="getit">
+<p class="note" data-i18n="note">Install or run portable. Free, open source, GPLv3.<br>No account, no subscription, no sync service.<br>No telemetry is sent and no ads... ever.</p>
 </section>
 
 </div>
 </div>
 </div>
-
-<aside class="sidebar">
-<div class="sb-thumbs" id="sbThumbs"></div>
-<div class="sb-fade sb-fade-top" aria-hidden="true"></div>
-<div class="sb-fade sb-fade-bottom" aria-hidden="true"></div>
-</aside>
 </div>
 
 <footer class="statusbar">
@@ -322,10 +327,10 @@ shortcuts that stand down while you are typing in a field. The theme menu can tu
 </div>
 <div class="egg-toast" id="eggToast"></div>
 
-<script src="kd-i18n.js?v=12"></script>
+<script src="landing-tabs.js?v=1"></script>
+<script src="kd-i18n.js?v=13"></script>
 <script src="trash-polka.js?v=1"></script>
-<script src="kd.js?v=19"></script>
-<script src="feature-carousel.js?v=5"></script>
+<script src="kd.js?v=20"></script>
 <script src="brand-layout.js?v=1"></script>
 </body>
 </html>

@@ -182,13 +182,11 @@
   // ---- Screenshot strip: populate the sidebar thumbnails, then fade the top/bottom edge
   // while there is more to scroll (KillerPDF's pdf-landing pattern) ----
 
+  // One line per screenshot, describing what it actually shows - the tooltip on hover.
+  // The front page's hero fade and feature tabs name a shot by its number in data-idx.
+  var SHOTS;
   function wireScreenshots() {
-    var strip = $('sbThumbs');
-    if (!strip) return;
-    var placeholder = strip.querySelector('.sb-empty');
-    if (placeholder) placeholder.remove();
-    // One line per screenshot, describing what it actually shows - the tooltip on hover.
-    var SHOTS = [
+    SHOTS = [
       { src: 'screenshots/01.png', desc: 'Month view, Dark theme with the red accent - holidays named on their day, and a Family calendar shown beside the open one' },
       { src: 'screenshots/02.png', desc: 'Week view, Decay theme - Tokyo hours beside your own, and Thanksgiving named in the day header' },
       { src: 'screenshots/03.png', desc: 'Day view, 98SE theme - a monthly repeat on the second Tuesday that moves to the next workday, plus one extra date' },
@@ -202,6 +200,16 @@
       { src: 'screenshots/11.png', desc: 'Themes, Black theme with the teal accent - fourteen themes, accents and Film Grain' },
       { src: 'screenshots/12.png', desc: 'A printed month - appointments in their category colors, with the color key at the top' }
     ];
+    all('.shotfade img[data-idx], .fx-shot img[data-idx]').forEach(function (img) {
+      var shot = SHOTS[+img.getAttribute('data-idx') - 1];
+      if (!shot) return;
+      img.setAttribute('data-en-desc', shot.desc);
+      img.alt = shot.desc; img.title = shot.desc;
+    });
+    var strip = $('sbThumbs');
+    if (!strip) return;
+    var placeholder = strip.querySelector('.sb-empty');
+    if (placeholder) placeholder.remove();
     SHOTS.forEach(function (shot, idx) {
       var b = document.createElement('button');
       b.className = 'sb-thumb';
@@ -241,13 +249,21 @@
   // ---- Lightbox ----
 
   function wireLightbox() {
-    var box = $('lightbox'), img = $('lightboxImg'), strip = $('sbThumbs');
+    var box = $('lightbox'), img = $('lightboxImg');
     var caption = $('lightboxCaption');
     var lastTrigger = null;
-    if (!box || !img || !strip) return;
-    strip.addEventListener('click', function (e) {
+    if (!box || !img) return;
+    document.addEventListener('click', function (e) {
       var t = e.target;
-      if (t.tagName !== 'IMG') return;
+      if (!t.closest) return;
+      var frame = t.closest('.shotfade, .fx-shot');
+      if (frame) {
+        // The hero fade shows one shot at a time: open the one on screen.
+        t = frame.querySelector('img.on') || frame.querySelector('img');
+      } else if (t.tagName !== 'IMG' || !t.closest('#sbThumbs')) {
+        return;
+      }
+      if (!t) return;
       var description = t.alt || 'Killendar screenshot';
       lastTrigger = t.closest('button');
       img.src = t.getAttribute('data-full') || t.src;
@@ -484,7 +500,7 @@
     });
     all('.acc-pop-label').forEach(function (el) { el.textContent = chromeText(l, 'accent_label'); });
     var dict = I18N[l] || {};
-    all('.hero-info .row .k').forEach(function (el) {
+    all('.hero-info .row .k, .b-facts .row .k').forEach(function (el) {
       if (!el.hasAttribute('data-en-label')) el.setAttribute('data-en-label', el.textContent.trim());
       var english = el.getAttribute('data-en-label');
       el.textContent = dict['ui_' + english] || english;
@@ -495,6 +511,12 @@
       var text = dict['kd_shot_' + (index + 1)] || button.getAttribute('data-en-desc');
       button.title = text; button.setAttribute('aria-label', text);
       if (image) { image.alt = text; image.title = text; }
+    });
+    all('.shotfade img[data-en-desc], .fx-shot img[data-en-desc]').forEach(function (image) {
+      var text = dict['kd_shot_' + image.getAttribute('data-idx')] || image.getAttribute('data-en-desc');
+      image.alt = text; image.title = text;
+      var shot = image.closest('.fx-shot');
+      if (shot) shot.setAttribute('aria-label', text);
     });
     if (!root.hasAttribute('data-en-title')) root.setAttribute('data-en-title', document.title);
     var title = root.getAttribute('data-en-title');
