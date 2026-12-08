@@ -1,0 +1,764 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Persian. Layered over en-US, so any key omitted here falls back to English. -->
+
+    <!-- Toolbar -->
+    <!-- No leading "+". ToolbarStyle.cs draws the E710 Add glyph in front of every caption, so a
+         plus in the string renders as "+ + New". (2026-07-30) -->
+    <sys:String x:Key="Str_Btn_New">جدید</sys:String>
+    <sys:String x:Key="Str_Btn_Import">درون‌ریزی</sys:String>
+    <sys:String x:Key="Str_Btn_Export">برون‌بری</sys:String>
+    <sys:String x:Key="Str_Btn_Today">امروز</sys:String>
+    <sys:String x:Key="Str_View_Month">ماه</sys:String>
+    <sys:String x:Key="Str_View_Week">هفته</sys:String>
+    <sys:String x:Key="Str_View_Day">روز</sys:String>
+    <sys:String x:Key="Str_View_Agenda">برنامه</sys:String>
+    <sys:String x:Key="Str_View_Year">سال</sys:String>
+    <sys:String x:Key="Str_TT_Prev">قبلی</sys:String>
+    <sys:String x:Key="Str_TT_Next">بعدی</sys:String>
+    <sys:String x:Key="Str_TT_PrevWeek">هفته قبل</sys:String>
+    <sys:String x:Key="Str_TT_NextWeek">هفته بعد</sys:String>
+    <sys:String x:Key="Str_TT_PrevRange">بازه قابل‌مشاهده قبلی</sys:String>
+    <sys:String x:Key="Str_TT_NextRange">بازه قابل‌مشاهده بعدی</sys:String>
+
+    <!-- Rail -->
+    <sys:String x:Key="Str_TT_Theme">طرح زمینه</sys:String>
+    <sys:String x:Key="Str_TT_Language">زبان</sys:String>
+    <sys:String x:Key="Str_TT_DateSettings">تنظیمات تاریخ</sys:String>
+    <sys:String x:Key="Str_TT_PanelShow">نمایش پنل قرار ملاقات</sys:String>
+    <sys:String x:Key="Str_TT_PanelHide">پنهان کردن پنل قرار ملاقات</sys:String>
+    <sys:String x:Key="Str_Lbl_Theme">طرح زمینه</sys:String>
+    <sys:String x:Key="Str_Lbl_Accent">رنگ تاکیدی</sys:String>
+    <sys:String x:Key="Str_Theme_Dark">تیره</sys:String>
+    <sys:String x:Key="Str_Theme_Light">روشن</sys:String>
+    <sys:String x:Key="Str_Theme_Black">سیاه</sys:String>
+    <sys:String x:Key="Str_Theme_98SE">98SE</sys:String>
+    <sys:String x:Key="Str_Theme_Blood">Blood</sys:String>
+    <sys:String x:Key="Str_Theme_Greed">Greed</sys:String>
+    <sys:String x:Key="Str_Theme_Cyanotic">Cyanotic</sys:String>
+    <sys:String x:Key="Str_Theme_Ectoplasm">Ectoplasm</sys:String>
+    <sys:String x:Key="Str_Theme_Decay">Decay</sys:String>
+    <sys:String x:Key="Str_Theme_Malaise">Malaise</sys:String>
+    <sys:String x:Key="Str_Theme_Sepulchre">Sepulchre</sys:String>
+    <sys:String x:Key="Str_Theme_Delirium">Delirium</sys:String>
+    <sys:String x:Key="Str_Theme_Mourning">Mourning</sys:String>
+    <sys:String x:Key="Str_Theme_TrashPolka">Trash Polka</sys:String>
+    <sys:String x:Key="Str_Theme_FilmGrain">Film Grain</sys:String>
+
+    <!-- Appointment sidebar -->
+    <sys:String x:Key="Str_Side_New">قرار ملاقات جدید</sys:String>
+    <sys:String x:Key="Str_Side_Edit">ویرایش قرار ملاقات</sys:String>
+    <sys:String x:Key="Str_Fld_Title">عنوان</sys:String>
+    <sys:String x:Key="Str_Fld_Starts">شروع</sys:String>
+    <sys:String x:Key="Str_Fld_Ends">پایان</sys:String>
+    <sys:String x:Key="Str_Fld_From">از</sys:String>
+    <sys:String x:Key="Str_Fld_Through">تا</sys:String>
+    <sys:String x:Key="Str_Fld_Location">مکان</sys:String>
+
+    <!-- Themed Windows system menu (Shell/SystemMenu.cs). Same wording as KillerScan's. -->
+    <sys:String x:Key="Str_Sys_Restore">بازیابی</sys:String>
+    <sys:String x:Key="Str_Sys_Move">انتقال</sys:String>
+    <sys:String x:Key="Str_Sys_Size">اندازه</sys:String>
+    <sys:String x:Key="Str_Sys_Minimize">کوچک کردن</sys:String>
+    <sys:String x:Key="Str_Sys_Maximize">بزرگ کردن</sys:String>
+    <sys:String x:Key="Str_Sys_Close">بستن</sys:String>
+
+    <sys:String x:Key="Str_Toolbar_Header">نوار ابزار</sys:String>
+    <!-- Two independent groups now: icon size, then where the text goes. "Icons" was the caption
+         for the whole small-icons MODE; as a size it reads better as "Small icons". -->
+    <sys:String x:Key="Str_Toolbar_SmallIcons">نمادهای کوچک</sys:String>
+    <sys:String x:Key="Str_Toolbar_LargeIcons">نمادهای بزرگ</sys:String>
+    <sys:String x:Key="Str_Toolbar_TextNone">بدون متن</sys:String>
+    <sys:String x:Key="Str_Toolbar_TextBeside">متن کنار نمادها</sys:String>
+    <sys:String x:Key="Str_Toolbar_TextUnder">متن زیر نمادها</sys:String>
+    <sys:String x:Key="Str_Toolbar_TextOnly">فقط متن</sys:String>
+    <sys:String x:Key="Str_TT_OpenInMaps">باز کردن این مکان در نقشه</sys:String>
+    <sys:String x:Key="Str_Settings_Title">تنظیمات برنامه</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">شروع</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">رفتار</sys:String>
+    <sys:String x:Key="Str_About_PhotonLookup">پیشنهاد نشانی</sys:String>
+    <sys:String x:Key="Str_About_PhotonPrivacy">استفاده از سرویس Photon/Komoot</sys:String>
+    <sys:String x:Key="Str_About_CopyDiagnostics">کپی اطلاعات تشخیصی</sys:String>
+    <sys:String x:Key="Str_About_DiagnosticsHint">نسخه، Windows، تنظیمات و شمارش‌ها را برای درخواست پشتیبانی کپی می‌کند. بدون متن قرارها، نام‌ها، نشانی‌ها، مسیرها یا پیوندها، و چیزی ارسال نمی‌شود.</sys:String>
+    <sys:String x:Key="Str_About_DiagnosticsCopied">اطلاعات تشخیصی در کلیپ‌بورد است. آن را در پیام خود جای‌گذاری کنید؛ چیزی ارسال نشد.</sys:String>
+    <sys:String x:Key="Str_About_DiagnosticsFailed">کلیپ‌بورد مشغول است. دوباره تلاش کنید.</sys:String>
+    <sys:String x:Key="Str_Location_NoResults">پیشنهاد نشانی وجود ندارد</sys:String>
+    <sys:String x:Key="Str_Fld_Description">توضیحات</sys:String>
+    <sys:String x:Key="Str_Fld_Attendees">شرکت‌کنندگان</sys:String>
+    <sys:String x:Key="Str_Hint_Attendees">جداشده با ویرگول</sys:String>
+    <sys:String x:Key="Str_Hint_Date">yyyy-mm-dd</sys:String>
+    <sys:String x:Key="Str_TT_ChooseDate">انتخاب تاریخ</sys:String>
+    <sys:String x:Key="Str_A11y_StartDate">تاریخ شروع</sys:String>
+    <sys:String x:Key="Str_A11y_StartTime">زمان شروع</sys:String>
+    <sys:String x:Key="Str_A11y_EndDate">تاریخ پایان</sys:String>
+    <sys:String x:Key="Str_A11y_EndTime">زمان پایان</sys:String>
+    <sys:String x:Key="Str_A11y_ChooseStartDate">انتخاب تاریخ شروع</sys:String>
+    <sys:String x:Key="Str_A11y_ChooseEndDate">انتخاب تاریخ پایان</sys:String>
+    <sys:String x:Key="Str_Hint_Time">h:mm am/pm یا 24 ساعته</sys:String>
+    <sys:String x:Key="Str_Hint_AttendeesTip">نشانی‌های ایمیل جداشده با ویرگول</sys:String>
+    <sys:String x:Key="Str_Chk_AllDayOff">[ ] تمام روز</sys:String>
+    <sys:String x:Key="Str_Chk_AllDayOn">[x] تمام روز</sys:String>
+    <sys:String x:Key="Str_Btn_Save">ذخیره</sys:String>
+    <sys:String x:Key="Str_Btn_Cancel">لغو</sys:String>
+    <sys:String x:Key="Str_Btn_Delete">حذف</sys:String>
+
+    <!-- Validation -->
+    <sys:String x:Key="Str_Err_NoTitle">یک عنوان بدهید.</sys:String>
+    <sys:String x:Key="Str_Err_StartDate">تاریخ شروع باید شبیه 2026-07-29 باشد.</sys:String>
+    <sys:String x:Key="Str_Err_EndDate">تاریخ پایان باید شبیه 2026-07-29 باشد.</sys:String>
+    <sys:String x:Key="Str_Err_StartTime">زمان شروع باید شبیه 9:30 am یا 21:30 باشد.</sys:String>
+    <sys:String x:Key="Str_Err_EndTime">زمان پایان باید شبیه 9:30 am یا 21:30 باشد.</sys:String>
+    <sys:String x:Key="Str_Err_EndBeforeStart">باید بعد از شروع تمام شود.</sys:String>
+    <sys:String x:Key="Str_Err_DateRange">این قرار ملاقات از بازه تاریخ پشتیبانی‌شده فراتر می‌رود.</sys:String>
+
+    <!-- Delete confirmation. {0} is the appointment title. -->
+    <sys:String x:Key="Str_Dlg_DeleteMsg">«{0}» حذف شود؟</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteDetail">این کار قابل بازگشت نیست.</sys:String>
+
+    <!-- Status line. {0} is a title or a count. -->
+    <!-- Repeats. Weekday letters are NOT here: they come from the culture, along with the order
+         they appear in, so a week that starts on Monday needs no translation at all. -->
+    <sys:String x:Key="Str_Fld_Repeats">تکرار</sys:String>
+    <sys:String x:Key="Str_Rep_Never">هرگز</sys:String>
+    <sys:String x:Key="Str_Rep_Daily">روزانه</sys:String>
+    <sys:String x:Key="Str_Rep_Weekly">هفتگی</sys:String>
+    <sys:String x:Key="Str_Rep_Monthly">ماهانه</sys:String>
+    <sys:String x:Key="Str_Rep_Yearly">سالانه</sys:String>
+    <sys:String x:Key="Str_Rep_Every">هر</sys:String>
+    <sys:String x:Key="Str_Rep_UnitDays">روز</sys:String>
+    <sys:String x:Key="Str_Rep_UnitWeeks">هفته</sys:String>
+    <sys:String x:Key="Str_Rep_UnitMonths">ماه</sys:String>
+    <sys:String x:Key="Str_Rep_UnitYears">سال</sys:String>
+    <sys:String x:Key="Str_Rep_Ends">پایان</sys:String>
+    <sys:String x:Key="Str_Rep_EndNever">هرگز</sys:String>
+    <sys:String x:Key="Str_Rep_EndAfter">بعد از</sys:String>
+    <sys:String x:Key="Str_Rep_EndOn">در تاریخ</sys:String>
+    <sys:String x:Key="Str_Rep_HintCount">چند بار</sys:String>
+    <sys:String x:Key="Str_Rep_Scope">این یک قرار ملاقات تکرارشونده است</sys:String>
+    <sys:String x:Key="Str_Btn_ThisDate">فقط این تاریخ</sys:String>
+    <sys:String x:Key="Str_Btn_WholeSeries">کل مجموعه</sys:String>
+    <sys:String x:Key="Str_Btn_ThisAndFollowing">این و بعدی‌ها</sys:String>
+    <sys:String x:Key="Str_Fld_TimeZone">منطقه زمانی</sys:String>
+    <sys:String x:Key="Str_TT_ZoneOfSeries">قرار ملاقات تکرارشونده منطقه زمانی‌ای را که در آن ساخته شده نگه می‌دارد.</sys:String>
+    <sys:String x:Key="Str_Zone_ThisComputer">این رایانه ({0})</sys:String>
+    <sys:String x:Key="Str_Lbl_TimeZones">مناطق زمانی</sys:String>
+    <sys:String x:Key="Str_Zone_Show">نمایش مناطق زمانی</sys:String>
+    <sys:String x:Key="Str_Lbl_SecondZone">منطقه زمانی دوم</sys:String>
+    <sys:String x:Key="Str_Zone_None">هیچ</sys:String>
+    <sys:String x:Key="Str_Status_OtherCalendar">این در {0} است. برای تغییر آن، آن Killendar را باز کنید.</sys:String>
+    <sys:String x:Key="Str_Shown_Head">نمایش در کنار</sys:String>
+    <sys:String x:Key="Str_Shown_None">Killendar دیگری در پوشه داده‌ها نیست.</sys:String>
+    <sys:String x:Key="Str_Shown_Locked">قفل‌شده</sys:String>
+    <sys:String x:Key="Str_Shown_Unavailable">خوانده نمی‌شود</sys:String>
+    <sys:String x:Key="Str_Shown_Unlock">باز کردن قفل</sys:String>
+    <sys:String x:Key="Str_Shown_Unlocked">نمایش {0}</sys:String>
+    <sys:String x:Key="Str_Shown_Hint">Killendarهای نمایش‌داده‌شده فقط‌خواندنی هستند. قرارهای جدید و تغییرات در همانی که باز است ثبت می‌شوند.</sys:String>
+    <sys:String x:Key="Str_Shown_LockedAgain">Killendarهای رمزگذاری‌شده‌ای که کنار این نمایش داده شده‌اند دوباره قفل شدند.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteFollowingDetail">این تاریخ و همه تاریخ‌های بعدی حذف می‌شوند. تاریخ‌های قبلی می‌مانند.</sys:String>
+    <sys:String x:Key="Str_Err_RepeatEnd">بگویید تکرار کی تمام می‌شود، یا آن را بدون پایان بگذارید.</sys:String>
+    <sys:String x:Key="Str_Err_RepeatInterval">یک عدد صحیح بزرگ‌تر از صفر وارد کنید.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteOneDateDetail">فقط این تاریخ حذف می‌شود. بقیه مجموعه می‌ماند.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">همه تاریخ‌های این مجموعه حذف می‌شوند. این کار قابل بازگشت نیست.</sys:String>
+
+    <sys:String x:Key="Str_Status_Ready">آماده</sys:String>
+    <sys:String x:Key="Str_Status_Added">{0} اضافه شد</sys:String>
+    <sys:String x:Key="Str_Status_Saved">{0} ذخیره شد</sys:String>
+    <sys:String x:Key="Str_Status_Deleted">{0} حذف شد</sys:String>
+    <sys:String x:Key="Str_Status_Imported">{0} قرار ملاقات درون‌ریزی شد</sys:String>
+    <sys:String x:Key="Str_Status_ImportedSkipped">{0} قرار ملاقات درون‌ریزی شد، {1} مورد از قبل وجود داشت و رد شد</sys:String>
+    <!-- Import caveats, appended to the line above. Each carries its OWN leading sentence break,
+         because that mark is not "." in every language. -->
+    <sys:String x:Key="Str_Status_ImportRepeat">. {0} مورد تکرارشونده است و فقط تاریخ اول اضافه شد</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">تکرار در منطقه زمانی‌ای که فایل تعریف کرده و Windows ندارد، پس زمان‌های تاریخ اولشان را نگه می‌دارند: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. {0} مورد در منطقه زمانی‌ای که Windows ندارد تکرار می‌شود و زمان‌های تاریخ اولش را نگه می‌دارد</sys:String>
+    <sys:String x:Key="Str_Status_ImportUnreadable">. {0} مورد تاریخ قابل‌خواندن نداشت و رد شد</sys:String>
+    <sys:String x:Key="Str_Status_ImportUnsupported">. {0} مورد وظیفه یا یادداشت بود که Killendar ذخیره نمی‌کند</sys:String>
+    <sys:String x:Key="Str_Status_ImportUnsupportedRanges">. ویرایش‌های پشتیبانی‌نشده که رخدادهای آینده را تغییر می‌دادند رد شدند: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportCanceled">. {0} مورد جلسه لغوشده بود و اضافه نشد</sys:String>
+    <sys:String x:Key="Str_Status_ImportLostDetails">. برخی جزئیات که Killendar ذخیره نمی‌کند از {0} حذف شد</sys:String>
+    <sys:String x:Key="Str_Status_ImportMalformed">. {0} مورد تاریخ یا زمانی داشت که خوانده نشد و رد شد</sys:String>
+    <sys:String x:Key="Str_Status_ImportStopped">درون‌ریزی لغو شد. چیزی اضافه نشد.</sys:String>
+    <sys:String x:Key="Str_Status_ImportTooLarge">این فایل برای درون‌ریزی بیش از حد بزرگ یا پیچیده است. Killendar در هر بار تا {0} مگابایت و {1} قرار ملاقات درون‌ریزی می‌کند.</sys:String>
+    <sys:String x:Key="Str_Imp_Reading">در حال خواندن {0}</sys:String>
+    <sys:String x:Key="Str_Imp_Saving">در حال افزودن {0} قرار ملاقات</sys:String>
+    <sys:String x:Key="Str_Imp_Applying">در حال ذخیره {0} تغییر</sys:String>
+    <sys:String x:Key="Str_Imp_ProgressHint">تا پایان درون‌ریزی چیزی اضافه نمی‌شود.</sys:String>
+    <sys:String x:Key="Str_Imp_PreviewHead">{0} قرار ملاقات درون‌ریزی شود؟</sys:String>
+    <sys:String x:Key="Str_Imp_PreviewChanges">{0} مورد جدید درون‌ریزی شود، {1} مورد به‌روزرسانی شود و {2} مورد لغوشده حذف شود؟</sys:String>
+    <sys:String x:Key="Str_Imp_PvNewer">دعوت‌های جدیدتر، قرار ملاقات اینجا را به‌روزرسانی می‌کنند: {0}</sys:String>
+    <sys:String x:Key="Str_Imp_PvCancelsHere">توسط برگزارکننده لغو شده، از اینجا حذف می‌شود: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportNewer">. {0} مورد از دعوت‌های جدیدتر به‌روزرسانی شد</sys:String>
+    <sys:String x:Key="Str_Status_ImportCancelsHere">. {0} مورد که برگزارکننده لغو کرده بود حذف شد</sys:String>
+    <sys:String x:Key="Str_Imp_PvDuplicates">از قبل در این Killendar هست، رد می‌شود: {0}</sys:String>
+    <sys:String x:Key="Str_Imp_PvCanceled">جلسه‌های لغوشده، اضافه نمی‌شوند: {0}</sys:String>
+    <sys:String x:Key="Str_Imp_PvLost">جزئیاتی دارند که Killendar ذخیره نمی‌کند: {0}</sys:String>
+    <sys:String x:Key="Str_Imp_PvRepeat">به شکلی تکرار می‌شوند که Killendar نمی‌تواند نشان دهد، فقط تاریخ اول اضافه می‌شود: {0}</sys:String>
+    <sys:String x:Key="Str_Imp_PvSkipped">ناخوانا یا پشتیبانی‌نشده، رد می‌شود: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsavedDraftHead">تغییرات این قرار ملاقات ذخیره شود؟</sys:String>
+    <sys:String x:Key="Str_Dlg_DiscardDraftBody">آنچه نوشتید ذخیره نشده است.</sys:String>
+    <sys:String x:Key="Str_Dlg_LockedDraftHead">قرار ملاقاتی که می‌نوشتید کنار گذاشته شود؟</sys:String>
+    <sys:String x:Key="Str_Btn_Discard">کنار گذاشتن</sys:String>
+    <sys:String x:Key="Str_Btn_KeepEditing">ادامه ویرایش</sys:String>
+    <sys:String x:Key="Str_Lbl_TimeFormat">قالب زمان</sys:String>
+    <sys:String x:Key="Str_Time_12">12 ساعته</sys:String>
+    <sys:String x:Key="Str_Time_24">24 ساعته</sys:String>
+    <sys:String x:Key="Str_Rep_IntervalName">فاصله تکرار ({0})</sys:String>
+    <sys:String x:Key="Str_Status_Undone">واگرد شد</sys:String>
+    <sys:String x:Key="Str_Status_Redone">دوباره انجام شد</sys:String>
+    <sys:String x:Key="Str_Status_NothingToUndo">چیزی برای واگرد نیست</sys:String>
+    <sys:String x:Key="Str_Status_NothingToRedo">چیزی برای انجام دوباره نیست</sys:String>
+    <sys:String x:Key="Str_Status_UndoFailed">واگرد انجام نشد: {0}</sys:String>
+    <sys:String x:Key="Str_KS_Undo">واگرد آخرین تغییر قرار ملاقات</sys:String>
+    <sys:String x:Key="Str_KS_Redo">انجام دوباره</sys:String>
+    <sys:String x:Key="Str_KS_Lock">قفل کردن Killendar</sys:String>
+    <sys:String x:Key="Str_KS_Search">جستجوی قرارهای ملاقات</sys:String>
+    <sys:String x:Key="Str_KS_GoToDate">رفتن به یک تاریخ</sys:String>
+    <sys:String x:Key="Str_Btn_Deleted">حذف‌شده‌ها</sys:String>
+    <sys:String x:Key="Str_Btn_Search">جستجو</sys:String>
+    <sys:String x:Key="Str_Search_Box">جستجوی قرارهای ملاقات</sys:String>
+    <sys:String x:Key="Str_Search_Hint">چند کلمه برای یافتن قرارها بنویسید، یا یک تاریخ برای رفتن به آن.</sys:String>
+    <sys:String x:Key="Str_Search_Results">نتایج جستجو</sys:String>
+    <sys:String x:Key="Str_Search_Any">هر زمان</sys:String>
+    <sys:String x:Key="Str_Search_Upcoming">پیش رو</sys:String>
+    <sys:String x:Key="Str_Search_Past">گذشته</sys:String>
+    <sys:String x:Key="Str_Search_GoTo">رفتن به {0}</sys:String>
+    <sys:String x:Key="Str_Search_None">هیچ قرار ملاقاتی مطابقت ندارد.</sys:String>
+    <sys:String x:Key="Str_QA_Box">قرار ملاقات جدید از روی یک جمله</sys:String>
+    <sys:String x:Key="Str_QA_Hint">چیزی شبیه «ناهار با علی جمعه 12:30 در کافه نادری» بنویسید و Enter بزنید تا در پنل ویرایش باز شود.</sys:String>
+    <sys:String x:Key="Str_QA_AllDay">تمام روز</sys:String>
+    <sys:String x:Key="Str_QA_Where">در {0}</sys:String>
+    <sys:String x:Key="Str_QA_WordToday">امروز</sys:String>
+    <sys:String x:Key="Str_QA_WordTomorrow">فردا</sys:String>
+    <sys:String x:Key="Str_QA_WordNext">بعدی</sys:String>
+    <sys:String x:Key="Str_QA_WordAt">در</sys:String>
+    <sys:String x:Key="Str_QA_WordFor">برای</sys:String>
+    <sys:String x:Key="Str_QA_WordAllDay">تمام روز</sys:String>
+    <sys:String x:Key="Str_QA_WordNoon">ظهر</sys:String>
+    <sys:String x:Key="Str_Free_Length">چه مدت</sys:String>
+    <sys:String x:Key="Str_Free_Range">جستجو در</sys:String>
+    <sys:String x:Key="Str_Free_WorkHours">فقط ساعت‌های کاری</sys:String>
+    <sys:String x:Key="Str_Free_Results">زمان‌های آزاد</sys:String>
+    <sys:String x:Key="Str_Free_None">در این بازه زمان آزادی به این طول نیست.</sys:String>
+    <sys:String x:Key="Str_Free_30m">30 دقیقه</sys:String>
+    <sys:String x:Key="Str_Free_1h">1 ساعت</sys:String>
+    <sys:String x:Key="Str_Free_2h">2 ساعت</sys:String>
+    <sys:String x:Key="Str_Free_3h">3 ساعت</sys:String>
+    <sys:String x:Key="Str_Free_Today">امروز</sys:String>
+    <sys:String x:Key="Str_Free_7d">7 روز آینده</sys:String>
+    <sys:String x:Key="Str_Free_14d">14 روز آینده</sys:String>
+    <sys:String x:Key="Str_Free_30d">30 روز آینده</sys:String>
+    <sys:String x:Key="Str_Del_Empty">در 30 روز گذشته چیزی حذف نشده</sys:String>
+    <sys:String x:Key="Str_Del_Header">حذف‌شده در 30 روز گذشته. برای بازیابی روی یکی کلیک کنید.</sys:String>
+    <sys:String x:Key="Str_Del_DeletedOn">{0} حذف شد</sys:String>
+    <sys:String x:Key="Str_Status_Restored">{0} بازیابی شد</sys:String>
+    <sys:String x:Key="Str_Status_RestoreFailed">{0} بازیابی نشد.</sys:String>
+    <sys:String x:Key="Str_Status_BackupNotRekeyed">این پشتیبان‌ها دوباره رمزگذاری نشدند و هنوز با گذرواژه قبلی یا بدون گذرواژه باز می‌شوند. آن‌ها را حذف کنید: {0}</sys:String>
+    <sys:String x:Key="Str_Status_BackupFailed">پشتیبان‌گیری ناموفق بود: {0}</sys:String>
+    <sys:String x:Key="Str_Lock_Now">همین حالا قفل شود</sys:String>
+    <sys:String x:Key="Str_Lock_Change">تغییر یا حذف گذرواژه</sys:String>
+    <sys:String x:Key="Str_Lock_Idle">قفل هنگام بیکاری</sys:String>
+    <sys:String x:Key="Str_Lock_IdleNever">هرگز</sys:String>
+    <sys:String x:Key="Str_Lock_IdleMinutes">پس از {0} دقیقه</sys:String>
+    <sys:String x:Key="Str_Lock_WithWindows">قفل شدن همراه با قفل Windows</sys:String>
+    <sys:String x:Key="Str_Status_LockNeedsPassword">فقط Killendar دارای گذرواژه را می‌توان قفل کرد. ابتدا با دکمه قفل یک گذرواژه تنظیم کنید.</sys:String>
+    <sys:String x:Key="Str_Status_Unlocked">قفل باز شد</sys:String>
+    <sys:String x:Key="Str_Status_ImportFailed">درون‌ریزی ناموفق بود: {0}</sys:String>
+    <sys:String x:Key="Str_Status_Exported">{0} قرار ملاقات برون‌بری شد</sys:String>
+    <sys:String x:Key="Str_Status_ExportZoneUtc">. {0} قرار ملاقات تکرارشونده به وقت UTC نوشته شد، چون منطقه زمانی آن‌ها قابل برون‌بری نبود</sys:String>
+    <sys:String x:Key="Str_Status_ExportFailed">برون‌بری ناموفق بود: {0}</sys:String>
+    <sys:String x:Key="Str_Status_NothingToExport">چیزی برای برون‌بری نیست</sys:String>
+    <sys:String x:Key="Str_Status_LoadError">این Killendar باز نشد: {0}</sys:String>
+    <sys:String x:Key="Str_Status_MigrationWarning">فایل قدیمی events.json شما درون‌ریزی نشد و دست‌نخورده ماند: {0}</sys:String>
+    <sys:String x:Key="Str_Status_Migrated">{0} قرار ملاقات به Killendar شما منتقل شد</sys:String>
+
+    <!-- File dialogs. The CSV column names inside Str_Status_CsvBadHeader stay in English in
+         EVERY locale: they are Outlook's literal header words, matched by name, not labels. -->
+    <sys:String x:Key="Str_Dlg_ImportTitle">درون‌ریزی قرارهای ملاقات</sys:String>
+    <sys:String x:Key="Str_Dlg_ExportTitle">برون‌بری قرارهای ملاقات</sys:String>
+    <sys:String x:Key="Str_Dlg_ImportFilter">فایل‌های تقویم (*.ics, *.csv, *.eml)|*.ics;*.csv;*.eml|فایل‌های iCalendar (*.ics)|*.ics|فایل‌های CSV (*.csv)|*.csv|دعوت‌نامه‌های ایمیل (*.eml)|*.eml|همه فایل‌ها (*.*)|*.*</sys:String>
+    <sys:String x:Key="Str_Dlg_ExportFilter">فایل‌های iCalendar (*.ics)|*.ics|فایل‌های CSV (*.csv)|*.csv|صفحه وب (*.html)|*.html</sys:String>
+    <sys:String x:Key="Str_Status_CsvBadHeader">این یک فایل CSV با قالب Outlook نیست. خط اول باید نام ستون‌ها را داشته باشد: Subject, Start Date, Start Time, End Date, End Time, All day event, Description, Location</sys:String>
+    <sys:String x:Key="Str_Status_NoInvite">هیچ دعوت‌نامه تقویمی در این ایمیل پیدا نشد</sys:String>
+
+    <!-- Export scope flyout -->
+    <sys:String x:Key="Str_Exp_Whole">کل تقویم</sys:String>
+    <sys:String x:Key="Str_Exp_Range">بازه تاریخ</sys:String>
+    <sys:String x:Key="Str_Exp_From">از</sys:String>
+    <sys:String x:Key="Str_Exp_To">تا</sys:String>
+    <sys:String x:Key="Str_Exp_BadRange">تاریخ‌ها را بررسی کنید</sys:String>
+
+    <!-- Views -->
+    <sys:String x:Key="Str_Cal_AllDay">تمام روز</sys:String>
+    <sys:String x:Key="Str_Cal_NoTitle">(بدون عنوان)</sys:String>
+    <sys:String x:Key="Str_Cal_Today">امروز</sys:String>
+    <sys:String x:Key="Str_Cal_MoreCount">+{0} مورد دیگر</sys:String>
+    <sys:String x:Key="Str_Cal_AgendaEmpty">در این بازه چیزی برنامه‌ریزی نشده است.</sys:String>
+    <sys:String x:Key="Str_TT_NewOnDay">قرار ملاقات جدید در این روز</sys:String>
+
+    <!-- About card -->
+    <sys:String x:Key="Str_About_Version">نسخه</sys:String>
+    <sys:String x:Key="Str_About_Publisher">ناشر</sys:String>
+    <sys:String x:Key="Str_About_Thumbprint">اثر انگشت</sys:String>
+    <sys:String x:Key="Str_About_Sha">SHA-256 فایل EXE</sys:String>
+    <sys:String x:Key="Str_About_Computing">در حال محاسبه...</sys:String>
+    <sys:String x:Key="Str_About_Unsigned">(امضا نشده یا زنجیره ناموفق بود)</sys:String>
+    <sys:String x:Key="Str_About_UpdateAvailable">به‌روزرسانی در دسترس است: {0}</sys:String>
+    <sys:String x:Key="Str_About_Downloading">در حال دانلود...</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateCheck">بررسی به‌روزرسانی هنگام شروع</sys:String>
+    <sys:String x:Key="Str_About_ShowShortcutsInMenus">نمایش میان‌برها در منوها</sys:String>
+    <sys:String x:Key="Str_About_StartWithWindows">اجرا همراه با Windows</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">بستن به سینی سیستم</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">وقتی این گزینه روشن باشد، با بستن پنجره، برنامه در ناحیه اعلان‌ها در حال اجرا می‌ماند.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">باز کردن {0}</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">خروج</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} در دسترس است</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateDetail">می‌خواهید اکنون آن را دانلود و نصب کنید؟ برنامه بسته می‌شود و به‌طور خودکار دوباره باز می‌شود.</sys:String>
+    <sys:String x:Key="Str_About_UpdateNow">به‌روزرسانی</sys:String>
+    <sys:String x:Key="Str_About_NotNow">فعلاً نه</sys:String>
+    <sys:String x:Key="Str_About_AlwaysCheckOnStartup">همیشه هنگام شروع بررسی شود</sys:String>
+    <!-- Tagline is split so the GPLv3 license and the Killer Tools link stay untranslated. -->
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">تقویمی بدون حساب کاربری، بدون همگام‌سازی و بدون تله‌متری. قرارهای ملاقات شما در یک فایل روی رایانه خودتان می‌ماند و اگر بخواهید رمزگذاری هم می‌شود. نرم‌افزاری با مجوز GPLv3 از مجموعه </sys:String>
+    <sys:String x:Key="Str_About_DescB" xml:space="preserve"> است.</sys:String>
+
+    <!-- Self-update prompt -->
+    <sys:String x:Key="Str_About_UpdateHeading">{0} {1} دانلود و نصب شود؟</sys:String>
+    <sys:String x:Key="Str_About_UpdateDetail">برنامه بسته می‌شود و به‌طور خودکار دوباره باز می‌شود.</sys:String>
+    <sys:String x:Key="Str_Btn_Update">به‌روزرسانی</sys:String>
+
+    <!-- Keyboard shortcuts overlay -->
+    <sys:String x:Key="Str_Sc_Title">میان‌برهای صفحه‌کلید</sys:String>
+    <sys:String x:Key="Str_Sc_New">قرار ملاقات جدید</sys:String>
+    <sys:String x:Key="Str_Sc_Today">رفتن به امروز</sys:String>
+    <sys:String x:Key="Str_Sc_Prev">دوره قبلی</sys:String>
+    <sys:String x:Key="Str_Sc_Next">دوره بعدی</sys:String>
+    <sys:String x:Key="Str_Sc_Month">نمای ماه</sys:String>
+    <sys:String x:Key="Str_Sc_Week">نمای هفته</sys:String>
+    <sys:String x:Key="Str_Sc_Day">نمای روز</sys:String>
+    <sys:String x:Key="Str_Sc_Agenda">نمای دستور کار</sys:String>
+    <sys:String x:Key="Str_Sc_Panel">نمایش یا پنهان کردن پنل قرار ملاقات</sys:String>
+    <sys:String x:Key="Str_Sc_About">درباره</sys:String>
+    <sys:String x:Key="Str_TT_About">درباره Killendar</sys:String>
+    <sys:String x:Key="Str_Sc_Close">بستن پنل یا پوشش</sys:String>
+    <sys:String x:Key="Str_Sc_Hint">کلیدهای تکی در هر زمان که در یک فیلد تایپ نمی‌کنید کار می‌کنند.</sys:String>
+
+    <!-- Date format picker (in the language menu). The three samples are format examples,
+         so they read the same in every language. -->
+    <sys:String x:Key="Str_Lbl_DateFormat">قالب تاریخ</sys:String>
+    <sys:String x:Key="Str_Lbl_WeekStart">هفته شروع می‌شود از</sys:String>
+    <sys:String x:Key="Str_Lbl_WorkDays">روزهای کاری</sys:String>
+    <sys:String x:Key="Str_Lbl_WorkHours">ساعت‌های کاری</sys:String>
+    <sys:String x:Key="Str_Work_To">تا</sys:String>
+    <sys:String x:Key="Str_Work_StartsA11y">شروع کار</sys:String>
+    <sys:String x:Key="Str_Work_EndsA11y">پایان کار</sys:String>
+    <sys:String x:Key="Str_Work_EndOfDay">پایان روز</sys:String>
+    <sys:String x:Key="Str_Lbl_AgendaDays">دستور کار نشان می‌دهد</sys:String>
+    <sys:String x:Key="Str_Agenda_Days">{0} روز</sys:String>
+    <sys:String x:Key="Str_Lbl_DefaultReminder">یادآوری قرارهای جدید</sys:String>
+    <sys:String x:Key="Str_Date_FollowWindows">پیروی از Windows</sys:String>
+    <sys:String x:Key="Str_Date_Iso">ISO (2026-07-29)</sys:String>
+    <sys:String x:Key="Str_Date_US">آمریکا (7/29/2026)</sys:String>
+    <sys:String x:Key="Str_Date_EU">بریتانیا / اروپا (29/07/2026)</sys:String>
+
+
+    <!-- Encryption: unlock prompt, the title-bar lock button (set/change/remove),
+         and the forgotten-password escape hatch. {0} is a file name or an error. -->
+    <sys:String x:Key="Str_Pw_UnlockHead">باز کردن قفل این Killendar</sys:String>
+    <sys:String x:Key="Str_Pw_WrongPw">این گذرواژه درست نبود. دوباره تلاش کنید.</sys:String>
+    <sys:String x:Key="Str_Pw_Protected">{0} رمزگذاری شده است. برای باز کردن آن، گذرواژه‌اش را وارد کنید.</sys:String>
+    <sys:String x:Key="Str_Pw_NewKcalBtn">Killendar جدید...</sys:String>
+    <sys:String x:Key="Str_Pw_SetHead">رمزگذاری این Killendar</sys:String>
+    <sys:String x:Key="Str_Pw_SetBody">قرارهای ملاقات شما با AES-256 رمزگذاری و ذخیره می‌شوند. هر بار که Killendar شروع به کار کند، این گذرواژه از شما پرسیده می‌شود.</sys:String>
+    <sys:String x:Key="Str_Pw_ChangeHead">تغییر یا حذف گذرواژه</sys:String>
+    <sys:String x:Key="Str_Pw_ChangeBody">یک گذرواژه جدید وارد کنید، یا هر دو کادر را خالی بگذارید تا رمزگذاری برداشته شود و این Killendar به‌صورت SQLite ساده ذخیره شود.</sys:String>
+    <sys:String x:Key="Str_Pw_ConfirmLbl">تأیید</sys:String>
+    <sys:String x:Key="Str_Pw_NoRecovery">هیچ راه بازیابی‌ای وجود ندارد. اگر گذرواژه را گم کنید، قرارهای ملاقات این Killendar برای همیشه از دست می‌روند.</sys:String>
+    <sys:String x:Key="Str_Btn_Unlock">باز کردن قفل</sys:String>
+    <sys:String x:Key="Str_Btn_Encrypt">رمزگذاری</sys:String>
+    <sys:String x:Key="Str_Btn_Apply">اعمال</sys:String>
+    <sys:String x:Key="Str_Btn_StartNew">شروع جدید</sys:String>
+    <sys:String x:Key="Str_Dlg_FreshHead">یک Killendar جدید شروع شود؟</sys:String>
+    <sys:String x:Key="Str_Dlg_FreshBody">نام Killendar قفل‌شده تغییر می‌کند و روی دیسک می‌ماند، اما بدون گذرواژه‌اش قرارهای ملاقات داخل آن خوانده نمی‌شوند. یک Killendar خالی جدید به جای آن باز می‌شود.</sys:String>
+    <sys:String x:Key="Str_Tip_LockOn">رمزگذاری شده - برای تغییر یا حذف گذرواژه کلیک کنید</sys:String>
+    <sys:String x:Key="Str_Tip_LockOff">رمزگذاری نشده - برای تنظیم گذرواژه کلیک کنید</sys:String>
+    <sys:String x:Key="Str_Status_Encrypted">این Killendar اکنون رمزگذاری شده است</sys:String>
+    <sys:String x:Key="Str_Status_PwChanged">گذرواژه تغییر کرد</sys:String>
+    <sys:String x:Key="Str_Status_PwRemoved">گذرواژه حذف شد - این Killendar دیگر رمزگذاری شده نیست</sys:String>
+    <sys:String x:Key="Str_Status_PwMismatch">دو گذرواژه با هم مطابقت ندارند</sys:String>
+    <sys:String x:Key="Str_Status_PwFailed">گذرواژه تغییر نکرد: {0}</sys:String>
+    <sys:String x:Key="Str_Status_PwBackupKept">گذرواژه تغییر کرد، اما نسخه قبلی حذف نشد: {0}</sys:String>
+    <sys:String x:Key="Str_Status_PwPlainBackupKept">این Killendar اکنون رمزگذاری شده است، اما نسخه قبلی رمزگذاری‌نشده حذف نشد. خودتان آن را حذف کنید: {0}</sys:String>
+    <sys:String x:Key="Str_Status_FreshKcal">Killendar جدید شروع شد؛ نسخه قفل‌شده با نام {0} نگه داشته شد</sys:String>
+
+    <!-- Exporting an encrypted Killendar to .ics writes plain text, which quietly undoes the
+         encryption for whatever leaves the app. Warned once, then suppressible. -->
+    <sys:String x:Key="Str_Exp_WarnHead">از یک Killendar رمزگذاری‌شده برون‌بری شود؟</sys:String>
+    <sys:String x:Key="Str_Exp_WarnBody">فایل .ics متن ساده است. هر چیزی که برون‌بری کنید برای هر کسی که آن را باز کند خواندنی است و گذرواژه این Killendar دیگر از آن محافظت نمی‌کند.</sys:String>
+    <sys:String x:Key="Str_Exp_WarnCheck">دوباره یادآوری نکن</sys:String>
+
+
+    <!-- Manage Killendars: the .kcal file list, its context menu and the rail
+         button. {0} is a file name or an error; Str_Kc_Renamed takes {0} old, {1} new. -->
+    <sys:String x:Key="Str_Kc_Title">Killendarها</sys:String>
+    <sys:String x:Key="Str_Kc_Hint">همه فایل‌های .kcal در پوشه داده‌های شما. برای باز کردن یکی، روی آن دوبار کلیک کنید؛ برای تغییر نام یا حذف، کلیک راست کنید.</sys:String>
+    <sys:String x:Key="Str_Kc_FlagEncrypted">رمزگذاری‌شده</sys:String>
+    <sys:String x:Key="Str_Kc_FlagActive">باز</sys:String>
+    <sys:String x:Key="Str_Kc_SelectFirst">ابتدا یک Killendar را انتخاب کنید.</sys:String>
+    <sys:String x:Key="Str_Kc_BadName">این نام نویسه‌هایی دارد که در نام فایل مجاز نیستند.</sys:String>
+    <sys:String x:Key="Str_Kc_Exists">{0} از قبل وجود دارد.</sys:String>
+    <sys:String x:Key="Str_Kc_Renamed">نام {0} به {1} تغییر کرد</sys:String>
+    <sys:String x:Key="Str_Kc_RenameFailed">تغییر نام ناموفق بود: {0}</sys:String>
+    <sys:String x:Key="Str_Kc_CreateFailed">Killendar ایجاد نشد: {0}</sys:String>
+    <sys:String x:Key="Str_Kc_DeleteHead">{0} حذف شود؟</sys:String>
+    <sys:String x:Key="Str_Kc_DeleteBody">فایل و همه قرارهای ملاقات داخل آن از روی دیسک حذف می‌شوند. این کار قابل بازگشت نیست.</sys:String>
+    <sys:String x:Key="Str_Kc_Deleted">{0} حذف شد</sys:String>
+    <sys:String x:Key="Str_Kc_DeleteFailed">حذف ناموفق بود: {0}</sys:String>
+    <sys:String x:Key="Str_Kc_LoadTitle">بارگذاری یک Killendar</sys:String>
+    <sys:String x:Key="Str_Kc_Filter">فایل‌های Killendar (*.kcal)|*.kcal|همه فایل‌ها (*.*)|*.*</sys:String>
+    <sys:String x:Key="Str_Kc_Loaded">یک نسخه با نام {0} بارگذاری شد</sys:String>
+    <sys:String x:Key="Str_Ctx_RestoreBackup">بازیابی یک پشتیبان</sys:String>
+    <sys:String x:Key="Str_Kc_NoBackups">هنوز پشتیبانی وجود ندارد</sys:String>
+    <sys:String x:Key="Str_Kc_LastBackup">آخرین پشتیبان: {0}</sys:String>
+    <sys:String x:Key="Str_Kc_Restored">پشتیبان با نام {0} بازیابی شد</sys:String>
+    <sys:String x:Key="Str_Kc_LoadFailed">بارگذاری ناموفق بود: {0}</sys:String>
+    <sys:String x:Key="Str_Kc_Copied">{0} در کلیپ‌بورد است - آن را در هر جایی که فایل می‌پذیرد جای‌گذاری کنید</sys:String>
+    <sys:String x:Key="Str_Kc_CopyFailed">کپی ناموفق بود: {0}</sys:String>
+    <sys:String x:Key="Str_Ctx_AddAppointment">افزودن قرار ملاقات</sys:String>
+    <sys:String x:Key="Str_Ctx_EditSeries">ویرایش مجموعه تکرارها</sys:String>
+    <sys:String x:Key="Str_Ctx_Duplicate">تکثیر</sys:String>
+    <sys:String x:Key="Str_Ctx_OpenAppointment">باز کردن قرار ملاقات</sys:String>
+    <sys:String x:Key="Str_Ctx_Shrink">کوچک کردن</sys:String>
+    <sys:String x:Key="Str_Ctx_Expand">بزرگ کردن</sys:String>
+    <sys:String x:Key="Str_MonthMode_Calendar">ماه تقویمی</sys:String>
+    <sys:String x:Key="Str_MonthMode_Rolling">هفته‌های غلتان</sys:String>
+    <sys:String x:Key="Str_KS_MonthMode">تغییر نمای ماه بین ماه تقویمی و هفته‌های غلتان</sys:String>
+    <sys:String x:Key="Str_TT_MonthMode">حالت نمای ماه (R)</sys:String>
+    <sys:String x:Key="Str_Ctx_Open">باز کردن</sys:String>
+    <sys:String x:Key="Str_Ctx_Rename">تغییر نام</sys:String>
+    <sys:String x:Key="Str_Ctx_Delete">حذف</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyFile">کپی فایل</sys:String>
+    <sys:String x:Key="Str_Ctx_Reveal">نمایش در Explorer</sys:String>
+    <sys:String x:Key="Str_TT_CopyFile">فایل را در کلیپ‌بورد قرار دهید تا در Explorer یا یک ایمیل جای‌گذاری شود</sys:String>
+    <sys:String x:Key="Str_TT_NewKcal">Killendar جدید</sys:String>
+    <sys:String x:Key="Str_TT_DeleteKcal">حذف Killendar انتخاب‌شده</sys:String>
+    <sys:String x:Key="Str_TT_LoadKcal">بارگذاری یک Killendar از فایل</sys:String>
+    <sys:String x:Key="Str_TT_Explorer">باز کردن پوشه داده‌ها</sys:String>
+    <sys:String x:Key="Str_TT_Killendars">Killendarها</sys:String>
+    <sys:String x:Key="Str_Btn_Open">باز کردن</sys:String>
+    <sys:String x:Key="Str_Btn_Select">انتخاب پوشه</sys:String>
+    <sys:String x:Key="Str_Status_Opened">{0} باز شد</sys:String>
+
+
+    <!-- Double-clicked .kcal: the confirm before a copy is added and opened.
+         {0} is the file name. -->
+    <sys:String x:Key="Str_Kc_AddHead">{0} در Killendar باز شود؟</sys:String>
+    <sys:String x:Key="Str_Kc_AddBody">یک نسخه به پوشه داده‌های شما افزوده و باز می‌شود. فایلی که دوبار روی آن کلیک کردید دست‌نخورده در جای خود می‌ماند - در یک Killendar پیوسته نوشته می‌شود و این کار را نباید روی فایلی در اشتراک شبکه یا پوشه بارگیری‌ها انجام داد.</sys:String>
+    <sys:String x:Key="Str_Btn_Add">افزودن</sys:String>
+
+
+    <!-- Text-input context menu (replaces WPF's built-in Cut/Copy/Paste, which
+         ignores app-level menu styling). -->
+    <sys:String x:Key="Str_Ctx_Cut">برش</sys:String>
+    <sys:String x:Key="Str_Ctx_Copy">کپی</sys:String>
+    <sys:String x:Key="Str_Ctx_Paste">چسباندن</sys:String>
+    <sys:String x:Key="Str_Ctx_SelectAll">انتخاب همه</sys:String>
+
+
+    <!-- Themed file dialog (FileDialog.xaml), replacing the Win32 open/save boxes.
+         Str_Sum_Counts takes {0} folders, {1} files. -->
+    <sys:String x:Key="Str_Btn_Replace">جایگزینی</sys:String>
+    <sys:String x:Key="Str_Dlg_FileName">نام فایل:</sys:String>
+    <sys:String x:Key="Str_Dlg_FileType">نوع فایل:</sys:String>
+    <sys:String x:Key="Str_Dlg_Places">مکان‌ها</sys:String>
+    <sys:String x:Key="Str_Dlg_AllFiles">همه فایل‌ها</sys:String>
+    <sys:String x:Key="Str_Dlg_NoMatchingFiles">هیچ مورد منطبق با نوع فایل فعلی اینجا نیست.</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSuchFolder">این پوشه وجود ندارد.</sys:String>
+    <sys:String x:Key="Str_Dlg_Preview">پیش‌نمایش</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSuchFile">این فایل وجود ندارد.</sys:String>
+    <sys:String x:Key="Str_Dlg_OverwriteMsg">{0} جایگزین شود؟</sys:String>
+    <sys:String x:Key="Str_Sum_Counts">{0} پوشه، {1} فایل</sys:String>
+    <sys:String x:Key="Str_QA_Home">خانه</sys:String>
+    <sys:String x:Key="Str_QA_Desktop">میز کار</sys:String>
+    <sys:String x:Key="Str_QA_Documents">اسناد</sys:String>
+    <sys:String x:Key="Str_QA_Downloads">بارگیری‌ها</sys:String>
+    <sys:String x:Key="Str_QA_Pictures">تصاویر</sys:String>
+    <sys:String x:Key="Str_Col_Name">نام</sys:String>
+    <sys:String x:Key="Str_Col_Size">اندازه</sys:String>
+    <sys:String x:Key="Str_Col_Modified">تاریخ تغییر</sys:String>
+    <sys:String x:Key="Str_TT_Up">یک پوشه بالاتر</sys:String>
+    <sys:String x:Key="Str_Card_Quick">اقدام‌های سریع</sys:String>
+    <sys:String x:Key="Str_Card_ShownPassword">گذرواژه</sys:String>
+    <sys:String x:Key="Str_Card_ShownWithWindows">همراه با Windows</sys:String>
+    <sys:String x:Key="Str_Card_ShownBackups">پشتیبان‌ها</sys:String>
+    <sys:String x:Key="Str_Card_ShownPrimary">اصلی</sys:String>
+    <sys:String x:Key="Str_Card_ShownOneLine">یک‌خطی</sys:String>
+    <sys:String x:Key="Str_Card_ShownFromTemplate">از قالب</sys:String>
+    <sys:String x:Key="Str_Card_ShownExplorer">Explorer</sys:String>
+    <sys:String x:Key="Str_Card_ShownWhenIdle">هنگام بیکاری</sys:String>
+    <sys:String x:Key="Str_Card_Edit">سفارشی‌سازی این کارت</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">بازنشانی به پیش‌فرض</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">بازنشانی</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">پنهان</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">برای پنهان کردن، یک کاشی را به اینجا بکشید</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">همیشه نمایان</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}، جایگاه {1} از {2}</sys:String>
+    <sys:String x:Key="Str_TT_NewFolder">پوشه جدید (Ctrl+Shift+N)</sys:String>
+    <sys:String x:Key="Str_FD_NewFolder">پوشه جدید</sys:String>
+    <sys:String x:Key="Str_FD_FolderEmpty">یک نام برای پوشه تایپ کنید.</sys:String>
+    <sys:String x:Key="Str_FD_FolderInvalid">نام پوشه نمی‌تواند شامل هیچ‌یک از این نویسه‌ها باشد: \ / : * ? " &lt; &gt; |</sys:String>
+    <sys:String x:Key="Str_FD_FolderReserved">Windows این نام را رزرو کرده است. نام دیگری انتخاب کنید.</sys:String>
+    <sys:String x:Key="Str_FD_FolderTrailing">نام پوشه نمی‌تواند به نقطه یا فاصله ختم شود.</sys:String>
+    <sys:String x:Key="Str_FD_FolderTooLong">این نام بسیار طولانی است. حداکثر 255 نویسه استفاده کنید.</sys:String>
+    <sys:String x:Key="Str_FD_FolderExists">از قبل یک پوشه یا فایل با این نام اینجا وجود دارد.</sys:String>
+    <sys:String x:Key="Str_FD_FolderFailed">پوشه ایجاد نشد:</sys:String>
+    <sys:String x:Key="Str_Key_Alt">Alt</sys:String>
+    <sys:String x:Key="Str_Key_Shift">Shift</sys:String>
+    <sys:String x:Key="Str_TT_ViewList">نمای فهرست</sys:String>
+    <sys:String x:Key="Str_TT_ViewIcons">نمای نمادها</sys:String>
+    <sys:String x:Key="Str_TT_ViewDetails">نمای جزئیات</sys:String>
+    <sys:String x:Key="Str_TT_ShowHidden">نمایش موارد پنهان و سیستمی</sys:String>
+    <sys:String x:Key="Str_TT_RecentLocations">مکان‌های اخیر</sys:String>
+    <sys:String x:Key="Str_Menu_PinPlace">سنجاق کردن به مکان‌ها</sys:String>
+    <sys:String x:Key="Str_Menu_UnpinPlace">حذف از مکان‌ها</sys:String>
+    <sys:String x:Key="Str_Btn_Edit">ویرایش</sys:String>
+    <sys:String x:Key="Str_Side_NoAppointments">هیچ قرار ملاقاتی در این روز نیست</sys:String>
+
+    <!-- Portable install (family install system) -->
+    <sys:String x:Key="Str_Portable">قابل حمل</sys:String>
+    <sys:String x:Key="Str_Btn_Install">نصب Killendar</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallMsg">Killendar روی این رایانه نصب شود؟</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallBullets" xml:space="preserve">Killendar در پوشه برنامه‌های شما کپی می‌شود و یک مدخل در منوی Start افزوده می‌شود.&#x0a;Killendarهای شما دست‌نخورده می‌مانند و این نسخه از فایل exe سر جای خود باقی می‌ماند.&#x0a;Killendar از محل نصب‌شده دوباره اجرا می‌شود.</sys:String>
+    <sys:String x:Key="Str_Btn_DoInstall">نصب</sys:String>
+    <sys:String x:Key="Str_Chk_Desktop">افزودن میان‌بر روی دسکتاپ</sys:String>
+    <sys:String x:Key="Str_Chk_AllUsers">نصب برای همه کاربران این رایانه (نیاز به مدیر دارد)</sys:String>
+    <sys:String x:Key="Str_Install_AlreadyAllUsers">Killendar از قبل برای همه کاربران این رایانه نصب شده است، پس این کار همان نسخه را به‌روزرسانی می‌کند. Windows اجازه می‌خواهد.</sys:String>
+    <sys:String x:Key="Str_Status_InstallFailed">نصب کامل نشد - Killendar همچنان به‌صورت قابل حمل در حال اجراست.</sys:String>
+    <sys:String x:Key="Str_Status_RelaunchDeferred">نصب تمام شد. Killendar باز ماند تا کارهای تغییرکرده در زمان نصب حفظ شوند.</sys:String>
+    <sys:String x:Key="Str_Btn_Yes">بله</sys:String>
+    <sys:String x:Key="Str_Btn_No">خیر</sys:String>
+    <sys:String x:Key="Str_Btn_OK">تأیید</sys:String>
+    <sys:String x:Key="Str_Install_ConflictTitle">تداخل در نصب Killendar</sys:String>
+    <sys:String x:Key="Str_Install_ConflictRemovePerUser" xml:space="preserve">Killendar دو بار نصب شده است. نسخه کاربری دیگر اکنون حذف شود؟&#x0a;&#x0a;تقویم‌ها و تنظیمات شما حذف نمی‌شوند.</sys:String>
+    <sys:String x:Key="Str_Install_ConflictRemoveAllUsers" xml:space="preserve">Killendar دو بار نصب شده است. نسخه همه‌کاربران دیگر اکنون حذف شود؟&#x0a;&#x0a;تقویم‌ها و تنظیمات شما حذف نمی‌شوند.</sys:String>
+    <sys:String x:Key="Str_Install_ConflictBusyPerUser" xml:space="preserve">نسخه کاربری دیگر در حال استفاده است و حذف نشد.&#x0a;&#x0a;Killendar را در هر جایی که اجرا شده است ببندید و دوباره Killendar را اجرا کنید.</sys:String>
+    <sys:String x:Key="Str_Install_ConflictBusyAllUsers" xml:space="preserve">نسخه همه‌کاربران دیگر در حال استفاده است و حذف نشد.&#x0a;&#x0a;Killendar را در هر جایی که اجرا شده است ببندید و دوباره Killendar را اجرا کنید.</sys:String>
+    <sys:String x:Key="Str_Install_Downgrade" xml:space="preserve">می‌خواهید نسخه قدیمی‌تر ({0}) را روی نسخه نصب‌شده فعلی ({1}) نصب کنید.&#x0a;&#x0a;با این حال نسخه را کاهش می‌دهید؟</sys:String>
+    <sys:String x:Key="Str_Install_Unsigned" xml:space="preserve">نصب رد شد: فایل EXE در حال اجرا امضای معتبر Authenticode ندارد.&#x0a;&#x0a;فقط نسخه‌های امضاشده Killendar را می‌توان نصب کرد.</sys:String>
+    <sys:String x:Key="Str_Install_WriteFailed" xml:space="preserve">نوشتن نسخه نصب‌شده در این مسیر ممکن نشد:&#x0a;{0}&#x0a;&#x0a;{1}&#x0a;&#x0a;هر پنجره باز Killendar را ببندید و دوباره نصب‌کننده را اجرا کنید.</sys:String>
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">نصب ناموفق بود:&#x0a;{0}</sys:String>
+    <sys:String x:Key="Str_Uninstall_Title">Killendar حذف نصب شود؟</sys:String>
+    <sys:String x:Key="Str_Uninstall_Body" xml:space="preserve">قرارهای شما نگه داشته می‌شوند.&#x0a;&#x0a;حذف پس از بسته شدن Killendar کامل می‌شود. وضعیت و فایل‌های کمکی باقی‌مانده:&#x0a;{0}</sys:String>
+    <sys:String x:Key="Str_Btn_Uninstall">حذف نصب</sys:String>
+    <sys:String x:Key="Str_Uninstall_ElevationFailed" xml:space="preserve">حذف نصب نتوانست دسترسی مدیر را درخواست کند:&#x0a;{0}</sys:String>
+    <sys:String x:Key="Str_Uninstall_CouldNotStart" xml:space="preserve">حذف نصب شروع نشد. نتیجه: {0}&#x0a;&#x0a;فایل‌های باقی‌مانده و وضعیت، در صورت ایجاد:&#x0a;{1}</sys:String>
+    <sys:String x:Key="Str_Settings_NotSaved">فایل تنظیمات ذخیره نشد.</sys:String>
+    <sys:String x:Key="Str_Settings_RenameUndone">فایل تنظیمات ذخیره نشد، پس تغییر نام واگرد شد.</sys:String>
+    <sys:String x:Key="Str_Settings_DeleteNotSaved">Killendar حذف شد، اما فایل تنظیمات ذخیره نشد، پس ممکن است اجرای بعدی یک Killendar خالی با همان نام باز کند.</sys:String>
+
+    <!-- Shortcuts overlay (F1). One binding table in Shell/ShortcutsOverlay.cs feeds both the
+         list and the keyboard map, so each of these is used in exactly one place. -->
+    <sys:String x:Key="Str_KS_Title">میان‌برهای صفحه‌کلید</sys:String>
+    <sys:String x:Key="Str_KS_ViewList">فهرست</sys:String>
+    <sys:String x:Key="Str_KS_ViewMap">صفحه‌کلید</sys:String>
+    <sys:String x:Key="Str_KS_Hint">هنگام تایپ کردن، کلیدهای تکی غیرفعال می‌شوند</sys:String>
+    <sys:String x:Key="Str_TT_Shortcuts">میان‌برهای صفحه‌کلید (F1)</sys:String>
+    <sys:String x:Key="Str_KS_GrpViews">نماها</sys:String>
+    <sys:String x:Key="Str_KS_GrpNav">پیمایش</sys:String>
+    <sys:String x:Key="Str_KS_GrpAppt">قرارها</sys:String>
+    <sys:String x:Key="Str_KS_GrpFile">فایل</sys:String>
+    <sys:String x:Key="Str_KS_GrpHelp">راهنما</sys:String>
+    <sys:String x:Key="Str_KS_Month">نمای ماه</sys:String>
+    <sys:String x:Key="Str_KS_Week">نمای هفته</sys:String>
+    <sys:String x:Key="Str_KS_Day">نمای روز</sys:String>
+    <sys:String x:Key="Str_KS_Agenda">نمای دستور کار</sys:String>
+    <sys:String x:Key="Str_KS_Year">نمای سال</sys:String>
+    <sys:String x:Key="Str_KS_QuickAdd">قرار جدید از روی یک جمله</sys:String>
+    <sys:String x:Key="Str_KS_History">رفتن به عقب یا جلو در نماهایی که دیده‌اید</sys:String>
+    <sys:String x:Key="Str_KS_FreeTime">یافتن زمان آزاد</sys:String>
+    <sys:String x:Key="Str_KS_Prev">ماه، هفته یا روز قبل</sys:String>
+    <sys:String x:Key="Str_KS_Next">ماه، هفته یا روز بعد</sys:String>
+    <sys:String x:Key="Str_KS_Today">رفتن به امروز</sys:String>
+    <sys:String x:Key="Str_KS_New">قرار جدید در اینجا</sys:String>
+    <sys:String x:Key="Str_KS_Panel">پنل قرار</sys:String>
+    <sys:String x:Key="Str_Sidebar">نوار کناری</sys:String>
+    <sys:String x:Key="Str_Sidebar_Left">راست</sys:String>
+    <sys:String x:Key="Str_Sidebar_Right">چپ</sys:String>
+    <sys:String x:Key="Str_KS_SidebarSide">جابه‌جایی نوار کناری به راست / چپ</sys:String>
+    <sys:String x:Key="Str_KS_AltMove">جابه‌جایی پنجره</sys:String>
+    <sys:String x:Key="Str_KS_AltResize">تغییر اندازه پنجره از نزدیک‌ترین لبه یا گوشه</sys:String>
+    <sys:String x:Key="Str_KS_SaveAppt">ذخیره قراری که در حال ویرایش است</sys:String>
+    <sys:String x:Key="Str_KS_DeleteAppt">حذف قراری که در حال ویرایش است</sys:String>
+    <sys:String x:Key="Str_KS_AllDay">روشن یا خاموش کردن تمام روز هنگام ویرایش</sys:String>
+    <sys:String x:Key="Str_KS_Repeats">باز کردن گزینه‌های تکرار هنگام ویرایش</sys:String>
+    <sys:String x:Key="Str_KS_ShrinkAppt">کوچک یا بزرگ کردن قرار ماهانه انتخاب‌شده</sys:String>
+    <sys:String x:Key="Str_KS_Import">درون‌ریزی فایل تقویم</sys:String>
+    <sys:String x:Key="Str_KS_Export">برون‌بری تقویم</sys:String>
+    <sys:String x:Key="Str_KS_Reload">بارگیری دوباره Killendar باز</sys:String>
+    <sys:String x:Key="Str_KS_ThisList">این فهرست میان‌برها</sys:String>
+    <sys:String x:Key="Str_KS_About">کارت درباره</sys:String>
+    <sys:String x:Key="Str_KS_Close">بستن پنل یا یک کارت</sys:String>
+    <sys:String x:Key="Str_Status_Reloaded">Killendar باز از روی دیسک دوباره بارگیری شد.</sys:String>
+    <sys:String x:Key="Str_TT_DataFolder">تغییر پوشه Killendar</sys:String>
+    <sys:String x:Key="Str_TT_PortableFolder">استفاده از پوشه کنار Killendar.exe</sys:String>
+    <sys:String x:Key="Str_TT_StorageOptions">گزینه‌های پوشه Killendar</sys:String>
+    <sys:String x:Key="Str_Menu_OpenDataFolder">باز کردن پوشه فعلی Killendar</sys:String>
+    <sys:String x:Key="Str_Menu_ChooseDataFolder">انتخاب پوشه‌ای دیگر...</sys:String>
+    <sys:String x:Key="Str_Menu_PortableDataFolder">استفاده از پوشه کنار Killendar.exe</sys:String>
+    <sys:String x:Key="Str_Kc_ShownOpenFolder">باز کردن پوشه</sys:String>
+    <sys:String x:Key="Str_Kc_ShownChooseFolder">انتخاب پوشه</sys:String>
+    <sys:String x:Key="Str_Kc_ShownPortableFolder">پوشه قابل حمل</sys:String>
+    <sys:String x:Key="Str_Kc_DataFolderTitle">انتخاب پوشه Killendar</sys:String>
+    <sys:String x:Key="Str_Kc_DataFolderChanged">پوشه Killendar: {0}</sys:String>
+    <sys:String x:Key="Str_Kc_DataFolderFailed">استفاده از آن پوشه ممکن نشد: {0}</sys:String>
+
+    <!-- Categories -->
+    <sys:String x:Key="Str_Fld_Categories">دسته‌ها</sys:String>
+    <sys:String x:Key="Str_Fld_Reminder">یادآور</sys:String>
+    <sys:String x:Key="Str_Rem_None">بدون یادآور</sys:String>
+    <sys:String x:Key="Str_Rem_AtStart">در زمان شروع</sys:String>
+    <sys:String x:Key="Str_Rem_Minutes">{0} دقیقه قبل</sys:String>
+    <sys:String x:Key="Str_Rem_Hour">1 ساعت قبل</sys:String>
+    <sys:String x:Key="Str_Rem_Hours">{0} ساعت قبل</sys:String>
+    <sys:String x:Key="Str_Rem_Day">1 روز قبل</sys:String>
+    <sys:String x:Key="Str_Rem_Days">{0} روز قبل</sys:String>
+    <sys:String x:Key="Str_Rem_DayBeforeAt">روز قبل ساعت {0}</sys:String>
+    <sys:String x:Key="Str_Rem_Head">یادآورها</sys:String>
+    <sys:String x:Key="Str_Rem_Snooze">یادآوری مجدد</sys:String>
+    <sys:String x:Key="Str_Rem_SnoozeFor">برای {0} دقیقه</sys:String>
+    <sys:String x:Key="Str_Rem_SnoozeHour">برای 1 ساعت</sys:String>
+    <sys:String x:Key="Str_Rem_Dismiss">بستن</sys:String>
+    <sys:String x:Key="Str_Rem_DismissAll">بستن همه</sys:String>
+    <sys:String x:Key="Str_Rem_Open">باز کردن Killendar</sys:String>
+    <sys:String x:Key="Str_Rem_Locked">{0} یادآور موعدش رسیده است. برای دیدن آن‌ها قفل Killendar را باز کنید.</sys:String>
+    <sys:String x:Key="Str_Rem_DueCount">{0} یادآور موعدش رسیده است. برای دیدن آن‌ها Killendar را باز کنید.</sys:String>
+    <sys:String x:Key="Str_Rem_More">و {0} مورد دیگر</sys:String>
+    <sys:String x:Key="Str_TT_Duplicate">تکثیر (Ctrl+D)</sys:String>
+    <sys:String x:Key="Str_Status_Duplicated">این یک نسخه است. آنچه لازم است تغییر دهید و ذخیره کنید.</sys:String>
+    <sys:String x:Key="Str_TT_Templates">قالب‌ها</sys:String>
+    <sys:String x:Key="Str_Tpl_Save">ذخیره به‌عنوان قالب</sys:String>
+    <sys:String x:Key="Str_Tpl_None">هنوز قالبی وجود ندارد</sys:String>
+    <sys:String x:Key="Str_Tpl_Delete">حذف قالب</sys:String>
+    <sys:String x:Key="Str_Tpl_NewFrom">جدید از روی قالب</sys:String>
+    <sys:String x:Key="Str_Status_TplSaved">قالب {0} ذخیره شد</sys:String>
+    <sys:String x:Key="Str_Status_TplDeleted">قالب {0} حذف شد</sys:String>
+    <sys:String x:Key="Str_Status_TplUndo">واگرد</sys:String>
+    <sys:String x:Key="Str_Tpl_NeedsTitle">برای نام‌گذاری قالب، به قرار یک عنوان بدهید.</sys:String>
+    <sys:String x:Key="Str_Status_Overlaps">با {0} هم‌پوشانی دارد.</sys:String>
+    <sys:String x:Key="Str_Status_OverlapsMore">با {0} و {1} مورد دیگر هم‌پوشانی دارد.</sys:String>
+    <sys:String x:Key="Str_KS_Duplicate">تکثیر قراری که در حال ویرایش است</sys:String>
+    <sys:String x:Key="Str_KS_Nudge">جابه‌جایی قراری که در حال ویرایش است به اندازه 15 دقیقه یا یک روز</sys:String>
+    <sys:String x:Key="Str_Fld_Meeting">جلسه</sys:String>
+    <sys:String x:Key="Str_Meet_Organizer">برگزارکننده: {0}</sys:String>
+    <sys:String x:Key="Str_Meet_Accepted">پذیرفته</sys:String>
+    <sys:String x:Key="Str_Meet_Declined">رد کرده</sys:String>
+    <sys:String x:Key="Str_Meet_Tentative">شاید</sys:String>
+    <sys:String x:Key="Str_Meet_NoReply">هنوز پاسخی نداده</sys:String>
+    <sys:String x:Key="Str_Meet_Delegated">واگذار کرده</sys:String>
+    <sys:String x:Key="Str_Meet_Join">پیوستن به جلسه</sys:String>
+    <sys:String x:Key="Str_Meet_JoinOpens">{0} را در مرورگر شما باز می‌کند</sys:String>
+    <sys:String x:Key="Str_Meet_Private">برگزارکننده آن را خصوصی علامت‌گذاری کرده است</sys:String>
+    <sys:String x:Key="Str_Chk_ShowAsFree">نمایش به‌عنوان آزاد</sys:String>
+    <sys:String x:Key="Str_Html_Legend">دسته‌ها</sys:String>
+    <sys:String x:Key="Str_Rep_OnDay">در روز {0}</sys:String>
+    <sys:String x:Key="Str_Rep_OnNth1">در {0} اول</sys:String>
+    <sys:String x:Key="Str_Rep_OnNth2">در {0} دوم</sys:String>
+    <sys:String x:Key="Str_Rep_OnNth3">در {0} سوم</sys:String>
+    <sys:String x:Key="Str_Rep_OnNth4">در {0} چهارم</sys:String>
+    <sys:String x:Key="Str_Rep_OnLast">در {0} آخر</sys:String>
+    <sys:String x:Key="Str_Rep_AlsoOn">همچنین در</sys:String>
+    <sys:String x:Key="Str_Rep_AddDate">افزودن این تاریخ</sys:String>
+    <sys:String x:Key="Str_Rep_RemoveDate">حذف {0}</sys:String>
+    <sys:String x:Key="Str_Rep_OnDayOff">در روز تعطیل</sys:String>
+    <sys:String x:Key="Str_Rep_ShiftKeep">حفظ تاریخ</sys:String>
+    <sys:String x:Key="Str_Rep_ShiftNext">روز کاری بعد</sys:String>
+    <sys:String x:Key="Str_Rep_ShiftBefore">روز کاری قبل</sys:String>
+    <sys:String x:Key="Str_Rep_EveryWorkday">هر روز کاری</sys:String>
+    <sys:String x:Key="Str_Lbl_Holidays">تعطیلات از</sys:String>
+    <sys:String x:Key="Str_Hol_Hint">قرارهای تمام‌روز آن تعطیلات هستند: سایه‌دار نمایش داده می‌شوند و تکرارها می‌توانند از آن‌ها کنار بروند.</sys:String>
+    <sys:String x:Key="Str_Hol_Locked">قفل است. برای استفاده از تعطیلات آن، قفلش را باز کنید.</sys:String>
+    <sys:String x:Key="Str_Hol_Holiday">تعطیلی</sys:String>
+    <sys:String x:Key="Str_Hol_DayTip">{0} تعطیل است</sys:String>
+    <sys:String x:Key="Str_Html_WeekOf">هفته {0}</sys:String>
+    <sys:String x:Key="Str_Exp_PageHead">صفحه وب و چاپ</sys:String>
+    <sys:String x:Key="Str_Exp_IncLocations">شامل مکان‌ها</sys:String>
+    <sys:String x:Key="Str_Exp_IncDescriptions">شامل توضیحات</sys:String>
+    <sys:String x:Key="Str_Exp_IncAttendees">شامل شرکت‌کنندگان</sys:String>
+    <sys:String x:Key="Str_Hint_NoCategories">هنوز دسته‌ای وجود ندارد. از نوار کناری چند دسته اضافه کنید.</sys:String>
+    <sys:String x:Key="Str_TT_Categories">دسته‌ها</sys:String>
+    <!-- Density.cs appends the current lines-per-hour in brackets, so this reads
+         "Grid density - click or scroll  (2)". {0} in the status line is that same number. -->
+    <sys:String x:Key="Str_TT_Density">تراکم جدول - کلیک یا پیمایش کنید</sys:String>
+    <sys:String x:Key="Str_TT_DensityPanel">برای جزئیات پنل روز راست‌کلیک کنید</sys:String>
+    <sys:String x:Key="Str_Density_PanelHead">جزئیات پنل روز</sys:String>
+    <sys:String x:Key="Str_Density_Panel0">یک خط برای هر قرار</sys:String>
+    <sys:String x:Key="Str_Density_Panel1">عنوان‌های کامل</sys:String>
+    <sys:String x:Key="Str_Density_Panel2">عنوان‌ها و مکان‌ها</sys:String>
+    <sys:String x:Key="Str_Density_Panel3">همه چیز</sys:String>
+    <sys:String x:Key="Str_St_Density">تراکم جدول: {0} خط در هر ساعت</sys:String>
+    <sys:String x:Key="Str_St_AppSize">اندازه برنامه {0}%</sys:String>
+    <sys:String x:Key="Str_TT_WorkWeek">هفته کاری 5 روزه</sys:String>
+    <sys:String x:Key="Str_Btn_WorkWeek">5 روزه</sys:String>
+    <sys:String x:Key="Str_St_WorkWeekOn">نمای هفته، هفته کاری را نشان می‌دهد (دوشنبه - جمعه)</sys:String>
+    <sys:String x:Key="Str_St_WorkWeekOff">نمای هفته، هفته کامل را نشان می‌دهد</sys:String>
+    <sys:String x:Key="Str_Cat_Title">دسته‌ها</sys:String>
+    <sys:String x:Key="Str_Cat_MakePrimary">اصلی کردن</sys:String>
+    <sys:String x:Key="Str_Cat_Hint">رنگ‌های این Killendar. یک قرار می‌تواند بیش از یک دسته داشته باشد؛ دسته اول رنگ آن را تعیین می‌کند.</sys:String>
+    <sys:String x:Key="Str_Cat_NeedName">به دسته یک نام بدهید.</sys:String>
+    <sys:String x:Key="Str_Cat_Exists">دسته‌ای با این نام از قبل وجود دارد.</sys:String>
+    <sys:String x:Key="Str_Cat_DeleteHead">{0} حذف شود؟</sys:String>
+    <sys:String x:Key="Str_Cat_DeleteBody">از همه قرارهایی که این دسته را دارند برداشته می‌شود. خود قرارها دست‌نخورده می‌مانند.</sys:String>
+    <sys:String x:Key="Str_Btn_CatAdd">افزودن</sys:String>
+    <sys:String x:Key="Str_Btn_Done">انجام شد</sys:String>
+    <sys:String x:Key="Str_TT_CatPickColor">یک رنگ برای دسته جدید انتخاب کنید</sys:String>
+    <sys:String x:Key="Str_TT_CatRecolor">تغییر رنگ</sys:String>
+    <sys:String x:Key="Str_TT_CatRename">تغییر نام</sys:String>
+    <sys:String x:Key="Str_TT_CatDelete">حذف</sys:String>
+
+    <!-- Color picker -->
+    <sys:String x:Key="Str_Dlg_PickColor">انتخاب رنگ</sys:String>
+    <sys:String x:Key="Str_Color_Name">رنگ</sys:String>
+    <sys:String x:Key="Str_TT_Eyedropper">انتخاب رنگ از هر نقطه صفحه نمایش</sys:String>
+    <sys:String x:Key="Str_Btn_Reset">بازنشانی</sys:String>
+    <sys:String x:Key="Str_TT_ReplaceSwatch">کلیک کنید، سپس روی یک نمونه رنگ کلیک کنید تا به رنگ فعلی تنظیم شود</sys:String>
+    <sys:String x:Key="Str_TT_ResetSwatches">بازنشانی نمونه رنگ‌ها به پیش‌فرض</sys:String>
+    <sys:String x:Key="Str_TT_SwatchReplace">برای تنظیم این نمونه رنگ به رنگ فعلی کلیک کنید</sys:String>
+    <sys:String x:Key="Str_TT_SwatchUse">برای استفاده از این رنگ کلیک کنید</sys:String>
+
+    <sys:String x:Key="Str_KS_OnlineHelp">راهنمای کامل و آموزش‌ها به‌صورت آنلاین</sys:String>
+    <sys:String x:Key="Str_Scroll_PageUp">صفحه بالا</sys:String>
+    <sys:String x:Key="Str_Scroll_PageDown">صفحه پایین</sys:String>
+    <sys:String x:Key="Str_Scroll_PageLeft">صفحه راست</sys:String>
+    <sys:String x:Key="Str_Scroll_PageRight">صفحه چپ</sys:String>
+    <sys:String x:Key="Str_Rail_Flip">انتقال نمادها به سمت دیگر</sys:String>
+    <sys:String x:Key="Str_Exp_CsvSafety">متن CSV که می‌تواند فرمول باشد با آپستروف شروع می‌شود. برنامه‌های تقویم ممکن است هنگام درون‌ریزی این آپستروف را نگه دارند.</sys:String>
+    <sys:String x:Key="Str_Dlg_InvalidPath">یک نام فایل یا مسیر معتبر وارد کنید.</sys:String>
+    <sys:String x:Key="Str_Exp_ForeverRange">سری‌های بی‌پایان فقط در این بازه برون‌بری می‌شوند: {0} تا {1}.</sys:String>
+    <sys:String x:Key="Str_Exp_RangeRequired">برون‌بری کل تقویم تا {0} قرار تکراری را پشتیبانی می‌کند. یک بازه تاریخ انتخاب کنید.</sys:String>
+    <sys:String x:Key="Str_Color_Red">قرمز</sys:String>
+    <sys:String x:Key="Str_Color_Green">سبز</sys:String>
+    <sys:String x:Key="Str_Color_Blue">آبی</sys:String>
+    <sys:String x:Key="Str_Color_Orange">نارنجی</sys:String>
+    <sys:String x:Key="Str_Color_Yellow">زرد</sys:String>
+    <sys:String x:Key="Str_Color_Teal">سبزآبی</sys:String>
+    <sys:String x:Key="Str_Color_Purple">بنفش</sys:String>
+    <sys:String x:Key="Str_Color_Magenta">سرخابی</sys:String>
+    <sys:String x:Key="Str_Color_Hex">رنگ هگزادسیمال</sys:String>
+    <sys:String x:Key="Str_Color_SatValue">اشباع و روشنایی</sys:String>
+    <sys:String x:Key="Str_Color_Hue">فام</sys:String>
+    <sys:String x:Key="Str_Scroll_Up">پیمایش به بالا</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">ماه قبل</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">ماه بعد</sys:String>
+    <sys:String x:Key="Str_Scroll_Down">پیمایش به پایین</sys:String>
+    <sys:String x:Key="Str_Scroll_Left">پیمایش به راست</sys:String>
+    <sys:String x:Key="Str_Scroll_Right">پیمایش به چپ</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">تازه‌های {0}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">متوجه شدم</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">امنیت</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">رفع‌شده</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">تغییریافته</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">افزوده‌شده</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">حذف‌شده</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">منسوخ‌شده</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">نمایش فهرست تغییرات پس از به‌روزرسانی</sys:String>
+</ResourceDictionary>

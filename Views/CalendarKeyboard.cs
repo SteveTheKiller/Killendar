@@ -23,8 +23,10 @@ namespace Killendar.Views
     internal static class CalendarKeyboard
     {
         /// <summary>The day an arrow moves to, or null for any other key. <paramref name="rows"/>
-        /// is false for a single row of days, where Up and Down have nowhere to go.</summary>
-        internal static DateTime? DayTarget(DateTime day, Key key, bool rows) => key switch
+        /// is false for a single row of days, where Up and Down have nowhere to go. A right-to-left
+        /// interface mirrors the grid, so there Left goes to the next day (MirroredKeys.cs).</summary>
+        internal static DateTime? DayTarget(DateTime day, Key key, bool rows,
+            FlowDirection flow = FlowDirection.LeftToRight) => Services.MirroredKeys.Logical(key, flow) switch
         {
             Key.Left  => day.AddDays(-1),
             Key.Right => day.AddDays(1),
@@ -75,7 +77,7 @@ namespace Killendar.Views
                     day.Open();
                     return;
                 }
-                if (DayTarget(date.Date, e.Key, rows) is not DateTime target || day.Parent is not Panel siblings) return;
+                if (DayTarget(date.Date, e.Key, rows, day.FlowDirection) is not DateTime target || day.Parent is not Panel siblings) return;
                 // Handled only when a neighboring day is actually there; otherwise the key keeps
                 // its ordinary meaning (Agenda headings each sit alone in their own group).
                 if (siblings.Children.OfType<DayBorder>().FirstOrDefault(d => d.Tag is DateTime t && t == target) is { } next)

@@ -1,0 +1,764 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Arabic. Layered over en-US, so any key omitted here falls back to English. -->
+
+    <!-- Toolbar -->
+    <!-- No leading "+". ToolbarStyle.cs draws the E710 Add glyph in front of every caption, so a
+         plus in the string renders as "+ + New". (2026-07-30) -->
+    <sys:String x:Key="Str_Btn_New">جديد</sys:String>
+    <sys:String x:Key="Str_Btn_Import">استيراد</sys:String>
+    <sys:String x:Key="Str_Btn_Export">تصدير</sys:String>
+    <sys:String x:Key="Str_Btn_Today">اليوم</sys:String>
+    <sys:String x:Key="Str_View_Month">شهر</sys:String>
+    <sys:String x:Key="Str_View_Week">أسبوع</sys:String>
+    <sys:String x:Key="Str_View_Day">يوم</sys:String>
+    <sys:String x:Key="Str_View_Agenda">جدول الأعمال</sys:String>
+    <sys:String x:Key="Str_View_Year">سنة</sys:String>
+    <sys:String x:Key="Str_TT_Prev">السابق</sys:String>
+    <sys:String x:Key="Str_TT_Next">التالي</sys:String>
+    <sys:String x:Key="Str_TT_PrevWeek">الأسبوع السابق</sys:String>
+    <sys:String x:Key="Str_TT_NextWeek">الأسبوع التالي</sys:String>
+    <sys:String x:Key="Str_TT_PrevRange">النطاق المرئي السابق</sys:String>
+    <sys:String x:Key="Str_TT_NextRange">النطاق المرئي التالي</sys:String>
+
+    <!-- Rail -->
+    <sys:String x:Key="Str_TT_Theme">السمة</sys:String>
+    <sys:String x:Key="Str_TT_Language">اللغة</sys:String>
+    <sys:String x:Key="Str_TT_DateSettings">إعدادات التاريخ</sys:String>
+    <sys:String x:Key="Str_TT_PanelShow">إظهار لوحة الموعد</sys:String>
+    <sys:String x:Key="Str_TT_PanelHide">إخفاء لوحة الموعد</sys:String>
+    <sys:String x:Key="Str_Lbl_Theme">السمة</sys:String>
+    <sys:String x:Key="Str_Lbl_Accent">اللون المميز</sys:String>
+    <sys:String x:Key="Str_Theme_Dark">داكن</sys:String>
+    <sys:String x:Key="Str_Theme_Light">فاتح</sys:String>
+    <sys:String x:Key="Str_Theme_Black">أسود</sys:String>
+    <sys:String x:Key="Str_Theme_98SE">98SE</sys:String>
+    <sys:String x:Key="Str_Theme_Blood">الدم</sys:String>
+    <sys:String x:Key="Str_Theme_Greed">الجشع</sys:String>
+    <sys:String x:Key="Str_Theme_Cyanotic">الزرقة</sys:String>
+    <sys:String x:Key="Str_Theme_Ectoplasm">الإكتوبلازم</sys:String>
+    <sys:String x:Key="Str_Theme_Decay">التعفن</sys:String>
+    <sys:String x:Key="Str_Theme_Malaise">الوعكة</sys:String>
+    <sys:String x:Key="Str_Theme_Sepulchre">الضريح</sys:String>
+    <sys:String x:Key="Str_Theme_Delirium">الهذيان</sys:String>
+    <sys:String x:Key="Str_Theme_Mourning">الحداد</sys:String>
+    <sys:String x:Key="Str_Theme_TrashPolka">Trash Polka</sys:String>
+    <sys:String x:Key="Str_Theme_FilmGrain">حبيبات الفيلم</sys:String>
+
+    <!-- Appointment sidebar -->
+    <sys:String x:Key="Str_Side_New">موعد جديد</sys:String>
+    <sys:String x:Key="Str_Side_Edit">تعديل الموعد</sys:String>
+    <sys:String x:Key="Str_Fld_Title">العنوان</sys:String>
+    <sys:String x:Key="Str_Fld_Starts">يبدأ</sys:String>
+    <sys:String x:Key="Str_Fld_Ends">ينتهي</sys:String>
+    <sys:String x:Key="Str_Fld_From">من</sys:String>
+    <sys:String x:Key="Str_Fld_Through">حتى</sys:String>
+    <sys:String x:Key="Str_Fld_Location">الموقع</sys:String>
+
+    <!-- Themed Windows system menu (Shell/SystemMenu.cs). Same wording as KillerScan's. -->
+    <sys:String x:Key="Str_Sys_Restore">استعادة</sys:String>
+    <sys:String x:Key="Str_Sys_Move">نقل</sys:String>
+    <sys:String x:Key="Str_Sys_Size">الحجم</sys:String>
+    <sys:String x:Key="Str_Sys_Minimize">تصغير</sys:String>
+    <sys:String x:Key="Str_Sys_Maximize">تكبير</sys:String>
+    <sys:String x:Key="Str_Sys_Close">إغلاق</sys:String>
+
+    <sys:String x:Key="Str_Toolbar_Header">شريط الأدوات</sys:String>
+    <!-- Two independent groups now: icon size, then where the text goes. "Icons" was the caption
+         for the whole small-icons MODE; as a size it reads better as "Small icons". -->
+    <sys:String x:Key="Str_Toolbar_SmallIcons">أيقونات صغيرة</sys:String>
+    <sys:String x:Key="Str_Toolbar_LargeIcons">أيقونات كبيرة</sys:String>
+    <sys:String x:Key="Str_Toolbar_TextNone">بلا نص</sys:String>
+    <sys:String x:Key="Str_Toolbar_TextBeside">النص بجانب الأيقونات</sys:String>
+    <sys:String x:Key="Str_Toolbar_TextUnder">النص تحت الأيقونات</sys:String>
+    <sys:String x:Key="Str_Toolbar_TextOnly">نص فقط</sys:String>
+    <sys:String x:Key="Str_TT_OpenInMaps">فتح هذا الموقع في الخرائط</sys:String>
+    <sys:String x:Key="Str_Settings_Title">إعدادات التطبيق</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">بدء التشغيل</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">السلوك</sys:String>
+    <sys:String x:Key="Str_About_PhotonLookup">اقتراحات العناوين</sys:String>
+    <sys:String x:Key="Str_About_PhotonPrivacy">استخدام خدمة Photon/Komoot</sys:String>
+    <sys:String x:Key="Str_About_CopyDiagnostics">نسخ التشخيصات</sys:String>
+    <sys:String x:Key="Str_About_DiagnosticsHint">ينسخ الإصدار وWindows والإعدادات والأعداد لطلب الدعم. بدون نص المواعيد أو الأسماء أو العناوين أو المسارات أو الروابط، ولا يُرسَل شيء.</sys:String>
+    <sys:String x:Key="Str_About_DiagnosticsCopied">التشخيصات في الحافظة. الصقها في رسالتك؛ لم يُرسَل شيء.</sys:String>
+    <sys:String x:Key="Str_About_DiagnosticsFailed">الحافظة مشغولة. حاول مرة أخرى.</sys:String>
+    <sys:String x:Key="Str_Location_NoResults">لا توجد اقتراحات عناوين</sys:String>
+    <sys:String x:Key="Str_Fld_Description">الوصف</sys:String>
+    <sys:String x:Key="Str_Fld_Attendees">الحضور</sys:String>
+    <sys:String x:Key="Str_Hint_Attendees">مفصولة بفواصل</sys:String>
+    <sys:String x:Key="Str_Hint_Date">yyyy-mm-dd</sys:String>
+    <sys:String x:Key="Str_TT_ChooseDate">اختيار تاريخ</sys:String>
+    <sys:String x:Key="Str_A11y_StartDate">تاريخ البدء</sys:String>
+    <sys:String x:Key="Str_A11y_StartTime">وقت البدء</sys:String>
+    <sys:String x:Key="Str_A11y_EndDate">تاريخ الانتهاء</sys:String>
+    <sys:String x:Key="Str_A11y_EndTime">وقت الانتهاء</sys:String>
+    <sys:String x:Key="Str_A11y_ChooseStartDate">اختيار تاريخ البدء</sys:String>
+    <sys:String x:Key="Str_A11y_ChooseEndDate">اختيار تاريخ الانتهاء</sys:String>
+    <sys:String x:Key="Str_Hint_Time">h:mm am/pm أو 24 ساعة</sys:String>
+    <sys:String x:Key="Str_Hint_AttendeesTip">عناوين بريد إلكتروني مفصولة بفواصل</sys:String>
+    <sys:String x:Key="Str_Chk_AllDayOff">[ ] طوال اليوم</sys:String>
+    <sys:String x:Key="Str_Chk_AllDayOn">[x] طوال اليوم</sys:String>
+    <sys:String x:Key="Str_Btn_Save">حفظ</sys:String>
+    <sys:String x:Key="Str_Btn_Cancel">إلغاء</sys:String>
+    <sys:String x:Key="Str_Btn_Delete">حذف</sys:String>
+
+    <!-- Validation -->
+    <sys:String x:Key="Str_Err_NoTitle">أدخل عنوانًا.</sys:String>
+    <sys:String x:Key="Str_Err_StartDate">يجب أن يبدو تاريخ البدء مثل 2026-07-29.</sys:String>
+    <sys:String x:Key="Str_Err_EndDate">يجب أن يبدو تاريخ الانتهاء مثل 2026-07-29.</sys:String>
+    <sys:String x:Key="Str_Err_StartTime">يجب أن يبدو وقت البدء مثل 9:30 am أو 21:30.</sys:String>
+    <sys:String x:Key="Str_Err_EndTime">يجب أن يبدو وقت الانتهاء مثل 9:30 am أو 21:30.</sys:String>
+    <sys:String x:Key="Str_Err_EndBeforeStart">يجب أن ينتهي بعد أن يبدأ.</sys:String>
+    <sys:String x:Key="Str_Err_DateRange">يمتد هذا الموعد خارج نطاق التواريخ المدعوم.</sys:String>
+
+    <!-- Delete confirmation. {0} is the appointment title. -->
+    <sys:String x:Key="Str_Dlg_DeleteMsg">حذف "{0}"؟</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteDetail">لا يمكن التراجع عن هذا.</sys:String>
+
+    <!-- Status line. {0} is a title or a count. -->
+    <!-- Repeats. Weekday letters are NOT here: they come from the culture, along with the order
+         they appear in, so a week that starts on Monday needs no translation at all. -->
+    <sys:String x:Key="Str_Fld_Repeats">التكرار</sys:String>
+    <sys:String x:Key="Str_Rep_Never">أبدًا</sys:String>
+    <sys:String x:Key="Str_Rep_Daily">يوميًا</sys:String>
+    <sys:String x:Key="Str_Rep_Weekly">أسبوعيًا</sys:String>
+    <sys:String x:Key="Str_Rep_Monthly">شهريًا</sys:String>
+    <sys:String x:Key="Str_Rep_Yearly">سنويًا</sys:String>
+    <sys:String x:Key="Str_Rep_Every">كل</sys:String>
+    <sys:String x:Key="Str_Rep_UnitDays">أيام</sys:String>
+    <sys:String x:Key="Str_Rep_UnitWeeks">أسابيع</sys:String>
+    <sys:String x:Key="Str_Rep_UnitMonths">أشهر</sys:String>
+    <sys:String x:Key="Str_Rep_UnitYears">سنوات</sys:String>
+    <sys:String x:Key="Str_Rep_Ends">ينتهي</sys:String>
+    <sys:String x:Key="Str_Rep_EndNever">أبدًا</sys:String>
+    <sys:String x:Key="Str_Rep_EndAfter">بعد</sys:String>
+    <sys:String x:Key="Str_Rep_EndOn">في تاريخ</sys:String>
+    <sys:String x:Key="Str_Rep_HintCount">عدد المرات</sys:String>
+    <sys:String x:Key="Str_Rep_Scope">هذا موعد متكرر</sys:String>
+    <sys:String x:Key="Str_Btn_ThisDate">هذا التاريخ فقط</sys:String>
+    <sys:String x:Key="Str_Btn_WholeSeries">السلسلة كاملة</sys:String>
+    <sys:String x:Key="Str_Btn_ThisAndFollowing">هذا وما بعده</sys:String>
+    <sys:String x:Key="Str_Fld_TimeZone">المنطقة الزمنية</sys:String>
+    <sys:String x:Key="Str_TT_ZoneOfSeries">يحتفظ الموعد المتكرر بالمنطقة الزمنية التي أُنشئ فيها.</sys:String>
+    <sys:String x:Key="Str_Zone_ThisComputer">هذا الكمبيوتر ({0})</sys:String>
+    <sys:String x:Key="Str_Lbl_TimeZones">المناطق الزمنية</sys:String>
+    <sys:String x:Key="Str_Zone_Show">إظهار المناطق الزمنية</sys:String>
+    <sys:String x:Key="Str_Lbl_SecondZone">منطقة زمنية ثانية</sys:String>
+    <sys:String x:Key="Str_Zone_None">بلا</sys:String>
+    <sys:String x:Key="Str_Status_OtherCalendar">هذا في {0}. افتح ذلك التقويم في Killendar لتغييره.</sys:String>
+    <sys:String x:Key="Str_Shown_Head">عرض بجانب</sys:String>
+    <sys:String x:Key="Str_Shown_None">لا توجد ملفات Killendar أخرى في مجلد البيانات.</sys:String>
+    <sys:String x:Key="Str_Shown_Locked">مقفل</sys:String>
+    <sys:String x:Key="Str_Shown_Unavailable">تتعذر قراءته</sys:String>
+    <sys:String x:Key="Str_Shown_Unlock">إلغاء القفل</sys:String>
+    <sys:String x:Key="Str_Shown_Unlocked">عرض {0}</sys:String>
+    <sys:String x:Key="Str_Shown_Hint">ملفات Killendar المعروضة للقراءة فقط. تذهب المواعيد الجديدة والتغييرات إلى الملف المفتوح.</sys:String>
+    <sys:String x:Key="Str_Shown_LockedAgain">أُعيد قفل ملفات Killendar المشفرة المعروضة بجانب هذا الملف.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteFollowingDetail">يُحذف هذا التاريخ وكل تاريخ بعده. تبقى التواريخ السابقة.</sys:String>
+    <sys:String x:Key="Str_Err_RepeatEnd">حدد متى ينتهي التكرار، أو اجعله بلا نهاية.</sys:String>
+    <sys:String x:Key="Str_Err_RepeatInterval">أدخل عددًا صحيحًا أكبر من صفر.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteOneDateDetail">يُحذف هذا التاريخ فقط. تبقى بقية السلسلة.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">يُحذف كل تاريخ في هذه السلسلة. لا يمكن التراجع عن هذا.</sys:String>
+
+    <sys:String x:Key="Str_Status_Ready">جاهز</sys:String>
+    <sys:String x:Key="Str_Status_Added">تمت إضافة {0}</sys:String>
+    <sys:String x:Key="Str_Status_Saved">تم حفظ {0}</sys:String>
+    <sys:String x:Key="Str_Status_Deleted">تم حذف {0}</sys:String>
+    <sys:String x:Key="Str_Status_Imported">تم استيراد {0} من المواعيد</sys:String>
+    <sys:String x:Key="Str_Status_ImportedSkipped">تم استيراد {0} من المواعيد، وتخطي {1} موجودة مسبقًا</sys:String>
+    <!-- Import caveats, appended to the line above. Each carries its OWN leading sentence break,
+         because that mark is not "." in every language. -->
+    <sys:String x:Key="Str_Status_ImportRepeat">. {0} متكررة، وأُضيف أول تاريخ فقط</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">تتكرر على منطقة زمنية يعرّفها الملف وليست في Windows، لذلك تحتفظ بأوقات أول تاريخ لها: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. {0} تتكرر على منطقة زمنية ليست في Windows وتحتفظ بأوقات أول تاريخ لها</sys:String>
+    <sys:String x:Key="Str_Status_ImportUnreadable">. {0} بلا تاريخ مقروء وتم تخطيها</sys:String>
+    <sys:String x:Key="Str_Status_ImportUnsupported">. {0} كانت مهام أو ملاحظات لا يخزنها Killendar</sys:String>
+    <sys:String x:Key="Str_Status_ImportUnsupportedRanges">. تم تخطي التعديلات غير المدعومة التي تؤثر في التكرارات المستقبلية: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportCanceled">. {0} كانت اجتماعات ملغاة ولم تتم إضافتها</sys:String>
+    <sys:String x:Key="Str_Status_ImportLostDetails">. تُركت بعض التفاصيل التي لا يخزنها Killendar من {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportMalformed">. {0} بها تاريخ أو وقت تتعذر قراءته وتم تخطيها</sys:String>
+    <sys:String x:Key="Str_Status_ImportStopped">تم إلغاء الاستيراد. لم تتم إضافة أي شيء.</sys:String>
+    <sys:String x:Key="Str_Status_ImportTooLarge">هذا الملف كبير أو معقد جدًا للاستيراد. يستورد Killendar حتى {0} ميغابايت و{1} من المواعيد دفعة واحدة.</sys:String>
+    <sys:String x:Key="Str_Imp_Reading">جارٍ قراءة {0}</sys:String>
+    <sys:String x:Key="Str_Imp_Saving">جارٍ إضافة {0} من المواعيد</sys:String>
+    <sys:String x:Key="Str_Imp_Applying">جارٍ حفظ {0} من التغييرات</sys:String>
+    <sys:String x:Key="Str_Imp_ProgressHint">لا تتم إضافة شيء حتى ينتهي الاستيراد.</sys:String>
+    <sys:String x:Key="Str_Imp_PreviewHead">استيراد {0} من المواعيد؟</sys:String>
+    <sys:String x:Key="Str_Imp_PreviewChanges">استيراد {0} جديدة، وتحديث {1}، وإزالة {2} ملغاة؟</sys:String>
+    <sys:String x:Key="Str_Imp_PvNewer">دعوات أحدث، ستحدّث الموعد هنا: {0}</sys:String>
+    <sys:String x:Key="Str_Imp_PvCancelsHere">ألغاها المنظّم، ستُزال من هنا: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportNewer">. تم تحديث {0} من دعوات أحدث</sys:String>
+    <sys:String x:Key="Str_Status_ImportCancelsHere">. تمت إزالة {0} ألغاها المنظّم</sys:String>
+    <sys:String x:Key="Str_Imp_PvDuplicates">موجودة مسبقًا في Killendar هذا، ستُتخطى: {0}</sys:String>
+    <sys:String x:Key="Str_Imp_PvCanceled">اجتماعات ملغاة، لن تتم إضافتها: {0}</sys:String>
+    <sys:String x:Key="Str_Imp_PvLost">بها تفاصيل لا يخزنها Killendar: {0}</sys:String>
+    <sys:String x:Key="Str_Imp_PvRepeat">تتكرر بطريقة لا يستطيع Killendar عرضها، وسيُضاف أول تاريخ فقط: {0}</sys:String>
+    <sys:String x:Key="Str_Imp_PvSkipped">غير مقروءة أو غير مدعومة، ستُتخطى: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsavedDraftHead">هل تريد حفظ تغييراتك على هذا الموعد؟</sys:String>
+    <sys:String x:Key="Str_Dlg_DiscardDraftBody">ما كتبته لم يُحفظ.</sys:String>
+    <sys:String x:Key="Str_Dlg_LockedDraftHead">هل تريد تجاهل الموعد الذي كنت تكتبه؟</sys:String>
+    <sys:String x:Key="Str_Btn_Discard">تجاهل</sys:String>
+    <sys:String x:Key="Str_Btn_KeepEditing">متابعة التحرير</sys:String>
+    <sys:String x:Key="Str_Lbl_TimeFormat">تنسيق الوقت</sys:String>
+    <sys:String x:Key="Str_Time_12">12 ساعة</sys:String>
+    <sys:String x:Key="Str_Time_24">24 ساعة</sys:String>
+    <sys:String x:Key="Str_Rep_IntervalName">فاصل التكرار ({0})</sys:String>
+    <sys:String x:Key="Str_Status_Undone">تم التراجع</sys:String>
+    <sys:String x:Key="Str_Status_Redone">تمت الإعادة</sys:String>
+    <sys:String x:Key="Str_Status_NothingToUndo">لا يوجد ما يمكن التراجع عنه</sys:String>
+    <sys:String x:Key="Str_Status_NothingToRedo">لا يوجد ما يمكن إعادته</sys:String>
+    <sys:String x:Key="Str_Status_UndoFailed">تعذر التراجع: {0}</sys:String>
+    <sys:String x:Key="Str_KS_Undo">التراجع عن آخر تغيير في موعد</sys:String>
+    <sys:String x:Key="Str_KS_Redo">إعادة</sys:String>
+    <sys:String x:Key="Str_KS_Lock">قفل Killendar</sys:String>
+    <sys:String x:Key="Str_KS_Search">بحث في المواعيد</sys:String>
+    <sys:String x:Key="Str_KS_GoToDate">الانتقال إلى تاريخ</sys:String>
+    <sys:String x:Key="Str_Btn_Deleted">المحذوفة</sys:String>
+    <sys:String x:Key="Str_Btn_Search">بحث</sys:String>
+    <sys:String x:Key="Str_Search_Box">بحث في المواعيد</sys:String>
+    <sys:String x:Key="Str_Search_Hint">اكتب كلمات للعثور على المواعيد، أو تاريخًا للانتقال إليه.</sys:String>
+    <sys:String x:Key="Str_Search_Results">نتائج البحث</sys:String>
+    <sys:String x:Key="Str_Search_Any">أي وقت</sys:String>
+    <sys:String x:Key="Str_Search_Upcoming">القادمة</sys:String>
+    <sys:String x:Key="Str_Search_Past">السابقة</sys:String>
+    <sys:String x:Key="Str_Search_GoTo">الانتقال إلى {0}</sys:String>
+    <sys:String x:Key="Str_Search_None">لا توجد مواعيد مطابقة.</sys:String>
+    <sys:String x:Key="Str_QA_Box">موعد جديد من جملة</sys:String>
+    <sys:String x:Key="Str_QA_Hint">اكتب شيئًا مثل "غداء مع سامر الجمعة 12:30 في مطعم النخيل" ثم اضغط Enter لفتحه في لوحة التحرير.</sys:String>
+    <sys:String x:Key="Str_QA_AllDay">طوال اليوم</sys:String>
+    <sys:String x:Key="Str_QA_Where">في {0}</sys:String>
+    <sys:String x:Key="Str_QA_WordToday">اليوم</sys:String>
+    <sys:String x:Key="Str_QA_WordTomorrow">غدا</sys:String>
+    <sys:String x:Key="Str_QA_WordNext">القادم</sys:String>
+    <sys:String x:Key="Str_QA_WordAt">في</sys:String>
+    <sys:String x:Key="Str_QA_WordFor">لمدة</sys:String>
+    <sys:String x:Key="Str_QA_WordAllDay">طوال اليوم</sys:String>
+    <sys:String x:Key="Str_QA_WordNoon">الظهر</sys:String>
+    <sys:String x:Key="Str_Free_Length">المدة</sys:String>
+    <sys:String x:Key="Str_Free_Range">البحث في</sys:String>
+    <sys:String x:Key="Str_Free_WorkHours">ساعات العمل فقط</sys:String>
+    <sys:String x:Key="Str_Free_Results">الأوقات المتاحة</sys:String>
+    <sys:String x:Key="Str_Free_None">لا يوجد وقت متاح بهذه المدة في هذا النطاق.</sys:String>
+    <sys:String x:Key="Str_Free_30m">30 دقيقة</sys:String>
+    <sys:String x:Key="Str_Free_1h">ساعة</sys:String>
+    <sys:String x:Key="Str_Free_2h">ساعتان</sys:String>
+    <sys:String x:Key="Str_Free_3h">3 ساعات</sys:String>
+    <sys:String x:Key="Str_Free_Today">اليوم</sys:String>
+    <sys:String x:Key="Str_Free_7d">الأيام السبعة القادمة</sys:String>
+    <sys:String x:Key="Str_Free_14d">الأيام الـ14 القادمة</sys:String>
+    <sys:String x:Key="Str_Free_30d">الأيام الـ30 القادمة</sys:String>
+    <sys:String x:Key="Str_Del_Empty">لا شيء محذوف في آخر 30 يومًا</sys:String>
+    <sys:String x:Key="Str_Del_Header">المحذوف في آخر 30 يومًا. انقر على واحد لاستعادته.</sys:String>
+    <sys:String x:Key="Str_Del_DeletedOn">تم حذف {0}</sys:String>
+    <sys:String x:Key="Str_Status_Restored">تمت استعادة {0}</sys:String>
+    <sys:String x:Key="Str_Status_RestoreFailed">تعذرت استعادة {0}.</sys:String>
+    <sys:String x:Key="Str_Status_BackupNotRekeyed">تعذرت إعادة تشفير هذه النسخ الاحتياطية وما زالت تُفتح بكلمة المرور السابقة أو بدونها. احذفها: {0}</sys:String>
+    <sys:String x:Key="Str_Status_BackupFailed">فشل النسخ الاحتياطي: {0}</sys:String>
+    <sys:String x:Key="Str_Lock_Now">قفل الآن</sys:String>
+    <sys:String x:Key="Str_Lock_Change">تغيير كلمة المرور أو إزالتها</sys:String>
+    <sys:String x:Key="Str_Lock_Idle">القفل عند الخمول</sys:String>
+    <sys:String x:Key="Str_Lock_IdleNever">أبدًا</sys:String>
+    <sys:String x:Key="Str_Lock_IdleMinutes">بعد {0} دقيقة</sys:String>
+    <sys:String x:Key="Str_Lock_WithWindows">القفل عند قفل Windows</sys:String>
+    <sys:String x:Key="Str_Status_LockNeedsPassword">لا يمكن قفل Killendar إلا إذا كانت له كلمة مرور. عيّن كلمة مرور أولًا بزر القفل.</sys:String>
+    <sys:String x:Key="Str_Status_Unlocked">تم إلغاء القفل</sys:String>
+    <sys:String x:Key="Str_Status_ImportFailed">فشل الاستيراد: {0}</sys:String>
+    <sys:String x:Key="Str_Status_Exported">تم تصدير {0} من المواعيد</sys:String>
+    <sys:String x:Key="Str_Status_ExportZoneUtc">. تمت كتابة {0} من المواعيد المتكررة بالتوقيت العالمي المنسق UTC لتعذّر تصدير منطقتها الزمنية</sys:String>
+    <sys:String x:Key="Str_Status_ExportFailed">فشل التصدير: {0}</sys:String>
+    <sys:String x:Key="Str_Status_NothingToExport">لا يوجد ما يُصدَّر</sys:String>
+    <sys:String x:Key="Str_Status_LoadError">تعذّر فتح هذا الـ Killendar: {0}</sys:String>
+    <sys:String x:Key="Str_Status_MigrationWarning">تعذّر استيراد ملف events.json القديم وتُرك دون تغيير: {0}</sys:String>
+    <sys:String x:Key="Str_Status_Migrated">تم نقل {0} من المواعيد إلى Killendar الخاص بك</sys:String>
+
+    <!-- File dialogs. The CSV column names inside Str_Status_CsvBadHeader stay in English in
+         EVERY locale: they are Outlook's literal header words, matched by name, not labels. -->
+    <sys:String x:Key="Str_Dlg_ImportTitle">استيراد المواعيد</sys:String>
+    <sys:String x:Key="Str_Dlg_ExportTitle">تصدير المواعيد</sys:String>
+    <sys:String x:Key="Str_Dlg_ImportFilter">ملفات التقويم (*.ics, *.csv, *.eml)|*.ics;*.csv;*.eml|ملفات iCalendar (*.ics)|*.ics|ملفات CSV (*.csv)|*.csv|دعوات البريد (*.eml)|*.eml|كل الملفات (*.*)|*.*</sys:String>
+    <sys:String x:Key="Str_Dlg_ExportFilter">ملفات iCalendar (*.ics)|*.ics|ملفات CSV (*.csv)|*.csv|صفحة ويب (*.html)|*.html</sys:String>
+    <sys:String x:Key="Str_Status_CsvBadHeader">هذا ليس ملف CSV بتنسيق Outlook. يجب أن يحدد السطر الأول الأعمدة: Subject, Start Date, Start Time, End Date, End Time, All day event, Description, Location</sys:String>
+    <sys:String x:Key="Str_Status_NoInvite">لم يتم العثور على دعوة تقويم في هذه الرسالة</sys:String>
+
+    <!-- Export scope flyout -->
+    <sys:String x:Key="Str_Exp_Whole">التقويم كاملًا</sys:String>
+    <sys:String x:Key="Str_Exp_Range">نطاق التواريخ</sys:String>
+    <sys:String x:Key="Str_Exp_From">من</sys:String>
+    <sys:String x:Key="Str_Exp_To">إلى</sys:String>
+    <sys:String x:Key="Str_Exp_BadRange">تحقق من التواريخ</sys:String>
+
+    <!-- Views -->
+    <sys:String x:Key="Str_Cal_AllDay">طوال اليوم</sys:String>
+    <sys:String x:Key="Str_Cal_NoTitle">(بلا عنوان)</sys:String>
+    <sys:String x:Key="Str_Cal_Today">اليوم</sys:String>
+    <sys:String x:Key="Str_Cal_MoreCount">+{0} أخرى</sys:String>
+    <sys:String x:Key="Str_Cal_AgendaEmpty">لا شيء مجدول في هذه الفترة.</sys:String>
+    <sys:String x:Key="Str_TT_NewOnDay">موعد جديد في هذا اليوم</sys:String>
+
+    <!-- About card -->
+    <sys:String x:Key="Str_About_Version">الإصدار</sys:String>
+    <sys:String x:Key="Str_About_Publisher">الناشر</sys:String>
+    <sys:String x:Key="Str_About_Thumbprint">البصمة الرقمية</sys:String>
+    <sys:String x:Key="Str_About_Sha">SHA-256 للملف التنفيذي</sys:String>
+    <sys:String x:Key="Str_About_Computing">جارٍ الحساب...</sys:String>
+    <sys:String x:Key="Str_About_Unsigned">(غير موقّع أو فشلت سلسلة الشهادات)</sys:String>
+    <sys:String x:Key="Str_About_UpdateAvailable">يتوفر تحديث: {0}</sys:String>
+    <sys:String x:Key="Str_About_Downloading">جارٍ التنزيل...</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateCheck">البحث عن تحديثات عند بدء التشغيل</sys:String>
+    <sys:String x:Key="Str_About_ShowShortcutsInMenus">إظهار الاختصارات في القوائم</sys:String>
+    <sys:String x:Key="Str_About_StartWithWindows">التشغيل مع Windows</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">الإغلاق إلى علبة النظام</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">عند تشغيل هذا الخيار، يُبقي إغلاق النافذة التطبيق قيد التشغيل في منطقة الإشعارات.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">فتح {0}</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">إنهاء</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} متاح</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateDetail">هل تريد تنزيله وتثبيته الآن؟ سيُغلق التطبيق ثم يُعاد فتحه تلقائيًا.</sys:String>
+    <sys:String x:Key="Str_About_UpdateNow">تحديث</sys:String>
+    <sys:String x:Key="Str_About_NotNow">ليس الآن</sys:String>
+    <sys:String x:Key="Str_About_AlwaysCheckOnStartup">التحقق دائمًا عند بدء التشغيل</sys:String>
+    <!-- Tagline is split so the GPLv3 license and the Killer Tools link stay untranslated. -->
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">تقويم بلا حساب ولا مزامنة ولا قياس عن بُعد. تُحفظ مواعيدك في ملف واحد على جهازك، ومشفّرة إن شئت. أداة مرخّصة بموجب GPLv3 </sys:String>
+    <sys:String x:Key="Str_About_DescB" xml:space="preserve"> مفتوحة المصدر.</sys:String>
+
+    <!-- Self-update prompt -->
+    <sys:String x:Key="Str_About_UpdateHeading">هل تريد تنزيل {0} {1} وتثبيته؟</sys:String>
+    <sys:String x:Key="Str_About_UpdateDetail">سيُغلق التطبيق ثم يُعاد فتحه تلقائيًا.</sys:String>
+    <sys:String x:Key="Str_Btn_Update">تحديث</sys:String>
+
+    <!-- Keyboard shortcuts overlay -->
+    <sys:String x:Key="Str_Sc_Title">اختصارات لوحة المفاتيح</sys:String>
+    <sys:String x:Key="Str_Sc_New">موعد جديد</sys:String>
+    <sys:String x:Key="Str_Sc_Today">الانتقال إلى اليوم</sys:String>
+    <sys:String x:Key="Str_Sc_Prev">الفترة السابقة</sys:String>
+    <sys:String x:Key="Str_Sc_Next">الفترة التالية</sys:String>
+    <sys:String x:Key="Str_Sc_Month">عرض الشهر</sys:String>
+    <sys:String x:Key="Str_Sc_Week">عرض الأسبوع</sys:String>
+    <sys:String x:Key="Str_Sc_Day">عرض اليوم</sys:String>
+    <sys:String x:Key="Str_Sc_Agenda">عرض جدول الأعمال</sys:String>
+    <sys:String x:Key="Str_Sc_Panel">إظهار لوحة المواعيد أو إخفاؤها</sys:String>
+    <sys:String x:Key="Str_Sc_About">حول</sys:String>
+    <sys:String x:Key="Str_TT_About">حول Killendar</sys:String>
+    <sys:String x:Key="Str_Sc_Close">إغلاق اللوحة أو الطبقة المنبثقة</sys:String>
+    <sys:String x:Key="Str_Sc_Hint">تعمل المفاتيح المفردة كلما كنت لا تكتب في أحد الحقول.</sys:String>
+
+    <!-- Date format picker (in the language menu). The three samples are format examples,
+         so they read the same in every language. -->
+    <sys:String x:Key="Str_Lbl_DateFormat">تنسيق التاريخ</sys:String>
+    <sys:String x:Key="Str_Lbl_WeekStart">يبدأ الأسبوع يوم</sys:String>
+    <sys:String x:Key="Str_Lbl_WorkDays">أيام العمل</sys:String>
+    <sys:String x:Key="Str_Lbl_WorkHours">ساعات العمل</sys:String>
+    <sys:String x:Key="Str_Work_To">إلى</sys:String>
+    <sys:String x:Key="Str_Work_StartsA11y">بداية العمل</sys:String>
+    <sys:String x:Key="Str_Work_EndsA11y">نهاية العمل</sys:String>
+    <sys:String x:Key="Str_Work_EndOfDay">نهاية اليوم</sys:String>
+    <sys:String x:Key="Str_Lbl_AgendaDays">يعرض جدول الأعمال</sys:String>
+    <sys:String x:Key="Str_Agenda_Days">{0} يومًا</sys:String>
+    <sys:String x:Key="Str_Lbl_DefaultReminder">التذكير بالمواعيد الجديدة</sys:String>
+    <sys:String x:Key="Str_Date_FollowWindows">اتباع Windows</sys:String>
+    <sys:String x:Key="Str_Date_Iso">ISO (2026-07-29)</sys:String>
+    <sys:String x:Key="Str_Date_US">الولايات المتحدة (7/29/2026)</sys:String>
+    <sys:String x:Key="Str_Date_EU">المملكة المتحدة / أوروبا (29/07/2026)</sys:String>
+
+
+    <!-- Encryption: unlock prompt, the title-bar lock button (set/change/remove),
+         and the forgotten-password escape hatch. {0} is a file name or an error. -->
+    <sys:String x:Key="Str_Pw_UnlockHead">إلغاء قفل هذا الـ Killendar</sys:String>
+    <sys:String x:Key="Str_Pw_WrongPw">كلمة المرور هذه لم تنجح. حاول مرة أخرى.</sys:String>
+    <sys:String x:Key="Str_Pw_Protected">{0} مشفّر. أدخل كلمة مروره لفتحه.</sys:String>
+    <sys:String x:Key="Str_Pw_NewKcalBtn">Killendar جديد...</sys:String>
+    <sys:String x:Key="Str_Pw_SetHead">تشفير هذا الـ Killendar</sys:String>
+    <sys:String x:Key="Str_Pw_SetBody">ستُشفَّر مواعيدك أثناء التخزين باستخدام AES-256. ستُطلب منك كلمة المرور هذه في كل مرة يبدأ فيها Killendar.</sys:String>
+    <sys:String x:Key="Str_Pw_ChangeHead">تغيير كلمة المرور أو إزالتها</sys:String>
+    <sys:String x:Key="Str_Pw_ChangeBody">أدخل كلمة مرور جديدة، أو اترك الحقلين فارغين لإزالة التشفير وتخزين هذا الـ Killendar بصيغة SQLite عادية.</sys:String>
+    <sys:String x:Key="Str_Pw_ConfirmLbl">تأكيد</sys:String>
+    <sys:String x:Key="Str_Pw_NoRecovery">لا توجد إمكانية للاسترداد. إذا فقدت كلمة المرور فستضيع المواعيد الموجودة في هذا الـ Killendar نهائيًا.</sys:String>
+    <sys:String x:Key="Str_Btn_Unlock">إلغاء القفل</sys:String>
+    <sys:String x:Key="Str_Btn_Encrypt">تشفير</sys:String>
+    <sys:String x:Key="Str_Btn_Apply">تطبيق</sys:String>
+    <sys:String x:Key="Str_Btn_StartNew">بدء جديد</sys:String>
+    <sys:String x:Key="Str_Dlg_FreshHead">هل تريد بدء Killendar جديد؟</sys:String>
+    <sys:String x:Key="Str_Dlg_FreshBody">يُعاد تسمية الـ Killendar المقفل ويبقى على القرص، لكن لا يمكن قراءة المواعيد داخله دون كلمة مروره. سيُفتح Killendar جديد فارغ بدلًا منه.</sys:String>
+    <sys:String x:Key="Str_Tip_LockOn">مشفّر - انقر لتغيير كلمة المرور أو إزالتها</sys:String>
+    <sys:String x:Key="Str_Tip_LockOff">غير مشفّر - انقر لتعيين كلمة مرور</sys:String>
+    <sys:String x:Key="Str_Status_Encrypted">أصبح هذا الـ Killendar مشفّرًا الآن</sys:String>
+    <sys:String x:Key="Str_Status_PwChanged">تم تغيير كلمة المرور</sys:String>
+    <sys:String x:Key="Str_Status_PwRemoved">تمت إزالة كلمة المرور - لم يعد هذا الـ Killendar مشفّرًا</sys:String>
+    <sys:String x:Key="Str_Status_PwMismatch">كلمتا المرور غير متطابقتين</sys:String>
+    <sys:String x:Key="Str_Status_PwFailed">تعذّر تغيير كلمة المرور: {0}</sys:String>
+    <sys:String x:Key="Str_Status_PwBackupKept">تم تغيير كلمة المرور، لكن تعذّرت إزالة النسخة السابقة: {0}</sys:String>
+    <sys:String x:Key="Str_Status_PwPlainBackupKept">أصبح هذا الـ Killendar مشفّرًا الآن، لكن تعذّرت إزالة النسخة السابقة غير المشفّرة. احذفها بنفسك: {0}</sys:String>
+    <sys:String x:Key="Str_Status_FreshKcal">بدأ Killendar جديد؛ وحُفظ الـ Killendar المقفل باسم {0}</sys:String>
+
+    <!-- Exporting an encrypted Killendar to .ics writes plain text, which quietly undoes the
+         encryption for whatever leaves the app. Warned once, then suppressible. -->
+    <sys:String x:Key="Str_Exp_WarnHead">هل تريد التصدير من Killendar مشفّر؟</sys:String>
+    <sys:String x:Key="Str_Exp_WarnBody">ملف .ics هو نص عادي. يمكن لأي شخص يفتح ما تصدّره قراءته، ولن تحميه كلمة مرور هذا الـ Killendar بعد الآن.</sys:String>
+    <sys:String x:Key="Str_Exp_WarnCheck">لا تذكّرني مرة أخرى</sys:String>
+
+
+    <!-- Manage Killendars: the .kcal file list, its context menu and the rail
+         button. {0} is a file name or an error; Str_Kc_Renamed takes {0} old, {1} new. -->
+    <sys:String x:Key="Str_Kc_Title">ملفات Killendar</sys:String>
+    <sys:String x:Key="Str_Kc_Hint">كل ملفات .kcal في مجلد بياناتك. انقر نقرًا مزدوجًا على أحدها لفتحه؛ وانقر بزر الماوس الأيمن لإعادة تسميته أو حذفه.</sys:String>
+    <sys:String x:Key="Str_Kc_FlagEncrypted">مشفّر</sys:String>
+    <sys:String x:Key="Str_Kc_FlagActive">مفتوح</sys:String>
+    <sys:String x:Key="Str_Kc_SelectFirst">حدد Killendar أولًا.</sys:String>
+    <sys:String x:Key="Str_Kc_BadName">يحتوي هذا الاسم على أحرف لا يجوز أن يحتويها اسم الملف.</sys:String>
+    <sys:String x:Key="Str_Kc_Exists">{0} موجود بالفعل.</sys:String>
+    <sys:String x:Key="Str_Kc_Renamed">تمت إعادة تسمية {0} إلى {1}</sys:String>
+    <sys:String x:Key="Str_Kc_RenameFailed">فشلت إعادة التسمية: {0}</sys:String>
+    <sys:String x:Key="Str_Kc_CreateFailed">تعذّر إنشاء Killendar: {0}</sys:String>
+    <sys:String x:Key="Str_Kc_DeleteHead">هل تريد حذف {0}؟</sys:String>
+    <sys:String x:Key="Str_Kc_DeleteBody">سيُحذف الملف وكل موعد فيه من القرص. لا يمكن التراجع عن هذا.</sys:String>
+    <sys:String x:Key="Str_Kc_Deleted">تم حذف {0}</sys:String>
+    <sys:String x:Key="Str_Kc_DeleteFailed">فشل الحذف: {0}</sys:String>
+    <sys:String x:Key="Str_Kc_LoadTitle">تحميل Killendar</sys:String>
+    <sys:String x:Key="Str_Kc_Filter">ملفات Killendar (*.kcal)|*.kcal|كل الملفات (*.*)|*.*</sys:String>
+    <sys:String x:Key="Str_Kc_Loaded">تم تحميل نسخة باسم {0}</sys:String>
+    <sys:String x:Key="Str_Ctx_RestoreBackup">استعادة نسخة احتياطية</sys:String>
+    <sys:String x:Key="Str_Kc_NoBackups">لا توجد نسخ احتياطية بعد</sys:String>
+    <sys:String x:Key="Str_Kc_LastBackup">آخر نسخة احتياطية: {0}</sys:String>
+    <sys:String x:Key="Str_Kc_Restored">تمت استعادة النسخة الاحتياطية باسم {0}</sys:String>
+    <sys:String x:Key="Str_Kc_LoadFailed">فشل التحميل: {0}</sys:String>
+    <sys:String x:Key="Str_Kc_Copied">{0} في الحافظة - الصقه في أي مكان يقبل ملفًا</sys:String>
+    <sys:String x:Key="Str_Kc_CopyFailed">فشل النسخ: {0}</sys:String>
+    <sys:String x:Key="Str_Ctx_AddAppointment">إضافة موعد</sys:String>
+    <sys:String x:Key="Str_Ctx_EditSeries">تحرير السلسلة</sys:String>
+    <sys:String x:Key="Str_Ctx_Duplicate">تكرار</sys:String>
+    <sys:String x:Key="Str_Ctx_OpenAppointment">فتح الموعد</sys:String>
+    <sys:String x:Key="Str_Ctx_Shrink">تصغير</sys:String>
+    <sys:String x:Key="Str_Ctx_Expand">توسيع</sys:String>
+    <sys:String x:Key="Str_MonthMode_Calendar">شهر تقويمي</sys:String>
+    <sys:String x:Key="Str_MonthMode_Rolling">أسابيع متتابعة</sys:String>
+    <sys:String x:Key="Str_KS_MonthMode">التبديل في عرض الشهر بين الشهر التقويمي والأسابيع المتتابعة</sys:String>
+    <sys:String x:Key="Str_TT_MonthMode">نمط عرض الشهر (R)</sys:String>
+    <sys:String x:Key="Str_Ctx_Open">فتح</sys:String>
+    <sys:String x:Key="Str_Ctx_Rename">إعادة تسمية</sys:String>
+    <sys:String x:Key="Str_Ctx_Delete">حذف</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyFile">نسخ الملف</sys:String>
+    <sys:String x:Key="Str_Ctx_Reveal">إظهار في مستكشف الملفات</sys:String>
+    <sys:String x:Key="Str_TT_CopyFile">وضع الملف في الحافظة، جاهزًا للصقه في مستكشف الملفات أو في رسالة بريد</sys:String>
+    <sys:String x:Key="Str_TT_NewKcal">Killendar جديد</sys:String>
+    <sys:String x:Key="Str_TT_DeleteKcal">حذف الـ Killendar المحدد</sys:String>
+    <sys:String x:Key="Str_TT_LoadKcal">تحميل Killendar من ملف</sys:String>
+    <sys:String x:Key="Str_TT_Explorer">فتح مجلد البيانات</sys:String>
+    <sys:String x:Key="Str_TT_Killendars">ملفات Killendar</sys:String>
+    <sys:String x:Key="Str_Btn_Open">فتح</sys:String>
+    <sys:String x:Key="Str_Btn_Select">تحديد المجلد</sys:String>
+    <sys:String x:Key="Str_Status_Opened">تم فتح {0}</sys:String>
+
+
+    <!-- Double-clicked .kcal: the confirm before a copy is added and opened.
+         {0} is the file name. -->
+    <sys:String x:Key="Str_Kc_AddHead">هل تريد فتح {0} في Killendar؟</sys:String>
+    <sys:String x:Key="Str_Kc_AddBody">تُضاف نسخة إلى مجلد بياناتك وتُفتح. أما الملف الذي نقرت عليه نقرًا مزدوجًا فيبقى في مكانه دون مساس - إذ يُكتب في Killendar باستمرار، وهذا ليس مما يُفعل بملف على مشاركة شبكية أو في التنزيلات.</sys:String>
+    <sys:String x:Key="Str_Btn_Add">إضافة</sys:String>
+
+
+    <!-- Text-input context menu (replaces WPF's built-in Cut/Copy/Paste, which
+         ignores app-level menu styling). -->
+    <sys:String x:Key="Str_Ctx_Cut">قص</sys:String>
+    <sys:String x:Key="Str_Ctx_Copy">نسخ</sys:String>
+    <sys:String x:Key="Str_Ctx_Paste">لصق</sys:String>
+    <sys:String x:Key="Str_Ctx_SelectAll">تحديد الكل</sys:String>
+
+
+    <!-- Themed file dialog (FileDialog.xaml), replacing the Win32 open/save boxes.
+         Str_Sum_Counts takes {0} folders, {1} files. -->
+    <sys:String x:Key="Str_Btn_Replace">استبدال</sys:String>
+    <sys:String x:Key="Str_Dlg_FileName">اسم الملف:</sys:String>
+    <sys:String x:Key="Str_Dlg_FileType">نوع الملف:</sys:String>
+    <sys:String x:Key="Str_Dlg_Places">الأماكن</sys:String>
+    <sys:String x:Key="Str_Dlg_AllFiles">كل الملفات</sys:String>
+    <sys:String x:Key="Str_Dlg_NoMatchingFiles">لا يوجد هنا ما يطابق نوع الملف الحالي.</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSuchFolder">هذا المجلد غير موجود.</sys:String>
+    <sys:String x:Key="Str_Dlg_Preview">معاينة</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSuchFile">هذا الملف غير موجود.</sys:String>
+    <sys:String x:Key="Str_Dlg_OverwriteMsg">هل تريد استبدال {0}؟</sys:String>
+    <sys:String x:Key="Str_Sum_Counts">{0} مجلد، {1} ملف</sys:String>
+    <sys:String x:Key="Str_QA_Home">الرئيسي</sys:String>
+    <sys:String x:Key="Str_QA_Desktop">سطح المكتب</sys:String>
+    <sys:String x:Key="Str_QA_Documents">المستندات</sys:String>
+    <sys:String x:Key="Str_QA_Downloads">التنزيلات</sys:String>
+    <sys:String x:Key="Str_QA_Pictures">الصور</sys:String>
+    <sys:String x:Key="Str_Col_Name">الاسم</sys:String>
+    <sys:String x:Key="Str_Col_Size">الحجم</sys:String>
+    <sys:String x:Key="Str_Col_Modified">تاريخ التعديل</sys:String>
+    <sys:String x:Key="Str_TT_Up">مستوى أعلى</sys:String>
+    <sys:String x:Key="Str_Card_Quick">إجراءات سريعة</sys:String>
+    <sys:String x:Key="Str_Card_ShownPassword">كلمة المرور</sys:String>
+    <sys:String x:Key="Str_Card_ShownWithWindows">مع Windows</sys:String>
+    <sys:String x:Key="Str_Card_ShownBackups">النسخ الاحتياطية</sys:String>
+    <sys:String x:Key="Str_Card_ShownPrimary">الأساسي</sys:String>
+    <sys:String x:Key="Str_Card_ShownOneLine">سطر واحد</sys:String>
+    <sys:String x:Key="Str_Card_ShownFromTemplate">من قالب</sys:String>
+    <sys:String x:Key="Str_Card_ShownExplorer">مستكشف الملفات</sys:String>
+    <sys:String x:Key="Str_Card_ShownWhenIdle">عند الخمول</sys:String>
+    <sys:String x:Key="Str_Card_Edit">تخصيص هذه البطاقة</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">إعادة التعيين إلى الافتراضي</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">إعادة تعيين</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">مخفي</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">اسحب مربعًا إلى هنا لإخفائه</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">معروض دائمًا</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}، الموضع {1} من {2}</sys:String>
+    <sys:String x:Key="Str_TT_NewFolder">مجلد جديد (Ctrl+Shift+N)</sys:String>
+    <sys:String x:Key="Str_FD_NewFolder">مجلد جديد</sys:String>
+    <sys:String x:Key="Str_FD_FolderEmpty">اكتب اسمًا للمجلد.</sys:String>
+    <sys:String x:Key="Str_FD_FolderInvalid">لا يمكن أن يحتوي اسم المجلد على أي من هذه الأحرف: \ / : * ? " &lt; &gt; |</sys:String>
+    <sys:String x:Key="Str_FD_FolderReserved">اسم محجوز في Windows. اختر اسمًا آخر.</sys:String>
+    <sys:String x:Key="Str_FD_FolderTrailing">لا يمكن أن ينتهي اسم المجلد بنقطة أو مسافة.</sys:String>
+    <sys:String x:Key="Str_FD_FolderTooLong">هذا الاسم طويل جدًا. استخدم 255 حرفًا أو أقل.</sys:String>
+    <sys:String x:Key="Str_FD_FolderExists">يوجد هنا بالفعل مجلد أو ملف بهذا الاسم.</sys:String>
+    <sys:String x:Key="Str_FD_FolderFailed">تعذّر إنشاء المجلد:</sys:String>
+    <sys:String x:Key="Str_Key_Alt">Alt</sys:String>
+    <sys:String x:Key="Str_Key_Shift">Shift</sys:String>
+    <sys:String x:Key="Str_TT_ViewList">عرض القائمة</sys:String>
+    <sys:String x:Key="Str_TT_ViewIcons">عرض الأيقونات</sys:String>
+    <sys:String x:Key="Str_TT_ViewDetails">عرض التفاصيل</sys:String>
+    <sys:String x:Key="Str_TT_ShowHidden">إظهار العناصر المخفية وعناصر النظام</sys:String>
+    <sys:String x:Key="Str_TT_RecentLocations">المواقع الأخيرة</sys:String>
+    <sys:String x:Key="Str_Menu_PinPlace">تثبيت في الأماكن</sys:String>
+    <sys:String x:Key="Str_Menu_UnpinPlace">إزالة من الأماكن</sys:String>
+    <sys:String x:Key="Str_Btn_Edit">تحرير</sys:String>
+    <sys:String x:Key="Str_Side_NoAppointments">لا توجد مواعيد في هذا اليوم</sys:String>
+
+    <!-- Portable install (family install system) -->
+    <sys:String x:Key="Str_Portable">محمول</sys:String>
+    <sys:String x:Key="Str_Btn_Install">تثبيت Killendar</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallMsg">هل تريد تثبيت Killendar على هذا الكمبيوتر؟</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallBullets" xml:space="preserve">يتم نسخ Killendar إلى مجلد البرامج وإضافة إدخال في قائمة ابدأ.&#x0a;لا يتم المساس بملفات Killendar الخاصة بك، وتبقى هذه النسخة من ملف exe في مكانها.&#x0a;يُعاد تشغيل Killendar من الموقع المثبّت.</sys:String>
+    <sys:String x:Key="Str_Btn_DoInstall">تثبيت</sys:String>
+    <sys:String x:Key="Str_Chk_Desktop">إضافة اختصار على سطح المكتب</sys:String>
+    <sys:String x:Key="Str_Chk_AllUsers">التثبيت لجميع المستخدمين على هذا الكمبيوتر (يتطلب صلاحيات المسؤول)</sys:String>
+    <sys:String x:Key="Str_Install_AlreadyAllUsers">Killendar مثبّت بالفعل لجميع المستخدمين على هذا الكمبيوتر، لذا سيتم تحديث تلك النسخة. سيطلب Windows الإذن.</sys:String>
+    <sys:String x:Key="Str_Status_InstallFailed">لم يكتمل التثبيت - لا يزال Killendar يعمل كنسخة محمولة.</sys:String>
+    <sys:String x:Key="Str_Status_RelaunchDeferred">اكتمل التثبيت. بقي Killendar مفتوحًا لحماية العمل الذي تغيّر أثناء التثبيت.</sys:String>
+    <sys:String x:Key="Str_Btn_Yes">نعم</sys:String>
+    <sys:String x:Key="Str_Btn_No">لا</sys:String>
+    <sys:String x:Key="Str_Btn_OK">موافق</sys:String>
+    <sys:String x:Key="Str_Install_ConflictTitle">تعارض في تثبيت Killendar</sys:String>
+    <sys:String x:Key="Str_Install_ConflictRemovePerUser" xml:space="preserve">Killendar مثبّت مرتين. هل تريد إزالة النسخة الأخرى الخاصة بالمستخدم الآن؟&#x0a;&#x0a;لن تتم إزالة التقاويم والإعدادات الخاصة بك.</sys:String>
+    <sys:String x:Key="Str_Install_ConflictRemoveAllUsers" xml:space="preserve">Killendar مثبّت مرتين. هل تريد إزالة النسخة الأخرى الخاصة بجميع المستخدمين الآن؟&#x0a;&#x0a;لن تتم إزالة التقاويم والإعدادات الخاصة بك.</sys:String>
+    <sys:String x:Key="Str_Install_ConflictBusyPerUser" xml:space="preserve">النسخة الأخرى الخاصة بالمستخدم قيد الاستخدام، لذلك لم تتم إزالتها.&#x0a;&#x0a;أغلق Killendar في كل مكان يعمل فيه، ثم شغّل Killendar مرة أخرى.</sys:String>
+    <sys:String x:Key="Str_Install_ConflictBusyAllUsers" xml:space="preserve">النسخة الأخرى الخاصة بجميع المستخدمين قيد الاستخدام، لذلك لم تتم إزالتها.&#x0a;&#x0a;أغلق Killendar في كل مكان يعمل فيه، ثم شغّل Killendar مرة أخرى.</sys:String>
+    <sys:String x:Key="Str_Install_Downgrade" xml:space="preserve">أنت على وشك تثبيت إصدار أقدم ({0}) فوق الإصدار المثبّت حاليًا ({1}).&#x0a;&#x0a;هل تريد الرجوع إلى إصدار أقدم على أي حال؟</sys:String>
+    <sys:String x:Key="Str_Install_Unsigned" xml:space="preserve">تم رفض التثبيت: ملف EXE الجاري تشغيله لا يحمل توقيع Authenticode صالحًا.&#x0a;&#x0a;لا يمكن تثبيت سوى الإصدارات الموقّعة من Killendar.</sys:String>
+    <sys:String x:Key="Str_Install_WriteFailed" xml:space="preserve">تعذّرت كتابة النسخة المثبّتة في:&#x0a;{0}&#x0a;&#x0a;{1}&#x0a;&#x0a;أغلق أي نافذة Killendar مفتوحة، ثم شغّل برنامج التثبيت مرة أخرى.</sys:String>
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">فشل التثبيت:&#x0a;{0}</sys:String>
+    <sys:String x:Key="Str_Uninstall_Title">هل تريد إلغاء تثبيت Killendar؟</sys:String>
+    <sys:String x:Key="Str_Uninstall_Body" xml:space="preserve">سيتم الاحتفاظ بمواعيدك.&#x0a;&#x0a;تكتمل الإزالة بعد إغلاق Killendar. الحالة والملفات المساعدة المحتفظ بها:&#x0a;{0}</sys:String>
+    <sys:String x:Key="Str_Btn_Uninstall">إلغاء التثبيت</sys:String>
+    <sys:String x:Key="Str_Uninstall_ElevationFailed" xml:space="preserve">تعذّر على إلغاء التثبيت طلب صلاحيات المسؤول:&#x0a;{0}</sys:String>
+    <sys:String x:Key="Str_Uninstall_CouldNotStart" xml:space="preserve">تعذّر بدء إلغاء التثبيت. النتيجة: {0}&#x0a;&#x0a;الملفات المحتفظ بها والحالة، إن تم إنشاؤها:&#x0a;{1}</sys:String>
+    <sys:String x:Key="Str_Settings_NotSaved">تعذّر حفظ ملف الإعدادات.</sys:String>
+    <sys:String x:Key="Str_Settings_RenameUndone">تعذّر حفظ ملف الإعدادات، لذلك تم التراجع عن إعادة التسمية.</sys:String>
+    <sys:String x:Key="Str_Settings_DeleteNotSaved">تم حذف ملف Killendar، لكن تعذّر حفظ ملف الإعدادات، لذلك قد يفتح التشغيل التالي ملف Killendar فارغًا بالاسم نفسه.</sys:String>
+
+    <!-- Shortcuts overlay (F1). One binding table in Shell/ShortcutsOverlay.cs feeds both the
+         list and the keyboard map, so each of these is used in exactly one place. -->
+    <sys:String x:Key="Str_KS_Title">اختصارات لوحة المفاتيح</sys:String>
+    <sys:String x:Key="Str_KS_ViewList">القائمة</sys:String>
+    <sys:String x:Key="Str_KS_ViewMap">لوحة المفاتيح</sys:String>
+    <sys:String x:Key="Str_KS_Hint">تتوقف المفاتيح المفردة عن العمل أثناء الكتابة</sys:String>
+    <sys:String x:Key="Str_TT_Shortcuts">اختصارات لوحة المفاتيح (F1)</sys:String>
+    <sys:String x:Key="Str_KS_GrpViews">طرق العرض</sys:String>
+    <sys:String x:Key="Str_KS_GrpNav">التنقل</sys:String>
+    <sys:String x:Key="Str_KS_GrpAppt">المواعيد</sys:String>
+    <sys:String x:Key="Str_KS_GrpFile">ملف</sys:String>
+    <sys:String x:Key="Str_KS_GrpHelp">المساعدة</sys:String>
+    <sys:String x:Key="Str_KS_Month">عرض الشهر</sys:String>
+    <sys:String x:Key="Str_KS_Week">عرض الأسبوع</sys:String>
+    <sys:String x:Key="Str_KS_Day">عرض اليوم</sys:String>
+    <sys:String x:Key="Str_KS_Agenda">عرض جدول الأعمال</sys:String>
+    <sys:String x:Key="Str_KS_Year">عرض السنة</sys:String>
+    <sys:String x:Key="Str_KS_QuickAdd">موعد جديد من جملة</sys:String>
+    <sys:String x:Key="Str_KS_History">الرجوع أو التقدم عبر طرق العرض التي زرتها</sys:String>
+    <sys:String x:Key="Str_KS_FreeTime">البحث عن وقت فارغ</sys:String>
+    <sys:String x:Key="Str_KS_Prev">الشهر أو الأسبوع أو اليوم السابق</sys:String>
+    <sys:String x:Key="Str_KS_Next">الشهر أو الأسبوع أو اليوم التالي</sys:String>
+    <sys:String x:Key="Str_KS_Today">الانتقال إلى اليوم</sys:String>
+    <sys:String x:Key="Str_KS_New">موعد جديد هنا</sys:String>
+    <sys:String x:Key="Str_KS_Panel">لوحة الموعد</sys:String>
+    <sys:String x:Key="Str_Sidebar">الشريط الجانبي</sys:String>
+    <sys:String x:Key="Str_Sidebar_Left">اليمين</sys:String>
+    <sys:String x:Key="Str_Sidebar_Right">اليسار</sys:String>
+    <sys:String x:Key="Str_KS_SidebarSide">نقل الشريط الجانبي يمينًا / يسارًا</sys:String>
+    <sys:String x:Key="Str_KS_AltMove">نقل النافذة</sys:String>
+    <sys:String x:Key="Str_KS_AltResize">تغيير حجم النافذة من أقرب حافة أو زاوية</sys:String>
+    <sys:String x:Key="Str_KS_SaveAppt">حفظ الموعد الجاري تحريره</sys:String>
+    <sys:String x:Key="Str_KS_DeleteAppt">حذف الموعد الجاري تحريره</sys:String>
+    <sys:String x:Key="Str_KS_AllDay">تبديل خيار طوال اليوم أثناء التحرير</sys:String>
+    <sys:String x:Key="Str_KS_Repeats">فتح خيارات التكرار أثناء التحرير</sys:String>
+    <sys:String x:Key="Str_KS_ShrinkAppt">تصغير أو توسيع موعد الشهر المحدد</sys:String>
+    <sys:String x:Key="Str_KS_Import">استيراد ملف تقويم</sys:String>
+    <sys:String x:Key="Str_KS_Export">تصدير التقويم</sys:String>
+    <sys:String x:Key="Str_KS_Reload">إعادة تحميل ملف Killendar المفتوح</sys:String>
+    <sys:String x:Key="Str_KS_ThisList">قائمة الاختصارات هذه</sys:String>
+    <sys:String x:Key="Str_KS_About">بطاقة حول</sys:String>
+    <sys:String x:Key="Str_KS_Close">إغلاق اللوحة أو البطاقة</sys:String>
+    <sys:String x:Key="Str_Status_Reloaded">تمت إعادة تحميل ملف Killendar المفتوح من القرص.</sys:String>
+    <sys:String x:Key="Str_TT_DataFolder">تغيير مجلد Killendar</sys:String>
+    <sys:String x:Key="Str_TT_PortableFolder">استخدام المجلد الموجود بجانب Killendar.exe</sys:String>
+    <sys:String x:Key="Str_TT_StorageOptions">خيارات مجلد Killendar</sys:String>
+    <sys:String x:Key="Str_Menu_OpenDataFolder">فتح مجلد Killendar الحالي</sys:String>
+    <sys:String x:Key="Str_Menu_ChooseDataFolder">اختيار مجلد آخر...</sys:String>
+    <sys:String x:Key="Str_Menu_PortableDataFolder">استخدام المجلد الموجود بجانب Killendar.exe</sys:String>
+    <sys:String x:Key="Str_Kc_ShownOpenFolder">فتح المجلد</sys:String>
+    <sys:String x:Key="Str_Kc_ShownChooseFolder">اختيار مجلد</sys:String>
+    <sys:String x:Key="Str_Kc_ShownPortableFolder">المجلد المحمول</sys:String>
+    <sys:String x:Key="Str_Kc_DataFolderTitle">اختيار مجلد Killendar</sys:String>
+    <sys:String x:Key="Str_Kc_DataFolderChanged">مجلد Killendar: {0}</sys:String>
+    <sys:String x:Key="Str_Kc_DataFolderFailed">تعذّر استخدام هذا المجلد: {0}</sys:String>
+
+    <!-- Categories -->
+    <sys:String x:Key="Str_Fld_Categories">الفئات</sys:String>
+    <sys:String x:Key="Str_Fld_Reminder">التذكير</sys:String>
+    <sys:String x:Key="Str_Rem_None">بدون تذكير</sys:String>
+    <sys:String x:Key="Str_Rem_AtStart">عند وقت البدء</sys:String>
+    <sys:String x:Key="Str_Rem_Minutes">قبل {0} دقيقة</sys:String>
+    <sys:String x:Key="Str_Rem_Hour">قبل ساعة واحدة</sys:String>
+    <sys:String x:Key="Str_Rem_Hours">قبل {0} ساعة</sys:String>
+    <sys:String x:Key="Str_Rem_Day">قبل يوم واحد</sys:String>
+    <sys:String x:Key="Str_Rem_Days">قبل {0} يوم</sys:String>
+    <sys:String x:Key="Str_Rem_DayBeforeAt">في اليوم السابق عند {0}</sys:String>
+    <sys:String x:Key="Str_Rem_Head">التذكيرات</sys:String>
+    <sys:String x:Key="Str_Rem_Snooze">غفوة</sys:String>
+    <sys:String x:Key="Str_Rem_SnoozeFor">لمدة {0} دقيقة</sys:String>
+    <sys:String x:Key="Str_Rem_SnoozeHour">لمدة ساعة واحدة</sys:String>
+    <sys:String x:Key="Str_Rem_Dismiss">تجاهل</sys:String>
+    <sys:String x:Key="Str_Rem_DismissAll">تجاهل الكل</sys:String>
+    <sys:String x:Key="Str_Rem_Open">فتح Killendar</sys:String>
+    <sys:String x:Key="Str_Rem_Locked">حان موعد {0} تذكيرات. افتح قفل Killendar لعرضها.</sys:String>
+    <sys:String x:Key="Str_Rem_DueCount">حان موعد {0} تذكيرات. افتح Killendar لعرضها.</sys:String>
+    <sys:String x:Key="Str_Rem_More">و{0} أخرى</sys:String>
+    <sys:String x:Key="Str_TT_Duplicate">تكرار (Ctrl+D)</sys:String>
+    <sys:String x:Key="Str_Status_Duplicated">هذه نسخة. غيّر ما تحتاجه ثم احفظ.</sys:String>
+    <sys:String x:Key="Str_TT_Templates">القوالب</sys:String>
+    <sys:String x:Key="Str_Tpl_Save">حفظ كقالب</sys:String>
+    <sys:String x:Key="Str_Tpl_None">لا توجد قوالب بعد</sys:String>
+    <sys:String x:Key="Str_Tpl_Delete">حذف القالب</sys:String>
+    <sys:String x:Key="Str_Tpl_NewFrom">جديد من قالب</sys:String>
+    <sys:String x:Key="Str_Status_TplSaved">تم حفظ القالب {0}</sys:String>
+    <sys:String x:Key="Str_Status_TplDeleted">تم حذف القالب {0}</sys:String>
+    <sys:String x:Key="Str_Status_TplUndo">تراجع</sys:String>
+    <sys:String x:Key="Str_Tpl_NeedsTitle">أعطِ الموعد عنوانًا لتسمية القالب.</sys:String>
+    <sys:String x:Key="Str_Status_Overlaps">يتداخل مع {0}.</sys:String>
+    <sys:String x:Key="Str_Status_OverlapsMore">يتداخل مع {0} و{1} أخرى.</sys:String>
+    <sys:String x:Key="Str_KS_Duplicate">تكرار الموعد الجاري تحريره</sys:String>
+    <sys:String x:Key="Str_KS_Nudge">تحريك الموعد الجاري تحريره بمقدار 15 دقيقة أو يوم</sys:String>
+    <sys:String x:Key="Str_Fld_Meeting">الاجتماع</sys:String>
+    <sys:String x:Key="Str_Meet_Organizer">المنظّم: {0}</sys:String>
+    <sys:String x:Key="Str_Meet_Accepted">قبل</sys:String>
+    <sys:String x:Key="Str_Meet_Declined">رفض</sys:String>
+    <sys:String x:Key="Str_Meet_Tentative">ربما</sys:String>
+    <sys:String x:Key="Str_Meet_NoReply">لم يرد بعد</sys:String>
+    <sys:String x:Key="Str_Meet_Delegated">فوّض</sys:String>
+    <sys:String x:Key="Str_Meet_Join">الانضمام إلى الاجتماع</sys:String>
+    <sys:String x:Key="Str_Meet_JoinOpens">يفتح {0} في المتصفح</sys:String>
+    <sys:String x:Key="Str_Meet_Private">وضع المنظّم علامة خاص</sys:String>
+    <sys:String x:Key="Str_Chk_ShowAsFree">إظهار كمتاح</sys:String>
+    <sys:String x:Key="Str_Html_Legend">الفئات</sys:String>
+    <sys:String x:Key="Str_Rep_OnDay">في اليوم {0}</sys:String>
+    <sys:String x:Key="Str_Rep_OnNth1">في أول {0}</sys:String>
+    <sys:String x:Key="Str_Rep_OnNth2">في ثاني {0}</sys:String>
+    <sys:String x:Key="Str_Rep_OnNth3">في ثالث {0}</sys:String>
+    <sys:String x:Key="Str_Rep_OnNth4">في رابع {0}</sys:String>
+    <sys:String x:Key="Str_Rep_OnLast">في آخر {0}</sys:String>
+    <sys:String x:Key="Str_Rep_AlsoOn">وأيضًا في</sys:String>
+    <sys:String x:Key="Str_Rep_AddDate">إضافة هذا التاريخ</sys:String>
+    <sys:String x:Key="Str_Rep_RemoveDate">إزالة {0}</sys:String>
+    <sys:String x:Key="Str_Rep_OnDayOff">عند الوقوع في يوم عطلة</sys:String>
+    <sys:String x:Key="Str_Rep_ShiftKeep">إبقاء التاريخ</sys:String>
+    <sys:String x:Key="Str_Rep_ShiftNext">يوم العمل التالي</sys:String>
+    <sys:String x:Key="Str_Rep_ShiftBefore">يوم العمل السابق</sys:String>
+    <sys:String x:Key="Str_Rep_EveryWorkday">كل يوم عمل</sys:String>
+    <sys:String x:Key="Str_Lbl_Holidays">العطلات من</sys:String>
+    <sys:String x:Key="Str_Hol_Hint">المواعيد طوال اليوم فيه هي عطلات: تظهر مظلّلة، ويمكن للتكرارات أن تتجنبها.</sys:String>
+    <sys:String x:Key="Str_Hol_Locked">مقفل. افتح قفله لاستخدام عطلاته.</sys:String>
+    <sys:String x:Key="Str_Hol_Holiday">عطلة</sys:String>
+    <sys:String x:Key="Str_Hol_DayTip">{0} عطلة</sys:String>
+    <sys:String x:Key="Str_Html_WeekOf">أسبوع {0}</sys:String>
+    <sys:String x:Key="Str_Exp_PageHead">صفحة الويب والطباعة</sys:String>
+    <sys:String x:Key="Str_Exp_IncLocations">تضمين المواقع</sys:String>
+    <sys:String x:Key="Str_Exp_IncDescriptions">تضمين الأوصاف</sys:String>
+    <sys:String x:Key="Str_Exp_IncAttendees">تضمين الحضور</sys:String>
+    <sys:String x:Key="Str_Hint_NoCategories">لا توجد فئات بعد. أضف بعضها من شريط الأيقونات الجانبي.</sys:String>
+    <sys:String x:Key="Str_TT_Categories">الفئات</sys:String>
+    <!-- Density.cs appends the current lines-per-hour in brackets, so this reads
+         "Grid density - click or scroll  (2)". {0} in the status line is that same number. -->
+    <sys:String x:Key="Str_TT_Density">كثافة الشبكة - انقر أو مرّر</sys:String>
+    <sys:String x:Key="Str_TT_DensityPanel">انقر بزر الماوس الأيمن لتفاصيل لوحة اليوم</sys:String>
+    <sys:String x:Key="Str_Density_PanelHead">تفاصيل لوحة اليوم</sys:String>
+    <sys:String x:Key="Str_Density_Panel0">سطر واحد لكل موعد</sys:String>
+    <sys:String x:Key="Str_Density_Panel1">العناوين كاملة</sys:String>
+    <sys:String x:Key="Str_Density_Panel2">العناوين والأماكن</sys:String>
+    <sys:String x:Key="Str_Density_Panel3">كل شيء</sys:String>
+    <sys:String x:Key="Str_St_Density">كثافة الشبكة: {0} سطر في الساعة</sys:String>
+    <sys:String x:Key="Str_St_AppSize">حجم التطبيق {0}%</sys:String>
+    <sys:String x:Key="Str_TT_WorkWeek">أسبوع عمل من 5 أيام</sys:String>
+    <sys:String x:Key="Str_Btn_WorkWeek">5 أيام</sys:String>
+    <sys:String x:Key="Str_St_WorkWeekOn">يعرض عرض الأسبوع أسبوع العمل (الاثنين - الجمعة)</sys:String>
+    <sys:String x:Key="Str_St_WorkWeekOff">يعرض عرض الأسبوع الأسبوع كاملًا</sys:String>
+    <sys:String x:Key="Str_Cat_Title">الفئات</sys:String>
+    <sys:String x:Key="Str_Cat_MakePrimary">جعلها أساسية</sys:String>
+    <sys:String x:Key="Str_Cat_Hint">ألوان ملف Killendar هذا. يمكن أن يحمل الموعد أكثر من فئة؛ وتحدد الأولى لونه.</sys:String>
+    <sys:String x:Key="Str_Cat_NeedName">أعطِ الفئة اسمًا.</sys:String>
+    <sys:String x:Key="Str_Cat_Exists">توجد فئة بهذا الاسم بالفعل.</sys:String>
+    <sys:String x:Key="Str_Cat_DeleteHead">هل تريد حذف {0}؟</sys:String>
+    <sys:String x:Key="Str_Cat_DeleteBody">ستتم إزالتها من كل موعد يحملها. أما المواعيد نفسها فلن تتأثر.</sys:String>
+    <sys:String x:Key="Str_Btn_CatAdd">إضافة</sys:String>
+    <sys:String x:Key="Str_Btn_Done">تم</sys:String>
+    <sys:String x:Key="Str_TT_CatPickColor">اختيار لون للفئة الجديدة</sys:String>
+    <sys:String x:Key="Str_TT_CatRecolor">تغيير اللون</sys:String>
+    <sys:String x:Key="Str_TT_CatRename">إعادة تسمية</sys:String>
+    <sys:String x:Key="Str_TT_CatDelete">حذف</sys:String>
+
+    <!-- Color picker -->
+    <sys:String x:Key="Str_Dlg_PickColor">اختيار لون</sys:String>
+    <sys:String x:Key="Str_Color_Name">اللون</sys:String>
+    <sys:String x:Key="Str_TT_Eyedropper">اختيار لون من أي مكان على الشاشة</sys:String>
+    <sys:String x:Key="Str_Btn_Reset">إعادة تعيين</sys:String>
+    <sys:String x:Key="Str_TT_ReplaceSwatch">انقر، ثم انقر على عينة لتعيينها إلى اللون الحالي</sys:String>
+    <sys:String x:Key="Str_TT_ResetSwatches">إعادة العينات إلى الإعدادات الافتراضية</sys:String>
+    <sys:String x:Key="Str_TT_SwatchReplace">انقر لتعيين هذه العينة إلى اللون الحالي</sys:String>
+    <sys:String x:Key="Str_TT_SwatchUse">انقر لاستخدام هذا اللون</sys:String>
+
+    <sys:String x:Key="Str_KS_OnlineHelp">الدليل الكامل وطرق الاستخدام عبر الإنترنت</sys:String>
+    <sys:String x:Key="Str_Scroll_PageUp">صفحة لأعلى</sys:String>
+    <sys:String x:Key="Str_Scroll_PageDown">صفحة لأسفل</sys:String>
+    <sys:String x:Key="Str_Scroll_PageLeft">صفحة لليمين</sys:String>
+    <sys:String x:Key="Str_Scroll_PageRight">صفحة لليسار</sys:String>
+    <sys:String x:Key="Str_Rail_Flip">نقل الأيقونات إلى الجانب الآخر</sys:String>
+    <sys:String x:Key="Str_Exp_CsvSafety">النص في ملف CSV الذي قد يُفسَّر كصيغة يبدأ بفاصلة عليا. قد تُبقي تطبيقات التقويم هذه الفاصلة العليا عند الاستيراد.</sys:String>
+    <sys:String x:Key="Str_Dlg_InvalidPath">أدخل اسم ملف أو مسارًا صالحًا.</sys:String>
+    <sys:String x:Key="Str_Exp_ForeverRange">لا تُصدَّر السلاسل غير المنتهية إلا ضمن هذا النطاق: {0} إلى {1}.</sys:String>
+    <sys:String x:Key="Str_Exp_RangeRequired">يدعم تصدير التقويم كاملًا ما يصل إلى {0} من المواعيد المتكررة. اختر نطاقًا زمنيًا.</sys:String>
+    <sys:String x:Key="Str_Color_Red">أحمر</sys:String>
+    <sys:String x:Key="Str_Color_Green">أخضر</sys:String>
+    <sys:String x:Key="Str_Color_Blue">أزرق</sys:String>
+    <sys:String x:Key="Str_Color_Orange">برتقالي</sys:String>
+    <sys:String x:Key="Str_Color_Yellow">أصفر</sys:String>
+    <sys:String x:Key="Str_Color_Teal">أزرق مخضر</sys:String>
+    <sys:String x:Key="Str_Color_Purple">أرجواني</sys:String>
+    <sys:String x:Key="Str_Color_Magenta">أرجواني فاتح</sys:String>
+    <sys:String x:Key="Str_Color_Hex">لون سداسي عشري</sys:String>
+    <sys:String x:Key="Str_Color_SatValue">التشبع والسطوع</sys:String>
+    <sys:String x:Key="Str_Color_Hue">تدرج اللون</sys:String>
+    <sys:String x:Key="Str_Scroll_Up">تمرير لأعلى</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">الشهر السابق</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">الشهر التالي</sys:String>
+    <sys:String x:Key="Str_Scroll_Down">تمرير لأسفل</sys:String>
+    <sys:String x:Key="Str_Scroll_Left">تمرير لليمين</sys:String>
+    <sys:String x:Key="Str_Scroll_Right">تمرير لليسار</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">ما الجديد في {0}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">حسنًا</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">الأمان</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">تم الإصلاح</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">تم التغيير</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">تمت الإضافة</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">تمت الإزالة</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">قيد الإيقاف</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">إظهار سجل التغييرات بعد التحديثات</sys:String>
+</ResourceDictionary>

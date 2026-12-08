@@ -96,20 +96,25 @@ namespace Killendar.Shell
             var menu = Controls.KillendarCards.Menu();
             menu.Items.Add(Controls.KillendarCards.Header(menu, Loc("Str_Sidebar")));
             var tiles = new System.Collections.Generic.List<KillerFamily.Controls.CardTile>();
+            // A right-to-left interface mirrors the window, so the panel's left column shows on the right.
+            // The icon and the key go by the side you see; the right-to-left strings files already name
+            // Str_Sidebar_Left as the right.
+            bool mirrored = FlowDirection == FlowDirection.RightToLeft;
             foreach (bool right in new[] { false, true })
             {
                 bool side = right;
+                bool onScreenRight = right != mirrored;
                 tiles.Add(new KillerFamily.Controls.CardTile(
-                    (right ? SidebarSide.Right : SidebarSide.Left).TileGlyph(),
+                    (onScreenRight ? SidebarSide.Right : SidebarSide.Left).TileGlyph(),
                     Loc(right ? "Str_Sidebar_Right" : "Str_Sidebar_Left"),
-                    right ? "Alt+Shift+Right" : "Alt+Shift+Left",
+                    onScreenRight ? "Alt+Shift+Right" : "Alt+Shift+Left",
                     () => SelectSidebarSide(side)) { Checked = right == _sidebarRight });
             }
             menu.Items.Add(Controls.KillendarCards.Grid(menu, tiles));
             var altShift = ModifierKeys.Alt | ModifierKeys.Shift;
             Controls.KillendarCards.Keys(menu,
-                (Key.Left, altShift, () => SelectSidebarSide(false)),
-                (Key.Right, altShift, () => SelectSidebarSide(true)));
+                (Services.MirroredKeys.Logical(Key.Left, FlowDirection), altShift, () => SelectSidebarSide(false)),
+                (Services.MirroredKeys.Logical(Key.Right, FlowDirection), altShift, () => SelectSidebarSide(true)));
             menu.PlacementTarget = (UIElement)sender;
             menu.IsOpen = true;
             e.Handled = true;

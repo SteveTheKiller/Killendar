@@ -59,6 +59,18 @@ namespace Killendar.Tests
         public void DatesAndTimesResolve(string text, int y, int mo, int d, int h, int mi)
             => Assert.Equal(new DateTime(y, mo, d, h, mi, 0), Parse(text).Start);
 
+        // A Persian keyboard types Persian digits and an Arabic one can type Arabic-Indic digits. Regex \d
+        // matches them, but int.Parse does not read them, so a time typed that way threw.
+        [Theory]
+        [InlineData("dentist ۱۲:۳۰")]   // Persian 12:30
+        [InlineData("dentist ١٢:٣٠")]   // Arabic-Indic 12:30
+        public void EasternArabicDigitsReadAsATime(string text)
+        {
+            var r = Parse(text);
+            Assert.Equal(new DateTime(2026, 11, 18, 12, 30, 0), r.Start);
+            Assert.Equal("dentist", r.Title);
+        }
+
         [Fact]
         public void APastTimeWithNoDateMeansTomorrow()
             => Assert.Equal(new DateTime(2026, 11, 19, 9, 0, 0), Parse("dentist 9am").Start);

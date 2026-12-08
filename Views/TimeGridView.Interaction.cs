@@ -193,7 +193,7 @@ namespace Killendar.Views
                     ShowKeySlot();
                     return;
                 }
-                if (CalendarKeyboard.DayTarget(canvas.Date, e.Key, rows: false) is DateTime day &&
+                if (CalendarKeyboard.DayTarget(canvas.Date, e.Key, rows: false, canvas.FlowDirection) is DateTime day &&
                     VisualTreeHelper.GetParent(canvas) is Panel columns &&
                     columns.Children.OfType<CalendarKeyboard.SlotCanvas>().FirstOrDefault(c => c.Date == day) is { } next)
                 {

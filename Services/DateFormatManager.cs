@@ -33,6 +33,9 @@ namespace Killendar.Services
             _time = Enum.TryParse<TimeStyle>(GetSetting("TimeStyle"), out var t) ? t : _time;
         }
 
+        /// <summary>Which way the interface reads: the language's direction, swapped in tests.</summary>
+        internal static Func<System.Windows.FlowDirection> InterfaceDirection { get; set; } = () => LayoutDirection.Current;
+
         private static TimeStyle _time = TimeStyle.FollowWindows;
         public static TimeStyle CurrentTime => _time;
 
@@ -117,12 +120,21 @@ namespace Killendar.Services
         /// <summary>A time of day: "1:05 PM" or "13:05", or the culture's own short time.</summary>
         public static string Time(DateTime t) => Time(t, CultureInfo.CurrentCulture);
 
-        public static string Time(DateTime t, CultureInfo culture) => _time switch
+        public static string Time(DateTime t, CultureInfo culture) => InOrder(_time switch
         {
             TimeStyle.TwelveHour     => t.ToString("h:mm tt", ClockFormat(culture)),
             TimeStyle.TwentyFourHour => t.ToString("HH:mm", culture),
             _ => Uses12Hour(culture) ? t.ToString("h:mm tt", ClockFormat(culture)) : t.ToString("HH:mm", culture),
-        };
+        }, culture);
+
+        /// <summary>
+        /// A time written left to right (an English "8 AM") inside a right-to-left interface opens
+        /// with a left-to-right mark. Without it the line's direction puts the number after the AM.
+        /// </summary>
+        private static string InOrder(string time, CultureInfo culture) =>
+            InterfaceDirection() == System.Windows.FlowDirection.RightToLeft && !culture.TextInfo.IsRightToLeft
+                ? "‎" + time
+                : time;
 
         /// <summary>The short form month chips use, where there is no room for AM/PM.</summary>
         public static string CompactTime(DateTime t) =>
@@ -133,7 +145,7 @@ namespace Killendar.Services
         {
             var at = DateTime.Today.AddHours(hour);
             var culture = CultureInfo.CurrentCulture;
-            return Uses12Hour(culture) ? at.ToString("h tt", ClockFormat(culture)) : at.ToString("HH:mm", culture);
+            return InOrder(Uses12Hour(culture) ? at.ToString("h tt", ClockFormat(culture)) : at.ToString("HH:mm", culture), culture);
         }
 
         /// <summary>Month and day in the chosen date style, without the year: "10/22", "22/10",

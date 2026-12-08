@@ -178,7 +178,8 @@ namespace Killendar.Shell
             // or closes it. Safe while typing for the same reason. (SidebarDock.cs)
             if (alt && shift && !ctrl && (e.SystemKey == Key.Left || e.SystemKey == Key.Right))
             {
-                bool right = e.SystemKey == Key.Right;
+                // The arrow of the side you see: mirrored, the panel's right column shows on the left.
+                bool right = Services.MirroredKeys.Logical(e.SystemKey, FlowDirection) == Key.Right;
                 if (!e.IsRepeat)
                 {
                     if (right == _sidebarRight) SidebarToggle_Click(this, new RoutedEventArgs());

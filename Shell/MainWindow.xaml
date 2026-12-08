@@ -919,8 +919,10 @@
                                ToolTip="{DynamicResource Str_Btn_Install}" kfc:FooterLink.IsLink="True" kfc:FooterLink.Click="Install_Click"
                                Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}"
                                FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                    <!-- 25px trailing margin ends the copyright 8px before the corner grip (family standard). -->
-                    <TextBlock Text="&#x00A9; 2026 Steve the Killer" kfc:FooterLink.NavigateUri="https://thekiller.net"
+                    <!-- 25px trailing margin ends the copyright 8px before the corner grip (family standard).
+                         The line is English, so it keeps its own reading order in a right-to-left
+                         interface; mirrored with the rest, its © landed at the far end (LayoutDirection.cs). -->
+                    <TextBlock Text="&#x00A9; 2026 Steve the Killer" FlowDirection="LeftToRight" kfc:FooterLink.NavigateUri="https://thekiller.net"
                                Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontSize="16" TextOptions.TextFormattingMode="Ideal"
                                VerticalAlignment="Center" FontFamily="{DynamicResource BrandSansFont}" Margin="0,0,25,0"/>
                 </StackPanel>

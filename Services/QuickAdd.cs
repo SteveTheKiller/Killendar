@@ -143,7 +143,7 @@ namespace Killendar.Services
                     int j = i + atLength;
                     // "at 7" is a time, not a place.
                     if (BareHour.Match(Word(tokens[j])) is { Success: true } bh &&
-                        int.Parse(bh.Groups["h"].Value, CultureInfo.InvariantCulture) is int hour && hour <= 23)
+                        Number(bh.Groups["h"].Value, CultureInfo.InvariantCulture) is int hour && hour <= 23)
                     {
                         start = TimeSpan.FromHours(hour);
                         startIsBareHour = hour >= 1 && hour <= 11;
@@ -277,6 +277,19 @@ namespace Killendar.Services
             for (int k = from; k < from + count && k < used.Length; k++) used[k] = true;
         }
 
+        /// <summary>A number the patterns matched. Regex \d also matches the digits a Persian, Arabic or
+        /// Bengali keyboard types, which int.Parse does not read, so each becomes its ASCII digit first.</summary>
+        private static int Number(string digits, IFormatProvider provider) => int.Parse(AsciiDigits(digits), provider);
+
+        private static string AsciiDigits(string text)
+        {
+            var chars = text.ToCharArray();
+            for (int i = 0; i < chars.Length; i++)
+                if (char.IsDigit(chars[i]) && chars[i] > '9')
+                    chars[i] = (char)('0' + (int)char.GetNumericValue(chars[i]));
+            return new string(chars);
+        }
+
         /// <summary>The token without the trailing punctuation a sentence adds.</summary>
         private static string Word(string token) => token.TrimEnd(',', ';', '!', '?');
 
@@ -329,14 +342,14 @@ namespace Killendar.Services
             var first = DayNumber.Match(tokens[i]);
             var second = DayNumber.Match(tokens[i + 1]);
             if (Month(Word(tokens[i]), culture) is int m1 && second.Success)
-            { month = m1; day = int.Parse(second.Groups["d"].Value, CultureInfo.InvariantCulture); }
+            { month = m1; day = Number(second.Groups["d"].Value, CultureInfo.InvariantCulture); }
             else if (first.Success && Month(Word(tokens[i + 1]), culture) is int m2)
-            { month = m2; day = int.Parse(first.Groups["d"].Value, CultureInfo.InvariantCulture); }
+            { month = m2; day = Number(first.Groups["d"].Value, CultureInfo.InvariantCulture); }
             else return false;
             count = 2;
             int? year = null;
             if (i + 2 < tokens.Count && Year.Match(tokens[i + 2]) is { Success: true } y)
-            { year = int.Parse(y.Groups["y"].Value, CultureInfo.InvariantCulture); count = 3; }
+            { year = Number(y.Groups["y"].Value, CultureInfo.InvariantCulture); count = 3; }
             return Resolve(year, month, day, now, out date);
         }
 
@@ -350,9 +363,9 @@ namespace Killendar.Services
             if (m.Groups["sep"].Value == "." && !m.Groups["c"].Success &&
                 !culture.DateTimeFormat.DateSeparator.Contains("."))
                 return false;
-            int a = int.Parse(m.Groups["a"].Value, CultureInfo.InvariantCulture);
-            int b = int.Parse(m.Groups["b"].Value, CultureInfo.InvariantCulture);
-            int? c = m.Groups["c"].Success ? int.Parse(m.Groups["c"].Value, CultureInfo.InvariantCulture) : null;
+            int a = Number(m.Groups["a"].Value, CultureInfo.InvariantCulture);
+            int b = Number(m.Groups["b"].Value, CultureInfo.InvariantCulture);
+            int? c = m.Groups["c"].Success ? Number(m.Groups["c"].Value, CultureInfo.InvariantCulture) : null;
             int month, day;
             int? year;
             string order = DateOrder(culture);
@@ -404,8 +417,8 @@ namespace Killendar.Services
             time = default; mark = "";
             var m = Clock.Match(Word(token));
             if (!m.Success) return false;
-            int h = int.Parse(m.Groups["h"].Value, CultureInfo.InvariantCulture);
-            int min = m.Groups["m"].Success ? int.Parse(m.Groups["m"].Value, CultureInfo.InvariantCulture) : 0;
+            int h = Number(m.Groups["h"].Value, CultureInfo.InvariantCulture);
+            int min = m.Groups["m"].Success ? Number(m.Groups["m"].Value, CultureInfo.InvariantCulture) : 0;
             mark = m.Groups["s"].Value.ToLowerInvariant();
             if (requireMark && mark.Length == 0 && !m.Groups["m"].Success) return false;
             string use = mark.Length > 0 ? mark : impliedMark ?? "";
@@ -454,7 +467,7 @@ namespace Killendar.Services
                 if (i + 1 >= tokens.Count || !Unit.IsMatch(Word(tokens[i + 1]))) return false;
                 unit = Word(tokens[i + 1]); count = 2;
             }
-            if (!double.TryParse(m.Groups["n"].Value.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out double n) || n <= 0)
+            if (!double.TryParse(AsciiDigits(m.Groups["n"].Value).Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out double n) || n <= 0)
                 return false;
             bool hours = char.ToLowerInvariant(unit[0]) == 'h';
             if (double.IsNaN(n) || double.IsInfinity(n) || n > (hours ? 14 * 24 : 14 * 24 * 60)) return false;

@@ -187,7 +187,8 @@ namespace Killendar.Controls
             {
                 int weekday = ((int)date.DayOfWeek - (int)WeekStartManager.FirstDay + 7) % 7;
                 int offset;
-                switch (e.Key)
+                // The month grid mirrors in a right-to-left interface, so Left goes to the next day there.
+                switch (Services.MirroredKeys.Logical(e.Key, menu.FlowDirection))
                 {
                     case Key.Left: offset = -1; break;
                     case Key.Right: offset = 1; break;

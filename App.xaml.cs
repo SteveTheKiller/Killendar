@@ -97,6 +97,9 @@ namespace Killendar
             // Next, so every path below (helpers, setup prompts, the CLI) builds the family
             // theme engine with Killendar's defaults and tokens (Services/AppTheme.cs).
             Services.AppTheme.Configure();
+            // Right-to-left languages turn every window, menu and tooltip around (LayoutDirection.cs).
+            // Before the helpers below, so the uninstall and install prompts turn too.
+            Services.LayoutDirection.Install();
             // Killendar's file picker keeps plain shell icons for pictures in the icon grid.
             Controls.PickerEntry.ShowThumbnails = false;
             if (Array.Exists(e.Args, a => string.Equals(a, TrustedUpdate.HelperArgument, StringComparison.OrdinalIgnoreCase)))
