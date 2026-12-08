@@ -922,3 +922,44 @@ html[data-theme="trashpolka"][data-theme] .accent-bar .pill {
   background-position: 0 0, 0 0;
   background-attachment: local, local;
 }
+
+/* ---- Arabic, Hebrew, Persian, Urdu and Hindi ----
+   The brand fonts carry Latin only, and their Courier New fallback has Arabic and Hebrew
+   letters, so without this those scripts would come out in monospace. Each stack keeps the
+   brand font first for any Latin in the string, then a proper face for the script.
+   Hindi needs no mirroring, only a Devanagari face ahead of the monospace fallback. */
+html:lang(ar), html:lang(fa), html:lang(ur) {
+  --kt-script: 'Segoe UI', 'Noto Sans Arabic', 'Noto Naskh Arabic', Tahoma, 'Arial', sans-serif;
+}
+html:lang(he) { --kt-script: 'Segoe UI', 'Noto Sans Hebrew', 'Arial Hebrew', 'Arial', sans-serif; }
+html:lang(hi) { --kt-script: 'Nirmala UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Mangal', sans-serif; }
+html:lang(ar), html:lang(fa), html:lang(ur), html:lang(he), html:lang(hi) {
+  --kt-font-killer: 'KtKiller', var(--kt-script);
+  --kt-font-wordmark: 'KtPunk', 'KtKiller', var(--kt-script);
+  --kt-font-accent: 'KtAccent', 'KtKiller', var(--kt-script);
+}
+html:lang(ar) body, html:lang(fa) body, html:lang(ur) body, html:lang(he) body, html:lang(hi) body,
+html:lang(ar) .hero-info .note, html:lang(fa) .hero-info .note, html:lang(ur) .hero-info .note,
+html:lang(he) .hero-info .note, html:lang(hi) .hero-info .note { font-family: var(--kt-script); }
+html:lang(ar) .statusbar, html:lang(fa) .statusbar, html:lang(ur) .statusbar, html:lang(he) .statusbar, html:lang(hi) .statusbar,
+html:lang(ar) .acc-pop-label, html:lang(fa) .acc-pop-label, html:lang(ur) .acc-pop-label, html:lang(he) .acc-pop-label, html:lang(hi) .acc-pop-label,
+html:lang(ar) .row .k, html:lang(fa) .row .k, html:lang(ur) .row .k, html:lang(he) .row .k, html:lang(hi) .row .k { font-family: Consolas, var(--kt-script); }
+/* Letter-spacing pulls joined Arabic letters apart and splits Devanagari conjuncts. */
+html:lang(ar) *, html:lang(fa) *, html:lang(ur) *, html:lang(hi) * { letter-spacing: 0 !important; }
+/* Arabic-script and Devanagari marks sit above and below the Latin line box; give them room. */
+html:lang(ar) body, html:lang(fa) body, html:lang(ur) body, html:lang(hi) body { line-height: 1.75; }
+
+/* Right to left: kd.js sets dir="rtl" on <html>, flex and grid rows mirror on their own.
+   Logos, wordmarks, code and the Latin fact values stay left to right, or the bidi algorithm
+   reorders them ("6.52 MB exe" would read "MB exe 6.52"). */
+html[dir="rtl"] .hero-lockup, html[dir="rtl"] .mcp-brand, html[dir="rtl"] .wm-logo,
+html[dir="rtl"] .tb-mcp-wordmark, html[dir="rtl"] .killermcp-wordmark,
+html[dir="rtl"] code, html[dir="rtl"] pre, html[dir="rtl"] kbd, html[dir="rtl"] .codeblock,
+html[dir="rtl"] .hero-info .v, html[dir="rtl"] .b-facts .v, html[dir="rtl"] .lang-code { direction: ltr; unicode-bidi: isolate; }
+/* Bold names and untranslated cells (".kcal", "%APPDATA%\Killendar") take their direction from
+   their own first letter, so their dots and percent signs stay where they belong. */
+html[dir="rtl"] b, html[dir="rtl"] strong, html[dir="rtl"] td:not([data-i18n]) { unicode-bidi: plaintext; }
+html[dir="rtl"] td:not([data-i18n]) { text-align: right; }
+html[dir="rtl"] .hero-blurbs, html[dir="rtl"] .hero-grid, html[dir="rtl"] .features h2 { text-align: right; }
+/* The toggles sit at the left end of the mirrored top bar, so their popups open rightward. */
+html[dir="rtl"] .lang-menu, html[dir="rtl"] .acc-pop { right: auto; left: 0; }
