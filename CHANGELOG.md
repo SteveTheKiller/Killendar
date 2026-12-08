@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.5.1] - Unreleased
 
-Killendar 1.5.1 adds the Trash Polka theme and Arabic, Hebrew, Persian and Urdu with a right-to-left interface, turns every right-click menu into the family's tile cards with their shortcuts shown, adds New folder to the file dialog and updates the encrypted calendar engine.
+Killendar 1.5.1 adds the Trash Polka theme, Hindi and Indonesian, and Arabic, Hebrew, Persian and Urdu with a right-to-left interface, turns every right-click menu into the family's tile cards with their shortcuts shown, adds New folder to the file dialog and updates the encrypted calendar engine.
 
 ### Security
 
@@ -76,6 +76,7 @@ Killendar 1.5.1 adds the Trash Polka theme and Arabic, Hebrew, Persian and Urdu 
 - The appointment card is customizable: its pencil moves tiles between the card and a Hidden drawer, by drag or with Alt+arrow keys, and Reset returns the starting layout.
 - Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.
 - Arabic, Hebrew, Persian and Urdu interface languages, also machine translations to start. The interface reads right to left in each: windows, menus, tooltips and the calendar grids turn around the way Windows lays out its own calendars, and the arrow keys move the way they point on screen. Times from an English Windows region keep their order ("8 AM", not "AM 8"), and Quick Add reads Eastern Arabic and Persian digits.
+- Hindi and Indonesian interface languages, machine translations to start as well, with Quick Add reading Devanagari digits.
 - After an update, a What's new card shows that version's changelog once. Its box, also in App Settings, turns it off.
 - App Settings opens with Ctrl+, or the new gear at the bottom of the sidebar rail, below Theme. It holds the startup update check, Start with Windows, What's new, Close to tray, shortcuts in menus and address suggestions, and About keeps the version, signature and Copy diagnostics. Behavior and Startup sit side by side, and every option lights up under the pointer.
 - Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux. Alt+left-drag still moves it.

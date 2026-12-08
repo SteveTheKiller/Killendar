@@ -19,6 +19,8 @@ namespace Killendar.Tests
         [InlineData("he-IL", "HeIL")]
         [InlineData("fa-IR", "FaIR")]
         [InlineData("ur-PK", "UrPK")]
+        [InlineData("hi-IN", "HiIN")]
+        [InlineData("id-ID", "IdID")]
         public void LocaleMapsToItsFileCultureAndMenuRow(string code, string name)
         {
             var locale = (Locale)Enum.Parse(typeof(Locale), name);

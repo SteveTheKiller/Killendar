@@ -21,7 +21,7 @@ namespace Killendar.Tests
             var keys = LocKeys(root);
             Assert.NotEmpty(keys);
             var locales = Directory.GetFiles(Path.Combine(root, "Strings"), "*.xaml");
-            Assert.Equal(26, locales.Length);
+            Assert.Equal(28, locales.Length);
             var missing = new List<string>();
             foreach (string locale in locales)
             {

@@ -59,11 +59,13 @@ namespace Killendar.Tests
         public void DatesAndTimesResolve(string text, int y, int mo, int d, int h, int mi)
             => Assert.Equal(new DateTime(y, mo, d, h, mi, 0), Parse(text).Start);
 
-        // A Persian keyboard types Persian digits and an Arabic one can type Arabic-Indic digits. Regex \d
-        // matches them, but int.Parse does not read them, so a time typed that way threw.
+        // A Persian keyboard types Persian digits, an Arabic one can type Arabic-Indic digits and a Hindi
+        // one can type Devanagari digits. Regex \d matches them, but int.Parse does not read them, so a
+        // time typed that way threw.
         [Theory]
         [InlineData("dentist ۱۲:۳۰")]   // Persian 12:30
         [InlineData("dentist ١٢:٣٠")]   // Arabic-Indic 12:30
+        [InlineData("dentist १२:३०")]   // Devanagari 12:30
         public void EasternArabicDigitsReadAsATime(string text)
         {
             var r = Parse(text);
@@ -228,6 +230,35 @@ namespace Killendar.Tests
             var r = QuickAdd.Parse("Lunsj i morgen kl. 12 hos Per", Now, CultureInfo.GetCultureInfo("nb-NO"), nb);
             Assert.Equal("Lunsj", r.Title);
             Assert.Equal("Per", r.Location);
+            Assert.Equal(new DateTime(2026, 11, 19, 12, 0, 0), r.Start);
+        }
+
+        // The example in each language's Quick Add hint reads back the way the English one does, even
+        // though "lunch" in Hindi and Indonesian holds that language's noon word.
+        [Theory]
+        [InlineData("hi-IN", "दोपहर का खाना राहुल के साथ शुक्र 12:30 स्थान मेल्स", "दोपहर का खाना राहुल के साथ", "मेल्स",
+            "आज", "कल", "अगले", "स्थान", "अवधि", "पूरा दिन", "दोपहर 12 बजे")]
+        [InlineData("id-ID", "makan siang dengan Dave jum 12:30 di Mel's", "makan siang dengan Dave", "Mel's",
+            "hari ini", "besok", "depan", "di", "selama", "sepanjang hari", "tengah hari")]
+        public void TheHintsExampleReadsBack(string culture, string text, string title, string place,
+            string today, string tomorrow, string next, string at, string forWord, string allDay, string noon)
+        {
+            var words = new QuickAddWords(today, tomorrow, next, at, forWord, allDay, noon);
+            var r = QuickAdd.Parse(text, Now, CultureInfo.GetCultureInfo(culture), words);
+            Assert.Equal(title, r.Title);
+            Assert.Equal(place, r.Location);
+            Assert.Equal(new DateTime(2026, 11, 20, 12, 30, 0), r.Start);
+        }
+
+        [Theory]
+        [InlineData("hi-IN", "बैठक कल दोपहर 12 बजे", "बैठक", "दोपहर 12 बजे")]
+        [InlineData("id-ID", "rapat besok tengah hari", "rapat", "tengah hari")]
+        public void TheNoonWordReadsAsNoon(string culture, string text, string title, string noon)
+        {
+            string tomorrow = culture == "hi-IN" ? "कल" : "besok";
+            var words = new QuickAddWords("-", tomorrow, "-", "-", "-", "-", noon);
+            var r = QuickAdd.Parse(text, Now, CultureInfo.GetCultureInfo(culture), words);
+            Assert.Equal(title, r.Title);
             Assert.Equal(new DateTime(2026, 11, 19, 12, 0, 0), r.Start);
         }
 

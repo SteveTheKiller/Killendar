@@ -64,6 +64,8 @@ namespace Killendar.Tests
             Killendar.Services.AppTheme.Configure();
             ThemeManager.GetSetting = Settings.Get;
             ThemeManager.SetSetting = Settings.Set;
+            // As the app does at startup: the theme fills the kit defaults the language menu reads.
+            ThemeManager.Apply(Theme.Dark);
             var window = new MainWindow();
             try
             {
