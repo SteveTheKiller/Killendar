@@ -35,6 +35,22 @@ namespace Killendar.Tests
             Assert.Contains((locale, code), rows);
         }
 
+        // The family rule (2026-12-08): a pick leaves the menu open, and a pick across reading directions
+        // reopens it turned, beside the rail's new side.
+        [Fact]
+        public void PickingALanguageLeavesTheMenuOpenAndTurnsIt()
+        {
+            string root = AppContext.BaseDirectory;
+            for (var dir = new System.IO.DirectoryInfo(root); dir != null; dir = dir.Parent)
+                if (System.IO.File.Exists(System.IO.Path.Combine(dir.FullName, "Killendar.csproj"))) { root = dir.FullName; break; }
+            string menu = System.IO.File.ReadAllText(System.IO.Path.Combine(root, "Controls", "LanguageMenu.cs")).Replace("\r\n", "\n");
+            int start = menu.IndexOf("private void LocaleItem_Checked", StringComparison.Ordinal);
+            string handler = menu.Substring(start, menu.IndexOf("\n        }", start, StringComparison.Ordinal) - start);
+            Assert.DoesNotContain("_localeChanged();\n            _menu.IsOpen = false;", handler);
+            Assert.Contains("LayoutDirection.Current != before", handler);
+            Assert.Contains("FlyoutPlacement.Attach(_menu, null);", handler);
+        }
+
         [Fact]
         public void KoreanFallsBackToMalgunGothicAndSwedishKeepsTheLatinStack()
         {

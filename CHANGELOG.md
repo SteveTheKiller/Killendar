@@ -38,6 +38,7 @@ Killendar 1.5.1 adds the Trash Polka theme, Hindi and Indonesian, and Arabic, He
 ### Changed
 
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.
+- The language menu stays open after you pick a language, and a pick that changes the reading direction turns the menu and moves it beside the rail.
 - The title bar is 29px, as in KillerPDF, so the wordmark's drips meet the toolbar. The calendar card, the What's new notes and the About card sit 4px in from the edge instead of 8.
 - Confirm dialogs have 16px around their text and buttons instead of 24.
 - Dialog buttons, card toggles and segment buttons carry less padding at their sides.
