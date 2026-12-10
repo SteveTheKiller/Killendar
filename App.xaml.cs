@@ -100,6 +100,7 @@ namespace Killendar
             // Right-to-left languages turn every window, menu and tooltip around (LayoutDirection.cs).
             // Before the helpers below, so the uninstall and install prompts turn too.
             Services.LayoutDirection.Install();
+            Controls.ContextMenuFlip.Register();   // a card that flips at a screen edge keeps the 5px gap
             // Killendar's file picker keeps plain shell icons for pictures in the icon grid.
             Controls.PickerEntry.ShowThumbnails = false;
             if (Array.Exists(e.Args, a => string.Equals(a, TrustedUpdate.HelperArgument, StringComparison.OrdinalIgnoreCase)))
