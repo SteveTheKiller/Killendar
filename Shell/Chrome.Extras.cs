@@ -31,8 +31,30 @@ namespace Killendar.Shell
                 HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(SystemMenuHook);
                 SyncCaptionHeight();
                 Services.ThemeManager.ThemeChanged += SyncCaptionHeight;
+                // A snap leaves WindowState at Normal, so moves and resizes re-check it too.
+                SyncSnapEdge();
+                LocationChanged += (_, _) => SyncSnapEdge();
+                SizeChanged += (_, _) => SyncSnapEdge();
+                StateChanged += (_, _) => SyncSnapEdge();
             };
             Closed += (_, _) => Services.ThemeManager.ThemeChanged -= SyncCaptionHeight;
+        }
+
+        // Last (maximized, snapped, fills screen) applied, so the per-pixel moves of a drag cost a compare.
+        private (bool, bool, bool)? _snapEdgeState;
+
+        /// <summary>Family rule (kit DwmChrome.ShowsClientEdge): square corners and the 1px edge
+        /// on a half or quarter snap, no edge when the window fills the screen. Floating, Windows
+        /// draws the outline and the rounded corners itself.</summary>
+        private void SyncSnapEdge()
+        {
+            bool maximized = WindowState == WindowState.Maximized;
+            bool snapped = DwmChrome.IsSnapped(this, out bool fillsScreen);
+            if (_snapEdgeState == (maximized, snapped, fillsScreen)) return;
+            _snapEdgeState = (maximized, snapped, fillsScreen);
+            DwmChrome.SetRoundedCorners(this, rounded: RoundedCornersWanted());
+            SnapEdge.Visibility = DwmChrome.ShowsClientEdge(maximized, snapped, fillsScreen, floatingEdge: false)
+                ? Visibility.Visible : Visibility.Collapsed;
         }
 
         // WindowChrome's drag band is a plain number measured from the top of the window, and a
@@ -54,7 +76,7 @@ namespace Killendar.Shell
         // The flat 98SE caption keeps square corners even when floating.
         partial void AdjustRoundedCorners(ref bool rounded)
         {
-            if (Services.ThemeManager.Current == Services.Theme.SE98) rounded = false;
+            if (Services.ThemeManager.Current == Services.Theme.SE98 || DwmChrome.IsSnapped(this, out _)) rounded = false;
         }
 
         // A window minimized from maximized comes back maximized.

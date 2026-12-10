@@ -1441,5 +1441,11 @@
                 BorderBrush="{DynamicResource FrameInnerDarkBrush}"
                 BorderThickness="{DynamicResource FrameInnerDarkThickness}"/>
         </Grid>
+
+        <!-- The family's 1px window edge on a half or quarter snap, where Windows 11 draws no
+             outline of its own (Chrome.Extras.cs SyncSnapEdge). Floating, Windows draws it. -->
+        <Border x:Name="SnapEdge" Panel.ZIndex="9002" IsHitTestVisible="False" Visibility="Collapsed"
+                BorderBrush="{DynamicResource WindowEdgeBrush}"
+                BorderThickness="{DynamicResource WindowEdgeThickness}" SnapsToDevicePixels="True"/>
     </Grid>
 </Window>
