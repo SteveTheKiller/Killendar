@@ -170,7 +170,20 @@
                             <Border x:Name="tabActiveRetroInnerBevel" IsHitTestVisible="False" Panel.ZIndex="6" Margin="{DynamicResource TabActiveInnerBevelMargin}"
                                     BorderBrush="{DynamicResource TabActiveInnerBevelBrush}" BorderThickness="{DynamicResource TabActiveInnerBevelThickness}"
                                     SnapsToDevicePixels="True" Visibility="Collapsed"/>
-                            <ContentPresenter Margin="8,0,6,0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <ContentPresenter Margin="8,0,6,0" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                            <!-- The hover line on a tab that isn't open: the accent line's place and fade, in the
+                                 accent drained to gray and dimmed (TitleBarToolbar.cs SetViewTabHoverLine). -->
+                            <Border x:Name="tabHoverLine" IsHitTestVisible="False" Panel.ZIndex="8" Height="2" VerticalAlignment="Bottom" Margin="8,0,5,-2"
+                                    Background="{DynamicResource ViewTabHoverLineBrush}" SnapsToDevicePixels="True" Visibility="Collapsed">
+                                <Border.OpacityMask>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#00000000" Offset="0"/>
+                                        <GradientStop Color="#FF000000" Offset="0.3"/>
+                                        <GradientStop Color="#FF000000" Offset="0.7"/>
+                                        <GradientStop Color="#00000000" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.OpacityMask>
+                            </Border>
                             <!-- The accent line along the active tab's foot, fading out at both ends. -->
                             <Border x:Name="tabAccentLine" IsHitTestVisible="False" Panel.ZIndex="8" Height="2" VerticalAlignment="Bottom" Margin="8,0,5,-2"
                                     Background="{DynamicResource TabActiveRingBrush}" SnapsToDevicePixels="True" Visibility="Collapsed">
@@ -187,9 +200,9 @@
                     </kc:TabSurfaceBorder>
                     </Grid>
                     <ControlTemplate.Triggers>
+                        <!-- No fill on hover: a slab on a tab that isn't open read as a second open tab. -->
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="tabBd" Property="MenuBackground" Value="{DynamicResource RowHoverBrush}"/>
-                            <Setter TargetName="tabGrain" Property="Opacity" Value="{DynamicResource GrainOpacity}"/>
+                            <Setter TargetName="tabHoverLine" Property="Visibility" Value="{DynamicResource ViewTabAccentVisibility}"/>
                             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                         </Trigger>
                         <Trigger Property="CommandParameter" Value="selected">
@@ -203,6 +216,7 @@
                             <Setter TargetName="tabGrain" Property="Opacity" Value="{DynamicResource GrainOpacity}"/>
                             <Setter TargetName="tabInk" Property="Visibility" Value="Visible"/>
                             <Setter TargetName="tabAccentLine" Property="Visibility" Value="{DynamicResource ViewTabAccentVisibility}"/>
+                            <Setter TargetName="tabHoverLine" Property="Visibility" Value="Collapsed"/>
                             <Setter TargetName="tabBevelLight" Property="Margin" Value="{DynamicResource TabActiveBevelLightMargin}"/>
                             <Setter TargetName="tabBevelDark" Property="BorderThickness" Value="{DynamicResource TabActiveBevelDarkThickness}"/>
                             <Setter TargetName="tabBevelDark" Property="Margin" Value="{DynamicResource TabActiveBevelDarkMargin}"/>

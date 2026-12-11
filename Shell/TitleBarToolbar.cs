@@ -38,13 +38,16 @@ namespace Killendar.Shell
             ToolbarLeft.SizeChanged += (_, e) => { if (e.HeightChanged) QueueTitleBarSize(); };
             PeriodLabel.SizeChanged += (_, e) => { if (e.HeightChanged) QueueTitleBarSize(); };
             ViewTabBand.SizeChanged += (_, e) => { if (e.HeightChanged) QueueTitleBarSize(); };
+            ViewTabRow.SizeChanged += (_, e) => { if (e.WidthChanged) FitViewTabs(); };
             PlaceToolbar();
+            SetViewTabHoverLine();
             Services.ThemeManager.ThemeChanged += OnThemePlaceToolbar;
             Closed += (_, _) => Services.ThemeManager.ThemeChanged -= OnThemePlaceToolbar;
         }
 
         private void OnThemePlaceToolbar()
         {
+            SetViewTabHoverLine();
             PlaceToolbar();
             // A theme sets every width again, so the bar measures its items afresh.
             InvalidateToolbarOverflow();
@@ -84,7 +87,52 @@ namespace Killendar.Shell
             // In their own row they end where they end on the row's bar: 10 inside the card's right edge.
             ViewTabBand.HorizontalAlignment = onBar ? HorizontalAlignment.Stretch : HorizontalAlignment.Right;
             ViewTabBand.Margin = new Thickness(0, 0, onBar ? 0 : 10, -2);
+            FitViewTabs();
             QueueTitleBarSize();
+        }
+
+        /// <summary>Widest a view tab grows in its own row, KillerScan's ViewTabMaxWidth.</summary>
+        private const double ViewTabMaxWidth = 200;
+
+        /// <summary>
+        /// In their own row the tabs take equal shares of the card's width, as KillerScan's do, up to
+        /// ViewTabMaxWidth each, with the icon at the left and the name centered. On the bar they keep
+        /// to their names, so the title bar keeps its room to drag by. The Month mode arrow's 20px
+        /// is always set aside, so the widths never change between views.
+        /// </summary>
+        private void FitViewTabs()
+        {
+            double share = 0;
+            if (!_tabsOnBar && ViewTabRow.ActualWidth > 0 && ViewTabs.Children.Count > 0)
+            {
+                double room = ViewTabRow.ActualWidth - 2 * 10 - (MonthModeBtn.Width + MonthModeBtn.Margin.Right);
+                share = Math.Max(0, Math.Min(ViewTabMaxWidth, Math.Floor(room / ViewTabs.Children.Count)));
+            }
+            foreach (var child in ViewTabs.Children)
+            {
+                if (child is not Button tab) continue;
+                // MinWidth, so a tab never drops below its own name in a very narrow window.
+                tab.MinWidth = share;
+                if (tab.Content is Grid row && row.Children.Count > 1 && row.Children[1] is FrameworkElement label)
+                    label.Margin = new Thickness(ViewTabLabelInset, 0, share > 0 ? ViewTabLabelInset : 0, 0);
+            }
+        }
+
+        /// <summary>
+        /// The hover line on a view tab that isn't open: the open tab's accent line, faded and drained of its
+        /// color, so a hover reads as the same mark the click will give without looking like a second open tab.
+        /// </summary>
+        private void SetViewTabHoverLine()
+        {
+            var accent = (TryFindResource("TabActiveRingBrush") as System.Windows.Media.SolidColorBrush)?.Color
+                         ?? (TryFindResource("PrimaryBrush") as System.Windows.Media.SolidColorBrush)?.Color
+                         ?? System.Windows.Media.Colors.Gray;
+            // HSL lightness, the accent with its saturation taken to zero. Luminance would turn a strong red
+            // into near black, which vanishes on the dark themes.
+            byte gray = (byte)Math.Round((Math.Max(accent.R, Math.Max(accent.G, accent.B)) + Math.Min(accent.R, Math.Min(accent.G, accent.B))) / 2.0);
+            var brush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(accent.A, gray, gray, gray)) { Opacity = 0.75 };
+            brush.Freeze();
+            Resources["ViewTabHoverLineBrush"] = brush;
         }
 
         private void QueueTitleBarSize()

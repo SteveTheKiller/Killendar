@@ -217,6 +217,16 @@ namespace Killendar.Tests
         {
             // Long enough for the sidebar's slide and the fades to finish.
             for (int i = 0; i < 20; i++) { Pump(); Thread.Sleep(50); }
+            // KILLENDAR_SNAPSHOT_HOVER=Week draws that view tab with the pointer over it, since an off-screen
+            // window never gets a real pointer: the hover trigger's two setters, set directly.
+            if (Environment.GetEnvironmentVariable("KILLENDAR_SNAPSHOT_HOVER") is { Length: > 0 } hover
+                && window.FindName("Tab" + hover) is Button hovered
+                && hovered.Template?.FindName("tabHoverLine", hovered) is FrameworkElement line
+                && !Equals(hovered.CommandParameter, "selected"))
+            {
+                line.SetResourceReference(UIElement.VisibilityProperty, "ViewTabAccentVisibility");
+                hovered.SetResourceReference(Control.ForegroundProperty, "TextBrush");
+            }
             var root = (FrameworkElement)window.Content;
             root.UpdateLayout();
             Pump();

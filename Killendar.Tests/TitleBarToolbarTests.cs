@@ -142,11 +142,18 @@ namespace Killendar.Tests
                     Assert.Same(Named<object>(window, "ViewTabRow"), band.Parent);
                     AssertJoins(window, view);
                 }
+                // In their own row the tabs take equal shares of the card, as KillerScan's do.
+                double first = Named<FrameworkElement>(window, "TabMonth").ActualWidth;
+                Assert.True(first >= 150, $"a row tab is only {first} wide");
+                foreach (var view in Views)
+                    Assert.Equal(first, Named<FrameworkElement>(window, "Tab" + view).ActualWidth, 0);
 
-                // Wide again: back on the bar.
+                // Wide again: back on the bar, each tab only as wide as its name.
                 window.Width = 1800;
                 Settle();
                 Assert.Same(Named<object>(window, "ToolbarRight"), band.Parent);
+                Assert.True(Named<FrameworkElement>(window, "TabDay").ActualWidth < Named<FrameworkElement>(window, "TabAgenda").ActualWidth,
+                    "the bar's tabs kept the row's equal widths");
             }
             finally
             {

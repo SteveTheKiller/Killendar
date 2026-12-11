@@ -95,17 +95,29 @@ namespace Killendar.Shell
 
         /// <summary>Each view tab's glyph and name, and its tooltip with its shortcut. The name follows the
         /// language by resource reference; the tooltip is rebuilt here on every restyle and language change.</summary>
+        /// <summary>The name's distance from the tab body's left edge: the 14px icon and 6px after it.</summary>
+        private const double ViewTabLabelInset = 20;
+
         private void BuildViewTabs()
         {
             foreach (var (tab, glyph, key) in ViewTabItems())
             {
-                var label = new TextBlock { Margin = new System.Windows.Thickness(6, 0, 0, 0), VerticalAlignment = System.Windows.VerticalAlignment.Center };
+                // KillerScan's tab body: the icon at the left edge and the name centered in the tab. On the
+                // bar the tab is only as wide as both, so this reads as icon then name; in the tabs' own
+                // row FitViewTabs widens the tab and evens the name's margins (TitleBarToolbar.cs).
+                var label = new TextBlock
+                {
+                    Margin = new System.Windows.Thickness(ViewTabLabelInset, 0, 0, 0),
+                    VerticalAlignment = System.Windows.VerticalAlignment.Center,
+                    HorizontalAlignment = System.Windows.HorizontalAlignment.Center,
+                };
                 label.SetResourceReference(TextBlock.TextProperty, key);
-                var row = new StackPanel { Orientation = Orientation.Horizontal };
+                var row = new Grid();
                 row.Children.Add(new KillerFamily.Accessibility.Glyph
                 {
                     Text = glyph, FontFamily = MdlFont, FontSize = 14,
                     VerticalAlignment = System.Windows.VerticalAlignment.Center,
+                    HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
                 });
                 row.Children.Add(label);
                 tab.Content = row;
