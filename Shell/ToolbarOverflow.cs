@@ -17,9 +17,11 @@ using KillerFamily.Controls;
 // So the bar sheds, in a fixed order, into one "..." menu. What is shed is always reachable -
 // nothing is ever merely hidden.
 //
-// SHED ORDER (first to go, last to go), Steve's order (2026-10-21), with the view tabs first since
-// they moved to the bar's right end (KillerScan's title bar tabs, TitleBarToolbar.cs):
-//   0. the view tabs move to their own row over the card, so nothing of them is lost
+// SHED ORDER (first to go, last to go), Steve's order (2026-10-21), with the view tabs first on 98SE,
+// where they ride the toolbar's right end:
+//   0. the view tabs move to their own row over the card, so nothing of them is lost. On every other
+//      theme they ride the title bar, not the toolbar, and move to that row only when the bar has no
+//      room for them and TitleTabGrab (TitleBarToolbar.cs); the toolbar's own items never wait on them.
 //   1. Export .ics
 //   2. Import .ics
 //   3. Recently deleted
@@ -164,11 +166,13 @@ namespace Killendar.Shell
 
             // Cache each visible item's width. A collapsed element reports 0, so only ever record
             // from a frame where it is actually showing.
+            // In the title bar the tabs and the bar's room are in the tab host's own units, which carry the app size.
+            double scale = _appScale > 0 ? _appScale : 1;
             foreach (var s in _shed)
             {
                 if (s.Shed || s.Element.ActualWidth <= 0) continue;
                 // The tabs on the title bar also keep TitleTabGrab of empty caption to drag the window by.
-                s.Width = s.Element.ActualWidth + (s.MovesOut && _toolbarInTitle ? TitleTabGrab : 0);
+                s.Width = s.Element.ActualWidth + (s.MovesOut && _toolbarInTitle ? TitleTabGrab / scale : 0);
             }
 
             // The part that never sheds: whatever the left group still holds beyond the shed items.
@@ -181,6 +185,9 @@ namespace Killendar.Shell
             foreach (var s in _shed) if (s.Width <= 0) anyUncached = true;
             if (anyUncached && !AnyShed() && _tabsOnBar) return;   // wait for a frame with real numbers
 
+            // Outside 98SE the tabs ride the title bar, so the bar's room decides their place, not the toolbar's.
+            bool changed = _toolbarInTitle && PlaceTitleTabs();
+
             // + PeriodMinWidth: the date label is no longer inside ToolbarLeft, it has its own
             // flexible column, so its floor has to be booked here or the bar never sheds and the
             // label just trims away instead.
@@ -189,18 +196,16 @@ namespace Killendar.Shell
             // Booked against the tabs only: the widest date decides whether they stay on the bar.
             double widerDate = _widestPeriod - period;
             double needed = fixedPart + NextArrowAllowance + period;
-            foreach (var s in _shed) if (!s.Shed) needed += s.Width;
+            foreach (var s in _shed) if (!s.Shed && !OnTitleBar(s)) needed += s.Width;
             // The "..." button itself takes room the moment anything sheds, and it lives in the
             // right-hand column where it competes with the same space. Count it or the first shed
             // frees slightly less than it appears to.
             if (AnyShed()) needed += OverflowButtonWidth;
 
-            bool changed = false;
-
             // Too wide: shed in declaration order until it fits.
             foreach (var s in _shed)
             {
-                if (s.Shed) continue;
+                if (s.Shed || OnTitleBar(s)) continue;
                 if (needed + (s.MovesOut ? widerDate : 0) <= available)
                 {
                     if (s.MovesOut) continue;
@@ -219,7 +224,7 @@ namespace Killendar.Shell
             for (int i = _shed.Count - 1; i >= 0; i--)
             {
                 var s = _shed[i];
-                if (!s.Shed || s.Width <= 0) continue;
+                if (!s.Shed || s.Width <= 0 || OnTitleBar(s)) continue;
                 if (needed + s.Width + OverflowHysteresis + (s.MovesOut ? widerDate : 0) > available) break;
                 s.Shed = false;
                 if (s.MovesOut) PlaceViewTabs(onBar: true);
@@ -233,6 +238,25 @@ namespace Killendar.Shell
             UpdateToolbarDividers();
             ViewOverflowBtn.Visibility = AnyShed() ? Visibility.Visible : Visibility.Collapsed;
             RebuildOverflowMenu();
+        }
+
+        /// <summary>True for the view tabs outside 98SE, whose place the title bar's room decides.</summary>
+        private bool OnTitleBar(ShedItem s) => s.MovesOut && _toolbarInTitle;
+
+        /// <summary>
+        /// Outside 98SE: the tabs stay in the title bar while it holds them and TitleTabGrab, and move to their row
+        /// over the card when it doesn't, with hysteresis on the way back. True when they moved.
+        /// </summary>
+        private bool PlaceTitleTabs()
+        {
+            var tabs = _shed.Find(s => s.MovesOut);
+            double room = TitleToolbarHost.ActualWidth;
+            if (tabs == null || tabs.Width <= 0 || room <= 0) return false;
+            bool fits = tabs.Shed ? tabs.Width + OverflowHysteresis <= room : tabs.Width <= room;
+            if (fits != tabs.Shed) return false;
+            tabs.Shed = !fits;
+            PlaceViewTabs(onBar: fits);
+            return true;
         }
 
         /// <summary>Which of the two dividers show: one stands between New and the file buttons,

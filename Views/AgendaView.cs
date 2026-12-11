@@ -234,6 +234,10 @@ namespace Killendar.Views
                     _list.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
                 Grid.SetRow(_dayGroups[i], i / columns);
                 Grid.SetColumn(_dayGroups[i], (i % columns) * 2);
+                // The gap over a day's heading parts it from the day before. The first row has no day before,
+                // so its headings sit at the list's own 10px inset instead of 24px down the card.
+                if (_dayGroups[i].Children.Count > 0 && _dayGroups[i].Children[0] is FrameworkElement headBox)
+                    headBox.Margin = new Thickness(0, i < columns ? 0 : 14, 0, 4);
             }
             if (_dayGroups.Count == 0 && _list.Children.Count != 0)
                 Grid.SetColumnSpan(_list.Children[0], _list.ColumnDefinitions.Count);

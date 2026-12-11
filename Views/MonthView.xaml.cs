@@ -72,7 +72,7 @@ namespace Killendar.Views
         // for its separate visible-weeks zoom.
         public event Action<int>? DensityStepped { add { } remove { } }
 
-        /// <summary>The calendar card's corners, from the window's CalendarCardCornerRadius.</summary>
+        /// <summary>The calendar card's corners under the toolbar, from the window's CalendarBodyCornerRadius.</summary>
         private static readonly DependencyProperty CardCornersProperty = DependencyProperty.Register(
             nameof(CardCorners), typeof(CornerRadius), typeof(MonthView),
             new PropertyMetadata(new CornerRadius(0), (d, _) => ((MonthView)d).UpdateMonthSilhouette()));
@@ -81,7 +81,7 @@ namespace Killendar.Views
         public MonthView()
         {
             InitializeComponent();
-            SetResourceReference(CardCornersProperty, "CalendarCardCornerRadius");
+            SetResourceReference(CardCornersProperty, "CalendarBodyCornerRadius");
             Loaded += (_, _) => SystemParameters.StaticPropertyChanged += OnSystemContrastChanged;
             Unloaded += (_, _) => SystemParameters.StaticPropertyChanged -= OnSystemContrastChanged;
             SetResourceReference(AutomationProperties.NameProperty, "Str_View_Month");

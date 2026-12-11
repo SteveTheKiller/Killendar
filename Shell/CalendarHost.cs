@@ -154,6 +154,9 @@ namespace Killendar.Shell
             // weekday axis and Week's day labels directly on the window background instead of
             // trapping them in a second full-size card. Agenda still uses the ordinary card.
             bool ownsSurface = which is "Month" or "Week" or "Day";
+            // The toolbar's row on the card then needs a surface of its own (TitleBarToolbar.cs ToolbarBand).
+            _viewOwnsSurface = ownsSurface;
+            UpdateToolbarBand();
             // Trash Polka: the card carries the pane ink only while it is the card. Month, Week and
             // Day paint their own body surface, which carries the ink instead (MonthView,
             // TimeGridView), so the card steps aside before it turns transparent.

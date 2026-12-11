@@ -203,13 +203,12 @@ namespace Killendar.Views
 
         public void Refresh() => Rebuild();
 
-        /// <summary>The surface fills the whole pane, day headers included, so all four corners
-        /// follow the card's: the pane's radius, square on a top corner the open tab stands on
-        /// (Shell/TitleBarToolbar.cs UpdateCardCorners).</summary>
+        /// <summary>The surface fills the whole pane under the toolbar, day headers included, so its
+        /// corners follow the card's below the toolbar (Shell/TitleBarToolbar.cs UpdateCardCorners).</summary>
         private void RefreshBodyCorners()
         {
-            _bodySurface.SetResourceReference(Border.CornerRadiusProperty, "CalendarCardCornerRadius");
-            _bodyGrain.SetResourceReference(Border.CornerRadiusProperty, "CalendarCardCornerRadius");
+            _bodySurface.SetResourceReference(Border.CornerRadiusProperty, "CalendarBodyCornerRadius");
+            _bodyGrain.SetResourceReference(Border.CornerRadiusProperty, "CalendarBodyCornerRadius");
         }
 
         private void RefreshBodyShadow()

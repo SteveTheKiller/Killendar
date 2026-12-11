@@ -43,8 +43,11 @@
          as on KillerNotes' tabs. 98SE's raised tabs are the exception (98SE.xaml). -->
     <SolidColorBrush x:Key="ViewTabInactiveBrush" Color="Transparent" po:Freeze="True"/>
     <!-- A closed view tab's padding: the kit's TabPadding less the 3px below the name, since the tab stands
-         its 1px margin and 2px off the card. That puts every tab's name on the open tab's line. -->
-    <Thickness x:Key="ViewTabPadding">2,3,5,0</Thickness>
+         its 1px margin and 2px off the card. That puts every tab's name on the open tab's line. Both sit a
+         pixel higher than the kit's tab, so in the 27px tab the name has 6 over it and 5 under, as KillerScan's. -->
+    <Thickness x:Key="ViewTabPadding">2,2,5,1</Thickness>
+    <!-- The open view tab's padding: the kit's TabFocusPadding, a pixel higher, as above. -->
+    <Thickness x:Key="ViewTabActivePadding">1,1,4,4</Thickness>
     <SolidColorBrush x:Key="FooterBevelDarkBrush" Color="#00FFFFFF" po:Freeze="True"/>
     <SolidColorBrush x:Key="FooterBevelLightBrush" Color="#00FFFFFF" po:Freeze="True"/>
 </ResourceDictionary>

@@ -44,9 +44,9 @@
         <!-- ZIndex 1 so the wordmark's drips can hang into the top of the content row below. -->
         <Grid Grid.Row="0" Background="{DynamicResource TitleBarBrush}" Panel.ZIndex="1"
               icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="TitleBarBrush">
-            <!-- The wordmark, the toolbar, then the file actions and window buttons. The toolbar rides in
-                 the title bar on every theme but 98SE, whose navy caption keeps it in its own row below
-                 (Shell/TitleBarToolbar.cs), as KillerScan's scan bar does. -->
+            <!-- The wordmark, the view tabs, then the file actions and window buttons. The tabs ride in the
+                 title bar on every theme but 98SE, whose navy caption keeps them with the toolbar in its own
+                 row below (Shell/TitleBarToolbar.cs). -->
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
@@ -97,7 +97,7 @@
                            Foreground="{DynamicResource ChromeTextBrush}"/>
             </StackPanel>
 
-            <!-- ToolbarGrid moves in here (Shell/TitleBarToolbar.cs). -->
+            <!-- ViewTabBand moves in here (Shell/TitleBarToolbar.cs). -->
             <Grid x:Name="TitleToolbarHost" Grid.Column="1"/>
 
             <!-- Top, as KillerScan's window buttons: the bar grows with the toolbar, and the window buttons
@@ -175,12 +175,14 @@
                     <!-- The 42 floor now lives on ToolbarGrid (MinHeight 34 plus its 2 and 6 margins), since
                          the toolbar leaves this row for the title bar on every theme but 98SE and the empty
                          row must then close up. -->
-                    <RowDefinition Height="Auto"/>   <!-- toolbar, on the CHROME tier (98SE only) -->
+                    <RowDefinition Height="Auto"/>   <!-- toolbar, on the CHROME tier (98SE only; elsewhere it tops the card) -->
                     <RowDefinition Height="Auto"/>   <!-- the view tabs, when the bar has no room for them -->
                     <RowDefinition Height="*"/>      <!-- the lifted calendar card -->
                 </Grid.RowDefinitions>
 
-                <!-- The toolbar sits on the app background, NOT on the raised card. No Background of
+                <!-- On every theme but 98SE the toolbar moves into the card's top row, under the view tabs
+                     in the title bar (TitleBarToolbar.cs PlaceToolbar); what follows is 98SE's row.
+                     The toolbar sits on the app background, NOT on the raised card. No Background of
                      its own, so the chrome tier's brush and grain show straight through and the
                      title bar reads as continuing down into the menu bar. The buttons then sit on
                      the app surface rather than on a lighter panel, and the card can start at the date
@@ -285,7 +287,7 @@
                          (Services/AppTheme.cs SidebarHeadingFont). -->
                     <Grid Grid.Column="1" Margin="12,0,6,0" VerticalAlignment="Center">
                         <TextBlock x:Name="PeriodLabel" TextTrimming="CharacterEllipsis"
-                                   FontFamily="{DynamicResource SidebarHeadingFont}" FontWeight="{DynamicResource SidebarHeadingWeight}" FontSize="26"
+                                   FontFamily="{DynamicResource SidebarHeadingFont}" FontWeight="{DynamicResource SidebarHeadingWeight}" FontSize="22"
                                    theme:HeadingAccent.Enabled="True"/>
                     </Grid>
                     <!-- ToolbarRight's foot is the card's top edge: TitleBarToolbar.cs sets its bottom margin
@@ -355,34 +357,54 @@
                     <Border.Effect>
                         <DropShadowEffect Color="Black" BlurRadius="16" ShadowDepth="0" Opacity="{DynamicResource PaneShadowOpacity}"/>
                     </Border.Effect>
-                    <Grid>
-                        <Border x:Name="ContentPaneGrain" IsHitTestVisible="False" Opacity="0.20" Visibility="{DynamicResource FilmGrainVisibility}" Panel.ZIndex="-1" CornerRadius="{DynamicResource CalendarCardCornerRadius}">
+                    <!-- Row 0 holds the toolbar on every theme but 98SE (TitleBarToolbar.cs PlaceToolbar), so the
+                         open view's tab in the title bar runs down into the toolbar and on into the view. -->
+                    <Grid x:Name="CardGrid">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Border x:Name="ContentPaneGrain" Grid.RowSpan="2" IsHitTestVisible="False" Opacity="0.20" Visibility="{DynamicResource FilmGrainVisibility}" Panel.ZIndex="-1" CornerRadius="{DynamicResource CalendarCardCornerRadius}">
                             <Border.Background>
                                 <ImageBrush x:Name="GrainBrush" TileMode="Tile" ViewportUnits="Absolute"
                                             Viewport="0,0,256,256" Stretch="None"/>
                             </Border.Background>
                         </Border>
-                        <ContentControl x:Name="ViewHost" IsTabStop="False"/>
+                        <!-- Month, Week and Day paint their own surface and the card turns clear (CalendarHost.cs), so
+                             the toolbar's row gets the same surface, ink and grain from this band, with the views' shadow.
+                             Above the view, so the view's shadow never falls on it (TitleBarToolbar.cs ClipToolbarBand). -->
+                        <Grid x:Name="ToolbarBand" Grid.Row="0" Panel.ZIndex="1" IsHitTestVisible="False" Visibility="Collapsed">
+                            <Border Background="{DynamicResource ContentPaneBrush}" CornerRadius="{DynamicResource CalendarBandCornerRadius}">
+                                <Border.Effect>
+                                    <DropShadowEffect Color="Black" BlurRadius="16" ShadowDepth="0" Opacity="{DynamicResource PaneShadowOpacity}"/>
+                                </Border.Effect>
+                            </Border>
+                            <Border CornerRadius="{DynamicResource CalendarBandCornerRadius}"
+                                    icons:ThemeMotif.Part="Window" icons:ThemeMotif.BaseBrush="ContentPaneBrush"/>
+                            <Border CornerRadius="{DynamicResource CalendarBandCornerRadius}"
+                                    Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                        </Grid>
+                        <ContentControl x:Name="ViewHost" Grid.Row="1" IsTabStop="False"/>
                         <!-- The modern pane outline must sit above the hosted view. Drawing it on
                              the outer Border lets a full-bleed view obscure it; 98SE uses the four
                              dedicated bevel rings below instead. -->
-                        <Border x:Name="ContentPaneOutline" Panel.ZIndex="99" IsHitTestVisible="False"
+                        <Border x:Name="ContentPaneOutline" Grid.RowSpan="2" Panel.ZIndex="99" IsHitTestVisible="False"
                                 BorderBrush="{DynamicResource PaneBorderBrush}"
                                 BorderThickness="{DynamicResource ContentPaneOutlineThickness}"
                                 CornerRadius="{DynamicResource CalendarCardCornerRadius}"/>
                         <!-- 98SE's calendar is a sunken client area. These four one-pixel rings
                              collapse to transparent zero-thickness borders on modern themes. -->
-                        <Border x:Name="ContentPaneBevel1" Panel.ZIndex="100" IsHitTestVisible="False"
+                        <Border x:Name="ContentPaneBevel1" Grid.RowSpan="2" Panel.ZIndex="100" IsHitTestVisible="False"
                                 BorderBrush="{DynamicResource PaneBevelDarkBrush}"
                                 BorderThickness="{DynamicResource PaneBevelLightThickness}"/>
-                        <Border x:Name="ContentPaneBevel2" Panel.ZIndex="100" IsHitTestVisible="False"
+                        <Border x:Name="ContentPaneBevel2" Grid.RowSpan="2" Panel.ZIndex="100" IsHitTestVisible="False"
                                 BorderBrush="{DynamicResource PaneBevelLightBrush}"
                                 BorderThickness="{DynamicResource PaneBevelDarkThickness}"/>
-                        <Border x:Name="ContentPaneBevel3" Panel.ZIndex="100" IsHitTestVisible="False"
+                        <Border x:Name="ContentPaneBevel3" Grid.RowSpan="2" Panel.ZIndex="100" IsHitTestVisible="False"
                                 Margin="{DynamicResource PaneBevelInnerMargin}"
                                 BorderBrush="{DynamicResource PaneBevelDark2Brush}"
                                 BorderThickness="{DynamicResource PaneBevel2LightThickness}"/>
-                        <Border x:Name="ContentPaneBevel4" Panel.ZIndex="100" IsHitTestVisible="False"
+                        <Border x:Name="ContentPaneBevel4" Grid.RowSpan="2" Panel.ZIndex="100" IsHitTestVisible="False"
                                 Margin="{DynamicResource PaneBevelInnerMargin}"
                                 BorderBrush="{DynamicResource PaneBevelLight2Brush}"
                                 BorderThickness="{DynamicResource PaneBevel2DarkThickness}"/>

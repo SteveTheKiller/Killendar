@@ -1,20 +1,24 @@
 using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using System.Windows.Threading;
 
 // ============================================================
-// The toolbar in the title bar, KillerScan's layout (Shell/TitleBarTabs.cs there). On every theme but
-// 98SE, ToolbarGrid moves out of its row over the calendar and into the title bar after the wordmark,
-// and the view tabs ride at its right end with their feet tucked into the calendar card's top edge, so
-// the open view's tab runs into its card. The card then starts right under the title bar.
-// When the bar has no room for the tabs and TitleTabGrab of empty caption to drag the window by, they
-// move to their own row over the card instead (ToolbarOverflow.cs sheds them first), and come back
-// once the window is wide enough again.
-// A navy Win98 caption carries no toolbar, so on 98SE the toolbar keeps its row under the caption, with
-// the tabs at its right end standing on the card, or in their own row when that row is full.
-// The bar grows to fit the toolbar: its buttons are 32, 42 or 52px tall by display mode (ToolbarStyle.cs),
-// and the date is 26px type.
+// The view tabs in the title bar, as KillerScan's title bar tabs (Shell/TitleBarTabs.cs there). On every
+// theme but 98SE the five tabs ride in the title bar, right-aligned before the file actions and window
+// buttons, with their feet tucked into the calendar card's top edge, and the toolbar (New, the file
+// buttons, the arrows and the date) sits in the card's own top row under them, so the open view's tab
+// runs down through the toolbar and on into its view. Month, Week and Day paint their own surface and the
+// card turns clear for them (CalendarHost.cs), so the toolbar's row then wears ToolbarBand, the same
+// surface, ink, grain and shadow.
+// When the bar has no room for the tabs and TitleTabGrab of empty caption to drag the window by, they move
+// to their own row over the card instead (ToolbarOverflow.cs), and come back once the window is wide
+// enough again.
+// A navy Win98 caption carries no tabs, so on 98SE the toolbar keeps its row under the caption, with the
+// tabs at its right end standing on the card, or in their own row when that row is full.
+// A tab is 27px tall in the 29px bar at 100%, 2px clear of its top, as KillerScan's is, and as tall in its
+// own row; both grow with the app size.
 // ============================================================
 namespace Killendar.Shell
 {
@@ -23,22 +27,28 @@ namespace Killendar.Shell
         /// <summary>Empty title bar left to drag the window by while the tabs ride in it, as KillerScan keeps.</summary>
         private const double TitleTabGrab = 120;
 
+        /// <summary>Title bar left clear over a tab, as KillerScan's TitleTabClear.</summary>
+        private const double TitleTabClear = 2;
+
+        /// <summary>True on every theme but 98SE: the tabs ride the title bar and the toolbar tops the card.</summary>
         private bool _toolbarInTitle;
         private bool _tabsOnBar = true;
         private double _titleBarHeight;
         private bool _titleBarSizeQueued;
+        /// <summary>Month, Week and Day paint their own surface, so the toolbar's row needs ToolbarBand.</summary>
+        private bool _viewOwnsSurface;
 
         /// <summary>Called once from the ctor, before InitToolbarOverflow.</summary>
         private void InitTitleBarToolbar()
         {
-            // The toolbar's buttons and tabs are clickable inside the caption; the date and the empty
-            // stretches stay the window's to drag. The property is inherited, so the groups carry it.
-            System.Windows.Shell.WindowChrome.SetIsHitTestVisibleInChrome(ToolbarLeft, true);
-            System.Windows.Shell.WindowChrome.SetIsHitTestVisibleInChrome(ToolbarRight, true);
-            ToolbarLeft.SizeChanged += (_, e) => { if (e.HeightChanged) QueueTitleBarSize(); };
-            PeriodLabel.SizeChanged += (_, e) => { if (e.HeightChanged) QueueTitleBarSize(); };
-            ViewTabBand.SizeChanged += (_, e) => { if (e.HeightChanged) QueueTitleBarSize(); };
+            // The tabs are clickable inside the caption; the empty stretch beside them stays the window's to drag.
+            // The property is inherited, so every tab carries it.
+            System.Windows.Shell.WindowChrome.SetIsHitTestVisibleInChrome(ViewTabBand, true);
             ViewTabRow.SizeChanged += (_, e) => { if (e.WidthChanged) FitViewTabs(); };
+            // The room the tabs have in the bar decides whether they stay there (ToolbarOverflow.cs).
+            TitleToolbarHost.SizeChanged += (_, _) => QueueToolbarOverflowUpdate();
+            ToolbarBand.SizeChanged += (_, _) => ClipToolbarBand();
+            ViewHost.SizeChanged += (_, _) => ClipToolbarBand();
             // On the bar the tabs move with the window's width, so the card's corners follow them.
             SizeChanged += (_, _) => QueueCardCorners();
             PlaceToolbar();
@@ -55,47 +65,94 @@ namespace Killendar.Shell
             InvalidateToolbarOverflow();
         }
 
-        /// <summary>The toolbar in the title bar, or on 98SE in its own row under the caption.</summary>
+        /// <summary>The toolbar in the card's top row, or on 98SE in its own row under the caption.</summary>
         private void PlaceToolbar()
         {
-            bool title = Services.ThemeManager.Current != Services.Theme.SE98;
-            Panel target = title ? TitleToolbarHost : CalendarArea;
+            bool inCard = Services.ThemeManager.Current != Services.Theme.SE98;
+            Panel target = inCard ? CardGrid : CalendarArea;
             if (!ReferenceEquals(ToolbarGrid.Parent, target))
             {
                 (ToolbarGrid.Parent as Panel)?.Children.Remove(ToolbarGrid);
                 target.Children.Add(ToolbarGrid);
             }
-            _toolbarInTitle = title;
+            _toolbarInTitle = inCard;
             Grid.SetRow(ToolbarGrid, 0);
-            // In the bar: 10 after the wordmark, 6 before the file actions, and the bar's full height, so
-            // its foot is the card's top edge. In the row: the 2 and 6 the row always had, and its right
-            // end 10 inside the card's 4px inset.
-            ToolbarGrid.Margin = title ? new Thickness(10, 0, 6, 0) : new Thickness(10, 2, 14, 6);
-            ToolbarGrid.MinHeight = title ? 0 : 34;
-            ToolbarRight.Margin = new Thickness(0, 0, 0, -ToolbarGrid.Margin.Bottom);
-            // Under the title bar, the tab row rises by the tabs' own 3px top margin (TabMargin), so the open tab
-            // starts right under the bar with no empty band between them. 98SE's row sits under the toolbar's row.
+            // On the card: 8 in from its sides, 4 over and under the buttons. In 98SE's row: the 2 and 6 the row
+            // always had, and its right end 10 inside the card's 4px inset.
+            ToolbarGrid.Margin = inCard ? new Thickness(8, 4, 8, 4) : new Thickness(10, 2, 14, 6);
+            ToolbarGrid.MinHeight = 34;
+            // In 98SE's row the overflow button and the tabs measure from the card's top edge; on the card the
+            // overflow button sits level with the other buttons.
+            ToolbarRight.VerticalAlignment = inCard ? VerticalAlignment.Center : VerticalAlignment.Bottom;
+            ToolbarRight.Margin = new Thickness(0, 0, 0, inCard ? 0 : -ToolbarGrid.Margin.Bottom);
+            // Under the title bar, the tab row rises by one pixel, so the open tab's face starts TitleTabClear under
+            // the bar, as it does in the bar. 98SE's row sits under the toolbar's row.
             var pane = TryFindResource("ContentPaneMargin") is Thickness m ? m : new Thickness(0);
-            ViewTabRow.Margin = new Thickness(pane.Left, title ? -3 : 0, pane.Right, pane.Bottom);
+            ViewTabRow.Margin = new Thickness(pane.Left, inCard ? -1 : 0, pane.Right, pane.Bottom);
+            PlaceViewTabs(_tabsOnBar);
+            UpdateToolbarBand();
             SizeTitleBar();
         }
 
-        /// <summary>The tabs and the Month mode arrow on the bar's right end, or in their own row over the card.</summary>
+        /// <summary>The tabs and the Month mode arrow on the bar, or in their own row over the card.</summary>
         private void PlaceViewTabs(bool onBar)
         {
             _tabsOnBar = onBar;
-            Panel target = onBar ? ToolbarRight : ViewTabRow;
+            Panel target = !onBar ? ViewTabRow : _toolbarInTitle ? TitleToolbarHost : ToolbarRight;
             if (!ReferenceEquals(ViewTabBand.Parent, target))
             {
                 (ViewTabBand.Parent as Panel)?.Children.Remove(ViewTabBand);
                 target.Children.Add(ViewTabBand);
             }
-            // In their own row they start at the card's left edge, as KillerScan's do, so an open Month tab
-            // runs straight down into the card's side.
-            ViewTabBand.HorizontalAlignment = onBar ? HorizontalAlignment.Stretch : HorizontalAlignment.Left;
+            // In the title bar they sit at its right end, before the file actions. In their own row they start at the
+            // card's left edge, as KillerScan's do, so an open Month tab runs straight down into the card's side.
+            ViewTabBand.HorizontalAlignment = !onBar ? HorizontalAlignment.Left
+                : _toolbarInTitle ? HorizontalAlignment.Right : HorizontalAlignment.Stretch;
+            ViewTabBand.VerticalAlignment = VerticalAlignment.Bottom;
             ViewTabBand.Margin = new Thickness(0, 0, 0, -2);
             FitViewTabs();
             QueueTitleBarSize();
+        }
+
+        /// <summary>
+        /// ToolbarBand shows while the open view paints its own surface and the toolbar is on the card. Called from
+        /// CalendarHost.HighlightTab and PlaceToolbar.
+        /// </summary>
+        private void UpdateToolbarBand()
+        {
+            ToolbarBand.Visibility = _viewOwnsSurface && _toolbarInTitle ? Visibility.Visible : Visibility.Collapsed;
+            ClipToolbarBand();
+        }
+
+        /// <summary>
+        /// The band and the view each cast the card's shadow, but neither may cast it on the other: the band's would
+        /// lie across the view's top and the view's across the band's foot. So the band's shadow stops at its foot and
+        /// the view's at its top, except beside them, where the two halos meet down the card's sides.
+        /// </summary>
+        private void ClipToolbarBand()
+        {
+            if (ToolbarBand.Visibility != Visibility.Visible || ToolbarBand.ActualWidth <= 0)
+            {
+                ToolbarBand.Clip = null;
+                ViewHost.Clip = null;
+                return;
+            }
+            const double reach = 40;
+            double w = ToolbarBand.ActualWidth, h = ToolbarBand.ActualHeight;
+            ToolbarBand.Clip = SideClip(new Rect(-reach, -reach, w + reach * 2, h + reach), w, h, reach);
+            double vw = ViewHost.ActualWidth, vh = ViewHost.ActualHeight;
+            ViewHost.Clip = SideClip(new Rect(-reach, 0, vw + reach * 2, vh + reach), vw, -reach, reach);
+        }
+
+        /// <summary>The main clip rectangle plus the two side strips from y, reach tall, outside a width w.</summary>
+        private static Geometry SideClip(Rect main, double w, double y, double reach)
+        {
+            var group = new GeometryGroup { FillRule = FillRule.Nonzero };
+            group.Children.Add(new RectangleGeometry(main));
+            group.Children.Add(new RectangleGeometry(new Rect(-reach, y, reach, reach)));
+            group.Children.Add(new RectangleGeometry(new Rect(w, y, reach, reach)));
+            group.Freeze();
+            return group;
         }
 
         private bool _cardCornersQueued;
@@ -108,10 +165,12 @@ namespace Killendar.Shell
         }
 
         /// <summary>
-        /// The calendar card's top corners. A corner the open tab stands on is square, so the tab's side runs
-        /// straight down into the card's; every other top corner takes the pane's radius. Month, Week, Day and
-        /// the card itself all read CalendarCardCornerRadius. A tab on the card's edge also drops its foot's
-        /// outward curve on that side, which would otherwise hang past the card.
+        /// The calendar card's corners. A top corner the open tab stands on is square, so the tab's side runs straight
+        /// down into the card's; every other corner takes the pane's radius. The card reads CalendarCardCornerRadius.
+        /// With the toolbar on the card, the toolbar's band takes the card's top corners (CalendarBandCornerRadius) and
+        /// Month, Week and Day, which start under it, take only the bottom ones (CalendarBodyCornerRadius); on 98SE
+        /// they take the card's. A tab on the card's edge also drops its foot's outward curve on that side, which
+        /// would otherwise hang past the card.
         /// </summary>
         private void UpdateCardCorners()
         {
@@ -133,8 +192,9 @@ namespace Killendar.Shell
                 right = Math.Abs(tabRight - cardRight) < 1;
             }
             var corners = new CornerRadius(left ? 0 : r, right ? 0 : r, r, r);
-            if (!(Resources["CalendarCardCornerRadius"] is CornerRadius now && now == corners))
-                Resources["CalendarCardCornerRadius"] = corners;
+            SetCorners("CalendarCardCornerRadius", corners);
+            SetCorners("CalendarBandCornerRadius", new CornerRadius(corners.TopLeft, corners.TopRight, 0, 0));
+            SetCorners("CalendarBodyCornerRadius", _toolbarInTitle ? new CornerRadius(0, 0, r, r) : corners);
             // The first tab's left foot and the last tab's right foot stay straight while they sit on the card's edges.
             bool rowStart = !_tabsOnBar, rowEnd = !_tabsOnBar && StripReachesCardEnd();
             for (int i = 0; i < ViewTabs.Children.Count; i++)
@@ -143,6 +203,11 @@ namespace Killendar.Shell
                 face.FlareLeft = !(rowStart && i == 0);
                 face.FlareRight = !(rowEnd && i == ViewTabs.Children.Count - 1);
             }
+        }
+
+        private void SetCorners(string key, CornerRadius corners)
+        {
+            if (!(Resources[key] is CornerRadius now && now == corners)) Resources[key] = corners;
         }
 
         /// <summary>True when the row's tabs run the card's whole width, so the last one ends on its right edge.</summary>
@@ -156,7 +221,8 @@ namespace Killendar.Shell
         /// In their own row the tabs take equal shares of the card's width, as KillerScan's do, up to
         /// ViewTabMaxWidth each, with the icon at the left and the name centered. On the bar they keep
         /// to their names, so the title bar keeps its room to drag by. The Month tab's mode arrow sits
-        /// inside it at the right, in the space the centered name leaves on that side.
+        /// inside it at the right, in the space the centered name leaves on that side. Outside 98SE every
+        /// tab is the title bar's height less TitleTabClear, on the bar and in the row alike.
         /// </summary>
         private void FitViewTabs()
         {
@@ -166,6 +232,7 @@ namespace Killendar.Shell
                 // The share is whole pixels, and the last tab takes the remainder, so the strip ends on the card's edge.
                 share = Math.Max(0, Math.Min(ViewTabMaxWidth, Math.Floor(ViewTabRow.ActualWidth / ViewTabs.Children.Count)));
             }
+            double height = ViewTabHeight();
             int count = ViewTabs.Children.Count;
             for (int i = 0; i < count; i++)
             {
@@ -174,6 +241,8 @@ namespace Killendar.Shell
                 if (share > 0 && i == count - 1 && share < ViewTabMaxWidth) width = ViewTabRow.ActualWidth - share * (count - 1);
                 // MinWidth, so a tab never drops below its own name in a very narrow window.
                 tab.MinWidth = width;
+                if (height > 0) tab.Height = height;
+                else tab.ClearValue(HeightProperty);
                 // On the bar the name keeps to the icon's right, with room for the Month arrow after it.
                 bool arrow = ReferenceEquals(tab, TabMonth);
                 if (tab.Content is Grid row && row.Children.Count > 1 && row.Children[1] is FrameworkElement label)
@@ -182,6 +251,22 @@ namespace Killendar.Shell
             QueueCardCorners();
         }
 
+        /// <summary>
+        /// A tab's height in its own units, or 0 on 98SE, whose Win98 tabs keep the family padding's height. The open
+        /// tab's face starts 3px down the button (TabActiveMargin) and its foot reaches 2px into the card
+        /// (ViewTabBand's margin), so a button of the bar's height plus 3 has its face TitleTabClear under the bar's
+        /// top: 27px over the card at 100%. The bar and the row both carry the app size, so the bar's screen height
+        /// comes back to the tabs' units.
+        /// </summary>
+        private double ViewTabHeight()
+        {
+            if (!_toolbarInTitle) return 0;
+            double scale = _appScale > 0 ? _appScale : 1;
+            double bar = _titleBarHeight > 0 ? _titleBarHeight : TitleBarBaseHeight() * scale;
+            return Math.Round(bar / scale - TitleTabClear + 2 + 3, 2);
+        }
+
+        private double TitleBarBaseHeight() => TryFindResource("TitleBarHeight") is double b && b > 0 ? b : 29;
 
         private void QueueTitleBarSize()
         {
@@ -191,24 +276,17 @@ namespace Killendar.Shell
         }
 
         /// <summary>
-        /// The bar's height: the theme's, or with the toolbar in it, the toolbar's tallest part with two pixels
-        /// over and under it. The row and WindowChrome's drag band move together, or the strip you can drag stops
-        /// matching the bar you can see.
+        /// The bar's height: the theme's, or outside 98SE the family's 29px grown with the app size to whole pixels, as
+        /// KillerScan's is, since the tabs in it grow too. The row and WindowChrome's drag band move together, or the
+        /// strip you can drag stops matching the bar you can see.
         /// </summary>
         private void SizeTitleBar()
         {
             double h = 0;
             if (_toolbarInTitle)
             {
-                double bar = TryFindResource("TitleBarHeight") is double b && b > 0 ? b : 29;
-                double content = Math.Max(ToolbarLeft.ActualHeight, PeriodLabel.ActualHeight);
-                // The band hangs 2px into the card, so its top needs only its height less those.
-                if (_tabsOnBar) content = Math.Max(content, ViewTabBand.ActualHeight - 2);
-                // The toolbar's host carries the app size (AppScale.Extras.cs), and its parts report unscaled sizes.
                 double scale = _appScale > 0 ? _appScale : 1;
-                // No band of its own over or under the toolbar: the buttons carry their own padding, so the bar
-                // ends where they do, as KillerPDF's ends where its drip meets the toolbar.
-                h = Math.Max(bar, Math.Ceiling(content * scale - 0.01));
+                h = Math.Round(TitleBarBaseHeight() * scale);
             }
             if (h == _titleBarHeight) return;
             _titleBarHeight = h;
@@ -216,6 +294,8 @@ namespace Killendar.Shell
             if (h > 0) row.Height = new GridLength(h);
             else row.SetResourceReference(RowDefinition.HeightProperty, "TitleBarGridLength");
             SyncCaptionHeight();
+            // The tabs are sized from the bar.
+            FitViewTabs();
             // Trash Polka pins its ink to the window: a taller bar moves the surfaces under it, so they repaint.
             if (IsLoaded) Dispatcher.BeginInvoke(new Action(Controls.ThemeMotif.Retune), DispatcherPriority.Loaded);
         }

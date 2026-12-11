@@ -69,8 +69,10 @@ namespace Killendar.Shell
             ApplySplitterLineSide();
             SidebarToggleBtn.Content = _sidebarOpen ? ChevronClose : ChevronOpen;
             // The toolbar's wider margin lines its right end up with the card's outer inset; that
-            // edge is the window edge, which is now on the left.
-            ToolbarGrid.Margin = _sidebarRight ? new Thickness(18, 2, 10, 6) : new Thickness(10, 2, 18, 6);
+            // edge is the window edge, which is now on the left. On the card (every theme but 98SE)
+            // the toolbar keeps PlaceToolbar's even margins.
+            if (!_toolbarInTitle)
+                ToolbarGrid.Margin = _sidebarRight ? new Thickness(18, 2, 10, 6) : new Thickness(10, 2, 18, 6);
             ApplyCalendarInset();
 
             Controls.FlyoutPlacement.UsePane(ContentPane, _sidebarRight ? SidebarSide.Right : SidebarSide.Left);

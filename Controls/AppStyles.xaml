@@ -212,7 +212,7 @@
                             <Setter TargetName="tabBd" Property="BlendProgress" Value="1"/>
                             <Setter TargetName="tabBd" Property="Margin" Value="{DynamicResource TabActiveMargin}"/>
                             <Setter TargetName="tabBd" Property="BorderThickness" Value="{DynamicResource TabFocusThickness}"/>
-                            <Setter TargetName="tabBd" Property="Padding" Value="{DynamicResource TabFocusPadding}"/>
+                            <Setter TargetName="tabBd" Property="Padding" Value="{DynamicResource ViewTabActivePadding}"/>
                             <Setter TargetName="tabBd" Property="BorderBrush" Value="{DynamicResource PaneBorderBrush}"/>
                             <Setter TargetName="tabGrain" Property="Opacity" Value="{DynamicResource GrainOpacity}"/>
                             <Setter TargetName="tabInk" Property="Visibility" Value="Visible"/>
