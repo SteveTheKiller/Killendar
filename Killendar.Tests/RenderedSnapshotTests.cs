@@ -443,6 +443,8 @@ namespace Killendar.Tests
                     [TimeZones.ShowSetting] = "1",
                     [TimeZones.SecondSetting] = "Tokyo Standard Time",
                     ["TimeGridDensity"] = "1",
+                    // The What's new card's backdrop would dim every screen to about half strength.
+                    [MainWindow.WhatsNewEnabledSetting] = "0",
                 });
                 // KILLENDAR_SNAPSHOT_SCALE draws at an app size such as 1.25, and KILLENDAR_SNAPSHOT_ICONS=small
                 // draws the toolbar as small icons without labels, the bar's shortest mode.
