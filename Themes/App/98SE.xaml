@@ -36,6 +36,7 @@
     <FontWeight x:Key="SidebarHeadingWeight">Bold</FontWeight>
     <GridLength x:Key="TitleBarGridLength">22</GridLength>
     <Thickness x:Key="ContentPaneMargin">0,0,0,0</Thickness>
+    <Visibility x:Key="ViewTabAccentVisibility">Collapsed</Visibility>
     <Thickness x:Key="TitleLogoMargin">4,2,0,0</Thickness>
     <SolidColorBrush x:Key="FooterBevelDarkBrush" Color="#FF808080" po:Freeze="True"/>
     <SolidColorBrush x:Key="FooterBevelLightBrush" Color="#FFFFFFFF" po:Freeze="True"/>

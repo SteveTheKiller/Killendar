@@ -27,8 +27,8 @@
               Opacity="{DynamicResource GrainOpacity}"
               IsHitTestVisible="False" SnapsToDevicePixels="True"/>
 
-        <!-- Month's weekday names are an axis, not a second floating card. Keeping this row
-             transparent lets the stepped month silhouette begin exactly where its real days do. -->
+        <!-- Month's weekday names sit on the silhouette's first row (UpdateMonthSilhouette), so the card
+             starts under the view tabs and the active tab joins it. The row has no fill of its own. -->
         <Border Grid.Row="0" Background="Transparent">
             <Grid x:Name="WeekdayHeader"/>
         </Border>

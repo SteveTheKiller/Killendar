@@ -45,6 +45,16 @@ namespace Killendar.Shell
             // by looking at a real render rather than trusting the glyph docs - the rule this
             // file got wrong twice.)
             yield return (TodayBtn, "\uE8D1", "Str_Btn_Today");    // Today
+        }
+
+        /// <summary>
+        /// The view tabs, which stand on the calendar card rather than on the bar: the toolbar's
+        /// restyle never sizes them, since a tab keeps the family tab's own box (Controls/AppStyles.xaml
+        /// ViewTab) in every display mode. Same glyph rule as ToolbarItems: this is the only place
+        /// a view's codepoint appears.
+        /// </summary>
+        private IEnumerable<(Button Btn, string Glyph, string LabelKey)> ViewTabItems()
+        {
             yield return (TabMonth, "\uE787", "Str_View_Month");   // Calendar          (confirmed)
             yield return (TabWeek, "\uE8C0", "Str_View_Week");    // CalendarWeek      (confirmed)
             yield return (TabDay, "\uE8BF", "Str_View_Day");     // CalendarDay       (confirmed)
@@ -76,12 +86,38 @@ namespace Killendar.Shell
         partial void ToolbarTooltip(Button btn, string label, ref object tip)
             => tip = WithShortcut(label, ToolbarShortcutKey(btn));
 
+        /// <summary>Both tables, for the lookups that serve the bar and the tabs alike (the overflow card).</summary>
+        private IEnumerable<(Button Btn, string Glyph, string LabelKey)> AllToolbarItems()
+        {
+            foreach (var item in ToolbarItems()) yield return item;
+            foreach (var item in ViewTabItems()) yield return item;
+        }
+
+        /// <summary>Each view tab's glyph and name, and its tooltip with its shortcut. The name follows the
+        /// language by resource reference; the tooltip is rebuilt here on every restyle and language change.</summary>
+        private void BuildViewTabs()
+        {
+            foreach (var (tab, glyph, key) in ViewTabItems())
+            {
+                var label = new TextBlock { Margin = new System.Windows.Thickness(6, 0, 0, 0), VerticalAlignment = System.Windows.VerticalAlignment.Center };
+                label.SetResourceReference(TextBlock.TextProperty, key);
+                if (_viewWordsShed) label.Visibility = System.Windows.Visibility.Collapsed;
+                var row = new StackPanel { Orientation = Orientation.Horizontal };
+                row.Children.Add(new KillerFamily.Accessibility.Glyph
+                {
+                    Text = glyph, FontFamily = MdlFont, FontSize = 14,
+                    VerticalAlignment = System.Windows.VerticalAlignment.Center,
+                });
+                row.Children.Add(label);
+                tab.Content = row;
+                tab.SetResourceReference(System.Windows.Automation.AutomationProperties.NameProperty, key);
+                tab.ToolTip = WithShortcut(Loc(key), ToolbarShortcutKey(tab));
+            }
+        }
+
         partial void OnToolbarStyleApplied()
         {
-            // The Month dropdown arrow is not a toolbar item, but it must stand as tall as the
-            // Month button it belongs to in every size and text mode.
-            MonthModeBtn.Height = TabMonth.Height;
-            MonthModeBtn.MinHeight = TabMonth.MinHeight;
+            BuildViewTabs();
             // Either change alters every button's width, so the cached widths are stale: drop
             // them, not just re-test. Also re-read the captions the overflow menu copies.
             RefreshViewOverflowMenu();

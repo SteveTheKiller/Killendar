@@ -37,6 +37,8 @@
     <!-- The family's 29px bar, and the calendar card 4px in from the window, the family gutter. -->
     <GridLength x:Key="TitleBarGridLength">29</GridLength>
     <Thickness x:Key="ContentPaneMargin">0,0,4,0</Thickness>
+    <!-- The accent line along the open view tab's foot; 98SE's tab has its outlines instead. -->
+    <Visibility x:Key="ViewTabAccentVisibility">Visible</Visibility>
     <SolidColorBrush x:Key="FooterBevelDarkBrush" Color="#00FFFFFF" po:Freeze="True"/>
     <SolidColorBrush x:Key="FooterBevelLightBrush" Color="#00FFFFFF" po:Freeze="True"/>
 </ResourceDictionary>

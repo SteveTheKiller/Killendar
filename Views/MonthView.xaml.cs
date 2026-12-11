@@ -401,7 +401,10 @@ namespace Killendar.Views
             const double headerHeight = 26;
             double cellWidth = width / 7.0;
             double cellHeight = (height - headerHeight) / _gridRows;
+            // The weekday names are the card's first row, so the card starts right under the view
+            // tabs and the Month tab joins it, as Week's day header does.
             var geometry = new GeometryGroup { FillRule = FillRule.Nonzero };
+            geometry.Children.Add(new RectangleGeometry(new Rect(0, 0, width, headerHeight)));
             for (int row = 0; row < _gridRows; row++)
             for (int column = 0; column < 7; column++)
             {

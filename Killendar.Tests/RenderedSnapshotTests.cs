@@ -34,7 +34,7 @@ namespace Killendar.Tests
             var runs = set == "themes"
                 ? Enum.GetNames(typeof(Theme)).Select(t => (t, "EnUS"))
                 : set == "languages"
-                    ? new[] { "De", "RuRU", "KkKZ", "HuHU", "UkUA", "PlPL", "PtBR", "Fr" }.Select(l => ("Dark", l))
+                    ? new[] { "De", "RuRU", "KkKZ", "HuHU", "UkUA", "PlPL", "PtBR", "Fr", "Ar" }.Select(l => ("Dark", l))
                     : new[] { ("Dark", "EnUS"), ("Light", "EnUS") };
             foreach (var (theme, locale) in runs)
                 ScratchUiProcess.Run(typeof(RenderedSnapshotFixture), theme + "|" + locale + "|" + folder);
@@ -152,6 +152,18 @@ namespace Killendar.Tests
                     prefix + "9-day-slot-card-in-day-view.png");
                 var dock = (ContextMenu)window.GetType().GetMethod("BuildSidebarDockMenu", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(window, null)!;
                 SaveCard(dock, prefix + "10-sidebar-card.png");
+
+                // The open view tab standing on each view's card, then the "..." card with everything shed.
+                calendar.SelectView("Agenda");
+                Save(window, prefix + "11-agenda.png");
+                calendar.SelectView("Year");
+                Save(window, prefix + "12-year.png");
+                calendar.SelectView("Day");
+                Save(window, prefix + "13-day.png");
+                var shedList = (System.Collections.IList)window.GetType().GetField("_shed", BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(window)!;
+                foreach (var item in shedList) item.GetType().GetField("Shed")!.SetValue(item, true);
+                Call(window, "RebuildOverflowMenu");
+                SaveCard(Field<ContextMenu>(window, "ViewOverflowMenu"), prefix + "14-overflow-card.png");
             }
             finally { window.Close(); app.Shutdown(); }
         }

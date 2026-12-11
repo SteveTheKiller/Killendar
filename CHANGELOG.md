@@ -34,7 +34,6 @@ Killendar 1.5.1 adds the Trash Polka theme, Hindi and Indonesian, and Arabic, He
 - A Trash Polka tab keeps its ink after it moves, instead of turning gray.
 - The arrow on a card tile is as bright as its label.
 - Pane and tab edges meet cleanly at every app size, instead of leaving a gap or overlap off 100%.
-- The view tabs no longer cast a shadow behind their icons.
 - In right-to-left languages, the file dialog resizes from the side under the pointer, its path box stays left to right, the tray menu opens to the left of the pointer, and right-click cards keep their 5px gap from it.
 - The footer's version, PORTABLE and copyright links open with Enter and Space, and screen readers announce them as links.
 - The file dialog's recent locations open with F4 or Alt+Down, and its path box, sort button and file list have names for screen readers. A folder that finished loading in time is no longer reported as timed out.
@@ -57,6 +56,9 @@ Killendar 1.5.1 adds the Trash Polka theme, Hindi and Indonesian, and Arabic, He
 - The color picker's hue strip reaches the right edge, and its handle is the theme's slider thumb. The color square sits closer to the title.
 
 - Right-click menus are now tile cards: appointments, empty days and hour slots, month chips, categories, the lock, panel detail, sidebar side, templates, Month mode, and the Killendars window's calendar and folder menus. Each action is a glyph tile with its shortcut on it, Delete sits in the card header, and an action that does not apply stays in place, dimmed. A card of one or two tiles is only as wide as its tiles.
+- Month, Week, Day, Agenda and Year are tabs standing on the calendar card instead of toolbar buttons, and the open view's tab runs straight into the card. When the window is narrow they drop their names, then move to the toolbar's overflow card.
+- Month view's weekday names sit on its card, as Week's day names do.
+- The toolbar's overflow menu is a tile card with each item's shortcut on its tile.
 - An empty day's card offers New from template and Day view (D) beside Add appointment.
 - The appointment panel's heading, such as New appointment or a day's date, is in Killer Sans instead of the hand-lettered face.
 - Lists inside a card, such as the idle lock times, templates and backups, open from a tile beside it.

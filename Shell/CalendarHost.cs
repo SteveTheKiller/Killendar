@@ -135,7 +135,7 @@ namespace Killendar.Shell
         }
 
         /// <summary>
-        /// Calendar view selection follows the family colors, with a brown tile in Sepulchre.
+        /// The open view's tab stands on the calendar card (Controls/AppStyles.xaml ViewTab).
         /// </summary>
         void ICalendarHost.HighlightTab(string which)
         {
@@ -144,11 +144,8 @@ namespace Killendar.Shell
                          (TabMonth, "Month"), (TabWeek, "Week"), (TabDay, "Day"), (TabAgenda, "Agenda"), (TabYear, "Year")
                      })
             {
-                bool on = tag == which;
-                btn.SetResourceReference(ForegroundProperty, on ? "SelectionFg" : "TextBrush");
-                btn.CommandParameter = on ? "selected" : null;
-                if (on) btn.SetResourceReference(BackgroundProperty, "CalendarViewSelectedBrush");
-                else    btn.Background = System.Windows.Media.Brushes.Transparent;
+                // The ViewTab style draws the open tab on the card from this mark alone.
+                btn.CommandParameter = tag == which ? "selected" : null;
             }
 
             // Month and the time grids own their actual calendar surfaces. This leaves Month's

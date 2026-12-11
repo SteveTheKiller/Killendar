@@ -172,7 +172,8 @@
                      buttons line up with the card's right edge.
                      Bottom margin 6 is the gap between the buttons and the card below - the row
                      used to be exactly as tall as a large icon button, so there was none. -->
-                <Grid x:Name="ToolbarGrid" Grid.Row="0" Margin="10,2,14,6" Background="Transparent">
+                <!-- ZIndex above the card's 10, so the open view tab covers the card's top edge. -->
+                <Grid x:Name="ToolbarGrid" Grid.Row="0" Margin="10,2,14,6" Background="Transparent" Panel.ZIndex="11">
                     <!-- Right-click anywhere on the bar picks the icon/text style. Built in
                          Shell/ToolbarStyle.cs. Background must be Transparent, not null, or the
                          Grid gets no mouse events and the menu never opens. -->
@@ -268,45 +269,42 @@
                                    FontFamily="{DynamicResource HeadingFont}" FontSize="26"
                                    theme:HeadingAccent.Enabled="True"/>
                     </Grid>
-                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                    <StackPanel x:Name="ViewTabs" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Button x:Name="TabMonth"  Content="{DynamicResource Str_View_Month}"  Style="{StaticResource ViewTabButton}"
-                                Padding="12,4" Margin="0" Click="ViewTab_Click" Tag="Month"
-                                ContextMenuOpening="TabMonth_ContextMenuOpening">
-                            <Button.ContextMenu>
-                                <ContextMenu x:Name="MonthModeMenu"/>
-                            </Button.ContextMenu>
-                        </Button>
-                        <!-- The Month button's mode choice, made visible. The same menu also opens on a
-                             right-click of the Month button; R toggles it from the keyboard. -->
-                        <Button x:Name="MonthModeBtn" Style="{StaticResource ToolbarButton}"
-                                Padding="2,4" Margin="0,0,4,0" Width="18" MinWidth="0"
-                                ToolTip="{DynamicResource Str_TT_MonthMode}" Click="MonthModeBtn_Click">
-                            <a11y:Glyph Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="8"
-                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Button>
-                        <Button x:Name="TabWeek"   Content="{DynamicResource Str_View_Week}"   Style="{StaticResource ViewTabButton}"
-                                Padding="12,4" Margin="0,0,4,0" Click="ViewTab_Click" Tag="Week"/>
-                        <Button x:Name="TabDay"    Content="{DynamicResource Str_View_Day}"    Style="{StaticResource ViewTabButton}"
-                                Padding="12,4" Margin="0,0,4,0" Click="ViewTab_Click" Tag="Day"/>
-                        <Button x:Name="TabAgenda" Content="{DynamicResource Str_View_Agenda}" Style="{StaticResource ViewTabButton}"
-                                Padding="12,4" Margin="0,0,4,0" Click="ViewTab_Click" Tag="Agenda"/>
-                        <Button x:Name="TabYear"   Content="{DynamicResource Str_View_Year}"   Style="{StaticResource ViewTabButton}"
-                                Padding="12,4" Click="ViewTab_Click" Tag="Year"/>
-                    </StackPanel>
-
-                    <!-- Overflow. Shown as soon as anything sheds, in a row after the view buttons so
-                         it never hides under them, and alone once the views shed too (the appointment
-                         sidebar on a narrow window). Its menu carries the shed items. (ToolbarOverflow.cs) -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <!-- Overflow. Shown as soon as anything sheds, before the view tabs so the tabs
+                         end on the card's corner. Its card carries the shed items. (ToolbarOverflow.cs) -->
                     <Button x:Name="ViewOverflowBtn" Content="&#xE712;"
                             FontFamily="Segoe MDL2 Assets" FontSize="12"
-                            Style="{StaticResource ToolbarButton}" Padding="9,5"
-                            VerticalAlignment="Center" Visibility="Collapsed"
+                            Style="{StaticResource ToolbarButton}" Padding="9,5" Height="24" Margin="0,0,2,-5"
+                            VerticalAlignment="Bottom" Visibility="Collapsed"
                             Click="ViewOverflowBtn_Click">
                         <Button.ContextMenu>
                             <ContextMenu x:Name="ViewOverflowMenu"/>
                         </Button.ContextMenu>
                     </Button>
+                    <!-- The Month tab's mode choice, made visible, just before it. The same card also
+                         opens on a right-click of the Month tab; R toggles it from the keyboard. -->
+                    <Button x:Name="MonthModeBtn" Style="{StaticResource ToolbarButton}"
+                            Padding="2,4" Margin="0,0,2,-5" Width="18" MinWidth="0" Height="24"
+                            VerticalAlignment="Bottom"
+                            ToolTip="{DynamicResource Str_TT_MonthMode}" Click="MonthModeBtn_Click">
+                        <a11y:Glyph Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="8"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Button>
+                    <!-- The views as tabs standing on the calendar card: 6px is the toolbar's bottom
+                         margin, down to the card, and 2px more covers the card's edge rows under the open
+                         tab (ViewTab style). Their glyph and name come from ViewTabItems() (ToolbarStyle.Extras.cs). -->
+                    <StackPanel x:Name="ViewTabs" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="0,0,0,-8">
+                        <Button x:Name="TabMonth"  Style="{StaticResource ViewTab}" Click="ViewTab_Click" Tag="Month"
+                                ContextMenuOpening="TabMonth_ContextMenuOpening">
+                            <Button.ContextMenu>
+                                <ContextMenu x:Name="MonthModeMenu"/>
+                            </Button.ContextMenu>
+                        </Button>
+                        <Button x:Name="TabWeek"   Style="{StaticResource ViewTab}" Click="ViewTab_Click" Tag="Week"/>
+                        <Button x:Name="TabDay"    Style="{StaticResource ViewTab}" Click="ViewTab_Click" Tag="Day"/>
+                        <Button x:Name="TabAgenda" Style="{StaticResource ViewTab}" Click="ViewTab_Click" Tag="Agenda"/>
+                        <Button x:Name="TabYear"   Style="{StaticResource ViewTab}" Click="ViewTab_Click" Tag="Year"/>
+                    </StackPanel>
                     </StackPanel>
                 </Grid>
 

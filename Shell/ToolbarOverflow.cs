@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
+using KillerFamily.Controls;
 
 // ============================================================
 // TOOLBAR OVERFLOW
@@ -86,7 +87,7 @@ namespace Killendar.Shell
             public FrameworkElement Element = null!;
             public double Width;                 // cached from a frame where it was visible
             public bool Shed;
-            public Func<IEnumerable<Control>> MenuItems = null!;    // what it contributes to "..."
+            public Func<IEnumerable<CardTile>> Tiles = null!;    // what it contributes to the "..." card
             /// <summary>Set on the step that only drops the view buttons' words: shedding it
             /// rebuilds them icon-only instead of hiding anything, and puts nothing in "...".</summary>
             public bool WordsOnly;
@@ -107,14 +108,14 @@ namespace Killendar.Shell
                 // ToolbarItems() - the same table that draws the button - so a codepoint can only
                 // ever be changed in one place. Hardcoding them here meant that moving Today's
                 // glyph left the overflow menu still drawing the old one. (2026-07-30)
-                new ShedItem { Element = ExportBtn,    MenuItems = () => One(ExportBtn,   ExportBtn_Click) },
-                new ShedItem { Element = ImportBtn,    MenuItems = () => One(ImportBtn,   ImportBtn_Click) },
-                new ShedItem { Element = DeletedBtn,   MenuItems = () => One(DeletedBtn,  DeletedBtn_Click) },
-                new ShedItem { Element = SearchBtn,    MenuItems = () => One(SearchBtn,   SearchBtn_Click) },
-                new ShedItem { Element = ViewTabs,     MenuItems = () => [], WordsOnly = true },
-                new ShedItem { Element = ViewTabs,     MenuItems = ViewMenuItems },
-                new ShedItem { Element = TodayBtn,     MenuItems = () => One(TodayBtn,    TodayBtn_Click) },
-                new ShedItem { Element = NewEventBtn,  MenuItems = () => One(NewEventBtn, NewEventBtn_Click) },
+                new ShedItem { Element = ExportBtn,    Tiles = () => One(ExportBtn,   ExportBtn_Click) },
+                new ShedItem { Element = ImportBtn,    Tiles = () => One(ImportBtn,   ImportBtn_Click) },
+                new ShedItem { Element = DeletedBtn,   Tiles = () => One(DeletedBtn,  DeletedBtn_Click) },
+                new ShedItem { Element = SearchBtn,    Tiles = () => One(SearchBtn,   SearchBtn_Click) },
+                new ShedItem { Element = ViewTabs,     Tiles = () => [], WordsOnly = true },
+                new ShedItem { Element = ViewTabs,     Tiles = ViewTiles },
+                new ShedItem { Element = TodayBtn,     Tiles = () => One(TodayBtn,    TodayBtn_Click) },
+                new ShedItem { Element = NewEventBtn,  Tiles = () => One(NewEventBtn, NewEventBtn_Click) },
             ];
             // A new date can be longer than the old one ("Wednesday, October 21" after "October").
             System.ComponentModel.DependencyPropertyDescriptor
@@ -252,34 +253,32 @@ namespace Killendar.Shell
             return false;
         }
 
-        /// <summary>The view buttons' width minus what they take as four icon-only boxes.</summary>
+        /// <summary>What the view tabs give back by dropping their names: each name and the gap before it.</summary>
         private double ViewTabWordsWidth()
         {
-            if (_labelMode == LabelMode.None || _labelMode == LabelMode.Only) return 0;   // nothing to drop
-            double iconBox = _iconSize == IconSize.Large ? 46 : 36;
             double saved = 0;
-            foreach (var tab in new[] { TabMonth, TabWeek, TabDay, TabAgenda, TabYear })
-                saved += Math.Max(0, tab.ActualWidth - iconBox);
+            foreach (var label in ViewTabLabels())
+                saved += label.ActualWidth + label.Margin.Left + label.Margin.Right;
             return saved;
         }
 
-        /// <summary>Words on or off for the four view buttons, through the same builder the
-        /// toolbar style uses, so an icon-only view button is exactly the icon-only style's.</summary>
+        /// <summary>Each view tab's name, the second child of the row BuildViewTabs puts in it.</summary>
+        private IEnumerable<TextBlock> ViewTabLabels()
+        {
+            foreach (var (tab, _, _) in ViewTabItems())
+                if (tab.Content is StackPanel row && row.Children.Count > 1 && row.Children[1] is TextBlock label)
+                    yield return label;
+        }
+
+        /// <summary>Names on or off for the view tabs; their glyphs always stay.</summary>
         private void SetViewWords(bool show, ShedItem words)
         {
             _viewWordsShed = !show;
             var viewTabs = _shed.Find(x => x.Element == ViewTabs && !x.WordsOnly);
             // The view group's cached width follows, or the next step in this pass misjudges it.
             if (viewTabs != null && viewTabs.Width > 0) viewTabs.Width += show ? words.Width : -words.Width;
-            var mode = show ? _labelMode : LabelMode.None;
-            foreach (var (btn, glyph, key) in ToolbarItems())
-            {
-                if (btn != TabMonth && btn != TabWeek && btn != TabDay && btn != TabAgenda && btn != TabYear) continue;
-                btn.Content = BuildToolbarContent(_iconSize, mode, glyph, Loc(key));
-                SizeToolbarButton(btn, _iconSize, mode);
-            }
-            MonthModeBtn.Height = TabMonth.Height;
-            MonthModeBtn.MinHeight = TabMonth.MinHeight;
+            foreach (var label in ViewTabLabels())
+                label.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
         }
 
         /// <summary>
@@ -304,52 +303,44 @@ namespace Killendar.Shell
             QueueToolbarOverflowUpdate();
         }
 
-        // ---- the "..." menu ----
+        // ---- the "..." card ----
 
+        /// <summary>
+        /// The "..." card: the Toolbar header, then a tile for each shed item in shed order. Once the
+        /// view tabs shed it also carries Today and New, whether or not they are still on the bar, so
+        /// the card stays a full grid (4 file tiles, 5 views, Month mode, Today, New: four rows of three).
+        /// </summary>
         private void RebuildOverflowMenu()
         {
             if (ViewOverflowMenu == null || _shed == null) return;
-            ViewOverflowMenu.Items.Clear();
-            bool first = true;
+            var card = Controls.KillendarCards.Prepare(ViewOverflowMenu);
+            card.Items.Add(Controls.KillendarCards.Header(card, Loc("Str_Toolbar_Header")));
+            var tiles = new List<CardTile>();
+            bool viewsShed = _shed.Exists(s => s.Shed && !s.WordsOnly && s.Element == ViewTabs);
             foreach (var s in _shed)
             {
-                if (!s.Shed || s.WordsOnly) continue;
-                if (!first) ViewOverflowMenu.Items.Add(new Separator());
-                foreach (var mi in s.MenuItems()) ViewOverflowMenu.Items.Add(mi);
-                first = false;
+                if (s.WordsOnly) continue;
+                bool riding = viewsShed && (s.Element == TodayBtn || s.Element == NewEventBtn);
+                if (s.Shed || riding) tiles.AddRange(s.Tiles());
             }
+            if (tiles.Count > 0) card.Items.Add(Controls.KillendarCards.Grid(card, tiles));
         }
 
-        /// <summary>The four view entries, carrying their own glyphs and shortcut keys, then the
-        /// Month mode choice the Month button's dropdown offers.</summary>
-        private IEnumerable<Control> ViewMenuItems()
+        /// <summary>The five views, the open one checked, then the Month mode choice the Month tab's
+        /// arrow offers, as one flyout tile.</summary>
+        private IEnumerable<CardTile> ViewTiles()
         {
-            foreach (var btn in new[] { TabMonth, TabWeek, TabDay, TabAgenda, TabYear })
+            foreach (var (tab, glyph, key) in ViewTabItems())
             {
-                // Tag carries the view name and ViewTab_Click reads it - reuse both rather than
-                // restating the list, so the menu can never drift from the buttons.
-                var tag = btn.Tag as string;
-                var mi = new MenuItem
-                {
-                    Header = ToolbarButtonLabel(btn),
-                    Tag = tag,
-                    InputGestureText = tag switch
-                    {
-                        "Month" => "M",
-                        "Week" => "W",
-                        "Day" => "D",
-                        "Agenda" => "A",
-                        "Year" => "Y",
-                        _ => "",
-                    },
-                    Icon = GlyphFor(btn)
-                };
-                mi.Click += (_, _) => { if (tag != null) _calendar.SelectView(tag); };
-                yield return mi;
+                // Tag carries the view name and ViewTab_Click reads it, so the card can never drift from the tabs.
+                var tag = tab.Tag as string;
+                yield return new CardTile(glyph, Loc(key), ShortcutKeys(ToolbarShortcutKey(tab)),
+                    () => { if (tag != null) _calendar.SelectView(tag); })
+                { Checked = tab.CommandParameter as string == "selected" };
             }
 
-            yield return new Separator();
             bool rollingNow = _calendar.MonthRollingMode;
+            var modes = new List<object>();
             foreach (var (rolling, key) in new[] { (false, "Str_MonthMode_Calendar"), (true, "Str_MonthMode_Rolling") })
             {
                 bool target = rolling;
@@ -361,41 +352,37 @@ namespace Killendar.Shell
                     InputGestureText = rollingNow == target ? "" : "R",
                 };
                 mode.Click += (_, _) => { _calendar.SelectView("Month"); _calendar.SetMonthRollingMode(target); };
-                yield return mode;
+                modes.Add(mode);
             }
+            // Captioned with the mode Month is in now; its list holds both, with R on the other one.
+            yield return Controls.KillendarCards.Flyout("",
+                Loc(rollingNow ? "Str_MonthMode_Rolling" : "Str_MonthMode_Calendar"), "R", modes);
         }
 
-        /// <summary>A single shed button as a menu entry, same caption, glyph and action. The glyph
+        /// <summary>A single shed button as a tile, same caption, glyph, shortcut and action. The glyph
         /// comes from ToolbarItems(), never a literal - see the note in InitToolbarOverflow.</summary>
-        private IEnumerable<MenuItem> One(Button btn, RoutedEventHandler click)
+        private IEnumerable<CardTile> One(Button btn, RoutedEventHandler click)
         {
-            var mi = new MenuItem
-            {
-                Header = ToolbarButtonLabel(btn),
-                InputGestureText = ShortcutKeys(ToolbarShortcutKey(btn)) ?? "",
-                Icon = GlyphFor(btn)
-            };
-            mi.Click += (s, e) => click(btn, e);
-            yield return mi;
+            yield return new CardTile(GlyphFor(btn) ?? "", ToolbarButtonLabel(btn), ShortcutKeys(ToolbarShortcutKey(btn)),
+                () => click(btn, new RoutedEventArgs()));
         }
 
-        /// <summary>The glyph ToolbarStyle.cs draws on this button, as a menu icon. Null if the
-        /// button is not in the table, which cannot happen for anything shed-able.</summary>
-        private TextBlock? GlyphFor(Button btn)
+        /// <summary>The glyph this button or tab draws, from its table. Null if it is in neither, which
+        /// cannot happen for anything shed-able.</summary>
+        private string? GlyphFor(Button btn)
         {
-            foreach (var (b, glyph, _) in ToolbarItems())
-                if (ReferenceEquals(b, btn)) return Views.CalendarChrome.MenuGlyph(glyph[0]);
+            foreach (var (b, glyph, _) in AllToolbarItems())
+                if (ReferenceEquals(b, btn)) return glyph;
             return null;
         }
 
         /// <summary>
-        /// A toolbar button's caption as text: its localized name from ToolbarItems(). Not the
-        /// Content, which in icon-only modes is a TextBlock holding a glyph, and not the tooltip,
-        /// which carries the shortcut after the name.
+        /// A toolbar button's caption as text: its localized name from its table. Not the Content,
+        /// which in icon-only modes is a glyph, and not the tooltip, which carries the shortcut.
         /// </summary>
         private string ToolbarButtonLabel(Button btn)
         {
-            foreach (var (b, _, key) in ToolbarItems())
+            foreach (var (b, _, key) in AllToolbarItems())
                 if (ReferenceEquals(b, btn)) return Loc(key);
             return btn.Content as string ?? btn.Tag as string ?? "";
         }

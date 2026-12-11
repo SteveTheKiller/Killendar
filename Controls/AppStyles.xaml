@@ -7,6 +7,7 @@
 -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:input="clr-namespace:KillerFamily.Controls"
+                    xmlns:kc="clr-namespace:Killendar.Controls"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <input:FilledTextContrastConverter x:Key="FilledTextContrast"/>
     <!-- Chip Toggle: a small on/off pill for picking one of a short row of options (the repeat
@@ -121,6 +122,98 @@
                         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource InputHoverBrush}"/></Trigger>
                         <Trigger Property="IsPressed" Value="True"><Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/></Trigger>
                         <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- The view tabs (Month, Week, Day, Agenda, Year): KillerNotes' and KillerShell's tab on the kit's
+         TabSurfaceBorder, standing on the calendar card. CalendarHost marks the open view with
+         CommandParameter="selected"; that tab wears the card's own fill, ink and grain and its foot curves
+         out onto the card, so the two read as one surface. The others sit on the toolbar's chrome.
+         The 98SE outlines and bevels are the KillerNotes tab's, on the same theme keys. -->
+    <Style x:Key="ViewTab" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="VerticalAlignment" Value="Bottom"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <!-- The strip reaches 2px over the card's top edge (MainWindow.xaml ViewTabs). The open tab
+                         takes that reach and covers the card's border and bevel rows under it; the others keep
+                         clear of the card by standing 2px higher. -->
+                    <Grid x:Name="tabHost" Margin="0,0,0,2">
+                    <kc:TabSurfaceBorder x:Name="tabBd" CornerRadius="0" Margin="{DynamicResource TabMargin}" Padding="{DynamicResource TabPadding}"
+                                         RetroBottomEdges="False" UseLayoutRounding="True" SnapsToDevicePixels="True"
+                                         MenuBackground="{DynamicResource TabInactiveBrush}" ContentBackground="{DynamicResource ContentPaneBrush}"
+                                         InkBrushKey="ContentPaneBrush" BorderThickness="0,0,1,0"
+                                         DividerBrush="{DynamicResource PaneBorderBrush}" BorderBrush="{DynamicResource TabDividerFadeBrush}">
+                        <Grid>
+                            <!-- The ink and grain reach out under the foot's curves (FaceBleed), as on the family tabs. -->
+                            <Grid IsHitTestVisible="False" Margin="{Binding FaceBleed, ElementName=tabBd}">
+                                <Border x:Name="tabInk" IsHitTestVisible="False" Visibility="Collapsed" Margin="{DynamicResource TabGrainMargin}"
+                                        kc:ThemeMotif.Part="Window" kc:ThemeMotif.BaseBrush="ContentPaneBrush"/>
+                                <Border x:Name="tabGrain" IsHitTestVisible="False" CornerRadius="{Binding CornerRadius, ElementName=tabBd}"
+                                        Margin="{DynamicResource TabGrainMargin}" Background="{DynamicResource GrainTileBrush}" Opacity="0"/>
+                            </Grid>
+                            <Border x:Name="tabActiveRetroOuterOutline" IsHitTestVisible="False" Panel.ZIndex="7" Margin="{DynamicResource TabActiveOuterOutlineMargin}"
+                                    BorderBrush="{DynamicResource TabOuterOutlineBrush}" BorderThickness="{DynamicResource TabOuterOutlineThickness}"
+                                    SnapsToDevicePixels="True" Visibility="Collapsed"/>
+                            <Border x:Name="tabInactiveRetroOuterOutline" IsHitTestVisible="False" Panel.ZIndex="7" Margin="{DynamicResource TabInactiveOuterOutlineMargin}"
+                                    BorderBrush="{DynamicResource TabOuterOutlineBrush}" BorderThickness="{DynamicResource TabOuterOutlineThickness}"
+                                    SnapsToDevicePixels="True" Visibility="{DynamicResource RetroActiveTabOutlineVisibility}"/>
+                            <Border x:Name="tabBevelLight" IsHitTestVisible="False" Margin="{DynamicResource TabBevelMargin}" Panel.ZIndex="4"
+                                    BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource TabBevelLightThickness}"/>
+                            <Border x:Name="tabBevelDark" IsHitTestVisible="False" Margin="{DynamicResource TabBevelDarkMargin}" Panel.ZIndex="4"
+                                    BorderBrush="{DynamicResource BevelDarkBrush}" BorderThickness="{DynamicResource TabInactiveBevelDarkThickness}"/>
+                            <Border x:Name="tabActiveRetroInnerBevel" IsHitTestVisible="False" Panel.ZIndex="6" Margin="{DynamicResource TabActiveInnerBevelMargin}"
+                                    BorderBrush="{DynamicResource TabActiveInnerBevelBrush}" BorderThickness="{DynamicResource TabActiveInnerBevelThickness}"
+                                    SnapsToDevicePixels="True" Visibility="Collapsed"/>
+                            <ContentPresenter Margin="8,0,6,0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <!-- The accent line along the active tab's foot, fading out at both ends. -->
+                            <Border x:Name="tabAccentLine" IsHitTestVisible="False" Panel.ZIndex="8" Height="2" VerticalAlignment="Bottom" Margin="8,0,5,-2"
+                                    Background="{DynamicResource TabActiveRingBrush}" SnapsToDevicePixels="True" Visibility="Collapsed">
+                                <Border.OpacityMask>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#00000000" Offset="0"/>
+                                        <GradientStop Color="#FF000000" Offset="0.3"/>
+                                        <GradientStop Color="#FF000000" Offset="0.7"/>
+                                        <GradientStop Color="#00000000" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.OpacityMask>
+                            </Border>
+                        </Grid>
+                    </kc:TabSurfaceBorder>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="tabBd" Property="MenuBackground" Value="{DynamicResource RowHoverBrush}"/>
+                            <Setter TargetName="tabGrain" Property="Opacity" Value="{DynamicResource GrainOpacity}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                        </Trigger>
+                        <Trigger Property="CommandParameter" Value="selected">
+                            <Setter TargetName="tabHost" Property="Margin" Value="0"/>
+                            <Setter TargetName="tabBd" Property="CornerRadius" Value="{DynamicResource TabCornerRadius}"/>
+                            <Setter TargetName="tabBd" Property="BlendProgress" Value="1"/>
+                            <Setter TargetName="tabBd" Property="Margin" Value="{DynamicResource TabActiveMargin}"/>
+                            <Setter TargetName="tabBd" Property="BorderThickness" Value="{DynamicResource TabFocusThickness}"/>
+                            <Setter TargetName="tabBd" Property="Padding" Value="{DynamicResource TabFocusPadding}"/>
+                            <Setter TargetName="tabBd" Property="BorderBrush" Value="{DynamicResource PaneBorderBrush}"/>
+                            <Setter TargetName="tabGrain" Property="Opacity" Value="{DynamicResource GrainOpacity}"/>
+                            <Setter TargetName="tabInk" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="tabAccentLine" Property="Visibility" Value="{DynamicResource ViewTabAccentVisibility}"/>
+                            <Setter TargetName="tabBevelLight" Property="Margin" Value="{DynamicResource TabActiveBevelLightMargin}"/>
+                            <Setter TargetName="tabBevelDark" Property="BorderThickness" Value="{DynamicResource TabActiveBevelDarkThickness}"/>
+                            <Setter TargetName="tabBevelDark" Property="Margin" Value="{DynamicResource TabActiveBevelDarkMargin}"/>
+                            <Setter TargetName="tabActiveRetroOuterOutline" Property="Visibility" Value="{DynamicResource RetroActiveTabOutlineVisibility}"/>
+                            <Setter TargetName="tabActiveRetroInnerBevel" Property="Visibility" Value="{DynamicResource RetroActiveTabOutlineVisibility}"/>
+                            <Setter TargetName="tabInactiveRetroOuterOutline" Property="Visibility" Value="Collapsed"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.4"/>
+                        </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
