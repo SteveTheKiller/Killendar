@@ -263,10 +263,12 @@
                          the label, offset 1,2, blur 3, never an effect on the text itself - a
                          bitmap effect on the real label would cost it ClearType (family rule).
                          The twin's Text follows PeriodLabel by binding, so the code keeps
-                         writing one element. -->
+                         writing one element.
+                         Killer Sans, the appointment panel's heading face, so the two headings match
+                         (Services/AppTheme.cs SidebarHeadingFont). -->
                     <Grid Grid.Column="1" Margin="12,0,6,0" VerticalAlignment="Center">
                         <TextBlock x:Name="PeriodLabel" TextTrimming="CharacterEllipsis"
-                                   FontFamily="{DynamicResource HeadingFont}" FontSize="26"
+                                   FontFamily="{DynamicResource SidebarHeadingFont}" FontWeight="{DynamicResource SidebarHeadingWeight}" FontSize="26"
                                    theme:HeadingAccent.Enabled="True"/>
                     </Grid>
                     <StackPanel Grid.Column="2" Orientation="Horizontal">

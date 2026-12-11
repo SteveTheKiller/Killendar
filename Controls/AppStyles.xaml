@@ -146,7 +146,7 @@
                     <Grid x:Name="tabHost" Margin="0,0,0,2">
                     <kc:TabSurfaceBorder x:Name="tabBd" CornerRadius="0" Margin="{DynamicResource TabMargin}" Padding="{DynamicResource TabPadding}"
                                          RetroBottomEdges="False" UseLayoutRounding="True" SnapsToDevicePixels="True"
-                                         MenuBackground="{DynamicResource TabInactiveBrush}" ContentBackground="{DynamicResource ContentPaneBrush}"
+                                         MenuBackground="{DynamicResource ViewTabInactiveBrush}" ContentBackground="{DynamicResource ContentPaneBrush}"
                                          InkBrushKey="ContentPaneBrush" BorderThickness="0,0,1,0"
                                          DividerBrush="{DynamicResource PaneBorderBrush}" BorderBrush="{DynamicResource TabDividerFadeBrush}">
                         <Grid>
