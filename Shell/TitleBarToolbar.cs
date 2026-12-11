@@ -44,6 +44,9 @@ namespace Killendar.Shell
             // The tabs are clickable inside the caption; the empty stretch beside them stays the window's to drag.
             // The property is inherited, so every tab carries it.
             System.Windows.Shell.WindowChrome.SetIsHitTestVisibleInChrome(ViewTabBand, true);
+            // The date's color: HeadingAccent gives it the wordmark accent, and AppTheme.cs's PeriodLabelBrush
+            // swaps that for white on Trash Polka, where red ink runs under the toolbar. The bevel follows it.
+            PeriodLabel.SetResourceReference(TextBlock.ForegroundProperty, "PeriodLabelBrush");
             ViewTabRow.SizeChanged += (_, e) => { if (e.WidthChanged) FitViewTabs(); };
             // The room the tabs have in the bar decides whether they stay there (ToolbarOverflow.cs).
             TitleToolbarHost.SizeChanged += (_, _) => QueueToolbarOverflowUpdate();

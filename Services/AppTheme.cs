@@ -126,6 +126,11 @@ namespace Killendar.Services
 
             // Appointments without a category take the accent.
             d["KsCatAppt"] = d["PrimaryBrush"];
+
+            // The toolbar's date takes the wordmark's accent. Trash Polka's red ink runs under the
+            // toolbar, so there the date is the theme's white text instead (Steve 2026-12-11).
+            if (theme == Theme.TrashPolka) ThemeManager.Mirror(d, "PeriodLabelBrush", "TextBrush");
+            ThemeManager.Mirror(d, "PeriodLabelBrush", "AccentLogo");
         }
 
         private static void Merge(ResourceDictionary d, string path, bool overwrite)
