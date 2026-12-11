@@ -50,6 +50,13 @@ namespace Killendar.Shell
             ScaleHost.UseLayoutRounding = scale == 1.0;
             TextOptions.SetTextFormattingMode(ScaleHost,
                 scale == 1.0 ? TextFormattingMode.Display : TextFormattingMode.Ideal);
+            // The toolbar rides in the title bar, outside ScaleHost, so its host takes the same size
+            // (TitleBarToolbar.cs), and the bar grows with it.
+            TitleToolbarHost.UseLayoutRounding = scale == 1.0;
+            TextOptions.SetTextFormattingMode(TitleToolbarHost,
+                scale == 1.0 ? TextFormattingMode.Display : TextFormattingMode.Ideal);
+            TitleToolbarHost.LayoutTransform = scale == 1.0 ? Transform.Identity : new ScaleTransform(scale, scale);
+            QueueTitleBarSize();
 
             (MinWidth, MinHeight) = ClampMinSize(_sidebarOpen ? OpenMinWidth : ClosedMinWidth,
                 FixedChromeHeight + BaseContentMinHeight * scale, CurrentWorkArea());

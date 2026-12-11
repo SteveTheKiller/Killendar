@@ -64,7 +64,9 @@ namespace Killendar.Tests
         }
 
         private static bool Small => Environment.GetEnvironmentVariable("KILLENDAR_SNAPSHOT_SET") == "small";
-        private static double Width => Small ? 1024 : 1400;
+        // KILLENDAR_SNAPSHOT_WIDTH draws the window wider or narrower, as for the title bar's view tabs.
+        private static double Width => double.TryParse(Environment.GetEnvironmentVariable("KILLENDAR_SNAPSHOT_WIDTH"), out double w) && w > 0
+            ? w : Small ? 1024 : 1400;
         private static double Height => Small ? 768 : 900;
 
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
@@ -429,6 +431,15 @@ namespace Killendar.Tests
                     [TimeZones.SecondSetting] = "Tokyo Standard Time",
                     ["TimeGridDensity"] = "1",
                 });
+                // KILLENDAR_SNAPSHOT_SCALE draws at an app size such as 1.25, and KILLENDAR_SNAPSHOT_ICONS=small
+                // draws the toolbar as small icons without labels, the bar's shortest mode.
+                var settings = (Dictionary<string, string>)_cache.GetValue(null)!;
+                if (Environment.GetEnvironmentVariable("KILLENDAR_SNAPSHOT_SCALE") is { Length: > 0 } scale) settings["AppScale"] = scale;
+                if (Environment.GetEnvironmentVariable("KILLENDAR_SNAPSHOT_ICONS") == "small")
+                {
+                    settings["ToolbarIconSize"] = "Small";
+                    settings["ToolbarLabels"] = "None";
+                }
             }
             public void Dispose()
             {

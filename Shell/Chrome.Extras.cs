@@ -60,11 +60,13 @@ namespace Killendar.Shell
         // WindowChrome's drag band is a plain number measured from the top of the window, and a
         // DynamicResource never reaches it (WindowChrome is not in the visual tree). It follows
         // TitleBarHeight here, or a band taller than the bar swallows clicks on the toolbar below.
+        // With the toolbar in it the bar is taller than the theme's (TitleBarToolbar.cs SizeTitleBar).
         private void SyncCaptionHeight()
         {
             var chrome = System.Windows.Shell.WindowChrome.GetWindowChrome(this);
-            if (chrome != null && TryFindResource("TitleBarHeight") is double bar && bar > 0)
-                chrome.CaptionHeight = bar;
+            if (chrome == null) return;
+            if (_titleBarHeight > 0) chrome.CaptionHeight = _titleBarHeight;
+            else if (TryFindResource("TitleBarHeight") is double bar && bar > 0) chrome.CaptionHeight = bar;
         }
 
         private IntPtr SystemMenuHook(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)

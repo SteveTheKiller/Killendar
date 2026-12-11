@@ -44,7 +44,15 @@
         <!-- ZIndex 1 so the wordmark's drips can hang into the top of the content row below. -->
         <Grid Grid.Row="0" Background="{DynamicResource TitleBarBrush}" Panel.ZIndex="1"
               icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="TitleBarBrush">
-            <Border IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}">
+            <!-- The wordmark, the toolbar, then the file actions and window buttons. The toolbar rides in
+                 the title bar on every theme but 98SE, whose navy caption keeps it in its own row below
+                 (Shell/TitleBarToolbar.cs), as KillerScan's scan bar does. -->
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.ColumnSpan="3" IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}">
                 <Border.Background>
                     <ImageBrush x:Name="TitleGrainBrush" TileMode="Tile" ViewportUnits="Absolute"
                                 Viewport="0,0,256,256" Stretch="None"/>
@@ -53,7 +61,7 @@
 
             <!-- Wordmark: "The" in the text color, "Killendar" 1.3x and bold in the accent.
                  Blurred dark copy underneath is the soft drop shadow. -->
-            <StackPanel x:Name="LogoBar" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center"
+            <StackPanel x:Name="LogoBar" Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center"
                         Margin="{DynamicResource TitleLogoMargin}" RenderTransform="{DynamicResource TitleLogoTransform}"
                         Background="Transparent" Visibility="{DynamicResource WordmarkVisibility}"
                         shell:WindowChrome.IsHitTestVisibleInChrome="True"
@@ -77,7 +85,7 @@
                 </Grid>
             </StackPanel>
 
-            <StackPanel Orientation="Horizontal" Visibility="{DynamicResource PlainTitleVisibility}"
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Visibility="{DynamicResource PlainTitleVisibility}"
                         HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4,0,0,0"
                         Background="Transparent" shell:WindowChrome.IsHitTestVisibleInChrome="True"
                         PreviewMouseWheel="LogoBar_MouseWheel" MouseLeftButtonDown="LogoBar_MouseLeftButtonDown">
@@ -89,7 +97,10 @@
                            Foreground="{DynamicResource ChromeTextBrush}"/>
             </StackPanel>
 
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+            <!-- ToolbarGrid moves in here (Shell/TitleBarToolbar.cs). -->
+            <Grid x:Name="TitleToolbarHost" Grid.Column="1"/>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right"
                         Margin="{DynamicResource CaptionButtonsMargin}"
                         shell:WindowChrome.IsHitTestVisibleInChrome="True">
                 <TextBlock x:Name="TitleKillendarLabel" Visibility="Collapsed"
@@ -159,8 +170,12 @@
                          buttons ran straight into the top of the calendar card with no gap.
                          MinHeight keeps the bar from collapsing on the shortest mode.
                          (2026-07-30) -->
-                    <RowDefinition Height="Auto" MinHeight="42"/>   <!-- toolbar, on the CHROME tier -->
-                    <RowDefinition Height="*"/>                     <!-- the lifted calendar card -->
+                    <!-- The 42 floor now lives on ToolbarGrid (MinHeight 34 plus its 2 and 6 margins), since
+                         the toolbar leaves this row for the title bar on every theme but 98SE and the empty
+                         row must then close up. -->
+                    <RowDefinition Height="Auto"/>   <!-- toolbar, on the CHROME tier (98SE only) -->
+                    <RowDefinition Height="Auto"/>   <!-- the view tabs, when the bar has no room for them -->
+                    <RowDefinition Height="*"/>      <!-- the lifted calendar card -->
                 </Grid.RowDefinitions>
 
                 <!-- The toolbar sits on the app background, NOT on the raised card. No Background of
@@ -173,7 +188,7 @@
                      Bottom margin 6 is the gap between the buttons and the card below - the row
                      used to be exactly as tall as a large icon button, so there was none. -->
                 <!-- ZIndex above the card's 10, so the open view tab covers the card's top edge. -->
-                <Grid x:Name="ToolbarGrid" Grid.Row="0" Margin="10,2,14,6" Background="Transparent" Panel.ZIndex="11">
+                <Grid x:Name="ToolbarGrid" Grid.Row="0" Margin="10,2,14,6" MinHeight="34" Background="Transparent" Panel.ZIndex="11">
                     <!-- Right-click anywhere on the bar picks the icon/text style. Built in
                          Shell/ToolbarStyle.cs. Background must be Transparent, not null, or the
                          Grid gets no mouse events and the menu never opens. -->
@@ -271,31 +286,35 @@
                                    FontFamily="{DynamicResource SidebarHeadingFont}" FontWeight="{DynamicResource SidebarHeadingWeight}" FontSize="26"
                                    theme:HeadingAccent.Enabled="True"/>
                     </Grid>
-                    <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <!-- ToolbarRight's foot is the card's top edge: TitleBarToolbar.cs sets its bottom margin
+                         to the toolbar's own, so the overflow button and the tabs measure from the card. -->
+                    <StackPanel x:Name="ToolbarRight" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Bottom">
                     <!-- Overflow. Shown as soon as anything sheds, before the view tabs so the tabs
                          end on the card's corner. Its card carries the shed items. (ToolbarOverflow.cs) -->
                     <Button x:Name="ViewOverflowBtn" Content="&#xE712;"
                             FontFamily="Segoe MDL2 Assets" FontSize="12"
-                            Style="{StaticResource ToolbarButton}" Padding="9,5" Height="24" Margin="0,0,2,-5"
+                            Style="{StaticResource ToolbarButton}" Padding="9,5" Height="24" Margin="0,0,2,1"
                             VerticalAlignment="Bottom" Visibility="Collapsed"
                             Click="ViewOverflowBtn_Click">
                         <Button.ContextMenu>
                             <ContextMenu x:Name="ViewOverflowMenu"/>
                         </Button.ContextMenu>
                     </Button>
+                    <!-- The tabs and the Month mode arrow travel together: on the bar, or in their own row
+                         over the card when the bar has no room for them (TitleBarToolbar.cs PlaceViewTabs).
+                         -2 covers the card's edge rows under the open tab (ViewTab style). -->
+                    <StackPanel x:Name="ViewTabBand" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="0,0,0,-2">
                     <!-- The Month tab's mode choice, made visible, just before it. The same card also
                          opens on a right-click of the Month tab; R toggles it from the keyboard. -->
                     <Button x:Name="MonthModeBtn" Style="{StaticResource ToolbarButton}"
-                            Padding="2,4" Margin="0,0,2,-5" Width="18" MinWidth="0" Height="24"
+                            Padding="2,4" Margin="0,0,2,3" Width="18" MinWidth="0" Height="24"
                             VerticalAlignment="Bottom"
                             ToolTip="{DynamicResource Str_TT_MonthMode}" Click="MonthModeBtn_Click">
                         <a11y:Glyph Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="8"
                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Button>
-                    <!-- The views as tabs standing on the calendar card: 6px is the toolbar's bottom
-                         margin, down to the card, and 2px more covers the card's edge rows under the open
-                         tab (ViewTab style). Their glyph and name come from ViewTabItems() (ToolbarStyle.Extras.cs). -->
-                    <StackPanel x:Name="ViewTabs" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="0,0,0,-8">
+                    <!-- Their glyph and name come from ViewTabItems() (ToolbarStyle.Extras.cs). -->
+                    <StackPanel x:Name="ViewTabs" Orientation="Horizontal" VerticalAlignment="Bottom">
                         <Button x:Name="TabMonth"  Style="{StaticResource ViewTab}" Click="ViewTab_Click" Tag="Month"
                                 ContextMenuOpening="TabMonth_ContextMenuOpening">
                             <Button.ContextMenu>
@@ -308,7 +327,13 @@
                         <Button x:Name="TabYear"   Style="{StaticResource ViewTab}" Click="ViewTab_Click" Tag="Year"/>
                     </StackPanel>
                     </StackPanel>
+                    </StackPanel>
                 </Grid>
+
+                <!-- The view tabs' own row, right over the card, when the bar has no room for them
+                     (TitleBarToolbar.cs PlaceViewTabs). Above the card's ZIndex 10, so the open tab covers
+                     the card's top edge. -->
+                <Grid x:Name="ViewTabRow" Grid.Row="1" Margin="{DynamicResource ContentPaneMargin}" Panel.ZIndex="11"/>
 
                 <!-- The lifted card starts HERE, at the date header, not up at the toolbar.
                      ShadowDepth 0 - a symmetric halo. The card has to cast BOTH ways: upward
@@ -321,7 +346,7 @@
                      for the views that paint their own body surface). -->
                 <Border x:Name="ContentPane"
                         icons:ThemeMotif.Part="Window" icons:ThemeMotif.BaseBrush="ContentPaneBrush"
-                        Grid.Row="1" Background="{DynamicResource ContentPaneBrush}" BorderBrush="{DynamicResource PaneBorderBrush}"
+                        Grid.Row="2" Background="{DynamicResource ContentPaneBrush}" BorderBrush="{DynamicResource PaneBorderBrush}"
                         BorderThickness="{DynamicResource ContentPaneBaseBorderThickness}"
                         CornerRadius="{DynamicResource PanelCornerRadius}" Margin="{DynamicResource ContentPaneMargin}" Panel.ZIndex="10">
                     <Border.Effect>

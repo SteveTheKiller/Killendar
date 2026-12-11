@@ -101,7 +101,6 @@ namespace Killendar.Shell
             {
                 var label = new TextBlock { Margin = new System.Windows.Thickness(6, 0, 0, 0), VerticalAlignment = System.Windows.VerticalAlignment.Center };
                 label.SetResourceReference(TextBlock.TextProperty, key);
-                if (_viewWordsShed) label.Visibility = System.Windows.Visibility.Collapsed;
                 var row = new StackPanel { Orientation = Orientation.Horizontal };
                 row.Children.Add(new KillerFamily.Accessibility.Glyph
                 {

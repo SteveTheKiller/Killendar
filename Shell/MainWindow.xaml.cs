@@ -88,6 +88,8 @@ namespace Killendar.Shell
             // After InitLanguageMenu: the toolbar captions are read through Loc(), so the locale
             // has to be settled before they are built. (ToolbarStyle.cs)
             InitToolbarStyle();
+            // The toolbar into the title bar, or 98SE's row, before the overflow measures it. (TitleBarToolbar.cs)
+            InitTitleBarToolbar();
             // After InitToolbarStyle: the overflow measurement depends on the button widths that
             // the display mode sets. (ToolbarOverflow.cs)
             InitToolbarOverflow();

@@ -56,7 +56,7 @@ Killendar 1.5.1 adds the Trash Polka theme, Hindi and Indonesian, and Arabic, He
 - The color picker's hue strip reaches the right edge, and its handle is the theme's slider thumb. The color square sits closer to the title.
 
 - Right-click menus are now tile cards: appointments, empty days and hour slots, month chips, categories, the lock, panel detail, sidebar side, templates, Month mode, and the Killendars window's calendar and folder menus. Each action is a glyph tile with its shortcut on it, Delete sits in the card header, and an action that does not apply stays in place, dimmed. A card of one or two tiles is only as wide as its tiles.
-- Month, Week, Day, Agenda and Year are tabs standing on the calendar card instead of toolbar buttons, and the open view's tab runs straight into the card. The tabs that aren't open have no fill of their own. When the window is narrow they drop their names, then move to the toolbar's overflow card.
+- The toolbar sits in the title bar, as KillerScan's does, and the calendar card starts right under it. Month, Week, Day, Agenda and Year are tabs at the toolbar's right end instead of toolbar buttons, and the open view's tab runs straight into the card. The tabs that aren't open have no fill of their own. When the title bar has no room for them, they move to their own row on top of the card. 98SE keeps the toolbar in its row under the caption.
 - Month view's weekday names sit on its card, as Week's day names do.
 - The toolbar's overflow menu is a tile card with each item's shortcut on its tile.
 - An empty day's card offers New from template and Day view (D) beside Add appointment.

@@ -17,15 +17,15 @@ using KillerFamily.Controls;
 // So the bar sheds, in a fixed order, into one "..." menu. What is shed is always reachable -
 // nothing is ever merely hidden.
 //
-// SHED ORDER (first to go, last to go), Steve's order (2026-10-21):
+// SHED ORDER (first to go, last to go), Steve's order (2026-10-21), with the view tabs first since
+// they moved to the bar's right end (KillerScan's title bar tabs, TitleBarToolbar.cs):
+//   0. the view tabs move to their own row over the card, so nothing of them is lost
 //   1. Export .ics
 //   2. Import .ics
 //   3. Recently deleted
 //   4. Search
-//   5. the four view buttons drop their words and keep their icons
-//   6. the four view buttons themselves
-//   7. Today                   - the arrows still navigate without it
-//   8. New                     - the primary action, so it holds on longest
+//   5. Today                   - the arrows still navigate without it
+//   6. New                     - the primary action, so it holds on longest
 // Prev, Next and the period label NEVER shed, and the date is never trimmed while anything is
 // left to shed: the room it needs is its whole text, not a minimum. It is the answer to "where
 // am I", and a calendar that cuts it to "Wednesday, October..." has shed the wrong thing.
@@ -88,15 +88,17 @@ namespace Killendar.Shell
             public double Width;                 // cached from a frame where it was visible
             public bool Shed;
             public Func<IEnumerable<CardTile>> Tiles = null!;    // what it contributes to the "..." card
-            /// <summary>Set on the step that only drops the view buttons' words: shedding it
-            /// rebuilds them icon-only instead of hiding anything, and puts nothing in "...".</summary>
-            public bool WordsOnly;
+            /// <summary>Set on the view tabs: shedding them moves them to their own row over the card
+            /// instead of hiding them, and puts nothing in "...".</summary>
+            public bool MovesOut;
         }
 
-        /// <summary>True while the view buttons are showing icons only to make room.</summary>
-        private bool _viewWordsShed;
-
         private List<ShedItem> _shed = null!;
+
+        /// <summary>The widest date seen since the last re-measure. The tabs leave the bar or come back by it,
+        /// so stepping between views, whose dates run from "2026" to "Wednesday, December 16, 2026", never
+        /// bounces them between the bar and their row, as KillerScan keeps its widest view bar.</summary>
+        private double _widestPeriod;
 
         /// <summary>Wire the fit test. Called once from the ctor, after InitToolbarStyle.</summary>
         private void InitToolbarOverflow()
@@ -104,6 +106,7 @@ namespace Killendar.Shell
             // Declaration order IS shed order - see the header.
             _shed =
             [
+                new ShedItem { Element = ViewTabBand,  Tiles = () => [], MovesOut = true },
                 // No glyph literals here. One() looks the glyph up in ToolbarStyle.cs's
                 // ToolbarItems() - the same table that draws the button - so a codepoint can only
                 // ever be changed in one place. Hardcoding them here meant that moving Today's
@@ -112,8 +115,6 @@ namespace Killendar.Shell
                 new ShedItem { Element = ImportBtn,    Tiles = () => One(ImportBtn,   ImportBtn_Click) },
                 new ShedItem { Element = DeletedBtn,   Tiles = () => One(DeletedBtn,  DeletedBtn_Click) },
                 new ShedItem { Element = SearchBtn,    Tiles = () => One(SearchBtn,   SearchBtn_Click) },
-                new ShedItem { Element = ViewTabs,     Tiles = () => [], WordsOnly = true },
-                new ShedItem { Element = ViewTabs,     Tiles = ViewTiles },
                 new ShedItem { Element = TodayBtn,     Tiles = () => One(TodayBtn,    TodayBtn_Click) },
                 new ShedItem { Element = NewEventBtn,  Tiles = () => One(NewEventBtn, NewEventBtn_Click) },
             ];
@@ -164,31 +165,31 @@ namespace Killendar.Shell
             // Cache each visible item's width. A collapsed element reports 0, so only ever record
             // from a frame where it is actually showing.
             foreach (var s in _shed)
-                if (!s.Shed && !s.WordsOnly && s.Element.ActualWidth > 0) s.Width = s.Element.ActualWidth;
-            // What dropping the words saves: the view buttons as they are, less four icon-only
-            // boxes. Only measurable while the words are showing.
-            var words = _shed.Find(x => x.WordsOnly);
-            if (words != null && !words.Shed && !_viewWordsShed)
-                words.Width = Math.Max(0, ViewTabWordsWidth());
+            {
+                if (s.Shed || s.Element.ActualWidth <= 0) continue;
+                // The tabs on the title bar also keep TitleTabGrab of empty caption to drag the window by.
+                s.Width = s.Element.ActualWidth + (s.MovesOut && _toolbarInTitle ? TitleTabGrab : 0);
+            }
 
             // The part that never sheds: whatever the left group still holds beyond the shed items.
             double fixedPart = ToolbarLeft.ActualWidth;
             foreach (var s in _shed)
-                if (!s.Shed && s.Element != ViewTabs) fixedPart -= s.Width;
+                if (!s.Shed && !s.MovesOut) fixedPart -= s.Width;
             if (fixedPart < 0) fixedPart = 0;
 
             bool anyUncached = false;
-            foreach (var s in _shed) if (s.Width <= 0 && !s.WordsOnly) anyUncached = true;   // no words to drop is a real 0
-            if (anyUncached && !AnyShed()) return;   // wait for a frame with real numbers
+            foreach (var s in _shed) if (s.Width <= 0) anyUncached = true;
+            if (anyUncached && !AnyShed() && _tabsOnBar) return;   // wait for a frame with real numbers
 
             // + PeriodMinWidth: the date label is no longer inside ToolbarLeft, it has its own
             // flexible column, so its floor has to be booked here or the bar never sheds and the
             // label just trims away instead.
-            double needed = fixedPart + NextArrowAllowance + PeriodFullWidth();
+            double period = PeriodFullWidth();
+            _widestPeriod = Math.Max(_widestPeriod, period);
+            // Booked against the tabs only: the widest date decides whether they stay on the bar.
+            double widerDate = _widestPeriod - period;
+            double needed = fixedPart + NextArrowAllowance + period;
             foreach (var s in _shed) if (!s.Shed) needed += s.Width;
-            // The view buttons' own width already includes their words, so the words step counts
-            // only once: take it back out of the sum and let it stand for the difference.
-            if (words != null && !words.Shed) needed -= words.Width;
             // The "..." button itself takes room the moment anything sheds, and it lives in the
             // right-hand column where it competes with the same space. Count it or the first shed
             // frees slightly less than it appears to.
@@ -199,10 +200,14 @@ namespace Killendar.Shell
             // Too wide: shed in declaration order until it fits.
             foreach (var s in _shed)
             {
-                if (needed <= available) break;
                 if (s.Shed) continue;
+                if (needed + (s.MovesOut ? widerDate : 0) <= available)
+                {
+                    if (s.MovesOut) continue;
+                    break;
+                }
                 s.Shed = true;
-                if (s.WordsOnly) SetViewWords(false, s);
+                if (s.MovesOut) PlaceViewTabs(onBar: false);
                 else s.Element.Visibility = Visibility.Collapsed;
                 needed -= s.Width;
                 changed = true;
@@ -215,9 +220,9 @@ namespace Killendar.Shell
             {
                 var s = _shed[i];
                 if (!s.Shed || s.Width <= 0) continue;
-                if (needed + s.Width + OverflowHysteresis > available) break;
+                if (needed + s.Width + OverflowHysteresis + (s.MovesOut ? widerDate : 0) > available) break;
                 s.Shed = false;
-                if (s.WordsOnly) SetViewWords(true, s);
+                if (s.MovesOut) PlaceViewTabs(onBar: true);
                 else s.Element.Visibility = Visibility.Visible;
                 needed += s.Width;
                 changed = true;
@@ -246,39 +251,11 @@ namespace Killendar.Shell
             NavGroupDivider.Visibility = beforeNav ? Visibility.Visible : Visibility.Collapsed;
         }
 
-        /// <summary>True when something has gone into "..." (dropping words puts nothing there).</summary>
+        /// <summary>True when something has gone into "..." (the tabs moving to their row puts nothing there).</summary>
         private bool AnyShed()
         {
-            foreach (var s in _shed) if (s.Shed && !s.WordsOnly) return true;
+            foreach (var s in _shed) if (s.Shed && !s.MovesOut) return true;
             return false;
-        }
-
-        /// <summary>What the view tabs give back by dropping their names: each name and the gap before it.</summary>
-        private double ViewTabWordsWidth()
-        {
-            double saved = 0;
-            foreach (var label in ViewTabLabels())
-                saved += label.ActualWidth + label.Margin.Left + label.Margin.Right;
-            return saved;
-        }
-
-        /// <summary>Each view tab's name, the second child of the row BuildViewTabs puts in it.</summary>
-        private IEnumerable<TextBlock> ViewTabLabels()
-        {
-            foreach (var (tab, _, _) in ViewTabItems())
-                if (tab.Content is StackPanel row && row.Children.Count > 1 && row.Children[1] is TextBlock label)
-                    yield return label;
-        }
-
-        /// <summary>Names on or off for the view tabs; their glyphs always stay.</summary>
-        private void SetViewWords(bool show, ShedItem words)
-        {
-            _viewWordsShed = !show;
-            var viewTabs = _shed.Find(x => x.Element == ViewTabs && !x.WordsOnly);
-            // The view group's cached width follows, or the next step in this pass misjudges it.
-            if (viewTabs != null && viewTabs.Width > 0) viewTabs.Width += show ? words.Width : -words.Width;
-            foreach (var label in ViewTabLabels())
-                label.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
         }
 
         /// <summary>
@@ -292,12 +269,12 @@ namespace Killendar.Shell
             {
                 s.Width = 0;
                 // Show everything again so the next frame can record natural widths. Anything that
-                // still does not fit is shed one frame later. ApplyToolbarStyle has just rebuilt
-                // the view buttons with their words, so that step starts unshed too.
+                // still does not fit is shed one frame later. The tabs go back on the bar to be measured.
                 s.Shed = false;
-                s.Element.Visibility = Visibility.Visible;
+                if (s.MovesOut) PlaceViewTabs(onBar: true);
+                else s.Element.Visibility = Visibility.Visible;
             }
-            _viewWordsShed = false;
+            _widestPeriod = 0;
             UpdateToolbarDividers();
             ViewOverflowBtn.Visibility = Visibility.Collapsed;
             QueueToolbarOverflowUpdate();
@@ -306,9 +283,9 @@ namespace Killendar.Shell
         // ---- the "..." card ----
 
         /// <summary>
-        /// The "..." card: the Toolbar header, then a tile for each shed item in shed order. Once the
-        /// view tabs shed it also carries Today and New, whether or not they are still on the bar, so
-        /// the card stays a full grid (4 file tiles, 5 views, Month mode, Today, New: four rows of three).
+        /// The "..." card: the Toolbar header, then a tile for each shed item in shed order. Once Today
+        /// sheds it also carries New, whether or not New is still on the bar, so the card stays a full
+        /// grid: up to four file tiles in a row, then Today and New make two rows of three.
         /// </summary>
         private void RebuildOverflowMenu()
         {
@@ -316,47 +293,14 @@ namespace Killendar.Shell
             var card = Controls.KillendarCards.Prepare(ViewOverflowMenu);
             card.Items.Add(Controls.KillendarCards.Header(card, Loc("Str_Toolbar_Header")));
             var tiles = new List<CardTile>();
-            bool viewsShed = _shed.Exists(s => s.Shed && !s.WordsOnly && s.Element == ViewTabs);
+            bool todayShed = _shed.Exists(s => s.Shed && s.Element == TodayBtn);
             foreach (var s in _shed)
             {
-                if (s.WordsOnly) continue;
-                bool riding = viewsShed && (s.Element == TodayBtn || s.Element == NewEventBtn);
+                if (s.MovesOut) continue;
+                bool riding = todayShed && s.Element == NewEventBtn;
                 if (s.Shed || riding) tiles.AddRange(s.Tiles());
             }
             if (tiles.Count > 0) card.Items.Add(Controls.KillendarCards.Grid(card, tiles));
-        }
-
-        /// <summary>The five views, the open one checked, then the Month mode choice the Month tab's
-        /// arrow offers, as one flyout tile.</summary>
-        private IEnumerable<CardTile> ViewTiles()
-        {
-            foreach (var (tab, glyph, key) in ViewTabItems())
-            {
-                // Tag carries the view name and ViewTab_Click reads it, so the card can never drift from the tabs.
-                var tag = tab.Tag as string;
-                yield return new CardTile(glyph, Loc(key), ShortcutKeys(ToolbarShortcutKey(tab)),
-                    () => { if (tag != null) _calendar.SelectView(tag); })
-                { Checked = tab.CommandParameter as string == "selected" };
-            }
-
-            bool rollingNow = _calendar.MonthRollingMode;
-            var modes = new List<object>();
-            foreach (var (rolling, key) in new[] { (false, "Str_MonthMode_Calendar"), (true, "Str_MonthMode_Rolling") })
-            {
-                bool target = rolling;
-                var mode = new MenuItem
-                {
-                    Header = Loc(key),
-                    IsCheckable = true,
-                    IsChecked = rollingNow == target,
-                    InputGestureText = rollingNow == target ? "" : "R",
-                };
-                mode.Click += (_, _) => { _calendar.SelectView("Month"); _calendar.SetMonthRollingMode(target); };
-                modes.Add(mode);
-            }
-            // Captioned with the mode Month is in now; its list holds both, with R on the other one.
-            yield return Controls.KillendarCards.Flyout("",
-                Loc(rollingNow ? "Str_MonthMode_Rolling" : "Str_MonthMode_Calendar"), "R", modes);
         }
 
         /// <summary>A single shed button as a tile, same caption, glyph, shortcut and action. The glyph
