@@ -172,9 +172,9 @@
                                     SnapsToDevicePixels="True" Visibility="Collapsed"/>
                             <ContentPresenter Margin="8,0,6,0" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
                             <!-- The hover line on a tab that isn't open: the accent line's place and fade, in the
-                                 accent drained to gray and dimmed (TitleBarToolbar.cs SetViewTabHoverLine). -->
+                                 accent drained to gray and dimmed (the kit's TabHoverLineBrush, Services/ThemeManager.cs). -->
                             <Border x:Name="tabHoverLine" IsHitTestVisible="False" Panel.ZIndex="8" Height="2" VerticalAlignment="Bottom" Margin="8,0,5,-2"
-                                    Background="{DynamicResource ViewTabHoverLineBrush}" SnapsToDevicePixels="True" Visibility="Collapsed">
+                                    Background="{DynamicResource TabHoverLineBrush}" SnapsToDevicePixels="True" Visibility="Collapsed">
                                 <Border.OpacityMask>
                                     <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
                                         <GradientStop Color="#00000000" Offset="0"/>

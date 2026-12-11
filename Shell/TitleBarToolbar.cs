@@ -42,7 +42,6 @@ namespace Killendar.Shell
             // On the bar the tabs move with the window's width, so the card's corners follow them.
             SizeChanged += (_, _) => QueueCardCorners();
             PlaceToolbar();
-            SetViewTabHoverLine();
             UpdateCardCorners();
             Services.ThemeManager.ThemeChanged += OnThemePlaceToolbar;
             Closed += (_, _) => Services.ThemeManager.ThemeChanged -= OnThemePlaceToolbar;
@@ -50,7 +49,6 @@ namespace Killendar.Shell
 
         private void OnThemePlaceToolbar()
         {
-            SetViewTabHoverLine();
             PlaceToolbar();
             QueueCardCorners();
             // A theme sets every width again, so the bar measures its items afresh.
@@ -183,22 +181,6 @@ namespace Killendar.Shell
             QueueCardCorners();
         }
 
-        /// <summary>
-        /// The hover line on a view tab that isn't open: the open tab's accent line, faded and drained of its
-        /// color, so a hover reads as the same mark the click will give without looking like a second open tab.
-        /// </summary>
-        private void SetViewTabHoverLine()
-        {
-            var accent = (TryFindResource("TabActiveRingBrush") as System.Windows.Media.SolidColorBrush)?.Color
-                         ?? (TryFindResource("PrimaryBrush") as System.Windows.Media.SolidColorBrush)?.Color
-                         ?? System.Windows.Media.Colors.Gray;
-            // HSL lightness, the accent with its saturation taken to zero. Luminance would turn a strong red
-            // into near black, which vanishes on the dark themes.
-            byte gray = (byte)Math.Round((Math.Max(accent.R, Math.Max(accent.G, accent.B)) + Math.Min(accent.R, Math.Min(accent.G, accent.B))) / 2.0);
-            var brush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(accent.A, gray, gray, gray)) { Opacity = 0.75 };
-            brush.Freeze();
-            Resources["ViewTabHoverLineBrush"] = brush;
-        }
 
         private void QueueTitleBarSize()
         {
