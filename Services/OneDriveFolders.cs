@@ -52,7 +52,7 @@ namespace Killendar.Services
                 if (location is null) return null;
                 int comma = location.LastIndexOf(',');
                 if (comma < 0 || !int.TryParse(location.Substring(comma + 1), out int index)) return null;
-                return (location[..comma].Trim('"'), index);
+                return (location.Substring(0, comma).Trim('"'), index);
             }
             return null;
         }
