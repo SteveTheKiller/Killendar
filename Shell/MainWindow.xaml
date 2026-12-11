@@ -100,7 +100,9 @@
             <!-- ToolbarGrid moves in here (Shell/TitleBarToolbar.cs). -->
             <Grid x:Name="TitleToolbarHost" Grid.Column="1"/>
 
-            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right"
+            <!-- Top, as KillerScan's window buttons: the bar grows with the toolbar, and the window buttons
+                 stay in the corner where Windows puts them. -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"
                         Margin="{DynamicResource CaptionButtonsMargin}"
                         shell:WindowChrome.IsHitTestVisibleInChrome="True">
                 <TextBlock x:Name="TitleKillendarLabel" Visibility="Collapsed"

@@ -64,6 +64,8 @@ namespace Killendar.Tests
                 ["Theme"] = theme,
                 ["ToolbarIconSize"] = "Small",
                 ["ToolbarLabels"] = "None",
+                // The What's new card covers the whole window, title bar included, for the hit test below.
+                [MainWindow.WhatsNewEnabledSetting] = "0",
             });
             var store = new EventStore();
             store.Open(Path.Combine(calendars, "Home.kcal"));
@@ -113,6 +115,23 @@ namespace Killendar.Tests
                     AssertJoins(window, view);
                 }
 
+                // Windows' own hit test: the toolbar's buttons and the tabs take clicks inside the caption band,
+                // while the date and the empty bar before the tabs still drag the window.
+                if (!se98)
+                {
+                    foreach (var name in new[] { "MinimizeBtn", "KillendarsButton", "NewEventBtn", "PrevBtn", "TodayBtn", "NextBtn", "SearchBtn", "MonthModeBtn",
+                                                 "TabMonth", "TabWeek", "TabDay", "TabAgenda", "TabYear" })
+                    {
+                        var button = Named<FrameworkElement>(window, name);
+                        int hit = HitTest(window, button, new Point(button.ActualWidth / 2, button.ActualHeight / 2));
+                        var over = window.InputHitTest(button.TranslatePoint(new Point(button.ActualWidth / 2, button.ActualHeight / 2), window));
+                        Assert.True(hit == HtClient, $"{name} answers hit test {hit}, not a client click (over {over})");
+                    }
+                    var date = Named<FrameworkElement>(window, "PeriodLabel");
+                    Assert.Equal(HtCaption, HitTest(window, date, new Point(date.ActualWidth / 2, date.ActualHeight / 2)));
+                    Assert.Equal(HtCaption, HitTest(window, band, new Point(-40, band.ActualHeight / 2)));
+                }
+
                 // Narrow: their own row over the card, still joined.
                 window.Width = 1000;
                 Settle();
@@ -148,6 +167,22 @@ namespace Killendar.Tests
             double top = card.TranslatePoint(new Point(0, 0), root).Y;
             Assert.True(Math.Abs(foot - top - 2) < 0.6, $"{view}: the open tab's foot is at {foot}, the card's top at {top}");
         }
+
+        private const int HtClient = 1, HtCaption = 2;
+
+        /// <summary>What WM_NCHITTEST answers at a point of <paramref name="element"/>: the test Windows itself runs
+        /// to decide whether a press is a click or the start of a window drag.</summary>
+        private static int HitTest(Window window, FrameworkElement element, Point at)
+        {
+            var screen = element.PointToScreen(at);
+            int x = (int)Math.Round(screen.X), y = (int)Math.Round(screen.Y);
+            var lParam = new IntPtr(unchecked((int)(((uint)(ushort)(short)y << 16) | (ushort)(short)x)));
+            var hwnd = new System.Windows.Interop.WindowInteropHelper(window).Handle;
+            return SendMessage(hwnd, 0x0084, IntPtr.Zero, lParam).ToInt32();
+        }
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
 
         private static void Settle()
         {

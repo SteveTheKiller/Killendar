@@ -31,7 +31,10 @@ namespace Killendar.Tests
             // KILLENDAR_SNAPSHOT_SET picks what to draw: "themes" (every theme, English),
             // "languages" (Dark, in the longer languages), or by default Dark and Light.
             string set = Environment.GetEnvironmentVariable("KILLENDAR_SNAPSHOT_SET") ?? "";
-            var runs = set == "themes"
+            // KILLENDAR_SNAPSHOT_THEME draws that one theme instead, in English.
+            var only = Environment.GetEnvironmentVariable("KILLENDAR_SNAPSHOT_THEME");
+            var runs = !string.IsNullOrEmpty(only) ? new[] { (only!, "EnUS") }
+                : set == "themes"
                 ? Enum.GetNames(typeof(Theme)).Select(t => (t, "EnUS"))
                 : set == "languages"
                     ? new[] { "De", "RuRU", "KkKZ", "HuHU", "UkUA", "PlPL", "PtBR", "Fr", "Ar" }.Select(l => ("Dark", l))
