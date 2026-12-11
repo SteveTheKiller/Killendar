@@ -33,7 +33,7 @@ Killendar 1.5.1 adds the Trash Polka theme, Hindi and Indonesian, and Arabic, He
 - A tab joins its page without a seam line at app sizes other than 100%.
 - A Trash Polka tab keeps its ink after it moves, instead of turning gray.
 - The arrow on a card tile is as bright as its label.
-- Pane and tab edges meet cleanly at every app size, instead of leaving a gap or overlap off 100%.
+- Pane and tab edges meet cleanly at every app size, instead of leaving a gap or overlap off 100%. The Agenda and Year card's edge is 1px, instead of two lines side by side.
 - In right-to-left languages, the file dialog resizes from the side under the pointer, its path box stays left to right, the tray menu opens to the left of the pointer, and right-click cards keep their 5px gap from it.
 - The footer's version, PORTABLE and copyright links open with Enter and Space, and screen readers announce them as links.
 - The file dialog's recent locations open with F4 or Alt+Down, and its path box, sort button and file list have names for screen readers. A folder that finished loading in time is no longer reported as timed out.

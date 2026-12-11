@@ -16,7 +16,8 @@
     <Thickness x:Key="ButtonBevelLightThickness">2,2,0,0</Thickness>
     <Thickness x:Key="CheckSunkenDarkThickness">1,1,0,0</Thickness>
     <Thickness x:Key="CheckSunkenLightThickness">0,0,1,1</Thickness>
-    <Thickness x:Key="ContentPaneBaseBorderThickness">0,0,0,0</Thickness>
+    <!-- The sunken Agenda and Year card keeps its 1px PaneBorderBrush line outside the four bevel rings. -->
+    <Thickness x:Key="ContentPaneBaseBorderThickness">1,1,1,1</Thickness>
     <Thickness x:Key="ContentPaneOutlineThickness">0,0,0,0</Thickness>
     <Thickness x:Key="DialogCaptionCloseMargin">0,2,3,2</Thickness>
     <sys:Double x:Key="DialogShadowOpacity">0</sys:Double>

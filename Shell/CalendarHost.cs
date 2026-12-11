@@ -169,7 +169,9 @@ namespace Killendar.Shell
                 ContentPane.SetResourceReference(Border.BackgroundProperty, "ContentPaneBrush");
                 Controls.ThemeMotif.SetBaseBrush(ContentPane, "ContentPaneBrush");
                 Controls.ThemeMotif.SetPart(ContentPane, Controls.MotifPart.Window);
-                ContentPane.BorderThickness = new Thickness(1);
+                // The theme's own base border, 0 on every theme: ContentPaneOutline draws the card's 1px edge, and
+                // a 1px border here drew a second one beside it.
+                ContentPane.SetResourceReference(Border.BorderThicknessProperty, "ContentPaneBaseBorderThickness");
                 ContentPaneGrain.Visibility = Visibility.Visible;
             }
 
