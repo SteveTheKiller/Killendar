@@ -36,6 +36,27 @@ namespace Killendar.Tests
             Assert.Empty(offenders);
         }
 
+        /// <summary>No shadow anywhere on a button: not under the face, not behind the caption, not
+        /// behind an icon, and not only on hover or press. Every Button, ToggleButton, RadioButton,
+        /// CheckBox and RepeatButton style is read with its triggers, so a kit sync can't bring one back.</summary>
+        [Theory]
+        [InlineData("Controls", "Controls.xaml")]
+        [InlineData("Controls", "AppStyles.xaml")]
+        [InlineData("Shell", "MainWindow.xaml")]
+        public void NoButtonStyleCastsAShadowAnywhere(string folder, string file)
+        {
+            XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
+            var doc = XDocument.Load(Path.Combine(Root(), folder, file));
+            var types = new[] { "Button", "ToggleButton", "RadioButton", "CheckBox", "RepeatButton" };
+            var shadowed = doc.Descendants()
+                .Where(e => e.Name.LocalName == "Style" && types.Contains(((string?)e.Attribute("TargetType") ?? "").Split(':').Last()))
+                .Where(st => st.Descendants().Any(d => d.Name.LocalName is "DropShadowEffect" or "BlurEffect"
+                    || d.Attributes().Any(at => ((string)at).Contains("TextStroke") || ((string)at).Contains("IconShadowOpacity"))))
+                .Select(st => (string?)st.Attribute(x + "Key") ?? "(implicit)")
+                .ToList();
+            Assert.Empty(shadowed);
+        }
+
         /// <summary>GI-007: every picker list selects with the same gradient as the places list,
         /// folder tree and combo items, so the file list's rows and their text never use the
         /// accent fill.</summary>

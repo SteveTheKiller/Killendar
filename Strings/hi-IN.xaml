@@ -512,6 +512,9 @@
     <sys:String x:Key="Str_FD_FolderTooLong">वह नाम बहुत लंबा है। 255 या उससे कम वर्णों का उपयोग करें।</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">यहाँ उस नाम का फोल्डर या फ़ाइल पहले से मौजूद है।</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">फोल्डर नहीं बनाया जा सका:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">क्रमबद्ध करें</sys:String>
+    <sys:String x:Key="Str_FD_Location">स्थान</sys:String>
+    <sys:String x:Key="Str_FD_Files">फ़ाइलें</sys:String>
     <sys:String x:Key="Str_Key_Alt">Alt</sys:String>
     <sys:String x:Key="Str_Key_Shift">Shift</sys:String>
     <sys:String x:Key="Str_TT_ViewList">सूची दृश्य</sys:String>

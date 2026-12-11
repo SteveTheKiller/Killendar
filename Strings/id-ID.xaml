@@ -512,6 +512,9 @@
     <sys:String x:Key="Str_FD_FolderTooLong">Nama itu terlalu panjang. Gunakan maksimal 255 karakter.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Di sini sudah ada folder atau berkas dengan nama itu.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">Folder tidak dapat dibuat:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Urutkan</sys:String>
+    <sys:String x:Key="Str_FD_Location">Lokasi</sys:String>
+    <sys:String x:Key="Str_FD_Files">File</sys:String>
     <sys:String x:Key="Str_Key_Alt">Alt</sys:String>
     <sys:String x:Key="Str_Key_Shift">Shift</sys:String>
     <sys:String x:Key="Str_TT_ViewList">Tampilan daftar</sys:String>

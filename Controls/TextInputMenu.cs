@@ -35,6 +35,18 @@ namespace Killendar.Controls
                     if (e.Key == Key.Apps || e.Key == Key.F10 && (Keyboard.Modifiers & ModifierKeys.Shift) != 0)
                         Assign(sender, e);
                 }), handledEventsToo: true);
+            EventManager.RegisterClassHandler(type, FrameworkElement.ContextMenuOpeningEvent,
+                new ContextMenuEventHandler(FollowWindowDirection), handledEventsToo: true);
+        }
+
+        /// <summary>The card reads in the app's language, not the box's. A box that holds code or a
+        /// log (ActivityLog) is pinned left to right for its text, and its card inherited that, so in
+        /// Arabic it opened rightward with its rows laid out backward. Set each time it opens, so a
+        /// language change after the first open is followed too.</summary>
+        private static void FollowWindowDirection(object sender, ContextMenuEventArgs e)
+        {
+            if (sender is FrameworkElement box && box.ContextMenu is ContextMenu menu && Window.GetWindow(box) is Window window)
+                menu.FlowDirection = window.FlowDirection;
         }
 
         private static void Assign(object sender, RoutedEventArgs e)

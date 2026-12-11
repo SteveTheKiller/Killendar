@@ -443,6 +443,9 @@
     <sys:String x:Key="Str_FD_FolderTooLong">该名称太长。请使用不超过 255 个字符的名称。</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">此处已存在同名的文件夹或文件。</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">无法创建文件夹：</sys:String>
+    <sys:String x:Key="Str_FD_Sort">排序</sys:String>
+    <sys:String x:Key="Str_FD_Location">位置</sys:String>
+    <sys:String x:Key="Str_FD_Files">文件</sys:String>
     <sys:String x:Key="Str_Key_Alt">Alt</sys:String>
     <sys:String x:Key="Str_Key_Shift">Shift</sys:String>
     <sys:String x:Key="Str_TT_ViewList">列表视图</sys:String>

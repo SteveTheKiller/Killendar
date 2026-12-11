@@ -512,6 +512,9 @@
     <sys:String x:Key="Str_FD_FolderTooLong">השם ארוך מדי. יש להשתמש ב-255 תווים לכל היותר.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">כבר קיימת כאן תיקייה או קובץ בשם הזה.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">לא ניתן היה ליצור את התיקייה:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">מיון</sys:String>
+    <sys:String x:Key="Str_FD_Location">מיקום</sys:String>
+    <sys:String x:Key="Str_FD_Files">קבצים</sys:String>
     <sys:String x:Key="Str_Key_Alt">Alt</sys:String>
     <sys:String x:Key="Str_Key_Shift">Shift</sys:String>
     <sys:String x:Key="Str_TT_ViewList">תצוגת רשימה</sys:String>

@@ -513,6 +513,9 @@
     <sys:String x:Key="Str_FD_FolderTooLong">Esse nome é muito longo. Use no máximo 255 caracteres.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Já existe uma pasta ou um arquivo com esse nome aqui.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">Não foi possível criar a pasta:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Classificar</sys:String>
+    <sys:String x:Key="Str_FD_Location">Local</sys:String>
+    <sys:String x:Key="Str_FD_Files">Arquivos</sys:String>
     <sys:String x:Key="Str_Key_Alt">Alt</sys:String>
     <sys:String x:Key="Str_Key_Shift">Shift</sys:String>
     <sys:String x:Key="Str_TT_ViewList">Exibição em lista</sys:String>

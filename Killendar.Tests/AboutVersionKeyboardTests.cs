@@ -26,6 +26,20 @@ namespace Killendar.Tests
             Assert.Null(version.Attribute("MouseLeftButtonUp"));
         }
 
+        /// <summary>The footer's version link is a keyboard stop (FooterLink.IsLink), so it opens About
+        /// through FooterLink's Click, which Enter, Space and the mouse all raise. A bare
+        /// MouseLeftButtonUp left Enter and Space doing nothing.</summary>
+        [Fact]
+        public void TheFooterVersionOpensAboutFromTheKeyboard()
+        {
+            var window = XDocument.Load(Path.Combine(Root(), "Shell", "MainWindow.xaml"));
+            var label = window.Descendants().Single(e => (string?)e.Attribute(Xaml + "Name") == "VersionLabel");
+            var click = label.Attributes().SingleOrDefault(a => a.Name.LocalName == "FooterLink.Click");
+            Assert.True(click is not null, "VersionLabel does not open About through FooterLink.Click.");
+            Assert.Equal("VersionLabel_Click", click!.Value);
+            Assert.Null(label.Attribute("MouseLeftButtonUp"));
+        }
+
         // From this file's own path, so the check works wherever the test build lands.
         private static string Root([System.Runtime.CompilerServices.CallerFilePath] string source = "")
         {

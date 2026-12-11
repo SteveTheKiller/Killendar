@@ -33,6 +33,13 @@ Killendar 1.5.1 adds the Trash Polka theme, Hindi and Indonesian, and Arabic, He
 - A tab joins its page without a seam line at app sizes other than 100%.
 - A Trash Polka tab keeps its ink after it moves, instead of turning gray.
 - The arrow on a card tile is as bright as its label.
+- Pane and tab edges meet cleanly at every app size, instead of leaving a gap or overlap off 100%.
+- The view tabs no longer cast a shadow behind their icons.
+- In right-to-left languages, the file dialog resizes from the side under the pointer, its path box stays left to right, the tray menu opens to the left of the pointer, and right-click cards keep their 5px gap from it.
+- The footer's version, PORTABLE and copyright links open with Enter and Space, and screen readers announce them as links.
+- The file dialog's recent locations open with F4 or Alt+Down, and its path box, sort button and file list have names for screen readers. A folder that finished loading in time is no longer reported as timed out.
+- A card opened over another card stays open, a card with one, two or four tiles is only as wide as its tiles, and What's new hands keys back to the window as soon as it starts closing.
+- Under 98SE, icon-only buttons are flat Windows 98 toolbar buttons, the last tab keeps its right edge, and the file dialog's path row sits below the title band.
 - Under the 98SE Yellow accent, a turned-on card tile shows dark text.
 - The Killendar name in the title bar draws with ClearType like KillerPDF's file name, on the wordmark's baseline. A dialog's title after the wordmark uses the same font and color, instead of a grayscale copy of it.
 
@@ -74,7 +81,7 @@ Killendar 1.5.1 adds the Trash Polka theme, Hindi and Indonesian, and Arabic, He
 ### Added
 
 - Trash Polka, a new theme under 98SE: black with a tattoo-style ink background in your accent color, from eight accents with Blood red as the default. Under a Windows high contrast theme the ink steps aside for the system colors.
-- New folder in the file dialog, with a check that the name is one Windows accepts.
+- New folder in the file dialog, with a check that the name is one Windows accepts. The dialog also lists your OneDrive folders below Pictures, with Explorer's icon, while Explorer shows them.
 - The appointment card is customizable: its pencil moves tiles between the card and a Hidden drawer, by drag or with Alt+arrow keys, and Reset returns the starting layout.
 - Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.
 - Arabic, Hebrew, Persian and Urdu interface languages, also machine translations to start. The interface reads right to left in each: windows, menus, tooltips and the calendar grids turn around the way Windows lays out its own calendars, and the arrow keys move the way they point on screen. Times from an English Windows region keep their order ("8 AM", not "AM 8"), and Quick Add reads Eastern Arabic and Persian digits.

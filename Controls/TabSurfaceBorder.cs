@@ -245,16 +245,18 @@ namespace Killendar.Controls
                     double t = top ? b.Top : b.Bottom;
                     GeneralTransform toRoot = pane.TransformToAncestor(root);
                     GeneralTransform toTab = root.TransformToDescendant(this) ?? throw new InvalidOperationException();
-                    // The pane draws its line one whole device row per unit of thickness, from its outer edge rounded to
-                    // the nearest device row: at 125% the edge at 61.25 draws on row 61 and the edge at 653.75 on row
-                    // 653, never across two. The curve lands on that same band, in the tab's own units.
+                    // The pane draws its line from its outer edge to its stroke's inner edge, each rounded to the nearest
+                    // device row (PickerBorder.PaneLineRows): at 125% the edge at 61.25 draws on row 61 and the edge at
+                    // 653.75 on row 653, and at 175% app size a stroke from 159.5 to 161.25 fills row 160 alone, not two
+                    // rows. The curve lands on that same band, in the tab's own units.
                     double dpi = target.TransformToDevice.M22;
                     if (!(dpi > 0)) throw new InvalidOperationException();
                     double outer = toRoot.Transform(new Point(0, top ? 0 : ph)).Y * dpi;
                     double inward = toRoot.Transform(new Point(0, top ? t : ph - t)).Y * dpi - outer;
-                    double edge = Math.Floor(outer + 0.5), rows = Math.Max(1, Math.Round(Math.Abs(inward)));
+                    var (edge, past) = PickerBorder.PaneLineRows(outer, inward);
+                    if (past == edge) past = edge + Math.Sign(inward);
                     double Local(double device) => toTab.Transform(new Point(0, device / dpi)).Y;
-                    double a = Local(edge), z = Local(edge + Math.Sign(inward) * rows);
+                    double a = Local(edge), z = Local(past);
                     double far = Math.Max(a, z), near = Math.Min(a, z);
                     // Only a line at the foot counts: a pane edge anywhere else (mid-move, a tab in another strip) leaves
                     // the curve on the tab's last row.

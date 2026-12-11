@@ -512,6 +512,9 @@
     <sys:String x:Key="Str_FD_FolderTooLong">این نام بسیار طولانی است. حداکثر 255 نویسه استفاده کنید.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">از قبل یک پوشه یا فایل با این نام اینجا وجود دارد.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">پوشه ایجاد نشد:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">مرتب‌سازی</sys:String>
+    <sys:String x:Key="Str_FD_Location">مکان</sys:String>
+    <sys:String x:Key="Str_FD_Files">فایل‌ها</sys:String>
     <sys:String x:Key="Str_Key_Alt">Alt</sys:String>
     <sys:String x:Key="Str_Key_Shift">Shift</sys:String>
     <sys:String x:Key="Str_TT_ViewList">نمای فهرست</sys:String>

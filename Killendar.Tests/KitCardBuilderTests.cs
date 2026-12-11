@@ -38,7 +38,7 @@ namespace Killendar.Tests
         public void ADisabledQuickButtonStillShowsItsTooltip() => KitTestHost.Sta(() =>
         {
             var strip = CardBuilder.QuickStrip("Quick", new[] { Action(false) });
-            var button = (Button)((System.Windows.Controls.Primitives.UniformGrid)((Border)strip.Header).Child).Children[0];
+            var button = Find<Button>(strip);
             Assert.False(button.IsEnabled);
             Assert.True(ToolTipService.GetShowOnDisabled(button));
 
