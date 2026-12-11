@@ -25,6 +25,8 @@ namespace Killendar.Tests
         [InlineData("Dark")]
         [InlineData("TrashPolka")]
         [InlineData("SE98")]
+        // Right to left: the open Month tab stands on the card's leading corner, which is still TopLeft.
+        [InlineData("Dark-rtl")]
         public void TheToolbarAndTabsSitWhereTheBarHasRoom(string theme) =>
             ScratchUiProcess.Run(typeof(TitleBarToolbarFixture), theme);
     }
@@ -48,8 +50,10 @@ namespace Killendar.Tests
             if (failure != null) throw new InvalidOperationException(failure.ToString());
         }
 
-        private static void Exercise(string theme)
+        private static void Exercise(string scenario)
         {
+            bool rtl = scenario.EndsWith("-rtl", StringComparison.Ordinal);
+            string theme = rtl ? scenario.Substring(0, scenario.Length - 4) : scenario;
             string root = Path.Combine(TestScratch.Root + @"\titlebar-toolbar", Guid.NewGuid().ToString("N"));
             string calendars = Path.Combine(root, "calendars");
             Directory.CreateDirectory(calendars);
@@ -85,6 +89,7 @@ namespace Killendar.Tests
             {
                 window.ShowInTaskbar = false;
                 window.ShowActivated = false;
+                if (rtl) window.FlowDirection = FlowDirection.RightToLeft;
                 window.WindowStartupLocation = WindowStartupLocation.Manual;
                 window.Left = window.Top = -30000;
                 window.Width = 1800;

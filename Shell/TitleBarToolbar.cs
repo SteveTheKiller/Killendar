@@ -127,7 +127,8 @@ namespace Killendar.Shell
                 double cardRight = ContentPane.TranslatePoint(new Point(ContentPane.ActualWidth, 0), root).X;
                 double tabLeft = open.TranslatePoint(new Point(0, 0), root).X;
                 double tabRight = open.TranslatePoint(new Point(open.ActualWidth, 0), root).X;
-                if (FlowDirection == FlowDirection.RightToLeft) (tabLeft, tabRight, cardLeft, cardRight) = (tabRight, tabLeft, cardRight, cardLeft);
+                // Right to left needs no swap: these points and CornerRadius.TopLeft are both in the mirrored
+                // layout's own terms, so the leading corner is TopLeft either way.
                 left = Math.Abs(tabLeft - cardLeft) < 1;
                 right = Math.Abs(tabRight - cardRight) < 1;
             }
