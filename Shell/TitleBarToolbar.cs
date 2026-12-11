@@ -103,6 +103,9 @@ namespace Killendar.Shell
             {
                 (ViewTabBand.Parent as Panel)?.Children.Remove(ViewTabBand);
                 target.Children.Add(ViewTabBand);
+                // Trash Polka pins its ink to the window, and a surface repaints only when its size changes. The tab row
+                // coming or going moves the toolbar's band without resizing it, which left its ink off the view's below.
+                if (IsLoaded) Dispatcher.BeginInvoke(new Action(Controls.ThemeMotif.Retune), DispatcherPriority.Loaded);
             }
             // In the title bar they sit at its right end, before the file actions. In their own row they start at the
             // card's left edge, as KillerScan's do, so an open Month tab runs straight down into the card's side.

@@ -372,8 +372,9 @@
                         </Border>
                         <!-- Month, Week and Day paint their own surface and the card turns clear (CalendarHost.cs), so
                              the toolbar's row gets the same surface, ink and grain from this band, with the views' shadow.
-                             Above the view, so the view's shadow never falls on it (TitleBarToolbar.cs ClipToolbarBand). -->
-                        <Grid x:Name="ToolbarBand" Grid.Row="0" Panel.ZIndex="1" IsHitTestVisible="False" Visibility="Collapsed">
+                             Above the view, so the view's shadow never falls on it (TitleBarToolbar.cs ClipToolbarBand). It
+                             reaches a pixel into the view, so off 100% the two soft edges never leave a dark seam between them. -->
+                        <Grid x:Name="ToolbarBand" Grid.Row="0" Margin="0,0,0,-1" Panel.ZIndex="1" IsHitTestVisible="False" Visibility="Collapsed">
                             <Border Background="{DynamicResource ContentPaneBrush}" CornerRadius="{DynamicResource CalendarBandCornerRadius}">
                                 <Border.Effect>
                                     <DropShadowEffect Color="Black" BlurRadius="16" ShadowDepth="0" Opacity="{DynamicResource PaneShadowOpacity}"/>

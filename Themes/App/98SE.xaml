@@ -42,8 +42,8 @@
     <SolidColorBrush x:Key="ViewTabInactiveBrush" Color="#9f9f9f" po:Freeze="True"/>
     <!-- The theme's TabPadding less the 2px the closed tab stands off the card, so the names stay level. -->
     <Thickness x:Key="ViewTabPadding">8,4,5,2</Thickness>
-    <!-- The open tab keeps the theme's TabFocusPadding. -->
-    <Thickness x:Key="ViewTabActivePadding">8,4,4,4</Thickness>
+    <!-- Win98 tabs keep their own height, so their names stay where the padding puts them. -->
+    <Thickness x:Key="ViewTabContentMargin">8,0,6,0</Thickness>
     <Thickness x:Key="TitleLogoMargin">4,2,0,0</Thickness>
     <SolidColorBrush x:Key="FooterBevelDarkBrush" Color="#FF808080" po:Freeze="True"/>
     <SolidColorBrush x:Key="FooterBevelLightBrush" Color="#FFFFFFFF" po:Freeze="True"/>

@@ -170,7 +170,7 @@
                             <Border x:Name="tabActiveRetroInnerBevel" IsHitTestVisible="False" Panel.ZIndex="6" Margin="{DynamicResource TabActiveInnerBevelMargin}"
                                     BorderBrush="{DynamicResource TabActiveInnerBevelBrush}" BorderThickness="{DynamicResource TabActiveInnerBevelThickness}"
                                     SnapsToDevicePixels="True" Visibility="Collapsed"/>
-                            <ContentPresenter Margin="8,0,6,0" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                            <ContentPresenter Margin="{DynamicResource ViewTabContentMargin}" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
                             <!-- The hover line on a tab that isn't open: the accent line's place and fade, in the
                                  accent drained to gray and dimmed (the kit's TabHoverLineBrush, Services/ThemeManager.cs). -->
                             <Border x:Name="tabHoverLine" IsHitTestVisible="False" Panel.ZIndex="8" Height="2" VerticalAlignment="Bottom" Margin="8,0,5,-1"
@@ -212,7 +212,7 @@
                             <Setter TargetName="tabBd" Property="BlendProgress" Value="1"/>
                             <Setter TargetName="tabBd" Property="Margin" Value="{DynamicResource TabActiveMargin}"/>
                             <Setter TargetName="tabBd" Property="BorderThickness" Value="{DynamicResource TabFocusThickness}"/>
-                            <Setter TargetName="tabBd" Property="Padding" Value="{DynamicResource ViewTabActivePadding}"/>
+                            <Setter TargetName="tabBd" Property="Padding" Value="{DynamicResource TabFocusPadding}"/>
                             <Setter TargetName="tabBd" Property="BorderBrush" Value="{DynamicResource PaneBorderBrush}"/>
                             <Setter TargetName="tabGrain" Property="Opacity" Value="{DynamicResource GrainOpacity}"/>
                             <Setter TargetName="tabInk" Property="Visibility" Value="Visible"/>
