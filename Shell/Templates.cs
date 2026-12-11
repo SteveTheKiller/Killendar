@@ -112,6 +112,8 @@ namespace Killendar.Shell
         /// <summary>The New button's right-click: start from a template on the day in view.</summary>
         private void InitTemplateMenu()
         {
+            // An empty day's card offers New from template for its own date.
+            Views.CalendarChrome.TemplateTileFor = day => TemplateTiles(day)[0];
             NewEventBtn.ContextMenu = Controls.KillendarCards.Menu();
             NewEventBtn.ContextMenuOpening += (_, e) =>
             {

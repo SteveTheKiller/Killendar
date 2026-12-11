@@ -56,7 +56,9 @@ Killendar 1.5.1 adds the Trash Polka theme, Hindi and Indonesian, and Arabic, He
 - The color picker's fields are laid out in even rows, as in KillerPDF. The preview and a larger eyedropper sit side by side, then Hex, R, G and B under small captions, with Replace and Reset as an even pair under the swatches.
 - The color picker's hue strip reaches the right edge, and its handle is the theme's slider thumb. The color square sits closer to the title.
 
-- Right-click menus are now tile cards: appointments, empty days and hour slots, month chips, categories, the lock, panel detail, sidebar side, templates, Month mode, and the Killendars window's calendar and folder menus. Each action is a glyph tile with its shortcut on it, Delete sits in the card header, and an action that does not apply stays in place, dimmed.
+- Right-click menus are now tile cards: appointments, empty days and hour slots, month chips, categories, the lock, panel detail, sidebar side, templates, Month mode, and the Killendars window's calendar and folder menus. Each action is a glyph tile with its shortcut on it, Delete sits in the card header, and an action that does not apply stays in place, dimmed. A card of one or two tiles is only as wide as its tiles.
+- An empty day's card offers New from template and Day view (D) beside Add appointment.
+- The appointment panel's heading, such as New appointment or a day's date, is in Killer Sans instead of the hand-lettered face.
 - Lists inside a card, such as the idle lock times, templates and backups, open from a tile beside it.
 - Theme backgrounds are prepared in the background after start, so switching themes is quicker.
 - In Blood, Greed and Cyanotic, panes are a shade lighter and their borders brighter, so they stand out from the window background.

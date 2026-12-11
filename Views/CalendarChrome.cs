@@ -67,6 +67,13 @@ namespace Killendar.Views
         internal static Action<CalendarEvent>? DuplicateRequested;
         internal static Action<CalendarEvent>? DeleteRequested;
 
+        /// <summary>The empty-day card's Day view tile: show that date in Day view with its agenda.</summary>
+        internal static Action<DateTime>? OpenDayRequested;
+
+        /// <summary>The empty-day card's New from template tile for a date, from the window, which owns the
+        /// templates. Unset (tests), the tile keeps its spot, dimmed.</summary>
+        internal static Func<DateTime, CardTile>? TemplateTileFor;
+
         private static int _density;
 
         /// <summary>Current density step, 0 to MaxDensity. Clamped on set.</summary>
@@ -358,8 +365,9 @@ namespace Killendar.Views
         /// out because its cells have no hours. <paramref name="at"/> is the moment a new
         /// appointment would start.
         /// </summary>
-        internal static ContextMenu DayMenu(DateTime at, Action<DateTime> onAdd, bool timed = false)
+        internal static ContextMenu DayMenu(DateTime at, Action<DateTime> onAdd, bool timed = false, bool inDayView = false)
         {
+            string L(string key) => Services.LocaleManager.Loc(key);
             var menu = KillendarCards.Menu();
             // The weekday on top, as the day view's own label leads with it, then the date in the
             // user's chosen format and, for an hour slot, its time.
@@ -369,16 +377,33 @@ namespace Killendar.Views
                 timed ? date + "  ·  " + Services.DateFormatManager.Time(at) : date));
             // E710 is Add, the same glyph the New button on the toolbar carries. N matches the
             // "N" binding in ShortcutsOverlay.cs KsAll; Ctrl+N is only the compatibility alias.
+            // One full row, no lone tile: add here, start from a template here, or open the day. E8BF is the
+            // Day view button's glyph and D its key; in Day view the card is already on its day, so that tile
+            // keeps its spot, dimmed.
+            var template = TemplateTileFor?.Invoke(at.Date)
+                ?? new CardTile(Glyph(0xE8A5), L("Str_Tpl_NewFrom"), null, () => { }, Enabled: false);
+            bool canOpen = !inDayView && OpenDayRequested != null;
             menu.Items.Add(KillendarCards.Grid(menu,
-                [new CardTile(Glyph(0xE710), Services.LocaleManager.Loc("Str_Ctx_AddAppointment"), "N", () => onAdd(at))]));
-            // The open card is its own popup, so the window never sees N; the card answers the key its
-            // tile shows.
+            [
+                new CardTile(Glyph(0xE710), L("Str_Ctx_AddAppointment"), "N", () => onAdd(at)),
+                template,
+                new CardTile(Glyph(0xE8BF), L("Str_KS_Day"), "D", () => OpenDayRequested?.Invoke(at.Date), Enabled: canOpen),
+            ]));
+            // The open card is its own popup, so the window never sees N or D; the card answers the keys its
+            // tiles show.
             menu.PreviewKeyDown += (_, e) =>
             {
-                if (e.Key != Key.N || Keyboard.Modifiers != ModifierKeys.None) return;
+                if (Keyboard.Modifiers != ModifierKeys.None) return;
+                Action? run = e.Key switch
+                {
+                    Key.N => () => onAdd(at),
+                    Key.D when canOpen => () => OpenDayRequested?.Invoke(at.Date),
+                    _ => null,
+                };
+                if (run == null) return;
                 e.Handled = true;
                 menu.IsOpen = false;
-                onAdd(at);
+                run();
             };
             return menu;
         }

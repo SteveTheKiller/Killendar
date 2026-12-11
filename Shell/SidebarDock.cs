@@ -93,6 +93,15 @@ namespace Killendar.Shell
         {
             if (!SidebarDockMenuApplies(e.OriginalSource as DependencyObject, sender)) return;
 
+            var menu = BuildSidebarDockMenu();
+            menu.PlacementTarget = (UIElement)sender;
+            menu.IsOpen = true;
+            e.Handled = true;
+        }
+
+        /// <summary>The Sidebar card: Left and Right as checked tiles, with their Alt+Shift keys.</summary>
+        private ContextMenu BuildSidebarDockMenu()
+        {
             var menu = Controls.KillendarCards.Menu();
             menu.Items.Add(Controls.KillendarCards.Header(menu, Loc("Str_Sidebar")));
             var tiles = new System.Collections.Generic.List<KillerFamily.Controls.CardTile>();
@@ -115,9 +124,7 @@ namespace Killendar.Shell
             Controls.KillendarCards.Keys(menu,
                 (Services.MirroredKeys.Logical(Key.Left, FlowDirection), altShift, () => SelectSidebarSide(false)),
                 (Services.MirroredKeys.Logical(Key.Right, FlowDirection), altShift, () => SelectSidebarSide(true)));
-            menu.PlacementTarget = (UIElement)sender;
-            menu.IsOpen = true;
-            e.Handled = true;
+            return menu;
         }
 
         /// <summary>Whether a right-click at this element opens the sidebar's dock menu: fields,

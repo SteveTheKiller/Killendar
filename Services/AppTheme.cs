@@ -45,9 +45,10 @@ namespace Killendar.Services
             bool se98 = theme == Theme.SE98;
             // Text fields and the date field shell sit on the surface tier unless a theme says otherwise.
             ThemeManager.Mirror(d, "InputFieldBrush", "SurfaceBrush");
-            // Sidebar headings are headings too: Lacquer at its regular weight (it has no bold cut).
+            // Sidebar headings (New appointment, a day's date) are Killer Sans over the language's fallbacks,
+            // the title bar file name's stack, for a plainer heading than Lacquer (Steve 2026-12-10).
             // 98SE keeps Courier New bold (the weight is in Themes/App).
-            ThemeManager.SetIfAbsent(d, "SidebarHeadingFont", se98 ? new FontFamily("Courier New") : ThemeManager.LacquerHeadingStack);
+            ThemeManager.SetIfAbsent(d, "SidebarHeadingFont", se98 ? new FontFamily("Courier New") : ThemeManager.KillerSansTitleStack);
             // No FileNameTransform or TitleLogoMargin here: the title bar keeps KillerPDF's block from ThemeManager.
         }
 

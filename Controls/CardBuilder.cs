@@ -327,7 +327,8 @@ namespace KillerFamily.Controls
         ///    inside its tile; it never widens the card, unless one word is wider than a caption (FitLongestWord,
         ///    Steve 2026-11-28). The other exception (Steve 2026-11-23): a fixed card of exactly
         ///    four tiles that would leave a tile alone on a row is one row of four instead, wider by one tile, since a
-        ///    lone tile with two empty spots beside it looks wrong.
+        ///    lone tile with two empty spots beside it looks wrong. A fixed card of one or two tiles is only as wide as
+        ///    its tiles (Steve 2026-12-10), so no card has empty cells beside a short first row.
         /// 2. Related tiles are one group and share a row: Copy, Cut and Paste; the turns; Save and Replace; Raise and
         ///    Lower. A group never shares a row with another group, and a group longer than a row continues on the
         ///    next row; an unfilled row stays blank on the right instead of borrowing a tile from the next group.
@@ -352,6 +353,14 @@ namespace KillerFamily.Controls
                 if (card.MaxWidth is > 44 and < double.PositiveInfinity)
                     card.MinWidth = card.MaxWidth = (card.MaxWidth - 44) / CardColumns * RowOfFour + 44;
                 columns = RowOfFour;
+            }
+            else if (columns == CardColumns && lists.Sum(l => l.Count) is var count and > 0 and < CardColumns)
+            {
+                // Fewer tiles than a row: the card is only as wide as its tiles, with no empty cells (Steve 2026-12-10).
+                if (card.MaxWidth is > 44 and < double.PositiveInfinity)
+                    card.MinWidth = card.MaxWidth = (card.MaxWidth - 44) / CardColumns * count + 44;
+                lists = [lists.SelectMany(l => l).ToList()];
+                columns = count;
             }
             return GroupGrid(card, name, lists, columns);
         }

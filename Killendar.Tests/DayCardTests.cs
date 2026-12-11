@@ -24,10 +24,42 @@ namespace Killendar.Tests
             Assert.Equal(System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetDayName(at.DayOfWeek),
                 AutomationProperties.GetName((MenuItem)card.Items[0]));
             Assert.Contains(Services.DateFormatManager.Time(at), Meta(card).Text);
-            var add = System.Linq.Enumerable.Single(Killendar.Controls.KillendarCards.Buttons(card));
+            var add = System.Linq.Enumerable.First(Killendar.Controls.KillendarCards.Buttons(card));
             Assert.Equal("N", AutomationProperties.GetAcceleratorKey(add));
             add.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
             Assert.Equal(at, added);
+        });
+
+        /// <summary>No lone tile: the card is one full row of Add appointment, New from template and
+        /// Day view, and Day view opens the card's day.</summary>
+        [Fact]
+        public void TheDayCardIsOneFullRowOfThree() => OnSta(() =>
+        {
+            var at = new DateTime(2026, 12, 22, 9, 0, 0);
+            DateTime? opened = null;
+            var saved = CalendarChrome.OpenDayRequested;
+            try
+            {
+                CalendarChrome.OpenDayRequested = d => opened = d;
+                var card = CalendarChrome.DayMenu(at, _ => { });
+                var tiles = System.Linq.Enumerable.ToList(Killendar.Controls.KillendarCards.Buttons(card));
+                Assert.Equal(3, tiles.Count);
+                Assert.Equal("D", AutomationProperties.GetAcceleratorKey(tiles[2]));
+                Assert.True(tiles[2].IsEnabled);
+                tiles[2].RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                Assert.Equal(at.Date, opened);
+            }
+            finally { CalendarChrome.OpenDayRequested = saved; }
+        });
+
+        /// <summary>In Day view the card is already on its day, so Day view keeps its spot, dimmed.</summary>
+        [Fact]
+        public void InDayViewTheDayViewTileIsDimmed() => OnSta(() =>
+        {
+            var card = CalendarChrome.DayMenu(new DateTime(2026, 12, 22, 14, 0, 0), _ => { }, timed: true, inDayView: true);
+            var tiles = System.Linq.Enumerable.ToList(Killendar.Controls.KillendarCards.Buttons(card));
+            Assert.Equal(3, tiles.Count);
+            Assert.False(tiles[2].IsEnabled);
         });
 
         [Fact]

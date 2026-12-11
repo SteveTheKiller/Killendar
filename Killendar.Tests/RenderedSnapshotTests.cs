@@ -140,6 +140,18 @@ namespace Killendar.Tests
                 Call(window, "BuildShownMenu");
                 var shown = Field<ContextMenu>(window, "_shownMenu");
                 SaveMenu(window, shown, prefix + "6-show-alongside.png");
+
+                // A new appointment's sidebar heading, then the empty-day card (month cell, and a Day view
+                // slot with its Day view tile dimmed) and the Sidebar card, each drawn as the whole card.
+                calendar.SelectView("Month");
+                editor.NewAt(new DateTime(2026, 12, 22, 9, 0, 0));
+                Save(window, prefix + "7-new-appointment.png");
+                Check("new-appointment");
+                SaveCard(Killendar.Views.CalendarChrome.DayMenu(new DateTime(2026, 12, 22, 9, 0, 0), _ => { }), prefix + "8-day-card.png");
+                SaveCard(Killendar.Views.CalendarChrome.DayMenu(new DateTime(2026, 12, 22, 14, 0, 0), _ => { }, timed: true, inDayView: true),
+                    prefix + "9-day-slot-card-in-day-view.png");
+                var dock = (ContextMenu)window.GetType().GetMethod("BuildSidebarDockMenu", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(window, null)!;
+                SaveCard(dock, prefix + "10-sidebar-card.png");
             }
             finally { window.Close(); app.Shutdown(); }
         }
@@ -223,6 +235,20 @@ namespace Killendar.Tests
             Pump();
             Write(surface, Brushes.Transparent, Math.Ceiling(size.Width), Math.Ceiling(size.Height), path);
             Audit(surface, surface.Background, Path.GetFileNameWithoutExtension(path), Path.Combine(Path.GetDirectoryName(path)!, "audit.txt"));
+        }
+
+        /// <summary>A whole card as it opens, template, grain and tiles, opened far off screen and drawn on transparency.</summary>
+        private static void SaveCard(ContextMenu card, string path)
+        {
+            card.Placement = System.Windows.Controls.Primitives.PlacementMode.Absolute;
+            card.HorizontalOffset = card.VerticalOffset = -20000;
+            card.IsOpen = true;
+            for (int i = 0; i < 20; i++) { Pump(); Thread.Sleep(50); }
+            card.UpdateLayout();
+            Pump();
+            Write(card, Brushes.Transparent, Math.Ceiling(card.ActualWidth), Math.Ceiling(card.ActualHeight), path);
+            card.IsOpen = false;
+            Pump();
         }
 
         private static Brush TextElement_Foreground() =>

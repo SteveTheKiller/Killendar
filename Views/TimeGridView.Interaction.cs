@@ -241,7 +241,7 @@ namespace Killendar.Views
                 int snap = CalendarChrome.SnapMinutes;
                 int half = SlotIndexAt(y, CalendarChrome.HourHeight, snap);
                 canvas.ContextMenu = CalendarChrome.DayMenu(
-                    date.Date.AddMinutes(half * snap), d => SlotSelected?.Invoke(d), timed: true);
+                    date.Date.AddMinutes(half * snap), d => SlotSelected?.Invoke(d), timed: true, inDayView: this is DayView);
             };
 
             PlaceTimedEvents(canvas, date);

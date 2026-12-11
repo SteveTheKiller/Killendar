@@ -62,11 +62,9 @@ namespace Killendar.Features
             _year = new YearView();
             // A day in the year opens that day, not just its agenda: the year is for finding the
             // date, and the Day view is where the date's appointments are.
-            _year.DayOpened += d =>
-            {
-                Navigate("Day", d.Date);
-                _host.ShowDayAgenda(d.Date, null);
-            };
+            _year.DayOpened += OpenDay;
+            // The empty-day card's Day view tile opens its date the same way.
+            CalendarChrome.OpenDayRequested = OpenDay;
 
             foreach (ICalendarView v in new ICalendarView[] { _month, _week, _day, _agenda, _year })
             {
@@ -112,6 +110,13 @@ namespace Killendar.Features
         }
 
         internal void SelectView(string which) => Navigate(which, _anchor);
+
+        /// <summary>That date in Day view, with its agenda in the sidebar.</summary>
+        private void OpenDay(DateTime day)
+        {
+            Navigate("Day", day.Date);
+            _host.ShowDayAgenda(day.Date, null);
+        }
 
         /// <summary>Back through the views and dates visited (mouse back button, Alt+Left).</summary>
         internal void GoBack()
