@@ -120,6 +120,13 @@ namespace Killendar.Shell
                     HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
                 });
                 row.Children.Add(label);
+                // The Month mode arrow rides inside the Month tab at its right end, so the strip starts with
+                // the tab itself and lines up with the card's left edge.
+                if (ReferenceEquals(tab, TabMonth))
+                {
+                    (MonthModeBtn.Parent as Panel)?.Children.Remove(MonthModeBtn);
+                    row.Children.Add(MonthModeBtn);
+                }
                 tab.Content = row;
                 tab.SetResourceReference(System.Windows.Automation.AutomationProperties.NameProperty, key);
                 tab.ToolTip = WithShortcut(Loc(key), ToolbarShortcutKey(tab));

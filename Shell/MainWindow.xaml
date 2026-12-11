@@ -306,11 +306,12 @@
                          over the card when the bar has no room for them (TitleBarToolbar.cs PlaceViewTabs).
                          -2 covers the card's edge rows under the open tab (ViewTab style). -->
                     <StackPanel x:Name="ViewTabBand" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="0,0,0,-2">
-                    <!-- The Month tab's mode choice, made visible, just before it. The same card also
-                         opens on a right-click of the Month tab; R toggles it from the keyboard. -->
+                    <!-- The Month tab's mode choice, made visible. BuildViewTabs moves it inside the Month tab,
+                         at its right end (ToolbarStyle.Extras.cs). The same card also opens on a right-click
+                         of the Month tab; R toggles it from the keyboard. -->
                     <Button x:Name="MonthModeBtn" Style="{StaticResource ToolbarButton}"
-                            Padding="2,4" Margin="0,0,2,3" Width="18" MinWidth="0" Height="24"
-                            VerticalAlignment="Bottom"
+                            Padding="2,2" Margin="0,-4,0,-4" Width="18" MinWidth="0" Height="20"
+                            VerticalAlignment="Center" HorizontalAlignment="Right"
                             ToolTip="{DynamicResource Str_TT_MonthMode}" Click="MonthModeBtn_Click">
                         <a11y:Glyph Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="8"
                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -350,12 +351,12 @@
                         icons:ThemeMotif.Part="Window" icons:ThemeMotif.BaseBrush="ContentPaneBrush"
                         Grid.Row="2" Background="{DynamicResource ContentPaneBrush}" BorderBrush="{DynamicResource PaneBorderBrush}"
                         BorderThickness="{DynamicResource ContentPaneBaseBorderThickness}"
-                        CornerRadius="{DynamicResource PanelCornerRadius}" Margin="{DynamicResource ContentPaneMargin}" Panel.ZIndex="10">
+                        CornerRadius="{DynamicResource CalendarCardCornerRadius}" Margin="{DynamicResource ContentPaneMargin}" Panel.ZIndex="10">
                     <Border.Effect>
                         <DropShadowEffect Color="Black" BlurRadius="16" ShadowDepth="0" Opacity="{DynamicResource PaneShadowOpacity}"/>
                     </Border.Effect>
                     <Grid>
-                        <Border x:Name="ContentPaneGrain" IsHitTestVisible="False" Opacity="0.20" Visibility="{DynamicResource FilmGrainVisibility}" Panel.ZIndex="-1" CornerRadius="{DynamicResource PanelCornerRadius}">
+                        <Border x:Name="ContentPaneGrain" IsHitTestVisible="False" Opacity="0.20" Visibility="{DynamicResource FilmGrainVisibility}" Panel.ZIndex="-1" CornerRadius="{DynamicResource CalendarCardCornerRadius}">
                             <Border.Background>
                                 <ImageBrush x:Name="GrainBrush" TileMode="Tile" ViewportUnits="Absolute"
                                             Viewport="0,0,256,256" Stretch="None"/>
@@ -368,7 +369,7 @@
                         <Border x:Name="ContentPaneOutline" Panel.ZIndex="99" IsHitTestVisible="False"
                                 BorderBrush="{DynamicResource PaneBorderBrush}"
                                 BorderThickness="{DynamicResource ContentPaneOutlineThickness}"
-                                CornerRadius="{DynamicResource PanelCornerRadius}"/>
+                                CornerRadius="{DynamicResource CalendarCardCornerRadius}"/>
                         <!-- 98SE's calendar is a sunken client area. These four one-pixel rings
                              collapse to transparent zero-thickness borders on modern themes. -->
                         <Border x:Name="ContentPaneBevel1" Panel.ZIndex="100" IsHitTestVisible="False"

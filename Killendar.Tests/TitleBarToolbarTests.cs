@@ -23,6 +23,7 @@ namespace Killendar.Tests
     {
         [Theory]
         [InlineData("Dark")]
+        [InlineData("TrashPolka")]
         [InlineData("SE98")]
         public void TheToolbarAndTabsSitWhereTheBarHasRoom(string theme) =>
             ScratchUiProcess.Run(typeof(TitleBarToolbarFixture), theme);
@@ -142,11 +143,29 @@ namespace Killendar.Tests
                     Assert.Same(Named<object>(window, "ViewTabRow"), band.Parent);
                     AssertJoins(window, view);
                 }
-                // In their own row the tabs take equal shares of the card, as KillerScan's do.
-                double first = Named<FrameworkElement>(window, "TabMonth").ActualWidth;
+                // In their own row the tabs take equal shares of the card, as KillerScan's do, starting at its left edge.
+                var month = Named<FrameworkElement>(window, "TabMonth");
+                double first = month.ActualWidth;
                 Assert.True(first >= 150, $"a row tab is only {first} wide");
+                // The last tab takes the remainder of the whole-pixel shares, under one pixel per tab.
                 foreach (var view in Views)
-                    Assert.Equal(first, Named<FrameworkElement>(window, "Tab" + view).ActualWidth, 0);
+                    Assert.True(Math.Abs(first - Named<FrameworkElement>(window, "Tab" + view).ActualWidth) < Views.Length,
+                        $"{view} is {Named<FrameworkElement>(window, "Tab" + view).ActualWidth} wide, Month {first}");
+                var rootElement = (FrameworkElement)window.Content;
+                var paneElement = Named<FrameworkElement>(window, "ContentPane");
+                Assert.Equal(paneElement.TranslatePoint(new Point(0, 0), rootElement).X, month.TranslatePoint(new Point(0, 0), rootElement).X, 0);
+                // The Month mode arrow rides inside the Month tab.
+                Assert.True(Named<FrameworkElement>(window, "MonthModeBtn").IsDescendantOf(month), "the Month arrow is outside the Month tab");
+                // A card corner goes square only under an open tab standing on it.
+                calendar.SelectView("Month");
+                Settle();
+                var corners = (CornerRadius)window.FindResource("CalendarCardCornerRadius");
+                Assert.True(corners.TopLeft == 0, $"Month open on the card's left edge, but its corner is {corners.TopLeft}");
+                calendar.SelectView("Week");
+                Settle();
+                corners = (CornerRadius)window.FindResource("CalendarCardCornerRadius");
+                double radius = window.TryFindResource("PanelCornerRadius") is CornerRadius pr ? pr.TopLeft : 0;
+                Assert.Equal(radius, corners.TopLeft);
 
                 // Wide again: back on the bar, each tab only as wide as its name.
                 window.Width = 1800;
@@ -164,7 +183,12 @@ namespace Killendar.Tests
             }
         }
 
-        /// <summary>The open view's tab stands 2px into the card, over its top edge rows.</summary>
+        private static double? _cardTop;
+
+        /// <summary>
+        /// The open view's tab stands 2px into the card, over its top edge rows; every tab's name sits on one
+        /// line, open or not; and the card's top never moves between views.
+        /// </summary>
         private static void AssertJoins(MainWindow window, string view)
         {
             var tab = Named<FrameworkElement>(window, "Tab" + view);
@@ -173,6 +197,18 @@ namespace Killendar.Tests
             double foot = tab.TranslatePoint(new Point(0, tab.ActualHeight), root).Y;
             double top = card.TranslatePoint(new Point(0, 0), root).Y;
             Assert.True(Math.Abs(foot - top - 2) < 0.6, $"{view}: the open tab's foot is at {foot}, the card's top at {top}");
+            if (view == Views[0]) _cardTop = top;
+            Assert.True(Math.Abs(top - _cardTop!.Value) < 0.6, $"{view}: the card's top moved from {_cardTop} to {top}");
+            var names = new List<string>();
+            double? line = null;
+            foreach (var other in Views)
+            {
+                var label = (FrameworkElement)((Grid)((Button)window.FindName("Tab" + other)).Content).Children[1];
+                double middle = label.TranslatePoint(new Point(0, label.ActualHeight / 2), root).Y;
+                names.Add($"{other} {middle}");
+                line ??= middle;
+                Assert.True(Math.Abs(middle - line.Value) < 0.6, $"{view} open: the names are not level: {string.Join(", ", names)}");
+            }
         }
 
         private const int HtClient = 1, HtCaption = 2;

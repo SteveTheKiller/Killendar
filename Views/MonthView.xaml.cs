@@ -72,9 +72,16 @@ namespace Killendar.Views
         // for its separate visible-weeks zoom.
         public event Action<int>? DensityStepped { add { } remove { } }
 
+        /// <summary>The calendar card's corners, from the window's CalendarCardCornerRadius.</summary>
+        private static readonly DependencyProperty CardCornersProperty = DependencyProperty.Register(
+            nameof(CardCorners), typeof(CornerRadius), typeof(MonthView),
+            new PropertyMetadata(new CornerRadius(0), (d, _) => ((MonthView)d).UpdateMonthSilhouette()));
+        private CornerRadius CardCorners => (CornerRadius)GetValue(CardCornersProperty);
+
         public MonthView()
         {
             InitializeComponent();
+            SetResourceReference(CardCornersProperty, "CalendarCardCornerRadius");
             Loaded += (_, _) => SystemParameters.StaticPropertyChanged += OnSystemContrastChanged;
             Unloaded += (_, _) => SystemParameters.StaticPropertyChanged -= OnSystemContrastChanged;
             SetResourceReference(AutomationProperties.NameProperty, "Str_View_Month");
@@ -396,15 +403,28 @@ namespace Killendar.Views
         {
             double width = MonthRoot.ActualWidth;
             double height = MonthRoot.ActualHeight;
-            if (width <= 0 || height <= 26 || _gridRows <= 0) return;
+            // The weekday header row's height (MonthView.xaml), Week's 30.
+            const double headerHeight = 30;
+            if (width <= 0 || height <= headerHeight || _gridRows <= 0) return;
 
-            const double headerHeight = 26;
             double cellWidth = width / 7.0;
             double cellHeight = (height - headerHeight) / _gridRows;
             // The weekday names are the card's first row, so the card starts right under the view
             // tabs and the Month tab joins it, as Week's day header does.
             var geometry = new GeometryGroup { FillRule = FillRule.Nonzero };
-            geometry.Children.Add(new RectangleGeometry(new Rect(0, 0, width, headerHeight)));
+            // The weekday row takes the card's top corners: rounded, or square where the open tab stands on
+            // the corner (Shell/TitleBarToolbar.cs UpdateCardCorners). A rounded rectangle, with its lower
+            // half and any square corner filled back in.
+            var corners = CardCorners;
+            double r = Math.Min(headerHeight / 2, Math.Max(corners.TopLeft, corners.TopRight));
+            if (r > 0)
+            {
+                geometry.Children.Add(new RectangleGeometry(new Rect(0, 0, width, headerHeight), r, r));
+                geometry.Children.Add(new RectangleGeometry(new Rect(0, r, width, headerHeight - r)));
+                if (corners.TopLeft <= 0) geometry.Children.Add(new RectangleGeometry(new Rect(0, 0, r, r)));
+                if (corners.TopRight <= 0) geometry.Children.Add(new RectangleGeometry(new Rect(width - r, 0, r, r)));
+            }
+            else geometry.Children.Add(new RectangleGeometry(new Rect(0, 0, width, headerHeight)));
             for (int row = 0; row < _gridRows; row++)
             for (int column = 0; column < 7; column++)
             {

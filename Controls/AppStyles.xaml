@@ -144,7 +144,7 @@
                          takes that reach and covers the card's border and bevel rows under it; the others keep
                          clear of the card by standing 2px higher. -->
                     <Grid x:Name="tabHost" Margin="0,0,0,2">
-                    <kc:TabSurfaceBorder x:Name="tabBd" CornerRadius="0" Margin="{DynamicResource TabMargin}" Padding="{DynamicResource TabPadding}"
+                    <kc:TabSurfaceBorder x:Name="tabBd" CornerRadius="0" Margin="{DynamicResource TabMargin}" Padding="{DynamicResource ViewTabPadding}"
                                          RetroBottomEdges="False" UseLayoutRounding="True" SnapsToDevicePixels="True"
                                          MenuBackground="{DynamicResource ViewTabInactiveBrush}" ContentBackground="{DynamicResource ContentPaneBrush}"
                                          InkBrushKey="ContentPaneBrush" BorderThickness="0,0,1,0"

@@ -56,15 +56,15 @@ Killendar 1.5.1 adds the Trash Polka theme, Hindi and Indonesian, and Arabic, He
 - The color picker's hue strip reaches the right edge, and its handle is the theme's slider thumb. The color square sits closer to the title.
 
 - Right-click menus are now tile cards: appointments, empty days and hour slots, month chips, categories, the lock, panel detail, sidebar side, templates, Month mode, and the Killendars window's calendar and folder menus. Each action is a glyph tile with its shortcut on it, Delete sits in the card header, and an action that does not apply stays in place, dimmed. A card of one or two tiles is only as wide as its tiles.
-- The toolbar sits in the title bar, as KillerScan's does, and the calendar card starts right under it. Month, Week, Day, Agenda and Year are tabs at the toolbar's right end instead of toolbar buttons, and the open view's tab runs straight into the card. The tabs that aren't open have no fill of their own, and pointing at one draws a faded gray line where the accent line goes. When the title bar has no room for them, they move to their own row on top of the card and share its width, as KillerScan's do. 98SE keeps the toolbar in its row under the caption.
-- Month view's weekday names sit on its card, as Week's day names do.
+- The toolbar sits in the title bar, as KillerScan's does, and the calendar card starts right under it. Month, Week, Day, Agenda and Year are tabs at the toolbar's right end instead of toolbar buttons, and the open view's tab runs straight into the card. The tabs that aren't open have no fill of their own, and pointing at one draws a faded gray line where the accent line goes. When the title bar has no room for them, they move to their own row on top of the card, starting at its left edge and sharing its width, as KillerScan's do. Every tab's name sits on the same line, the Month mode arrow is inside the Month tab, and the card's top corner is square only where the open tab stands on it. 98SE keeps the toolbar in its row under the caption.
+- Month view's weekday names sit on its card, as Week's day names do, in a row as tall as Week's, so switching between the two moves nothing.
 - The toolbar's overflow menu is a tile card with each item's shortcut on its tile.
 - An empty day's card offers New from template and Day view (D) beside Add appointment.
 - The date above the calendar and the appointment panel's heading, such as New appointment or a day's date, are in Killer Sans instead of the hand-lettered face.
 - Lists inside a card, such as the idle lock times, templates and backups, open from a tile beside it.
 - Theme backgrounds are prepared in the background after start, so switching themes is quicker.
 - In Blood, Greed and Cyanotic, panes are a shade lighter and their borders brighter, so they stand out from the window background.
-- The view tabs and the repeat and weekday chips show the film grain over their hover fill, the way menu rows and card tiles do.
+- The repeat and weekday chips show the film grain over their hover fill, the way menu rows and card tiles do.
 - Trash Polka check boxes and radio wells are solid black.
 - The encrypted calendar engine is updated to SQLCipher 4.20.0 (SQLite 3.54.1). Existing calendars and passwords open unchanged.
 - The title text's shadow on Light is soft, as in the rest of the family, instead of the dark themes' heavier one.

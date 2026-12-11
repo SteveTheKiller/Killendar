@@ -39,6 +39,8 @@
     <Visibility x:Key="ViewTabAccentVisibility">Collapsed</Visibility>
     <!-- Win98's raised tabs: the theme's TabInactiveBrush (Themes/98SE.xaml). -->
     <SolidColorBrush x:Key="ViewTabInactiveBrush" Color="#9f9f9f" po:Freeze="True"/>
+    <!-- The theme's TabPadding less the 2px the closed tab stands off the card, so the names stay level. -->
+    <Thickness x:Key="ViewTabPadding">8,4,5,2</Thickness>
     <Thickness x:Key="TitleLogoMargin">4,2,0,0</Thickness>
     <SolidColorBrush x:Key="FooterBevelDarkBrush" Color="#FF808080" po:Freeze="True"/>
     <SolidColorBrush x:Key="FooterBevelLightBrush" Color="#FFFFFFFF" po:Freeze="True"/>

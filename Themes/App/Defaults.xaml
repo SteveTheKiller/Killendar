@@ -42,6 +42,9 @@
     <!-- A view tab that is not open has no fill: the toolbar's chrome, ink and grain show through it,
          as on KillerNotes' tabs. 98SE's raised tabs are the exception (98SE.xaml). -->
     <SolidColorBrush x:Key="ViewTabInactiveBrush" Color="Transparent" po:Freeze="True"/>
+    <!-- A closed view tab's padding: the kit's TabPadding less the 3px below the name, since the tab stands
+         its 1px margin and 2px off the card. That puts every tab's name on the open tab's line. -->
+    <Thickness x:Key="ViewTabPadding">2,3,5,0</Thickness>
     <SolidColorBrush x:Key="FooterBevelDarkBrush" Color="#00FFFFFF" po:Freeze="True"/>
     <SolidColorBrush x:Key="FooterBevelLightBrush" Color="#00FFFFFF" po:Freeze="True"/>
 </ResourceDictionary>

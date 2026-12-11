@@ -4,7 +4,8 @@
              xmlns:c="clr-namespace:Killendar.Controls">
     <Grid x:Name="MonthRoot" SizeChanged="MonthRoot_SizeChanged">
         <Grid.RowDefinitions>
-            <RowDefinition Height="26"/>   <!-- weekday header -->
+            <RowDefinition Height="30"/>   <!-- weekday header: Week's 30 (TimeGridView.Layout.cs), so switching views moves nothing -->
+
             <RowDefinition Height="*"/>    <!-- day cells -->
         </Grid.RowDefinitions>
 

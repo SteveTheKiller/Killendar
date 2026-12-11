@@ -147,6 +147,8 @@ namespace Killendar.Shell
                 // The ViewTab style draws the open tab on the card from this mark alone.
                 btn.CommandParameter = tag == which ? "selected" : null;
             }
+            // The card's corner under the open tab goes square when the tab stands on it (TitleBarToolbar.cs).
+            QueueCardCorners();
 
             // Month and the time grids own their actual calendar surfaces. This leaves Month's
             // weekday axis and Week's day labels directly on the window background instead of

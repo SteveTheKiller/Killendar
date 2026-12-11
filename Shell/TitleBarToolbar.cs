@@ -39,8 +39,11 @@ namespace Killendar.Shell
             PeriodLabel.SizeChanged += (_, e) => { if (e.HeightChanged) QueueTitleBarSize(); };
             ViewTabBand.SizeChanged += (_, e) => { if (e.HeightChanged) QueueTitleBarSize(); };
             ViewTabRow.SizeChanged += (_, e) => { if (e.WidthChanged) FitViewTabs(); };
+            // On the bar the tabs move with the window's width, so the card's corners follow them.
+            SizeChanged += (_, _) => QueueCardCorners();
             PlaceToolbar();
             SetViewTabHoverLine();
+            UpdateCardCorners();
             Services.ThemeManager.ThemeChanged += OnThemePlaceToolbar;
             Closed += (_, _) => Services.ThemeManager.ThemeChanged -= OnThemePlaceToolbar;
         }
@@ -49,6 +52,7 @@ namespace Killendar.Shell
         {
             SetViewTabHoverLine();
             PlaceToolbar();
+            QueueCardCorners();
             // A theme sets every width again, so the bar measures its items afresh.
             InvalidateToolbarOverflow();
         }
@@ -71,6 +75,10 @@ namespace Killendar.Shell
             ToolbarGrid.Margin = title ? new Thickness(10, 0, 6, 0) : new Thickness(10, 2, 14, 6);
             ToolbarGrid.MinHeight = title ? 0 : 34;
             ToolbarRight.Margin = new Thickness(0, 0, 0, -ToolbarGrid.Margin.Bottom);
+            // Under the title bar, the tab row rises by the tabs' own 3px top margin (TabMargin), so the open tab
+            // starts right under the bar with no empty band between them. 98SE's row sits under the toolbar's row.
+            var pane = TryFindResource("ContentPaneMargin") is Thickness m ? m : new Thickness(0);
+            ViewTabRow.Margin = new Thickness(pane.Left, title ? -3 : 0, pane.Right, pane.Bottom);
             SizeTitleBar();
         }
 
@@ -84,12 +92,63 @@ namespace Killendar.Shell
                 (ViewTabBand.Parent as Panel)?.Children.Remove(ViewTabBand);
                 target.Children.Add(ViewTabBand);
             }
-            // In their own row they end where they end on the row's bar: 10 inside the card's right edge.
-            ViewTabBand.HorizontalAlignment = onBar ? HorizontalAlignment.Stretch : HorizontalAlignment.Right;
-            ViewTabBand.Margin = new Thickness(0, 0, onBar ? 0 : 10, -2);
+            // In their own row they start at the card's left edge, as KillerScan's do, so an open Month tab
+            // runs straight down into the card's side.
+            ViewTabBand.HorizontalAlignment = onBar ? HorizontalAlignment.Stretch : HorizontalAlignment.Left;
+            ViewTabBand.Margin = new Thickness(0, 0, 0, -2);
             FitViewTabs();
             QueueTitleBarSize();
         }
+
+        private bool _cardCornersQueued;
+
+        private void QueueCardCorners()
+        {
+            if (_cardCornersQueued) return;
+            _cardCornersQueued = true;
+            Dispatcher.BeginInvoke(new Action(() => { _cardCornersQueued = false; UpdateCardCorners(); }), DispatcherPriority.Loaded);
+        }
+
+        /// <summary>
+        /// The calendar card's top corners. A corner the open tab stands on is square, so the tab's side runs
+        /// straight down into the card's; every other top corner takes the pane's radius. Month, Week, Day and
+        /// the card itself all read CalendarCardCornerRadius. A tab on the card's edge also drops its foot's
+        /// outward curve on that side, which would otherwise hang past the card.
+        /// </summary>
+        private void UpdateCardCorners()
+        {
+            double r = TryFindResource("PanelCornerRadius") is CornerRadius pane ? pane.TopLeft : 0;
+            bool left = false, right = false;
+            Button? open = null;
+            foreach (var child in ViewTabs.Children)
+                if (child is Button b && Equals(b.CommandParameter, "selected")) open = b;
+            if (open != null && open.IsLoaded && ContentPane.IsLoaded && ContentPane.ActualWidth > 0)
+            {
+                var root = (UIElement)Content;
+                double cardLeft = ContentPane.TranslatePoint(new Point(0, 0), root).X;
+                double cardRight = ContentPane.TranslatePoint(new Point(ContentPane.ActualWidth, 0), root).X;
+                double tabLeft = open.TranslatePoint(new Point(0, 0), root).X;
+                double tabRight = open.TranslatePoint(new Point(open.ActualWidth, 0), root).X;
+                if (FlowDirection == FlowDirection.RightToLeft) (tabLeft, tabRight, cardLeft, cardRight) = (tabRight, tabLeft, cardRight, cardLeft);
+                left = Math.Abs(tabLeft - cardLeft) < 1;
+                right = Math.Abs(tabRight - cardRight) < 1;
+            }
+            var corners = new CornerRadius(left ? 0 : r, right ? 0 : r, r, r);
+            if (!(Resources["CalendarCardCornerRadius"] is CornerRadius now && now == corners))
+                Resources["CalendarCardCornerRadius"] = corners;
+            // The first tab's left foot and the last tab's right foot stay straight while they sit on the card's edges.
+            bool rowStart = !_tabsOnBar, rowEnd = !_tabsOnBar && StripReachesCardEnd();
+            for (int i = 0; i < ViewTabs.Children.Count; i++)
+            {
+                if (ViewTabs.Children[i] is not Button tab || tab.Template?.FindName("tabBd", tab) is not Controls.TabSurfaceBorder face) continue;
+                face.FlareLeft = !(rowStart && i == 0);
+                face.FlareRight = !(rowEnd && i == ViewTabs.Children.Count - 1);
+            }
+        }
+
+        /// <summary>True when the row's tabs run the card's whole width, so the last one ends on its right edge.</summary>
+        private bool StripReachesCardEnd() =>
+            ViewTabRow.ActualWidth > 0 && ViewTabBand.ActualWidth >= ViewTabRow.ActualWidth - 0.5;
 
         /// <summary>Widest a view tab grows in its own row, KillerScan's ViewTabMaxWidth.</summary>
         private const double ViewTabMaxWidth = 200;
@@ -97,25 +156,31 @@ namespace Killendar.Shell
         /// <summary>
         /// In their own row the tabs take equal shares of the card's width, as KillerScan's do, up to
         /// ViewTabMaxWidth each, with the icon at the left and the name centered. On the bar they keep
-        /// to their names, so the title bar keeps its room to drag by. The Month mode arrow's 20px
-        /// is always set aside, so the widths never change between views.
+        /// to their names, so the title bar keeps its room to drag by. The Month tab's mode arrow sits
+        /// inside it at the right, in the space the centered name leaves on that side.
         /// </summary>
         private void FitViewTabs()
         {
             double share = 0;
             if (!_tabsOnBar && ViewTabRow.ActualWidth > 0 && ViewTabs.Children.Count > 0)
             {
-                double room = ViewTabRow.ActualWidth - 2 * 10 - (MonthModeBtn.Width + MonthModeBtn.Margin.Right);
-                share = Math.Max(0, Math.Min(ViewTabMaxWidth, Math.Floor(room / ViewTabs.Children.Count)));
+                // The share is whole pixels, and the last tab takes the remainder, so the strip ends on the card's edge.
+                share = Math.Max(0, Math.Min(ViewTabMaxWidth, Math.Floor(ViewTabRow.ActualWidth / ViewTabs.Children.Count)));
             }
-            foreach (var child in ViewTabs.Children)
+            int count = ViewTabs.Children.Count;
+            for (int i = 0; i < count; i++)
             {
-                if (child is not Button tab) continue;
+                if (ViewTabs.Children[i] is not Button tab) continue;
+                double width = share;
+                if (share > 0 && i == count - 1 && share < ViewTabMaxWidth) width = ViewTabRow.ActualWidth - share * (count - 1);
                 // MinWidth, so a tab never drops below its own name in a very narrow window.
-                tab.MinWidth = share;
+                tab.MinWidth = width;
+                // On the bar the name keeps to the icon's right, with room for the Month arrow after it.
+                bool arrow = ReferenceEquals(tab, TabMonth);
                 if (tab.Content is Grid row && row.Children.Count > 1 && row.Children[1] is FrameworkElement label)
-                    label.Margin = new Thickness(ViewTabLabelInset, 0, share > 0 ? ViewTabLabelInset : 0, 0);
+                    label.Margin = new Thickness(ViewTabLabelInset, 0, share > 0 || arrow ? ViewTabLabelInset : 0, 0);
             }
+            QueueCardCorners();
         }
 
         /// <summary>
@@ -158,7 +223,9 @@ namespace Killendar.Shell
                 if (_tabsOnBar) content = Math.Max(content, ViewTabBand.ActualHeight - 2);
                 // The toolbar's host carries the app size (AppScale.Extras.cs), and its parts report unscaled sizes.
                 double scale = _appScale > 0 ? _appScale : 1;
-                h = Math.Max(bar, Math.Ceiling(content * scale - 0.01) + 4);
+                // No band of its own over or under the toolbar: the buttons carry their own padding, so the bar
+                // ends where they do, as KillerPDF's ends where its drip meets the toolbar.
+                h = Math.Max(bar, Math.Ceiling(content * scale - 0.01));
             }
             if (h == _titleBarHeight) return;
             _titleBarHeight = h;
