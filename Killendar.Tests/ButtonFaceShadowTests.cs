@@ -7,8 +7,8 @@ using Xunit;
 namespace Killendar.Tests
 {
     /// <summary>A button face never carries a drop shadow: no button style may put an Effect on a
-    /// Border in its template, directly or through a trigger. The selected view tab did
-    /// (AppStyles.xaml ViewTabButton), which is the family rule broken.</summary>
+    /// Border in its template, directly or through a trigger. The selected view button once did,
+    /// which is the family rule broken.</summary>
     public sealed class ButtonFaceShadowTests
     {
         [Theory]

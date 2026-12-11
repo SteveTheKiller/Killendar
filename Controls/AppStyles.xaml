@@ -219,45 +219,4 @@
             </Setter.Value>
         </Setter>
     </Style>
-
-    <!-- The view switcher (Month, Week, Day, Agenda): the family ToolbarButton look, plus the
-         selected view CalendarHost marks with CommandParameter="selected". The selected tile is
-         marked by its fill alone: a button face never carries a shadow (ButtonFaceShadowTests),
-         and its label keeps the same glyph shadow as the other tabs. The selected trigger
-         comes after IsMouseOver on purpose: hovering the selected view keeps its tile instead
-         of swapping in RowHoverBrush under the selection foreground. -->
-    <Style x:Key="ViewTabButton" TargetType="Button" BasedOn="{StaticResource ToolbarButton}">
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Button">
-                    <Grid>
-                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
-                                CornerRadius="{DynamicResource SmallCornerRadius}"/>
-                        <!-- Grain over the hover fill, under the label, as on menu rows and card tiles. It belongs to
-                             the hover fill only: the pressed and selected fills drop it. -->
-                        <Border x:Name="ViewTabGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource SmallCornerRadius}"
-                                Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
-                        <ContentPresenter x:Name="content" Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Grid>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
-                            <Setter TargetName="ViewTabGrain" Property="Visibility" Value="Visible"/>
-                        </Trigger>
-                        <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SurfaceBrush}"/>
-                            <Setter TargetName="ViewTabGrain" Property="Visibility" Value="Collapsed"/>
-                        </Trigger>
-                        <Trigger Property="CommandParameter" Value="selected">
-                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource CalendarViewSelectedBrush}"/>
-                            <Setter TargetName="ViewTabGrain" Property="Visibility" Value="Collapsed"/>
-                        </Trigger>
-                        <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Opacity" Value="0.4"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
 </ResourceDictionary>
