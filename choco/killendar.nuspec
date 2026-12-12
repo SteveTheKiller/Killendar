@@ -36,7 +36,7 @@
 - Localized in twenty-eight languages, including Hindi, Indonesian, and Arabic, Hebrew, Persian and Urdu right to left, switchable without a restart
 - Keyboard driven with single-key shortcuts and a full shortcut overlay on F1, with list and visual keyboard views
 - Verified code signing shown in the About card, checked with WinVerifyTrust rather than read off the file
-- One self-contained Windows EXE of about 6.5 MB, no runtime install; runs portable, self-installs per-user without UAC or machine-wide with /silent for scripted deployment, and uninstalls without deleting your appointments
+- One self-contained Windows EXE of about 7.5 MB, no runtime install; runs portable, self-installs per-user without UAC or machine-wide with /silent for scripted deployment, and uninstalls without deleting your appointments
 - GPLv3, local-only, no account, no telemetry. The only connection it makes on its own is a check for updates at startup, which can be turned off in About
     </description>
     <releaseNotes>https://github.com/SteveTheKiller/Killendar/releases/tag/vREPLACE_VERSION</releaseNotes>
