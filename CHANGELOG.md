@@ -24,6 +24,7 @@ Killendar 1.6.0 adds the Trash Polka theme, eight languages with right-to-left l
 - Enter in the file dialog's list opens a highlighted folder, or accepts the highlighted files like the Open button.
 - The file dialog's recent locations open with F4 or Alt+Down, and its path box, sort button and file list have names for screen readers. A folder that finished loading in time is no longer reported as timed out.
 - A day in the Year view opens from a click anywhere on it, not only on its number.
+- A calendar exported in the Central Brazilian time zone keeps the right time for dates before 2005 under the current Windows time zone data.
 - A card opened over another card stays open, a card with one, two or four tiles is only as wide as its tiles, and What's new hands keys back to the window as soon as it starts closing.
 - The footer's version, PORTABLE and copyright links open with Enter and Space, and screen readers announce them as links.
 - One mouse wheel notch scrolls 120 pixels at the Windows default in the file dialog's folder tree and the card customize drawer, up from 60 and 40 pixels.

@@ -35,6 +35,9 @@ namespace Killendar.Services
             }
             void Add(TimeZoneInfo.TransitionTime transition, int year, TimeZoneInfo.AdjustmentRule rule)
             {
+                // Midnight on a first day in January is how Windows says "at the turn of the year", whatever the
+                // weekday in the rule, and the change is then on January 1.
+                if (transition.Month == 1) candidates.Add(new DateTime(year, 1, 1));
                 int last = DateTime.DaysInMonth(year, transition.Month);
                 int day = Math.Min(transition.Day, last);
                 if (!transition.IsFixedDateRule)
