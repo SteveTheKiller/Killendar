@@ -198,7 +198,11 @@
       { src: 'screenshots/09.png', desc: 'Killendars, Sepulchre theme - every calendar file in the folder, with its last automatic backup' },
       { src: 'screenshots/10.png', desc: 'Date settings, Malaise theme - work days and hours, the holiday calendar and a second time zone' },
       { src: 'screenshots/11.png', desc: 'Themes, Black theme with the teal accent - fourteen themes, accents and Film Grain' },
-      { src: 'screenshots/12.png', desc: 'A printed month - appointments in their category colors, with the color key at the top' }
+      { src: 'screenshots/12.png', desc: 'A printed month - appointments in their category colors, with the color key at the top' },
+      { src: 'screenshots/13.png', desc: 'Year view, Trash Polka theme - the busier the day, the deeper its color' },
+      { src: 'screenshots/14.png', desc: 'App Settings, Delirium theme - startup, tray and menu choices in one window' },
+      { src: 'screenshots/15.png', desc: 'An appointment\'s right-click card, Ectoplasm theme - each action is a tile with its shortcut on it' },
+      { src: 'screenshots/16.png', desc: 'Week view in Arabic, Trash Polka theme with the blue accent - the whole window reads right to left' }
     ];
     all('.shotfade img[data-idx], .fx-shot img[data-idx]').forEach(function (img) {
       var shot = SHOTS[+img.getAttribute('data-idx') - 1];

@@ -949,13 +949,19 @@ html:lang(ar) *, html:lang(fa) *, html:lang(ur) *, html:lang(hi) * { letter-spac
 /* Arabic-script and Devanagari marks sit above and below the Latin line box; give them room. */
 html:lang(ar) body, html:lang(fa) body, html:lang(ur) body, html:lang(hi) body { line-height: 1.75; }
 
+/* The faded-out hero shots are hidden, so a screen reader names only the one that shows. */
+.shotfade img:not(.on) { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) { .shotfade img:not(.on) { transition: opacity .9s ease, visibility 0s .9s; } }
+
 /* Right to left: kd.js sets dir="rtl" on <html>, flex and grid rows mirror on their own.
    Logos, wordmarks, code and the Latin fact values stay left to right, or the bidi algorithm
    reorders them ("6.52 MB exe" would read "MB exe 6.52"). */
 html[dir="rtl"] .hero-lockup, html[dir="rtl"] .mcp-brand, html[dir="rtl"] .wm-logo,
 html[dir="rtl"] .tb-mcp-wordmark, html[dir="rtl"] .killermcp-wordmark,
 html[dir="rtl"] code, html[dir="rtl"] pre, html[dir="rtl"] kbd, html[dir="rtl"] .codeblock,
-html[dir="rtl"] .hero-info .v, html[dir="rtl"] .b-facts .v, html[dir="rtl"] .lang-code { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] .hero-info .v, html[dir="rtl"] .b-facts .v, html[dir="rtl"] .lang-code,
+html[dir="rtl"] .kbd-row .k, html[dir="rtl"] .statusbar .right { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] .kbd-row .k { text-align: right; }
 /* Bold names and untranslated cells (".kcal", "%APPDATA%\Killendar") take their direction from
    their own first letter, so their dots and percent signs stay where they belong. */
 html[dir="rtl"] b, html[dir="rtl"] strong, html[dir="rtl"] td:not([data-i18n]) { unicode-bidi: plaintext; }

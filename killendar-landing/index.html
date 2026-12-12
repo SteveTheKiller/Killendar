@@ -5,13 +5,13 @@
 <script>/* Apply saved theme + accent before first paint to avoid a reload flash, and paint the
 theme's background on the very first frame (the browser's default white shows otherwise). */
 (function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('kcal-theme');if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,black:1,trashpolka:1}[t]){var v=localStorage.getItem('kcal-accent');if(v)d.style.setProperty('--accent',v);}}}catch(e){}
-var bg={dark:'#1c1c1c',light:'#dcdcdc',black:'#000000',blood:'#240c0d',greed:'#002115',cyanotic:'#001a28',ectoplasm:'#314548',decay:'#514e48',malaise:'#3f4947',sepulchre:'#454039',delirium:'#3e3c50',mourning:'#3b3642'};d.style.backgroundColor=bg[t]||bg.dark;})();</script>
+var bg={dark:'#1c1c1c',light:'#dcdcdc',black:'#000000',blood:'#240c0d',greed:'#002115',cyanotic:'#001a28',ectoplasm:'#314548',decay:'#514e48',malaise:'#3f4947',sepulchre:'#454039',delirium:'#3e3c50',mourning:'#3b3642',trashpolka:'#000000'};d.style.backgroundColor=bg[t]||bg.dark;})();</script>
 <link rel="preload" href="brand/KillerSans-Regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Punktype.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Lacquer-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="darkreader-lock">
 <title>Killendar - Free encrypted calendar for Windows, no account and no sync</title>
 <link rel="canonical" href="https://killendar.net/">
-<meta name="description" content="A calendar you can encrypt, with no account, no sync, and no telemetry. Optional SQLCipher encryption at rest, month, week, day and agenda views, color categories, iCalendar import and export. Free and open source, GPLv3.">
+<meta name="description" content="A calendar you can encrypt, with no account, no sync, and no telemetry. Optional SQLCipher encryption at rest, month, week, day, agenda and year views, color categories, iCalendar import and export. Free and open source, GPLv3.">
 <link rel="icon" type="image/x-icon" href="brand/kd-icon.ico">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://killendar.net/">
@@ -211,11 +211,11 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <div class="hero2-shots">
 <button class="shotfade" type="button">
 <img class="on" src="screenshots/02.png" data-idx="2" alt="" width="1440" height="900">
-<img src="screenshots/04.png" data-idx="4" alt="" width="1366" height="840">
-<img src="screenshots/06.png" data-idx="6" alt="" width="1440" height="900">
+<img src="screenshots/13.png" data-idx="13" alt="" width="1480" height="920">
+<img src="screenshots/15.png" data-idx="15" alt="" width="1240" height="800">
 <img src="screenshots/03.png" data-idx="3" alt="" width="1366" height="860">
-<img src="screenshots/07.png" data-idx="7" alt="" width="1366" height="860">
-<img src="screenshots/10.png" data-idx="10" alt="" width="1440" height="900">
+<img src="screenshots/16.png" data-idx="16" alt="" width="1366" height="840">
+<img src="screenshots/14.png" data-idx="14" alt="" width="1280" height="820">
 </button>
 <div class="feature-rail" role="tablist">
 <button class="feature-tab" type="button" role="tab" aria-selected="true">1</button>
@@ -241,7 +241,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <div class="fx-list">
 
 <div class="feature-card">
-<h3 data-i18n="f1h">Month, week, day, agenda</h3>
+<h3 data-i18n="f1h">Month, week, day, agenda, year</h3>
 <p data-i18n="f1p">Overlapping appointments lay out side by side in lanes, so a double-booked hour shows both.
 All-day entries get their own strip above the hour grid. Month view zooms from one to six weeks and keeps multi-day runs connected.</p>
 </div>
