@@ -27,7 +27,6 @@ Killendar 1.6.0 adds the Trash Polka theme, eight languages with right-to-left l
 - A day in the Year view opens from a click anywhere on it, not only on its number.
 - A calendar exported in the Central Brazilian time zone keeps the right time for dates before 2005 under the current Windows time zone data.
 - A card opened over another card stays open, a card with one, two or four tiles is only as wide as its tiles, the last two of five tiles spread across the card instead of leaving a blank spot, and What's new hands keys back to the window as soon as it starts closing.
-- The line at the top of the Recently deleted menu wraps, instead of being cut off at the menu's edge.
 - The footer's version, PORTABLE and copyright links open with Enter and Space, and screen readers announce them as links.
 - One mouse wheel notch scrolls 120 pixels at the Windows default in the file dialog's folder tree and the card customize drawer, up from 60 and 40 pixels.
 - A window snapped to half or a quarter of the screen has square corners and a 1px edge, so it stands out from the window beside it.
@@ -56,6 +55,7 @@ Killendar 1.6.0 adds the Trash Polka theme, eight languages with right-to-left l
 - Theme backgrounds are prepared in the background after start, so switching themes is quicker.
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.
 - The toolbar's overflow menu is a tile card with each item's shortcut on its tile.
+- The Deleted menu is a narrower card, with each entry's title over its date and time.
 - An empty day's card offers New from template and Day view (D) beside Add appointment.
 - Lists inside a card, such as the idle lock times, templates and backups, open from a tile beside it.
 - Month view's weekday names sit on its card, as Week's day names do, in a row as tall as Week's, so switching between the two moves nothing.

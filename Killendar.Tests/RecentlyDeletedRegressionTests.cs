@@ -19,6 +19,25 @@ namespace Killendar.Tests
         };
 
         [Fact]
+        public void TheCardsTwoSentencesAreTwoLinesInEveryLanguage()
+        {
+            var root = new System.IO.DirectoryInfo(AppContext.BaseDirectory);
+            while (root != null && !System.IO.File.Exists(System.IO.Path.Combine(root.FullName, "Strings", "en-US.xaml"))) root = root.Parent;
+            var files = System.IO.Directory.GetFiles(System.IO.Path.Combine(root!.FullName, "Strings"), "*.xaml");
+            Assert.Equal(28, files.Length);
+            foreach (string file in files)
+            {
+                string text = System.Xml.Linq.XDocument.Load(file).Root!.Elements()
+                    .Single(e => e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == "Str_Del_Header")).Value;
+                var (first, second) = Killendar.Shell.MainWindow.TwoLines(text);
+                Assert.Contains("30", first);
+                Assert.False(string.IsNullOrEmpty(second), file);
+            }
+            Assert.Equal(("Deleted in the last 30 days", "Click one to restore it"),
+                Killendar.Shell.MainWindow.TwoLines("Deleted in the last 30 days. Click one to restore it."));
+        }
+
+        [Fact]
         public void DeletedAppointmentIsListedAndRestoresAfterReopen()
         {
             using var fixture = new AppointmentFixture();
