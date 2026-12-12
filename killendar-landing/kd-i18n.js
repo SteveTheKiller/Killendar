@@ -33,7 +33,7 @@ var I18N = {
       b3a: "Month, week, day and agenda, sharing one prev / next / today.",
       b3b: "Overlapping appointments lay out side by side, never hidden.",
       b3c: "<b>Color categories</b> you define, painting every view.",
-      b3d: "Fourteen themes, twenty-eight languages, single-key shortcuts.",
+      b3d: "Fourteen themes, 28 languages, single-key shortcuts.",
       dl: "Download", dlwin: "Download for Windows", gh: "Source on GitHub",
       navTech: "Technical", navAbout: "About",
       note: "Install or run portable. Free, open source, GPLv3.<br>No account, no subscription, no sync service.<br>No telemetry is sent and no ads... ever.",
@@ -48,7 +48,7 @@ var I18N = {
       f4p: "SQLCipher at rest: AES-256, per-page HMAC-SHA512, its own key derivation. Opt-in, so with no\npassword the file stays plain SQLite.",
       f5h: "iCalendar in and out",
       f5p: "Import and export written against RFC 5545 by Killendar's own parser. Categories travel\nwith an appointment through both.<code>.ics</code> import / export",
-      f6h: "Fourteen themes, twenty-eight languages",
+      f6h: "Fourteen themes, 28 languages",
       f6p: "Every theme switchable while it runs. Dark, Light, Black, 98SE and Trash Polka each take eight accent hues, so there are 49 looks in all. Single-key\nshortcuts that stand down while you are typing in a field.",
       f7h: "Portable or installed",
       f7p: "Run it off a USB stick, or let it install itself per-user or for everyone on the machine.\nKeep the calendar beside the executable for a self-contained copy. A silent install path exists for winget, Chocolatey and RMM.",
@@ -66,7 +66,7 @@ var I18N = {
       app_h: "The app",
       app_p1: "<b>Killendar</b> is a native Windows calendar that ships as a single self-contained executable. Install it or run it portable. There is no service to register, no account, and no subscription. Hand someone the .exe and they have a calendar.",
       app_p2: "Your appointments live in one <b>.kcal</b> file in your own profile. It is an ordinary SQLite database, so it is yours to read, back up, move, or open with any SQLite tool. Set a password and the whole file is encrypted at rest with SQLCipher; leave it off and it stays plain SQLite. Either way nothing leaves the machine, because there is nowhere for it to go.",
-      app_p3: "It does month, week, day, agenda and year views, color categories you define yourself, and iCalendar import and export so whatever you put in can come back out. Fourteen themes, twenty-eight languages, and a keyboard shortcut for everything, because a tool you have to go looking for with the mouse costs you the time it was meant to save.",
+      app_p3: "It does month, week, day, agenda and year views, color categories you define yourself, and iCalendar import and export so whatever you put in can come back out. Fourteen themes, 28 languages, and a keyboard shortcut for everything, because a tool you have to go looking for with the mouse costs you the time it was meant to save.",
       app_p4: "Much of what it does next will be driven by what people ask for. The <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> page is open to anyone, and suggestions genuinely shape where it goes. Killendar is free software under the <b>GPL-3.0</b> license, and the <a href=\"technical.html\">Technical</a> page has the deep details.",
       contact_h: "Contact &amp; links",
       contact_p: "Find me, file a bug, or just say hi:",
@@ -6570,7 +6570,7 @@ if (I18N["ko"]) Object.assign(I18N["ko"], {"tk_kd_settings": "앱 설정"});
 })(); /* end landing feature tabs */
 
 // Twenty-eight languages: the count in every locale.
-if (I18N["en"]) Object.assign(I18N["en"], {"b3d":"Fourteen themes, twenty-eight languages, single-key shortcuts.","f6h":"Fourteen themes, twenty-eight languages","app_p3":"It does month, week, day, agenda and year views, color categories you define yourself, and iCalendar import and export so whatever you put in can come back out. Fourteen themes, twenty-eight languages, and a keyboard shortcut for everything, because a tool you have to go looking for with the mouse costs you the time it was meant to save."});
+if (I18N["en"]) Object.assign(I18N["en"], {"b3d":"Fourteen themes, 28 languages, single-key shortcuts.","f6h":"Fourteen themes, 28 languages","app_p3":"It does month, week, day, agenda and year views, color categories you define yourself, and iCalendar import and export so whatever you put in can come back out. Fourteen themes, 28 languages, and a keyboard shortcut for everything, because a tool you have to go looking for with the mouse costs you the time it was meant to save."});
 if (I18N["vi"]) Object.assign(I18N["vi"], {"b3d":"Mười bốn giao diện, hai mươi tám ngôn ngữ và các phím tắt một phím.","f6h":"Mười bốn giao diện, hai mươi tám ngôn ngữ","app_p3":"Ứng dụng có các chế độ xem theo tháng, tuần, ngày, lịch trình và năm, các danh mục màu do bạn tự xác định, cùng tính năng nhập và xuất iCalendar để mọi dữ liệu bạn đưa vào đều có thể được lấy ra. Mười bốn giao diện, hai mươi tám ngôn ngữ và phím tắt cho mọi thao tác, bởi một công cụ khiến bạn phải dùng chuột để tìm kiếm sẽ làm mất chính khoảng thời gian mà nó được tạo ra để tiết kiệm."});
 if (I18N["hu"]) Object.assign(I18N["hu"], {"b3d":"Tizennégy téma, 28 nyelv, egygombos gyorsbillentyűk.","f6h":"Tizennégy téma, 28 nyelv","app_p3":"Havi, heti, napi, napirend és éves nézetet ad, saját maga által meghatározott színkategóriákat, valamint iCalendar importálást és exportálást, hogy amit betesz, ki is jöhessen. Tizennégy téma, 28 nyelv, és billentyűparancs mindenre, mert az az eszköz, amelyet egérrel kell megkeresni, pontosan azt az időt veszi el, amelyet meg kellett volna spórolnia."});
 if (I18N["es"]) Object.assign(I18N["es"], {"b3d":"Catorce temas, 28 idiomas, atajos de una sola tecla.","f6h":"Catorce temas, 28 idiomas","app_p3":"Tiene vistas de mes, semana, día, agenda y año, categorías de color que defines tú mismo, e importación y exportación de iCalendar para que todo lo que metas pueda volver a salir. Catorce temas, 28 idiomas y un atajo de teclado para todo, porque una herramienta que tienes que ir a buscar con el ratón te cuesta el tiempo que venía a ahorrarte."});

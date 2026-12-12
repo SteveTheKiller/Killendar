@@ -10,7 +10,7 @@ How importing, repeats, reminders, backups, privacy and the command line work is
 
 - Five views - month, week, day, agenda and year - with one shared previous / next / today control; Month zooms from one to six visible weeks and draws multi-day appointments as continuous runs, and Year shades each day by how busy it is
 - A hand tool in every view: hold Space and drag, or drag with the middle mouse button, to move through the months, weeks, days or years
-- Type a sentence like "lunch with Dave fri 12:30 at Mel's" to start an appointment, with no AI involved, just rules that read days, dates, times, lengths, places and #categories in all twenty-eight languages
+- Type a sentence like "lunch with Dave fri 12:30 at Mel's" to start an appointment, with no AI involved, just rules that read days, dates, times, lengths, places and #categories in all 28 languages
 - Find open time across your calendars: pick a length and a range, keep it to work hours, and click a gap to book it
 - Appointments edited in a slide-out sidebar panel, not a dialog: title, start and end, all-day, location, description and attendees
 - Repeating appointments - daily, weekly on the days you tick, monthly on a date or on the first to fourth or last weekday, or yearly, every N of those, ending never, after a count, or on a date - with per-date exceptions; editing or deleting one date offers just that date, this and following (except for a series kept on another time zone's clock), or the whole series
@@ -23,7 +23,7 @@ How importing, repeats, reminders, backups, privacy and the command line work is
 - Import and export in the formats people actually hand you: iCalendar (.ics, RFC 5545) both ways, CSV in Outlook's column format both ways, saved email invites (.eml) in, and a themed web page out in Month, Week, Day or Agenda layout with a print stylesheet
 - Optional encryption: the lock button puts a password on a Killendar and it is encrypted at rest with SQLCipher (AES-256, per-page HMAC-SHA512); opt-in, so no password means a plain readable SQLite file
 - As many Killendars as you like - work, on-call, family - each its own `.kcal` file with its own password or none; keep them in the default profile folder, another folder you choose, or beside the portable executable; show others beside the open one, each in its own color and read only
-- Fourteen themes - Dark, Light, Black, 98SE, Trash Polka, Blood, Greed, Cyanotic, Ectoplasm, Decay, Mourning, Sepulchre, Delirium and Malaise - five of them (Dark, Light, Black, 98SE and Trash Polka) take eight accent hues each, so 49 looks in all; twenty-eight languages switchable without a restart, with Arabic, Hebrew, Persian and Urdu laid out right to left (contribute via `TRANSLATING.md`)
+- Fourteen themes - Dark, Light, Black, 98SE, Trash Polka, Blood, Greed, Cyanotic, Ectoplasm, Decay, Mourning, Sepulchre, Delirium and Malaise - five of them (Dark, Light, Black, 98SE and Trash Polka) take eight accent hues each, so 49 looks in all; 28 languages switchable without a restart, with Arabic, Hebrew, Persian and Urdu laid out right to left (contribute via `TRANSLATING.md`)
 - Keyboard driven with single-key shortcuts; full keyboard shortcut overlay on F1 with list and visual keyboard views
 - Runs portable, or self-installs per-user (no UAC) or machine-wide (`/silent` for scripted deployment); uninstalls cleanly and never deletes your appointments
 - Verified code signing shown in the About card, checked with WinVerifyTrust rather than just read off the file
