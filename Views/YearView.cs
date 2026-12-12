@@ -7,6 +7,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Media;
 using Killendar.Models;
 using Killendar.Services;
 
@@ -21,6 +22,8 @@ namespace Killendar.Views
     {
         /// <summary>The darkest shade; a day with this many appointments or more gets it.</summary>
         internal const int MaxLevel = 4;
+
+        private static readonly Thickness MonthMargin = new(8, 6, 8, 10);
 
         private EventStore? _store;
         private DateTime _anchor = DateTime.Today;
@@ -55,6 +58,7 @@ namespace Killendar.Views
                 {
                     months.Columns = _columns;
                     months.Rows = RowsFor(_columns);
+                    months.InvalidateVisual();   // the rules between the rows move with them
                 }
             };
             SetResourceReference(AutomationProperties.NameProperty, "Str_View_Year");
@@ -132,7 +136,7 @@ namespace Killendar.Views
         /// <summary>The twelve months of <paramref name="year"/>.</summary>
         private UniformGrid Months(int year)
         {
-            var months = new UniformGrid { Columns = _columns, Rows = RowsFor(_columns), Margin = new Thickness(12, 8, 12, 12) };
+            var months = new MonthGrid { Columns = _columns, Rows = RowsFor(_columns), Margin = new Thickness(12, 8, 12, 12) };
             // One tab stop for the whole year; the arrows move between days inside it.
             KeyboardNavigation.SetTabNavigation(months, KeyboardNavigationMode.Once);
             KeyboardNavigation.SetDirectionalNavigation(months, KeyboardNavigationMode.Contained);
@@ -146,7 +150,7 @@ namespace Killendar.Views
 
         private FrameworkElement Month(DateTime first, Dictionary<DateTime, int> levels)
         {
-            var panel = new StackPanel { Margin = new Thickness(8, 6, 8, 10) };
+            var panel = new StackPanel { Margin = MonthMargin };
             var title = new TextBlock
             {
                 Text = first.ToString("MMMM", CultureInfo.CurrentCulture),
@@ -223,6 +227,44 @@ namespace Killendar.Views
         {
             if (DayOpened != null) DayOpened(day);
             else DaySelected?.Invoke(day);
+        }
+
+        /// <summary>Where the rule under a row of months goes: halfway between the foot of its last week
+        /// and the month names of the next row.</summary>
+        /// <param name="row">The row above the rule, from 0.</param>
+        /// <param name="rowHeight">A row's height.</param>
+        /// <param name="monthHeight">A month's own height, its margins included.</param>
+        internal static double RuleTop(int row, double rowHeight, double monthHeight)
+        {
+            double foot = row * rowHeight + monthHeight - MonthMargin.Bottom;
+            double next = (row + 1) * rowHeight + MonthMargin.Top;
+            return Math.Round((foot + next - 1) / 2);
+        }
+
+        /// <summary>The twelve months, with a faint rule between the rows that fades out at both ends.</summary>
+        private sealed class MonthGrid : UniformGrid
+        {
+            private static readonly DependencyProperty RuleBrushProperty = DependencyProperty.Register(
+                "RuleBrush", typeof(Brush), typeof(MonthGrid),
+                new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
+
+            public MonthGrid() => SetResourceReference(RuleBrushProperty, "PaneBorderBrush");
+
+            protected override void OnRender(DrawingContext dc)
+            {
+                base.OnRender(dc);
+                if (Rows < 2 || InternalChildren.Count == 0 || GetValue(RuleBrushProperty) is not Brush brush) return;
+                double month = InternalChildren[0].DesiredSize.Height;
+                for (int row = 0; row < Rows - 1; row++)
+                {
+                    double top = RuleTop(row, RenderSize.Height / Rows, month);
+                    dc.PushGuidelineSet(new GuidelineSet(null, [top, top + 1]));
+                    dc.PushOpacityMask(KillerFamily.Controls.CardBuilder.DividerFade);
+                    dc.DrawRectangle(brush, null, new Rect(0, top, RenderSize.Width, 1));
+                    dc.Pop();
+                    dc.Pop();
+                }
+            }
         }
 
         /// <summary>A day in the year grid. Its own type lets the shell leave the arrow keys to

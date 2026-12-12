@@ -84,5 +84,13 @@ namespace Killendar.Tests
         [InlineData(3, 4)]
         public void TheGridAlwaysHasRoomForTwelveMonths(int columns, int rows)
             => Assert.Equal(rows, YearView.RowsFor(columns));
+
+        // A month 100 tall has its last week's foot at 90, and the next row's names start 6 into that row.
+        [Theory]
+        [InlineData(0, 100, 98)]    // a tight window: the rule sits in the 16px between 90 and 106
+        [InlineData(0, 160, 128)]   // a tall one: between 90 and 166
+        [InlineData(1, 160, 288)]
+        public void ARuleSitsHalfwayBetweenTwoRowsOfMonths(int row, double rowHeight, double top)
+            => Assert.InRange(YearView.RuleTop(row, rowHeight, 100), top - 1, top);
     }
 }
