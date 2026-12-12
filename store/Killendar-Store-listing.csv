@@ -4,7 +4,7 @@ Description,Text,"A calendar with optional encryption, no account and no synchro
 
 Install or run portable. Free, open source, GPLv3. No account, no subscription, no sync service. No telemetry is sent and no ads... ever.
 
-Month, week, day, agenda
+Month, week, day, agenda, year
 Overlapping appointments lay out side by side in lanes, so a double-booked hour shows both. All-day entries get their own strip above the hour grid. Month view zooms from one to six weeks and keeps multi-day runs connected.
 
 Optional encryption
@@ -27,7 +27,7 @@ Every theme switchable while it runs. Dark, Light, Black, 98SE and Trash Polka e
 
 ইনস্টল করুন বা পোর্টেবল চালান। ফ্রি, ওপেন সোর্স, GPLv3। অ্যাকাউন্ট নেই, সাবস্ক্রিপশন নেই, সিঙ্ক সার্ভিস নেই। কোনো টেলিমেট্রি পাঠানো হয় না, বিজ্ঞাপনও নেই... কখনও না।
 
-মাস, সপ্তাহ, দিন, সূচি
+মাস, সপ্তাহ, দিন, সূচি, বছর
 ওভারল্যাপ অ্যাপয়েন্টমেন্ট লেনে পাশাপাশি বসে, তাই ডাবল-বুক করা ঘন্টায় দুটোই দেখা যায়। সারাদিনের অ্যাপয়েন্টমেন্ট ঘন্টার গ্রিডের উপরে নিজস্ব স্ট্রিপ পায়।
 
 ঐচ্ছিক এনক্রিপশন
@@ -50,7 +50,7 @@ iCalendar আসা-যাওয়া
 
 Nainstalujte, nebo používejte přenosně. Zdarma, open source, GPLv3. Bez účtu, bez předplatného, bez synchronizační služby. Žádná telemetrie, žádné reklamy... nikdy.
 
-Měsíc, týden, den, agenda
+Měsíc, týden, den, agenda, rok
 Překrývající se schůzky leží vedle sebe v pruzích, dvojitě obsazená hodina ukáže obě. Celodenní záznamy mají vlastní pruh nad hodinovou mřížkou.
 
 Volitelné šifrování
@@ -73,7 +73,7 @@ Každý motiv lze přepnout za běhu. Dark, Light, Black, 98SE a Trash Polka maj
 
 Installieren oder portabel nutzen. Kostenlos, Open Source, GPLv3. Kein Konto, kein Abo, kein Sync-Dienst. Keine Telemetrie und keine Werbung... niemals.
 
-Monat, Woche, Tag, Agenda
+Monat, Woche, Tag, Agenda, Jahr
 Überlappende Termine liegen in Spuren nebeneinander, eine doppelt belegte Stunde zeigt beide. Ganztägige Einträge bekommen ihren eigenen Streifen über dem Stundenraster.
 
 Optionale Verschlüsselung
@@ -96,7 +96,7 @@ Jedes Design zur Laufzeit wechselbar. Dark, Light, Black, 98SE und Trash Polka t
 
 Instálalo o úsalo portátil. Gratis, código abierto, GPLv3. Sin cuenta, sin suscripción, sin servicio de sincronización. No se envía telemetría y no hay anuncios... nunca.
 
-Mes, semana, día, agenda
+Mes, semana, día, agenda, año
 Las citas solapadas se colocan lado a lado en carriles, así una hora con dos reuniones muestra ambas. Las citas de día completo tienen su propia franja sobre la cuadrícula horaria.
 
 Cifrado opcional
@@ -119,7 +119,7 @@ Cada tema se cambia en marcha. Dark, Light, Black, 98SE y Trash Polka admiten oc
 
 Installez-le ou utilisez-le portable. Gratuit, open source, GPLv3. Sans compte, sans abonnement, sans service de synchronisation. Aucune télémétrie envoyée et aucune pub... jamais.
 
-Mois, semaine, jour, agenda
+Mois, semaine, jour, agenda, année
 Les rendez-vous qui se chevauchent s'affichent côte à côte en couloirs : une heure double affiche les deux. Les entrées sur toute la journée ont leur propre bande au-dessus de la grille horaire.
 
 Chiffrement optionnel
@@ -142,7 +142,7 @@ Chaque thème se change en cours d'exécution. Dark, Light, Black, 98SE et Trash
 
 Telepítse vagy futtassa a hordozható eszközt. Ingyenes, nyílt forráskódú, GPLv3. Nincs fiók, nincs előfizetés, nincs szinkronizálási szolgáltatás. Nem küldenek telemetriát és nincsenek hirdetések... soha.
 
-Hónap, hét, nap, napirend
+Hónap, hét, nap, napirend, év
 Az egymást átfedő időpontok sávokban egymás mellett helyezkednek el, így a dupla lefoglalt óra mindkettőt mutatja. Az egész napos bejegyzések saját sávot kapnak az órarács felett. A havi nézet egy hétről hat hétre nagyít, és többnapos futásokat is összeköt.
 
 Opcionális titkosítás
@@ -165,7 +165,7 @@ Minden téma váltható futás közben. A Sötét, Világos, Fekete, a 98SE és 
 
 Installalo o usalo portatile. Gratuito, open source, GPLv3. Nessun account, nessun abbonamento, nessun servizio di sincronizzazione. Nessuna telemetria inviata e nessuna pubblicità... mai.
 
-Mese, settimana, giorno, agenda
+Mese, settimana, giorno, agenda, anno
 Gli appuntamenti sovrapposti si dispongono fianco a fianco in corsie, così un'ora con doppia prenotazione li mostra entrambi. Le voci di un giorno intero hanno la loro striscia sopra la griglia oraria. La vista mese va da una a sei settimane e tiene collegati gli intervalli di più giorni.
 
 Cifratura opzionale
@@ -188,7 +188,7 @@ Ogni tema si cambia mentre l'app è in esecuzione. Scuro, Chiaro, Nero, 98SE e T
 
 インストールしてもポータブルでも。無料、オープンソース、GPLv3。アカウントなし、サブスクなし、同期サービスなし。テレメトリは送信せず、広告も... 永遠になし。
 
-月・週・日・予定一覧
+月・週・日・予定一覧・年
 重なる予定はレーンで横に並び、ダブルブッキングの時間も両方見えます。終日の予定は時間グリッドの上に専用の帯を持ちます。
 
 任意の暗号化
@@ -211,7 +211,7 @@ iCalendar の出入り
 
 Орнатыңыз немесе портативті түрде іске қосыңыз. Тегін, ашық бастапқы код, GPLv3. Тіркелгісіз, жазылымсыз, синхрондау қызметінсіз. Ешқандай телеметрия жіберілмейді және жарнама жоқ... ешқашан.
 
-Ай, апта, күн, күн тәртібі
+Ай, апта, күн, күн тәртібі, жыл
 Қабаттасқан кездесулер жолақтарға бөлініп қатар орналасады, сондықтан екі рет жазылған сағат екеуін де көрсетеді. Күні бойы жазбалары сағаттық тордың үстінде өз жолағын алады. Ай көрінісі бір аптадан алты аптаға дейін масштабталады және бірнеше күнге созылған кездесулерді бөлмейді.
 
 Қалауыңызша шифрлау
@@ -234,7 +234,7 @@ iCalendar кіріс пен шығыс
 
 Installer eller kjør bærbart. Gratis, åpen kildekode, GPLv3. Ingen konto, intet abonnement, ingen synkroniseringstjeneste. Ingen telemetri sendes og ingen reklame... aldri.
 
-Måned, uke, dag, agenda
+Måned, uke, dag, agenda, år
 Overlappende avtaler legges side om side i felt, så en dobbeltbooket time viser begge. Heldagsoppføringer får sin egen stripe over timerutenettet. Månedsvisningen zoomer fra én til seks uker og holder flerdagers perioder sammenhengende.
 
 Valgfri kryptering
@@ -257,7 +257,7 @@ Hvert tema kan byttes mens appen kjører. Mørk, Lys, Svart, 98SE og Trash Polka
 
 Zainstaluj lub uruchom przenośnie. Za darmo, open source, GPLv3. Bez konta, bez subskrypcji, bez usługi synchronizacji. Żadna telemetria nie jest wysyłana i żadnych reklam... nigdy.
 
-Miesiąc, tydzień, dzień, agenda
+Miesiąc, tydzień, dzień, agenda, rok
 Nakładające się spotkania układają się obok siebie w pasach, więc podwójnie zajęta godzina pokazuje oba. Wpisy całodniowe mają własny pasek nad siatką godzin.
 
 Opcjonalne szyfrowanie
@@ -280,7 +280,7 @@ Każdy motyw przełączysz w trakcie działania. Dark, Light, Black, 98SE i Tras
 
 Instale ou execute em modo portátil. Gratuito, código aberto, GPLv3. Sem conta, sem assinatura, sem serviço de sincronização. Nenhuma telemetria é enviada e nunca há anúncios.
 
-Mês, semana, dia, pauta
+Mês, semana, dia, pauta, ano
 Compromissos sobrepostos ficam lado a lado em faixas, então uma hora com reserva dupla mostra os dois. Eventos de dia inteiro têm uma faixa própria acima da grade de horas. A visão de mês dá zoom de uma a seis semanas e mantém unidos os eventos de vários dias.
 
 Criptografia opcional
@@ -303,7 +303,7 @@ Todos os temas podem ser trocados com o aplicativo em uso. Escuro, Claro, Preto,
 
 Установите или запустите портативно. Бесплатно, открытый исходный код, GPLv3. Без учётной записи, без подписки, без службы синхронизации. Никакой телеметрии и никакой рекламы... никогда.
 
-Месяц, неделя, день, расписание
+Месяц, неделя, день, расписание, год
 Пересекающиеся встречи раскладываются рядом по дорожкам, поэтому час с двойной записью показывает обе. Записи на весь день получают собственную полосу над часовой сеткой. Вид месяца масштабируется от одной до шести недель и не разрывает многодневные встречи.
 
 Шифрование по желанию
@@ -326,7 +326,7 @@ iCalendar на входе и на выходе
 
 Kurun ya da taşınabilir çalıştırın. Ücretsiz, açık kaynak, GPLv3. Hesap yok, abonelik yok, senkronizasyon servisi yok. Telemetri gönderilmez ve reklam yok... asla.
 
-Ay, hafta, gün, ajanda
+Ay, hafta, gün, ajanda, yıl
 Çakışan randevular şeritler halinde yan yana durur; çift dolu bir saat ikisini de gösterir. Tüm gün kayıtları saat ızgarasının üstünde kendi şeridini alır.
 
 İsteğe bağlı şifreleme
@@ -349,7 +349,7 @@ Her tema çalışırken değiştirilebilir; Dark, Light, Black, 98SE ve Trash Po
 
 Установіть або запустіть портативно. Безкоштовно, відкритий вихідний код, GPLv3. Без облікового запису, без підписки, без служби синхронізації. Жодної телеметрії і жодної реклами... ніколи.
 
-Місяць, тиждень, день, розклад
+Місяць, тиждень, день, розклад, рік
 Зустрічі, що перетинаються, розкладаються поруч по доріжках, тому година з подвійним записом показує обидві. Записи на весь день отримують власну смугу над годинною сіткою. Подання місяця масштабується від одного до шести тижнів і не розриває багатоденні зустрічі.
 
 Шифрування за бажанням
@@ -372,7 +372,7 @@ iCalendar на вході й на виході
 
 Cài đặt hoặc chạy bản di động. Miễn phí, mã nguồn mở, GPLv3. Không cần tài khoản, không thuê bao, không dịch vụ đồng bộ. Không gửi dữ liệu đo từ xa và không có quảng cáo... mãi mãi.
 
-Tháng, tuần, ngày, lịch biểu
+Tháng, tuần, ngày, lịch biểu, năm
 Các cuộc hẹn trùng giờ được xếp cạnh nhau theo từng cột, nên cả hai cuộc hẹn trong cùng một giờ đều hiện rõ. Các mục cả ngày có một dải riêng phía trên lưới giờ. Chế độ xem tháng có thể thu phóng từ một đến sáu tuần và giữ các sự kiện kéo dài nhiều ngày liền mạch.
 
 Mã hóa tùy chọn
@@ -395,7 +395,7 @@ Có thể chuyển đổi mọi giao diện ngay khi ứng dụng đang chạy. 
 
 安装或便携运行。免费、开源、GPLv3。无账户、无订阅、无同步服务。不发送遥测，没有广告... 永远。
 
-月、周、日、日程
+月、周、日、日程、年
 重叠的约会分轨并排，双重预约的一小时两个都看得到。全天条目在小时网格上方有自己的一栏。
 
 可选加密
@@ -418,7 +418,7 @@ iCalendar 进出自如
 
 安裝或隨身執行。免費、開源、GPLv3。無帳戶、無訂閱、無同步服務。不傳送遙測，沒有廣告... 永遠。
 
-月、週、日、行程
+月、週、日、行程、年
 重疊的約會分軌並排，雙重預約的一小時兩個都看得到。全天項目在小時格線上方有自己的一欄。
 
 可選加密
@@ -441,7 +441,7 @@ iCalendar 進出自如
 
 Namesti ali zaženi v prenosnem načinu. Brezplačno, odprtokodno, GPLv3. Brez računa, naročnine in storitve za sinhronizacijo. Brez pošiljanja telemetrije in brez oglasov. Za vedno.
 
-Mesec, teden, dan, dnevni red
+Mesec, teden, dan, dnevni red, leto
 Prekrivajoči se dogodki so razporejeni drug ob drugem, zato sta ob dvojni rezervaciji ure vidna oba. Celodnevni dogodki imajo svoj trak nad časovno mrežo. Mesečni pogled prikazuje od enega do šestih tednov in povezuje večdnevne dogodke.
 
 Izbirno šifriranje
@@ -464,7 +464,7 @@ Vse teme lahko zamenjaš med delovanjem. Temna, Svetla, Črna, 98SE in Trash Pol
 
 Installera eller kör portabelt. Gratis, öppen källkod, GPLv3. Inget konto, ingen prenumeration, ingen synkroniseringstjänst. Ingen telemetri skickas och inga annonser... någonsin.
 
-Månad, vecka, dag, agenda
+Månad, vecka, dag, agenda, år
 Överlappande händelser läggs sida vid sida i spår, så en dubbelbokad timme visar båda. Heldagsposter får en egen remsa ovanför timrutnätet. Månadsvyn zoomar från en till sex veckor och håller flerdagarsserier sammanhängande.
 
 Valfri kryptering
@@ -487,7 +487,7 @@ Varje tema kan bytas medan programmet körs. Mörkt, Ljust, Svart, 98SE och Tras
 
 설치해서 사용하거나 포터블로 실행하세요. 무료, 오픈 소스, GPLv3. 계정 없음, 구독 없음, 동기화 서비스 없음. 텔레메트리는 전송되지 않으며 광고도... 영원히 없습니다.
 
-월, 주, 일, 일정 목록
+월, 주, 일, 일정 목록, 연
 겹치는 일정은 레인에 나란히 배치되므로 중복 예약된 시간에도 두 일정이 모두 보입니다. 종일 일정은 시간 격자 위에 별도의 띠로 표시됩니다. 월 보기는 1주에서 6주까지 확대할 수 있으며 여러 날에 걸친 일정을 이어서 보여 줍니다.
 
 선택적 암호화
@@ -510,7 +510,7 @@ iCalendar 가져오기와 내보내기
 
 ثبّته أو شغّله كنسخة محمولة. مجاني ومفتوح المصدر بترخيص GPLv3. بلا حساب، بلا اشتراك، بلا خدمة مزامنة. لا تُرسل أي بيانات قياس ولا توجد إعلانات... أبدًا.
 
-شهر، أسبوع، يوم، جدول أعمال
+شهر، أسبوع، يوم، جدول أعمال، سنة
 تُعرض المواعيد المتداخلة جنبًا إلى جنب في مسارات، فتظهر الساعة المحجوزة مرتين بكلا موعديها. للمدخلات التي تستغرق اليوم كله شريطها الخاص فوق شبكة الساعات. يتدرج عرض الشهر من أسبوع واحد إلى ستة أسابيع ويُبقي المواعيد الممتدة لعدة أيام متصلة.
 
 تشفير اختياري
@@ -533,7 +533,7 @@ iCalendar استيرادًا وتصديرًا
 
 מתקינים או מריצים בגרסה ניידת. חינמי, קוד פתוח, GPLv3. בלי חשבון, בלי מנוי, בלי שירות סנכרון. לא נשלחת טלמטריה ואין פרסומות... לעולם.
 
-חודש, שבוע, יום, סדר יום
+חודש, שבוע, יום, סדר יום, שנה
 פגישות חופפות מסודרות זו לצד זו במסלולים, כך ששעה שנקבעה בה כפל פגישות מציגה את שתיהן. רשומות של יום שלם מקבלות פס משלהן מעל רשת השעות. תצוגת החודש מתקרבת משבוע אחד עד שישה שבועות ומשאירה רצפים של כמה ימים מחוברים.
 
 הצפנה אופציונלית
@@ -556,7 +556,7 @@ iCalendar פנימה והחוצה
 
 نصب کنید یا به‌صورت قابل‌حمل اجرا کنید. رایگان، متن‌باز، GPLv3. بدون حساب کاربری، بدون اشتراک، بدون سرویس همگام‌سازی. هیچ داده‌ی تله‌متری ارسال نمی‌شود و هیچ تبلیغی در کار نیست... هرگز.
 
-ماه، هفته، روز، برنامه
+ماه، هفته، روز، برنامه، سال
 قرارهای هم‌پوشان در ستون‌هایی کنار هم چیده می‌شوند، پس ساعتی که دو بار رزرو شده هر دو قرار را نشان می‌دهد. رویدادهای تمام‌روز نوار جداگانه‌ای بالای جدول ساعت‌ها دارند. نمای ماه از یک تا شش هفته بزرگ‌نمایی می‌شود و رویدادهای چندروزه را پیوسته نگه می‌دارد.
 
 رمزگذاری اختیاری
@@ -579,7 +579,7 @@ iCalendar، ورودی و خروجی
 
 انسٹال کریں یا پورٹیبل چلائیں۔ مفت، اوپن سورس، GPLv3۔ کوئی اکاؤنٹ نہیں، کوئی سبسکرپشن نہیں، ہم وقت سازی کی کوئی سروس نہیں۔ کوئی ٹیلیمیٹری نہیں بھیجی جاتی اور کوئی اشتہار نہیں... کبھی نہیں۔
 
-مہینہ، ہفتہ، دن، ایجنڈا
+مہینہ، ہفتہ، دن، ایجنڈا، سال
 ایک دوسرے پر چڑھنے والی ملاقاتیں قطاروں میں ساتھ ساتھ دکھائی جاتی ہیں، اس لیے دوہری بکنگ والا گھنٹہ دونوں کو دکھاتا ہے۔ پورے دن کی اندراجات کو گھنٹوں کے گرڈ کے اوپر اپنی الگ پٹی ملتی ہے۔ مہینے کا منظر ایک سے چھ ہفتوں تک زوم ہوتا ہے اور کئی دنوں پر پھیلے سلسلوں کو جڑا رکھتا ہے۔
 
 اختیاری خفیہ کاری
@@ -602,7 +602,7 @@ About کارڈ ناشر، سرٹیفکیٹ کا تھمب پرنٹ اور چلت�
 
 इंस्टॉल करें या पोर्टेबल चलाएँ। मुफ़्त, ओपन सोर्स, GPLv3। कोई अकाउंट नहीं, कोई सदस्यता नहीं, कोई सिंक सेवा नहीं। कोई टेलीमेट्री नहीं भेजी जाती और कोई विज्ञापन नहीं... कभी नहीं।
 
-माह, सप्ताह, दिन, एजेंडा
+माह, सप्ताह, दिन, एजेंडा, वर्ष
 आपस में टकराने वाले अपॉइंटमेंट लेन में अगल-बगल दिखते हैं, इसलिए दोहरी बुकिंग वाला घंटा दोनों दिखाता है। पूरे दिन की प्रविष्टियों को घंटे वाले ग्रिड के ऊपर अपनी अलग पट्टी मिलती है। माह दृश्य एक से छह सप्ताह तक ज़ूम होता है और कई दिनों तक चलने वाले अपॉइंटमेंट को जुड़ा हुआ रखता है।
 
 वैकल्पिक एन्क्रिप्शन
@@ -625,7 +625,7 @@ RFC 5545 के अनुसार लिखा गया आयात और �
 
 Pasang atau jalankan secara portabel. Gratis, sumber terbuka, GPLv3. Tanpa akun, tanpa langganan, tanpa layanan sinkronisasi. Tidak ada telemetri yang dikirim dan tidak ada iklan... selamanya.
 
-Bulan, minggu, hari, agenda
+Bulan, minggu, hari, agenda, tahun
 Janji temu yang tumpang tindih ditata berdampingan dalam lajur, sehingga satu jam yang dipesan ganda menampilkan keduanya. Entri sepanjang hari mendapat strip tersendiri di atas kisi jam. Tampilan bulan dapat diperbesar dari satu hingga enam minggu dan menjaga rentang multi-hari tetap tersambung.
 
 Enkripsi opsional
@@ -645,8 +645,8 @@ Kartu Tentang menampilkan penerbit, thumbprint sertifikat, dan SHA-256 dari exe 
 
 Empat belas tema, 28 bahasa
 Setiap tema dapat diganti saat aplikasi berjalan. Dark, Light, Black, 98SE, dan Trash Polka masing-masing memiliki delapan rona aksen, sehingga totalnya ada 49 tampilan. Pintasan satu tombol yang tidak aktif saat Anda mengetik di sebuah kolom. Menu tema dapat menyalakan atau mematikan Film Grain."
-WhatsNew,Text,"Killendar 1.4.1 closes security gaps in the command pipes and the updater, and saves dates the same way in every Windows region. It asks before unsaved appointment input is lost, fixes import, export, drag and keyboard problems, and makes install, update and uninstall recover cleanly when something fails. The install and uninstall messages now follow the chosen language.","Killendar 1.4.1 কমান্ড পাইপ ও আপডেটারের নিরাপত্তা ত্রুটি দূর করে এবং প্রতিটি Windows অঞ্চলে তারিখ একইভাবে সংরক্ষণ করে। অ্যাপয়েন্টমেন্টের অসংরক্ষিত লেখা হারানোর আগে এটি জিজ্ঞেস করে, ইমপোর্ট, এক্সপোর্ট, ড্র্যাগ ও কীবোর্ডের সমস্যা ঠিক করে, এবং কিছু ব্যর্থ হলে ইনস্টল, আপডেট ও আনইনস্টল পরিষ্কারভাবে স্বাভাবিক অবস্থায় ফিরে আসে। ইনস্টল ও আনইনস্টলের বার্তা এখন নির্বাচিত ভাষা অনুসরণ করে।","Killendar 1.4.1 uzavírá bezpečnostní mezery v příkazových rourách a aktualizátoru a ukládá data stejně v každém regionu Windows. Zeptá se, než byste přišli o neuložený vstup schůzky, opravuje potíže s importem, exportem, přetahováním a klávesnicí a instalace, aktualizace i odinstalace se po chybě čistě zotaví. Zprávy instalace a odinstalace nyní respektují zvolený jazyk.","Killendar 1.4.1 schließt Sicherheitslücken in den Befehls-Pipes und im Updater und speichert Datumsangaben in jeder Windows-Region gleich. Es fragt nach, bevor nicht gespeicherte Termineingaben verloren gehen, behebt Probleme bei Import, Export, Ziehen und Tastatur, und Installation, Update und Deinstallation erholen sich sauber, wenn etwas fehlschlägt. Die Meldungen bei Installation und Deinstallation folgen jetzt der gewählten Sprache.","Killendar 1.4.1 cierra brechas de seguridad en las canalizaciones de comandos y en el actualizador, y guarda las fechas igual en todas las regiones de Windows. Pregunta antes de perder lo que escribes en una cita sin guardar, corrige problemas de importación, exportación, arrastre y teclado, y la instalación, la actualización y la desinstalación se recuperan sin problemas cuando algo falla. Los mensajes de instalación y desinstalación ahora siguen el idioma elegido.","Killendar 1.4.1 comble des failles de sécurité dans les canaux de commande et le programme de mise à jour, et enregistre les dates de la même façon dans toutes les régions de Windows. Il demande confirmation avant que la saisie d'un rendez-vous non enregistrée ne soit perdue, corrige des problèmes d'import, d'export, de glisser-déposer et de clavier, et l'installation, la mise à jour et la désinstallation se rétablissent proprement en cas d'échec. Les messages d'installation et de désinstallation suivent désormais la langue choisie.","A Killendar 1.4.1 lezárja a biztonsági réseket a parancscsövekben és a frissítőben, és minden Windows-régióban ugyanúgy menti a dátumokat. Rákérdez, mielőtt egy mentetlen találkozóbevitel elveszne, javítja az importálás, exportálás, húzás és billentyűzet hibáit, a telepítés, a frissítés és az eltávolítás pedig tisztán helyreáll, ha valami elromlik. A telepítési és eltávolítási üzenetek mostantól a kiválasztott nyelvet követik.","Killendar 1.4.1 chiude falle di sicurezza nelle pipe dei comandi e nell'aggiornatore, e salva le date allo stesso modo in ogni area geografica di Windows. Chiede conferma prima di perdere quanto digitato in un appuntamento non salvato, corregge problemi di importazione, esportazione, trascinamento e tastiera, e installazione, aggiornamento e disinstallazione si riprendono senza problemi quando qualcosa fallisce. I messaggi di installazione e disinstallazione ora seguono la lingua scelta.",Killendar 1.4.1 では、コマンドパイプとアップデーターのセキュリティ上の問題を修正し、日付をすべての Windows 地域設定で同じ形式で保存します。未保存の予定の入力が失われる前に確認を表示し、インポート、エクスポート、ドラッグ、キーボードの不具合を修正しました。インストール、更新、アンインストールは、失敗しても正常な状態に戻ります。インストールとアンインストールのメッセージは、選んだ言語で表示されます。,"Killendar 1.4.1 пәрмен арналары мен жаңартқыштағы қауіпсіздік олқылықтарын жабады және күндерді әр Windows аймағында бірдей сақтайды. Сақталмаған кездесу мәліметі жоғалмас бұрын сұрайды, импорт, экспорт, сүйреу және пернетақта ақауларын түзетеді, ал орнату, жаңарту және жою бірдеңе сәтсіз болса таза қалпына келеді. Орнату және жою хабарлары енді таңдалған тілде көрсетіледі.","Killendar 1.4.1 tetter sikkerhetshull i kommandorørene og oppdateringsprogrammet, og lagrer datoer på samme måte i alle Windows-regioner. Den spør før ulagret avtaleinnskriving går tapt, fikser problemer med import, eksport, dra-og-slipp og tastatur, og installasjon, oppdatering og avinstallering kommer seg rent tilbake når noe feiler. Meldingene ved installasjon og avinstallering følger nå det valgte språket.","Killendar 1.4.1 zamyka luki bezpieczeństwa w potokach poleceń i aktualizatorze oraz zapisuje daty tak samo w każdym regionie Windows. Pyta, zanim niezapisane dane spotkania zostaną utracone, naprawia problemy z importem, eksportem, przeciąganiem i klawiaturą, a instalacja, aktualizacja i odinstalowanie czysto wracają do normy, gdy coś się nie powiedzie. Komunikaty instalacji i odinstalowania stosują się teraz do wybranego języka.","O Killendar 1.4.1 fecha brechas de segurança nos pipes de comando e no atualizador e salva as datas do mesmo jeito em todas as regiões do Windows. Ele pergunta antes de perder o que foi digitado em um compromisso não salvo, corrige problemas de importação, exportação, arrastar e teclado, e a instalação, a atualização e a desinstalação se recuperam sem problemas quando algo falha. As mensagens de instalação e desinstalação agora seguem o idioma escolhido.","Killendar 1.4.1 закрывает бреши в безопасности командных каналов и обновления и одинаково сохраняет даты в любом регионе Windows. Он спрашивает, прежде чем потерять несохранённый ввод встречи, исправляет проблемы с импортом, экспортом, перетаскиванием и клавиатурой, а установка, обновление и удаление чисто восстанавливаются при сбое. Сообщения установки и удаления теперь используют выбранный язык.","Killendar 1.4.1, komut kanallarındaki ve güncelleyicideki güvenlik açıklarını kapatır ve tarihleri her Windows bölgesinde aynı biçimde kaydeder. Kaydedilmemiş randevu girdisi kaybolmadan önce sorar, içe aktarma, dışa aktarma, sürükleme ve klavye sorunlarını giderir; kurulum, güncelleme ve kaldırma bir şey başarısız olduğunda temiz biçimde toparlanır. Kurulum ve kaldırma iletileri artık seçilen dili izler.","Killendar 1.4.1 закриває прогалини в безпеці командних каналів і засобу оновлення та однаково зберігає дати в будь-якому регіоні Windows. Він питає, перш ніж втратити незбережене введення зустрічі, виправляє проблеми з імпортом, експортом, перетягуванням і клавіатурою, а встановлення, оновлення й видалення чисто відновлюються після збою. Повідомлення встановлення та видалення тепер відповідають вибраній мові.","Killendar 1.4.1 vá các lỗ hổng bảo mật trong đường ống lệnh và trình cập nhật, đồng thời lưu ngày theo cùng một cách ở mọi khu vực của Windows. Ứng dụng hỏi trước khi mất nội dung cuộc hẹn chưa lưu, sửa lỗi nhập, xuất, kéo thả và bàn phím, còn cài đặt, cập nhật và gỡ cài đặt sẽ phục hồi gọn gàng khi có sự cố. Thông báo khi cài đặt và gỡ cài đặt nay theo ngôn ngữ đã chọn.",Killendar 1.4.1 修复了命令管道和更新程序中的安全漏洞，并让日期在每个 Windows 区域设置下都以相同方式保存。未保存的约会输入即将丢失时会先询问，修复了导入、导出、拖动和键盘方面的问题，安装、更新和卸载失败后也能干净地恢复。安装和卸载消息现在会跟随所选语言。,Killendar 1.4.1 修補了命令管道與更新程式中的安全漏洞，並讓日期在每個 Windows 地區設定下都以相同方式儲存。未儲存的約會輸入即將遺失時會先詢問，修正了匯入、匯出、拖曳和鍵盤方面的問題，安裝、更新和解除安裝失敗後也能乾淨地復原。安裝與解除安裝訊息現在會依照所選語言顯示。,"Killendar 1.4.1 zapre varnostne vrzeli v ukaznih cevovodih in posodobitvenem programu ter datume shranjuje enako v vsaki regiji sistema Windows. Vpraša, preden bi se izgubil neshranjen vnos dogodka, odpravlja težave z uvozom, izvozom, vlečenjem in tipkovnico, namestitev, posodobitev in odstranitev pa se ob napaki čisto obnovijo. Sporočila med namestitvijo in odstranitvijo zdaj sledijo izbranemu jeziku.","Killendar 1.4.1 täpper till säkerhetsluckor i kommandorören och uppdateraren och sparar datum på samma sätt i alla Windows-regioner. Det frågar innan osparad inmatning av händelser går förlorad, åtgärdar problem med import, export, dragning och tangentbord, och gör att installation, uppdatering och avinstallation återhämtar sig rent när något misslyckas. Meddelandena vid installation och avinstallation följer nu det valda språket.","Killendar 1.4.1은 명령 파이프와 업데이터의 보안 허점을 막고, 모든 Windows 지역에서 날짜를 같은 방식으로 저장합니다. 저장하지 않은 일정 입력이 사라지기 전에 확인하며, 가져오기, 내보내기, 끌기, 키보드 문제를 수정하고, 설치, 업데이트, 제거가 실패해도 깔끔하게 복구되도록 했습니다. 설치 및 제거 메시지는 이제 선택한 언어를 따릅니다.",يسدّ Killendar 1.4.1 ثغرات أمنية في قنوات الأوامر وفي أداة التحديث، ويحفظ التواريخ بالطريقة نفسها في كل مناطق Windows. ويسألك قبل أن يضيع ما كتبته في موعد لم يُحفظ بعد، ويصلح مشكلات الاستيراد والتصدير والسحب ولوحة المفاتيح، ويجعل التثبيت والتحديث وإلغاء التثبيت تتعافى بسلاسة عند حدوث خطأ. وصارت رسائل التثبيت وإلغاء التثبيت تتبع اللغة المختارة.,"Killendar 1.4.1 סוגרת פרצות אבטחה בצינורות הפקודות ובמעדכן, ושומרת תאריכים באותו אופן בכל אזור של Windows. היא שואלת לפני שקלט פגישה שלא נשמר הולך לאיבוד, מתקנת בעיות בייבוא, בייצוא, בגרירה ובמקלדת, והופכת את ההתקנה, העדכון וההסרה לכאלה שמתאוששים כראוי כשמשהו נכשל. הודעות ההתקנה וההסרה עוקבות עכשיו אחר השפה שנבחרה.",Killendar 1.4.1 شکاف‌های امنیتی در لوله‌های فرمان و به‌روزرسانی‌کننده را می‌بندد و تاریخ‌ها را در همه‌ی منطقه‌های Windows یکسان ذخیره می‌کند. پیش از از دست رفتن ورودی ذخیره‌نشده‌ی قرار می‌پرسد، مشکل‌های درون‌ریزی، برون‌بری، کشیدن و صفحه‌کلید را برطرف می‌کند و کاری می‌کند که نصب، به‌روزرسانی و حذف هنگام بروز خطا به‌درستی بازیابی شوند. پیام‌های نصب و حذف اکنون زبان انتخاب‌شده را دنبال می‌کنند.,Killendar 1.4.1 کمانڈ پائپس اور اپ ڈیٹر کی سلامتی کی خامیاں بند کرتا ہے اور تاریخیں Windows کے ہر علاقے میں ایک ہی طرح محفوظ کرتا ہے۔ ملاقات کے غیر محفوظ شدہ اندراج کے ضائع ہونے سے پہلے یہ پوچھتا ہے، درآمد، برآمد، ڈریگ اور کی بورڈ کے مسائل ٹھیک کرتا ہے، اور کچھ ناکام ہونے پر انسٹال، اپ ڈیٹ اور اَن انسٹال کو صاف طریقے سے بحال کرتا ہے۔ انسٹال اور اَن انسٹال کے پیغامات اب منتخب زبان کے مطابق ہوتے ہیں۔,"Killendar 1.4.1 कमांड पाइप और अपडेटर में सुरक्षा खामियाँ बंद करता है, और हर Windows क्षेत्र में तारीखें एक ही तरह से सहेजता है। बिना सहेजा अपॉइंटमेंट इनपुट खोने से पहले यह पूछता है, आयात, निर्यात, खींचने और कीबोर्ड की समस्याएँ ठीक करता है, और कुछ विफल होने पर इंस्टॉल, अपडेट और अनइंस्टॉल को सही ढंग से उबरने योग्य बनाता है। इंस्टॉल और अनइंस्टॉल के संदेश अब चुनी गई भाषा के अनुसार आते हैं।","Killendar 1.4.1 menutup celah keamanan pada pipe perintah dan pembaruan otomatis, serta menyimpan tanggal dengan cara yang sama di setiap wilayah Windows. Aplikasi bertanya sebelum masukan janji temu yang belum disimpan hilang, memperbaiki masalah impor, ekspor, seret, dan keyboard, serta membuat pemasangan, pembaruan, dan pencopotan pemasangan pulih dengan rapi saat terjadi kegagalan. Pesan pemasangan dan pencopotan pemasangan kini mengikuti bahasa yang dipilih."
-ProductFeatures1,Text,"Month, week, day and agenda, sharing one prev / next / today.","মাস, সপ্তাহ, দিন ও সূচি - একই আগের / পরের / আজ ভাগ করে নেয়।","Měsíc, týden, den a agenda se společným předchozí / další / dnes.","Monat, Woche, Tag und Agenda mit einem gemeinsamen Zurück / Weiter / Heute.","Mes, semana, día y agenda, compartiendo un solo anterior / siguiente / hoy.","Mois, semaine, jour et agenda, partageant un seul précédent / suivant / aujourd'hui.","Hónap, hét, nap és napirend, egy előző / következő / mai megosztása.","Mese, settimana, giorno e agenda, con un unico precedente / successivo / oggi.",月・週・日・予定一覧が、前へ / 次へ / 今日を共有します。,"Ай, апта, күн және күн тәртібі, ортақ артқа / алға / бүгін батырмаларымен.","Måned, uke, dag og agenda, med felles forrige / neste / i dag.","Miesiąc, tydzień, dzień i agenda ze wspólnym poprzedni / następny / dziś.","Mês, semana, dia e pauta, compartilhando o mesmo anterior / próximo / hoje.","Месяц, неделя, день и расписание с общими кнопками назад / вперёд / сегодня.","Ay, hafta, gün ve ajanda; tek bir önceki / sonraki / bugün paylaşır.","Місяць, тиждень, день і розклад зі спільними кнопками назад / вперед / сьогодні.","Tháng, tuần, ngày và lịch biểu, cùng dùng các nút trước / tiếp / hôm nay.",月、周、日、日程，共用一组上一个 / 下一个 / 今天。,月、週、日、行程，共用一組上一個 / 下一個 / 今天。,"Mesec, teden, dan in dnevni red s skupnimi gumbi za prejšnje obdobje, naslednje obdobje in danes.","Månad, vecka, dag och agenda, med gemensam föregående / nästa / idag.","월, 주, 일, 일정 목록이 하나의 이전 / 다음 / 오늘을 공유합니다.",شهر وأسبوع ويوم وجدول أعمال، بزر واحد للسابق والتالي واليوم.,"חודש, שבוע, יום וסדר יום, עם אותם קדימה / אחורה / היום.",ماه، هفته، روز و برنامه، با یک قبلی / بعدی / امروز مشترک.,مہینہ، ہفتہ، دن اور ایجنڈا، سب کے لیے ایک ہی پچھلا / اگلا / آج۔,"माह, सप्ताह, दिन और एजेंडा, एक साझा पिछला / अगला / आज के साथ।","Bulan, minggu, hari, dan agenda, dengan satu tombol sebelumnya / berikutnya / hari ini."
+WhatsNew,Text,"Killendar 1.6.0 adds the Trash Polka theme, App Settings, a hand tool for dragging the calendar and eight interface languages, four of them read from right to left. The views are now tabs in the title bar, and right-click menus are tile cards. A Killendar file from someone else is checked before it opens.","Killendar 1.6.0-এ যোগ হয়েছে Trash Polka থিম, অ্যাপ সেটিংস, ক্যালেন্ডার টেনে সরানোর হ্যান্ড টুল এবং আটটি ইন্টারফেস ভাষা, যার চারটি ডান থেকে বামে পড়া হয়। ভিউগুলো এখন টাইটেল বারে ট্যাব হিসেবে থাকে, আর রাইট-ক্লিক মেনুগুলো টাইল কার্ড। অন্যের পাঠানো Killendar ফাইল খোলার আগে যাচাই করা হয়।","Killendar 1.6.0 přidává motiv Trash Polka, Nastavení aplikace, nástroj ruka pro posouvání kalendáře tažením a osm jazyků rozhraní, z toho čtyři psané zprava doleva. Zobrazení jsou nyní karty v záhlaví okna a nabídky pravého tlačítka mají podobu karet s dlaždicemi. Soubor Killendar od někoho jiného se před otevřením zkontroluje.","Killendar 1.6.0 bringt das Design Trash Polka, die App-Einstellungen, ein Handwerkzeug zum Ziehen des Kalenders und acht Oberflächensprachen, vier davon von rechts nach links. Die Ansichten sind jetzt Tabs in der Titelleiste, und Rechtsklickmenüs sind Karten mit Kacheln. Eine Killendar-Datei von jemand anderem wird vor dem Öffnen geprüft.","Killendar 1.6.0 añade el tema Trash Polka, la configuración de la aplicación, una herramienta de mano para arrastrar el calendario y ocho idiomas de interfaz, cuatro de ellos de derecha a izquierda. Las vistas ahora son pestañas en la barra de título, y los menús del botón derecho son tarjetas con mosaicos. Un archivo Killendar de otra persona se comprueba antes de abrirse.","Killendar 1.6.0 ajoute le thème Trash Polka, les paramètres de l'application, un outil main pour faire glisser le calendrier et huit langues d'interface, dont quatre se lisent de droite à gauche. Les vues sont désormais des onglets dans la barre de titre, et les menus du clic droit sont des cartes à tuiles. Un fichier Killendar provenant de quelqu'un d'autre est vérifié avant son ouverture.","A Killendar 1.6.0 új elemei a Trash Polka téma, az Alkalmazásbeállítások, a naptár húzására szolgáló kéz eszköz és nyolc felületi nyelv, amelyek közül négy jobbról balra olvasandó. A nézetek mostantól lapok a címsorban, a jobb gombos menük pedig csempés kártyák. A mástól kapott Killendar-fájlt az alkalmazás megnyitás előtt ellenőrzi.","Killendar 1.6.0 aggiunge il tema Trash Polka, le impostazioni dell'app, uno strumento mano per trascinare il calendario e otto lingue dell'interfaccia, quattro delle quali si leggono da destra a sinistra. Le viste ora sono schede nella barra del titolo, e i menu del clic destro sono schede a riquadri. Un file Killendar ricevuto da altri viene controllato prima dell'apertura.",Killendar 1.6.0 では、Trash Polka テーマ、アプリの設定、カレンダーをドラッグして動かす手のひらツール、8 つの表示言語 (うち 4 つは右から左に読む言語) を追加しました。表示の切り替えはタイトルバーのタブになり、右クリックメニューはタイル式のカードになりました。ほかの人から受け取った Killendar ファイルは、開く前に検査されます。,"Killendar 1.6.0 Trash Polka тақырыбын, қолданба параметрлерін, күнтізбені сүйреуге арналған қол құралын және сегіз интерфейс тілін қосады, олардың төртеуі оңнан солға қарай оқылады. Көріністер енді тақырып жолағындағы қойындылар, ал тінтуірдің оң жақ түймесінің мәзірлері плиткалы карталар түрінде ашылады. Басқа біреуден келген Killendar файлы ашылмас бұрын тексеріледі.","Killendar 1.6.0 legger til temaet Trash Polka, appinnstillinger, et håndverktøy for å dra kalenderen og åtte grensesnittspråk, fire av dem leses fra høyre til venstre. Visningene er nå faner i tittellinjen, og høyreklikkmenyene er kort med fliser. En Killendar-fil fra noen andre kontrolleres før den åpnes.","Killendar 1.6.0 dodaje motyw Trash Polka, ustawienia aplikacji, narzędzie dłoni do przeciągania kalendarza i osiem języków interfejsu, w tym cztery czytane od prawej do lewej. Widoki są teraz kartami na pasku tytułu, a menu prawego przycisku mają postać kafelków. Plik Killendar otrzymany od kogoś innego jest sprawdzany przed otwarciem.","O Killendar 1.6.0 traz o tema Trash Polka, as configurações do aplicativo, uma ferramenta de mão para arrastar o calendário e oito idiomas de interface, quatro deles lidos da direita para a esquerda. As visões agora são abas na barra de título, e os menus do botão direito são cartões com blocos. Um arquivo do Killendar recebido de outra pessoa é verificado antes de abrir.","В Killendar 1.6.0 появились тема Trash Polka, параметры приложения, инструмент «рука» для перетаскивания календаря и восемь языков интерфейса, четыре из которых читаются справа налево. Виды теперь переключаются вкладками в заголовке окна, а меню правой кнопки стали карточками с плитками. Файл Killendar, полученный от другого человека, проверяется перед открытием.","Killendar 1.6.0; Trash Polka temasını, uygulama ayarlarını, takvimi sürüklemek için bir el aracını ve dördü sağdan sola okunan sekiz arayüz dilini ekler. Görünümler artık başlık çubuğunda sekme olarak durur, sağ tık menüleri ise döşemeli kartlardır. Başkasından gelen bir Killendar dosyası açılmadan önce denetlenir.","У Killendar 1.6.0 з'явилися тема Trash Polka, параметри застосунку, інструмент «рука» для перетягування календаря та вісім мов інтерфейсу, чотири з яких читаються справа наліво. Подання тепер перемикаються вкладками в заголовку вікна, а меню правої кнопки стали картками з плитками. Файл Killendar, отриманий від іншої людини, перевіряється перед відкриттям.","Killendar 1.6.0 thêm chủ đề Trash Polka, phần Cài đặt ứng dụng, công cụ bàn tay để kéo lịch và tám ngôn ngữ giao diện, trong đó bốn ngôn ngữ đọc từ phải sang trái. Các chế độ xem nay là thẻ trên thanh tiêu đề, còn menu chuột phải là bảng gồm các ô. Tệp Killendar nhận từ người khác được kiểm tra trước khi mở.",Killendar 1.6.0 新增 Trash Polka 主题、应用设置、用于拖动日历的手形工具，以及八种界面语言，其中四种从右向左阅读。各视图现在是标题栏中的标签页，右键菜单改为磁贴卡片。来自他人的 Killendar 文件会在打开前接受检查。,Killendar 1.6.0 新增 Trash Polka 主題、應用程式設定、用於拖曳行事曆的手形工具，以及八種介面語言，其中四種由右向左閱讀。各檢視現在是標題列中的分頁，右鍵選單改為磚塊卡片。來自他人的 Killendar 檔案會在開啟前接受檢查。,"Killendar 1.6.0 prinaša temo Trash Polka, nastavitve aplikacije, orodje roka za vlečenje koledarja in osem jezikov vmesnika, od katerih se štirje berejo od desne proti levi. Pogledi so zdaj zavihki v naslovni vrstici, meniji desnega klika pa so kartice s ploščicami. Datoteka Killendar, ki jo dobite od nekoga drugega, se pred odpiranjem preveri.","Killendar 1.6.0 lägger till temat Trash Polka, appinställningar, ett handverktyg för att dra kalendern och åtta gränssnittsspråk, varav fyra läses från höger till vänster. Vyerna är nu flikar i namnlisten, och högerklicksmenyerna är kort med rutor. En Killendar-fil från någon annan kontrolleras innan den öppnas.","Killendar 1.6.0에는 Trash Polka 테마, 앱 설정, 캘린더를 끌어서 움직이는 손 도구, 8개의 인터페이스 언어가 추가되었으며, 그중 4개는 오른쪽에서 왼쪽으로 읽습니다. 보기는 이제 제목 표시줄의 탭이고, 오른쪽 클릭 메뉴는 타일 카드입니다. 다른 사람에게서 받은 Killendar 파일은 열기 전에 검사합니다.",يضيف Killendar 1.6.0 سمة Trash Polka وإعدادات التطبيق وأداة اليد لسحب التقويم وثماني لغات للواجهة، أربع منها تُقرأ من اليمين إلى اليسار. وصارت طرق العرض علامات تبويب في شريط العنوان، وقوائم النقر بالزر الأيمن بطاقات من المربعات. ويُفحص ملف Killendar القادم من شخص آخر قبل فتحه.,"Killendar 1.6.0 מוסיפה את ערכת הנושא Trash Polka, את הגדרות היישום, כלי יד לגרירת לוח השנה ושמונה שפות ממשק, ארבע מהן נקראות מימין לשמאל. התצוגות הן עכשיו כרטיסיות בשורת הכותרת, ותפריטי הלחיצה הימנית הם כרטיסי אריחים. קובץ Killendar שהגיע ממישהו אחר נבדק לפני שהוא נפתח.",Killendar 1.6.0 پوسته‌ی Trash Polka، تنظیمات برنامه، ابزار دست برای کشیدن تقویم و هشت زبان رابط کاربری را اضافه می‌کند که چهار تای آن‌ها از راست به چپ خوانده می‌شوند. نماها اکنون زبانه‌هایی در نوار عنوان هستند و منوهای کلیک راست به شکل کارت‌های کاشی درآمده‌اند. فایل Killendar که از شخص دیگری رسیده باشد، پیش از باز شدن بررسی می‌شود.,Killendar 1.6.0 میں Trash Polka تھیم، ایپ کی ترتیبات، کیلنڈر کو گھسیٹنے کے لیے ہاتھ کا ٹول اور انٹرفیس کی آٹھ زبانیں شامل کی گئی ہیں، جن میں سے چار دائیں سے بائیں پڑھی جاتی ہیں۔ مناظر اب ٹائٹل بار میں ٹیبز ہیں، اور دائیں کلک کے مینو ٹائلوں والے کارڈ ہیں۔ کسی اور سے ملنے والی Killendar فائل کھلنے سے پہلے جانچی جاتی ہے۔,"Killendar 1.6.0 में Trash Polka थीम, ऐप सेटिंग, कैलेंडर को खींचने के लिए हैंड टूल और आठ इंटरफ़ेस भाषाएँ जोड़ी गई हैं, जिनमें से चार दाएँ से बाएँ पढ़ी जाती हैं। दृश्य अब शीर्षक पट्टी में टैब हैं, और राइट-क्लिक मेनू टाइल वाले कार्ड हैं। किसी और से मिली Killendar फ़ाइल खुलने से पहले जाँची जाती है।","Killendar 1.6.0 menambahkan tema Trash Polka, Pengaturan Aplikasi, alat tangan untuk menyeret kalender, dan delapan bahasa antarmuka, empat di antaranya dibaca dari kanan ke kiri. Tampilan kini berupa tab di bilah judul, dan menu klik kanan berupa kartu petak. Berkas Killendar dari orang lain diperiksa sebelum dibuka."
+ProductFeatures1,Text,"Month, week, day, agenda and year, sharing one prev / next / today.","মাস, সপ্তাহ, দিন, সূচি ও বছর - একই আগের / পরের / আজ ভাগ করে নেয়।","Měsíc, týden, den, agenda a rok se společným předchozí / další / dnes.","Monat, Woche, Tag, Agenda und Jahr mit einem gemeinsamen Zurück / Weiter / Heute.","Mes, semana, día, agenda y año, compartiendo un solo anterior / siguiente / hoy.","Mois, semaine, jour, agenda et année, partageant un seul précédent / suivant / aujourd'hui.","Hónap, hét, nap, napirend és év, közös előző / következő / ma gombokkal.","Mese, settimana, giorno, agenda e anno, con un unico precedente / successivo / oggi.",月・週・日・予定一覧・年が、前へ / 次へ / 今日を共有します。,"Ай, апта, күн, күн тәртібі және жыл, ортақ артқа / алға / бүгін батырмаларымен.","Måned, uke, dag, agenda og år, med felles forrige / neste / i dag.","Miesiąc, tydzień, dzień, agenda i rok ze wspólnym poprzedni / następny / dziś.","Mês, semana, dia, pauta e ano, compartilhando o mesmo anterior / próximo / hoje.","Месяц, неделя, день, расписание и год с общими кнопками назад / вперёд / сегодня.","Ay, hafta, gün, ajanda ve yıl; tek bir önceki / sonraki / bugün paylaşır.","Місяць, тиждень, день, розклад і рік зі спільними кнопками назад / вперед / сьогодні.","Tháng, tuần, ngày, lịch biểu và năm, cùng dùng các nút trước / tiếp / hôm nay.",月、周、日、日程、年，共用一组上一个 / 下一个 / 今天。,月、週、日、行程、年，共用一組上一個 / 下一個 / 今天。,"Mesec, teden, dan, dnevni red in leto s skupnimi gumbi za prejšnje obdobje, naslednje obdobje in danes.","Månad, vecka, dag, agenda och år, med gemensam föregående / nästa / idag.","월, 주, 일, 일정 목록, 연 보기가 하나의 이전 / 다음 / 오늘을 공유합니다.",شهر وأسبوع ويوم وجدول أعمال وسنة، بأزرار مشتركة للسابق والتالي واليوم.,"חודש, שבוע, יום, סדר יום ושנה, עם אותם קדימה / אחורה / היום.",ماه، هفته، روز، برنامه و سال، با یک قبلی / بعدی / امروز مشترک.,مہینہ، ہفتہ، دن، ایجنڈا اور سال، سب کے لیے ایک ہی پچھلا / اگلا / آج۔,"माह, सप्ताह, दिन, एजेंडा और वर्ष, एक साझा पिछला / अगला / आज के साथ।","Bulan, minggu, hari, agenda, dan tahun, dengan satu tombol sebelumnya / berikutnya / hari ini."
 ProductFeatures2,Text,"Overlapping appointments lay out side by side, never hidden.","ওভারল্যাপ অ্যাপয়েন্টমেন্ট পাশাপাশি বসে, কখনও লুকায় না।","Překrývající se schůzky leží vedle sebe, nikdy skryté.","Überlappende Termine stehen nebeneinander, nie versteckt.","Las citas solapadas se colocan lado a lado, nunca ocultas.","Les rendez-vous qui se chevauchent s'affichent côte à côte, jamais cachés.","Az egymást átfedő találkozók egymás mellett helyezkednek el, soha nem rejtve.","Gli appuntamenti sovrapposti si dispongono fianco a fianco, mai nascosti.",重なる予定は横に並び、隠れません。,"Қабаттасқан кездесулер қатар орналасады, ешқашан жасырылмайды.","Overlappende avtaler legges side om side, aldri skjult.","Nakładające się spotkania stają obok siebie, nigdy nie są ukryte.","Compromissos sobrepostos ficam lado a lado, nunca escondidos.",Пересекающиеся встречи раскладываются рядом и никогда не прячутся.,"Çakışan randevular yan yana dizilir, asla gizlenmez.","Зустрічі, що перетинаються, розкладаються поруч і ніколи не ховаються.",Các cuộc hẹn trùng giờ được xếp cạnh nhau và không bao giờ bị che khuất.,重叠的约会并排显示，从不遮挡。,重疊的約會並排顯示，從不遮擋。,Prekrivajoči se dogodki so prikazani drug ob drugem in nikoli skriti.,"Överlappande händelser läggs sida vid sida, aldrig dolda.",겹치는 일정은 나란히 배치되어 가려지지 않습니다.,تُعرض المواعيد المتداخلة جنبًا إلى جنب ولا يختفي أي منها.,"פגישות חופפות מסודרות זו לצד זו, ואף אחת לא מוסתרת.",قرارهای هم‌پوشان کنار هم چیده می‌شوند و هیچ‌کدام پنهان نمی‌ماند.,ایک دوسرے پر چڑھنے والی ملاقاتیں ساتھ ساتھ دکھائی جاتی ہیں، کبھی چھپتی نہیں۔,"टकराने वाले अपॉइंटमेंट अगल-बगल दिखते हैं, कभी छिपते नहीं।","Janji temu yang tumpang tindih ditata berdampingan, tidak pernah tersembunyi."
 ProductFeatures3,Text,"Color categories you define, painting every view.",আপনার সংজ্ঞায়িত রঙের বিভাগ প্রতিটি ভিউ রাঙায়।,"Barevné kategorie, které si definujete a které barví každé zobrazení.","Farbkategorien, die Sie selbst anlegen und die jede Ansicht färben.","Categorías de color que tú defines, pintando cada vista.","Des catégories de couleur que vous définissez, peignant chaque vue.",Az Ön által meghatározott színkategóriák minden nézetet lefestenek.,"Categorie di colore che definisci tu, che colorano ogni vista.",自分で定義するカラーカテゴリがすべての表示を彩ります。,Өзіңіз белгілейтін түсті санаттар әр көріністі бояйды.,"Fargekategorier du definerer selv, som farger hver visning.","Kolorowe kategorie, które sam definiujesz, malują każdy widok.",Categorias de cor definidas por você pintam todas as visões.,"Цветовые категории, которые задаёте вы, раскрашивают каждый вид.",Kendi tanımladığınız renk kategorileri her görünümü boyar.,"Кольорові категорії, які задаєте ви, розфарбовують кожне подання.","Danh mục màu do bạn định nghĩa, được hiển thị trong mọi chế độ xem.",你自己定义的颜色类别，给每个视图上色。,你自己定義的顏色類別，給每個檢視上色。,Lastne barvne kategorije obarvajo dogodke v vseh pogledih.,Färgkategorier som du själv skapar och som färgar varje vy.,직접 정의하는 색상 카테고리가 모든 보기에 색을 입힙니다.,فئات ألوان تعرّفها بنفسك وتلوّن كل العروض.,קטגוריות צבע שאתם מגדירים וצובעות כל תצוגה.,دسته‌های رنگی که خودتان تعریف می‌کنید و همه‌ی نماها را رنگ می‌زنند.,اپنے بنائے ہوئے رنگوں والے زمرے، جو ہر منظر کو رنگتے ہیں۔,"आपकी बनाई रंगीन श्रेणियाँ, जो हर दृश्य को रंग देती हैं।","Kategori warna buatan Anda sendiri, yang mewarnai setiap tampilan."
 ProductFeatures4,Text,"Fourteen themes, twenty-eight languages, single-key shortcuts.","চোদ্দটি থিম, ২৮টি ভাষা, এক-কী শর্টকাট।","Čtrnáct motivů, 28 jazyků, jednoklávesové zkratky.","Vierzehn Designs, 28 Sprachen, Einzeltasten-Kürzel.","Catorce temas, 28 idiomas, atajos de una sola tecla.","Quatorze thèmes, 28 langues, raccourcis à une seule touche.","Tizennégy téma, 28 nyelv, egygombos gyorsbillentyűk.","Quattordici temi, 28 lingue, scorciatoie a tasto singolo.",テーマ十四種、28 か国語、ワンキーのショートカット。,"Он төрт тақырып, 28 тіл, жалғыз пернелік тіркесімдер.","Fjorten temaer, 28 språk, snarveier med én tast.","Czternaście motywów, 28 języków, skróty jednym klawiszem.","Catorze temas, 28 idiomas, atalhos de uma tecla só.","Четырнадцать тем, 28 языков, сочетания из одной клавиши.","On dört tema, 28 dil, tek tuşlu kısayollar.","Чотирнадцять тем, 28 мов, комбінації з однієї клавіші.","Mười bốn giao diện, hai mươi tám ngôn ngữ và các phím tắt một phím.",十四套主题、28 种语言、单键快捷键。,十四套佈景主題、28 種語言、單鍵快速鍵。,"Štirinajst tem, osemindvajset jezikov in bližnjice z eno tipko.","Fjorton teman, tjugoåtta språk, kortkommandon med en tangent.","14가지 테마, 28개 언어, 한 키 단축키.",أربعة عشر سمة وثماني وعشرون لغة واختصارات بمفتاح واحد.,"ארבע עשרה ערכות נושא, עשרים ושמונה שפות, קיצורי מקש בודד.",چهارده پوسته، بیست‌وهشت زبان، میان‌برهای تک‌کلیدی.,چودہ تھیمز، اٹھائیس زبانیں، ایک کلید والے شارٹ کٹ۔,"चौदह थीम, 28 भाषाएँ, एकल कुंजी शॉर्टकट।","Empat belas tema, 28 bahasa, pintasan satu tombol."
