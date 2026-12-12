@@ -242,9 +242,45 @@ namespace Killendar.Shell
         /// <summary>Widest a view tab grows in its own row, KillerScan's ViewTabMaxWidth.</summary>
         private const double ViewTabMaxWidth = 200;
 
+        /// <summary>A tab's own edges and padding differ by up to this much open and closed, so the names need it spare:
+        /// stepping through the views never turns them on and off.</summary>
+        private const double ViewTabNameSlack = 4;
+
+        /// <summary>True when the widest tab, name and all, fits in an equal share of the row. Wider than its share, a tab
+        /// pushes the strip past the card's edge and the last one is cut off.</summary>
+        private bool ViewTabNamesFit(double share)
+        {
+            foreach (var child in ViewTabs.Children)
+            {
+                if (child is not Button tab) continue;
+                tab.MinWidth = 0;
+                // A name just shown again only marks itself and its row as changed, and the tab would answer with the
+                // width it had as an icon alone.
+                if (tab.Content is Grid row && row.Children.Count > 1)
+                    for (DependencyObject? d = row.Children[1]; d != null && !ReferenceEquals(d, tab); d = VisualTreeHelper.GetParent(d))
+                        (d as UIElement)?.InvalidateMeasure();
+                tab.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                if (tab.DesiredSize.Width + ViewTabNameSlack > share) return false;
+            }
+            return true;
+        }
+
+        /// <summary>The tab's name beside its icon at the left, or the icon alone in the middle.</summary>
+        private void ShowViewTabName(Button tab, bool show, bool evenMargins)
+        {
+            if (tab.Content is not Grid row || row.Children.Count < 2 || row.Children[0] is not FrameworkElement icon
+                || row.Children[1] is not FrameworkElement label) return;
+            icon.HorizontalAlignment = show ? HorizontalAlignment.Left : HorizontalAlignment.Center;
+            label.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+            // On the bar the name keeps to the icon's right, with room for the Month arrow after it.
+            bool arrow = ReferenceEquals(tab, TabMonth);
+            label.Margin = new Thickness(ViewTabLabelInset, 0, evenMargins || arrow ? ViewTabLabelInset : 0, 0);
+        }
+
         /// <summary>
         /// In their own row the tabs take equal shares of the card's width, as KillerScan's do, up to
-        /// ViewTabMaxWidth each, with the icon at the left and the name centered. On the bar they keep
+        /// ViewTabMaxWidth each, with the icon at the left and the name centered. When the shares are too
+        /// narrow for the names, every tab shows its icon alone. On the bar they keep
         /// to their names, so the title bar keeps its room to drag by. The Month tab's mode arrow sits
         /// inside it at the right, in the space the centered name leaves on that side. Outside 98SE every
         /// tab is the title bar's height less TitleTabClear, on the bar and in the row alike.
@@ -259,19 +295,19 @@ namespace Killendar.Shell
             }
             double height = ViewTabHeight();
             int count = ViewTabs.Children.Count;
+            foreach (var child in ViewTabs.Children)
+                if (child is Button named) ShowViewTabName(named, show: true, evenMargins: share > 0);
+            if (share > 0 && !ViewTabNamesFit(share))
+                foreach (var child in ViewTabs.Children)
+                    if (child is Button bare) ShowViewTabName(bare, show: false, evenMargins: true);
             for (int i = 0; i < count; i++)
             {
                 if (ViewTabs.Children[i] is not Button tab) continue;
                 double width = share;
                 if (share > 0 && i == count - 1 && share < ViewTabMaxWidth) width = ViewTabRow.ActualWidth - share * (count - 1);
-                // MinWidth, so a tab never drops below its own name in a very narrow window.
                 tab.MinWidth = width;
                 if (height > 0) tab.Height = height;
                 else tab.ClearValue(HeightProperty);
-                // On the bar the name keeps to the icon's right, with room for the Month arrow after it.
-                bool arrow = ReferenceEquals(tab, TabMonth);
-                if (tab.Content is Grid row && row.Children.Count > 1 && row.Children[1] is FrameworkElement label)
-                    label.Margin = new Thickness(ViewTabLabelInset, 0, share > 0 || arrow ? ViewTabLabelInset : 0, 0);
             }
             QueueCardCorners();
         }

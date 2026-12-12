@@ -196,6 +196,35 @@ namespace Killendar.Tests
                 corners = (CornerRadius)window.FindResource("CalendarCardCornerRadius");
                 double radius = window.TryFindResource("PanelCornerRadius") is CornerRadius pr ? pr.TopLeft : 0;
                 Assert.Equal(radius, corners.TopLeft);
+                AssertNames(window, shown: true);
+
+                // As narrow as the window goes: the names no longer fit equal shares, so every tab drops to its icon.
+                // The strip still ends on the card's edge, and the corner under an open Year tab is square.
+                window.Width = window.MinWidth;
+                Settle();
+                foreach (var view in Views)
+                {
+                    calendar.SelectView(view);
+                    Settle();
+                    AssertNames(window, shown: false);
+                    double strip = band.ActualWidth, rowWidth = Named<FrameworkElement>(window, "ViewTabRow").ActualWidth;
+                    Assert.True(Math.Abs(strip - rowWidth) < 0.6, $"{view}: the tabs are {strip} wide in a row of {rowWidth}");
+                    corners = (CornerRadius)window.FindResource("CalendarCardCornerRadius");
+                    Assert.Equal(view == "Month" ? 0 : radius, corners.TopLeft);
+                    Assert.Equal(view == "Year" ? 0 : radius, corners.TopRight);
+                }
+                // Resizing on while they are hidden leaves them hidden: the names are measured afresh each time, not as
+                // the icon-only tabs last came out.
+                foreach (double wider in new[] { 6, 12, 18, 12 })
+                {
+                    window.Width = window.MinWidth + wider;
+                    Settle();
+                    AssertNames(window, shown: false);
+                }
+                // Room again in the row: the names come back.
+                window.Width = se98 ? 1000 : 700;
+                Settle();
+                AssertNames(window, shown: true);
 
                 // Wide again: back on the bar, each tab only as wide as its name.
                 window.Width = 1800;
@@ -210,6 +239,25 @@ namespace Killendar.Tests
                 app.Shutdown();
                 Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
                 try { Directory.Delete(root, true); } catch (IOException) { }
+            }
+        }
+
+        /// <summary>Every tab shows its name after the icon, or none does and the icon stands in the tab's middle. The name
+        /// stays on the tab for screen readers either way.</summary>
+        private static void AssertNames(MainWindow window, bool shown)
+        {
+            foreach (var view in Views)
+            {
+                var tab = Named<Button>(window, "Tab" + view);
+                var parts = ((Grid)tab.Content).Children;
+                var icon = (FrameworkElement)parts[0];
+                var label = (FrameworkElement)parts[1];
+                Assert.True(label.IsVisible == shown, $"{view}: its name is {(label.IsVisible ? "shown" : "hidden")} at {window.Width}px");
+                Assert.False(string.IsNullOrEmpty(System.Windows.Automation.AutomationProperties.GetName(tab)));
+                if (shown) continue;
+                double middle = icon.TranslatePoint(new Point(icon.ActualWidth / 2, 0), tab).X;
+                // 98SE's tab padding sits 2.5px to one side, for the names as for the icons.
+                Assert.True(Math.Abs(middle - tab.ActualWidth / 2) < 3,$"{view}: the icon's middle is at {middle} of {tab.ActualWidth}");
             }
         }
 
