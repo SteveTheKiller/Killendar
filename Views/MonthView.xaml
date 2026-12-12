@@ -34,7 +34,10 @@
             <Grid x:Name="WeekdayHeader"/>
         </Border>
 
-        <Grid x:Name="CalGrid" Grid.Row="1"/>
+        <!-- CalClip clips only while the hand drags the weeks through it (MonthView.Pan.cs). -->
+        <Grid x:Name="CalClip" Grid.Row="1">
+            <Grid x:Name="CalGrid"/>
+        </Grid>
 
         <!-- A dragged day-cell chip's ghost rides here. The chip itself sits in its cell's
              ScrollViewer, which clips it at the cell edge however the cell is lifted. Outside

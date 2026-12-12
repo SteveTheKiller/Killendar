@@ -84,6 +84,13 @@ namespace Killendar.Features
                 if (v is MonthView month)
                 {
                     month.EventDropped += MoveDropped;
+                    // The hand tool moved the calendar itself, so only the date and its label follow.
+                    month.Panned += anchor =>
+                    {
+                        if (_active != _month) return;
+                        _anchor = anchor;
+                        RefreshPeriodLabel();
+                    };
                     month.ZoomChanged += () =>
                     {
                         RefreshPeriodLabel();

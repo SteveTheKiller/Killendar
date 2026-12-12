@@ -96,9 +96,11 @@ namespace Killendar.Views
                          .Split([','], StringSplitOptions.RemoveEmptyEntries))
                 if (Guid.TryParse(value, out var id)) _shrunkAppointments.Add(id);
 
+            InitPan();
             PreviewMouseWheel += (_, e) =>
             {
                 if (Keyboard.Modifiers != ModifierKeys.Control) return;
+                DropPan();
                 bool enteringFromCalendar = _visibleWeeks == 0;
                 int current;
                 if (_visibleWeeks > 0)
@@ -157,6 +159,7 @@ namespace Killendar.Views
         internal void SetRollingMode(bool rolling)
         {
             if (rolling == IsRollingMode) return;
+            DropPan();
             if (rolling)
             {
                 _visibleWeeks = Math.Max(1, Math.Min(6, _lastRollingWeeks));
@@ -187,6 +190,7 @@ namespace Killendar.Views
             get => _anchor;
             set
             {
+                DropPan();
                 bool moved = value.Date != _anchor.Date;
                 _anchor = value;
                 if (_visibleWeeks > 0 && moved)
@@ -323,6 +327,12 @@ namespace Killendar.Views
 
             var start = _visibleWeeks > 0 ? _rollingStart : StartOfGrid(_anchor);
             int rows = _visibleWeeks > 0 ? _visibleWeeks : NaturalRowCount(_anchor);
+            if (_pan != null)
+            {
+                // The hand holds the grid: the weeks on screen plus PanRows more at each end (MonthView.Pan.cs).
+                start = AddDaysClamped(_pan.GridStart, (_pan.Built - PanRows) * 7);
+                rows = _pan.Rows + PanRows * 2;
+            }
             _gridStart = start;
             _gridRows = rows;
             for (int r = 0; r < rows; r++)
@@ -397,7 +407,11 @@ namespace Killendar.Views
             UpdateMonthSilhouette();
         }
 
-        private void MonthRoot_SizeChanged(object sender, SizeChangedEventArgs e) => UpdateMonthSilhouette();
+        private void MonthRoot_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            DropPan();
+            UpdateMonthSilhouette();
+        }
 
         private void UpdateMonthSilhouette()
         {
@@ -408,7 +422,10 @@ namespace Killendar.Views
             if (width <= 0 || height <= headerHeight || _gridRows <= 0) return;
 
             double cellWidth = width / 7.0;
-            double cellHeight = (height - headerHeight) / _gridRows;
+            // Held by the hand, the grid is taller than the view and slid: its rows keep the view's height,
+            // and whatever lies outside the view is cut off below.
+            double cellHeight = (height - headerHeight) / (_pan?.Rows ?? _gridRows);
+            double firstRow = _pan == null ? headerHeight : headerHeight - PanRows * cellHeight + _panShift;
             // The weekday names are the card's first row, so the card starts right under the view
             // tabs and the Month tab joins it, as Week's day header does.
             var geometry = new GeometryGroup { FillRule = FillRule.Nonzero };
@@ -431,9 +448,14 @@ namespace Killendar.Views
                 if (!DayExists(_gridStart, row * 7 + column)) continue;
                 var date = _gridStart.AddDays(row * 7 + column);
                 if (date.Month != _anchor.Month) continue;
-                geometry.Children.Add(new RectangleGeometry(
-                    new Rect(column * cellWidth, headerHeight + row * cellHeight,
-                             cellWidth, cellHeight)));
+                double top = firstRow + row * cellHeight, bottom = top + cellHeight;
+                if (_pan != null)
+                {
+                    top = Math.Max(headerHeight, top);
+                    bottom = Math.Min(height, bottom);
+                    if (bottom <= top) continue;
+                }
+                geometry.Children.Add(new RectangleGeometry(new Rect(column * cellWidth, top, cellWidth, bottom - top)));
             }
 
             MonthSilhouette.Data = geometry;

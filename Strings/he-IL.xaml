@@ -588,6 +588,7 @@
     <sys:String x:Key="Str_Sidebar_Left">ימין</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">שמאל</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">העברת סרגל הצד ימינה / שמאלה</sys:String>
+    <sys:String x:Key="Str_KS_MonthPan">גרירת החודש למעלה או למטה</sys:String>
     <sys:String x:Key="Str_KS_AltMove">הזזת החלון</sys:String>
     <sys:String x:Key="Str_KS_AltResize">שינוי גודל החלון מהקצה או מהפינה הקרובים ביותר</sys:String>
     <sys:String x:Key="Str_KS_SaveAppt">שמירת הפגישה שנמצאת בעריכה</sys:String>

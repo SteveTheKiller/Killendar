@@ -8468,3 +8468,35 @@ Object.assign(I18N["id"] || (I18N["id"] = {}), {
  "mcp_version": "Versi",
  "mcp_store": "Dapatkan KillerMCP dari Microsoft Store"
 });
+
+// The shortcut list's Space+drag row.
+Object.entries({
+  "en": "Drag the month up or down",
+  "ar": "سحب الشهر لأعلى أو لأسفل",
+  "bn": "মাসটি উপরে বা নিচে টেনে সরান",
+  "cs": "Přetáhnout měsíc nahoru nebo dolů",
+  "de": "Monat nach oben oder unten ziehen",
+  "es": "Arrastrar el mes hacia arriba o abajo",
+  "fa": "کشیدن ماه به بالا یا پایین",
+  "fr": "Faire glisser le mois vers le haut ou le bas",
+  "he": "גרירת החודש למעלה או למטה",
+  "hi": "महीने को ऊपर या नीचे खींचें",
+  "hu": "A hónap húzása felfelé vagy lefelé",
+  "id": "Seret bulan ke atas atau ke bawah",
+  "it": "Trascina il mese in alto o in basso",
+  "ja": "月を上下にドラッグ",
+  "kk": "Айды жоғары не төмен сүйреу",
+  "ko": "월을 위아래로 드래그",
+  "nb": "Dra måneden opp eller ned",
+  "pl": "Przeciągnij miesiąc w górę lub w dół",
+  "pt": "Arrastar o mês para cima ou para baixo",
+  "ru": "Перетащить месяц вверх или вниз",
+  "sl": "Povleci mesec gor ali dol",
+  "sv": "Dra månaden uppåt eller nedåt",
+  "tr": "Ayı yukarı veya aşağı sürükle",
+  "uk": "Перетягнути місяць угору або вниз",
+  "ur": "مہینے کو اوپر یا نیچے گھسیٹیں",
+  "vi": "Kéo tháng lên hoặc xuống",
+  "zh-CN": "上下拖动月份",
+  "zh-TW": "上下拖曳月份"
+}).forEach(([lang, text]) => { if (I18N[lang]) I18N[lang]["tk_month_pan"] = text; });

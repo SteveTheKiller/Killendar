@@ -590,6 +590,7 @@
     <sys:String x:Key="Str_Sidebar_Left">Слева</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Справа</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Перемещение боковой панели влево / вправо</sys:String>
+    <sys:String x:Key="Str_KS_MonthPan">Перетащить месяц вверх или вниз</sys:String>
     <sys:String x:Key="Str_KS_AltMove">Переместить окно</sys:String>
     <sys:String x:Key="Str_KS_AltResize">Изменить размер окна от ближайшего края или угла</sys:String>
     <sys:String x:Key="Str_KS_SaveAppt">Сохранить редактируемую встречу</sys:String>

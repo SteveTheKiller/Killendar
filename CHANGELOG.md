@@ -93,7 +93,8 @@ Killendar 1.5.1 adds the Trash Polka theme, Hindi and Indonesian, and Arabic, He
 - After an update, a What's new card shows that version's changelog once. Its box, also in App Settings, turns it off.
 - App Settings opens with Ctrl+, or the new gear at the bottom of the sidebar rail, below Theme. It holds the startup update check, Start with Windows, What's new, Close to tray, shortcuts in menus and address suggestions, and About keeps the version, signature and Copy diagnostics. Behavior and Startup sit side by side, and every option lights up under the pointer.
 - Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux. Alt+left-drag still moves it.
-- The keyboard shortcuts card and the website list Alt+drag and Alt+right-drag.
+- Month has a hand tool. Hold Space and drag, or drag with the middle mouse button, to slide the weeks up or down to later or earlier months. Letting go settles on the month in the middle of the view, or on the nearest week in Rolling weeks, and Esc goes back to where you started.
+- The keyboard shortcuts card and the website list Alt+drag, Alt+right-drag and Space+drag.
 
 ## [1.5.0] - 2026-11-16
 

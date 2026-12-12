@@ -518,6 +518,7 @@
     <sys:String x:Key="Str_Sidebar_Left">左</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">右</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">サイドバーを左 / 右に</sys:String>
+    <sys:String x:Key="Str_KS_MonthPan">月を上下にドラッグ</sys:String>
     <sys:String x:Key="Str_KS_AltMove">ウィンドウを移動</sys:String>
     <sys:String x:Key="Str_KS_AltResize">最も近い辺または角からウィンドウのサイズを変更</sys:String>
     <sys:String x:Key="Str_KS_Import">カレンダー ファイルを読み込む</sys:String>

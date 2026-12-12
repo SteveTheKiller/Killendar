@@ -588,6 +588,7 @@
     <sys:String x:Key="Str_Sidebar_Left">Kiri</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Kanan</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Pindahkan bilah sisi ke kiri / kanan</sys:String>
+    <sys:String x:Key="Str_KS_MonthPan">Seret bulan ke atas atau ke bawah</sys:String>
     <sys:String x:Key="Str_KS_AltMove">Pindahkan jendela</sys:String>
     <sys:String x:Key="Str_KS_AltResize">Ubah ukuran jendela dari tepi atau sudut terdekat</sys:String>
     <sys:String x:Key="Str_KS_SaveAppt">Simpan janji temu yang sedang diedit</sys:String>

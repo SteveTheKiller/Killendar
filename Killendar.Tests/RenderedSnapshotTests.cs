@@ -169,6 +169,22 @@ namespace Killendar.Tests
                 foreach (var item in shedList) item.GetType().GetField("Shed")!.SetValue(item, true);
                 Call(window, "RebuildOverflowMenu");
                 SaveCard(Field<ContextMenu>(window, "ViewOverflowMenu"), prefix + "14-overflow-card.png");
+
+                // The hand tool holding Month two and a half weeks on (Views/MonthView.Pan.cs), in both modes.
+                calendar.SelectView("Month");
+                foreach (bool rolling in new[] { false, true })
+                {
+                    calendar.SetMonthRollingMode(rolling);
+                    calendar.GoTo(new DateTime(2026, 12, 2));
+                    for (int i = 0; i < 5; i++) Pump();
+                    var month = Field<Killendar.Views.MonthView>(calendar, "_month");
+                    typeof(Killendar.Views.MonthView).GetField("_panPress", BindingFlags.NonPublic | BindingFlags.Instance)!
+                        .SetValue(month, (Point?)new Point(0, 0));
+                    var clip = (FrameworkElement)month.FindName("CalClip");
+                    month.PanTo(-2.5 * clip.ActualHeight / (rolling ? 4 : 5));
+                    Save(window, prefix + (rolling ? "16-month-dragged-rolling.png" : "15-month-dragged.png"));
+                    month.EndPanDrag(keep: false);
+                }
             }
             finally { window.Close(); app.Shutdown(); }
         }

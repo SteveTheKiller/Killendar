@@ -518,6 +518,7 @@
     <sys:String x:Key="Str_Sidebar_Left">左侧</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">右侧</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">侧边栏移到左 / 右侧</sys:String>
+    <sys:String x:Key="Str_KS_MonthPan">上下拖动月份</sys:String>
     <sys:String x:Key="Str_KS_AltMove">移动窗口</sys:String>
     <sys:String x:Key="Str_KS_AltResize">从最近的边或角调整窗口大小</sys:String>
     <sys:String x:Key="Str_KS_Import">导入日历文件</sys:String>

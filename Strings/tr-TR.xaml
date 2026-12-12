@@ -518,6 +518,7 @@
     <sys:String x:Key="Str_Sidebar_Left">Sol</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Sağ</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Kenar çubuğunu sola / sağa taşı</sys:String>
+    <sys:String x:Key="Str_KS_MonthPan">Ayı yukarı veya aşağı sürükle</sys:String>
     <sys:String x:Key="Str_KS_AltMove">Pencereyi taşı</sys:String>
     <sys:String x:Key="Str_KS_AltResize">Pencereyi en yakın kenardan veya köşeden yeniden boyutlandır</sys:String>
     <sys:String x:Key="Str_KS_Import">Bir takvim dosyası içe aktar</sys:String>

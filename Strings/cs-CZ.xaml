@@ -518,6 +518,7 @@
     <sys:String x:Key="Str_Sidebar_Left">Vlevo</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Vpravo</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Postranní panel vlevo / vpravo</sys:String>
+    <sys:String x:Key="Str_KS_MonthPan">Přetáhnout měsíc nahoru nebo dolů</sys:String>
     <sys:String x:Key="Str_KS_AltMove">Přesunout okno</sys:String>
     <sys:String x:Key="Str_KS_AltResize">Změnit velikost okna od nejbližšího okraje nebo rohu</sys:String>
     <sys:String x:Key="Str_KS_Import">Importovat soubor kalendáře</sys:String>

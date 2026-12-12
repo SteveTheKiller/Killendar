@@ -588,6 +588,7 @@
     <sys:String x:Key="Str_Sidebar_Left">راست</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">چپ</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">جابه‌جایی نوار کناری به راست / چپ</sys:String>
+    <sys:String x:Key="Str_KS_MonthPan">کشیدن ماه به بالا یا پایین</sys:String>
     <sys:String x:Key="Str_KS_AltMove">جابه‌جایی پنجره</sys:String>
     <sys:String x:Key="Str_KS_AltResize">تغییر اندازه پنجره از نزدیک‌ترین لبه یا گوشه</sys:String>
     <sys:String x:Key="Str_KS_SaveAppt">ذخیره قراری که در حال ویرایش است</sys:String>

@@ -589,6 +589,7 @@
     <sys:String x:Key="Str_Sidebar_Left">Left</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Right</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Move sidebar left / right</sys:String>
+    <sys:String x:Key="Str_KS_MonthPan">Drag the month up or down</sys:String>
     <sys:String x:Key="Str_KS_AltMove">Move the window</sys:String>
     <sys:String x:Key="Str_KS_AltResize">Resize the window from the nearest edge or corner</sys:String>
     <sys:String x:Key="Str_KS_SaveAppt">Save the appointment being edited</sys:String>

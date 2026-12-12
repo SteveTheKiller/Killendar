@@ -588,6 +588,7 @@
     <sys:String x:Key="Str_Sidebar_Left">Vänster</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Höger</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Flytta sidofältet åt vänster / höger</sys:String>
+    <sys:String x:Key="Str_KS_MonthPan">Dra månaden uppåt eller nedåt</sys:String>
     <sys:String x:Key="Str_KS_AltMove">Flytta fönstret</sys:String>
     <sys:String x:Key="Str_KS_AltResize">Ändra fönstrets storlek från närmaste kant eller hörn</sys:String>
     <sys:String x:Key="Str_KS_SaveAppt">Spara händelsen som redigeras</sys:String>
