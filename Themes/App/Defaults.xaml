@@ -49,6 +49,9 @@
     <!-- A view tab's name a pixel higher than the padding leaves it, so in the 27px tab it has 6 over it and 5
          under, as KillerScan's does. The accent and hover lines keep their rows over the card's edge. -->
     <Thickness x:Key="ViewTabContentMargin">8,-2,6,0</Thickness>
+    <!-- The open Killendar's button in the title bar (Controls/AppStyles.xaml): its outline, 21px tall in the 29px bar. -->
+    <Thickness x:Key="TitleKillendarInset">8,4,0,4</Thickness>
+    <Thickness x:Key="TitleKillendarEdge">1</Thickness>
     <SolidColorBrush x:Key="FooterBevelDarkBrush" Color="#00FFFFFF" po:Freeze="True"/>
     <SolidColorBrush x:Key="FooterBevelLightBrush" Color="#00FFFFFF" po:Freeze="True"/>
 </ResourceDictionary>

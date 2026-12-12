@@ -46,9 +46,26 @@ namespace Killendar.Tests
         {
             var label = Named(XDocument.Load(Path.Combine(Root(), "Shell", "MainWindow.xaml")), "TitleKillendarLabel");
 
-            AssertFileNameFace(label);
+            Assert.Equal("{DynamicResource FileNameFont}", (string?)label.Attribute("FontFamily"));
+            Assert.Equal("{DynamicResource FileNameFontSize}", (string?)label.Attribute("FontSize"));
             AssertClearType(label);
             Assert.Equal("{DynamicResource FileNameTransform}", (string?)label.Attribute("RenderTransform"));
+        }
+
+        /// <summary>The Killendars icon and the open Killendar's name are one button, in one color that follows its
+        /// hover and press, so neither sets its own.</summary>
+        [Fact]
+        public void TheKillendarNameAndIconAreOneButton()
+        {
+            var window = XDocument.Load(Path.Combine(Root(), "Shell", "MainWindow.xaml"));
+            var button = Named(window, "KillendarsButton");
+            var parts = button.Elements().Single().Elements().ToList();
+
+            Assert.Equal("{StaticResource TitleKillendarButton}", (string?)button.Attribute("Style"));
+            Assert.Equal(2, parts.Count);
+            Assert.Equal("Glyph", parts[0].Name.LocalName);
+            Assert.Same(Named(window, "TitleKillendarLabel"), parts[1]);
+            Assert.All(parts, part => Assert.Null(part.Attribute("Foreground")));
         }
 
         /// <summary>KillerPDF 1.9.7's title block on its 29px bar: logo margin 4,0 with a 3px logo shift,

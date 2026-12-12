@@ -37,7 +37,7 @@ Killendar 1.6.0 adds the Trash Polka theme, eight languages with right-to-left l
 - Menus, cards and drop-down lists opened inside a pane keep all four corners rounded.
 - Confirm dialogs size to what they say, so a short prompt is narrower. The heading sits a few pixels higher, with more room above the checkboxes, and on 98SE the dialog is spaced like a Win98 message box.
 - Dialogs sit 8px from the window's sides, under the title bar and above their buttons, instead of 12px.
-- The Killendar name in the title bar draws with ClearType like KillerPDF's file name, on the wordmark's baseline. A dialog's title after the wordmark uses the same font and color, instead of a grayscale copy of it.
+- The Killendar name in the title bar draws with ClearType like KillerPDF's file name, on the wordmark's baseline. A dialog's title after the wordmark uses the same font, instead of a grayscale copy of it.
 - The arrow on a card tile is as bright as its label.
 - Theme and language menu labels line up with their radio buttons and check boxes again, instead of sitting a pixel high.
 - The theme and language menus keep 8px between their rows and the card edge on every side, and the language menu's divider has the same gap on each side.
@@ -59,6 +59,7 @@ Killendar 1.6.0 adds the Trash Polka theme, eight languages with right-to-left l
 - Lists inside a card, such as the idle lock times, templates and backups, open from a tile beside it.
 - Month view's weekday names sit on its card, as Week's day names do, in a row as tall as Week's, so switching between the two moves nothing.
 - The horizontal scrollbar floats over scrolling views, as the vertical one does, instead of taking its own strip along the bottom. 98SE keeps its Windows 98 bar row.
+- The open Killendar's name and its icon in the title bar are one outlined button, set apart from the view tabs, and the padlock beside it sits level with the icon.
 - The portable copy's PORTABLE link sits in the footer between the version and the copyright, as text instead of a button, and still opens the install dialog.
 - The version, PORTABLE and copyright links in the footer brighten under the pointer, without an underline, and dim while clicked. Thin dividers stand between them, and faint ones that fade at both ends part the rows of months in the Year view.
 - The color picker's fields are laid out in even rows, as in KillerPDF. The preview and a larger eyedropper sit side by side, then Hex, R, G and B under small captions, with Replace and Reset as an even pair under the swatches.

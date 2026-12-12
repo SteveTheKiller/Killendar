@@ -81,14 +81,6 @@ namespace Killendar.Shell
             else if (_store.HasPassword) ShowLockMenu();
             else _security.ToggleLock();
         }
-
-        /// <summary>Footer label click - same destination as the title-bar button.</summary>
-        private void ActiveKillendarLabel_Click(object sender, MouseButtonEventArgs e)
-        {
-            e.Handled = true;
-            _security.ShowKillendars();
-            HandlePendingOpenFile();
-        }
     }
 }
 

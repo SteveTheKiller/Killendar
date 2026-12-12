@@ -105,32 +105,36 @@
             <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"
                         Margin="{DynamicResource CaptionButtonsMargin}"
                         shell:WindowChrome.IsHitTestVisibleInChrome="True">
-                <TextBlock x:Name="TitleKillendarLabel" Visibility="Collapsed"
-                           Foreground="{DynamicResource FilenameBrush}" FontFamily="{DynamicResource FileNameFont}"
-                           FontSize="{DynamicResource FileNameFontSize}" RenderTransform="{DynamicResource FileNameTransform}"
-                           TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType"
-                           RenderOptions.ClearTypeHint="Enabled" VerticalAlignment="Center" Margin="12,0,6,0"
-                           MaxWidth="220" TextTrimming="CharacterEllipsis"
-                           Cursor="Hand" ToolTip="{DynamicResource Str_TT_Killendars}"
-                           MouseLeftButtonUp="ActiveKillendarLabel_Click"/>
                 <!-- File actions sit in the title bar: both are about the open Killendar, not about
                      the view. Theme and language stay on the sidebar rail. Order is Killendars,
                      lock, then the caption buttons.
 
+                     The icon and the open Killendar's name are one button (TitleKillendarButton); the name
+                     is hidden while there is only the default one.
+
                      Bigger than ChromeButton's 10, which is sized for the caption glyphs: at that
                      size these two read as specks. Set locally rather than in Controls.xaml, since
-                     it is only these two. The Library glyph is drawn narrower than the padlock, so
-                     it needs 16 to look the same weight at the lock's 14.
+                     it is only these two. The Library glyph fills less of its em than the padlock, so
+                     16 and 12 draw them equally tall, on the same rows as the name's capitals.
 
                      E8F1 is Library (three books); E8B7 was tried first and renders as a blank
                      page. Numeric reference, never the literal PUA character. -->
                 <Button x:Name="KillendarsButton" Click="KillendarsButton_Click"
-                        Style="{StaticResource ChromeButton}" FontSize="16" Content="&#xE8F1;"
-                        ToolTip="{DynamicResource Str_TT_Killendars}"/>
+                        Style="{StaticResource TitleKillendarButton}" ToolTip="{DynamicResource Str_TT_Killendars}">
+                    <StackPanel Orientation="Horizontal">
+                        <a11y:Glyph Text="&#xE8F1;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="TitleKillendarLabel" Visibility="Collapsed"
+                                   FontFamily="{DynamicResource FileNameFont}"
+                                   FontSize="{DynamicResource FileNameFontSize}" RenderTransform="{DynamicResource FileNameTransform}"
+                                   TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType"
+                                   RenderOptions.ClearTypeHint="Enabled" VerticalAlignment="Center" Margin="6,0,0,0"
+                                   MaxWidth="220" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </Button>
                 <!-- Lock glyph and tooltip are set from code (ISecurityHost.ShowLockState), so the
                      state and the picture can never disagree - never hardcode a glyph here. -->
                 <Button x:Name="LockButton" Click="LockButton_Click" Style="{StaticResource ChromeButton}"
-                        FontSize="14" Margin="0,0,6,0"/>
+                        FontSize="12" Margin="0,0,6,0"/>
                 <Button x:Name="MinimizeBtn" Click="MinimizeBtn_Click" Style="{StaticResource ChromeButton}"
                         Content="&#xE921;" ToolTip="{DynamicResource Str_Sys_Minimize}"/>
                 <Button x:Name="MaximizeBtn" Click="MaximizeBtn_Click" Style="{StaticResource ChromeButton}"
