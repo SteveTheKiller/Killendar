@@ -121,6 +121,7 @@ namespace Killendar.Tests
                     Assert.Same(barParent, band.Parent);
                     AssertJoins(window, view);
                     if (!se98) AssertFaceClearsBarTop(window, view);
+                    AssertArrowsPlace(window, view, se98);
                 }
 
                 // Windows' own hit test: the window buttons and the tabs take clicks inside the caption band,
@@ -152,6 +153,7 @@ namespace Killendar.Tests
                     Assert.Same(Named<object>(window, "ViewTabRow"), band.Parent);
                     AssertJoins(window, view);
                     if (!se98) AssertFaceClearsBarTop(window, view);
+                    AssertArrowsPlace(window, view, se98);
                 }
                 // In their own row the tabs take equal shares of the card, as KillerScan's do, starting at its left edge.
                 var month = Named<FrameworkElement>(window, "TabMonth");
@@ -236,6 +238,24 @@ namespace Killendar.Tests
                 Named<object>(window, "TitleToolbarHost"));
             Assert.True(Math.Abs(faceTop - (onBar ? 2 : bar + 2)) < 0.6, $"{view}: the open tab's face starts at {faceTop}, the bar is {bar}");
             Assert.True(Math.Abs(cardTop - faceTop - 27) < 0.6, $"{view}: the open tab stands {cardTop - faceTop}px over the card");
+        }
+
+        /// <summary>The arrows and Today: at the toolbar's right end, where Next never moves whatever the date's
+        /// length sheds, or on 98SE before the date. Either way they never overlap the date.</summary>
+        private static void AssertArrowsPlace(MainWindow window, string view, bool se98)
+        {
+            var toolbar = Named<FrameworkElement>(window, "ToolbarGrid");
+            var nav = Named<FrameworkElement>(window, "NavGroup");
+            var date = Named<FrameworkElement>(window, "PeriodLabel");
+            double navLeft = nav.TranslatePoint(new Point(0, 0), toolbar).X, navRight = navLeft + nav.ActualWidth;
+            double dateLeft = date.TranslatePoint(new Point(0, 0), toolbar).X;
+            if (se98)
+            {
+                Assert.True(navRight <= dateLeft, $"{view}: the arrows end at {navRight}, the date starts at {dateLeft}");
+                return;
+            }
+            Assert.True(Math.Abs(navRight - toolbar.ActualWidth) < 0.6, $"{view}: the arrows end at {navRight} of {toolbar.ActualWidth}");
+            Assert.True(dateLeft + date.ActualWidth <= navLeft, $"{view}: the date ends at {dateLeft + date.ActualWidth}, the arrows start at {navLeft}");
         }
 
         private const int HtClient = 1, HtCaption = 2;

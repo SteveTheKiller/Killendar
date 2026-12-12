@@ -8,7 +8,7 @@ using System.Windows.Threading;
 // The view tabs in the title bar, as KillerScan's title bar tabs (Shell/TitleBarTabs.cs there). On every
 // theme but 98SE the five tabs ride in the title bar, right-aligned before the file actions and window
 // buttons, with their feet tucked into the calendar card's top edge, and the toolbar (New, the file
-// buttons, the arrows and the date) sits in the card's own top row under them, so the open view's tab
+// buttons, the date, and the arrows at its right end) sits in the card's own top row under them, so the open view's tab
 // runs down through the toolbar and on into its view. Month, Week and Day paint their own surface and the
 // card turns clear for them (CalendarHost.cs), so the toolbar's row then wears ToolbarBand, the same
 // surface, ink, grain and shadow.
@@ -88,6 +88,16 @@ namespace Killendar.Shell
             // overflow button sits level with the other buttons.
             ToolbarRight.VerticalAlignment = inCard ? VerticalAlignment.Center : VerticalAlignment.Bottom;
             ToolbarRight.Margin = new Thickness(0, 0, 0, inCard ? 0 : -ToolbarGrid.Margin.Bottom);
+            ViewOverflowBtn.VerticalAlignment = ToolbarRight.VerticalAlignment;
+            // With the tabs in the title bar, the arrows and Today take the toolbar's right end. They go after the
+            // overflow button, so Next stays put under the pointer when a longer date sheds a button. 98SE's right
+            // end holds the tabs, so there they stay before the date.
+            Panel navHost = inCard ? ToolbarRight : ToolbarLeft;
+            if (!ReferenceEquals(NavGroup.Parent, navHost))
+            {
+                (NavGroup.Parent as Panel)?.Children.Remove(NavGroup);
+                navHost.Children.Add(NavGroup);
+            }
             // Under the title bar, the tab row rises by one pixel, so the open tab's face starts TitleTabClear under
             // the bar, as it does in the bar. 98SE's row sits under the toolbar's row.
             var pane = TryFindResource("ContentPaneMargin") is Thickness m ? m : new Thickness(0);

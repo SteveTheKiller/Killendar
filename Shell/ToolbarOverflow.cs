@@ -8,8 +8,9 @@ using KillerFamily.Controls;
 // ============================================================
 // TOOLBAR OVERFLOW
 //
-// The toolbar is a 3-column Grid - actions/prev/Today/period on the left, the next arrow riding
-// the flexible middle, the four view buttons pinned right - and nothing in it used to shed when
+// The toolbar is a 3-column Grid - the actions on the left, the date in the flexible middle, and the
+// arrows and Today pinned right (98SE: the arrows before the date, the view tabs pinned right;
+// TitleBarToolbar.cs PlaceToolbar) - and nothing in it used to shed when
 // the row got narrow. Open the appointment panel on anything but a wide window and the buttons
 // ran off the right edge, cut in half; narrower still and the period label itself was sliced,
 // which is the one thing that says WHERE YOU ARE. (2026-07-30)
@@ -175,8 +176,10 @@ namespace Killendar.Shell
                 s.Width = s.Element.ActualWidth + (s.MovesOut && _toolbarInTitle ? TitleTabGrab / scale : 0);
             }
 
-            // The part that never sheds: whatever the left group still holds beyond the shed items.
+            // The part that never sheds: whatever the left group and the arrows still hold beyond the shed
+            // items. The arrows are in the left group on 98SE and at the right end elsewhere.
             double fixedPart = ToolbarLeft.ActualWidth;
+            if (!ReferenceEquals(NavGroup.Parent, ToolbarLeft)) fixedPart += NavGroup.ActualWidth;
             foreach (var s in _shed)
                 if (!s.Shed && !s.MovesOut) fixedPart -= s.Width;
             if (fixedPart < 0) fixedPart = 0;

@@ -249,7 +249,11 @@
                              Both arrows now live in this Auto column, which is also what guarantees
                              they cannot be starved: an Auto column takes the width it needs, and it
                              was the next arrow riding the flexible column that made it vanish
-                             behind a long date. -->
+                             behind a long date.
+                             This is 98SE's place for them. On every other theme the tabs are in the title bar, so
+                             PlaceToolbar (TitleBarToolbar.cs) moves the group to the toolbar's right end, also an
+                             Auto column, and the date follows the file buttons. -->
+                        <StackPanel x:Name="NavGroup" Orientation="Horizontal">
                         <Button x:Name="PrevBtn" Content="&#xE76B;" FontFamily="Segoe MDL2 Assets" FontSize="10"
                                 Style="{StaticResource ToolbarButton}" Padding="8,5" Margin="0,0,2,0"
                                 Click="PrevBtn_Click" ToolTip="{DynamicResource Str_TT_Prev}"/>
@@ -266,6 +270,7 @@
                         <Button x:Name="NextBtn" Content="&#xE76C;" FontFamily="Segoe MDL2 Assets" FontSize="10"
                                 Style="{StaticResource ToolbarButton}" Padding="8,5" Margin="2,0,0,0"
                                 Click="NextBtn_Click" ToolTip="{DynamicResource Str_TT_Next}"/>
+                        </StackPanel>
 
                         <!-- The period heading stays larger than the toolbar labels while its
                              line box and shadow fit within the existing minimum row height. -->
