@@ -8,8 +8,8 @@ namespace Killendar.Views
 {
     // ============================================================
     // What the hand tool (PanHand.cs) does to Month: it slides the weeks under the pointer. Let go
-    // and a calendar month settles on the month in the middle of the view, rolling weeks on the
-    // nearest week.
+    // and it stays there, on the nearest week. A calendar month then starts partway through, until
+    // anything else picks a date and shows that month whole again.
     //
     // While the hand holds the grid it is built PanRows weeks taller at each end and slid inside
     // CalClip, so there is always a real week coming in. A week passing builds only the one that
@@ -34,6 +34,9 @@ namespace Killendar.Views
         /// <summary>The hand; its position is in weeks from where the drag began.</summary>
         internal PanHand Hand { get; private set; } = null!;
         private PanState? _pan;
+
+        /// <summary>Where the hand left a calendar month: its first week and how many show. Null for a whole month.</summary>
+        private (DateTime Start, int Rows)? _left;
 
         private void InitPan() => Hand = new PanHand(this, MonthRoot)
         {
@@ -169,9 +172,7 @@ namespace Killendar.Views
         {
             if (_pan == null) return;   // pressed and never moved
             if (!keep) { ClosePan(restore: true); return; }
-            Hand.SettleAt(_visibleWeeks > 0
-                ? Math.Round(Hand.Position)
-                : ClampWeeks(Math.Round((StartOfGrid(_anchor) - _pan.GridStart).TotalDays / 7)));
+            Hand.SettleAt(ClampWeeks(PanHand.RestOnWeek(Hand.Position)));
         }
 
         /// <summary>Back to the ordinary grid, at the date the hand left it on or the one it started from.</summary>
@@ -185,6 +186,11 @@ namespace Killendar.Views
             {
                 _anchor = pan.Anchor;
                 _rollingStart = pan.RollingStart;
+            }
+            else if (_visibleWeeks <= 0)
+            {
+                var start = AddDaysClamped(pan.GridStart, pan.Built * 7);
+                _left = start == StartOfGrid(_anchor) ? null : (start, pan.Rows);
             }
             CalClip.ClipToBounds = false;
             CalGrid.Margin = new Thickness(0);

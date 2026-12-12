@@ -294,7 +294,8 @@ namespace Killendar.Views
         /// <summary>
         /// Where a view made of whole pages comes to rest. <paramref name="at"/> and <paramref name="from"/> count
         /// pages, and <paramref name="room"/> is the part of a page that scrolls past the view's foot: 0 when a page
-        /// fits. With two pages in view, a quarter of the way over in the direction of the drag is enough.
+        /// fits. With two pages in view, a tenth of the way over in the direction of the drag is enough, so a short
+        /// drag goes on instead of springing back.
         /// </summary>
         internal static double Rest(double at, double from, double room)
         {
@@ -302,7 +303,18 @@ namespace Killendar.Views
             double local = at - page;
             if (local <= room + 1e-9) return at;
             double over = (local - room) / (1 - room);
-            return over >= (at >= from ? 0.25 : 0.75) ? page + 1 : page + room;
+            return over >= (at >= from ? Enough : 1 - Enough) ? page + 1 : page + room;
+        }
+
+        /// <summary>How much of a page or a week a drag has to cover to count.</summary>
+        private const double Enough = 0.1;
+
+        /// <summary>The week a drag of <paramref name="weeks"/> comes to rest on: the nearest, except that a short
+        /// drag moves one week instead of none.</summary>
+        internal static double RestOnWeek(double weeks)
+        {
+            double near = Math.Round(weeks);
+            return near == 0 && Math.Abs(weeks) >= Enough ? Math.Sign(weeks) : near;
         }
 
         /// <summary>The page a resting position is on.</summary>

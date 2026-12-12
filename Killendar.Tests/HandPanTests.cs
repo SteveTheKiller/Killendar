@@ -39,25 +39,25 @@ namespace Killendar.Tests
         [InlineData("NoIdleShadow")]
         public void TheHandDragsTheView(string mode) => ScratchUiProcess.Run(typeof(HandPanFixture), mode);
 
-        // A page that fits: past a quarter in the direction of the drag goes on to the next one.
+        // A page that fits: past a tenth in the direction of the drag goes on to the next one.
         [Theory]
-        [InlineData(0.2, 0)]
-        [InlineData(0.3, 1)]
-        [InlineData(1.1, 1)]
+        [InlineData(0.05, 0)]
+        [InlineData(0.12, 1)]
+        [InlineData(1.05, 1)]
         [InlineData(1.3, 2)]
-        [InlineData(-0.2, 0)]
-        [InlineData(-0.3, -1)]
-        [InlineData(-1.1, -1)]
+        [InlineData(-0.05, 0)]
+        [InlineData(-0.12, -1)]
+        [InlineData(-1.05, -1)]
         [InlineData(-2.0, -2)]
-        public void AQuarterOfTheWayIsEnough(double at, double rest) => Assert.Equal(rest, PanHand.Rest(at, 0, 0), 6);
+        public void ATenthOfTheWayIsEnough(double at, double rest) => Assert.Equal(rest, PanHand.Rest(at, 0, 0), 6);
 
         // A page with 0.4 of itself past the foot: it rests anywhere inside that, and otherwise at an edge.
         [Theory]
         [InlineData(0.25, 0.25)]
-        [InlineData(0.5, 0.4)]
-        [InlineData(0.6, 1)]
+        [InlineData(0.45, 0.4)]
+        [InlineData(0.5, 1)]
         [InlineData(1.1, 1.1)]
-        [InlineData(-0.1, 0)]
+        [InlineData(-0.05, 0)]
         [InlineData(-0.3, -0.6)]
         public void ATallPageRestsWhereItWasLeft(double at, double rest) => Assert.Equal(rest, PanHand.Rest(at, 0.1, 0.4), 6);
     }
@@ -170,10 +170,10 @@ namespace Killendar.Tests
             // A third of the way: the day grabbed stays under the pointer, the next period follows it with nothing
             // between, and the title is already the one letting go would land on.
             view.Hand.Grab(new Point(0, 0));
-            view.PanTo(new Vector(-0.1 * width, 5));
+            view.PanTo(new Vector(-0.08 * width, 5));
             Settle();
-            AssertLeft(body, first, -0.1 * width);
-            AssertLeft(body, first.AddDays(step), 0.9 * width);
+            AssertLeft(body, first, -0.08 * width);
+            AssertLeft(body, first.AddDays(step), 0.92 * width);
             Assert.Equal(before, label.Text);
             view.PanTo(new Vector(-width / 3, 90));
             Settle();

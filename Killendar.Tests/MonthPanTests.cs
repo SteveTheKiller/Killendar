@@ -147,6 +147,42 @@ namespace Killendar.Tests
                 Settle();
                 Assert.Equal(Looks(view), slid);
 
+                // Let go after a little: the view stays on the week it was dragged to, either way, through a repaint too.
+                foreach (int way in new[] { 1, -1 })
+                {
+                    calendar.GoTo(new DateTime(2026, 12, 16));
+                    Settle();
+                    Press(view);
+                    view.PanTo(-row * 0.2 * way);
+                    Release(view, keep: true);
+                    Finish(view);
+                    Assert.Equal(first.AddDays(7 * way), GridStart(view));
+                    Assert.Equal(rows, (int)Field(view, "_gridRows")!);
+                    calendar.Refresh();
+                    Assert.Equal(first.AddDays(7 * way), GridStart(view));
+                    if (!rolling) Assert.Equal(before, label.Text);
+
+                    // Escape in the next drag goes back there, not to the first of the month.
+                    Press(view);
+                    view.PanTo(-row * 2);
+                    Release(view, keep: false);
+                    Settle();
+                    Assert.Equal(first.AddDays(7 * way), GridStart(view));
+
+                    // A chip is dropped on the day under the pointer, not the one a whole month would have there.
+                    Assert.Equal(first.AddDays(7 * way), typeof(MonthView).GetMethod("CellDayAt", Hidden)!.Invoke(view, new object[] { new Point(1, 1) }));
+                }
+                // The same date asked for again shows its whole month.
+                calendar.GoTo(new DateTime(2026, 12, 16));
+                if (!rolling) Assert.Equal(first, GridStart(view));
+                calendar.GoTo(new DateTime(2027, 5, 1));
+                calendar.GoTo(new DateTime(2026, 12, 16));
+                Settle();
+                first = GridStart(view);
+                rows = (int)Field(view, "_gridRows")!;
+                before = label.Text;
+                Press(view);
+
                 // Three weeks up, past a month and, farther on, past the weeks first built: a day stays under the hand.
                 foreach (double weeks in new[] { 3.25, 9.5, 30.0, 3.25 })
                 {
@@ -156,11 +192,11 @@ namespace Killendar.Tests
                 }
                 Assert.NotEqual(before, label.Text);
 
-                // Letting go settles: January, or the rolling weeks three on.
+                // Letting go settles on the nearest week, three on.
                 Release(view, keep: true);
                 Finish(view);
                 Assert.Null(Field(view, "_pan"));
-                Assert.Equal(rolling ? first.AddDays(21) : new DateTime(2026, 12, 27), GridStart(view));
+                Assert.Equal(first.AddDays(21), GridStart(view));
                 Assert.Equal(calendar.Anchor, view.Anchor);
                 Assert.Equal(rolling ? new DateTime(2027, 1, 6) : new DateTime(2027, 1, 16), calendar.Anchor);
                 if (!rolling) Assert.Equal("January 2027", label.Text);

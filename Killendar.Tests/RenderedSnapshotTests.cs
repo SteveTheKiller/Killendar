@@ -183,6 +183,13 @@ namespace Killendar.Tests
                     month.PanTo(-2.5 * clip.ActualHeight / (rolling ? 4 : 5));
                     Save(window, prefix + (rolling ? "16-month-dragged-rolling.png" : "15-month-dragged.png"));
                     month.Hand.LetGo(keep: false);
+                    if (rolling) continue;
+                    // Dragged down a little and let go: the month rests a week earlier.
+                    month.Hand.Grab(new Point(0, 0));
+                    month.PanTo(0.2 * clip.ActualHeight / 5);
+                    month.Hand.LetGo(keep: true);
+                    month.Hand.FinishSettling();
+                    Save(window, prefix + "19-month-left.png");
                 }
 
                 // Week held part way into the week with the all-day holidays, and Year part way into the next one.
