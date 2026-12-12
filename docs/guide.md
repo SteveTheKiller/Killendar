@@ -90,7 +90,7 @@ killendar create <json>
 killendar --help
 ```
 
-- `agenda` lists the appointments from a date for 1 to 31 days, as JSON. It reads the active Killendar, or the one given with `--database`, without changing it. An encrypted Killendar cannot be read this way.
+- `agenda` lists the appointments from a date for 1 to 31 days, as JSON. It reads the Killendar that is open and unlocked in the running app, encrypted or not, without changing it. With `--database` it reads the file you name instead, and the app does not have to be running; an encrypted file cannot be read that way.
 - `create` adds an appointment to the Killendar that is open and unlocked in the running app.
 - Output is JSON; an optional trailing `--json` is accepted.
 

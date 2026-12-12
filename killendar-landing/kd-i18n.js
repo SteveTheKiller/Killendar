@@ -8533,6 +8533,46 @@ Object.entries({
   "zh-TW": "按住空白鍵並拖曳，可將任何檢視移到其他日期。"
 }).forEach(([lang, text]) => { if (I18N[lang]) I18N[lang]["f1p"] += text; });
 
+// The MCP page: an agenda read goes through the open, unlocked app, as creating an appointment does,
+// so it covers encrypted Killendars too. Each row is the agenda tile, the first sentence of the
+// privacy paragraph (the rest of that paragraph stands) and the second limit.
+Object.entries({
+  "en": ["See up to 31 days of events while Killendar is open and unlocked.", "The agenda lookup reads the calendar through the open Killendar app without changing it.", "Reading the agenda requires Killendar to be open and unlocked."],
+  "ar": ["اطّلع على أحداث تصل إلى 31 يومًا ما دام Killendar مفتوحًا وغير مقفل.", "يقرأ استعلام جدول الأعمال التقويم عبر تطبيق Killendar المفتوح دون تغييره.", "تتطلب قراءة جدول الأعمال أن يكون Killendar مفتوحًا وغير مقفل."],
+  "bn": ["Killendar খোলা ও আনলক থাকা অবস্থায় সর্বোচ্চ 31 দিনের ইভেন্ট দেখুন।", "এজেন্ডা দেখা খোলা Killendar অ্যাপের মাধ্যমে ক্যালেন্ডারটি না বদলে পড়ে।", "এজেন্ডা পড়ার জন্য Killendar খোলা ও আনলক থাকতে হবে।"],
+  "cs": ["Zobrazení událostí až na 31 dní, dokud je Killendar otevřený a odemčený.", "Dotaz na agendu čte kalendář přes otevřenou aplikaci Killendar a nemění ho.", "Čtení agendy vyžaduje otevřený a odemčený Killendar."],
+  "de": ["Bis zu 31 Tage an Terminen sehen, solange Killendar geöffnet und entsperrt ist.", "Die Agenda-Abfrage liest den Kalender über die geöffnete Killendar-App, ohne ihn zu ändern.", "Zum Lesen der Agenda muss Killendar geöffnet und entsperrt sein."],
+  "es": ["Ver hasta 31 días de eventos mientras Killendar está abierto y desbloqueado.", "La consulta de la agenda lee el calendario a través de la app Killendar abierta, sin modificarlo.", "Para leer la agenda, Killendar debe estar abierto y desbloqueado."],
+  "fa": ["تا وقتی Killendar باز و قفل‌گشوده است، تا 31 روز رویداد را ببینید.", "جستجوی دستور کار تقویم را از طریق برنامه Killendar باز و بدون تغییر می‌خواند.", "خواندن دستور کار به باز و قفل‌گشوده بودن Killendar نیاز دارد."],
+  "fr": ["Voir jusqu'à 31 jours d'événements pendant que Killendar est ouvert et déverrouillé.", "La consultation de l'agenda lit le calendrier par l'app Killendar ouverte, sans le modifier.", "Lire l'agenda nécessite que Killendar soit ouvert et déverrouillé."],
+  "he": ["ראו עד 31 ימים של אירועים בזמן ש-Killendar פתוח ובלתי נעול.", "חיפוש ביומן הפגישות קורא את לוח השנה דרך יישום Killendar הפתוח בלי לשנות אותו.", "קריאת יומן הפגישות דורשת ש-Killendar יהיה פתוח ובלתי נעול."],
+  "hi": ["Killendar के खुले और अनलॉक होने पर 31 दिन तक के इवेंट देखें।", "एजेंडा खोज खुले Killendar ऐप के ज़रिए कैलेंडर को बदले बिना पढ़ती है।", "एजेंडा पढ़ने के लिए Killendar का खुला और अनलॉक होना ज़रूरी है।"],
+  "hu": ["Akár 31 nap eseményeinek megtekintése, amíg a Killendar nyitva van és fel van oldva.", "A napirend lekérdezése a megnyitott Killendar alkalmazáson keresztül, módosítás nélkül olvassa a naptárat.", "A napirend olvasásához a Killendarnak nyitva és feloldva kell lennie."],
+  "id": ["Lihat acara hingga 31 hari selama Killendar terbuka dan tidak terkunci.", "Pencarian agenda membaca kalender melalui aplikasi Killendar yang terbuka tanpa mengubahnya.", "Membaca agenda mengharuskan Killendar terbuka dan tidak terkunci."],
+  "it": ["Vedere fino a 31 giorni di eventi mentre Killendar è aperto e sbloccato.", "La consultazione dell'agenda legge il calendario tramite l'app Killendar aperta, senza modificarlo.", "Per leggere l'agenda Killendar deve essere aperto e sbloccato."],
+  "ja": ["Killendar が開いていてロック解除されている間に、最大 31 日分の予定を確認できます。", "予定表の取得は、開いている Killendar アプリを通じてカレンダーを変更せずに読み取ります。", "予定表を読み取るには、Killendar が開いていてロック解除されている必要があります。"],
+  "kk": ["Killendar ашық әрі құлпы ашылған кезде 31 күнге дейінгі оқиғаларды көру.", "Күн тәртібін сұрау күнтізбені ашық Killendar қолданбасы арқылы өзгертпей оқиды.", "Күн тәртібін оқу үшін Killendar ашық әрі құлпы ашылған болуы керек."],
+  "ko": ["Killendar가 열려 있고 잠금이 해제된 동안 최대 31일 분량의 일정을 확인합니다.", "일정 목록 조회는 열려 있는 Killendar 앱을 통해 캘린더를 변경하지 않고 읽습니다.", "일정 목록을 읽으려면 Killendar가 열려 있고 잠금이 해제되어 있어야 합니다."],
+  "nb": ["Se opptil 31 dager med hendelser mens Killendar er åpen og ulåst.", "Agendaoppslaget leser kalenderen gjennom den åpne Killendar-appen uten å endre den.", "For å lese agendaen må Killendar være åpen og ulåst."],
+  "pl": ["Zobacz wydarzenia z maksymalnie 31 dni, gdy Killendar jest otwarty i odblokowany.", "Odczyt planu czyta kalendarz przez otwartą aplikację Killendar, bez jego zmieniania.", "Odczyt planu wymaga, aby Killendar był otwarty i odblokowany."],
+  "pt": ["Ver até 31 dias de eventos enquanto o Killendar está aberto e desbloqueado.", "A consulta da agenda lê o calendário pelo app Killendar aberto, sem alterá-lo.", "Para ler a agenda, o Killendar precisa estar aberto e desbloqueado."],
+  "ru": ["Просматривайте события на срок до 31 дня, пока Killendar открыт и разблокирован.", "Запрос повестки читает календарь через открытое приложение Killendar, не изменяя его.", "Для чтения повестки Killendar должен быть открыт и разблокирован."],
+  "sl": ["Preglej dogodke za največ 31 dni, ko je Killendar odprt in odklenjen.", "Poizvedba po dnevnem redu bere koledar prek odprtega programa Killendar in ga ne spreminja.", "Za branje dnevnega reda mora biti Killendar odprt in odklenjen."],
+  "sv": ["Se händelser upp till 31 dagar fram medan Killendar är öppen och upplåst.", "Agendaläsningen läser kalendern via den öppna Killendar-appen utan att ändra den.", "För att läsa agendan måste Killendar vara öppen och upplåst."],
+  "tr": ["Killendar açık ve kilitsizken 31 güne kadar etkinliği görün.", "Ajanda sorgusu takvimi açık Killendar uygulaması üzerinden, değiştirmeden okur.", "Ajandayı okumak için Killendar'ın açık ve kilitsiz olması gerekir."],
+  "uk": ["Переглядайте події на строк до 31 дня, поки Killendar відкритий і розблокований.", "Запит розкладу читає календар через відкритий застосунок Killendar, не змінюючи його.", "Щоб прочитати розклад, Killendar має бути відкритий і розблокований."],
+  "ur": ["Killendar کے کھلے اور غیر مقفل ہونے پر 31 دن تک کے واقعات دیکھیں۔", "ایجنڈا کی تلاش کھلی ہوئی Killendar ایپ کے ذریعے کیلنڈر کو بدلے بغیر پڑھتی ہے۔", "ایجنڈا پڑھنے کے لیے Killendar کا کھلا اور غیر مقفل ہونا ضروری ہے۔"],
+  "vi": ["Xem sự kiện trong tối đa 31 ngày khi Killendar đang mở và đã mở khóa.", "Tra cứu lịch trình đọc lịch qua ứng dụng Killendar đang mở mà không thay đổi lịch.", "Để đọc lịch trình, Killendar phải đang mở và đã mở khóa."],
+  "zh-CN": ["在 Killendar 打开且已解锁时，查看最多 31 天的事件。", "日程查询通过已打开的 Killendar 应用读取日历，不会更改它。", "读取日程需要 Killendar 处于打开且已解锁状态。"],
+  "zh-TW": ["在 Killendar 開啟且已解鎖時，檢視最多 31 天的事件。", "行程查詢透過已開啟的 Killendar 應用讀取日曆，不會更改它。", "讀取行程需要 Killendar 處於開啟且已解鎖狀態。"]
+}).forEach(([lang, texts]) => {
+  const strings = I18N[lang];
+  if (!strings) return;
+  strings["kdm_tool_1_b"] = texts[0];
+  if (strings["kdm_priv_1"]) strings["kdm_priv_1"] = strings["kdm_priv_1"].replace(/^[^.。।۔]*[.。।۔]/, texts[1]);
+  strings["kdm_limit_2"] = texts[2];
+});
+
 // 1.6.0: the Year view, the shortcuts the Technical page listed in English only, F9 for the
 // appointment panel, and the captions of shots 13 to 16. Shortcut wording is the app's own.
 (function () {
