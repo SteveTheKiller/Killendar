@@ -82,6 +82,10 @@ namespace Killendar.Tests
 
         private static readonly DateTime Today = DateTime.Today;
 
+        /// <summary>Today, or the Friday before on a weekend, when the Demo calendar has nothing to list or remind of.</summary>
+        private static readonly DateTime WorkDay =
+            Today.AddDays(Today.DayOfWeek switch { DayOfWeek.Saturday => -1, DayOfWeek.Sunday => -2, _ => 0 });
+
         internal static readonly Shot[] Shots =
         [
             new("01", "month-dark-red", Theme.Dark, Accent.Red, 1440, 900, s =>
@@ -110,14 +114,14 @@ namespace Killendar.Tests
             {
                 s.Calendar.SelectView("Month");
                 s.Calendar.GoTo(Today);
-                Call(s.Window, "ShowDayAgenda", Today, (Guid?)null);
+                Call(s.Window, "ShowDayAgenda", WorkDay,(Guid?)null);
             }, SidebarRight: true),
             new("06", "reminders-mourning", Theme.Mourning, null, 1440, 900, s =>
             {
                 s.Calendar.SelectView("Week");
-                s.Calendar.GoTo(Today);
+                s.Calendar.GoTo(WorkDay);
                 var reminders = new RemindersWindow();
-                var due = s.Store.GetOnDay(Today).Where(e => !e.AllDay && e.Start.Date == Today && e.Start.Hour >= 8).OrderBy(e => e.Start).Take(2)
+                var due = s.Store.GetOnDay(WorkDay).Where(e => !e.AllDay && e.Start.Date == WorkDay &&e.Start.Hour >= 8).OrderBy(e => e.Start).Take(2)
                     .Select(e => new DueReminder(e.Id, e.Start, e.Title, e.Location, e.Start, e.End, false, e.Start.AddMinutes(-10)))
                     .ToList();
                 var describe = (Func<DueReminder, string>)Delegate.CreateDelegate(typeof(Func<DueReminder, string>), s.Window,
