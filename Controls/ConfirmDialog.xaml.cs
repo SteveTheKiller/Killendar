@@ -152,9 +152,11 @@ namespace Killendar.Controls
         // and red words over the theme's button face; on hover and press it fills with the red and the words take
         // whichever of white or near-black reads on it. 98SE's beveled gray button keeps its face and edge, and the
         // red is the words alone. OutlineButton's template reads its brushes by key, so the button's own resources
-        // answer those keys. The dialog is modal, so the theme can't change under it.
+        // answer those keys. The dialog is modal, so the theme can't change under it. A Windows contrast theme keeps
+        // its own colors: no red, and the button stays the plain outline one.
         private static void PaintDanger(System.Windows.Controls.Button button)
         {
+            if (KillerFamily.Accessibility.HighContrastResources.GetIsActive(button) || SystemParameters.HighContrast) return;
             if (button.TryFindResource("DangerRed") is not System.Windows.Media.SolidColorBrush red) return;
             var words = OnRed(red.Color);
             if (button.TryFindResource("UseDialogCaption") is true)

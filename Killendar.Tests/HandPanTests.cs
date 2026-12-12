@@ -491,7 +491,7 @@ namespace Killendar.Tests
         }
 
         /// <summary>WPF takes the mouse only for a window it has seen the pointer enter.</summary>
-        private static void PointerIsInside(Window window)
+        internal static void PointerIsInside(Window window)
         {
             var mouse = Field(PresentationSource.FromVisual(window), "_mouse")!;
             mouse = mouse.GetType().GetProperty("Value", BindingFlags.Public | Hidden)?.GetValue(mouse) ?? mouse;
@@ -500,7 +500,7 @@ namespace Killendar.Tests
 
         /// <summary>One report from the mouse, as WPF's window hook makes it from a mouse message. A message itself is
         /// no use here: WPF drops one that comes while the window is not under the real pointer.</summary>
-        private static void Send(Window window, string actions, Point screen)
+        internal static void Send(Window window, string actions, Point screen)
         {
             var source = (HwndSource)PresentationSource.FromVisual(window);
             var at = new POINT { X = (int)Math.Round(screen.X), Y = (int)Math.Round(screen.Y) };

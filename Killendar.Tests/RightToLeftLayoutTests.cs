@@ -80,6 +80,7 @@ namespace Killendar.Tests
             Assert.Contains("switch (Services.MirroredKeys.Logical(e.Key, menu.FlowDirection))", Read("Controls", "DatePickerFlyout.cs"));
             Assert.Contains("MirroredKeys.Logical(e.SystemKey, FlowDirection) == Key.Right", Read("Shell", "Shortcuts.cs"));
             Assert.Contains("(Services.MirroredKeys.Logical(Key.Left, FlowDirection), altShift", Read("Shell", "SidebarDock.cs"));
+            Assert.Contains("NudgeSv(Services.MirroredKeys.Logical(e.Key, _svArea.FlowDirection)", Read("Controls", "ColorPickerDialog.cs"));
         }
 
         [Fact]

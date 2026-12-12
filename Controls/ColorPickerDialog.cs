@@ -192,7 +192,8 @@ namespace Killendar.Controls
             KeyStop(_svArea, L("Str_Color_SatValue", "Saturation and brightness"), null);
             _svArea.KeyDown += (_, e) =>
             {
-                if (ColorPickerKeys.NudgeSv(e.Key, Keyboard.Modifiers.HasFlag(ModifierKeys.Shift), _s, _v) is not { } sv) return;
+                // The square is mirrored with the window, so Left and Right trade places with it.
+                if (ColorPickerKeys.NudgeSv(Services.MirroredKeys.Logical(e.Key, _svArea.FlowDirection), Keyboard.Modifiers.HasFlag(ModifierKeys.Shift), _s, _v) is not { } sv) return;
                 (_s, _v) = sv;
                 SyncFromHsv();
                 e.Handled = true;

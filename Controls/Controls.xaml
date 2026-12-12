@@ -801,6 +801,11 @@
                             <Setter TargetName="PART_MonthView" Property="Visibility" Value="Hidden"/>
                             <Setter TargetName="PART_YearView" Property="Visibility" Value="Visible"/>
                         </DataTrigger>
+                        <!-- Right to left, the two buttons trade sides and their arrows still point outward. -->
+                        <Trigger Property="FlowDirection" Value="RightToLeft">
+                            <Setter TargetName="PART_PreviousButton" Property="Content" Value="&#xE76C;"/>
+                            <Setter TargetName="PART_NextButton" Property="Content" Value="&#xE76B;"/>
+                        </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -1344,6 +1349,10 @@
                         </Trigger>
                         <Trigger Property="Role" Value="TopLevelHeader">
                             <Setter TargetName="SubArrow" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <!-- Right to left, the submenu opens on the left and the arrow points there. -->
+                        <Trigger Property="FlowDirection" Value="RightToLeft">
+                            <Setter TargetName="SubArrow" Property="Text" Value="&#xE76B;"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="MenuBd" Property="Opacity" Value="0.4"/>

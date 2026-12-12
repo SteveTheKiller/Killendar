@@ -1111,7 +1111,7 @@ namespace KillerFamily.Controls
                 // Alt+arrow arrives as a system key, the arrow in SystemKey.
                 var key = e.Key == Key.System ? e.SystemKey : e.Key;
                 bool alt = e.Key == Key.System || (Keyboard.Modifiers & ModifierKeys.Alt) != 0;
-                int by = !alt ? 0 : key switch { Key.Left => -1, Key.Right => 1, Key.Up => -columns, Key.Down => columns, _ => 0 };
+                int by = !alt ? 0 : TileStep(key, columns, root.FlowDirection);
                 if (by != 0) { if (Shift(t, by)) e.Handled = true; return; }
                 if (e.Key is not (Key.Enter or Key.Space)) return;
                 Move(t, !Hidden(t.Key));
@@ -1293,17 +1293,30 @@ namespace KillerFamily.Controls
 
         private static readonly DependencyProperty TileProperty = DependencyProperty.RegisterAttached("Tile", typeof(CardTile), typeof(CardBuilder));
 
-        // Whether a drawer this wide fits between the card face's right edge (in the card's own units) and the right
-        // side of the monitor the card is on. A card not yet on screen counts as fitting.
+        // How far along the order Alt and an arrow move a tile. The tiles run from the right in a right-to-left card, so
+        // Left and Right trade places there and the tile still goes the way the arrow points.
+        internal static int TileStep(Key key, int columns, FlowDirection flow)
+        {
+            int onward = flow == FlowDirection.RightToLeft ? -1 : 1;
+            return key switch { Key.Left => -onward, Key.Right => onward, Key.Up => -columns, Key.Down => columns, _ => 0 };
+        }
+
+        // The keys that go back from a tile's flyout to the card: Escape, and the arrow that points at the card, which is
+        // Right in a right-to-left card because the flyout opens on the left.
+        internal static bool LeavesFlyout(Key key, FlowDirection flow) =>
+            key == Key.Escape || key == (flow == FlowDirection.RightToLeft ? Key.Right : Key.Left);
+
+        // Whether a drawer this wide fits between the card face's right edge (in the card's own units) and the side of
+        // the card's monitor it opens toward: the right, or the left in a right-to-left card, whose units run the other
+        // way on screen. A card not yet on screen counts as fitting.
         private static bool FitsRightOfCard(FrameworkElement card, double faceRight, double width)
         {
             if (PresentationSource.FromVisual(card) is not System.Windows.Interop.HwndSource source) return true;
             IntPtr monitor = MonitorFromWindow(source.Handle, MonitorDefaultToNearest);
             var info = new MonitorInfo { Size = System.Runtime.InteropServices.Marshal.SizeOf<MonitorInfo>() };
             if (monitor == IntPtr.Zero || !GetMonitorInfo(monitor, ref info)) return true;
-            Point edge = card.PointToScreen(new Point(faceRight, 0));
             Point far = card.PointToScreen(new Point(faceRight + width, 0));
-            return Math.Max(edge.X, far.X) <= info.Monitor.Right;
+            return far.X >= info.Monitor.Left && far.X <= info.Monitor.Right;
         }
 
         private const uint MonitorDefaultToNearest = 2;
@@ -1583,9 +1596,16 @@ namespace KillerFamily.Controls
         {
             var chevron = new TextBlock
             {
-                Text = char.ConvertFromUtf32(0xE76C), FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 8, IsHitTestVisible = false,
+                FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 8, IsHitTestVisible = false,
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(30, 12, 0, 0)
             };
+            // It points the way the flyout opens, which is left in a right-to-left card.
+            var arrow = new Style(typeof(TextBlock));
+            arrow.Setters.Add(new Setter(TextBlock.TextProperty, char.ConvertFromUtf32(0xE76C)));
+            var mirrored = new Trigger { Property = FrameworkElement.FlowDirectionProperty, Value = FlowDirection.RightToLeft };
+            mirrored.Setters.Add(new Setter(TextBlock.TextProperty, char.ConvertFromUtf32(0xE76B)));
+            arrow.Triggers.Add(mirrored);
+            chevron.Style = arrow;
             // The chevron takes the tile's own foreground, so it is as bright as the label and dims with it.
             chevron.SetBinding(TextBlock.ForegroundProperty, new System.Windows.Data.Binding(nameof(Control.Foreground)) { Source = button });
             var cell = new Grid();
@@ -1616,7 +1636,7 @@ namespace KillerFamily.Controls
                 picked = true;
                 card.IsOpen = false;
             }));
-            flyout.PreviewKeyDown += (_, e) => byKeyboard = e.Key is Key.Escape or Key.Left;
+            flyout.PreviewKeyDown += (_, e) => byKeyboard = LeavesFlyout(e.Key, flyout.FlowDirection);
             flyout.Opened += (_, _) =>
             {
                 picked = byKeyboard = false;
@@ -1673,7 +1693,7 @@ namespace KillerFamily.Controls
             bool byKeyboard = false;
             flyout.PreviewKeyDown += (_, e) =>
             {
-                byKeyboard = e.Key is Key.Escape or Key.Left;
+                byKeyboard = LeavesFlyout(e.Key, flyout.FlowDirection);
                 if (byKeyboard) { flyout.IsOpen = false; e.Handled = true; }
             };
             flyout.Opened += (_, _) =>
