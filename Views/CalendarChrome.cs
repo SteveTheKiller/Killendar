@@ -267,9 +267,9 @@ namespace Killendar.Views
 
         /// <summary>
         /// The appointment's right-click card (a family tile card): its title and time in the header with
-        /// Delete at its right, then Open, Edit, Duplicate and Edit the series as tiles. Dragging or editing
-        /// a chip only ever moves that date, so rescheduling the SERIES gets its own tile (2026-07-31); on a
-        /// single appointment it stays in its place, dimmed. Another Killendar's appointment is read only, so
+        /// Delete at its right, then Open, Edit and Duplicate as tiles. Dragging or editing a chip only ever
+        /// moves that date, so on a repeating appointment Edit opens a flyout of two tiles, once or the whole
+        /// SERIES; on a single one it just edits. Another Killendar's appointment is read only, so
         /// only Open is live there. A view adds its own tiles after these through extendCard (month: Add
         /// appointment and Shrink or Expand). The chip's own card wins over the day cell's card because it
         /// is the closer one.
@@ -286,19 +286,29 @@ namespace Killendar.Views
             menu.Items.Add(KillendarCards.Header(menu, title, meta,
                 L("Str_Ctx_Delete"), "Ctrl+Delete", () => DeleteRequested?.Invoke(ev), deleteEnabled: !other));
 
-            // E8E5 opens, E70F edits this date, E8C8 copies, and E8EE (repeat) edits the whole series, so
-            // no two tiles share a glyph.
+            // E8E5 opens, E70F edits, E8C8 copies, and in Edit's own flyout E8EE (repeat) edits the whole series.
+            void EditOnce() => EditRequested?.Invoke(ev);
+            var edit = new CardTile(Glyph(0xE70F), L("Str_Side_Edit"), null, EditOnce, Enabled: !other) { Shown = L("Str_Btn_Edit") };
+            if (ev.SeriesId != null)
+                edit = edit with
+                {
+                    FlyoutTiles =
+                    [
+                        [
+                            new(Glyph(0xE70F), L("Str_Ctx_EditOnce"), null, EditOnce),
+                            new(Glyph(0xE8EE), L("Str_Ctx_EditSeries"), null, () => EditSeriesRequested?.Invoke(ev)),
+                        ],
+                    ],
+                };
             var tiles = new List<CardTile>
             {
                 new(Glyph(0xE8E5), L("Str_Ctx_OpenAppointment"), "Enter", () => onClick(ev)) { Shown = L("Str_Ctx_Open") },
-                new(Glyph(0xE70F), L("Str_Side_Edit"), null, () => EditRequested?.Invoke(ev), Enabled: !other) { Shown = L("Str_Btn_Edit") },
+                edit,
                 new(Glyph(0xE8C8), L("Str_Ctx_Duplicate"), "Ctrl+D", () => DuplicateRequested?.Invoke(ev), Enabled: !other),
-                new(Glyph(0xE8EE), L("Str_Ctx_EditSeries"), null, () => EditSeriesRequested?.Invoke(ev),
-                    Enabled: !other && ev.SeriesId != null),
             };
             extendCard?.Invoke(menu, tiles);
             // Customizable (kit CardEdit): Open always shows and Delete stays in the header. Every tile starts on
-            // the card, since even month's six make two full rows.
+            // the card, since even month's five fill two rows.
             menu.Items.Add(KillendarCards.EditableGrid(menu, "Appointment", [Glyph(0xE8E5)], [], tiles));
             if (!other)
             {

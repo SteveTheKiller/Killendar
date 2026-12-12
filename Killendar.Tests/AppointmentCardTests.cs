@@ -14,7 +14,7 @@ using Xunit;
 namespace Killendar.Tests
 {
     /// <summary>An appointment's right-click menu is a family card: the appointment's own title on
-    /// top with Delete in the header, then tiles for Open, Edit, Duplicate and the series. Another
+    /// top with Delete in the header, then tiles for Open, Edit and Duplicate. Another
     /// Killendar's appointment is read only, so only Open stays lit.</summary>
     [Collection("Calendar settings")]
     public sealed class AppointmentCardTests
@@ -37,7 +37,7 @@ namespace Killendar.Tests
 
             Assert.Equal("Dentist", AutomationProperties.GetName((MenuItem)card.Items[0]));
             Assert.Equal("Ctrl+Delete", AutomationProperties.GetAcceleratorKey(HeaderDelete(card)!));
-            Assert.Equal(["Enter", "", "Ctrl+D", ""],
+            Assert.Equal(["Enter", "", "Ctrl+D"],
                 Tiles(card).Select(b => AutomationProperties.GetAcceleratorKey(b)).ToArray());
             Assert.Contains("(Ctrl+D)", (string)Tiles(card)[2].ToolTip);
         });
@@ -52,12 +52,42 @@ namespace Killendar.Tests
         });
 
         [Fact]
-        public void OneDateOfASeriesAlsoOffersTheSeries() => OnSta(() =>
+        public void OneDateOfASeriesAsksWhichToEdit() => OnSta(() =>
         {
-            var plain = CalendarChrome.AppointmentCard(Appointment(), other: false, _ => { });
-            var dated = CalendarChrome.AppointmentCard(Appointment(series: Guid.NewGuid()), other: false, _ => { });
-            Assert.False(Tiles(plain)[3].IsEnabled);
-            Assert.True(Tiles(dated)[3].IsEnabled);
+            static CardTile[] Built(CalendarEvent ev, bool other = false)
+            {
+                CardTile[] tiles = [];
+                CalendarChrome.AppointmentCard(ev, other, _ => { }, (_, list) => tiles = [.. list]);
+                return tiles;
+            }
+            var plain = Appointment();
+            var dated = Appointment(series: Guid.NewGuid());
+            var ran = new System.Collections.Generic.List<(string Action, CalendarEvent Event)>();
+            var keepEdit = CalendarChrome.EditRequested;
+            var keepSeries = CalendarChrome.EditSeriesRequested;
+            try
+            {
+                CalendarChrome.EditRequested = e => ran.Add(("once", e));
+                CalendarChrome.EditSeriesRequested = e => ran.Add(("series", e));
+
+                // An appointment that doesn't repeat has nothing to ask.
+                Assert.Equal(3, Built(plain).Length);
+                Assert.Null(Built(plain)[1].FlyoutTiles);
+                Built(plain)[1].Run!();
+
+                Assert.Equal(3, Built(dated).Length);
+                var choices = Assert.Single(Built(dated)[1].FlyoutTiles!);
+                Assert.Equal([Services.LocaleManager.Loc("Str_Ctx_EditOnce"), Services.LocaleManager.Loc("Str_Ctx_EditSeries")], choices.Select(t => t.Caption).ToArray());
+                foreach (var choice in choices) choice.Run!();
+                Assert.Equal([("once", plain), ("once", dated), ("series", dated)], ran);
+
+                Assert.False(Built(dated, other: true)[1].Enabled);
+            }
+            finally
+            {
+                CalendarChrome.EditRequested = keepEdit;
+                CalendarChrome.EditSeriesRequested = keepSeries;
+            }
         });
 
         [Fact]

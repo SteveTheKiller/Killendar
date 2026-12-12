@@ -426,6 +426,7 @@
     <sys:String x:Key="Str_Kc_CopyFailed">کاپی ناکام ہو گئی: {0}</sys:String>
     <sys:String x:Key="Str_Ctx_AddAppointment">اپائنٹمنٹ شامل کریں</sys:String>
     <sys:String x:Key="Str_Ctx_EditSeries">سیریز میں ترمیم کریں</sys:String>
+    <sys:String x:Key="Str_Ctx_EditOnce">صرف اسی میں ترمیم کریں</sys:String>
     <sys:String x:Key="Str_Ctx_Duplicate">نقل بنائیں</sys:String>
     <sys:String x:Key="Str_Ctx_OpenAppointment">اپائنٹمنٹ کھولیں</sys:String>
     <sys:String x:Key="Str_Ctx_Shrink">چھوٹا کریں</sys:String>

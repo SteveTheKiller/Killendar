@@ -426,6 +426,7 @@
     <sys:String x:Key="Str_Kc_CopyFailed">کپی ناموفق بود: {0}</sys:String>
     <sys:String x:Key="Str_Ctx_AddAppointment">افزودن قرار ملاقات</sys:String>
     <sys:String x:Key="Str_Ctx_EditSeries">ویرایش مجموعه تکرارها</sys:String>
+    <sys:String x:Key="Str_Ctx_EditOnce">ویرایش فقط همین یکی</sys:String>
     <sys:String x:Key="Str_Ctx_Duplicate">تکثیر</sys:String>
     <sys:String x:Key="Str_Ctx_OpenAppointment">باز کردن قرار ملاقات</sys:String>
     <sys:String x:Key="Str_Ctx_Shrink">کوچک کردن</sys:String>

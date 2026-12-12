@@ -426,6 +426,7 @@
     <sys:String x:Key="Str_Kc_CopyFailed">복사하지 못했습니다: {0}</sys:String>
     <sys:String x:Key="Str_Ctx_AddAppointment">일정 추가</sys:String>
     <sys:String x:Key="Str_Ctx_EditSeries">반복 일정 편집</sys:String>
+    <sys:String x:Key="Str_Ctx_EditOnce">이번만 편집</sys:String>
     <sys:String x:Key="Str_Ctx_Duplicate">복제</sys:String>
     <sys:String x:Key="Str_Ctx_OpenAppointment">일정 열기</sys:String>
     <sys:String x:Key="Str_Ctx_Shrink">줄이기</sys:String>

@@ -640,6 +640,7 @@
     <!-- Menus contextuels -->
     <sys:String x:Key="Str_Ctx_AddAppointment">Ajouter un rendez-vous</sys:String>
     <sys:String x:Key="Str_Ctx_EditSeries">Modifier la série</sys:String>
+    <sys:String x:Key="Str_Ctx_EditOnce">Modifier celui-ci</sys:String>
     <sys:String x:Key="Str_Ctx_Duplicate">Dupliquer</sys:String>
     <sys:String x:Key="Str_Ctx_Open">Ouvrir</sys:String>
 

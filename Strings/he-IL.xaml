@@ -426,6 +426,7 @@
     <sys:String x:Key="Str_Kc_CopyFailed">ההעתקה נכשלה: {0}</sys:String>
     <sys:String x:Key="Str_Ctx_AddAppointment">הוספת פגישה</sys:String>
     <sys:String x:Key="Str_Ctx_EditSeries">עריכת הסדרה</sys:String>
+    <sys:String x:Key="Str_Ctx_EditOnce">עריכה חד-פעמית</sys:String>
     <sys:String x:Key="Str_Ctx_Duplicate">שכפול</sys:String>
     <sys:String x:Key="Str_Ctx_OpenAppointment">פתיחת הפגישה</sys:String>
     <sys:String x:Key="Str_Ctx_Shrink">כיווץ</sys:String>

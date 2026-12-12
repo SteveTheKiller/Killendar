@@ -426,6 +426,7 @@
     <sys:String x:Key="Str_Kc_CopyFailed">فشل النسخ: {0}</sys:String>
     <sys:String x:Key="Str_Ctx_AddAppointment">إضافة موعد</sys:String>
     <sys:String x:Key="Str_Ctx_EditSeries">تحرير السلسلة</sys:String>
+    <sys:String x:Key="Str_Ctx_EditOnce">تحرير هذه المرة فقط</sys:String>
     <sys:String x:Key="Str_Ctx_Duplicate">تكرار</sys:String>
     <sys:String x:Key="Str_Ctx_OpenAppointment">فتح الموعد</sys:String>
     <sys:String x:Key="Str_Ctx_Shrink">تصغير</sys:String>

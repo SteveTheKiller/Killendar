@@ -426,6 +426,7 @@
     <sys:String x:Key="Str_Kc_CopyFailed">कॉपी करना विफल रहा: {0}</sys:String>
     <sys:String x:Key="Str_Ctx_AddAppointment">अपॉइंटमेंट जोड़ें</sys:String>
     <sys:String x:Key="Str_Ctx_EditSeries">श्रृंखला संपादित करें</sys:String>
+    <sys:String x:Key="Str_Ctx_EditOnce">केवल इसे संपादित करें</sys:String>
     <sys:String x:Key="Str_Ctx_Duplicate">डुप्लिकेट करें</sys:String>
     <sys:String x:Key="Str_Ctx_OpenAppointment">अपॉइंटमेंट खोलें</sys:String>
     <sys:String x:Key="Str_Ctx_Shrink">छोटा करें</sys:String>

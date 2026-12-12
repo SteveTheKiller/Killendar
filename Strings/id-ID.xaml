@@ -426,6 +426,7 @@
     <sys:String x:Key="Str_Kc_CopyFailed">Penyalinan gagal: {0}</sys:String>
     <sys:String x:Key="Str_Ctx_AddAppointment">Tambah janji temu</sys:String>
     <sys:String x:Key="Str_Ctx_EditSeries">Edit seri</sys:String>
+    <sys:String x:Key="Str_Ctx_EditOnce">Edit sekali ini saja</sys:String>
     <sys:String x:Key="Str_Ctx_Duplicate">Gandakan</sys:String>
     <sys:String x:Key="Str_Ctx_OpenAppointment">Buka janji temu</sys:String>
     <sys:String x:Key="Str_Ctx_Shrink">Ciutkan</sys:String>

@@ -426,6 +426,7 @@
     <sys:String x:Key="Str_Kc_CopyFailed">Det gick inte att kopiera: {0}</sys:String>
     <sys:String x:Key="Str_Ctx_AddAppointment">Lägg till händelse</sys:String>
     <sys:String x:Key="Str_Ctx_EditSeries">Redigera serien</sys:String>
+    <sys:String x:Key="Str_Ctx_EditOnce">Redigera bara denna</sys:String>
     <sys:String x:Key="Str_Ctx_Duplicate">Duplicera</sys:String>
     <sys:String x:Key="Str_Ctx_OpenAppointment">Öppna händelse</sys:String>
     <sys:String x:Key="Str_Ctx_Shrink">Krymp</sys:String>
