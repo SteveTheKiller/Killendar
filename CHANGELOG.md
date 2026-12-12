@@ -14,9 +14,11 @@ Killendar 1.6.0 adds the Trash Polka theme, eight languages with right-to-left l
 - The all-users install copies the program that is actually running, never whatever file another user has since put at its path.
 - Join opens the checked, normalized meeting address, and a link with spaces or quotes in it is not offered at all.
 - A repeating invite in a time zone that claims to start centuries ago no longer slows every repaint. Its count is worked out per clock change instead of walking every date since it began.
+- The JSON library is updated to System.Text.Json 10.0.16, which patches two denial-of-service vulnerabilities, CVE-2026-128145 and CVE-2026-136570.
 
 ### Fixed
 
+- Selected text in 98SE's text boxes shows white on the selection color, instead of disappearing behind it.
 - Silent installation works when the installer is first started through an 8.3 short path, as winget can do.
 - A sidebar menu too tall for the window fits inside it and scrolls, instead of running past the window's foot.
 - Enter in the file dialog's list opens a highlighted folder, or accepts the highlighted files like the Open button.
