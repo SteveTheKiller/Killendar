@@ -201,7 +201,7 @@
       { src: 'screenshots/12.png', desc: 'A printed month - appointments in their category colors, with the color key at the top' },
       { src: 'screenshots/13.png', desc: 'Year view, Trash Polka theme - the busier the day, the deeper its color' },
       { src: 'screenshots/14.png', desc: 'App Settings, Delirium theme - startup, tray and menu choices in one window' },
-      { src: 'screenshots/15.png', desc: 'An appointment\'s right-click card, Ectoplasm theme - each action is a tile with its shortcut on it' },
+      { src: 'screenshots/15.png', desc: 'An appointment\'s right-click card, Ectoplasm theme - every action is a tile, with its shortcut where it has one' },
       { src: 'screenshots/16.png', desc: 'Week view in Arabic, Trash Polka theme with the blue accent - the whole window reads right to left' }
     ];
     all('.shotfade img[data-idx], .fx-shot img[data-idx]').forEach(function (img) {
