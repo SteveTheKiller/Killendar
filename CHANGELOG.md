@@ -6,97 +6,60 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.6.0] - 2026-12-12
 
-Killendar 1.6.0 adds the Trash Polka theme, eight languages with right-to-left layouts, App Settings and a hand tool for dragging the calendar, and turns every right-click menu into a tile card.
+Killendar 1.6.0 adds eight interface languages, four of them right to left, a hand tool for dragging the calendar, the Trash Polka theme and App Settings. The views are now tabs in the title bar, and right-click menus are tile cards.
 
 ### Security
 
 - A Killendar file from someone else is checked before it opens. A damaged file, or one carrying triggers or views that Killendar never creates, is refused, and its schema cannot run functions with side effects.
 - The all-users install copies the program that is actually running, never whatever file another user has since put at its path.
-- Join opens the checked, normalized meeting address, and a link with spaces or quotes in it is not offered at all.
-- A repeating invite in a time zone that claims to start centuries ago no longer slows every repaint. Its count is worked out per clock change instead of walking every date since it began.
 - The JSON library moves from System.Text.Json 11.0.0 back to 10.0.16, which patches two denial-of-service vulnerabilities, CVE-2026-128145 and CVE-2026-136570.
+- Join opens the checked, normalized meeting address, and a link with spaces or quotes in it is not offered at all.
+- A repeating invite in a time zone that claims to start centuries ago no longer slows every repaint.
 
 ### Fixed
 
-- Selected text in 98SE's text boxes shows white on the selection color, instead of disappearing behind it.
-- Silent installation works when the installer is first started through an 8.3 short path, as winget can do.
-- A sidebar menu too tall for the window fits inside it and scrolls, instead of running past the window's foot.
-- Enter in the file dialog's list opens a highlighted folder, or accepts the highlighted files like the Open button.
-- The file dialog's recent locations open with F4 or Alt+Down, and its path box, sort button and file list have names for screen readers. A folder that finished loading in time is no longer reported as timed out.
-- With rolling weeks, the month that stands out is the one in the middle of the view. After an arrow click it could be one with only a day or two showing.
-- A day in the Year view opens from a click anywhere on it, not only on its number.
 - A calendar exported in the Central Brazilian time zone keeps the right time for dates before 2005 under the current Windows time zone data.
-- A card opened over another card stays open, a card with one, two or four tiles is only as wide as its tiles, the last two of five tiles spread across the card instead of leaving a blank spot, and What's new hands keys back to the window as soon as it starts closing.
+- Silent installation works when the installer is first started through an 8.3 short path, as winget can do.
+- In the file dialog, Enter opens a highlighted folder or accepts the highlighted files, F4 or Alt+Down opens recent locations, and the path box, sort button and file list have names for screen readers. The folder tree scrolls 120 pixels per wheel notch at the Windows default, up from 60, and a folder that finished loading in time is no longer reported as timed out.
+- With rolling weeks, the month that stands out is the one in the middle of the view, and a day in the Year view opens from a click anywhere on it, not only on its number.
+- A sidebar menu too tall for the window fits inside it and scrolls, a card opened over another card stays open, and menus, cards and drop-down lists opened inside a pane keep all four corners rounded.
 - The footer's version, PORTABLE and copyright links open with Enter and Space, and screen readers announce them as links.
-- One mouse wheel notch scrolls 120 pixels at the Windows default in the file dialog's folder tree and the card customize drawer, up from 60 and 40 pixels.
-- A window snapped to half or a quarter of the screen has square corners and a 1px edge, so it stands out from the window beside it.
-- In Light, text fields have a darker edge, so they stand out from the window.
-- The keyboard shortcuts card fits its list and keyboard map, instead of stretching to its widest size and leaving them in empty space.
-- Pane and tab edges meet cleanly at every app size, instead of leaving a gap or overlap off 100%. The Agenda and Year card's edge is 1px, instead of two lines side by side.
-- A tab joins its page without a seam line at app sizes other than 100%.
-- Menus, cards and drop-down lists opened inside a pane keep all four corners rounded.
-- Confirm dialogs size to what they say, so a short prompt is narrower. The heading sits a few pixels higher, with more room above the checkboxes, and on 98SE the dialog is spaced like a Win98 message box.
-- Dialogs sit 8px from the window's sides, under the title bar and above their buttons, instead of 12px.
-- The Killendar name in the title bar draws with ClearType like KillerPDF's file name, on the wordmark's baseline. A dialog's title after the wordmark uses the same font, instead of a grayscale copy of it.
-- The arrow on a card tile is as bright as its label.
-- Theme and language menu labels line up with their radio buttons and check boxes again, instead of sitting a pixel high.
-- The theme and language menus keep 8px between their rows and the card edge on every side, and the language menu's divider has the same gap on each side.
-- Under 98SE, icon-only buttons are flat Windows 98 toolbar buttons, the last tab keeps its right edge, and the file dialog's path row sits below the title band.
-- Under the 98SE Yellow accent, a turned-on card tile shows dark text.
-- On 98SE the theme and language menus pack their rows like Win98 menus, tab titles sit centered, and the title bar's buttons sit centered in it with their full raised edges, no longer cut off by the window frame.
+- Text is easier to see in two themes. Selected text in 98SE's text boxes is white instead of disappearing behind the selection color, and Light's text fields have a darker edge.
+- The keyboard shortcuts card and confirm dialogs fit what they hold, instead of leaving empty space around it.
+- A window snapped to half or a quarter of the screen has square corners and a 1px edge, and pane edges meet cleanly at every app size, instead of leaving a gap or overlap off 100%.
+- The theme and language menus line up their labels with the radio buttons and check boxes, with an even 8px around their rows.
+- The Killendar name in the title bar and the titles of dialogs draw as sharply as KillerPDF's file name, on the wordmark's baseline.
+- Under 98SE, icon-only buttons are flat Windows 98 toolbar buttons, the theme and language menus pack their rows like Win98 menus, the title bar's buttons keep their full raised edges, and the file dialog's path row sits below the title band.
 
 ### Changed
 
+- Month, Week, Day, Agenda and Year are tabs in the title bar instead of toolbar buttons. The toolbar runs along the top of the calendar under them, with the arrows and Today at its right end. In a narrower window the tabs move to their own row above the calendar, then show only their icons. 98SE keeps the toolbar and tabs under the caption.
+- Right-click menus are now tile cards, and so are the window menu, the toolbar's overflow menu and the tray icon's menu. Each action is a glyph tile, with its shortcut on it where it has one, Delete sits in the card header, and lists such as templates and backups open from a tile beside it. On a repeating appointment, Edit opens two tiles: Edit once and Edit the series. An empty day's card adds New from template and Day view (D).
+- Killendar draws on the graphics card again, and falls back to software drawing only when a remote-control tool such as ScreenConnect or TeamViewer is running. Long views scroll without stuttering, moving the mouse over Month, Week and Day takes far less work, and switching themes is quicker.
 - The encrypted calendar engine is updated to SQLCipher 4.20.0 (SQLite 3.54.1). Existing calendars and passwords open unchanged.
-- Right-click menus are now tile cards: appointments, empty days and hour slots, month chips, categories, the lock, panel detail, sidebar side, templates, Month mode, and the Killendars window's calendar and folder menus. Each action is a glyph tile, with its shortcut on it where it has one, Delete sits in the card header, and an action that does not apply stays in place, dimmed. On a repeating appointment, Edit opens two tiles: Edit once and Edit the series.
-- Month, Week, Day, Agenda and Year are tabs in the title bar, as KillerScan's are, instead of toolbar buttons. The toolbar runs along the top of the calendar card under them, so the open view's tab runs down through it into the view, and Agenda's first day starts right under it. The arrows and Today are at the toolbar's right end. The tabs that aren't open have no fill of their own, and pointing at one draws a faded gray line where the accent line goes. When the title bar has no room for them, they move to their own row on top of the card, starting at its left edge and sharing its width, as KillerScan's do, and in a window too narrow for their names they show only their icons. Every tab's name sits on the same line, the Month mode arrow is inside the Month tab, and the card's top corner is square only where the open tab stands on it. 98SE keeps the toolbar and tabs in their row under the caption.
-- Killendar draws on the graphics card again, and falls back to software drawing only when a remote-control tool such as ScreenConnect or TeamViewer is running. Scrolling the What's new notes and other long views no longer stutters, and moving the mouse over Month, Week and Day takes far less work.
 - F9 opens and closes the appointment panel, as the sidebar key does in KillerPDF and the other apps, instead of B.
-- Theme backgrounds are prepared in the background after start, so switching themes is quicker.
-- The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.
-- The toolbar's overflow menu is a tile card with each item's shortcut on its tile.
-- The Deleted menu is a narrower card, with each entry's title over its date and time.
-- An empty day's card offers New from template and Day view (D) beside Add appointment.
-- Lists inside a card, such as the idle lock times, templates and backups, open from a tile beside it.
-- Month view's weekday names sit on its card, as Week's day names do, in a row as tall as Week's, so switching between the two moves nothing.
-- The horizontal scrollbar floats over scrolling views, as the vertical one does, instead of taking its own strip along the bottom. 98SE keeps its Windows 98 bar row.
-- The open Killendar's name and its icon in the title bar are one outlined button, set apart from the view tabs, and the padlock beside it sits level with the icon.
-- The portable copy's PORTABLE link sits in the footer between the version and the copyright, as text instead of a button, and still opens the install dialog.
-- The version, PORTABLE and copyright links in the footer brighten under the pointer, without an underline, and dim while clicked. Thin dividers stand between them, and faint ones that fade at both ends part the rows of months in the Year view.
-- The color picker's fields are laid out in even rows, as in KillerPDF. The preview and a larger eyedropper sit side by side, then Hex, R, G and B under small captions, with Replace and Reset as an even pair under the swatches.
-- The color picker has the same title bar as the other dialogs, with KillerPDF's color wheel icon and a ColorPicker wordmark in the theme's colors.
-- The color picker's hue strip reaches the right edge, and its handle is the theme's slider thumb. The color square sits closer to the title.
-- The language menu shows a round flag before each language, and a dropdown that opens upward squares the corners where it meets its box.
-- The language menu stays open after you pick a language, and a pick that changes the reading direction turns the menu and moves it beside the rail.
-- The tray icon's card shows The Killendar logo over one row of tiles, Open and then Exit.
-- A card tile's caption wraps in full instead of stopping after two lines, and a card widens its tiles when one word, such as a long Russian or German one, is wider than a tile.
-- A card header line too long to fit fades out at its end instead of ending in an ellipsis. It scrolls to show the rest once after the card opens and again when you point at it, as tab titles do.
-- A divider separates every card's header from its tiles, and card dividers and menu separators fade out toward their ends.
-- Every button fills with the selection color while pressed, including calendar days, card segments and toggles, check rows, column headings and the window's caption buttons.
-- The date above the calendar and the appointment panel's heading, such as New appointment or a day's date, are in Killer Sans instead of the hand-lettered face.
-- In Blood, Greed and Cyanotic, panes are a shade lighter and their borders brighter, so they stand out from the window background.
-- The title bar is 29px, as in KillerPDF, so the wordmark's drips meet the toolbar. The calendar card, the What's new notes and the About card sit 4px in from the edge instead of 8.
-- Confirm dialogs have 16px around their text and buttons instead of 24.
-- Dialog buttons, card toggles and segment buttons carry less padding at their sides.
-- The repeat and weekday chips show the film grain over their hover fill, the way menu rows and card tiles do.
-- The title text's shadow on Light is soft, as in the rest of the family, instead of the dark themes' heavier one.
-- Under 98SE, secondary buttons such as Cancel stand raised like the main button beside them. The main button is Windows 98 gray with black text instead of the accent color, and every button sinks when pressed.
-- Under 98SE, the button Enter presses has Windows 98's black frame, and button bevels meet at their inner corners as Windows 98 draws them.
-- Under 98SE, the app icon in a dialog's title bar is 19px instead of 16, so it fills the bar.
+- The language menu shows a round flag before each language and stays open after you pick one.
+- The color picker is laid out like KillerPDF's, with the preview and a larger eyedropper side by side, even rows of fields, a full-width hue strip and the same title bar as the other dialogs.
+- The open Killendar's name and icon in the title bar are one outlined button beside the padlock, and the title bar is 29px tall, as in KillerPDF.
+- Month view's weekday names sit in a row as tall as Week's, so switching between the two moves nothing, and the horizontal scrollbar floats over the view instead of taking its own strip. 98SE keeps its Windows 98 bar row.
+- The portable copy's PORTABLE link is text in the footer, between the version and the copyright, and still opens the install dialog. Footer links brighten under the pointer, with thin dividers between them.
+- The Deleted menu is narrower, with each entry's title over its date and time. In every card, a header line too long to fit fades out and scrolls to show the rest, instead of ending in an ellipsis.
+- Every button fills with the selection color while pressed, including calendar days, column headings and the window's caption buttons.
+- Dialogs and the calendar sit closer to the window's edges, and confirm dialogs and buttons have less padding.
+- In Blood, Greed and Cyanotic, panes are a shade lighter and their borders brighter, so they stand out from the window background. In Light, the title text's shadow is softer.
+- The date above the calendar and the appointment panel's heading are in Killer Sans instead of the hand-lettered face, and fading dividers part card headers, menu sections and the Year view's rows of months.
+- Under 98SE, buttons look and press like Windows 98's: gray with black text, raised, with a black frame on the one Enter presses. A dialog's app icon fills its title bar.
 
 ### Added
 
-- Arabic, Hebrew, Persian and Urdu interface languages, machine translations to start. The interface reads right to left in each: windows, menus, tooltips and the calendar grids turn around the way Windows lays out its own calendars, and the arrow keys move the way they point on screen. Times from an English Windows region keep their order ("8 AM", not "AM 8"), and Quick Add reads Eastern Arabic and Persian digits.
-- Trash Polka, a new theme under 98SE: black with a tattoo-style ink background in your accent color, from eight accents with Blood red as the default. Under a Windows high contrast theme the ink steps aside for the system colors.
+- Eight interface languages, all machine translations to start, for native speakers to refine: Arabic, Hebrew, Persian, Urdu, Hindi, Indonesian, Swedish and Korean. In the first four the whole interface reads right to left, calendar grids included, and the arrow keys move the way they point on screen. Quick Add reads Eastern Arabic, Persian and Devanagari digits.
 - A hand tool in every view. Hold Space and drag, or drag with the middle mouse button: up or down moves through the months in Month and the years in Year, sideways moves through the dates in Week, Day and Agenda, and up or down there scrolls the hours or the list. Month and Year stay exactly where you let go, the other views slide on to the next week, day or list, and Esc goes back to where you started.
-- App Settings opens with Ctrl+, or the new gear at the bottom of the sidebar rail, below Theme. It holds the startup update check, Start with Windows, What's new, Close to tray, shortcuts in menus and address suggestions, and About keeps the version, signature and Copy diagnostics. Behavior and Startup sit side by side, and every option lights up under the pointer.
-- Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.
-- Hindi and Indonesian interface languages, machine translations to start as well, with Quick Add reading Devanagari digits.
-- New folder in the file dialog, with a check that the name is one Windows accepts. The dialog also lists your OneDrive folders below Pictures, with Explorer's icon, while Explorer shows them.
+- Trash Polka, a new theme: black with a tattoo-style ink background in your accent color, from eight accents with Blood red as the default. Under a Windows high contrast theme the ink steps aside for the system colors.
+- App Settings opens with Ctrl+, or the new gear at the bottom of the sidebar rail. It holds the startup update check, Start with Windows, What's new, Close to tray, shortcuts in menus and address suggestions, and About keeps the version, signature and Copy diagnostics.
 - The appointment card is customizable: its pencil moves tiles between the card and a Hidden drawer, by drag or with Alt+arrow keys, and Reset returns the starting layout.
-- Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux. Alt+left-drag still moves it.
+- New folder in the file dialog, with a check that the name is one Windows accepts. The dialog also lists your OneDrive folders below Pictures while Explorer shows them.
 - After an update, a What's new card shows that version's changelog once. Its box, also in App Settings, turns it off.
-- The keyboard shortcuts card and the website list Alt+drag, Alt+right-drag and Space+drag.
+- Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux. Alt+left-drag still moves it.
 
 ## [1.5.0] - 2026-11-16
 
