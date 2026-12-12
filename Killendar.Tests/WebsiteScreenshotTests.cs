@@ -50,8 +50,9 @@ namespace Killendar.Tests
         /// <summary>One picture: the window as a user would have it set, and what is open in it.</summary>
         internal sealed class Shot(string Id, string Name, Theme Theme, Accent? Accent, double Width, double Height,
             Action<Scene> Stage, double Scale = 1, string Labels = "Beside", string Icons = "Large", bool Grain = true,
-            bool SidebarRight = false, bool TimeZones = false, bool WorkWeek = false)
+            bool SidebarRight = false, bool TimeZones = false, bool WorkWeek = false, Locale Language = Locale.EnUS)
         {
+            public Locale Language { get; } = Language;
             public string Id { get; } = Id;
             public string Name { get; } = Name;
             public Theme Theme { get; } = Theme;
@@ -105,7 +106,7 @@ namespace Killendar.Tests
                 s.Calendar.SelectView("Agenda");
                 s.Calendar.GoTo(Today);
             }, Labels: "Under", Grain: false),
-            new("05", "light-day-panel-right", Theme.Light, Accent.Red, 1440, 900, s =>
+            new("05", "light-day-panel-right", Theme.Light, Accent.Blue, 1320, 860, s =>
             {
                 s.Calendar.SelectView("Month");
                 s.Calendar.GoTo(Today);
@@ -131,8 +132,8 @@ namespace Killendar.Tests
                 var search = new SearchDialog(s.Store);
                 ((TextBox)search.FindName("QueryBox")).Text = "Northgate";
                 s.Overlays.Add((ShowAside(search), size => Centered(s, size)));
-            }),
-            new("08", "recently-deleted-greed", Theme.Greed, null, 1366, 860, s =>
+            }, Icons: "Small"),
+            new("08", "recently-deleted-greed", Theme.Greed, null, 1180, 780, s =>
             {
                 s.Calendar.SelectView("Week");
                 s.Calendar.GoTo(Today);
@@ -168,6 +169,36 @@ namespace Killendar.Tests
                 Call(Field<object>(s.Window, "_themePicker"), "Toggle");
                 AddMenu(s, (ContextMenu)s.Window.FindName("ThemeMenu"));
             }, Labels: "None"),
+            new("13", "year-trash-polka", Theme.TrashPolka, Accent.Red, 1480, 920, s =>
+            {
+                s.Calendar.SelectView("Year");
+                s.Calendar.GoTo(Today);
+            }),
+            new("14", "app-settings-delirium", Theme.Delirium, null, 1280, 820, s =>
+            {
+                s.Calendar.SelectView("Month");
+                s.Calendar.GoTo(Today);
+                // What ShowAppSettings does before ShowDialog, which would wait for a click.
+                var dialog = new AppSettingsDialog();
+                SetField(s.Window, "_appSettings", dialog);
+                Call(s.Window, "FillAppSettings");
+                dialog.StartupUpdateCheckBox.IsChecked = Field<CheckBox>(s.Window, "AboutStartupUpdateCheck").IsChecked;
+                dialog.WhatsNewBox.IsChecked = Field<CheckBox>(s.Window, "AboutWhatsNewCheck").IsChecked;
+                SetField(s.Window, "_appSettings", null);
+                s.Overlays.Add((ShowAside(dialog), size => Centered(s, size)));
+            }, Labels: "Under", SidebarRight: true),
+            new("15", "appointment-card-ectoplasm", Theme.Ectoplasm, null, 1240, 800, s =>
+            {
+                s.Calendar.SelectView("Month");
+                s.Calendar.GoTo(Today);
+                Settle();
+                OpenAppointmentCard(s);
+            }, Icons: "Small"),
+            new("16", "week-arabic-trash-polka", Theme.TrashPolka, Accent.Blue, 1366, 840, s =>
+            {
+                s.Calendar.SelectView("Week");
+                s.Calendar.GoTo(Today);
+            }, Language: Locale.Ar),
         ];
 
         internal static readonly Shot[] ReviewShots =
@@ -210,6 +241,39 @@ namespace Killendar.Tests
                 s.Overlays.Add((ShowAside(new CategoriesDialog(s.Store)), size => Centered(s, size)));
             }),
         ];
+
+        /// <summary>The card a right click on an appointment opens, built by the chip's own handler so
+        /// it carries the tiles the Month view adds, and placed where the click would put it.</summary>
+        private static void OpenAppointmentCard(Scene s)
+        {
+            var root = (FrameworkElement)s.Window.Content;
+            var chip = Descendants(root).OfType<FrameworkElement>()
+                .Where(e => e.ContextMenu != null && e.IsVisible && e.Tag is CalendarEvent ev &&
+                            ev.Title.StartsWith("Northgate", StringComparison.Ordinal))
+                .OrderBy(e => Math.Abs(e.TranslatePoint(new Point(), root).X - s.Width * 0.35) +
+                              Math.Abs(e.TranslatePoint(new Point(), root).Y - s.Height * 0.35))
+                .First();
+            var args = (ContextMenuEventArgs)Activator.CreateInstance(typeof(ContextMenuEventArgs),
+                BindingFlags.NonPublic | BindingFlags.Instance, null, [chip, true], null)!;
+            chip.RaiseEvent(args);
+            var card = chip.ContextMenu!;
+            card.PlacementTarget = chip;
+            card.IsOpen = true;
+            Settle();
+            // The card carries a 22px shadow halo on each side, so its face starts at the pointer.
+            var at = chip.TranslatePoint(new Point(40, chip.ActualHeight / 2), root);
+            s.Overlays.Add((card, _ => new Point(at.X - 22, at.Y - 22)));
+        }
+
+        private static IEnumerable<DependencyObject> Descendants(DependencyObject parent)
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+            {
+                var child = VisualTreeHelper.GetChild(parent, i);
+                yield return child;
+                foreach (var inner in Descendants(child)) yield return inner;
+            }
+        }
 
         private static void Killendars(Scene s)
         {
@@ -276,6 +340,11 @@ namespace Killendar.Tests
             ThemeManager.GetSetting = Settings.Get;
             ThemeManager.SetSetting = Settings.Set;
             ThemeManager.Initialize();
+            // The app's own start: how selected text is drawn, and card headers that scroll.
+            System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(App).TypeHandle);
+            // As App.OnStartup does, or a right-to-left language is translated but never mirrored.
+            LayoutDirection.Install();
+            if (shot.Language != Locale.EnUS) LocaleManager.Apply(shot.Language);
             WorkSchedule.Load(null, null);
             TimeZones.Load(shot.TimeZones ? "1" : "0", "Tokyo Standard Time");
             var window = new MainWindow();
@@ -475,7 +544,12 @@ namespace Killendar.Tests
             var picture = new DrawingVisual();
             using (var dc = picture.RenderOpen())
             {
+                // WPF mirrors a right-to-left window as a whole, above its content, so a picture of the
+                // content alone comes out back to front.
+                bool mirrored = scene.Window.FlowDirection == FlowDirection.RightToLeft;
+                if (mirrored) dc.PushTransform(new ScaleTransform(-1, 1, width / 2, 0));
                 dc.DrawImage(Render(root, scene.Window.Background ?? Brushes.Black, width, height), new Rect(0, 0, width, height));
+                if (mirrored) dc.Pop();
                 foreach (var (element, at) in scene.Overlays)
                 {
                     element.UpdateLayout();
@@ -508,6 +582,9 @@ namespace Killendar.Tests
         private static T Field<T>(object owner, string name) =>
             (T)owner.GetType().GetField(name, BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(owner)!;
 
+        private static void SetField(object owner, string name, object? value) =>
+            owner.GetType().GetField(name, BindingFlags.NonPublic | BindingFlags.Instance)!.SetValue(owner, value);
+
         private static void Call(object owner, string name, params object?[] args)
         {
             // By name and by what the arguments fit, since some names are overloaded.
@@ -535,6 +612,8 @@ namespace Killendar.Tests
                     ["KillendarDataDir"] = Calendars,
                     ["CheckForUpdatesOnStartup"] = "0",
                     ["CloseToTray"] = "0",
+                    // Already seen, so the What's new card does not cover the shot.
+                    ["WhatsNewSeen"] = AppInfo.Version,
                     ["Theme"] = shot.Theme.ToString(),
                     ["FilmGrain"] = shot.Grain ? "1" : "0",
                     ["AppScale"] = shot.Scale.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture),
