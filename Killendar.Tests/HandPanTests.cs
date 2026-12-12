@@ -308,6 +308,24 @@ namespace Killendar.Tests
             Settle();
             Assert.Equal(scroller.ViewportHeight / 2, NextYear(), tolerance: 0.6);
 
+            // Nor does a change of size take the years out of the hand, which goes on from where it holds them.
+            view.Hand.Grab(new Point(0, 0));
+            view.PanTo(40);
+            Settle();
+            double held = view.Hand.Position;
+            window.Height += 60;
+            Settle();
+            Assert.True(view.Hand.IsHeld);
+            Assert.Equal(held, view.Hand.Position, 6);
+            double next = NextYear();
+            view.PanTo(60);
+            Settle();
+            Assert.Equal(next + 20, NextYear(), tolerance: 1.1);
+            view.Hand.LetGo(keep: false);
+            window.Height -= 60;
+            Settle();
+            Assert.Equal(scroller.ViewportHeight / 2, NextYear(), tolerance: 0.6);
+
             // Asking for a date shows its whole year again.
             calendar.GoTo(new DateTime(2027, 12, 16));
             Settle();
@@ -654,6 +672,24 @@ namespace Killendar.Tests
                     Enum.Parse(kind, actions), at.X, at.Y, 0, IntPtr.Zero });
             var args = (System.Windows.Input.InputEventArgs)core.GetType("System.Windows.Input.InputReportEventArgs")!
                 .GetConstructors(BindingFlags.Public | Hidden).Single().Invoke(new object[] { System.Windows.Input.Mouse.PrimaryDevice, report });
+            args.RoutedEvent = (RoutedEvent)typeof(System.Windows.Input.InputManager)
+                .GetField("PreviewInputReportEvent", BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null);
+            System.Windows.Input.InputManager.Current.ProcessInput(args);
+        }
+
+        /// <summary>One report from the keyboard, as <see cref="Send"/> makes the mouse's.</summary>
+        internal static void SendKey(Window window, System.Windows.Input.Key key, bool down)
+        {
+            var source = (HwndSource)PresentationSource.FromVisual(window);
+            var core = typeof(System.Windows.Input.InputManager).Assembly;
+            var kind = core.GetType("System.Windows.Input.RawKeyboardActions")!;
+            var keyboard = System.Windows.Input.InputManager.Current.PrimaryKeyboardDevice;
+            var report = core.GetType("System.Windows.Input.RawKeyboardInputReport")!.GetConstructors(BindingFlags.Public | Hidden).Single()
+                .Invoke(new object[] { source, System.Windows.Input.InputMode.Foreground, Environment.TickCount,
+                    Enum.Parse(kind, down ? "KeyDown" : "KeyUp"), 0x39, false, false,
+                    System.Windows.Input.KeyInterop.VirtualKeyFromKey(key), IntPtr.Zero });
+            var args = (System.Windows.Input.InputEventArgs)core.GetType("System.Windows.Input.InputReportEventArgs")!
+                .GetConstructors(BindingFlags.Public | Hidden).Single().Invoke(new object[] { keyboard, report });
             args.RoutedEvent = (RoutedEvent)typeof(System.Windows.Input.InputManager)
                 .GetField("PreviewInputReportEvent", BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null);
             System.Windows.Input.InputManager.Current.ProcessInput(args);

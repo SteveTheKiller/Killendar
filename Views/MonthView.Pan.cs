@@ -30,6 +30,8 @@ namespace Killendar.Views
             public int Rows;                // weeks on screen, and so the row height, until it ends
             public int Built;               // weeks from GridStart to the first unpadded row now built
             public double From;             // the hand's position when the drag now under way began
+            public double Travel;           // the pointer's travel in it so far, in pixels
+            public double Grip;             // the position that travel is counted from: From, until the view changes size
         }
 
         public event Action<DateTime>? Panned;
@@ -60,10 +62,11 @@ namespace Killendar.Views
             {
                 if (Math.Abs(dy) < SystemParameters.MinimumVerticalDragDistance || _pan == null && !BeginPan()) return;
                 _dragging = true;
-                _pan!.From = Hand.Position;
+                _pan!.From = _pan.Grip = Hand.Position;
             }
-            double row = CalClip.ActualHeight / _pan!.Rows;
-            if (row > 0) Hand.Position = ClampWeeks(_pan.From - dy / row);
+            _pan!.Travel = dy;
+            double row = CalClip.ActualHeight / _pan.Rows;
+            if (row > 0) Hand.Position = ClampWeeks(_pan.Grip - dy / row);
         }
 
         private bool BeginPan()
@@ -117,8 +120,8 @@ namespace Killendar.Views
             foreach (var date in _cells.Keys.ToList())
             {
                 var day = _cells[date];
-                bool inMonth = date.Month == _anchor.Month;
-                day.Cell.BorderThickness = DayLines(date);
+                bool inMonth = date.Month == _litMonth;
+                DrawLines(day.Cell, date);
                 _cells[date] = (day.Cell, day.DayNum, inMonth, day.IsToday, RestBrushOf(date, inMonth));
                 RepaintDay(date);
             }
@@ -143,9 +146,11 @@ namespace Killendar.Views
                 _anchor = AddDaysClamped(_pan.Anchor, near * 7);
             }
             else _anchor = MonthInView(_pan, weeks);
+            int lit = _litMonth;
+            _litMonth = MonthToLight();
 
             if (near != _pan.Built) SlideWeeks(near);
-            if (was.Year != _anchor.Year || was.Month != _anchor.Month) RepaintMonth();
+            if (lit != _litMonth) RepaintMonth();
             PlacePannedGrid(weeks);
             if (_anchor != was || _rollingStart != start) Panned?.Invoke(_anchor);
         }
@@ -153,9 +158,21 @@ namespace Killendar.Views
         /// <summary>The anchor moved to the month of the day in the middle of the view, keeping its day of the month.</summary>
         private static DateTime MonthInView(PanState pan, double weeks)
         {
-            var middle = AddDaysClamped(pan.GridStart, (int)Math.Floor((weeks + pan.Rows / 2.0) * 7));
+            var middle = MiddleDay(pan.GridStart, weeks, pan.Rows);
             return pan.Anchor.AddMonths((middle.Year - pan.Anchor.Year) * 12 + middle.Month - pan.Anchor.Month);
         }
+
+        /// <summary>The day in the middle of <paramref name="rows"/> weeks that begin <paramref name="weeks"/> after
+        /// <paramref name="start"/>.</summary>
+        private static DateTime MiddleDay(DateTime start, double weeks, int rows) =>
+            AddDaysClamped(start, (int)Math.Floor((weeks + rows / 2.0) * 7));
+
+        /// <summary>The month whose days stand out: the calendar month, or with rolling weeks the one in the middle of the
+        /// view. The anchor is no guide there, since it can be any day of the first week.</summary>
+        private int MonthToLight() =>
+            _visibleWeeks <= 0 ? _anchor.Month
+            : _pan == null ? MiddleDay(_rollingStart, 0, _visibleWeeks).Month
+            : MiddleDay(_pan.GridStart, Hand.Position, _pan.Rows).Month;
 
         /// <summary>Lays the taller grid over CalClip so its rows keep their height, then slides it.</summary>
         private void PlacePannedGrid(double weeks)
@@ -182,7 +199,7 @@ namespace Killendar.Views
             _dragging = false;
             if (!keep && _pan!.From == 0) { ClosePan(restore: true); return; }
             if (!keep) Hand.Position = _pan!.From;
-            Rebuild();   // titles the bars that run on from weeks now out of view
+            foreach (var retitle in _barTitles) retitle();   // the bars that run on from weeks now out of view
         }
 
         /// <summary>The first day whose week shows enough of itself to title the bars running on into it, or null
@@ -233,11 +250,14 @@ namespace Killendar.Views
             ClosePan(restore: false);
         }
 
-        /// <summary>The view changed size: the hand lets go, and the weeks stay where they are at their new height.</summary>
+        /// <summary>The view changed size: the weeks stay where they are at their new height, and a drag goes on from
+        /// there.</summary>
         private void ResizePan()
         {
-            Hand.LetGo(keep: true);
-            if (_pan != null) PlacePannedGrid(Hand.Position);
+            if (_pan == null) return;
+            double row = CalClip.ActualHeight / _pan.Rows;
+            if (_dragging && row > 0) _pan.Grip = Hand.Position + _pan.Travel / row;
+            PlacePannedGrid(Hand.Position);
         }
 
         /// <summary>The week may start on another day now; the weeks the hand counts from follow.</summary>

@@ -24,6 +24,8 @@ namespace Killendar.Tests
         [Theory]
         [InlineData("Calendar")]
         [InlineData("Rolling")]
+        [InlineData("Keys")]
+        [InlineData("RollingKeys")]
         public void TheHandDragsTheMonth(string mode) => ScratchUiProcess.Run(typeof(MonthPanFixture), mode);
 
         [Fact]
@@ -62,7 +64,7 @@ namespace Killendar.Tests
                 try
                 {
                     System.IO.Packaging.PackUriHelper.Create(new Uri("file:///calendar.html"));   // registers pack: before any theme code
-                    Exercise(mode == "Rolling");
+                    Exercise(mode.StartsWith("Rolling"), keys: mode.EndsWith("Keys"));
                 }
                 catch (Exception ex) { failure = ex; }
                 finally { Dispatcher.CurrentDispatcher.InvokeShutdown(); }
@@ -73,7 +75,51 @@ namespace Killendar.Tests
             if (failure != null) throw new InvalidOperationException(failure.ToString());
         }
 
-        private static void Exercise(bool rolling)
+        // Space and the mouse themselves, through WPF's own input, with the appointment panel open: the weeks stay
+        // where the pointer left them, whichever of Space and the button comes up first, and nothing later moves them.
+        private static void Keys(Window window, CalendarController calendar, MonthView view)
+        {
+            var clip = (Grid)view.FindName("CalClip");
+            foreach (bool spaceFirst in new[] { false, true })
+            foreach (double by in new[] { 60.0, 250, -60 })
+            {
+                calendar.GoTo(new DateTime(2026, 12, 16));
+                Settle();
+                window.Activate();
+                HandPanFixture.PointerIsInside(window);
+                var day = Cell(view, new DateTime(2026, 12, 22));
+                day.Focus();
+                var from = day.PointToScreen(new Point(day.ActualWidth / 2, day.ActualHeight / 2));
+                double start = day.TranslatePoint(new Point(0, 0), clip).Y;
+                string How() => $"space first {spaceFirst}, by {by}";
+                double At() => Cell(view, new DateTime(2026, 12, 22)).TranslatePoint(new Point(0, 0), clip).Y - start;
+
+                HandPanFixture.Send(window, "Activate, AbsoluteMove", from);
+                HandPanFixture.SendKey(window, Key.Space, down: true);
+                PanHand.SpaceIsDown = () => true;
+                HandPanFixture.Send(window, "Button1Press", from);
+                Assert.True(view.Hand.IsHeld, "the press did not reach the hand: " + How());
+                for (int i = 1; i <= 10; i++)
+                {
+                    HandPanFixture.Send(window, "AbsoluteMove", new Point(from.X, from.Y + by * i / 10));
+                    HandPanFixture.SendKey(window, Key.Space, down: true);
+                    Settle();
+                }
+                Assert.True(Math.Abs(At() - by) < 1.5, $"held at {At()}: {How()}");
+                if (spaceFirst) HandPanFixture.SendKey(window, Key.Space, down: false);
+                HandPanFixture.Send(window, "Button1Release", new Point(from.X, from.Y + by));
+                Settle();
+                Assert.True(Math.Abs(At() - by) < 1.5, $"let go at {At()}: {How()}");
+                if (!spaceFirst) HandPanFixture.SendKey(window, Key.Space, down: false);
+                PanHand.SpaceIsDown = () => false;
+                HandPanFixture.Send(window, "AbsoluteMove", new Point(from.X + 30, from.Y + by));
+                var until = DateTime.UtcNow.AddSeconds(1.5);
+                while (DateTime.UtcNow < until) { Settle(); Thread.Sleep(15); }
+                Assert.True(Math.Abs(At() - by) < 1.5, $"moved later to {At()}: {How()}");
+            }
+        }
+
+        private static void Exercise(bool rolling, bool keys)
         {
             string root = Path.Combine(TestScratch.Root + @"\month-pan", Guid.NewGuid().ToString("N"));
             string calendars = Path.Combine(root, "calendars");
@@ -88,7 +134,8 @@ namespace Killendar.Tests
                 ["CheckForUpdatesOnStartup"] = "0",
                 ["CloseToTray"] = "0",
                 ["MonthViewMode"] = rolling ? "Rolling" : "Calendar",
-                ["MonthVisibleWeeks"] = "4",
+                ["MonthVisibleWeeks"] = keys ? "6" : "4",
+                ["AppointmentSidebarOpen"] = keys ? "1" : "0",
                 [MainWindow.WhatsNewEnabledSetting] = "0",
             });
             var store = new EventStore();
@@ -118,6 +165,7 @@ namespace Killendar.Tests
                 var calendar = (CalendarController)typeof(MainWindow).GetField("_calendar", Hidden)!.GetValue(window)!;
                 var view = (MonthView)typeof(CalendarController).GetField("_month", Hidden)!.GetValue(calendar)!;
                 var label = (TextBlock)window.FindName("PeriodLabel");
+                if (keys) { Keys(window, calendar, view); return; }
                 var clip = (Grid)view.FindName("CalClip");
                 calendar.GoTo(new DateTime(2026, 12, 16));
                 Settle();
@@ -159,6 +207,11 @@ namespace Killendar.Tests
                     Release(view, keep: true);
                     Finish(view);
                     Stays();
+                    // The bars have the titles a month built afresh there gives them.
+                    var rested = Looks(view);
+                    calendar.Refresh();
+                    Settle();
+                    Assert.Equal(Looks(view), rested);
                     if (!rolling && Math.Abs(weeks) < 1) Assert.Equal(before, label.Text);
 
                     // Through a repaint, and the window changing width as the appointment panel opens.
@@ -184,6 +237,60 @@ namespace Killendar.Tests
                     Assert.Equal(first.AddDays(7 * Math.Floor(weeks)), typeof(MonthView).GetMethod("CellDayAt", Hidden)!
                         .Invoke(view, new object[] { clip.TranslatePoint(new Point(1, 1), grid) }));
                 }
+                // The month that stands out is the one in the middle of the view, at rest and wherever the hand takes the
+                // weeks, so taking hold of them never moves it.
+                foreach (var date in new[] { new DateTime(2026, 12, 2), new DateTime(2026, 12, 16), new DateTime(2026, 12, 30) })
+                {
+                    calendar.GoTo(date);
+                    Settle();
+                    int lit = MonthStandingOut(view);
+                    AssertMiddleStandsOut(view, clip, $"{date:d} at rest");
+                    Press(view);
+                    view.PanTo(-5);
+                    Settle();
+                    Assert.Equal(lit, MonthStandingOut(view));
+                    for (double weeks = -4; weeks <= 4; weeks += 0.5)
+                    {
+                        view.PanTo(-row * weeks);
+                        Settle();
+                        AssertMiddleStandsOut(view, clip, $"{date:d} moved {weeks} weeks");
+                    }
+                    Release(view, keep: true);
+                    Settle();
+                    AssertMiddleStandsOut(view, clip, $"{date:d} let go");
+                }
+
+                // The window changing size under the hand does not take the weeks out of it.
+                calendar.GoTo(new DateTime(2026, 12, 16));
+                Settle();
+                var under = new DateTime(2026, 12, 23);
+                double Top() => Cell(view, under).TranslatePoint(new Point(0, 0), clip).Y;
+                Press(view);
+                view.PanTo(60);
+                Settle();
+                double heldAt = Top();
+                window.Width += 120;
+                Settle();
+                Assert.True(view.Hand.IsHeld, "a change of width let go");
+                view.PanTo(80);
+                Settle();
+                Assert.True(Math.Abs(Top() - heldAt - 20) < 1.5, $"{Top()} after {heldAt}");
+                double weeksIn = view.Hand.Position;
+                window.Height += 90;
+                Settle();
+                Assert.True(view.Hand.IsHeld, "a change of height let go");
+                Assert.Equal(weeksIn, view.Hand.Position, 6);
+                heldAt = Top();
+                view.PanTo(100);
+                Settle();
+                Assert.True(Math.Abs(Top() - heldAt - 20) < 1.5, $"{Top()} after {heldAt}");
+                Release(view, keep: false);   // Escape still goes back to where it began
+                window.Width -= 120;
+                window.Height -= 90;
+                Settle();
+                Assert.Null(Field(view, "_pan"));
+                Assert.Equal(new DateTime(2026, 12, 16), calendar.Anchor);
+
                 // The same date asked for again shows its whole month.
                 calendar.GoTo(new DateTime(2026, 12, 16));
                 if (!rolling) Assert.Equal(first, GridStart(view));
@@ -288,6 +395,28 @@ namespace Killendar.Tests
             double foot = clip.ActualHeight;
             var last = day.AddDays(7 * (int)Math.Ceiling((foot - y) / cell.ActualHeight) - 1);
             Assert.True(cells.Contains(last), $"nothing is built at the foot of the view ({last:d})");
+        }
+
+        private static int MonthStandingOut(MonthView view)
+        {
+            var months = new HashSet<int>();
+            foreach (System.Collections.DictionaryEntry cell in (System.Collections.IDictionary)Field(view, "_cells")!)
+                if ((bool)cell.Value.GetType().GetField("Item3").GetValue(cell.Value)) months.Add(((DateTime)cell.Key).Month);
+            return Assert.Single(months);
+        }
+
+        /// <summary>The week across the middle of the view has days of the month that stands out.</summary>
+        private static void AssertMiddleStandsOut(MonthView view, Grid clip, string when)
+        {
+            int lit = MonthStandingOut(view);
+            var middle = new List<DateTime>();
+            foreach (DateTime day in ((System.Collections.IDictionary)Field(view, "_cells")!).Keys)
+            {
+                var cell = Cell(view, day);
+                double top = cell.TranslatePoint(new Point(0, 0), clip).Y, at = clip.ActualHeight / 2;
+                if (top <= at + 1 && top + cell.ActualHeight >= at - 1) middle.Add(day);
+            }
+            Assert.True(middle.Exists(d => d.Month == lit), $"month {lit} stands out, not the one in the middle: {when}");
         }
 
         private static Border Cell(MonthView view, DateTime day)

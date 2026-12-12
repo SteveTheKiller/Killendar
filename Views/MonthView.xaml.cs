@@ -39,6 +39,7 @@ namespace Killendar.Views
         private EventStore? _store;
         private Dictionary<DateTime, List<CalendarEvent>> _gridDays = [];
         private DateTime _anchor = DateTime.Today;
+        private int _litMonth;   // the month whose days stand out (MonthView.Pan.cs MonthToLight)
         private int _visibleWeeks;
         private int _lastRollingWeeks = 4;
         private DateTime _rollingStart;
@@ -321,6 +322,7 @@ namespace Killendar.Views
             _cells.Clear();
             _rings.Clear();
             _chipRebuilds.Clear();
+            _barTitles.Clear();
 
             CalGrid.Children.Clear();
             CalGrid.RowDefinitions.Clear();
@@ -338,6 +340,7 @@ namespace Killendar.Views
             }
             _gridStart = start;
             _gridRows = rows;
+            _litMonth = MonthToLight();
             for (int r = 0; r < rows; r++)
                 CalGrid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
 
@@ -371,7 +374,7 @@ namespace Killendar.Views
                     // The last week of the last supported month has cells past the final day.
                     if (!DayExists(start, r * 7 + c)) continue;
                     var date = start.AddDays(r * 7 + c);
-                    var cell = BuildDayCell(date, date.Month == _anchor.Month, date == today, multiDayLanes);
+                    var cell = BuildDayCell(date, date.Month == _litMonth,date == today, multiDayLanes);
                     Grid.SetRow(cell, r);
                     Grid.SetColumn(cell, c);
                     CalGrid.Children.Add(cell);
@@ -381,10 +384,10 @@ namespace Killendar.Views
                 {
                     // Titled on its first day, or on the first day in view when it began before that. While the hand
                     // moves the weeks that day changes all the time, so there it stays untitled.
-                    DateTime visibleEventStart = FirstTitledDay is DateTime top && placement.Event.Start.Date < top
-                        ? top : placement.Event.Start.Date;
                     DateTime barDay = weekStart.AddDays(placement.StartColumn);
-                    bool showTitle = barDay == visibleEventStart;
+                    bool Titled() => barDay == (FirstTitledDay is DateTime top && placement.Event.Start.Date < top
+                        ? top : placement.Event.Start.Date);
+                    bool showTitle = Titled();
                     Border Bar()
                     {
                         var chip = BuildMonthChip(placement.Event, barDay, spanning: true, showTitle);
@@ -407,7 +410,13 @@ namespace Killendar.Views
                     }
                     var bar = Bar();
                     CalGrid.Children.Add(bar);
-                    TrackChip(placement.Event, CalGrid.Children, bar, Bar);
+                    var rebuild = TrackChip(placement.Event, CalGrid.Children, bar, Bar);
+                    _barTitles.Add(() =>
+                    {
+                        if (Titled() == showTitle) return;
+                        showTitle = !showTitle;
+                        rebuild();
+                    });
                 }
             }
         }
@@ -419,11 +428,22 @@ namespace Killendar.Views
             // Draw separators only where another real day of this month follows. Edges
             // against spillover dates are the silhouette perimeter, not grid lines; a
             // stroke there puts the unwanted box back around the hollowed-out days.
-            bool Line(int next) => SystemParameters.HighContrast || date.Month == _anchor.Month &&
-                DayExists(_gridStart, next) && _gridStart.AddDays(next).Month == _anchor.Month;
+            bool Line(int next) => SystemParameters.HighContrast || date.Month == _litMonth &&
+                DayExists(_gridStart, next) && _gridStart.AddDays(next).Month == _litMonth;
             // Under the hand the last row is out of view, and another may follow it at any moment.
             bool lastRow = _pan == null && at / 7 == _gridRows - 1;
             return new Thickness(0, 0, at % 7 < 6 && Line(at + 1) ? 1 : 0, !lastRow && Line(at + 7) ? 1 : 0);
+        }
+
+        /// <summary>Draws a day's lines. One it goes without leaves its pixel empty, so the appointments keep their size
+        /// and a new month under the hand does not lay them all out again.</summary>
+        private void DrawLines(Border cell, DateTime date)
+        {
+            int at = (date - _gridStart).Days;
+            var lines = DayLines(date);
+            cell.BorderThickness = lines;
+            cell.Padding = new Thickness(0, 0, at % 7 < 6 ? 1 - lines.Right : 0,
+                _pan != null || at / 7 < _gridRows - 1 ? 1 - lines.Bottom : 0);
         }
 
         /// <summary>The fill a day wears when nothing points at it or selects it.</summary>
@@ -473,7 +493,7 @@ namespace Killendar.Views
             {
                 if (!DayExists(_gridStart, row * 7 + column)) continue;
                 var date = _gridStart.AddDays(row * 7 + column);
-                if (date.Month != _anchor.Month) continue;
+                if (date.Month != _litMonth) continue;
                 double top = firstRow + row * cellHeight, bottom = top + cellHeight;
                 if (_pan != null)
                 {
@@ -521,10 +541,10 @@ namespace Killendar.Views
 
             var cell = new CalendarKeyboard.DayBorder(() => DaySelected?.Invoke(date.Date))
             {
-                BorderThickness = DayLines(date),
                 Cursor = Cursors.Hand,
                 Tag = date
             };
+            DrawLines(cell, date);
             CalendarKeyboard.MakeDay(cell, date, rows: true);
             cell.Themed(Border.BorderBrushProperty, "CardBorderBrush");
 
@@ -859,13 +879,15 @@ namespace Killendar.Views
 
         // Each chip on screen and how to draw it again in place, cleared by Rebuild.
         private readonly System.Collections.Generic.List<(Guid Key, Action Rebuild)> _chipRebuilds = [];
+        // Each multi-day bar, and how to draw it again if it should now have, or lose, its title.
+        private readonly System.Collections.Generic.List<Action> _barTitles = [];
 
         /// <summary>Records how to swap a chip for a freshly built one at the same spot in its
         /// panel, keeping keyboard focus on it.</summary>
-        private void TrackChip(CalendarEvent ev, UIElementCollection children, Border chip, Func<Border> build)
+        private Action TrackChip(CalendarEvent ev, UIElementCollection children, Border chip, Func<Border> build)
         {
             var current = chip;
-            _chipRebuilds.Add((ev.SeriesKey, () =>
+            void Swap()
             {
                 int index = children.IndexOf(current);
                 if (index < 0) return;
@@ -875,7 +897,9 @@ namespace Killendar.Views
                 children.Insert(index, next);
                 current = next;
                 if (focused) next.Focus();
-            }));
+            }
+            _chipRebuilds.Add((ev.SeriesKey, Swap));
+            return Swap;
         }
 
         private void OnChipClick(CalendarEvent ev)

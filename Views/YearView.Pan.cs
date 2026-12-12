@@ -24,6 +24,8 @@ namespace Killendar.Views
             public double Height;     // a year's height
             public double Room;       // the part of it that does not fit, in years
             public double From;       // the hand's position when the drag now under way began
+            public double Travel;     // the pointer's travel in it so far, in pixels
+            public double Grip;       // the position that travel is counted from: From, until the view changes size
             public bool Rested;       // the hand has let go between two years since
         }
 
@@ -61,13 +63,15 @@ namespace Killendar.Views
             };
             _scroller.ScrollChanged += (_, e) =>
             {
-                if (_pan == null || _dragging || e.OriginalSource != _scroller) return;
+                if (_pan == null || e.OriginalSource != _scroller) return;
                 if (e.ExtentHeightChange != 0 || e.ViewportHeightChange != 0)
                 {
                     MeasureYear();
+                    // The years stay where they are at their new height, and a drag goes on from there.
+                    _pan.Grip = Hand.Position + _pan.Travel / _pan.Height;
                     ApplyPan(Hand.Position);
                 }
-                else if (e.VerticalChange != 0)
+                else if (!_dragging && e.VerticalChange != 0)
                 {
                     Hand.Position = ClampYears(Hand.Position + e.VerticalChange / _pan.Height);
                     PlacePages();
@@ -98,9 +102,10 @@ namespace Killendar.Views
                     MeasureYear();
                 }
                 _dragging = true;
-                _pan.From = Hand.Position;
+                _pan.From = _pan.Grip = Hand.Position;
             }
-            Hand.Position = ClampYears(_pan!.From - dy / _pan.Height);
+            _pan!.Travel = dy;
+            Hand.Position = ClampYears(_pan.Grip - dy / _pan.Height);
         }
 
         private void MeasureYear()

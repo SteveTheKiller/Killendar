@@ -23,6 +23,7 @@ Killendar 1.6.0 adds the Trash Polka theme, eight languages with right-to-left l
 - A sidebar menu too tall for the window fits inside it and scrolls, instead of running past the window's foot.
 - Enter in the file dialog's list opens a highlighted folder, or accepts the highlighted files like the Open button.
 - The file dialog's recent locations open with F4 or Alt+Down, and its path box, sort button and file list have names for screen readers. A folder that finished loading in time is no longer reported as timed out.
+- With rolling weeks, the month that stands out is the one in the middle of the view. After an arrow click it could be one with only a day or two showing.
 - A day in the Year view opens from a click anywhere on it, not only on its number.
 - A calendar exported in the Central Brazilian time zone keeps the right time for dates before 2005 under the current Windows time zone data.
 - A card opened over another card stays open, a card with one, two or four tiles is only as wide as its tiles, and What's new hands keys back to the window as soon as it starts closing.

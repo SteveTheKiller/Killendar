@@ -52,7 +52,6 @@ namespace Killendar.Views
             InitPan();
             SizeChanged += (_, e) =>
             {
-                Hand.LetGo(keep: true);   // the years stay where they are at their new height (YearView.Pan.cs)
                 _columns = e.NewSize.Width < 700 ? 3 : 4;
                 foreach (UniformGrid months in _years.Children)
                 {
