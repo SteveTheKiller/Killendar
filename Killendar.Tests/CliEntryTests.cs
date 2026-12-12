@@ -11,7 +11,7 @@ namespace Killendar.Tests
     public sealed class CliEntryTests
     {
         private const string AgendaUsage = "killendar agenda <yyyy-MM-dd> <days 1..31> [--limit 1..100] [--database absolute.kcal]";
-        private const string CreateUsage = "killendar create <json> (requires an open, unlocked Killendar)";
+        private const string CreateUsage = "killendar create <json> (requires an open, unlocked Killendar; appointment-request-id-v1)";
 
         private static (int code, string output, string error) Run(params string[] args)
         {
