@@ -14,7 +14,7 @@ namespace Killendar.Views
     /// the way the grid views do - prev/next shifts the window by the horizon, a month at most
     /// (see StepBy).
     /// </summary>
-    internal sealed class AgendaView : UserControl, ICalendarView
+    internal sealed partial class AgendaView : UserControl, ICalendarView
     {
         /// <summary>The agenda lengths the date settings menu offers.</summary>
         internal static readonly int[] HorizonChoices = [7, 14, 30, 60, 90, 180, 365];
@@ -30,12 +30,26 @@ namespace Killendar.Views
 
         private EventStore? _store;
         private DateTime _anchor = DateTime.Today;
-        private readonly Grid _list;
-        private readonly ScrollViewer _scroller;
-        private readonly List<StackPanel> _dayGroups = [];
-        private int _columns = 1;
+        private readonly Grid _host = new();   // the list shown, and its neighbors while the hand slides them
 
-        internal PanHand Hand { get; }
+        /// <summary>One stretch of dates: the view's own, or a neighbor the hand is sliding in (AgendaView.Pan.cs).</summary>
+        private sealed class Page
+        {
+            public readonly Grid List = new() { Margin = new Thickness(16, 10, 16, 16) };
+            public readonly ScrollViewer Scroller;
+            public readonly List<StackPanel> DayGroups = [];
+            public int Columns = 1;
+
+            public Page() => Scroller = new ScrollViewer
+            {
+                VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+                Content = List,
+            };
+        }
+
+        /// <summary>The scroller of the list the view, or the drag, is anchored on.</summary>
+        internal ScrollViewer Scroller => _pages[0].Scroller;
 
         public event Action<CalendarEvent>? EventSelected;
         public event Action<DateTime>? DaySelected;
@@ -50,38 +64,17 @@ namespace Killendar.Views
 
         public AgendaView()
         {
-            _list = new Grid { Margin = new Thickness(16, 10, 16, 16) };
-            _scroller = new ScrollViewer
-            {
-                VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
-                HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-                Content = _list
-            };
-            _scroller.SizeChanged += (_, _) => ArrangeDays();
-            Content = _scroller;
-            // The hand tool (PanHand.cs) scrolls the list, and Escape puts it back.
-            double? grabbed = null;
-            Hand = new PanHand(this, _scroller)
-            {
-                Dragged = by =>
-                {
-                    if (grabbed == null && Math.Abs(by.Y) < SystemParameters.MinimumVerticalDragDistance) return;
-                    grabbed ??= _scroller.VerticalOffset;
-                    _scroller.ScrollToVerticalOffset(grabbed.Value - by.Y);
-                },
-                Released = keep =>
-                {
-                    if (!keep && grabbed is double top) _scroller.ScrollToVerticalOffset(top);
-                    grabbed = null;
-                },
-            };
+            Content = _host;
+            BuildPage(0);
+            _host.SizeChanged += (_, _) => PlacePages();
+            InitPan();
             SetResourceReference(AutomationProperties.NameProperty, "Str_View_Agenda");
         }
 
         public DateTime Anchor
         {
             get => _anchor;
-            set { _anchor = value; Rebuild(); }
+            set { DropPan(); _anchor = value; Rebuild(); }
         }
 
         /// <summary>
@@ -108,13 +101,19 @@ namespace Killendar.Views
         public DateTime Step(DateTime from, int direction)
         {
             if (_lastPage != from.Date) _pageDay = from.Day;
-            var next = StepBy(from, direction, WindowDays);
-            // A monthly page goes back to the run's own day where the month has it, so
-            // January 31 pages to February 28 and then March 31, not March 28.
-            if (next == from.AddMonths(direction))
-                next = new DateTime(next.Year, next.Month, Math.Min(_pageDay, DateTime.DaysInMonth(next.Year, next.Month)));
+            var next = StepOnDay(from, direction, _pageDay);
             _lastPage = next.Date;
             return next;
+        }
+
+        /// <summary>One page on. A monthly page goes back to the run's own day where the month has it, so
+        /// January 31 pages to February 28 and then March 31, not March 28.</summary>
+        private static DateTime StepOnDay(DateTime from, int direction, int day)
+        {
+            var next = StepBy(from, direction, WindowDays);
+            return next == from.AddMonths(direction)
+                ? new DateTime(next.Year, next.Month, Math.Min(day, DateTime.DaysInMonth(next.Year, next.Month)))
+                : next;
         }
 
         /// <summary>
@@ -138,11 +137,25 @@ namespace Killendar.Views
 
         private void Rebuild()
         {
-            if (_store == null) return;
-            _list.Children.Clear();
-            _dayGroups.Clear();
+            foreach (var kv in _pages) Fill(kv.Value, PageAnchor(kv.Key));
+        }
 
-            var from = _anchor.Date;
+        private void BuildPage(int index)
+        {
+            var page = new Page();
+            page.Scroller.SizeChanged += (_, _) => ArrangeDays(page);
+            _pages[index] = page;
+            _host.Children.Add(page.Scroller);
+            Fill(page, PageAnchor(index));
+        }
+
+        private void Fill(Page page, DateTime anchor)
+        {
+            if (_store == null) return;
+            page.List.Children.Clear();
+            page.DayGroups.Clear();
+
+            var from = anchor.Date;
             var to = from.AddDays(WindowDays);
             var events = ShownCalendars.With(_store.GetInRange(from, to), from, to);
 
@@ -151,8 +164,8 @@ namespace Killendar.Views
                 var empty = CalendarChrome.Text(Services.LocaleManager.Loc("Str_Cal_AgendaEmpty"), "DimTextBrush", 12);
                 empty.Margin = new Thickness(0, 24, 0, 0);
                 empty.HorizontalAlignment = HorizontalAlignment.Center;
-                _list.Children.Add(empty);
-                ArrangeDays(force: true);
+                page.List.Children.Add(empty);
+                ArrangeDays(page, force: true);
                 return;
             }
 
@@ -174,8 +187,8 @@ namespace Killendar.Views
             foreach (var kv in byDay)
             {
                 var group = new StackPanel { VerticalAlignment = VerticalAlignment.Top };
-                _dayGroups.Add(group);
-                _list.Children.Add(group);
+                page.DayGroups.Add(group);
+                page.List.Children.Add(group);
                 var date = kv.Key;
                 bool isToday = date == today;
 
@@ -227,38 +240,40 @@ namespace Killendar.Views
                 foreach (var ev in kv.Value)
                     group.Children.Add(BuildRow(ev));
             }
-            ArrangeDays(force: true);
+            ArrangeDays(page, force: true);
         }
 
-        private void ArrangeDays(bool force = false)
+        private void ArrangeDays(Page page, bool force = false)
         {
             // Reserve the scrollbar width even when it is hidden, so changing the number of
             // columns cannot repeatedly cross the breakpoint by changing scrollbar visibility.
-            double available = _scroller.ActualWidth - SystemParameters.VerticalScrollBarWidth - 32;
+            double available = _host.ActualWidth - SystemParameters.VerticalScrollBarWidth - 32;
             int columns = available >= ColumnMinWidth * 2 + ColumnGap ? 2 : 1;
-            if (!force && columns == _columns) return;
-            _columns = columns;
-            _list.ColumnDefinitions.Clear();
-            _list.RowDefinitions.Clear();
-            _list.ColumnDefinitions.Add(new ColumnDefinition());
+            if (!force && columns == page.Columns) return;
+            page.Columns = columns;
+            var list = page.List;
+            var groups = page.DayGroups;
+            list.ColumnDefinitions.Clear();
+            list.RowDefinitions.Clear();
+            list.ColumnDefinitions.Add(new ColumnDefinition());
             if (columns == 2)
             {
-                _list.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(ColumnGap) });
-                _list.ColumnDefinitions.Add(new ColumnDefinition());
+                list.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(ColumnGap) });
+                list.ColumnDefinitions.Add(new ColumnDefinition());
             }
-            for (int i = 0; i < _dayGroups.Count; i++)
+            for (int i = 0; i < groups.Count; i++)
             {
                 if (i % columns == 0)
-                    _list.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-                Grid.SetRow(_dayGroups[i], i / columns);
-                Grid.SetColumn(_dayGroups[i], (i % columns) * 2);
+                    list.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+                Grid.SetRow(groups[i], i / columns);
+                Grid.SetColumn(groups[i], (i % columns) * 2);
                 // The gap over a day's heading parts it from the day before. The first row has no day before,
                 // so its headings sit at the list's own 10px inset instead of 24px down the card.
-                if (_dayGroups[i].Children.Count > 0 && _dayGroups[i].Children[0] is FrameworkElement headBox)
+                if (groups[i].Children.Count > 0 && groups[i].Children[0] is FrameworkElement headBox)
                     headBox.Margin = new Thickness(0, i < columns ? 0 : 14, 0, 4);
             }
-            if (_dayGroups.Count == 0 && _list.Children.Count != 0)
-                Grid.SetColumnSpan(_list.Children[0], _list.ColumnDefinitions.Count);
+            if (groups.Count == 0 && list.Children.Count != 0)
+                Grid.SetColumnSpan(list.Children[0], list.ColumnDefinitions.Count);
         }
 
         private Grid BuildRow(CalendarEvent ev)

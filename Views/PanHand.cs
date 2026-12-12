@@ -264,8 +264,10 @@ namespace Killendar.Views
 
         internal void SettleAt(double rest)
         {
+            // Windows' "Animation effects" switch is not asked: the slide finishes a movement the pointer began, and
+            // without it the days jump most of the way across the view.
             double now = Position;
-            if (!SystemParameters.ClientAreaAnimation || Math.Abs(rest - now) < 0.002)
+            if (Math.Abs(rest - now) < 0.002)
             {
                 Position = rest;
                 Settled();
@@ -273,7 +275,7 @@ namespace Killendar.Views
             }
             IsSettling = true;
             _settleAt = rest;
-            var settle = new DoubleAnimation(now, rest, TimeSpan.FromMilliseconds(180))
+            var settle = new DoubleAnimation(now, rest, TimeSpan.FromMilliseconds(260))
             {
                 EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
             };
@@ -292,32 +294,15 @@ namespace Killendar.Views
         }
 
         /// <summary>
-        /// Where a view made of whole pages comes to rest. <paramref name="at"/> and <paramref name="from"/> count
-        /// pages, and <paramref name="room"/> is the part of a page that scrolls past the view's foot: 0 when a page
-        /// fits. With two pages in view, a tenth of the way over in the direction of the drag is enough, so a short
-        /// drag goes on instead of springing back.
+        /// The page that Week, Day and Agenda come to rest on from <paramref name="at"/>, in pages from where the drag
+        /// began. A tenth of the way over in the direction of the drag is enough, so a short drag goes on instead of
+        /// springing back.
         /// </summary>
-        internal static double Rest(double at, double from, double room)
+        internal static int Rest(double at)
         {
-            double page = Math.Floor(at + 1e-9);
-            double local = at - page;
-            if (local <= room + 1e-9) return at;
-            double over = (local - room) / (1 - room);
-            return over >= (at >= from ? Enough : 1 - Enough) ? page + 1 : page + room;
+            const double enough = 0.1;
+            int page = (int)Math.Floor(at + 1e-9);
+            return at - page >= (at >= 0 ? enough : 1 - enough) ? page + 1 : page;
         }
-
-        /// <summary>How much of a page or a week a drag has to cover to count.</summary>
-        private const double Enough = 0.1;
-
-        /// <summary>The week a drag of <paramref name="weeks"/> comes to rest on: the nearest, except that a short
-        /// drag moves one week instead of none.</summary>
-        internal static double RestOnWeek(double weeks)
-        {
-            double near = Math.Round(weeks);
-            return near == 0 && Math.Abs(weeks) >= Enough ? Math.Sign(weeks) : near;
-        }
-
-        /// <summary>The page a resting position is on.</summary>
-        internal static int PageOf(double rest) => (int)Math.Floor(rest + 1e-6);
     }
 }

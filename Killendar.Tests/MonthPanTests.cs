@@ -16,7 +16,7 @@ using Xunit;
 namespace Killendar.Tests
 {
     // Month's hand tool (Views/MonthView.Pan.cs) in the real window: the weeks follow the pointer, the title
-    // follows the weeks, letting go settles on a month or a week, Escape goes back, and a tap of Space still
+    // follows the weeks, letting go leaves them where they are, Escape goes back, and a tap of Space still
     // opens the focused day.
     [Collection("Calendar settings")]
     public sealed class MonthPanTests
@@ -147,30 +147,42 @@ namespace Killendar.Tests
                 Settle();
                 Assert.Equal(Looks(view), slid);
 
-                // Let go after a little: the view stays on the week it was dragged to, either way, through a repaint too.
-                foreach (int way in new[] { 1, -1 })
+                // Let go anywhere and the weeks stay exactly there: no springing back, and no rounding to a week.
+                var grid = (Grid)view.FindName("CalGrid");
+                foreach (double weeks in new[] { 0.2, -0.2, 0.45, 1.3, -2.6 })
                 {
                     calendar.GoTo(new DateTime(2026, 12, 16));
                     Settle();
+                    void Stays() => AssertTop(view, clip, first.AddDays(7 * Math.Floor(weeks)), -row * (weeks - Math.Floor(weeks)));
                     Press(view);
-                    view.PanTo(-row * 0.2 * way);
+                    view.PanTo(-row * weeks);
                     Release(view, keep: true);
                     Finish(view);
-                    Assert.Equal(first.AddDays(7 * way), GridStart(view));
-                    Assert.Equal(rows, (int)Field(view, "_gridRows")!);
-                    calendar.Refresh();
-                    Assert.Equal(first.AddDays(7 * way), GridStart(view));
-                    if (!rolling) Assert.Equal(before, label.Text);
+                    Stays();
+                    if (!rolling && Math.Abs(weeks) < 1) Assert.Equal(before, label.Text);
 
-                    // Escape in the next drag goes back there, not to the first of the month.
+                    // Through a repaint, and the window changing width as the appointment panel opens.
+                    calendar.Refresh();
+                    Settle();
+                    Stays();
+                    window.Width += 120;
+                    Settle();
+                    Stays();
+                    window.Width -= 120;
+                    Settle();
+
+                    // The next drag goes on from there, and Escape in it comes back there.
                     Press(view);
                     view.PanTo(-row * 2);
+                    Settle();
+                    AssertTop(view, clip, first.AddDays(7 * Math.Floor(weeks + 2)), -row * (weeks - Math.Floor(weeks)));
                     Release(view, keep: false);
                     Settle();
-                    Assert.Equal(first.AddDays(7 * way), GridStart(view));
+                    Stays();
 
                     // A chip is dropped on the day under the pointer, not the one a whole month would have there.
-                    Assert.Equal(first.AddDays(7 * way), typeof(MonthView).GetMethod("CellDayAt", Hidden)!.Invoke(view, new object[] { new Point(1, 1) }));
+                    Assert.Equal(first.AddDays(7 * Math.Floor(weeks)), typeof(MonthView).GetMethod("CellDayAt", Hidden)!
+                        .Invoke(view, new object[] { clip.TranslatePoint(new Point(1, 1), grid) }));
                 }
                 // The same date asked for again shows its whole month.
                 calendar.GoTo(new DateTime(2026, 12, 16));
@@ -192,16 +204,12 @@ namespace Killendar.Tests
                 }
                 Assert.NotEqual(before, label.Text);
 
-                // Letting go settles on the nearest week, three on.
                 Release(view, keep: true);
                 Finish(view);
-                Assert.Null(Field(view, "_pan"));
-                Assert.Equal(first.AddDays(21), GridStart(view));
+                AssertTop(view, clip, first.AddDays(21), -row * 0.25);
                 Assert.Equal(calendar.Anchor, view.Anchor);
                 Assert.Equal(rolling ? new DateTime(2027, 1, 6) : new DateTime(2027, 1, 16), calendar.Anchor);
                 if (!rolling) Assert.Equal("January 2027", label.Text);
-                Assert.Equal(new Thickness(0), ((Grid)view.FindName("CalGrid")).Margin);
-                Assert.False(clip.ClipToBounds);
 
                 // Down to an earlier month, then Escape: back to where the drag began, title included.
                 string settled = label.Text;
@@ -226,6 +234,8 @@ namespace Killendar.Tests
                 Assert.False(view.Hand.IsHeld);
                 Assert.Equal(calendar.Anchor, view.Anchor);
                 if (!rolling) Assert.Equal(held.AddMonths(1), calendar.Anchor);
+                Assert.Equal(new Thickness(0), grid.Margin);
+                Assert.False(clip.ClipToBounds);
 
                 // The first month there is: no weeks to bring in, so the drag does nothing.
                 calendar.GoTo(new DateTime(1, 1, 5));

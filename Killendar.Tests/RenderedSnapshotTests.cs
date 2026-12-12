@@ -184,11 +184,10 @@ namespace Killendar.Tests
                     Save(window, prefix + (rolling ? "16-month-dragged-rolling.png" : "15-month-dragged.png"));
                     month.Hand.LetGo(keep: false);
                     if (rolling) continue;
-                    // Dragged down a little and let go: the month rests a week earlier.
+                    // Dragged down a little and let go: the month stays there.
                     month.Hand.Grab(new Point(0, 0));
-                    month.PanTo(0.2 * clip.ActualHeight / 5);
+                    month.PanTo(0.4 * clip.ActualHeight / 5);
                     month.Hand.LetGo(keep: true);
-                    month.Hand.FinishSettling();
                     Save(window, prefix + "19-month-left.png");
                 }
 
@@ -207,7 +206,15 @@ namespace Killendar.Tests
                 year.Hand.Grab(new Point(0, 0));
                 year.PanTo(-0.4 * year.ActualHeight);
                 Save(window, prefix + "18-year-dragged.png");
-                year.Hand.LetGo(keep: false);
+                year.Hand.LetGo(keep: true);
+                Save(window, prefix + "20-year-left.png");
+                calendar.SelectView("Agenda");
+                for (int i = 0; i < 5; i++) Pump();
+                var agenda = Field<Killendar.Views.AgendaView>(calendar, "_agenda");
+                agenda.Hand.Grab(new Point(0, 0));
+                agenda.PanTo(new Vector(-0.4 * agenda.ActualWidth, 0));
+                Save(window, prefix + "21-agenda-dragged.png");
+                agenda.Hand.LetGo(keep: false);
             }
             finally { window.Close(); app.Shutdown(); }
         }

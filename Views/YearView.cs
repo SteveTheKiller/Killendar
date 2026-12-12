@@ -52,7 +52,7 @@ namespace Killendar.Views
             InitPan();
             SizeChanged += (_, e) =>
             {
-                DropPan();
+                Hand.LetGo(keep: true);   // the years stay where they are at their new height (YearView.Pan.cs)
                 _columns = e.NewSize.Width < 700 ? 3 : 4;
                 foreach (UniformGrid months in _years.Children)
                 {
@@ -125,7 +125,7 @@ namespace Killendar.Views
         private void Rebuild()
         {
             if (_store == null) return;
-            // One year, or every year the hand is holding (YearView.Pan.cs).
+            // One year, or every year the hand has brought in (YearView.Pan.cs).
             var built = _pan != null ? _pages.Keys.ToList() : [0];
             _pages.Clear();
             _years.Children.Clear();

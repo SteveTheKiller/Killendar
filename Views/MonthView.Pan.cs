@@ -2,62 +2,68 @@ using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 
 namespace Killendar.Views
 {
     // ============================================================
-    // What the hand tool (PanHand.cs) does to Month: it slides the weeks under the pointer. Let go
-    // and it stays there, on the nearest week. A calendar month then starts partway through, until
-    // anything else picks a date and shows that month whole again.
+    // What the hand tool (PanHand.cs) does to Month: it slides the weeks under the pointer, and they
+    // stay exactly where they are let go, partway through a week or a month. Anything that picks a
+    // date (Today, the arrows, another view) shows the month, or the rolling weeks, whole again.
     //
-    // While the hand holds the grid it is built PanRows weeks taller at each end and slid inside
-    // CalClip, so there is always a real week coming in. A week passing builds only the one that
-    // comes in, and a new month in the title only repaints the days, so no frame waits for a whole grid.
+    // From the first drag until then the grid is built PanRows weeks taller at each end and slid
+    // inside CalClip, so there is always a real week coming in. A week passing builds only the one
+    // that comes in, and a new month in the title only repaints the days, so no frame waits for a
+    // whole grid.
     // ============================================================
     public partial class MonthView : IPannedView
     {
-        /// <summary>Weeks built past each end of the view while the hand holds it.</summary>
+        /// <summary>Weeks built past each end of the view once the hand has moved it.</summary>
         private const int PanRows = 1;
 
         private sealed class PanState
         {
-            public DateTime Anchor;         // where the calendar was, for Escape
+            public DateTime Anchor;         // where the calendar was before the first drag, for Escape
             public DateTime RollingStart;
-            public DateTime GridStart;      // the first week on screen when the drag began
-            public int Rows;                // weeks on screen, and so the row height, for the whole drag
+            public DateTime GridStart;      // the first week on screen then
+            public int Rows;                // weeks on screen, and so the row height, until it ends
             public int Built;               // weeks from GridStart to the first unpadded row now built
+            public double From;             // the hand's position when the drag now under way began
         }
 
         public event Action<DateTime>? Panned;
 
-        /// <summary>The hand; its position is in weeks from where the drag began.</summary>
+        /// <summary>The hand; its position is in weeks from where the first drag began.</summary>
         internal PanHand Hand { get; private set; } = null!;
-        private PanState? _pan;
+        private PanState? _pan;     // kept while the weeks rest where the hand left them
+        private bool _dragging;
 
-        /// <summary>Where the hand left a calendar month: its first week and how many show. Null for a whole month.</summary>
-        private (DateTime Start, int Rows)? _left;
-
-        private void InitPan() => Hand = new PanHand(this, MonthRoot)
+        private void InitPan()
         {
-            CanGrab = () => CalGrid.ActualHeight > 0 && _gridRows > 0,
-            Dragged = by => PanTo(by.Y),
-            Moved = ApplyPan,
-            Released = EndPanDrag,
-            Settled = () => ClosePan(restore: false),
-        };
+            Hand = new PanHand(this, MonthRoot)
+            {
+                CanGrab = () => CalGrid.ActualHeight > 0 && _gridRows > 0,
+                Dragged = by => PanTo(by.Y),
+                Moved = ApplyPan,
+                Released = EndPanDrag,
+            };
+            CalGrid.GotKeyboardFocus += (_, e) => ShowFocusedWeek(e.OriginalSource as DependencyObject);
+        }
 
         // ---- the drag ----
 
         /// <summary>Slides the weeks so the one grabbed stays under the pointer, dy below where it was.</summary>
         internal void PanTo(double dy)
         {
-            if (_pan == null)
+            if (!_dragging)
             {
-                if (Math.Abs(dy) < SystemParameters.MinimumVerticalDragDistance || !BeginPan()) return;
+                if (Math.Abs(dy) < SystemParameters.MinimumVerticalDragDistance || _pan == null && !BeginPan()) return;
+                _dragging = true;
+                _pan!.From = Hand.Position;
             }
             double row = CalClip.ActualHeight / _pan!.Rows;
-            if (row > 0) Hand.Position = ClampWeeks(-dy / row);
+            if (row > 0) Hand.Position = ClampWeeks(_pan.From - dy / row);
         }
 
         private bool BeginPan()
@@ -156,7 +162,9 @@ namespace Killendar.Views
         {
             double row = CalClip.ActualHeight / _pan!.Rows;
             CalGrid.Margin = new Thickness(0, -PanRows * row, 0, -PanRows * row);
-            _panShift = (_pan.Built - weeks) * row;
+            // Whole device pixels, so the text stays sharp where the weeks come to rest.
+            double scale = VisualTreeHelper.GetDpi(this).DpiScaleY;
+            _panShift = Math.Round((_pan.Built - weeks) * row * scale) / scale;
             if (CalGrid.RenderTransform is not TranslateTransform slide || slide.IsFrozen)
                 CalGrid.RenderTransform = slide = new TranslateTransform();
             slide.Y = _panShift;
@@ -170,14 +178,37 @@ namespace Killendar.Views
 
         private void EndPanDrag(bool keep)
         {
-            if (_pan == null) return;   // pressed and never moved
-            if (!keep) { ClosePan(restore: true); return; }
-            Hand.SettleAt(ClampWeeks(PanHand.RestOnWeek(Hand.Position)));
+            if (!_dragging) return;   // pressed and never moved
+            _dragging = false;
+            if (!keep && _pan!.From == 0) { ClosePan(restore: true); return; }
+            if (!keep) Hand.Position = _pan!.From;
+            Rebuild();   // titles the bars that run on from weeks now out of view
+        }
+
+        /// <summary>The first day whose week shows enough of itself to title the bars running on into it, or null
+        /// while the hand is moving the weeks, when that day changes all the time.</summary>
+        private DateTime? FirstTitledDay =>
+            _pan == null ? _gridStart
+            : _dragging ? null
+            : AddDaysClamped(_pan.GridStart, (int)Math.Ceiling(Hand.Position - 0.15) * 7);
+
+        /// <summary>The weeks resting where the hand left them move just far enough to show the one the keyboard
+        /// moved into.</summary>
+        private void ShowFocusedWeek(DependencyObject? focused)
+        {
+            if (_pan == null || _dragging || InputManager.Current.MostRecentInputDevice is not KeyboardDevice) return;
+            while (focused != null && VisualTreeHelper.GetParent(focused) != CalGrid) focused = VisualTreeHelper.GetParent(focused);
+            if (focused is not UIElement child) return;
+            int week = _pan.Built - PanRows + Grid.GetRow(child);
+            double at = Hand.Position, last = week - _pan.Rows + 1;
+            if (week < at) Hand.Position = ClampWeeks(week);
+            else if (last > at) Hand.Position = ClampWeeks(last);
         }
 
         /// <summary>Back to the ordinary grid, at the date the hand left it on or the one it started from.</summary>
         private void ClosePan(bool restore)
         {
+            _dragging = false;
             if (_pan is not PanState pan) return;
             _pan = null;   // first, so resetting the slide below moves no dates
             _panShift = 0;
@@ -187,11 +218,6 @@ namespace Killendar.Views
                 _anchor = pan.Anchor;
                 _rollingStart = pan.RollingStart;
             }
-            else if (_visibleWeeks <= 0)
-            {
-                var start = AddDaysClamped(pan.GridStart, pan.Built * 7);
-                _left = start == StartOfGrid(_anchor) ? null : (start, pan.Rows);
-            }
             CalClip.ClipToBounds = false;
             CalGrid.Margin = new Thickness(0);
             CalGrid.RenderTransform = Transform.Identity;
@@ -199,12 +225,27 @@ namespace Killendar.Views
             if (restore) Panned?.Invoke(_anchor);   // every other date was reported as it passed
         }
 
-        /// <summary>Anything else that moves the calendar mid-drag wins: the hand lets go where it is. Reports no
+        /// <summary>Anything else that picks a date wins: the hand lets go and the month shows whole. Reports no
         /// date, since the caller is about to set its own.</summary>
         private void DropPan()
         {
             Hand.Drop();
             ClosePan(restore: false);
+        }
+
+        /// <summary>The view changed size: the hand lets go, and the weeks stay where they are at their new height.</summary>
+        private void ResizePan()
+        {
+            Hand.LetGo(keep: true);
+            if (_pan != null) PlacePannedGrid(Hand.Position);
+        }
+
+        /// <summary>The week may start on another day now; the weeks the hand counts from follow.</summary>
+        private void RealignPan()
+        {
+            if (_pan == null) return;
+            _pan.GridStart = StartOfWeek(AddDaysClamped(_pan.GridStart, 3));
+            _pan.RollingStart = StartOfWeek(AddDaysClamped(_pan.RollingStart, 3));
         }
     }
 }

@@ -100,6 +100,8 @@ namespace Killendar.Views
             PreviewMouseWheel += (_, e) =>
             {
                 if (Keyboard.Modifiers != ModifierKeys.Control) return;
+                // Zooming a month the hand moved starts from the week it was left on.
+                DateTime? left = _pan == null ? null : AddDaysClamped(_pan.GridStart, (int)Math.Round(Hand.Position) * 7);
                 DropPan();
                 bool enteringFromCalendar = _visibleWeeks == 0;
                 int current;
@@ -111,10 +113,10 @@ namespace Killendar.Views
                 {
                     // Entering zoom from a calendar month must retain that month's first grid
                     // week. Deriving the start from Anchor instead jumped to the middle week.
-                    current = _left?.Rows ?? NaturalRowCount(_anchor);
+                    current = NaturalRowCount(_anchor);
                     _zoomStartedFromCalendar = true;
                     _zoomReturnWeeks = current;
-                    _rollingStart = _left?.Start ?? StartOfGrid(_anchor);
+                    _rollingStart = left ?? StartOfGrid(_anchor);
                 }
 
                 int next = Math.Max(1, Math.Min(6, current + (e.Delta > 0 ? -1 : 1)));
@@ -129,7 +131,6 @@ namespace Killendar.Views
                     // The temporary zoom has returned to the calendar's natural size. Drop the
                     // rolling range completely so the exact calendar-month silhouette returns.
                     _visibleWeeks = 0;
-                    if (_left?.Start != _rollingStart) _left = null;   // moved since, so the month shows whole
                     _zoomStartedFromCalendar = false;
                     Settings.Set("MonthViewMode", "Calendar");
                 }
@@ -161,7 +162,6 @@ namespace Killendar.Views
         {
             if (rolling == IsRollingMode) return;
             DropPan();
-            _left = null;
             if (rolling)
             {
                 _visibleWeeks = Math.Max(1, Math.Min(6, _lastRollingWeeks));
@@ -193,7 +193,6 @@ namespace Killendar.Views
             set
             {
                 DropPan();
-                _left = null;
                 bool moved = value.Date != _anchor.Date;
                 _anchor = value;
                 if (_visibleWeeks > 0 && moved)
@@ -282,7 +281,7 @@ namespace Killendar.Views
             // The rolling anchor was aligned when the view opened. Realign it when
             // refreshed so a changed week start moves dates with their headings.
             if (_visibleWeeks > 0) _rollingStart = StartOfWeek(AddDaysClamped(_rollingStart, 3));
-            if (_left is var (start, rows)) _left = (StartOfWeek(AddDaysClamped(start, 3)), rows);
+            RealignPan();
             Rebuild();
         }
 
@@ -329,11 +328,11 @@ namespace Killendar.Views
             for (int c = 0; c < 7; c++)
                 CalGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
-            var start = _visibleWeeks > 0 ? _rollingStart : _left?.Start ?? StartOfGrid(_anchor);
-            int rows = _visibleWeeks > 0 ? _visibleWeeks : _left?.Rows ?? NaturalRowCount(_anchor);
+            var start = _visibleWeeks > 0 ? _rollingStart : StartOfGrid(_anchor);
+            int rows = _visibleWeeks > 0 ? _visibleWeeks : NaturalRowCount(_anchor);
             if (_pan != null)
             {
-                // The hand holds the grid: the weeks on screen plus PanRows more at each end (MonthView.Pan.cs).
+                // The hand moved the grid: the weeks on screen plus PanRows more at each end (MonthView.Pan.cs).
                 start = AddDaysClamped(_pan.GridStart, (_pan.Built - PanRows) * 7);
                 rows = _pan.Rows + PanRows * 2;
             }
@@ -380,10 +379,10 @@ namespace Killendar.Views
 
                 foreach (var placement in multiDay)
                 {
-                    // Titled on its first day, or on the grid's when it began before that. Under the hand the
-                    // grid's first day is out of view and changes as it slides, so there it stays untitled.
-                    DateTime visibleEventStart = placement.Event.Start.Date < start && _pan == null
-                        ? start : placement.Event.Start.Date;
+                    // Titled on its first day, or on the first day in view when it began before that. While the hand
+                    // moves the weeks that day changes all the time, so there it stays untitled.
+                    DateTime visibleEventStart = FirstTitledDay is DateTime top && placement.Event.Start.Date < top
+                        ? top : placement.Event.Start.Date;
                     DateTime barDay = weekStart.AddDays(placement.StartColumn);
                     bool showTitle = barDay == visibleEventStart;
                     Border Bar()
@@ -436,7 +435,7 @@ namespace Killendar.Views
 
         private void MonthRoot_SizeChanged(object sender, SizeChangedEventArgs e)
         {
-            DropPan();
+            ResizePan();
             UpdateMonthSilhouette();
         }
 
@@ -1010,7 +1009,8 @@ namespace Killendar.Views
 
                 // Let go off the grid (the weekday header, the sidebar, the toolbar): it snaps
                 // home rather than landing on the nearest edge cell.
-                if (!DragCommit.Lands(p, new Rect(0, 0, CalGrid.ActualWidth, CalGrid.ActualHeight))) return;
+                // The grid is taller than what shows of it once the hand has moved it, so CalClip is what counts.
+                if (!DragCommit.Lands(e.GetPosition(CalClip), new Rect(0, 0, CalClip.ActualWidth, CalClip.ActualHeight))) return;
                 var target = CellDayAt(p);
 
                 // Month moves the start by the whole days between the grabbed and released cells,

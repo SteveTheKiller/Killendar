@@ -111,7 +111,7 @@ namespace Killendar.Views
             PlacePages();
 
             // The title names the period that letting go here would land on.
-            var anchor = PageAnchor(PanHand.PageOf(PanHand.Rest(at, 0, 0)));
+            var anchor = PageAnchor(PanHand.Rest(at));
             if (anchor == _anchor) return;
             _anchor = anchor;
             Panned?.Invoke(_anchor);
@@ -156,7 +156,7 @@ namespace Killendar.Views
                 _pan = null;
                 return;
             }
-            if (keep) Hand.SettleAt(PanHand.Rest(Hand.Position, 0, 0));
+            if (keep) Hand.SettleAt(PanHand.Rest(Hand.Position));
             else ClosePan(restore: true);
         }
 

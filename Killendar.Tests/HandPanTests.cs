@@ -49,17 +49,7 @@ namespace Killendar.Tests
         [InlineData(-0.12, -1)]
         [InlineData(-1.05, -1)]
         [InlineData(-2.0, -2)]
-        public void ATenthOfTheWayIsEnough(double at, double rest) => Assert.Equal(rest, PanHand.Rest(at, 0, 0), 6);
-
-        // A page with 0.4 of itself past the foot: it rests anywhere inside that, and otherwise at an edge.
-        [Theory]
-        [InlineData(0.25, 0.25)]
-        [InlineData(0.45, 0.4)]
-        [InlineData(0.5, 1)]
-        [InlineData(1.1, 1.1)]
-        [InlineData(-0.05, 0)]
-        [InlineData(-0.3, -0.6)]
-        public void ATallPageRestsWhereItWasLeft(double at, double rest) => Assert.Equal(rest, PanHand.Rest(at, 0.1, 0.4), 6);
+        public void ATenthOfTheWayIsEnough(double at, int rest) => Assert.Equal(rest, PanHand.Rest(at));
     }
 
     public sealed class HandPanFixture
@@ -198,7 +188,9 @@ namespace Killendar.Tests
             Settle();
             AssertLeft(body, first.AddDays(step), -0.4 * width);
 
+            // It slides into place, whatever Windows' own animation setting.
             view.Hand.LetGo(keep: true);
+            Assert.True(view.Hand.IsSettling);
             view.Hand.FinishSettling();
             Settle();
             Assert.Equal(anchor.AddDays(2 * step), calendar.Anchor);
@@ -284,13 +276,41 @@ namespace Killendar.Tests
             Assert.Equal(2, shown.Count);
             double below = shown[1].TranslatePoint(new Point(0, 0), shown[0]).Y;
             Assert.Equal(height, below, 1);
-            Assert.Equal(scroller.ViewportHeight / 2, shown[1].TranslatePoint(new Point(0, 0), scroller).Y - shown[1].Margin.Top, 1);
+            Assert.Equal(scroller.ViewportHeight / 2, shown[1].TranslatePoint(new Point(0, 0), scroller).Y - shown[1].Margin.Top, tolerance: 0.6);   // on a whole pixel
 
+            // Let go between two years: they stay exactly there, through a repaint too.
+            double NextYear() => years.Children.Cast<FrameworkElement>().Max(y => y.TranslatePoint(new Point(0, -y.Margin.Top), scroller).Y);
             view.Hand.LetGo(keep: true);
             view.Hand.FinishSettling();
             Settle();
+            Assert.Equal(scroller.ViewportHeight / 2, NextYear(), tolerance: 0.6);
+            calendar.Refresh();
+            Settle();
+            Assert.Equal(scroller.ViewportHeight / 2, NextYear(), tolerance: 0.6);
             Assert.Equal(new DateTime(2027, 12, 16), calendar.Anchor);
             Assert.Equal(calendar.Anchor, view.Anchor);
+
+            // The next drag goes on from there, and Escape in it comes back there.
+            view.Hand.Grab(new Point(0, 0));
+            view.PanTo(40);
+            Settle();
+            Assert.Equal(scroller.ViewportHeight / 2 + 40, NextYear(), tolerance: 0.6);
+            view.Hand.LetGo(keep: false);
+            Settle();
+            Assert.Equal(scroller.ViewportHeight / 2, NextYear(), tolerance: 0.6);
+
+            // A taller window keeps the same spot, with nothing blank below.
+            var window = Window.GetWindow(view);
+            window.Height += 60;
+            Settle();
+            Assert.Equal(2, years.Children.Count);
+            window.Height -= 60;
+            Settle();
+            Assert.Equal(scroller.ViewportHeight / 2, NextYear(), tolerance: 0.6);
+
+            // Asking for a date shows its whole year again.
+            calendar.GoTo(new DateTime(2027, 12, 16));
+            Settle();
             Assert.Single(years.Children);
             Assert.Equal(0, scroller.VerticalOffset, 1);
 
@@ -335,7 +355,7 @@ namespace Killendar.Tests
             calendar.GoTo(new DateTime(2026, 12, 14));
             Settle();
             var view = (AgendaView)Field(calendar, "_agenda")!;
-            var scroller = (ScrollViewer)Field(view, "_scroller")!;
+            var scroller = view.Scroller;
             Assert.True(scroller.ScrollableHeight > 200);
             var surface = (Action<Vector>)typeof(PanHand).GetProperty("Dragged", Hidden)!.GetValue(view.Hand)!;
             view.Hand.Grab(new Point(0, 0));
@@ -351,6 +371,54 @@ namespace Killendar.Tests
             Settle();
             Assert.Equal(150, scroller.VerticalOffset, 1);
             Assert.Equal(new DateTime(2026, 12, 14), calendar.Anchor);
+
+            // Sideways, as in Week: the next month's list follows this one under the pointer, then slides into place.
+            var host = (Grid)Field(view, "_host")!;
+            double width = host.ActualWidth;
+            List<double> Lefts() => host.Children.Cast<FrameworkElement>().Select(p => Math.Round(p.TranslatePoint(new Point(0, 0), host).X)).OrderBy(x => x).ToList();
+            view.Hand.Grab(new Point(0, 0));
+            surface(new Vector(-0.3 * width, 4));
+            Settle();
+            Assert.Equal(new[] { Math.Round(-0.3 * width), Math.Round(0.7 * width) }, Lefts());
+            Assert.Equal(new DateTime(2027, 1, 14), calendar.Anchor);
+            view.Hand.LetGo(keep: true);
+            Assert.True(view.Hand.IsSettling);
+            view.Hand.FinishSettling();
+            Settle();
+            Assert.Equal(new[] { 0.0 }, Lefts());
+            Assert.Equal(new DateTime(2027, 1, 14), calendar.Anchor);
+            Assert.Equal(calendar.Anchor, view.Anchor);
+
+            // Escape from two months back: this month's list again.
+            view.Hand.Grab(new Point(0, 0));
+            surface(new Vector(2.4 * width, 0));
+            Settle();
+            calendar.Refresh();
+            Assert.Equal(new DateTime(2026, 10, 14), calendar.Anchor);
+            view.Hand.LetGo(keep: false);
+            Settle();
+            Assert.Equal(new[] { 0.0 }, Lefts());
+            Assert.Equal(new DateTime(2027, 1, 14), calendar.Anchor);
+
+            // The last day of a month keeps to the last days, under the hand and then with the arrows.
+            calendar.GoTo(new DateTime(2027, 1, 31));
+            view.Hand.Grab(new Point(0, 0));
+            surface(new Vector(-0.5 * width, 0));
+            view.Hand.LetGo(keep: true);
+            view.Hand.FinishSettling();
+            Assert.Equal(new DateTime(2027, 2, 28), calendar.Anchor);
+            calendar.Move(1);
+            Assert.Equal(new DateTime(2027, 3, 31), calendar.Anchor);
+
+            foreach (var end in new[] { new DateTime(1, 1, 10), new DateTime(9999, 10, 1) })
+            {
+                calendar.GoTo(end);
+                view.Hand.Grab(new Point(0, 0));
+                surface(new Vector(end.Year == 1 ? 9 * width : -9 * width, 0));
+                view.Hand.LetGo(keep: true);
+                view.Hand.FinishSettling();
+                Assert.Equal(end.Year, calendar.Anchor.Year);
+            }
         }
 
         // The mouse itself, through WPF's own input processing: the middle button over an appointment, then Space and the left button.
