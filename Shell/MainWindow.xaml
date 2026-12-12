@@ -101,15 +101,17 @@
             <Grid x:Name="TitleToolbarHost" Grid.Column="1"/>
 
             <!-- Top, as KillerScan's window buttons: the bar grows with the toolbar, and the window buttons
-                 stay in the corner where Windows puts them. -->
+                 stay in the corner where Windows puts them. The bar's own height centers 98SE's 18px buttons
+                 in its 22px band, as in KillerNotes. -->
             <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Height="{DynamicResource TitleBarHeight}"
                         Margin="{DynamicResource CaptionButtonsMargin}"
                         shell:WindowChrome.IsHitTestVisibleInChrome="True">
                 <!-- File actions sit in the title bar: both are about the open Killendar, not about
                      the view. Theme and language stay on the sidebar rail. Order is Killendars,
                      lock, then the caption buttons.
 
-                     The icon and the open Killendar's name are one button (TitleKillendarButton); the name
+                     The icon and the open Killendar's name are one button (the kit's TitleNameButton); the name
                      is hidden while there is only the default one.
 
                      Bigger than ChromeButton's 10, which is sized for the caption glyphs: at that
@@ -120,7 +122,7 @@
                      E8F1 is Library (three books); E8B7 was tried first and renders as a blank
                      page. Numeric reference, never the literal PUA character. -->
                 <Button x:Name="KillendarsButton" Click="KillendarsButton_Click"
-                        Style="{StaticResource TitleKillendarButton}" ToolTip="{DynamicResource Str_TT_Killendars}">
+                        Style="{StaticResource TitleNameButton}" ToolTip="{DynamicResource Str_TT_Killendars}">
                     <StackPanel Orientation="Horizontal">
                         <a11y:Glyph Text="&#xE8F1;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center"/>
                         <TextBlock x:Name="TitleKillendarLabel" Visibility="Collapsed"
@@ -1497,10 +1499,8 @@
         <Border
                 BorderBrush="{DynamicResource FrameOuterDarkBrush}"
                 BorderThickness="{DynamicResource FrameOuterDarkThickness}"/>
-        <Border
-                Margin="{DynamicResource WindowFrameMargin}"
-                BorderBrush="{DynamicResource WindowFrameBrush}"
-                BorderThickness="{DynamicResource WindowFrameThickness}"/>
+        <!-- No 3px WindowFrameThickness face here, as in KillerShot and KillerShell: drawn on top, it covered
+             3px of every edge of the window, the caption buttons' bevel among them. -->
         <Border
                 Margin="{DynamicResource FrameInnerMargin}"
                 BorderBrush="{DynamicResource FrameInnerLightBrush}"

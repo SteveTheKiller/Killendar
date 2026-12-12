@@ -61,7 +61,7 @@ namespace Killendar.Tests
             var button = Named(window, "KillendarsButton");
             var parts = button.Elements().Single().Elements().ToList();
 
-            Assert.Equal("{StaticResource TitleKillendarButton}", (string?)button.Attribute("Style"));
+            Assert.Equal("{StaticResource TitleNameButton}", (string?)button.Attribute("Style"));
             Assert.Equal(2, parts.Count);
             Assert.Equal("Glyph", parts[0].Name.LocalName);
             Assert.Same(Named(window, "TitleKillendarLabel"), parts[1]);

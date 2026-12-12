@@ -43,7 +43,7 @@ Killendar 1.6.0 adds the Trash Polka theme, eight languages with right-to-left l
 - The theme and language menus keep 8px between their rows and the card edge on every side, and the language menu's divider has the same gap on each side.
 - Under 98SE, icon-only buttons are flat Windows 98 toolbar buttons, the last tab keeps its right edge, and the file dialog's path row sits below the title band.
 - Under the 98SE Yellow accent, a turned-on card tile shows dark text.
-- On 98SE the theme and language menus pack their rows like Win98 menus, tab titles sit centered, and the window frame is the 4px Win98 sizing frame.
+- On 98SE the theme and language menus pack their rows like Win98 menus, tab titles sit centered, and the title bar's buttons sit centered in it with their full raised edges, no longer cut off by the window frame.
 
 ### Changed
 
