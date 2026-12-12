@@ -518,7 +518,7 @@
     <sys:String x:Key="Str_Sidebar_Left">Links</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Rechts</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Seitenleiste links / rechts</sys:String>
-    <sys:String x:Key="Str_KS_MonthPan">Monat nach oben oder unten ziehen</sys:String>
+    <sys:String x:Key="Str_KS_Hand">Kalender zu anderen Daten ziehen</sys:String>
     <sys:String x:Key="Str_KS_AltMove">Fenster verschieben</sys:String>
     <sys:String x:Key="Str_KS_AltResize">Fenstergröße vom nächsten Rand oder der nächsten Ecke aus ändern</sys:String>
     <sys:String x:Key="Str_KS_Import">Eine Kalenderdatei importieren</sys:String>

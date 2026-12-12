@@ -37,7 +37,9 @@ namespace Killendar.Views
         private Border _bodySurface = null!;
         private Border _bodyGrain = null!;
         private ScrollViewer _scroller = null!;
-        private readonly List<Canvas> _dayCanvases = [];
+        // The day columns' side of each row, right of the gutter. They hold the pages of days, and
+        // clip them while the hand slides them (TimeGridView.Pan.cs).
+        private readonly Grid _headerDays = new(), _allDayDays = new(), _bodyDays = new();
 
         public event Action<CalendarEvent>? EventSelected;
         public event Action<DateTime>? DaySelected;
@@ -91,7 +93,7 @@ namespace Killendar.Views
         public DateTime Anchor
         {
             get => _anchor;
-            set { _anchor = value; Rebuild(); }
+            set { DropPan(); _anchor = value; Rebuild(); }
         }
 
         // date -> that column's selection band. Rebuilt with the columns.
@@ -266,6 +268,8 @@ namespace Killendar.Views
             root.Children.Add(headerHost);
 
             _allDayStrip = new Grid { Margin = new Thickness(0, 2, 0, 2) };
+            _allDayStrip.Children.Add(_allDayDays);
+            foreach (var days in new[] { _headerDays, _allDayDays, _bodyDays }) Grid.SetColumn(days, 1);
             _allDayHost = new Border { Child = _allDayStrip, BorderThickness = new Thickness(0, 0, 0, 1), Visibility = Visibility.Collapsed };
             _allDayHost.Themed(Border.BorderBrushProperty, "CardBorderBrush");
             Grid.SetRow(_allDayHost, 1);
@@ -292,6 +296,7 @@ namespace Killendar.Views
             _scroller.Loaded        += (_, _) => SyncHeaderInset();
 
             Content = root;
+            InitPan(root);
         }
 
         private void SyncHeaderInset()
@@ -335,13 +340,13 @@ namespace Killendar.Views
         /// <summary>The appointments in the columns shown, read once per rebuild.</summary>
         private Dictionary<DateTime, List<CalendarEvent>> _gridDays = [];
 
-        private void ApplyColumns(Grid g)
+        /// <summary>The time gutter, then everything right of it.</summary>
+        private static void ApplyColumns(Grid g)
         {
             g.ColumnDefinitions.Clear();
             // The time gutter, twice as wide when a second zone's hours sit beside this computer's.
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(TimeZones.Second != null ? 92 : 46) });
-            for (int i = 0; i < Days; i++)
-                g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         }
     }
 }

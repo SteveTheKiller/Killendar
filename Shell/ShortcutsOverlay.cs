@@ -66,8 +66,8 @@ namespace Killendar.Shell
             new("Ctrl+G",   "Str_KS_GoToDate", KsCat.Nav,  true,  "G"),
             new("Left / ,", "Str_KS_Prev",     KsCat.Nav,  false, "Left", "Comma"),
             new("Right / .","Str_KS_Next",     KsCat.Nav,  false, "Right", "Period"),
-            // A mouse gesture from Views/MonthView.Pan.cs, so no caps, like Alt+drag.
-            new("Space+drag", "Str_KS_MonthPan", KsCat.Nav, false),
+            // A mouse gesture from Views/PanHand.cs, so no caps, like Alt+drag.
+            new("Space+drag", "Str_KS_Hand", KsCat.Nav, false),
             new("T",        "Str_KS_Today",    KsCat.Nav,  false, "T"),
             new("Alt+Left / Right", "Str_KS_History", KsCat.Nav, false, "Left", "Right"),
 

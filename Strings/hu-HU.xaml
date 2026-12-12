@@ -591,7 +591,7 @@ A Killendar újraindul a telepített helyről.</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Bal</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Jobb</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Oldalsáv mozgatása balra / jobbra</sys:String>
-    <sys:String x:Key="Str_KS_MonthPan">A hónap húzása felfelé vagy lefelé</sys:String>
+    <sys:String x:Key="Str_KS_Hand">A naptár húzása más dátumokra</sys:String>
     <sys:String x:Key="Str_KS_AltMove">Ablak mozgatása</sys:String>
     <sys:String x:Key="Str_KS_AltResize">Ablak átméretezése a legközelebbi széltől vagy saroktól</sys:String>
     <sys:String x:Key="Str_KS_SaveAppt">Mentse el a szerkesztett találkozót</sys:String>

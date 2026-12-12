@@ -589,7 +589,7 @@
     <sys:String x:Key="Str_Sidebar_Left">Venstre</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Høyre</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Flytt sidepanelet til venstre / høyre</sys:String>
-    <sys:String x:Key="Str_KS_MonthPan">Dra måneden opp eller ned</sys:String>
+    <sys:String x:Key="Str_KS_Hand">Dra kalenderen til andre datoer</sys:String>
     <sys:String x:Key="Str_KS_AltMove">Flytt vinduet</sys:String>
     <sys:String x:Key="Str_KS_AltResize">Endre størrelsen på vinduet fra nærmeste kant eller hjørne</sys:String>
     <sys:String x:Key="Str_KS_SaveAppt">Lagre avtalen som redigeres</sys:String>

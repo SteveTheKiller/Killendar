@@ -34,12 +34,12 @@ namespace Killendar.Tests
             {
                 try
                 {
-                    Assert.True(MonthView.TypesSpace(new TextBox()));
-                    Assert.True(MonthView.TypesSpace(new PasswordBox()));
-                    Assert.True(MonthView.TypesSpace(new ComboBox { IsEditable = true }));
-                    Assert.False(MonthView.TypesSpace(new ComboBox()));
-                    Assert.False(MonthView.TypesSpace(new Button()));
-                    Assert.False(MonthView.TypesSpace(null));
+                    Assert.True(PanHand.TypesSpace(new TextBox()));
+                    Assert.True(PanHand.TypesSpace(new PasswordBox()));
+                    Assert.True(PanHand.TypesSpace(new ComboBox { IsEditable = true }));
+                    Assert.False(PanHand.TypesSpace(new ComboBox()));
+                    Assert.False(PanHand.TypesSpace(new Button()));
+                    Assert.False(PanHand.TypesSpace(null));
                 }
                 catch (Exception ex) { failure = ex; }
             });
@@ -166,7 +166,7 @@ namespace Killendar.Tests
                 calendar.Move(1);
                 Settle();
                 Assert.Null(Field(view, "_pan"));
-                Assert.Null(Field(view, "_panPress"));
+                Assert.False(view.Hand.IsHeld);
                 Assert.Equal(calendar.Anchor, view.Anchor);
                 if (!rolling) Assert.Equal(held.AddMonths(1), calendar.Anchor);
 
@@ -187,7 +187,7 @@ namespace Killendar.Tests
                 var cell = (Border)cells[new DateTime(2026, 12, 17)].GetType().GetField("Item1").GetValue(cells[new DateTime(2026, 12, 17)]);
                 var up = new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(window), 0, Key.Space)
                     { RoutedEvent = Keyboard.PreviewKeyUpEvent };
-                typeof(MonthView).GetMethod("PassSpaceOn", fixedHidden)!.Invoke(null, new object[] { cell, up });
+                PanHand.PassSpaceOn(cell, up);
                 Assert.Equal(new DateTime(2026, 12, 17), opened);
             }
             finally
@@ -199,15 +199,14 @@ namespace Killendar.Tests
             }
         }
 
-        // The pointer's part, without a pointer: a press is this field, and a release is EndPanDrag.
-        private static void Press(MonthView view) =>
-            typeof(MonthView).GetField("_panPress", Hidden)!.SetValue(view, (Point?)new Point(0, 0));
+        // The pointer's part, without a pointer. HandPanTests sends real mouse messages.
+        private static void Press(MonthView view) => view.Hand.Grab(new Point(0, 0));
 
-        private static void Release(MonthView view, bool keep) => view.EndPanDrag(keep);
+        private static void Release(MonthView view, bool keep) => view.Hand.LetGo(keep);
 
         private static void Finish(MonthView view)
         {
-            typeof(MonthView).GetMethod("FinishSettling", Hidden)!.Invoke(view, null);
+            view.Hand.FinishSettling();
             Settle();
         }
 

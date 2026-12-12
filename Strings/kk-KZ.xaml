@@ -589,7 +589,7 @@
     <sys:String x:Key="Str_Sidebar_Left">Сол</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Оң</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Бүйірлік панельді солға / оңға жылжыту</sys:String>
-    <sys:String x:Key="Str_KS_MonthPan">Айды жоғары не төмен сүйреу</sys:String>
+    <sys:String x:Key="Str_KS_Hand">Күнтізбені басқа күндерге сүйреу</sys:String>
     <sys:String x:Key="Str_KS_AltMove">Терезені жылжыту</sys:String>
     <sys:String x:Key="Str_KS_AltResize">Терезе өлшемін ең жақын жиектен немесе бұрыштан өзгерту</sys:String>
     <sys:String x:Key="Str_KS_SaveAppt">Өңделіп жатқан кездесуді сақтау</sys:String>

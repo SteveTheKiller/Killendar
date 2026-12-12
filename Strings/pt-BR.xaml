@@ -589,7 +589,7 @@
     <sys:String x:Key="Str_Sidebar_Left">Esquerda</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Direita</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Mover barra lateral para a esquerda / direita</sys:String>
-    <sys:String x:Key="Str_KS_MonthPan">Arrastar o mês para cima ou para baixo</sys:String>
+    <sys:String x:Key="Str_KS_Hand">Arrastar o calendário para outras datas</sys:String>
     <sys:String x:Key="Str_KS_AltMove">Mover a janela</sys:String>
     <sys:String x:Key="Str_KS_AltResize">Redimensionar a janela pela borda ou pelo canto mais próximo</sys:String>
     <sys:String x:Key="Str_KS_SaveAppt">Salvar o compromisso em edição</sys:String>

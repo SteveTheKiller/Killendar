@@ -588,7 +588,7 @@
     <sys:String x:Key="Str_Sidebar_Left">बाएँ</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">दाएँ</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">साइडबार को बाएँ / दाएँ ले जाएँ</sys:String>
-    <sys:String x:Key="Str_KS_MonthPan">महीने को ऊपर या नीचे खींचें</sys:String>
+    <sys:String x:Key="Str_KS_Hand">कैलेंडर को दूसरी तारीखों पर खींचें</sys:String>
     <sys:String x:Key="Str_KS_AltMove">विंडो को ले जाएँ</sys:String>
     <sys:String x:Key="Str_KS_AltResize">सबसे नज़दीकी किनारे या कोने से विंडो का आकार बदलें</sys:String>
     <sys:String x:Key="Str_KS_SaveAppt">संपादित हो रहा अपॉइंटमेंट सहेजें</sys:String>

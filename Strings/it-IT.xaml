@@ -546,7 +546,7 @@
     <sys:String x:Key="Str_Sidebar_Left">A sinistra</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">A destra</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Sposta barra laterale sinistra / destra</sys:String>
-    <sys:String x:Key="Str_KS_MonthPan">Trascina il mese in alto o in basso</sys:String>
+    <sys:String x:Key="Str_KS_Hand">Trascina il calendario su altre date</sys:String>
     <sys:String x:Key="Str_KS_AltMove">Sposta la finestra</sys:String>
     <sys:String x:Key="Str_KS_AltResize">Ridimensiona la finestra dal bordo o dall’angolo più vicino</sys:String>
     <sys:String x:Key="Str_KS_SaveAppt">Salva l'appuntamento in modifica</sys:String>

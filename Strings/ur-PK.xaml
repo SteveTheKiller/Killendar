@@ -588,7 +588,7 @@
     <sys:String x:Key="Str_Sidebar_Left">دائیں</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">بائیں</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">سائیڈ بار دائیں / بائیں منتقل کریں</sys:String>
-    <sys:String x:Key="Str_KS_MonthPan">مہینے کو اوپر یا نیچے گھسیٹیں</sys:String>
+    <sys:String x:Key="Str_KS_Hand">کیلنڈر کو دوسری تاریخوں پر گھسیٹیں</sys:String>
     <sys:String x:Key="Str_KS_AltMove">ونڈو منتقل کریں</sys:String>
     <sys:String x:Key="Str_KS_AltResize">قریب ترین کنارے یا کونے سے ونڈو کا سائز بدلیں</sys:String>
     <sys:String x:Key="Str_KS_SaveAppt">زیر ترمیم اپائنٹمنٹ محفوظ کریں</sys:String>

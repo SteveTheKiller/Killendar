@@ -18,27 +18,25 @@ namespace Killendar.Views
         {
             if (_store == null) return;
 
-            _dayCanvases.Clear();
             // These belong to columns that are about to be discarded; a stale entry would move or
             // show a Border that is no longer in the tree.
             _selectionBands.Clear();
-            _todayTint = null;
-            _todayEdge = null;
-            _todayHead = null;
-            _todayDow = null;
-            _todayNum = null;
+            ForgetToday();
+            // One page of days, or every page the hand is holding (TimeGridView.Pan.cs).
+            var built = _pan is { Sideways: true } ? _pages.Keys.ToList() : [0];
+            _pages.Clear();
+            _headerDays.Children.Clear();
+            _allDayDays.Children.Clear();
+            _bodyDays.Children.Clear();
             _headerRow.Children.Clear();
             _bodyGrid.Children.Clear();
             _bodyGrid.RowDefinitions.Clear();
-            _allDayStrip.Children.Clear();
-            _allDayStrip.ColumnDefinitions.Clear();
-            _allDayStrip.RowDefinitions.Clear();
 
             ApplyColumns(_headerRow);
+            ApplyColumns(_allDayStrip);
             ApplyColumns(_bodyGrid);
 
             var start = RangeStart;
-            var today = DateTime.Today;
 
             // Day already has its full date in the large toolbar label and can only ever show
             // that one column. Repeating "SUN 16" below it wastes a whole header band.
@@ -88,6 +86,54 @@ namespace Killendar.Views
                 Grid.SetColumn(zoneLabel, 0);
                 _headerRow.Children.Add(zoneLabel);
             }
+
+            _headerRow.Children.Add(_headerDays);
+
+            BuildGutter(start);
+            _bodyGrid.Children.Add(_bodyDays);
+
+            foreach (int index in built) BuildPage(index);
+            ShowAllDay();
+            PlacePages();
+
+            // The columns are freshly built and their bands are all hidden; re-apply the marker so
+            // it survives a rebuild (a navigation step, a store refresh, a language change).
+            ApplySelectionBand();
+        }
+
+        private void ForgetToday()
+        {
+            _todayTint = null;
+            _todayEdge = null;
+            _todayHead = null;
+            _todayDow = null;
+            _todayNum = null;
+        }
+
+        private Grid DayColumns()
+        {
+            var columns = new Grid();
+            for (int i = 0; i < Days; i++)
+                columns.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            return columns;
+        }
+
+        /// <summary>Shows the all-day row when a page has something for it. A drag never takes it away again,
+        /// which would move the hours under the pointer.</summary>
+        private void ShowAllDay()
+        {
+            bool any = _pages.Values.Any(p => p.AllDay.Children.Count > 0);
+            if (any || _pan is not { Sideways: true })
+                _allDayHost.Visibility = any ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        /// <summary>Builds the days of the period <paramref name="index"/> on from the anchored one.</summary>
+        private void BuildPage(int index)
+        {
+            var start = FirstVisibleDay(PageAnchor(index));
+            var today = DateTime.Today;
+            var page = new Page { First = start, Header = DayColumns(), AllDay = DayColumns(), Body = DayColumns() };
+            _pages[index] = page;
 
             // ---- day headers ----
             for (int i = 0; i < Days; i++)
@@ -153,39 +199,48 @@ namespace Killendar.Views
                     _todayNum = num;
                 }
 
-                Grid.SetColumn(head, i + 1);
-                _headerRow.Children.Add(head);
+                Grid.SetColumn(head, i);
+                page.Header.Children.Add(head);
             }
 
             // ---- all-day strip ----
-            ApplyColumns(_allDayStrip);
             // Read once for every column (other Killendars shown alongside among them) and sorted
             // into days below, not asked again per column.
-            var gridEvents = ShownCalendars.With(_store.GetInRange(start, start.AddDays(Days)), start, start.AddDays(Days));
+            var gridEvents = ShownCalendars.With(_store!.GetInRange(start, start.AddDays(Days)), start, start.AddDays(Days));
             _gridDays = CalendarLayout.ByDay(gridEvents, start, Days);
             var allDay = CalendarLayout.PlaceAllDayRange(gridEvents, start, Days);
             if (allDay.Count > 0)
             {
-                _allDayHost.Visibility = Visibility.Visible;
                 for (int row = 0; row <= allDay.Max(x => x.Row); row++)
-                    _allDayStrip.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+                    page.AllDay.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
 
                 foreach (var placement in allDay)
                 {
                     var chip = CalendarChrome.Chip(
                         placement.Event, e => EventSelected?.Invoke(e), compact: false);
                     chip.Margin = new Thickness(2, 1, 2, 1);
-                    Grid.SetColumn(chip, placement.StartColumn + 1);
+                    Grid.SetColumn(chip, placement.StartColumn);
                     Grid.SetColumnSpan(chip, placement.ColumnSpan);
                     Grid.SetRow(chip, placement.Row);
-                    _allDayStrip.Children.Add(chip);
+                    page.AllDay.Children.Add(chip);
                 }
             }
-            else
+
+            // ---- day columns ----
+            for (int i = 0; i < Days; i++)
             {
-                _allDayHost.Visibility = Visibility.Collapsed;
+                var canvas = BuildDayCanvas(start.AddDays(i), 24 * CalendarChrome.HourHeight);
+                Grid.SetColumn(canvas, i);
+                page.Body.Children.Add(canvas);
             }
 
+            _headerDays.Children.Add(page.Header);
+            _allDayDays.Children.Add(page.AllDay);
+            _bodyDays.Children.Add(page.Body);
+        }
+
+        private void BuildGutter(DateTime start)
+        {
             // ---- hour rows + gutter ----
             double fullHeight = 24 * CalendarChrome.HourHeight;
             _bodyGrid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(fullHeight) });
@@ -226,20 +281,6 @@ namespace Killendar.Views
             Grid.SetColumn(gutter, 0);
             Grid.SetRow(gutter, 0);
             _bodyGrid.Children.Add(gutter);
-
-            for (int i = 0; i < Days; i++)
-            {
-                var date = start.AddDays(i);
-                var canvas = BuildDayCanvas(date, fullHeight);
-                Grid.SetColumn(canvas, i + 1);
-                Grid.SetRow(canvas, 0);
-                _bodyGrid.Children.Add(canvas);
-                _dayCanvases.Add(canvas);
-            }
-
-            // The columns are freshly built and their bands are all hidden; re-apply the marker so
-            // it survives a rebuild (a navigation step, a store refresh, a language change).
-            ApplySelectionBand();
         }
     }
 }

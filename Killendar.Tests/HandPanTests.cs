@@ -1,0 +1,435 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Threading;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Threading;
+using Killendar.Features;
+using Killendar.Models;
+using Killendar.Services;
+using Killendar.Shell;
+using Killendar.Views;
+using Xunit;
+
+namespace Killendar.Tests
+{
+    // The hand tool (Views/PanHand.cs) in Week, Day, Year and Agenda, in the real window. Month has its own
+    // tests in MonthPanTests.cs.
+    [Collection("Calendar settings")]
+    public sealed class HandPanTests
+    {
+        [Theory]
+        [InlineData("Week")]
+        [InlineData("WorkWeek")]
+        [InlineData("Day")]
+        [InlineData("Year")]
+        [InlineData("ShortYear")]
+        [InlineData("Agenda")]
+        [InlineData("Pointer")]
+        [InlineData("PointerRtl")]
+        public void TheHandDragsTheView(string mode) => ScratchUiProcess.Run(typeof(HandPanFixture), mode);
+
+        // A page that fits: past a quarter in the direction of the drag goes on to the next one.
+        [Theory]
+        [InlineData(0.2, 0)]
+        [InlineData(0.3, 1)]
+        [InlineData(1.1, 1)]
+        [InlineData(1.3, 2)]
+        [InlineData(-0.2, 0)]
+        [InlineData(-0.3, -1)]
+        [InlineData(-1.1, -1)]
+        [InlineData(-2.0, -2)]
+        public void AQuarterOfTheWayIsEnough(double at, double rest) => Assert.Equal(rest, PanHand.Rest(at, 0, 0), 6);
+
+        // A page with 0.4 of itself past the foot: it rests anywhere inside that, and otherwise at an edge.
+        [Theory]
+        [InlineData(0.25, 0.25)]
+        [InlineData(0.5, 0.4)]
+        [InlineData(0.6, 1)]
+        [InlineData(1.1, 1.1)]
+        [InlineData(-0.1, 0)]
+        [InlineData(-0.3, -0.6)]
+        public void ATallPageRestsWhereItWasLeft(double at, double rest) => Assert.Equal(rest, PanHand.Rest(at, 0.1, 0.4), 6);
+    }
+
+    public sealed class HandPanFixture
+    {
+        private const BindingFlags Hidden = BindingFlags.NonPublic | BindingFlags.Instance;
+
+        public void Run(string mode)
+        {
+            Exception? failure = null;
+            var thread = new Thread(() =>
+            {
+                try { Exercise(mode); }
+                catch (Exception ex) { failure = ex; }
+                finally { Dispatcher.CurrentDispatcher.InvokeShutdown(); }
+            }) { IsBackground = true };
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            if (!thread.Join(60000)) throw new TimeoutException("The hand fixture exceeded its deadline.");
+            if (failure != null) throw new InvalidOperationException(failure.ToString());
+        }
+
+        private static void Exercise(string mode)
+        {
+            string root = Path.Combine(TestScratch.Root + @"\hand-pan", Guid.NewGuid().ToString("N"));
+            string calendars = Path.Combine(root, "calendars");
+            Directory.CreateDirectory(calendars);
+            const BindingFlags fixedHidden = BindingFlags.NonPublic | BindingFlags.Static;
+            typeof(Settings).GetField("Dir", fixedHidden)!.SetValue(null, root);
+            typeof(Settings).GetField("FilePath", fixedHidden)!.SetValue(null, Path.Combine(root, "settings.json"));
+            typeof(Settings).GetField("_cache", fixedHidden)!.SetValue(null, new Dictionary<string, string>
+            {
+                ["KillendarDataDir"] = calendars,
+                ["ActiveKillendar"] = "Home.kcal",
+                ["CheckForUpdatesOnStartup"] = "0",
+                ["CloseToTray"] = "0",
+                ["WorkWeek"] = mode == "WorkWeek" ? "1" : "0",
+                [MainWindow.WhatsNewEnabledSetting] = "0",
+            });
+            var store = new EventStore();
+            store.Open(Path.Combine(calendars, "Home.kcal"));
+            for (int i = 0; i < 40; i++)
+                store.Add(new CalendarEvent { Title = "Daily " + i, Start = new DateTime(2026, 12, 14, 9, 0, 0).AddDays(i), End = new DateTime(2026, 12, 14, 12, 0, 0).AddDays(i) });
+            store.Add(new CalendarEvent { Title = "Trip", Start = new DateTime(2026, 12, 24), End = new DateTime(2026, 12, 27), AllDay = true });
+            store.Close();
+
+            var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+            foreach (string resource in new[] { "Themes/Dark.xaml", "Controls/Controls.xaml", "Controls/AppStyles.xaml", "Strings/en-US.xaml" })
+                app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/Killendar;component/" + resource, UriKind.Relative) });
+            AppTheme.Configure();
+            ThemeManager.GetSetting = Settings.Get;
+            ThemeManager.SetSetting = Settings.Set;
+            ThemeManager.Apply(Theme.Dark);
+            if (mode == "PointerRtl") LocaleManager.Apply(Locale.Ar);
+            WorkSchedule.Load(null, null);
+            var window = new MainWindow
+            {
+                ShowInTaskbar = false, ShowActivated = false, WindowStartupLocation = WindowStartupLocation.Manual,
+                Left = -30000, Top = -30000, Width = 1000, Height = mode == "ShortYear" ? 560 : 900,
+            };
+            try
+            {
+                window.Show();
+                Settle();
+                var calendar = (CalendarController)Field(window, "_calendar")!;
+                var label = (TextBlock)window.FindName("PeriodLabel");
+                switch (mode)
+                {
+                    case "Week": Days(calendar, label, "Week", new DateTime(2026, 12, 16), 7, 7); break;
+                    case "WorkWeek": Days(calendar, label, "Week", new DateTime(2026, 12, 16), 5, 7); break;
+                    case "Day": Days(calendar, label, "Day", new DateTime(2026, 12, 23), 1, 1); break;
+                    case "Year": Years(calendar, label, tall: false); break;
+                    case "ShortYear": Years(calendar, label, tall: true); break;
+                    case "Agenda": Agenda(calendar); break;
+                    default: Pointer(window, calendar, label); break;
+                }
+            }
+            finally
+            {
+                window.Close();
+                app.Shutdown();
+                Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+                try { Directory.Delete(root, true); } catch (IOException) { }
+            }
+        }
+
+        private static void Days(CalendarController calendar, TextBlock label, string name, DateTime anchor, int days, int step)
+        {
+            calendar.SelectView(name);
+            calendar.GoTo(anchor);
+            Settle();
+            var view = (TimeGridView)Field(calendar, name == "Week" ? "_week" : "_day")!;
+            var body = (Grid)Field(view, "_bodyDays", typeof(TimeGridView))!;
+            var scroller = (ScrollViewer)Field(view, "_scroller", typeof(TimeGridView))!;
+            double width = body.ActualWidth;
+            string before = label.Text;
+            DateTime first = Columns(body).Min(c => c.Date);
+            Assert.Equal(days, Columns(body).Count);
+
+            // A third of the way: the day grabbed stays under the pointer, the next period follows it with nothing
+            // between, and the title is already the one letting go would land on.
+            view.Hand.Grab(new Point(0, 0));
+            view.PanTo(new Vector(-0.1 * width, 5));
+            Settle();
+            AssertLeft(body, first, -0.1 * width);
+            AssertLeft(body, first.AddDays(step), 0.9 * width);
+            Assert.Equal(before, label.Text);
+            view.PanTo(new Vector(-width / 3, 90));
+            Settle();
+            AssertLeft(body, first, -width / 3);
+            Assert.Equal(anchor.AddDays(step), calendar.Anchor);
+            Assert.NotEqual(before, label.Text);
+            Assert.True(body.ClipToBounds);
+
+            // On past several periods and back: only the pages in reach stay built.
+            foreach (double pages in new[] { 1.5, 4.2, 3.1, -2.6, 1.4 })
+            {
+                view.PanTo(new Vector(-pages * width, 0));
+                Settle();
+                int left = (int)Math.Floor(pages);
+                AssertLeft(body, first.AddDays(left * step), (left - pages) * width);
+                AssertLeft(body, first.AddDays((left + 1) * step), (left + 1 - pages) * width);
+                Assert.InRange(Columns(body).Count, days * 2, days * 4);
+            }
+
+            // A change saved mid-drag redraws the pages where they are.
+            calendar.Refresh();
+            Settle();
+            AssertLeft(body, first.AddDays(step), -0.4 * width);
+
+            view.Hand.LetGo(keep: true);
+            view.Hand.FinishSettling();
+            Settle();
+            Assert.Equal(anchor.AddDays(2 * step), calendar.Anchor);
+            Assert.Equal(calendar.Anchor, view.Anchor);
+            Assert.Equal(days, Columns(body).Count);
+            AssertLeft(body, first.AddDays(2 * step), 0);
+            Assert.False(body.ClipToBounds);
+
+            // Escape: back to where this drag began, title included.
+            string settled = label.Text;
+            view.Hand.Grab(new Point(0, 0));
+            view.PanTo(new Vector(2 * width, 0));
+            Settle();
+            Assert.NotEqual(settled, label.Text);
+            view.Hand.LetGo(keep: false);
+            Settle();
+            Assert.Equal(settled, label.Text);
+            Assert.Equal(anchor.AddDays(2 * step), calendar.Anchor);
+            AssertLeft(body, first.AddDays(2 * step), 0);
+
+            // Up and down scrolls the hours and never the days, however far it strays; Escape puts the hours back.
+            scroller.ScrollToVerticalOffset(200);
+            Settle();
+            double top = scroller.VerticalOffset;
+            view.Hand.Grab(new Point(0, 0));
+            view.PanTo(new Vector(3, -40));
+            view.PanTo(new Vector(-0.8 * width, -60));
+            Settle();
+            Assert.Equal(top + 60, scroller.VerticalOffset, 1);
+            Assert.Equal(settled, label.Text);
+            view.Hand.LetGo(keep: true);
+            Settle();
+            Assert.Equal(top + 60, scroller.VerticalOffset, 1);
+            view.Hand.Grab(new Point(0, 0));
+            view.PanTo(new Vector(0, 50));
+            view.Hand.LetGo(keep: false);
+            Settle();
+            Assert.Equal(top + 60, scroller.VerticalOffset, 1);
+
+            // An arrow pressed while the hand holds the days moves on from what is on screen.
+            view.Hand.Grab(new Point(0, 0));
+            view.PanTo(new Vector(-0.5 * width, 0));
+            var held = calendar.Anchor;
+            calendar.Move(1);
+            Settle();
+            Assert.False(view.Hand.IsHeld);
+            Assert.Equal(held.AddDays(step), calendar.Anchor);
+            Assert.Equal(days, Columns(body).Count);
+
+            // The ends of the calendar stop the drag instead of throwing.
+            foreach (var end in new[] { new DateTime(1, 1, 10), new DateTime(9999, 12, 20) })
+            {
+                calendar.GoTo(end);
+                Settle();
+                view.Hand.Grab(new Point(0, 0));
+                view.PanTo(new Vector(end.Year == 1 ? 9 * width : -9 * width, 0));
+                view.Hand.LetGo(keep: true);
+                view.Hand.FinishSettling();
+                Assert.Equal(end.Year, calendar.Anchor.Year);
+            }
+        }
+
+        private static void Years(CalendarController calendar, TextBlock label, bool tall)
+        {
+            calendar.SelectView("Year");
+            calendar.GoTo(new DateTime(2026, 12, 16));
+            Settle();
+            var view = (YearView)Field(calendar, "_year")!;
+            var scroller = (ScrollViewer)Field(view, "_scroller")!;
+            var years = (Grid)Field(view, "_years")!;
+            double height = years.ActualHeight, room = scroller.ScrollableHeight;
+            Assert.Equal(tall, room > 1);
+
+            // Up by half a view past the foot of the year: the next one follows it, and the title names it.
+            if (tall) scroller.ScrollToVerticalOffset(room / 2);
+            Settle();
+            double top = scroller.VerticalOffset;
+            view.Hand.Grab(new Point(0, 0));
+            view.PanTo(-(room - top) - scroller.ViewportHeight / 2);
+            Settle();
+            Assert.Equal("2027", label.Text);
+            var shown = years.Children.Cast<FrameworkElement>().ToList();
+            Assert.Equal(2, shown.Count);
+            double below = shown[1].TranslatePoint(new Point(0, 0), shown[0]).Y;
+            Assert.Equal(height, below, 1);
+            Assert.Equal(scroller.ViewportHeight / 2, shown[1].TranslatePoint(new Point(0, 0), scroller).Y - shown[1].Margin.Top, 1);
+
+            view.Hand.LetGo(keep: true);
+            view.Hand.FinishSettling();
+            Settle();
+            Assert.Equal(new DateTime(2027, 12, 16), calendar.Anchor);
+            Assert.Equal(calendar.Anchor, view.Anchor);
+            Assert.Single(years.Children);
+            Assert.Equal(0, scroller.VerticalOffset, 1);
+
+            if (tall)
+            {
+                // Within a year too tall for the view, the hand only scrolls, and it stays where it was let go.
+                view.Hand.Grab(new Point(0, 0));
+                view.PanTo(-room / 2);
+                view.Hand.LetGo(keep: true);
+                view.Hand.FinishSettling();
+                Settle();
+                Assert.Equal(room / 2, scroller.VerticalOffset, 1);
+                Assert.Equal("2027", label.Text);
+            }
+
+            // Three years back, then Escape.
+            double was = scroller.VerticalOffset;
+            view.Hand.Grab(new Point(0, 0));
+            view.PanTo(3 * height);
+            Settle();
+            Assert.Equal("2024", label.Text);
+            view.Hand.LetGo(keep: false);
+            Settle();
+            Assert.Equal("2027", label.Text);
+            Assert.Equal(was, scroller.VerticalOffset, 1);
+
+            foreach (int end in new[] { 1, 9999 })
+            {
+                calendar.GoTo(new DateTime(end, 6, 1));
+                Settle();
+                view.Hand.Grab(new Point(0, 0));
+                view.PanTo(end == 1 ? 3 * height : -3 * height);
+                view.Hand.LetGo(keep: true);
+                view.Hand.FinishSettling();
+                Assert.Equal(end, calendar.Anchor.Year);
+            }
+        }
+
+        private static void Agenda(CalendarController calendar)
+        {
+            calendar.SelectView("Agenda");
+            calendar.GoTo(new DateTime(2026, 12, 14));
+            Settle();
+            var view = (AgendaView)Field(calendar, "_agenda")!;
+            var scroller = (ScrollViewer)Field(view, "_scroller")!;
+            Assert.True(scroller.ScrollableHeight > 200);
+            var surface = (Action<Vector>)typeof(PanHand).GetProperty("Dragged", Hidden)!.GetValue(view.Hand)!;
+            view.Hand.Grab(new Point(0, 0));
+            surface(new Vector(0, -150));
+            Settle();
+            Assert.Equal(150, scroller.VerticalOffset, 1);
+            view.Hand.LetGo(keep: true);
+            view.Hand.Grab(new Point(0, 0));
+            surface(new Vector(0, 100));
+            Settle();
+            Assert.Equal(50, scroller.VerticalOffset, 1);
+            view.Hand.LetGo(keep: false);
+            Settle();
+            Assert.Equal(150, scroller.VerticalOffset, 1);
+            Assert.Equal(new DateTime(2026, 12, 14), calendar.Anchor);
+        }
+
+        // The mouse itself, through WPF's own input processing: the middle button over an appointment, then Space and the left button.
+        // Both move the week, and neither moves nor opens the appointment.
+        private static void Pointer(Window window, CalendarController calendar, TextBlock label)
+        {
+            calendar.SelectView("Week");
+            var view = (WeekView)Field(calendar, "_week")!;
+            var body = (Grid)Field(view, "_bodyDays", typeof(TimeGridView))!;
+            var store = (EventStore)Field(window, "_store")!;
+            int opened = 0;
+            view.EventSelected += _ => opened++;
+            var starts = store.Events.Select(e => e.Start).ToList();
+
+            // WPF takes the mouse only for a window it has seen the pointer enter.
+            var mouse = Field(PresentationSource.FromVisual(window), "_mouse")!;
+            mouse = mouse.GetType().GetProperty("Value", BindingFlags.Public | Hidden)?.GetValue(mouse) ?? mouse;
+
+            foreach (bool space in new[] { false, true })
+            {
+                var anchor = new DateTime(2026, 12, 16);
+                calendar.GoTo(anchor);
+                Settle();
+                mouse.GetType().GetField("_active", Hidden)!.SetValue(mouse, true);
+                var day = Columns(body).Single(c => c.Date == anchor);
+                var chip = day.Children.OfType<Border>().Last();   // that day's 9:00 appointment
+                if (space) typeof(PanHand).GetField("_spaceArmed", Hidden)!.SetValue(view.Hand, true);
+                var from = chip.PointToScreen(new Point(chip.ActualWidth / 2, chip.ActualHeight / 2));
+                double start = day.PointToScreen(new Point(0, 0)).X;
+                Send(window, "Activate, AbsoluteMove", from);
+                Send(window, space ? "Button1Press" : "Button3Press", from);
+                Assert.True(view.Hand.IsHeld, "the press did not reach the hand");
+                // To the right on screen: the past, or the future where the calendar reads right to left.
+                for (int x = 20; x <= 260; x += 40)
+                {
+                    Send(window, "AbsoluteMove", new Point(from.X + x, from.Y));
+                    Settle();
+                }
+                Assert.Equal(start + 260, day.PointToScreen(new Point(0, 0)).X, 0);
+                Send(window, space ? "Button1Release" : "Button3Release", new Point(from.X + 260, from.Y));
+                Assert.False(view.Hand.IsHeld);
+                view.Hand.FinishSettling();
+                Settle();
+                int way = view.FlowDirection == FlowDirection.RightToLeft ? 7 : -7;
+                Assert.Equal(anchor.AddDays(way), calendar.Anchor);
+                if (space) typeof(PanHand).GetField("_spaceArmed", Hidden)!.SetValue(view.Hand, false);
+            }
+            Assert.Equal(0, opened);
+            Assert.Equal(starts, store.Events.Select(e => e.Start).ToList());
+        }
+
+        /// <summary>One report from the mouse, as WPF's window hook makes it from a mouse message. A message itself is
+        /// no use here: WPF drops one that comes while the window is not under the real pointer.</summary>
+        private static void Send(Window window, string actions, Point screen)
+        {
+            var source = (HwndSource)PresentationSource.FromVisual(window);
+            var corner = new POINT();
+            ClientToScreen(source.Handle, ref corner);
+            var at = new Point(screen.X - corner.X, screen.Y - corner.Y);
+            var core = typeof(System.Windows.Input.InputManager).Assembly;
+            var kind = core.GetType("System.Windows.Input.RawMouseActions")!;
+            var report = core.GetType("System.Windows.Input.RawMouseInputReport")!.GetConstructors(BindingFlags.Public | Hidden).Single()
+                .Invoke(new object[] { System.Windows.Input.InputMode.Foreground, Environment.TickCount, source,
+                    Enum.Parse(kind, actions), (int)Math.Round(at.X), (int)Math.Round(at.Y), 0, IntPtr.Zero });
+            var args = (System.Windows.Input.InputEventArgs)core.GetType("System.Windows.Input.InputReportEventArgs")!
+                .GetConstructors(BindingFlags.Public | Hidden).Single().Invoke(new object[] { System.Windows.Input.Mouse.PrimaryDevice, report });
+            args.RoutedEvent = (RoutedEvent)typeof(System.Windows.Input.InputManager)
+                .GetField("PreviewInputReportEvent", BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null);
+            System.Windows.Input.InputManager.Current.ProcessInput(args);
+        }
+
+        private struct POINT { public int X, Y; }
+        [DllImport("user32.dll")] private static extern bool ClientToScreen(IntPtr window, ref POINT at);
+
+        private static List<CalendarKeyboard.SlotCanvas> Columns(Grid body) =>
+            body.Children.OfType<Grid>().SelectMany(p => p.Children.OfType<CalendarKeyboard.SlotCanvas>()).ToList();
+
+        private static void AssertLeft(Grid body, DateTime day, double x)
+        {
+            var column = Columns(body).SingleOrDefault(c => c.Date == day);
+            Assert.True(column != null, $"{day:d} is not built");
+            double at = column!.TranslatePoint(new Point(0, 0), body).X;
+            Assert.True(Math.Abs(at - x) < 1, $"{day:d} is at {at}, not {x}");
+        }
+
+        private static object? Field(object owner, string name, Type? declared = null) =>
+            (declared ?? owner.GetType()).GetField(name, Hidden)!.GetValue(owner);
+
+        private static void Settle()
+        {
+            for (int i = 0; i < 4; i++)
+                Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+        }
+    }
+}

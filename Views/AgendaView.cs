@@ -35,6 +35,8 @@ namespace Killendar.Views
         private readonly List<StackPanel> _dayGroups = [];
         private int _columns = 1;
 
+        internal PanHand Hand { get; }
+
         public event Action<CalendarEvent>? EventSelected;
         public event Action<DateTime>? DaySelected;
         public event Action<DateTime>? SlotSelected;
@@ -57,6 +59,22 @@ namespace Killendar.Views
             };
             _scroller.SizeChanged += (_, _) => ArrangeDays();
             Content = _scroller;
+            // The hand tool (PanHand.cs) scrolls the list, and Escape puts it back.
+            double? grabbed = null;
+            Hand = new PanHand(this, _scroller)
+            {
+                Dragged = by =>
+                {
+                    if (grabbed == null && Math.Abs(by.Y) < SystemParameters.MinimumVerticalDragDistance) return;
+                    grabbed ??= _scroller.VerticalOffset;
+                    _scroller.ScrollToVerticalOffset(grabbed.Value - by.Y);
+                },
+                Released = keep =>
+                {
+                    if (!keep && grabbed is double top) _scroller.ScrollToVerticalOffset(top);
+                    grabbed = null;
+                },
+            };
             SetResourceReference(AutomationProperties.NameProperty, "Str_View_Agenda");
         }
 

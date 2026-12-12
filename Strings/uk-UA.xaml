@@ -589,7 +589,7 @@
     <sys:String x:Key="Str_Sidebar_Left">Ліворуч</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Праворуч</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Перемістити бічну панель ліворуч / праворуч</sys:String>
-    <sys:String x:Key="Str_KS_MonthPan">Перетягнути місяць угору або вниз</sys:String>
+    <sys:String x:Key="Str_KS_Hand">Перетягнути календар до інших дат</sys:String>
     <sys:String x:Key="Str_KS_AltMove">Перемістити вікно</sys:String>
     <sys:String x:Key="Str_KS_AltResize">Змінити розмір вікна від найближчого краю або кута</sys:String>
     <sys:String x:Key="Str_KS_SaveAppt">Зберегти зустріч, що редагується</sys:String>

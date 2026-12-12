@@ -518,7 +518,7 @@
     <sys:String x:Key="Str_Sidebar_Left">Izquierda</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Derecha</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Barra lateral a la izquierda / derecha</sys:String>
-    <sys:String x:Key="Str_KS_MonthPan">Arrastrar el mes hacia arriba o abajo</sys:String>
+    <sys:String x:Key="Str_KS_Hand">Arrastrar el calendario a otras fechas</sys:String>
     <sys:String x:Key="Str_KS_AltMove">Mover la ventana</sys:String>
     <sys:String x:Key="Str_KS_AltResize">Cambiar el tamaño de la ventana desde el borde o la esquina más cercanos</sys:String>
     <sys:String x:Key="Str_KS_Import">Importar un archivo de calendario</sys:String>

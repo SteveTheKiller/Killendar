@@ -518,7 +518,7 @@
     <sys:String x:Key="Str_Sidebar_Left">左側</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">右側</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">側邊欄移到左 / 右側</sys:String>
-    <sys:String x:Key="Str_KS_MonthPan">上下拖曳月份</sys:String>
+    <sys:String x:Key="Str_KS_Hand">拖曳日曆到其他日期</sys:String>
     <sys:String x:Key="Str_KS_AltMove">移動視窗</sys:String>
     <sys:String x:Key="Str_KS_AltResize">從最近的邊或角調整視窗大小</sys:String>
     <sys:String x:Key="Str_KS_Import">匯入行事曆檔案</sys:String>

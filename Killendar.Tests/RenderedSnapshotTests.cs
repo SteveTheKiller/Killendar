@@ -178,13 +178,29 @@ namespace Killendar.Tests
                     calendar.GoTo(new DateTime(2026, 12, 2));
                     for (int i = 0; i < 5; i++) Pump();
                     var month = Field<Killendar.Views.MonthView>(calendar, "_month");
-                    typeof(Killendar.Views.MonthView).GetField("_panPress", BindingFlags.NonPublic | BindingFlags.Instance)!
-                        .SetValue(month, (Point?)new Point(0, 0));
+                    month.Hand.Grab(new Point(0, 0));
                     var clip = (FrameworkElement)month.FindName("CalClip");
                     month.PanTo(-2.5 * clip.ActualHeight / (rolling ? 4 : 5));
                     Save(window, prefix + (rolling ? "16-month-dragged-rolling.png" : "15-month-dragged.png"));
-                    month.EndPanDrag(keep: false);
+                    month.Hand.LetGo(keep: false);
                 }
+
+                // Week held part way into the week with the all-day holidays, and Year part way into the next one.
+                calendar.SelectView("Week");
+                calendar.GoTo(new DateTime(2026, 12, 15));
+                for (int i = 0; i < 5; i++) Pump();
+                var week = Field<Killendar.Views.WeekView>(calendar, "_week");
+                week.Hand.Grab(new Point(0, 0));
+                week.PanTo(new Vector(-0.4 * week.ActualWidth, 0));
+                Save(window, prefix + "17-week-dragged.png");
+                week.Hand.LetGo(keep: false);
+                calendar.SelectView("Year");
+                for (int i = 0; i < 5; i++) Pump();
+                var year = Field<Killendar.Views.YearView>(calendar, "_year");
+                year.Hand.Grab(new Point(0, 0));
+                year.PanTo(-0.4 * year.ActualHeight);
+                Save(window, prefix + "18-year-dragged.png");
+                year.Hand.LetGo(keep: false);
             }
             finally { window.Close(); app.Shutdown(); }
         }

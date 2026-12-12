@@ -560,7 +560,7 @@ Killendar sẽ khởi động lại từ vị trí đã cài đặt.</sys:String
   <sys:String x:Key="Str_Sidebar_Left">Trái</sys:String>
   <sys:String x:Key="Str_Sidebar_Right">Phải</sys:String>
   <sys:String x:Key="Str_KS_SidebarSide">Di chuyển thanh bên trái / phải</sys:String>
-  <sys:String x:Key="Str_KS_MonthPan">Kéo tháng lên hoặc xuống</sys:String>
+  <sys:String x:Key="Str_KS_Hand">Kéo lịch sang ngày khác</sys:String>
   <sys:String x:Key="Str_KS_AltMove">Di chuyển cửa sổ</sys:String>
   <sys:String x:Key="Str_KS_AltResize">Đổi kích thước cửa sổ từ cạnh hoặc góc gần nhất</sys:String>
   <sys:String x:Key="Str_KS_SaveAppt">Lưu cuộc hẹn đang chỉnh sửa</sys:String>

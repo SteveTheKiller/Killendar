@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -16,7 +17,7 @@ namespace Killendar.Views
     /// the more it holds, so a busy stretch reads at a glance. Previous and next move a year, and
     /// a click on a day opens that day in the Day view.
     /// </summary>
-    internal sealed class YearView : UserControl, ICalendarView
+    internal sealed partial class YearView : UserControl, ICalendarView
     {
         /// <summary>The darkest shade; a day with this many appointments or more gets it.</summary>
         internal const int MaxLevel = 4;
@@ -24,7 +25,9 @@ namespace Killendar.Views
         private EventStore? _store;
         private DateTime _anchor = DateTime.Today;
         private DateTime? _selectedDay;
-        private readonly UniformGrid _months;
+        private readonly Grid _years = new();   // the year shown, and its neighbors while the hand slides them
+        private readonly ScrollViewer _scroller;
+        private int _columns = 4;
 
         public event Action<CalendarEvent>? EventSelected { add { } remove { } }
         public event Action<DateTime>? DaySelected;
@@ -36,22 +39,23 @@ namespace Killendar.Views
 
         public YearView()
         {
-            _months = new UniformGrid { Columns = 4, Rows = RowsFor(4), Margin = new Thickness(12, 8, 12, 12) };
-            // One tab stop for the whole year; the arrows move between days inside it.
-            KeyboardNavigation.SetTabNavigation(_months, KeyboardNavigationMode.Once);
-            KeyboardNavigation.SetDirectionalNavigation(_months, KeyboardNavigationMode.Contained);
-            var scroller = new ScrollViewer
+            _scroller = new ScrollViewer
             {
                 VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
                 HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-                Content = _months,
+                Content = _years,
             };
-            Content = scroller;
+            Content = _scroller;
+            InitPan();
             SizeChanged += (_, e) =>
             {
-                int columns = e.NewSize.Width < 700 ? 3 : 4;
-                _months.Columns = columns;
-                _months.Rows = RowsFor(columns);
+                DropPan();
+                _columns = e.NewSize.Width < 700 ? 3 : 4;
+                foreach (UniformGrid months in _years.Children)
+                {
+                    months.Columns = _columns;
+                    months.Rows = RowsFor(_columns);
+                }
             };
             SetResourceReference(AutomationProperties.NameProperty, "Str_View_Year");
         }
@@ -59,7 +63,7 @@ namespace Killendar.Views
         public DateTime Anchor
         {
             get => _anchor;
-            set { _anchor = value; Rebuild(); }
+            set { DropPan(); _anchor = value; Rebuild(); }
         }
 
         public void SetSelection(DateTime? day, TimeSpan? timeOfDay)
@@ -117,13 +121,27 @@ namespace Killendar.Views
         private void Rebuild()
         {
             if (_store == null) return;
-            _months.Children.Clear();
-            int year = _anchor.Year;
+            // One year, or every year the hand is holding (YearView.Pan.cs).
+            var built = _pan != null ? _pages.Keys.ToList() : [0];
+            _pages.Clear();
+            _years.Children.Clear();
+            foreach (int index in built) BuildPage(index);
+            PlacePages();
+        }
+
+        /// <summary>The twelve months of <paramref name="year"/>.</summary>
+        private UniformGrid Months(int year)
+        {
+            var months = new UniformGrid { Columns = _columns, Rows = RowsFor(_columns), Margin = new Thickness(12, 8, 12, 12) };
+            // One tab stop for the whole year; the arrows move between days inside it.
+            KeyboardNavigation.SetTabNavigation(months, KeyboardNavigationMode.Once);
+            KeyboardNavigation.SetDirectionalNavigation(months, KeyboardNavigationMode.Contained);
             var from = new DateTime(year, 1, 1);
             var to = year < 9999 ? from.AddYears(1) : DateTime.MaxValue;
-            var levels = BusyLevels(ShownCalendars.With(_store.GetInRange(from, to), from, to), year);
+            var levels = BusyLevels(ShownCalendars.With(_store!.GetInRange(from, to), from, to), year);
             for (int m = 1; m <= 12; m++)
-                _months.Children.Add(Month(new DateTime(year, m, 1), levels));
+                months.Children.Add(Month(new DateTime(year, m, 1), levels));
+            return months;
         }
 
         private FrameworkElement Month(DateTime first, Dictionary<DateTime, int> levels)

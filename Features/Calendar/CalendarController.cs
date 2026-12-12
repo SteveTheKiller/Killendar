@@ -81,16 +81,17 @@ namespace Killendar.Features
                 // Drag and drop, wired by type rather than through ICalendarView so Agenda - a
                 // list with nowhere to drop - does not have to carry a dead event.
                 if (v is TimeGridView grid) grid.EventDropped += MoveDropped;
-                if (v is MonthView month)
-                {
-                    month.EventDropped += MoveDropped;
-                    // The hand tool moved the calendar itself, so only the date and its label follow.
-                    month.Panned += anchor =>
+                // The hand tool moved the view itself, so only the date and its label follow.
+                if (v is IPannedView panned)
+                    panned.Panned += anchor =>
                     {
-                        if (_active != _month) return;
+                        if (_active != v) return;
                         _anchor = anchor;
                         RefreshPeriodLabel();
                     };
+                if (v is MonthView month)
+                {
+                    month.EventDropped += MoveDropped;
                     month.ZoomChanged += () =>
                     {
                         RefreshPeriodLabel();

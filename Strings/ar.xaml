@@ -588,7 +588,7 @@
     <sys:String x:Key="Str_Sidebar_Left">اليمين</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">اليسار</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">نقل الشريط الجانبي يمينًا / يسارًا</sys:String>
-    <sys:String x:Key="Str_KS_MonthPan">سحب الشهر لأعلى أو لأسفل</sys:String>
+    <sys:String x:Key="Str_KS_Hand">سحب التقويم إلى تواريخ أخرى</sys:String>
     <sys:String x:Key="Str_KS_AltMove">نقل النافذة</sys:String>
     <sys:String x:Key="Str_KS_AltResize">تغيير حجم النافذة من أقرب حافة أو زاوية</sys:String>
     <sys:String x:Key="Str_KS_SaveAppt">حفظ الموعد الجاري تحريره</sys:String>
