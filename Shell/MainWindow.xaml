@@ -966,23 +966,23 @@
                     <!-- The version, PORTABLE and the copyright are three links with one hover and press look
                          (Controls/FooterLink.cs). -->
                     <!-- The dividers are the size of the family's footer line (KillerUI's FooterCorner), 8px from
-                         the text on each side, in the pane's edge color: CardBorderBrush vanishes on Light's
-                         footer. 98SE's sunken cells already part the status from the version, so that one
-                         is left out there; PORTABLE's goes when PORTABLE does. -->
-                    <Border Width="1" Height="14" Margin="5,0,8,0" IsHitTestVisible="False" Background="{DynamicResource PaneBorderBrush}"
+                         the text on each side, in the footer's own text color, dimmed: the card and pane edge
+                         colors each vanish on some theme's footer. 98SE's sunken cells already part the status
+                         from the version, so that one is left out there; PORTABLE's goes when PORTABLE does. -->
+                    <Border Width="1" Height="14" Margin="5,0,8,0" IsHitTestVisible="False" Opacity="0.4" Background="{DynamicResource TextFooter}"
                             Visibility="{DynamicResource FooterVersionDividerVisibility}"/>
                     <TextBlock x:Name="VersionLabel" Text="v1.0.0"
                                Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}"
                                FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center"
                                kfc:FooterLink.IsLink="True" ToolTip="{DynamicResource Str_TT_About}"
                                kfc:FooterLink.Click="VersionLabel_Click"/>
-                    <Border Width="1" Height="14" Margin="8,0" IsHitTestVisible="False" Background="{DynamicResource PaneBorderBrush}"/>
+                    <Border Width="1" Height="14" Margin="8,0" IsHitTestVisible="False" Opacity="0.4" Background="{DynamicResource TextFooter}"/>
                     <!-- Shown only when running from outside the installed location; opens the install dialog. -->
                     <TextBlock x:Name="PortableBadge" Visibility="Collapsed" Text="{DynamicResource Str_Portable}"
                                ToolTip="{DynamicResource Str_Btn_Install}" kfc:FooterLink.IsLink="True" kfc:FooterLink.Click="Install_Click"
                                Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}"
                                FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center"/>
-                    <Border Width="1" Height="14" Margin="8,0" IsHitTestVisible="False" Background="{DynamicResource PaneBorderBrush}"
+                    <Border Width="1" Height="14" Margin="8,0" IsHitTestVisible="False" Opacity="0.4" Background="{DynamicResource TextFooter}"
                             Visibility="{Binding Visibility, ElementName=PortableBadge}"/>
                     <!-- 25px trailing margin ends the copyright 8px before the corner grip (family standard).
                          The line is English, so it keeps its own reading order in a right-to-left
@@ -1458,7 +1458,7 @@
                                     <ScrollViewer x:Name="WhatsNewScroller" Style="{StaticResource ShadowScrollViewer}" VerticalScrollBarVisibility="Auto"
                                                   HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly"
                                                   MaxHeight="520" Focusable="False">
-                                        <!-- "What's new in 1.5.1" is the first line of the notes and scrolls with them. -->
+                                        <!-- "What's new in 1.6.0" is the first line of the notes and scrolls with them. -->
                                         <StackPanel Margin="14,8,14,8">
                                             <TextBlock x:Name="WhatsNewTitle" HorizontalAlignment="Center" TextAlignment="Center"
                                                        FontFamily="{DynamicResource UiFont}" FontSize="14" FontWeight="SemiBold"
