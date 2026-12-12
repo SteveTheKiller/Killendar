@@ -34,9 +34,9 @@ namespace Killendar.Shell
         // Segoe MDL2 chevrons as escapes so this file stays pure ASCII on disk. With the panel on
         // the LEFT, closed shows E76C (points right, the direction the calendar gets pushed) and
         // open shows E76B (points left, back into the edge it folds away to). A right-hand panel
-        // mirrors both (SidebarDock.cs).
-        private string ChevronOpen  => _sidebarRight ? "\uE76B" : "\uE76C";
-        private string ChevronClose => _sidebarRight ? "\uE76C" : "\uE76B";
+        // mirrors both (SidebarDock.cs), and so does a window that reads right to left.
+        private string ChevronOpen  => _sidebarRight ? Services.SideChevrons.Back(FlowDirection) : Services.SideChevrons.Forward(FlowDirection);
+        private string ChevronClose => _sidebarRight ? Services.SideChevrons.Forward(FlowDirection) : Services.SideChevrons.Back(FlowDirection);
 
         private bool _sidebarOpen;
 

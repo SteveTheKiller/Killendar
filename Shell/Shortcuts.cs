@@ -136,7 +136,7 @@ namespace Killendar.Shell
             if (editingAppointment && alt && !shift && !ctrl &&
                 e.SystemKey is Key.Up or Key.Down or Key.Left or Key.Right)
             {
-                _appointments.Nudge(e.SystemKey switch
+                _appointments.Nudge(Services.MirroredKeys.Logical(e.SystemKey, FlowDirection) switch
                 {
                     Key.Up => TimeSpan.FromMinutes(-15),
                     Key.Down => TimeSpan.FromMinutes(15),

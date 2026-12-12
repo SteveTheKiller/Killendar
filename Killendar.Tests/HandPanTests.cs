@@ -33,6 +33,8 @@ namespace Killendar.Tests
         [InlineData("Agenda")]
         [InlineData("Pointer")]
         [InlineData("PointerRtl")]
+        [InlineData("EscapeInYear")]
+        [InlineData("SpaceLetGoInAMenu")]
         public void TheHandDragsTheView(string mode) => ScratchUiProcess.Run(typeof(HandPanFixture), mode);
 
         // A page that fits: past a quarter in the direction of the drag goes on to the next one.
@@ -108,6 +110,7 @@ namespace Killendar.Tests
             ThemeManager.GetSetting = Settings.Get;
             ThemeManager.SetSetting = Settings.Set;
             ThemeManager.Apply(Theme.Dark);
+            LayoutDirection.Install();   // as App does: windows take their language's direction
             if (mode == "PointerRtl") LocaleManager.Apply(Locale.Ar);
             WorkSchedule.Load(null, null);
             var window = new MainWindow
@@ -129,7 +132,9 @@ namespace Killendar.Tests
                     case "Year": Years(calendar, label, tall: false); break;
                     case "ShortYear": Years(calendar, label, tall: true); break;
                     case "Agenda": Agenda(calendar); break;
-                    default: Pointer(window, calendar, label); break;
+                    case "EscapeInYear": EscapeInYear(window, calendar, label); break;
+                    case "SpaceLetGoInAMenu": SpaceLetGoInAMenu(window, calendar); break;
+                    default: ArrowsPointOutward(window, calendar); Pointer(window, calendar, label); break;
                 }
             }
             finally
@@ -352,16 +357,13 @@ namespace Killendar.Tests
             view.EventSelected += _ => opened++;
             var starts = store.Events.Select(e => e.Start).ToList();
 
-            // WPF takes the mouse only for a window it has seen the pointer enter.
-            var mouse = Field(PresentationSource.FromVisual(window), "_mouse")!;
-            mouse = mouse.GetType().GetProperty("Value", BindingFlags.Public | Hidden)?.GetValue(mouse) ?? mouse;
-
+            PanHand.SpaceIsDown = () => true;
             foreach (bool space in new[] { false, true })
             {
                 var anchor = new DateTime(2026, 12, 16);
                 calendar.GoTo(anchor);
                 Settle();
-                mouse.GetType().GetField("_active", Hidden)!.SetValue(mouse, true);
+                PointerIsInside(window);
                 var day = Columns(body).Single(c => c.Date == anchor);
                 var chip = day.Children.OfType<Border>().Last();   // that day's 9:00 appointment
                 if (space) typeof(PanHand).GetField("_spaceArmed", Hidden)!.SetValue(view.Hand, true);
@@ -389,19 +391,129 @@ namespace Killendar.Tests
             Assert.Equal(starts, store.Events.Select(e => e.Start).ToList());
         }
 
+        // Previous and next point away from each other, and the closed panel's arrow points at the calendar, whichever
+        // way the window reads. The icon font's chevrons do not turn with the window, so each needs the other glyph.
+        private static void ArrowsPointOutward(Window window, CalendarController calendar)
+        {
+            calendar.SelectView("Week");
+            Settle();
+            bool rtl = window.FlowDirection == FlowDirection.RightToLeft;
+            AssertArrows(window, rtl);
+            // Picking another language turns them at once.
+            LocaleManager.Apply(rtl ? Locale.EnUS : Locale.Ar);
+            Settle();
+            AssertArrows(window, !rtl);
+            LocaleManager.Apply(rtl ? Locale.Ar : Locale.EnUS);
+            Settle();
+        }
+
+        private static void AssertArrows(Window window, bool rtl)
+        {
+            string left = ((char)0xE76B).ToString(), right = ((char)0xE76C).ToString();
+            Assert.Equal(rtl, window.FlowDirection == FlowDirection.RightToLeft);
+            Assert.Equal(rtl ? right : left, ((Button)window.FindName("PrevBtn")).Content);
+            Assert.Equal(rtl ? left : right, ((Button)window.FindName("NextBtn")).Content);
+            Assert.Equal(rtl ? left : right, ((Button)window.FindName("SidebarToggleBtn")).Content);
+        }
+
+        // Escape puts the year back while the button is still down. The button coming up afterwards is the end of that
+        // drag, not a click on the day it happens to be over.
+        private static void EscapeInYear(Window window, CalendarController calendar, TextBlock label)
+        {
+            calendar.SelectView("Year");
+            calendar.GoTo(new DateTime(2026, 12, 16));
+            Settle();
+            PointerIsInside(window);
+            var view = (YearView)Field(calendar, "_year")!;
+            FrameworkElement Day() => Descendants(view).OfType<FrameworkElement>().First(e =>
+                System.Windows.Automation.AutomationProperties.GetName(e) == new DateTime(2026, 6, 17).ToString("D"));
+            var day = Day();
+            var from = day.PointToScreen(new Point(day.ActualWidth / 2, day.ActualHeight / 2));
+            PanHand.SpaceIsDown = () => true;
+            typeof(PanHand).GetField("_spaceArmed", Hidden)!.SetValue(view.Hand, true);
+            Send(window, "Activate, AbsoluteMove", from);
+            Send(window, "Button1Press", from);
+            Assert.True(view.Hand.IsHeld, "the press did not reach the hand");
+            Send(window, "AbsoluteMove", new Point(from.X, from.Y + 30));
+            Settle();
+            view.Hand.LetGo(keep: false);
+            Settle();
+            PointerIsInside(window);   // losing the capture also made WPF look for the real pointer
+            Send(window, "Activate, AbsoluteMove", from);
+            Assert.True(Day().IsMouseOver, "the pointer is not over the day but over " + System.Windows.Input.Mouse.DirectlyOver
+                + ", and hit testing says " + window.InputHitTest(window.PointFromScreen(from)));
+            Send(window, "Button1Release", from);
+            Settle();
+            Assert.Equal("2026", label.Text);
+
+            // The next click is a click again.
+            typeof(PanHand).GetField("_spaceArmed", Hidden)!.SetValue(view.Hand, false);
+            // It counts anywhere on the day, not only on its number.
+            var corner = Day().PointToScreen(new Point(3, 3));
+            Send(window, "AbsoluteMove", corner);
+            Send(window, "Button1Press", corner);
+            Send(window, "Button1Release", corner);
+            Settle();
+            Assert.NotEqual("2026", label.Text);
+        }
+
+        // A menu opened over the calendar takes the keyboard, so the hand never hears Space come up.
+        private static void SpaceLetGoInAMenu(Window window, CalendarController calendar)
+        {
+            calendar.SelectView("Week");
+            calendar.GoTo(new DateTime(2026, 12, 16));
+            Settle();
+            PointerIsInside(window);
+            var view = (WeekView)Field(calendar, "_week")!;
+            var body = (Grid)Field(view, "_bodyDays", typeof(TimeGridView))!;
+            var scroller = (ScrollViewer)Field(view, "_scroller", typeof(TimeGridView))!;
+            var from = scroller.PointToScreen(new Point(scroller.ActualWidth / 2, 40));
+            typeof(PanHand).GetField("_spaceArmed", Hidden)!.SetValue(view.Hand, true);
+            PanHand.SpaceIsDown = () => false;
+            Send(window, "Activate, AbsoluteMove", from);
+            Send(window, "Button1Press", from);
+            Assert.False(view.Hand.IsHeld, "a plain click still drags the calendar");
+            Send(window, "Button1Release", from);
+        }
+
+        private static IEnumerable<DependencyObject> Descendants(DependencyObject root)
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+            {
+                var child = VisualTreeHelper.GetChild(root, i);
+                yield return child;
+                foreach (var deeper in Descendants(child)) yield return deeper;
+            }
+        }
+
+        /// <summary>WPF takes the mouse only for a window it has seen the pointer enter.</summary>
+        private static void PointerIsInside(Window window)
+        {
+            var mouse = Field(PresentationSource.FromVisual(window), "_mouse")!;
+            mouse = mouse.GetType().GetProperty("Value", BindingFlags.Public | Hidden)?.GetValue(mouse) ?? mouse;
+            mouse.GetType().GetField("_active", Hidden)!.SetValue(mouse, true);
+        }
+
         /// <summary>One report from the mouse, as WPF's window hook makes it from a mouse message. A message itself is
         /// no use here: WPF drops one that comes while the window is not under the real pointer.</summary>
         private static void Send(Window window, string actions, Point screen)
         {
             var source = (HwndSource)PresentationSource.FromVisual(window);
-            var corner = new POINT();
-            ClientToScreen(source.Handle, ref corner);
-            var at = new Point(screen.X - corner.X, screen.Y - corner.Y);
+            var at = new POINT { X = (int)Math.Round(screen.X), Y = (int)Math.Round(screen.Y) };
+            ScreenToClient(source.Handle, ref at);
+            // Windows counts a right-to-left window's pixels from its right edge, and WPF's hook counts them back
+            // from the left before it makes the report.
+            const int ExtendedStyle = -20, LayoutRtl = 0x400000;
+            if ((GetWindowLong(source.Handle, ExtendedStyle) & LayoutRtl) != 0)
+            {
+                GetClientRect(source.Handle, out var client);
+                at.X = client.Right - at.X;
+            }
             var core = typeof(System.Windows.Input.InputManager).Assembly;
             var kind = core.GetType("System.Windows.Input.RawMouseActions")!;
             var report = core.GetType("System.Windows.Input.RawMouseInputReport")!.GetConstructors(BindingFlags.Public | Hidden).Single()
                 .Invoke(new object[] { System.Windows.Input.InputMode.Foreground, Environment.TickCount, source,
-                    Enum.Parse(kind, actions), (int)Math.Round(at.X), (int)Math.Round(at.Y), 0, IntPtr.Zero });
+                    Enum.Parse(kind, actions), at.X, at.Y, 0, IntPtr.Zero });
             var args = (System.Windows.Input.InputEventArgs)core.GetType("System.Windows.Input.InputReportEventArgs")!
                 .GetConstructors(BindingFlags.Public | Hidden).Single().Invoke(new object[] { System.Windows.Input.Mouse.PrimaryDevice, report });
             args.RoutedEvent = (RoutedEvent)typeof(System.Windows.Input.InputManager)
@@ -410,7 +522,10 @@ namespace Killendar.Tests
         }
 
         private struct POINT { public int X, Y; }
-        [DllImport("user32.dll")] private static extern bool ClientToScreen(IntPtr window, ref POINT at);
+        private struct RECT { public int Left, Top, Right, Bottom; }
+        [DllImport("user32.dll")] private static extern int GetWindowLong(IntPtr window, int index);
+        [DllImport("user32.dll")] private static extern bool GetClientRect(IntPtr window, out RECT client);
+        [DllImport("user32.dll")] private static extern bool ScreenToClient(IntPtr window, ref POINT at);
 
         private static List<CalendarKeyboard.SlotCanvas> Columns(Grid body) =>
             body.Children.OfType<Grid>().SelectMany(p => p.Children.OfType<CalendarKeyboard.SlotCanvas>()).ToList();

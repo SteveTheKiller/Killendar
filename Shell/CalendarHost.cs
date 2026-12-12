@@ -190,13 +190,23 @@ namespace Killendar.Shell
             RefreshDensityTooltip();
         }
 
+        /// <summary>The window turns around when its language's reading direction does, and the arrows follow.</summary>
+        protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
+        {
+            base.OnPropertyChanged(e);
+            if (e.Property != FlowDirectionProperty || !IsInitialized) return;
+            ((ICalendarHost)this).ShowFineMonthNavigation(PrevWeekBtn.Visibility == Visibility.Visible);
+            SidebarToggleBtn.Content = _sidebarOpen ? ChevronClose : ChevronOpen;
+        }
+
         void ICalendarHost.ShowFineMonthNavigation(bool visible)
         {
             var state = visible ? Visibility.Visible : Visibility.Collapsed;
             PrevWeekBtn.Visibility = state;
             NextWeekBtn.Visibility = state;
-            PrevBtn.Content = visible ? "«" : ((char)0xE76B).ToString();
-            NextBtn.Content = visible ? "»" : ((char)0xE76C).ToString();
+            // The quotation marks turn with the window by themselves; the icon font's chevrons do not.
+            PrevBtn.Content = visible ? "«" : SideChevrons.Back(FlowDirection);
+            NextBtn.Content = visible ? "»" : SideChevrons.Forward(FlowDirection);
             PrevBtn.FontFamily = visible ? SystemFonts.MessageFontFamily : new FontFamily("Segoe MDL2 Assets");
             NextBtn.FontFamily = visible ? SystemFonts.MessageFontFamily : new FontFamily("Segoe MDL2 Assets");
             PrevBtn.FontSize = NextBtn.FontSize = visible ? 18 : 10;

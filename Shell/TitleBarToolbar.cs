@@ -80,9 +80,7 @@ namespace Killendar.Shell
             }
             _toolbarInTitle = inCard;
             Grid.SetRow(ToolbarGrid, 0);
-            // On the card: 8 in from its sides, 4 over and under the buttons. In 98SE's row: the 2 and 6 the row
-            // always had, and its right end 10 inside the card's 4px inset.
-            ToolbarGrid.Margin = inCard ? new Thickness(8, 4, 8, 4) : new Thickness(10, 2, 14, 6);
+            InsetToolbarRows();
             ToolbarGrid.MinHeight = 34;
             // In 98SE's row the overflow button and the tabs measure from the card's top edge; on the card the
             // overflow button sits level with the other buttons.
@@ -98,13 +96,24 @@ namespace Killendar.Shell
                 (NavGroup.Parent as Panel)?.Children.Remove(NavGroup);
                 navHost.Children.Add(NavGroup);
             }
-            // Under the title bar, the tab row rises by one pixel, so the open tab's face starts TitleTabClear under
-            // the bar, as it does in the bar. 98SE's row sits under the toolbar's row.
-            var pane = TryFindResource("ContentPaneMargin") is Thickness m ? m : new Thickness(0);
-            ViewTabRow.Margin = new Thickness(pane.Left, inCard ? -1 : 0, pane.Right, pane.Bottom);
             PlaceViewTabs(_tabsOnBar);
             UpdateToolbarBand();
             SizeTitleBar();
+        }
+
+        /// <summary>The side insets of the toolbar and the tab row. The wider one is on the window's side, so a
+        /// panel docked on the right (SidebarDock.cs) trades them, as it does the card's own.</summary>
+        private void InsetToolbarRows()
+        {
+            // On the card: 8 in from its sides, 4 over and under the buttons. In 98SE's row: the 2 and 6 the row
+            // always had, and its window end 10 inside the card's 4px inset.
+            ToolbarGrid.Margin = _toolbarInTitle ? new Thickness(8, 4, 8, 4)
+                : _sidebarRight ? new Thickness(14, 2, 10, 6) : new Thickness(10, 2, 14, 6);
+            // Under the title bar, the tab row rises by one pixel, so the open tab's face starts TitleTabClear under
+            // the bar, as it does in the bar. 98SE's row sits under the toolbar's row.
+            var pane = TryFindResource("ContentPaneMargin") is Thickness m ? m : new Thickness(0);
+            ViewTabRow.Margin = new Thickness(_sidebarRight ? pane.Right : pane.Left, _toolbarInTitle ? -1 : 0,
+                _sidebarRight ? pane.Left : pane.Right, pane.Bottom);
         }
 
         /// <summary>The tabs and the Month mode arrow on the bar, or in their own row over the card.</summary>

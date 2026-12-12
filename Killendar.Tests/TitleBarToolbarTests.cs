@@ -27,6 +27,9 @@ namespace Killendar.Tests
         [InlineData("SE98")]
         // Right to left: the open Month tab stands on the card's leading corner, which is still TopLeft.
         [InlineData("Dark-rtl")]
+        // The appointment panel docked on the right: the window-side insets are the other way round.
+        [InlineData("Dark-right")]
+        [InlineData("SE98-right")]
         public void TheToolbarAndTabsSitWhereTheBarHasRoom(string theme) =>
             ScratchUiProcess.Run(typeof(TitleBarToolbarFixture), theme);
     }
@@ -53,7 +56,8 @@ namespace Killendar.Tests
         private static void Exercise(string scenario)
         {
             bool rtl = scenario.EndsWith("-rtl", StringComparison.Ordinal);
-            string theme = rtl ? scenario.Substring(0, scenario.Length - 4) : scenario;
+            bool right = scenario.EndsWith("-right", StringComparison.Ordinal);
+            string theme = scenario.Split('-')[0];
             string root = Path.Combine(TestScratch.Root + @"\titlebar-toolbar", Guid.NewGuid().ToString("N"));
             string calendars = Path.Combine(root, "calendars");
             Directory.CreateDirectory(calendars);
@@ -69,6 +73,7 @@ namespace Killendar.Tests
                 ["Theme"] = theme,
                 ["ToolbarIconSize"] = "Small",
                 ["ToolbarLabels"] = "None",
+                ["SidebarSide"] = right ? "Right" : "Left",
                 // The What's new card covers the whole window, title bar included, for the hit test below.
                 [MainWindow.WhatsNewEnabledSetting] = "0",
             });
@@ -103,6 +108,15 @@ namespace Killendar.Tests
                 bool se98 = theme == "SE98";
 
                 Assert.Same(se98 ? Named<object>(window, "CalendarArea") : Named<object>(window, "CardGrid"), toolbar.Parent);
+                if (se98)
+                {
+                    // The wider inset is on the window's side, and a theme applied again keeps it there.
+                    var inset = right ? new Thickness(14, 2, 10, 6) : new Thickness(10, 2, 14, 6);
+                    Assert.Equal(inset, toolbar.Margin);
+                    ThemeManager.Apply(Theme.SE98);
+                    Settle();
+                    Assert.Equal(inset, toolbar.Margin);
+                }
                 var barRow = Named<Grid>(window, "RootGrid").RowDefinitions[0];
                 if (!se98)
                 {

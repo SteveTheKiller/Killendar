@@ -71,9 +71,10 @@ namespace Killendar.Tests
         [Fact]
         public void SpatialArrowHandlersAllReadTheMirroredKey()
         {
-            // Moving focus across a grid of days or swatches, leaving a side flyout, and docking the
-            // sidebar are all "the way the arrow points". Previous and next, back and forward, and the
-            // appointment nudge are named by time in the shortcut list and keep their keys.
+            // Moving focus across a grid of days or swatches, leaving a side flyout, docking the sidebar and
+            // nudging an appointment by a day are all "the way the arrow points". Previous and next, back and
+            // forward are named by time in the shortcut list and keep their keys.
+            Assert.Contains("_appointments.Nudge(Services.MirroredKeys.Logical(e.SystemKey, FlowDirection) switch", Read("Shell", "Shortcuts.cs"));
             Assert.Contains("DayTarget(date.Date, e.Key, rows, day.FlowDirection)", Read("Views", "CalendarKeyboard.cs"));
             Assert.Contains("CalendarKeyboard.DayTarget(canvas.Date, e.Key, rows: false, canvas.FlowDirection)", Read("Views", "TimeGridView.Interaction.cs"));
             Assert.Contains("switch (Services.MirroredKeys.Logical(e.Key, menu.FlowDirection))", Read("Controls", "DatePickerFlyout.cs"));

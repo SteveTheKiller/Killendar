@@ -69,7 +69,7 @@ namespace Killendar.Controls
             header.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(28) });
             bool canPrevious = month.Year > 1 || month.Month > 1;
             bool canNext = month.Year < 9999 || month.Month < 12;
-            header.Children.Add(Nav(((char)0xE76B).ToString(),
+            header.Children.Add(Nav(Services.SideChevrons.Back(Services.LayoutDirection.Current),
                 () =>
                 {
                     if (!canPrevious) return;
@@ -82,7 +82,7 @@ namespace Killendar.Controls
             title.VerticalAlignment = VerticalAlignment.Center;
             Grid.SetColumn(title, 1);
             header.Children.Add(title);
-            var next = Nav(((char)0xE76C).ToString(),
+            var next = Nav(Services.SideChevrons.Forward(Services.LayoutDirection.Current),
                 () =>
                 {
                     if (!canNext) return;

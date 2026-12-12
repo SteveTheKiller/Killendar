@@ -187,7 +187,11 @@ namespace Killendar.Views
 
         private FrameworkElement DayCell(DateTime day, int level)
         {
-            var cell = new DayCellGrid(() => Open(day)) { Height = 22, Margin = new Thickness(1), Cursor = Cursors.Hand, Focusable = true };
+            // The clear fill makes the whole day clickable, not only its number.
+            var cell = new DayCellGrid(() => Open(day))
+            {
+                Height = 22, Margin = new Thickness(1), Cursor = Cursors.Hand, Focusable = true, Background = Brushes.Transparent,
+            };
             if (level > 0)
             {
                 var shade = new Border { Opacity = 0.18 + 0.18 * level };

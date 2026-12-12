@@ -30,7 +30,11 @@ namespace Killendar.Views
         private Window? _window;
         private Point? _press;
         private bool _spaceArmed, _spaceUsed, _shown;
+        private bool _releaseOwed;   // the drag ended with its button still down
         private double _settleAt;
+
+        /// <summary>Whether Space is physically down.</summary>
+        internal static Func<bool> SpaceIsDown { private get; set; } = () => Keyboard.IsKeyDown(Key.Space);
 
         /// <summary>Whether there is anything to drag just now.</summary>
         internal Func<bool> CanGrab { private get; set; } = () => true;
@@ -73,7 +77,7 @@ namespace Killendar.Views
                 _window.Deactivated -= OnDeactivated;
                 _window = null;
             };
-            view.MouseEnter += (_, _) => ShowCursor();
+            view.MouseEnter += (_, _) => { DropStaleSpace(); ShowCursor(); };
             view.MouseLeave += (_, _) => ShowCursor();
             view.PreviewMouseDown += OnMouseDown;
             surface.MouseMove += (_, e) =>
@@ -96,7 +100,7 @@ namespace Killendar.Views
         private void OnKeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key != Key.Space || e.Handled) return;
-            if (_spaceArmed) { e.Handled = true; return; }   // auto-repeat
+            if (_spaceArmed && e.IsRepeat) { e.Handled = true; return; }
             if (e.IsRepeat || Keyboard.Modifiers != ModifierKeys.None || !_view.IsMouseOver || TypesSpace(Keyboard.FocusedElement)) return;
             e.Handled = true;
             _spaceArmed = true;
@@ -119,6 +123,12 @@ namespace Killendar.Views
         {
             _spaceArmed = _spaceUsed = false;
             ShowCursor();
+        }
+
+        /// <summary>A menu that is open takes the keyboard, so Space can come up without the window hearing of it.</summary>
+        private void DropStaleSpace()
+        {
+            if (_spaceArmed && !IsHeld && !SpaceIsDown()) ReleaseSpace();
         }
 
         /// <summary>True when the focused control takes Space as text, so the hand never does.</summary>
@@ -147,6 +157,8 @@ namespace Killendar.Views
         private void OnMouseDown(object sender, MouseButtonEventArgs e)
         {
             if (IsHeld) { e.Handled = true; return; }
+            _releaseOwed = false;
+            DropStaleSpace();
             bool hand = e.ChangedButton == MouseButton.Middle || e.ChangedButton == MouseButton.Left && _spaceArmed;
             if (!hand)
             {
@@ -171,10 +183,16 @@ namespace Killendar.Views
 
         private void OnMouseUp(object sender, MouseButtonEventArgs e)
         {
-            if (!IsHeld) return;
+            bool hand = e.ChangedButton is MouseButton.Left or MouseButton.Middle;
+            if (!IsHeld)
+            {
+                // Escape ended the drag first: this is the end of that press, not a click on what is under it now.
+                if (_releaseOwed && hand) { _releaseOwed = false; e.Handled = true; }
+                return;
+            }
             e.Handled = true;
             // Either button that can start the drag ends it; a stray right-click does not.
-            if (e.ChangedButton is MouseButton.Left or MouseButton.Middle) LetGo(keep: true);
+            if (hand) { LetGo(keep: true); _releaseOwed = false; }
         }
 
         internal void LetGo(bool keep)
@@ -193,6 +211,7 @@ namespace Killendar.Views
         {
             if (!IsHeld) return false;   // the capture let go of below comes back here
             _press = null;
+            _releaseOwed = true;
             DragCommit.EndFor(_surface);
             if (_surface.IsMouseCaptured) _surface.ReleaseMouseCapture();
             ShowCursor();
