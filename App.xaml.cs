@@ -19,11 +19,18 @@ namespace Killendar
     {
         // Card header lines too long for the card fade, scroll once after the card opens and again under the
         // pointer, like a tab title; set here so the tests get it too.
-        static App() => KillerFamily.Controls.CardBuilder.LineScroll = clip =>
+        static App()
         {
-            Controls.TabTitleScroll.SetHoverSource(clip, clip);
-            Controls.TabTitleScroll.PlayWhenShown(clip);
-        };
+            // Draws a selection behind its words and lets SelectionTextBrush color them. Patched .NET
+            // Framework 4.8 defaults to the older renderer, which paints over the words: at 98SE's full
+            // strength they vanish. WPF reads this once, so it is set before any text control exists.
+            AppContext.SetSwitch("Switch.System.Windows.Controls.Text.UseAdornerForTextboxSelectionRendering", false);
+            KillerFamily.Controls.CardBuilder.LineScroll = clip =>
+            {
+                Controls.TabTitleScroll.SetHoverSource(clip, clip);
+                Controls.TabTitleScroll.PlayWhenShown(clip);
+            };
+        }
 
         private const string RegKey = @"Software\Killendar";
         private const string UninstallKey =
