@@ -111,6 +111,13 @@ namespace Killendar.Tests
                 var band = Named<FrameworkElement>(window, "ViewTabBand");
                 bool se98 = theme == "SE98";
 
+                // A screen reader hears the name the button shows, then what the button is; with no name shown, only that.
+                string Heard() => System.Windows.Automation.AutomationProperties.GetName(Named<Button>(window, "KillendarsButton"));
+                ((ISecurityHost)window).ShowActiveKillendar("Work", visible: true);
+                Assert.Equal("Work, Killendars", Heard());
+                ((ISecurityHost)window).ShowActiveKillendar("Killendar", visible: false);
+                Assert.Equal("Killendars", Heard());
+
                 Assert.Same(se98 ? Named<object>(window, "CalendarArea") : Named<object>(window, "CardGrid"), toolbar.Parent);
                 if (se98)
                 {

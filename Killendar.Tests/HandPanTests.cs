@@ -299,6 +299,15 @@ namespace Killendar.Tests
             Settle();
             Assert.Equal(scroller.ViewportHeight / 2, NextYear(), tolerance: 0.6);
 
+            // The wheel moves them as far as Windows' own lines setting says, and not at all when that is none.
+            view.WheelYears(-120, lines: 1);
+            Settle();
+            Assert.Equal(scroller.ViewportHeight / 2 - 40, NextYear(), tolerance: 0.6);
+            view.WheelYears(120, lines: 1);
+            view.WheelYears(120, lines: 0);
+            Settle();
+            Assert.Equal(scroller.ViewportHeight / 2, NextYear(), tolerance: 0.6);
+
             // A taller window keeps the same spot, with nothing blank below.
             var window = Window.GetWindow(view);
             window.Height += 60;

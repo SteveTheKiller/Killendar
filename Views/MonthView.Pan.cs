@@ -108,6 +108,8 @@ namespace Killendar.Views
                 _cells.Remove(gone);
                 _rings.Remove(gone);
             }
+            _chipRebuilds.RemoveAll(c => c.Day < start || c.Day >= end);
+            _barTitles.RemoveAll(b => b.Day < start || b.Day >= end);
             // The weeks before the ones kept, then the weeks after them.
             BuildWeeks(0, Math.Max(0, -by));
             int after = Math.Min(rows, had - by);
@@ -199,7 +201,13 @@ namespace Killendar.Views
             _dragging = false;
             if (!keep && _pan!.From == 0) { ClosePan(restore: true); return; }
             if (!keep) Hand.Position = _pan!.From;
-            foreach (var retitle in _barTitles) retitle();   // the bars that run on from weeks now out of view
+            RetitleBars();
+        }
+
+        /// <summary>The weeks came to rest somewhere else: the bars that run on from weeks now out of view.</summary>
+        private void RetitleBars()
+        {
+            foreach (var bar in _barTitles) bar.Retitle();
         }
 
         /// <summary>The first day whose week shows enough of itself to title the bars running on into it, or null
@@ -208,6 +216,17 @@ namespace Killendar.Views
             _pan == null ? _gridStart
             : _dragging ? null
             : AddDaysClamped(_pan.GridStart, (int)Math.Ceiling(Hand.Position - 0.15) * 7);
+
+        /// <summary>The day whose bar has the title of an appointment that spans days: its first, or the first day in
+        /// view when it began before that. One that ends in the week partly out of view above has it there.</summary>
+        private DateTime TitleDay(Models.CalendarEvent spanning)
+        {
+            var first = spanning.Start.Date;
+            if (FirstTitledDay is not DateTime top || first >= top) return first;
+            if (spanning.End > top) return top;
+            var above = AddDaysClamped(top, -7);
+            return first > above ? first : above;
+        }
 
         /// <summary>The weeks resting where the hand left them move just far enough to show the one the keyboard
         /// moved into.</summary>
@@ -220,6 +239,7 @@ namespace Killendar.Views
             double at = Hand.Position, last = week - _pan.Rows + 1;
             if (week < at) Hand.Position = ClampWeeks(week);
             else if (last > at) Hand.Position = ClampWeeks(last);
+            if (Hand.Position != at) RetitleBars();
         }
 
         /// <summary>Back to the ordinary grid, at the date the hand left it on or the one it started from.</summary>

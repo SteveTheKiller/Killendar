@@ -219,8 +219,7 @@ namespace Killendar.Features
         internal void MoveOneWeek(int direction)
         {
             if (_active != _month || !_month.IsRollingMode) return;
-            _anchor = _anchor.AddDays(7 * direction);
-            _active.Anchor = _anchor;
+            _anchor = _month.MoveWeek(direction);
             RefreshPeriodLabel();
         }
 

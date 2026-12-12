@@ -14,7 +14,7 @@ Killendar 1.6.0 adds the Trash Polka theme, eight languages with right-to-left l
 - The all-users install copies the program that is actually running, never whatever file another user has since put at its path.
 - Join opens the checked, normalized meeting address, and a link with spaces or quotes in it is not offered at all.
 - A repeating invite in a time zone that claims to start centuries ago no longer slows every repaint. Its count is worked out per clock change instead of walking every date since it began.
-- The JSON library is updated to System.Text.Json 10.0.16, which patches two denial-of-service vulnerabilities, CVE-2026-128145 and CVE-2026-136570.
+- The JSON library moves from System.Text.Json 11.0.0 back to 10.0.16, which patches two denial-of-service vulnerabilities, CVE-2026-128145 and CVE-2026-136570.
 
 ### Fixed
 
@@ -48,7 +48,7 @@ Killendar 1.6.0 adds the Trash Polka theme, eight languages with right-to-left l
 ### Changed
 
 - The encrypted calendar engine is updated to SQLCipher 4.20.0 (SQLite 3.54.1). Existing calendars and passwords open unchanged.
-- Right-click menus are now tile cards: appointments, empty days and hour slots, month chips, categories, the lock, panel detail, sidebar side, templates, Month mode, and the Killendars window's calendar and folder menus. Each action is a glyph tile with its shortcut on it, Delete sits in the card header, and an action that does not apply stays in place, dimmed.
+- Right-click menus are now tile cards: appointments, empty days and hour slots, month chips, categories, the lock, panel detail, sidebar side, templates, Month mode, and the Killendars window's calendar and folder menus. Each action is a glyph tile, with its shortcut on it where it has one, Delete sits in the card header, and an action that does not apply stays in place, dimmed.
 - Month, Week, Day, Agenda and Year are tabs in the title bar, as KillerScan's are, instead of toolbar buttons. The toolbar runs along the top of the calendar card under them, so the open view's tab runs down through it into the view, and Agenda's first day starts right under it. The arrows and Today are at the toolbar's right end. The tabs that aren't open have no fill of their own, and pointing at one draws a faded gray line where the accent line goes. When the title bar has no room for them, they move to their own row on top of the card, starting at its left edge and sharing its width, as KillerScan's do, and in a window too narrow for their names they show only their icons. Every tab's name sits on the same line, the Month mode arrow is inside the Month tab, and the card's top corner is square only where the open tab stands on it. 98SE keeps the toolbar and tabs in their row under the caption.
 - Killendar draws on the graphics card again, and falls back to software drawing only when a remote-control tool such as ScreenConnect or TeamViewer is running. Scrolling the What's new notes and other long views no longer stutters, and moving the mouse over Month, Week and Day takes far less work.
 - F9 opens and closes the appointment panel, as the sidebar key does in KillerPDF and the other apps, instead of B.

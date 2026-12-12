@@ -101,54 +101,59 @@ namespace Killendar.Views
             PreviewMouseWheel += (_, e) =>
             {
                 if (Keyboard.Modifiers != ModifierKeys.Control) return;
-                // Zooming a month the hand moved starts from the week it was left on.
-                DateTime? left = _pan == null ? null : AddDaysClamped(_pan.GridStart, (int)Math.Round(Hand.Position) * 7);
-                DropPan();
-                bool enteringFromCalendar = _visibleWeeks == 0;
-                int current;
-                if (_visibleWeeks > 0)
-                {
-                    current = _visibleWeeks;
-                }
-                else
-                {
-                    // Entering zoom from a calendar month must retain that month's first grid
-                    // week. Deriving the start from Anchor instead jumped to the middle week.
-                    current = NaturalRowCount(_anchor);
-                    _zoomStartedFromCalendar = true;
-                    _zoomReturnWeeks = current;
-                    _rollingStart = left ?? StartOfGrid(_anchor);
-                }
-
-                int next = Math.Max(1, Math.Min(6, current + (e.Delta > 0 ? -1 : 1)));
-                if (enteringFromCalendar && next == current)
-                {
-                    _zoomStartedFromCalendar = false;
-                    e.Handled = true;
-                    return;
-                }
-                if (_zoomStartedFromCalendar && next == _zoomReturnWeeks)
-                {
-                    // The temporary zoom has returned to the calendar's natural size. Drop the
-                    // rolling range completely so the exact calendar-month silhouette returns.
-                    _visibleWeeks = 0;
-                    _zoomStartedFromCalendar = false;
-                    Settings.Set("MonthViewMode", "Calendar");
-                }
-                else
-                {
-                    _visibleWeeks = next;
-                    Settings.Set("MonthViewMode", "Rolling");
-                }
-                if (_visibleWeeks > 0)
-                {
-                    _lastRollingWeeks = _visibleWeeks;
-                    Settings.Set("MonthVisibleWeeks", _visibleWeeks.ToString(CultureInfo.InvariantCulture));
-                }
-                Rebuild();
-                ZoomChanged?.Invoke();
+                Zoom(closer: e.Delta > 0);
                 e.Handled = true;
             };
+        }
+
+        /// <summary>Ctrl+wheel: one week fewer in view, or one more.</summary>
+        internal void Zoom(bool closer)
+        {
+            // Zooming a month the hand moved starts from the week it was left on.
+            DateTime? left = _pan == null ? null : AddDaysClamped(_pan.GridStart, (int)Math.Round(Hand.Position) * 7);
+            DropPan();
+            bool enteringFromCalendar = _visibleWeeks == 0;
+            int current;
+            if (_visibleWeeks > 0)
+            {
+                current = _visibleWeeks;
+            }
+            else
+            {
+                // Entering zoom from a calendar month must retain that month's first grid
+                // week. Deriving the start from Anchor instead jumped to the middle week.
+                current = NaturalRowCount(_anchor);
+                _zoomStartedFromCalendar = true;
+                _zoomReturnWeeks = current;
+                _rollingStart = left ?? StartOfGrid(_anchor);
+            }
+
+            int next = Math.Max(1, Math.Min(6, current + (closer ? -1 : 1)));
+            if (enteringFromCalendar && next == current)
+            {
+                _zoomStartedFromCalendar = false;
+                return;
+            }
+            if (_zoomStartedFromCalendar && next == _zoomReturnWeeks)
+            {
+                // The temporary zoom has returned to the calendar's natural size. Drop the
+                // rolling range completely so the exact calendar-month silhouette returns.
+                _visibleWeeks = 0;
+                _zoomStartedFromCalendar = false;
+                Settings.Set("MonthViewMode", "Calendar");
+            }
+            else
+            {
+                _visibleWeeks = next;
+                Settings.Set("MonthViewMode", "Rolling");
+            }
+            if (_visibleWeeks > 0)
+            {
+                _lastRollingWeeks = _visibleWeeks;
+                Settings.Set("MonthVisibleWeeks", _visibleWeeks.ToString(CultureInfo.InvariantCulture));
+            }
+            Rebuild();
+            ZoomChanged?.Invoke();
         }
 
         internal bool IsRollingMode => _visibleWeeks > 0;
@@ -196,10 +201,23 @@ namespace Killendar.Views
                 DropPan();
                 bool moved = value.Date != _anchor.Date;
                 _anchor = value;
-                if (_visibleWeeks > 0 && moved)
+                // Zooming leaves the anchor where it was, which can be a day outside the weeks in view.
+                if (_visibleWeeks > 0 && (moved || value.Date < _rollingStart ||
+                                          value.Date >= AddDaysClamped(_rollingStart, _visibleWeeks * 7)))
                     _rollingStart = StartOfWeek(value);
                 Rebuild();
             }
+        }
+
+        /// <summary>Moves the rolling weeks one week on or back from the first in view, and returns the new anchor:
+        /// the same weekday in the week now first.</summary>
+        internal DateTime MoveWeek(int direction)
+        {
+            DropPan();
+            _rollingStart = StartOfWeek(AddDaysClamped(_rollingStart, 7 * direction));
+            _anchor = AddDaysClamped(_rollingStart, ((int)_anchor.DayOfWeek - (int)FirstDay + 7) % 7);
+            Rebuild();
+            return _anchor;
         }
 
         private DateTime? _selectedDay;
@@ -382,11 +400,8 @@ namespace Killendar.Views
 
                 foreach (var placement in multiDay)
                 {
-                    // Titled on its first day, or on the first day in view when it began before that. While the hand
-                    // moves the weeks that day changes all the time, so there it stays untitled.
                     DateTime barDay = weekStart.AddDays(placement.StartColumn);
-                    bool Titled() => barDay == (FirstTitledDay is DateTime top && placement.Event.Start.Date < top
-                        ? top : placement.Event.Start.Date);
+                    bool Titled() => barDay == TitleDay(placement.Event);
                     bool showTitle = Titled();
                     Border Bar()
                     {
@@ -410,13 +425,13 @@ namespace Killendar.Views
                     }
                     var bar = Bar();
                     CalGrid.Children.Add(bar);
-                    var rebuild = TrackChip(placement.Event, CalGrid.Children, bar, Bar);
-                    _barTitles.Add(() =>
+                    var rebuild = TrackChip(placement.Event, barDay, CalGrid.Children, bar, Bar);
+                    _barTitles.Add((barDay, () =>
                     {
                         if (Titled() == showTitle) return;
                         showTitle = !showTitle;
                         rebuild();
-                    });
+                    }));
                 }
             }
         }
@@ -606,7 +621,7 @@ namespace Killendar.Views
                 }
                 var chip = CellChip();
                 eventList.Children.Add(chip);
-                TrackChip(ev, eventList.Children, chip, CellChip);
+                TrackChip(ev, date.Date, eventList.Children, chip, CellChip);
             }
 
             var eventScroll = new DayScrollViewer
@@ -877,14 +892,15 @@ namespace Killendar.Views
                 rebuild();
         }
 
-        // Each chip on screen and how to draw it again in place, cleared by Rebuild.
-        private readonly System.Collections.Generic.List<(Guid Key, Action Rebuild)> _chipRebuilds = [];
-        // Each multi-day bar, and how to draw it again if it should now have, or lose, its title.
-        private readonly System.Collections.Generic.List<Action> _barTitles = [];
+        // Each chip in the grid, its day, and how to draw it again in place. Cleared by Rebuild; the hand drops the
+        // days it slides out (MonthView.Pan.cs SlideWeeks).
+        private readonly System.Collections.Generic.List<(Guid Key, DateTime Day, Action Rebuild)> _chipRebuilds = [];
+        // Each multi-day bar, its first day, and how to draw it again if it should now have, or lose, its title.
+        private readonly System.Collections.Generic.List<(DateTime Day, Action Retitle)> _barTitles = [];
 
         /// <summary>Records how to swap a chip for a freshly built one at the same spot in its
         /// panel, keeping keyboard focus on it.</summary>
-        private Action TrackChip(CalendarEvent ev, UIElementCollection children, Border chip, Func<Border> build)
+        private Action TrackChip(CalendarEvent ev, DateTime day, UIElementCollection children, Border chip, Func<Border> build)
         {
             var current = chip;
             void Swap()
@@ -898,7 +914,7 @@ namespace Killendar.Views
                 current = next;
                 if (focused) next.Focus();
             }
-            _chipRebuilds.Add((ev.SeriesKey, Swap));
+            _chipRebuilds.Add((ev.SeriesKey, day, Swap));
             return Swap;
         }
 

@@ -57,8 +57,7 @@ namespace Killendar.Views
                 else if (Keyboard.Modifiers == ModifierKeys.None)
                 {
                     e.Handled = true;
-                    Hand.Position = ClampYears(Hand.Position - e.Delta / _pan.Height);
-                    Rest();
+                    WheelYears(e.Delta, SystemParameters.WheelScrollLines);
                 }
             };
             _scroller.ScrollChanged += (_, e) =>
@@ -80,6 +79,14 @@ namespace Killendar.Views
             _years.GotKeyboardFocus += (_, e) => ShowFocusedDay(e.OriginalSource as FrameworkElement);
             // ShowFocusedDay does this once the hand has moved the years.
             _years.RequestBringIntoView += (_, e) => e.Handled |= _pan != null;
+        }
+
+        /// <summary>The wheel over years resting between two: as far as it scrolls an ordinary year.</summary>
+        internal void WheelYears(int delta, int lines)
+        {
+            double step = KillerFamily.Controls.WheelScroll.Step(delta, lines, _scroller.ViewportHeight);
+            Hand.Position = ClampYears(Hand.Position - step / _pan!.Height);
+            Rest();
         }
 
         private void BuildPage(int index)

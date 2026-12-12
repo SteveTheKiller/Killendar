@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Input;
 using System.IO;
 using Killendar.Features;
@@ -25,10 +26,20 @@ namespace Killendar.Shell
             // TITLE BAR ONLY - there is no footer copy (2026-07-30).
             TitleKillendarLabel.Text = name;
             TitleKillendarLabel.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+            NameKillendarsButton();
             // The newly open Killendar is the write target; the others shown beside it reopen
             // around it (it is dropped from them if it was one).
             ShownCalendars.Reload(EventStore.ActiveFile);
             Holidays.Load(_store, EventStore.ActiveFile);
+        }
+
+        /// <summary>What a screen reader calls the Killendars button: the name it shows, then what it is. With no name
+        /// shown, the style's own name, its tooltip. Called again when the language changes.</summary>
+        private void NameKillendarsButton()
+        {
+            if (TitleKillendarLabel.Visibility == Visibility.Visible)
+                AutomationProperties.SetName(KillendarsButton, TitleKillendarLabel.Text + ", " + Loc("Str_TT_Killendars"));
+            else KillendarsButton.ClearValue(AutomationProperties.NameProperty);
         }
 
         void ISecurityHost.RefreshView() => _calendar.Refresh();

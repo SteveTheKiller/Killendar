@@ -26,6 +26,8 @@ namespace Killendar.Tests
         [InlineData("Rolling")]
         [InlineData("Keys")]
         [InlineData("RollingKeys")]
+        [InlineData("Zoom")]
+        [InlineData("Titles")]
         public void TheHandDragsTheMonth(string mode) => ScratchUiProcess.Run(typeof(MonthPanFixture), mode);
 
         [Fact]
@@ -64,7 +66,7 @@ namespace Killendar.Tests
                 try
                 {
                     System.IO.Packaging.PackUriHelper.Create(new Uri("file:///calendar.html"));   // registers pack: before any theme code
-                    Exercise(mode.StartsWith("Rolling"), keys: mode.EndsWith("Keys"));
+                    Exercise(mode, mode.StartsWith("Rolling"), keys: mode.EndsWith("Keys"));
                 }
                 catch (Exception ex) { failure = ex; }
                 finally { Dispatcher.CurrentDispatcher.InvokeShutdown(); }
@@ -119,7 +121,115 @@ namespace Killendar.Tests
             }
         }
 
-        private static void Exercise(bool rolling, bool keys)
+        // Ctrl+wheel after the hand moved the month: it zooms the weeks on screen, and from there a date asked for
+        // comes into view and the week arrows go one week, whatever date the calendar was on.
+        private static void Zoom(CalendarController calendar, MonthView view)
+        {
+            var date = new DateTime(2026, 12, 12);
+            calendar.GoTo(date);
+            Settle();
+            var first = GridStart(view);
+            double row = ((Grid)view.FindName("CalClip")).ActualHeight / (int)Field(view, "_gridRows")!;
+            void ZoomIn(int weeks)
+            {
+                view.SetRollingMode(false);
+                calendar.GoTo(date);
+                Settle();
+                if (weeks != 0)
+                {
+                    Press(view);
+                    view.PanTo(-row * weeks);
+                    Release(view, keep: true);
+                    Finish(view);
+                }
+                view.Zoom(closer: true);
+                Settle();
+                Assert.Equal(first.AddDays(7 * weeks), GridStart(view));
+            }
+
+            ZoomIn(2);
+            calendar.GoTo(date);
+            Assert.Equal(first.AddDays(7), GridStart(view));   // the week of the 12th, which was above the view
+
+            ZoomIn(2);
+            calendar.MoveOneWeek(1);
+            Assert.Equal(first.AddDays(21), GridStart(view));
+            calendar.MoveOneWeek(-1);
+            calendar.MoveOneWeek(-1);
+            Assert.Equal(first.AddDays(7), GridStart(view));
+            Assert.Equal(calendar.Anchor, view.Anchor);
+
+            // The same from a month the hand never moved.
+            ZoomIn(0);
+            calendar.MoveOneWeek(1);
+            Assert.Equal(first.AddDays(7), GridStart(view));
+
+            // A date already in view moves nothing, and zooming back out shows the month the hand left.
+            ZoomIn(1);
+            calendar.GoTo(date);
+            Assert.Equal(first.AddDays(7), GridStart(view));
+            view.Zoom(closer: false);
+            Assert.False(view.IsRollingMode);
+            Assert.Equal(first, GridStart(view));
+        }
+
+        // Every multi-day appointment in view has its title on one bar, wherever the weeks rest.
+        private static void Titles(Window window, CalendarController calendar, MonthView view)
+        {
+            calendar.GoTo(new DateTime(2026, 12, 16));
+            Settle();
+            double row = ((Grid)view.FindName("CalClip")).ActualHeight / (int)Field(view, "_gridRows")!;
+            var grid = (Grid)view.FindName("CalGrid");
+            int Titled(string title)
+            {
+                int titled = 0;
+                foreach (Border built in grid.Children)
+                    if (built.Child != null && System.Windows.Automation.AutomationProperties.GetName(built).Contains(title)) titled++;
+                return titled;
+            }
+            void Rest(double weeks)
+            {
+                Press(view);
+                view.PanTo(-row * weeks);
+                Release(view, keep: true);
+                Finish(view);
+            }
+
+            // An appointment that ends in the week at the top, which is partly out of view.
+            Rest(0.3);
+            foreach (string title in new[] { "Stay", "Trip" })
+                Assert.True(Titled(title) == 1, $"{title} is titled on {Titled(title)} bars: " +
+                    string.Join("; ", Looks(view).FindAll(look => look.Contains(title))));
+
+            // The keyboard scrolls the weeks on, past the one that had the title.
+            calendar.GoTo(new DateTime(2026, 12, 16));
+            Settle();
+            Rest(3.1);
+            var before = GridStart(view);
+            window.Activate();
+            HandPanFixture.SendKey(window, Key.LeftShift, down: true);
+            HandPanFixture.SendKey(window, Key.LeftShift, down: false);
+            Cell(view, before.AddDays(6 * 7)).Focus();
+            Settle();
+            Assert.Equal(4, view.Hand.Position, 6);
+            var scrolled = Looks(view);
+            calendar.Refresh();
+            Settle();
+            Assert.Equal(Looks(view), scrolled);
+
+            // Weeks gone by are let go of, so a long drag keeps no more than a month built afresh.
+            Press(view);
+            for (int weeks = 0; weeks <= 30; weeks++) view.PanTo(-row * weeks);
+            Release(view, keep: true);
+            Finish(view);
+            int Kept(string list) => ((System.Collections.ICollection)Field(view, list)!).Count;
+            int chips = Kept("_chipRebuilds"), bars = Kept("_barTitles");
+            calendar.Refresh();
+            Assert.Equal(Kept("_chipRebuilds"), chips);
+            Assert.Equal(Kept("_barTitles"), bars);
+        }
+
+        private static void Exercise(string mode, bool rolling, bool keys)
         {
             string root = Path.Combine(TestScratch.Root + @"\month-pan", Guid.NewGuid().ToString("N"));
             string calendars = Path.Combine(root, "calendars");
@@ -136,6 +246,7 @@ namespace Killendar.Tests
                 ["MonthViewMode"] = rolling ? "Rolling" : "Calendar",
                 ["MonthVisibleWeeks"] = keys ? "6" : "4",
                 ["AppointmentSidebarOpen"] = keys ? "1" : "0",
+                ["TimeGridDensity"] = "1",   // at the lowest detail the bars have no titles to check
                 [MainWindow.WhatsNewEnabledSetting] = "0",
             });
             var store = new EventStore();
@@ -143,6 +254,8 @@ namespace Killendar.Tests
             for (int i = 0; i < 60; i++)
                 store.Add(new Models.CalendarEvent { Title = "Daily " + i, Start = new DateTime(2026, 11, 20, 9, 0, 0).AddDays(i), End = new DateTime(2026, 11, 20, 10, 0, 0).AddDays(i) });
             store.Add(new Models.CalendarEvent { Title = "Trip", Start = new DateTime(2026, 12, 23), End = new DateTime(2027, 1, 13), AllDay = true });
+            if (mode == "Titles")
+                store.Add(new Models.CalendarEvent { Title = "Stay", Start = new DateTime(2026, 12, 1), End = new DateTime(2026, 12, 4), AllDay = true });
             store.Close();
 
             var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
@@ -166,6 +279,8 @@ namespace Killendar.Tests
                 var view = (MonthView)typeof(CalendarController).GetField("_month", Hidden)!.GetValue(calendar)!;
                 var label = (TextBlock)window.FindName("PeriodLabel");
                 if (keys) { Keys(window, calendar, view); return; }
+                if (mode == "Zoom") { Zoom(calendar, view); return; }
+                if (mode == "Titles") { Titles(window, calendar, view); return; }
                 var clip = (Grid)view.FindName("CalClip");
                 calendar.GoTo(new DateTime(2026, 12, 16));
                 Settle();
