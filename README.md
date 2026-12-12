@@ -2,13 +2,14 @@
   <a href="https://killendar.net"><img src="docs/wordmark.png" height="180" alt="The Killendar - Free Encrypted Calendar"></a>
 </p>
 
-Free and open-source calendar for Windows with no account, no sync, and no telemetry. Month, week, day, agenda and year views, repeating appointments, color categories, iCalendar import and export, and optional AES-256 encryption at rest. Your appointments live in a single `.kcal` file on your own machine - an ordinary SQLite database until you put a password on it. Install or run portable. Single Windows EXE, about 6.5 MB, no runtime install required.
+Free and open-source calendar for Windows with no account, no sync, and no telemetry. Month, week, day, agenda and year views, repeating appointments, color categories, iCalendar import and export, and optional AES-256 encryption at rest. Your appointments live in a single `.kcal` file on your own machine - an ordinary SQLite database until you put a password on it. Install or run portable. Single Windows EXE, about 7.5 MB, no runtime install required.
 
 How importing, repeats, reminders, backups, privacy and the command line work is in the [guide](docs/guide.md). Internals, formats, storage details, and limits live on the [technical page](https://killendar.net/technical.html).
 
 ## Features
 
 - Five views - month, week, day, agenda and year - with one shared previous / next / today control; Month zooms from one to six visible weeks and draws multi-day appointments as continuous runs, and Year shades each day by how busy it is
+- A hand tool in every view: hold Space and drag, or drag with the middle mouse button, to move through the months, weeks, days or years
 - Type a sentence like "lunch with Dave fri 12:30 at Mel's" to start an appointment, with no AI involved, just rules that read days, dates, times, lengths, places and #categories in all twenty-eight languages
 - Find open time across your calendars: pick a length and a range, keep it to work hours, and click a gap to book it
 - Appointments edited in a slide-out sidebar panel, not a dialog: title, start and end, all-day, location, description and attendees

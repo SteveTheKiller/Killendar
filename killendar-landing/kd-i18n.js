@@ -8501,6 +8501,38 @@ Object.entries({
   "zh-TW": "拖曳日曆到其他日期"
 }).forEach(([lang, text]) => { if (I18N[lang]) I18N[lang]["tk_hand"] = text; });
 
+// The hand tool, as the last sentence of the views card. Chinese and Japanese put no space before it.
+Object.entries({
+  "en": " Hold Space and drag to move any view to other dates.",
+  "ar": " اضغط مطولًا على مفتاح المسافة واسحب لنقل أي عرض إلى تواريخ أخرى.",
+  "bn": " স্পেস চেপে ধরে টানলে যেকোনো ভিউ অন্য তারিখে সরে যায়।",
+  "cs": " Podržte mezerník a tažením přesuňte kterékoli zobrazení na jiná data.",
+  "de": " Bei gedrückter Leertaste lässt sich jede Ansicht zu anderen Daten ziehen.",
+  "es": " Mantén pulsada la barra espaciadora y arrastra para llevar cualquier vista a otras fechas.",
+  "fa": " کلید فاصله را نگه دارید و بکشید تا هر نمایی به تاریخ‌های دیگر برود.",
+  "fr": " Maintenez la barre d'espace et faites glisser pour amener n'importe quelle vue à d'autres dates.",
+  "he": " החזיקו את מקש הרווח וגררו כדי להעביר כל תצוגה לתאריכים אחרים.",
+  "hi": " स्पेस दबाए रखकर खींचें और किसी भी दृश्य को दूसरी तारीखों पर ले जाएँ।",
+  "hu": " A szóközt lenyomva tartva, húzással bármelyik nézet más dátumokra vihető.",
+  "id": " Tahan Spasi lalu seret untuk memindahkan tampilan mana pun ke tanggal lain.",
+  "it": " Tieni premuta la barra spaziatrice e trascina per portare qualsiasi vista su altre date.",
+  "ja": "スペースキーを押しながらドラッグすると、どの表示でも他の日付へ移動できます。",
+  "kk": " Бос орын пернесін басып тұрып сүйресеңіз, кез келген көрініс басқа күндерге жылжиды.",
+  "ko": " 스페이스바를 누른 채 드래그하면 어느 보기에서나 다른 날짜로 이동합니다.",
+  "nb": " Hold mellomromstasten nede og dra for å flytte en hvilken som helst visning til andre datoer.",
+  "pl": " Przytrzymaj spację i przeciągnij, aby przesunąć dowolny widok do innych dat.",
+  "pt": " Segure a barra de espaço e arraste para levar qualquer visualização a outras datas.",
+  "ru": " Удерживая пробел, перетащите любое представление к другим датам.",
+  "sl": " Držite preslednico in povlecite, da kateri koli pogled premaknete na druge datume.",
+  "sv": " Håll ned blanksteg och dra för att flytta vilken vy som helst till andra datum.",
+  "tr": " Boşluk tuşunu basılı tutup sürükleyerek her görünümü başka tarihlere taşıyın.",
+  "uk": " Утримуючи пробіл, перетягніть будь-яке подання до інших дат.",
+  "ur": " اسپیس دبائے رکھیں اور گھسیٹ کر کسی بھی منظر کو دوسری تاریخوں پر لے جائیں۔",
+  "vi": " Giữ phím cách và kéo để chuyển bất kỳ chế độ xem nào sang ngày khác.",
+  "zh-CN": "按住空格键并拖动，可将任意视图移到其他日期。",
+  "zh-TW": "按住空白鍵並拖曳，可將任何檢視移到其他日期。"
+}).forEach(([lang, text]) => { if (I18N[lang]) I18N[lang]["f1p"] += text; });
+
 // 1.6.0: the Year view, the shortcuts the Technical page listed in English only, F9 for the
 // appointment panel, and the captions of shots 13 to 16. Shortcut wording is the app's own.
 (function () {
