@@ -331,7 +331,8 @@ namespace KillerFamily.Controls
         ///    its tiles (Steve 2026-12-10), so no card has empty cells beside a short first row.
         /// 2. Related tiles are one group and share a row: Copy, Cut and Paste; the turns; Save and Replace; Raise and
         ///    Lower. A group never shares a row with another group, and a group longer than a row continues on the
-        ///    next row; an unfilled row stays blank on the right instead of borrowing a tile from the next group.
+        ///    next row. Two or more tiles on an unfilled row share its whole width, and one alone sits in the middle, so
+        ///    no row ends in a blank tile and none borrows a tile from the next group (Steve 2026-12-12).
         /// 3. Groups run most used first: the clipboard row leads, a destructive tile (Clear) goes last, and Delete on
         ///    a card for one thing sits in the header, not in the grid.
         /// 4. A tile that only sometimes applies keeps its spot dimmed (Paste with nothing to paste), so the rows
@@ -372,7 +373,7 @@ namespace KillerFamily.Controls
         private static bool IsRowOfFour(List<List<CardTile>> lists, int columns)
             => columns == CardColumns && lists.Sum(l => l.Count) == RowOfFour && lists.Any(l => l.Count % CardColumns == 1);
 
-        private static Border GroupGrid(ContextMenu card, string name, List<List<CardTile>> lists, int columns, TileGrid? measureFrom = null)
+        private static Border GroupGrid(ContextMenu card, string name, List<List<CardTile>> lists, int columns, TileGrid? measureFrom = null, bool fillRows = true)
         {
             var cells = new List<CardTile?>();
             foreach (var list in lists)
@@ -392,6 +393,12 @@ namespace KillerFamily.Controls
                 Grid.SetRow(grid.Children[i], i / columns);
                 Grid.SetColumn(grid.Children[i], i % columns);
             }
+            if (fillRows)
+                for (int r = 0; r < grid.RowDefinitions.Count; r++)
+                {
+                    int tiles = cells.Skip(r * columns).Take(columns).Count(t => t is not null);
+                    if (tiles < columns) grid.ShortRows.Add((r, [.. grid.Children.Cast<UIElement>().Skip(r * columns).Take(tiles)]));
+                }
             if (measureFrom is not null)
                 for (int c = 0; c < columns; c++)
                 {
@@ -426,6 +433,24 @@ namespace KillerFamily.Controls
                 ColumnWidths = new double[ColumnDefinitions.Count];
                 foreach (UIElement child in Children)
                     if (GetColumn(child) is int c && c < ColumnWidths.Length) ColumnWidths[c] = Math.Max(ColumnWidths[c], child.DesiredSize.Width);
+                return size;
+            }
+
+            // The rows with fewer tiles than columns, which would otherwise end in empty cells.
+            public List<(int Row, List<UIElement> Tiles)> ShortRows { get; } = [];
+
+            // Two or more tiles on a short row share the whole width. One alone keeps its size and sits in the middle,
+            // since stretched it would light up the whole row under the pointer.
+            protected override Size ArrangeOverride(Size arrangeSize)
+            {
+                var size = base.ArrangeOverride(arrangeSize);
+                foreach (var (row, tiles) in ShortRows)
+                {
+                    double width = arrangeSize.Width / (tiles.Count == 1 ? ColumnDefinitions.Count : tiles.Count);
+                    double left = (arrangeSize.Width - width * tiles.Count) / 2;
+                    for (int i = 0; i < tiles.Count; i++)
+                        tiles[i].Arrange(new Rect(left + i * width, RowDefinitions[row].Offset, width, RowDefinitions[row].ActualHeight));
+                }
                 return size;
             }
         }
@@ -605,7 +630,7 @@ namespace KillerFamily.Controls
                 if (drawerDrawn is null || !drawerDrawn.SequenceEqual(stashedKeys) || drawerDragged != draggedKey || draggedKey is null)
                 {
                     foreach (var el in owners.Keys.Where(drawerTiles.IsAncestorOf).ToList()) owners.Remove(el);
-                    var drawerStrip = GroupGrid(card, name, stashed.Count > 0 ? [stashed] : [], 2);
+                    var drawerStrip = GroupGrid(card, name, stashed.Count > 0 ? [stashed] : [], 2, fillRows: false);
                     foreach (UIElement el in ((Panel)drawerStrip.Child).Children)
                         if (TileOf(el) is { } tile)
                         {

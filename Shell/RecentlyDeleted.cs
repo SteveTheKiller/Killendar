@@ -16,11 +16,15 @@ namespace Killendar.Shell
             _deletedMenu ??= KillerFamily.Controls.CardBuilder.Menu(320);
             _deletedMenu.Items.Clear();
             var items = _store.ListDeleted();
-            _deletedMenu.Items.Add(new MenuItem
+            // Wrapped, because the sentence is longer than the menu is wide in most languages.
+            string intro = Loc(items.Count == 0 ? "Str_Del_Empty" : "Str_Del_Header");
+            var head = new MenuItem
             {
-                Header = Loc(items.Count == 0 ? "Str_Del_Empty" : "Str_Del_Header"),
+                Header = new TextBlock { Text = intro, TextWrapping = TextWrapping.Wrap, MaxWidth = 250, HorizontalAlignment = HorizontalAlignment.Left },
                 IsEnabled = false,
-            });
+            };
+            System.Windows.Automation.AutomationProperties.SetName(head, intro);
+            _deletedMenu.Items.Add(head);
             foreach (var item in items)
             {
                 string title = string.IsNullOrWhiteSpace(item.Title) ? Loc("Str_Cal_NoTitle") : item.Title;

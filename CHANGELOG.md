@@ -26,7 +26,8 @@ Killendar 1.6.0 adds the Trash Polka theme, eight languages with right-to-left l
 - With rolling weeks, the month that stands out is the one in the middle of the view. After an arrow click it could be one with only a day or two showing.
 - A day in the Year view opens from a click anywhere on it, not only on its number.
 - A calendar exported in the Central Brazilian time zone keeps the right time for dates before 2005 under the current Windows time zone data.
-- A card opened over another card stays open, a card with one, two or four tiles is only as wide as its tiles, and What's new hands keys back to the window as soon as it starts closing.
+- A card opened over another card stays open, a card with one, two or four tiles is only as wide as its tiles, the last two of five tiles spread across the card instead of leaving a blank spot, and What's new hands keys back to the window as soon as it starts closing.
+- The line at the top of the Recently deleted menu wraps, instead of being cut off at the menu's edge.
 - The footer's version, PORTABLE and copyright links open with Enter and Space, and screen readers announce them as links.
 - One mouse wheel notch scrolls 120 pixels at the Windows default in the file dialog's folder tree and the card customize drawer, up from 60 and 40 pixels.
 - A window snapped to half or a quarter of the screen has square corners and a 1px edge, so it stands out from the window beside it.
