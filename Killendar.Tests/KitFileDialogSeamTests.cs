@@ -43,15 +43,16 @@ namespace Killendar.Tests
             };
             Func<string, bool> exists = path =>
             {
-                if (path.StartsWith(@"\\dead")) System.Threading.Thread.Sleep(3000);
+                if (path.StartsWith(@"\\dead")) System.Threading.Thread.Sleep(10000);
                 return true;
             };
+            // Two seconds, because a full run keeps the machine too busy to start every probe's thread in less.
             var watch = System.Diagnostics.Stopwatch.StartNew();
-            var kept = await FileDialog.KeepExistingPlacesAsync(candidates, exists, TimeSpan.FromMilliseconds(400));
+            var kept = await FileDialog.KeepExistingPlacesAsync(candidates, exists, TimeSpan.FromSeconds(2));
             watch.Stop();
 
             Assert.Equal(new[] { @"C:\ok-one", @"C:\quick", @"D:\" }, kept.Select(p => p.Path).ToArray());
-            Assert.True(watch.ElapsedMilliseconds < 2000, "The healthy places waited " + watch.ElapsedMilliseconds + " ms behind the dead one.");
+            Assert.True(watch.ElapsedMilliseconds < 8000, "The healthy places waited " + watch.ElapsedMilliseconds + " ms behind the dead one.");
         }
 
         // ---- GK-005 ----

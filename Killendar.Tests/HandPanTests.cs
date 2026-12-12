@@ -69,7 +69,11 @@ namespace Killendar.Tests
             Exception? failure = null;
             var thread = new Thread(() =>
             {
-                try { Exercise(mode); }
+                try
+                {
+                    System.IO.Packaging.PackUriHelper.Create(new Uri("file:///calendar.html"));   // registers pack: before any theme code
+                    Exercise(mode);
+                }
                 catch (Exception ex) { failure = ex; }
                 finally { Dispatcher.CurrentDispatcher.InvokeShutdown(); }
             }) { IsBackground = true };
