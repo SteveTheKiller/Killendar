@@ -134,6 +134,9 @@ namespace Killendar.Shell
             return card.Confirmed || !work.IsCompleted;
         }
 
+        /// <summary>The card's shadow, kept while a view that draws its own has the card go without.</summary>
+        private DropShadowEffect? _cardShadow;
+
         /// <summary>
         /// The open view's tab stands on the calendar card (Controls/AppStyles.xaml ViewTab).
         /// </summary>
@@ -178,9 +181,12 @@ namespace Killendar.Shell
                 ContentPaneGrain.Visibility = Visibility.Visible;
             }
 
-            if (ContentPane.Effect is DropShadowEffect shadow)
-                shadow.Opacity = ownsSurface ? 0 :
-                    TryFindResource("PaneShadowOpacity") is double opacity ? opacity : 0.6;
+            // Taken off, not faded out: at no opacity it still has WPF measure and draw the whole calendar
+            // through it, which made every move of a drag several times slower.
+            _cardShadow ??= ContentPane.Effect as DropShadowEffect;
+            if (!ownsSurface && _cardShadow != null)
+                _cardShadow.Opacity = TryFindResource("PaneShadowOpacity") is double opacity ? opacity : 0.6;
+            ContentPane.Effect = ownsSurface ? null : _cardShadow;
 
             var bevelVisibility = ownsSurface ? Visibility.Collapsed : Visibility.Visible;
             ContentPaneBevel1.Visibility = bevelVisibility;

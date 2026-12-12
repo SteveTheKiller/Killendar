@@ -35,6 +35,8 @@ namespace Killendar.Tests
         [InlineData("PointerRtl")]
         [InlineData("EscapeInYear")]
         [InlineData("SpaceLetGoInAMenu")]
+        [InlineData("OneMovePerFrame")]
+        [InlineData("NoIdleShadow")]
         public void TheHandDragsTheView(string mode) => ScratchUiProcess.Run(typeof(HandPanFixture), mode);
 
         // A page that fits: past a quarter in the direction of the drag goes on to the next one.
@@ -138,6 +140,8 @@ namespace Killendar.Tests
                     case "Agenda": Agenda(calendar); break;
                     case "EscapeInYear": EscapeInYear(window, calendar, label); break;
                     case "SpaceLetGoInAMenu": SpaceLetGoInAMenu(window, calendar); break;
+                    case "OneMovePerFrame": OneMovePerFrame(window, calendar); break;
+                    case "NoIdleShadow": NoIdleShadow(window, calendar); break;
                     default: ArrowsPointOutward(window, calendar); Pointer(window, calendar, label); break;
                 }
             }
@@ -478,6 +482,68 @@ namespace Killendar.Tests
             Send(window, "Button1Press", from);
             Assert.False(view.Hand.IsHeld, "a plain click still drags the calendar");
             Send(window, "Button1Release", from);
+        }
+
+        // Space repeating while it is held keeps Windows from merging the mouse moves between, so a view that drew each
+        // of them fell seconds behind the pointer. Only the latest move of a frame counts, and letting go loses none.
+        private static void OneMovePerFrame(Window window, CalendarController calendar)
+        {
+            calendar.SelectView("Week");
+            calendar.GoTo(new DateTime(2026, 12, 16));
+            Settle();
+            PointerIsInside(window);
+            var view = (WeekView)Field(calendar, "_week")!;
+            var scroller = (ScrollViewer)Field(view, "_scroller", typeof(TimeGridView))!;
+            var from = scroller.PointToScreen(new Point(scroller.ActualWidth / 2, 40));
+            var moves = new List<double>();
+            var dragged = typeof(PanHand).GetProperty("Dragged", Hidden)!;
+            var move = (Action<Vector>)dragged.GetValue(view.Hand)!;
+            dragged.SetValue(view.Hand, (Action<Vector>)(by => { moves.Add(by.X); move(by); }));
+
+            Send(window, "Activate, AbsoluteMove", from);
+            Send(window, "Button3Press", from);
+            Assert.True(view.Hand.IsHeld, "the press did not reach the hand");
+            Settle();
+            moves.Clear();
+            foreach (int x in new[] { -20, -60, -90, -120 }) Send(window, "AbsoluteMove", new Point(from.X + x, from.Y));
+            Assert.Empty(moves);
+            Settle();
+            Assert.Equal(-120, Assert.Single(moves), 0);
+
+            // Let go before the next frame: the view still ends where the pointer did.
+            Send(window, "AbsoluteMove", new Point(from.X - 300, from.Y));
+            Send(window, "Button3Release", new Point(from.X - 300, from.Y));
+            Assert.Equal(-300, moves.Last(), 0);
+            Settle();
+            view.Hand.FinishSettling();
+            Assert.Equal(new DateTime(2026, 12, 23), calendar.Anchor);
+
+            // Escape: a move still waiting is forgotten.
+            Send(window, "Activate, AbsoluteMove", from);
+            Send(window, "Button3Press", from);
+            Settle();
+            moves.Clear();
+            Send(window, "AbsoluteMove", new Point(from.X - 300, from.Y));
+            view.Hand.LetGo(keep: false);
+            Settle();
+            Assert.Empty(moves);
+            Assert.Equal(new DateTime(2026, 12, 23), calendar.Anchor);
+        }
+
+        // Month, Week and Day draw their own shadow. The card's, left on them at no opacity, still had WPF measure and
+        // draw the whole calendar through it on every move of the mouse.
+        private static void NoIdleShadow(Window window, CalendarController calendar)
+        {
+            var card = (Border)window.FindName("ContentPane");
+            foreach (string view in new[] { "Year", "Month", "Agenda", "Week", "Year", "Day", "Agenda" })
+            {
+                calendar.SelectView(view);
+                Settle();
+                if (view is "Year" or "Agenda")
+                    Assert.Equal((double)window.FindResource("PaneShadowOpacity"),
+                        Assert.IsType<System.Windows.Media.Effects.DropShadowEffect>(card.Effect).Opacity);
+                else Assert.Null(card.Effect);
+            }
         }
 
         private static IEnumerable<DependencyObject> Descendants(DependencyObject root)

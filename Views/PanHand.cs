@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Media.Animation;
 using Killendar.Controls;
 
@@ -29,6 +30,7 @@ namespace Killendar.Views
         private readonly FrameworkElement _surface;   // what holds the mouse, and what distances are measured in
         private Window? _window;
         private Point? _press;
+        private Point? _moved;   // where the pointer went since the last frame
         private bool _spaceArmed, _spaceUsed, _shown;
         private bool _releaseOwed;   // the drag ended with its button still down
         private double _settleAt;
@@ -82,7 +84,9 @@ namespace Killendar.Views
             view.PreviewMouseDown += OnMouseDown;
             surface.MouseMove += (_, e) =>
             {
-                if (_press is Point from && _surface.IsMouseCaptured) Dragged(e.GetPosition(_surface) - from);
+                if (_press == null || !_surface.IsMouseCaptured) return;
+                if (_moved == null) CompositionTarget.Rendering += OnFrame;
+                _moved = e.GetPosition(_surface);
             };
             view.PreviewMouseUp += OnMouseUp;
             // Escape, or Windows taking the mouse away, puts the view back where it was.
@@ -195,8 +199,28 @@ namespace Killendar.Views
             if (hand) { LetGo(keep: true); _releaseOwed = false; }
         }
 
+        // One move a frame, the latest. Windows merges the mouse moves an app is slow to take, but not across the
+        // Space repeating while it is held, so drawing each of them put the view further behind the pointer all the
+        // while the drag lasted.
+        private void OnFrame(object? sender, EventArgs e) => TakeMove();
+
+        private void TakeMove()
+        {
+            if (_moved is not Point at) return;
+            ForgetMove();
+            if (_press is Point from) Dragged(at - from);
+        }
+
+        private void ForgetMove()
+        {
+            if (_moved == null) return;
+            _moved = null;
+            CompositionTarget.Rendering -= OnFrame;
+        }
+
         internal void LetGo(bool keep)
         {
+            if (keep) TakeMove();
             if (Open()) Released(keep);
         }
 
@@ -211,6 +235,7 @@ namespace Killendar.Views
         {
             if (!IsHeld) return false;   // the capture let go of below comes back here
             _press = null;
+            ForgetMove();
             _releaseOwed = true;
             DragCommit.EndFor(_surface);
             if (_surface.IsMouseCaptured) _surface.ReleaseMouseCapture();

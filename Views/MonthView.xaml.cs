@@ -338,14 +338,25 @@ namespace Killendar.Views
             for (int r = 0; r < rows; r++)
                 CalGrid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
 
-            var today = DateTime.Today;
-            var gridEnd = AddDaysClamped(start, rows * 7);
-            var visibleEvents = ShownCalendars.With(_store.GetInRange(start, gridEnd), start, gridEnd);
-            // Read once for the whole grid and sorted into days below, not asked again per day:
-            // a big calendar took seconds to draw a month at one query per cell.
-            _gridDays = CalendarLayout.ByDay(visibleEvents, start, rows * 7);
             _grainBrushes.Clear();   // cells are new, and a theme change may have replaced the tile
-            for (int r = 0; r < rows; r++)
+            BuildWeeks(0, rows);
+            UpdateMonthSilhouette();
+        }
+
+        /// <summary>Builds <paramref name="count"/> weeks of the grid from row <paramref name="first"/>: all of them, or
+        /// the ones the hand brings in (MonthView.Pan.cs).</summary>
+        private void BuildWeeks(int first, int count)
+        {
+            if (count <= 0) return;
+            var start = _gridStart;
+            var today = DateTime.Today;
+            var from = AddDaysClamped(start, first * 7);
+            var to = AddDaysClamped(start, (first + count) * 7);
+            var visibleEvents = ShownCalendars.With(_store!.GetInRange(from, to), from, to);
+            // Read once for all these weeks and sorted into days below, not asked again per day:
+            // a big calendar took seconds to draw a month at one query per cell.
+            _gridDays = CalendarLayout.ByDay(visibleEvents, from, count * 7);
+            for (int r = first; r < first + count; r++)
             {
                 if (!DayExists(start, r * 7)) break;
                 var weekStart = start.AddDays(r * 7);
@@ -357,25 +368,17 @@ namespace Killendar.Views
                     // The last week of the last supported month has cells past the final day.
                     if (!DayExists(start, r * 7 + c)) continue;
                     var date = start.AddDays(r * 7 + c);
-                    bool inMonth = date.Month == _anchor.Month;
-                    // Draw separators only where another real day of this month follows. Edges
-                    // against spillover dates are the silhouette perimeter, not grid lines; a
-                    // stroke there puts the unwanted box back around the hollowed-out days.
-                    bool rightSeparator = c < 6 && (SystemParameters.HighContrast || inMonth &&
-                        DayExists(start, r * 7 + c + 1) && start.AddDays(r * 7 + c + 1).Month == _anchor.Month);
-                    bool bottomSeparator = r < rows - 1 && (SystemParameters.HighContrast || inMonth &&
-                        DayExists(start, (r + 1) * 7 + c) && start.AddDays((r + 1) * 7 + c).Month == _anchor.Month);
-                    var cell = BuildDayCell(date, inMonth, date == today,
-                                            c, rightSeparator, bottomSeparator, multiDayLanes);
+                    var cell = BuildDayCell(date, date.Month == _anchor.Month, date == today, multiDayLanes);
                     Grid.SetRow(cell, r);
                     Grid.SetColumn(cell, c);
                     CalGrid.Children.Add(cell);
                 }
 
-                int row = r;
                 foreach (var placement in multiDay)
                 {
-                    DateTime visibleEventStart = placement.Event.Start.Date < start
+                    // Titled on its first day, or on the grid's when it began before that. Under the hand the
+                    // grid's first day is out of view and changes as it slides, so there it stays untitled.
+                    DateTime visibleEventStart = placement.Event.Start.Date < start && _pan == null
                         ? start : placement.Event.Start.Date;
                     DateTime barDay = weekStart.AddDays(placement.StartColumn);
                     bool showTitle = barDay == visibleEventStart;
@@ -393,7 +396,7 @@ namespace Killendar.Views
                             0);
                         chip.VerticalAlignment = VerticalAlignment.Top;
                         Panel.SetZIndex(chip, 10);
-                        Grid.SetRow(chip, row);
+                        Grid.SetRow(chip, (weekStart - _gridStart).Days / 7);   // the hand moves weeks between rows
                         Grid.SetColumn(chip, placement.StartColumn);
                         Grid.SetColumnSpan(chip, placement.ColumnSpan);
                         WireDrag(chip, placement.Event, chip);
@@ -404,8 +407,28 @@ namespace Killendar.Views
                     TrackChip(placement.Event, CalGrid.Children, bar, Bar);
                 }
             }
-            UpdateMonthSilhouette();
         }
+
+        /// <summary>The grid lines right of and under a day.</summary>
+        private Thickness DayLines(DateTime date)
+        {
+            int at = (date - _gridStart).Days;
+            // Draw separators only where another real day of this month follows. Edges
+            // against spillover dates are the silhouette perimeter, not grid lines; a
+            // stroke there puts the unwanted box back around the hollowed-out days.
+            bool Line(int next) => SystemParameters.HighContrast || date.Month == _anchor.Month &&
+                DayExists(_gridStart, next) && _gridStart.AddDays(next).Month == _anchor.Month;
+            // Under the hand the last row is out of view, and another may follow it at any moment.
+            bool lastRow = _pan == null && at / 7 == _gridRows - 1;
+            return new Thickness(0, 0, at % 7 < 6 && Line(at + 1) ? 1 : 0, !lastRow && Line(at + 7) ? 1 : 0);
+        }
+
+        /// <summary>The fill a day wears when nothing points at it or selects it.</summary>
+        private string RestBrushOf(DateTime date, bool inMonth) => !inMonth
+            ? "CalendarOutsideMonthBrush"
+            : WorkSchedule.IsDayOff(date)
+                ? "CalendarWeekendBrush"
+                : (date - _gridStart).Days % 7 % 2 == 0 ? "CalendarEvenColumnBrush" : "CalendarOddColumnBrush";
 
         private void MonthRoot_SizeChanged(object sender, SizeChangedEventArgs e)
         {
@@ -483,10 +506,7 @@ namespace Killendar.Views
             }
         }
 
-        private Border BuildDayCell(DateTime date, bool inMonth, bool isToday,
-                                    int displayColumn,
-                                    bool rightSeparator, bool bottomSeparator,
-                                    int multiDayLanes)
+        private Border BuildDayCell(DateTime date, bool inMonth, bool isToday, int multiDayLanes)
         {
             // The grid's appointments (other Killendars shown alongside among them) on this day.
             var events = (_gridDays.TryGetValue(date.Date, out var onDay) ? onDay : [])
@@ -498,9 +518,7 @@ namespace Killendar.Views
 
             var cell = new CalendarKeyboard.DayBorder(() => DaySelected?.Invoke(date.Date))
             {
-                BorderThickness = inMonth || SystemParameters.HighContrast
-                    ? new Thickness(0, 0, rightSeparator ? 1 : 0, bottomSeparator ? 1 : 0)
-                    : new Thickness(0),
+                BorderThickness = DayLines(date),
                 Cursor = Cursors.Hand,
                 Tag = date
             };
@@ -619,26 +637,25 @@ namespace Killendar.Views
             layers.Children.Add(ring);
             cell.Child = layers;
 
-            string restBrush = !inMonth
-                ? "CalendarOutsideMonthBrush"
-                : WorkSchedule.IsDayOff(date)
-                    ? "CalendarWeekendBrush"
-                    : displayColumn % 2 == 0 ? "CalendarEvenColumnBrush" : "CalendarOddColumnBrush";
-            _cells[date.Date] = (cell, dayNum, inMonth, isToday, restBrush);
-            string hoverBrush = restBrush == "CalendarWeekendBrush" ? "CalendarWeekendHoverBrush" : "CalendarDayHoverBrush";
-
-            void Rest() => ApplyRest(cell, dayNum, date.Date, inMonth, isToday, restBrush);
-            Rest();
+            _cells[date.Date] = (cell, dayNum, inMonth, isToday, RestBrushOf(date, inMonth));
+            RepaintDay(date);
+            // Looked up when it is needed: a drag of the hand moves the day in and out of the month (RepaintMonth).
+            void Point(string? background = null)
+            {
+                if (!_cells.TryGetValue(date.Date, out var day)) return;
+                ApplyPointerState(cell, dayNum, day.InMonth, background ??
+                    (day.RestBrush == "CalendarWeekendBrush" ? "CalendarWeekendHoverBrush" : "CalendarDayHoverBrush"));
+            }
             cell.MouseEnter += (_, _) =>
             {
-                ApplyPointerState(cell, dayNum, inMonth, hoverBrush);
+                Point();
                 hoverGrain.Background = AlignedGrain(hoverGrain);
                 hoverGrain.Visibility = Visibility.Visible;
             };
             cell.MouseLeave += (_, _) =>
             {
                 hoverGrain.Visibility = Visibility.Collapsed;
-                Rest();
+                RepaintDay(date);
             };
 
             // Clicking a day opens that day's agenda in the sidebar - viewing first, editing
@@ -649,11 +666,10 @@ namespace Killendar.Views
                 e.Handled = true;
                 // Press state: one tier brighter than hover, so the click is acknowledged before
                 // the sidebar slides out. MouseLeave restores it if the pointer moves away first.
-                ApplyPointerState(cell, dayNum, inMonth, "SurfaceBrush");
+                Point("SurfaceBrush");
                 DaySelected?.Invoke(date.Date);
             };
-            cell.MouseLeftButtonUp += (_, _) =>
-                ApplyPointerState(cell, dayNum, inMonth, hoverBrush);
+            cell.MouseLeftButtonUp += (_, _) => Point();
             // Right-click is the explicit create, for anyone who wants to skip the agenda.
             CalendarChrome.LazyCard(cell, () => CalendarChrome.DayMenu(date.Date.AddHours(9), d => SlotSelected?.Invoke(d)));
 

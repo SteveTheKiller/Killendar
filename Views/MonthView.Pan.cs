@@ -1,5 +1,7 @@
 using System;
+using System.Linq;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media;
 
 namespace Killendar.Views
@@ -10,13 +12,13 @@ namespace Killendar.Views
     // nearest week.
     //
     // While the hand holds the grid it is built PanRows weeks taller at each end and slid inside
-    // CalClip, so there is always a real week coming in. It is built again only when the month
-    // named in the title changes or those weeks run out, never per mouse move.
+    // CalClip, so there is always a real week coming in. A week passing builds only the one that
+    // comes in, and a new month in the title only repaints the days, so no frame waits for a whole grid.
     // ============================================================
     public partial class MonthView : IPannedView
     {
         /// <summary>Weeks built past each end of the view while the hand holds it.</summary>
-        private const int PanRows = 3;
+        private const int PanRows = 1;
 
         private sealed class PanState
         {
@@ -62,9 +64,55 @@ namespace Killendar.Views
             if (!DayExists(pan.GridStart, -PanRows * 7) || !DayExists(pan.GridStart, (pan.Rows + PanRows) * 7)) return false;
             _pan = pan;
             CalClip.ClipToBounds = true;
-            Rebuild();
+            SlideWeeks(0);
+            RepaintMonth();
             PlacePannedGrid(0);
             return true;
+        }
+
+        /// <summary>Moves the built grid to <paramref name="built"/> weeks from where the drag began: the weeks in both
+        /// stay as they are, and only the new ones are built.</summary>
+        private void SlideWeeks(int built)
+        {
+            _pan!.Built = built;
+            var start = AddDaysClamped(_pan.GridStart, (built - PanRows) * 7);
+            int rows = _pan.Rows + PanRows * 2, had = _gridRows;
+            int by = (int)Math.Round((start - _gridStart).TotalDays / 7);
+            if (_store == null || Math.Abs(by) >= rows) { Rebuild(); return; }
+
+            for (int i = CalGrid.Children.Count - 1; i >= 0; i--)
+            {
+                int row = Grid.GetRow(CalGrid.Children[i]) - by;
+                if (row < 0 || row >= rows) CalGrid.Children.RemoveAt(i);
+                else Grid.SetRow(CalGrid.Children[i], row);
+            }
+            while (CalGrid.RowDefinitions.Count < rows)
+                CalGrid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+            _gridStart = start;
+            _gridRows = rows;
+            var end = start.AddDays(rows * 7);
+            foreach (var gone in _cells.Keys.Where(d => d < start || d >= end).ToList())
+            {
+                _cells.Remove(gone);
+                _rings.Remove(gone);
+            }
+            // The weeks before the ones kept, then the weeks after them.
+            BuildWeeks(0, Math.Max(0, -by));
+            int after = Math.Min(rows, had - by);
+            BuildWeeks(after, rows - after);
+        }
+
+        /// <summary>Every built day as it looks in the month now named: its lines, its fill and its number.</summary>
+        private void RepaintMonth()
+        {
+            foreach (var date in _cells.Keys.ToList())
+            {
+                var day = _cells[date];
+                bool inMonth = date.Month == _anchor.Month;
+                day.Cell.BorderThickness = DayLines(date);
+                _cells[date] = (day.Cell, day.DayNum, inMonth, day.IsToday, RestBrushOf(date, inMonth));
+                RepaintDay(date);
+            }
         }
 
         private double ClampWeeks(double weeks)
@@ -87,12 +135,8 @@ namespace Killendar.Views
             }
             else _anchor = MonthInView(_pan, weeks);
 
-            bool newMonth = was.Year != _anchor.Year || was.Month != _anchor.Month;
-            if (newMonth || Math.Abs(weeks - _pan.Built) > PanRows)
-            {
-                _pan.Built = near;
-                Rebuild();
-            }
+            if (near != _pan.Built) SlideWeeks(near);
+            if (was.Year != _anchor.Year || was.Month != _anchor.Month) RepaintMonth();
             PlacePannedGrid(weeks);
             if (_anchor != was || _rollingStart != start) Panned?.Invoke(_anchor);
         }

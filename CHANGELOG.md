@@ -4,7 +4,7 @@ All notable changes to Killendar are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.6.0] - 2026-12-11
+## [1.6.0] - 2026-12-12
 
 Killendar 1.6.0 adds the Trash Polka theme, eight languages with right-to-left layouts, App Settings and a hand tool for dragging the calendar, and turns every right-click menu into a tile card.
 
@@ -49,7 +49,7 @@ Killendar 1.6.0 adds the Trash Polka theme, eight languages with right-to-left l
 - The encrypted calendar engine is updated to SQLCipher 4.20.0 (SQLite 3.54.1). Existing calendars and passwords open unchanged.
 - Right-click menus are now tile cards: appointments, empty days and hour slots, month chips, categories, the lock, panel detail, sidebar side, templates, Month mode, and the Killendars window's calendar and folder menus. Each action is a glyph tile with its shortcut on it, Delete sits in the card header, and an action that does not apply stays in place, dimmed.
 - Month, Week, Day, Agenda and Year are tabs in the title bar, as KillerScan's are, instead of toolbar buttons. The toolbar runs along the top of the calendar card under them, so the open view's tab runs down through it into the view, and Agenda's first day starts right under it. The arrows and Today are at the toolbar's right end. The tabs that aren't open have no fill of their own, and pointing at one draws a faded gray line where the accent line goes. When the title bar has no room for them, they move to their own row on top of the card, starting at its left edge and sharing its width, as KillerScan's do. Every tab's name sits on the same line, the Month mode arrow is inside the Month tab, and the card's top corner is square only where the open tab stands on it. 98SE keeps the toolbar and tabs in their row under the caption.
-- Killendar draws on the graphics card again, and falls back to software drawing only when a remote-control tool such as ScreenConnect or TeamViewer is running. Scrolling the What's new notes and other long views no longer stutters.
+- Killendar draws on the graphics card again, and falls back to software drawing only when a remote-control tool such as ScreenConnect or TeamViewer is running. Scrolling the What's new notes and other long views no longer stutters, and moving the mouse over Month, Week and Day takes far less work.
 - F9 opens and closes the appointment panel, as the sidebar key does in KillerPDF and the other apps, instead of B.
 - Theme backgrounds are prepared in the background after start, so switching themes is quicker.
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.

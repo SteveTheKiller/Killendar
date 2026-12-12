@@ -93,6 +93,9 @@ namespace Killendar.Tests
             });
             var store = new EventStore();
             store.Open(Path.Combine(calendars, "Home.kcal"));
+            for (int i = 0; i < 60; i++)
+                store.Add(new Models.CalendarEvent { Title = "Daily " + i, Start = new DateTime(2026, 11, 20, 9, 0, 0).AddDays(i), End = new DateTime(2026, 11, 20, 10, 0, 0).AddDays(i) });
+            store.Add(new Models.CalendarEvent { Title = "Trip", Start = new DateTime(2026, 12, 23), End = new DateTime(2027, 1, 13), AllDay = true });
             store.Close();
 
             var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
@@ -129,6 +132,20 @@ namespace Killendar.Tests
                 Settle();
                 AssertTop(view, clip, first, -row / 2);
                 Assert.Equal(DateTime.Parse("2026-12-16"), calendar.Anchor);
+
+                // On into another month and back: the days already built stay, and look as they would built afresh.
+                var kept = Cell(view, new DateTime(2026, 12, 30));
+                foreach (double weeks in new[] { 1.25, 2.25, 3.25, 2.4, 0.5, -0.75, 1.25 })
+                {
+                    view.PanTo(-row * weeks);
+                    Settle();
+                    AssertTop(view, clip, first.AddDays(7 * Math.Floor(weeks)), -row * (weeks - Math.Floor(weeks)));
+                    if (weeks >= 0.5) Assert.Same(kept, Cell(view, new DateTime(2026, 12, 30)));
+                }
+                var slid = Looks(view);
+                typeof(MonthView).GetMethod("Rebuild", Hidden)!.Invoke(view, null);
+                Settle();
+                Assert.Equal(Looks(view), slid);
 
                 // Three weeks up, past a month and, farther on, past the weeks first built: a day stays under the hand.
                 foreach (double weeks in new[] { 3.25, 9.5, 30.0, 3.25 })
@@ -225,6 +242,30 @@ namespace Killendar.Tests
             double foot = clip.ActualHeight;
             var last = day.AddDays(7 * (int)Math.Ceiling((foot - y) / cell.ActualHeight) - 1);
             Assert.True(cells.Contains(last), $"nothing is built at the foot of the view ({last:d})");
+        }
+
+        private static Border Cell(MonthView view, DateTime day)
+        {
+            var cells = (System.Collections.IDictionary)Field(view, "_cells")!;
+            Assert.True(cells.Contains(day), $"{day:d} is not built");
+            return (Border)cells[day]!.GetType().GetField("Item1").GetValue(cells[day]);
+        }
+
+        /// <summary>Every day and bar in the grid: where it is, its lines, its fill and its number's color.</summary>
+        private static List<string> Looks(MonthView view)
+        {
+            var looks = new List<string>();
+            var cells = (System.Collections.IDictionary)Field(view, "_cells")!;
+            foreach (Border built in ((Grid)view.FindName("CalGrid")).Children)
+            {
+                string look = $"{Grid.GetRow(built)},{Grid.GetColumn(built)},{Grid.GetColumnSpan(built)} {built.BorderThickness} {built.Background}";
+                if (built.Tag is DateTime day && cells.Contains(day))
+                    look += $" {day:d} " + ((TextBlock)cells[day]!.GetType().GetField("Item2").GetValue(cells[day])).Foreground;
+                else look += " " + System.Windows.Automation.AutomationProperties.GetName(built) + (built.Child == null ? "" : " titled");
+                looks.Add(look);
+            }
+            looks.Sort(StringComparer.Ordinal);
+            return looks;
         }
 
         private static DateTime GridStart(MonthView view) => (DateTime)Field(view, "_gridStart")!;
