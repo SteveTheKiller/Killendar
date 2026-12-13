@@ -8,7 +8,7 @@
    there is no white-accent special case to undo. */
 html[data-theme="dark"]     { --bg:#333333; --surface:#2b2b2b; --panel:#3a3a3a; --sidebar:#1c1c1c; --canvas:#3a3a3a; --border:#2e2e2e; --pane-border:#2e2e2e; --dragline:#363636; --tab-edge:var(--sel,var(--btn)); --accent:#FF7C77; --accent-text:#1e1f22; --text:#e0e0e0; --text2:#bcbcbc; --muted:#a3a3a3; --footer-text:#a3a3a3; --danger:#ef4444; --grain:0.26; --btn:var(--accent); --btn-text:#1e1f22; --logo-pdf:var(--accent); --chrome:#141414; --modal:#1e1e1e; --fade:rgba(0,0,0,0.55); }
 html[data-theme="light"]    { --bg:#f0f0f0; --surface:#e8e8e8; --panel:#c8c8c8; --sidebar:#dcdcdc; --canvas:#f0f0f0; --border:#b0b0b0; --pane-border:#b0b0b0; --dragline:#a0a0a0; --tab-edge:var(--sel,var(--btn)); --accent:#931A1A; --accent-text:#ffffff; --text:#1a1a1a; --text2:#545454; --muted:#545454; --footer-text:#545454; --danger:#dc2626; --grain:0.28; --btn:var(--accent); --btn-text:#ffffff; --logo-pdf:var(--accent); --chrome:#c4c4c4; --modal:#ffffff; --fade:rgba(0,0,0,0.22); }
-html[data-theme="black"]    { --bg:#0d0d0d; --surface:#0a0a0a; --panel:#161616; --sidebar:#000000; --canvas:#0d0d0d; --border:#2a2a2a; --pane-border:#333333; --dragline:#373737; --tab-edge:var(--sel,var(--btn)); --accent:#FF3131; --accent-text:#000000; --text:#ffffff; --text2:#cccccc; --muted:#cccccc; --footer-text:#aaaaaa; --danger:#ff4444; --grain:0.08; --btn:var(--accent); --btn-text:#000000; --logo-pdf:var(--accent); --chrome:#000000; --modal:#000000; --fade:rgba(0,0,0,0.75); }
+html[data-theme="black"]    { --bg:#161616; --surface:#0a0a0a; --panel:#161616; --sidebar:#000000; --canvas:#161616; --border:#2a2a2a; --pane-border:#333333; --dragline:#373737; --tab-edge:var(--sel,var(--btn)); --accent:#FF3131; --accent-text:#000000; --text:#ffffff; --text2:#cccccc; --muted:#cccccc; --footer-text:#aaaaaa; --danger:#ff4444; --grain:0.08; --btn:var(--accent); --btn-text:#000000; --logo-pdf:var(--accent); --chrome:#000000; --modal:#000000; --fade:rgba(0,0,0,0.75); }
 html[data-theme="blood"]    { --bg:#2c1012; --surface:#2c1012; --panel:#321416; --sidebar:#240c0d; --canvas:#2c1012; --border:#401d1d; --pane-border:#401d1d; --dragline:#4a2325; --tab-edge:var(--sel,var(--btn)); --accent:#e94f60; --accent-text:#1e1f22; --text:#fffde8; --text2:#f8c99e; --muted:#e2b58a; --footer-text:#b57272; --danger:#ff6666; --grain:0.32; --btn:var(--accent); --btn-text:#1e1f22; --logo-pdf:var(--accent); --chrome:#1a0809; --modal:#1e0a0b; --fade:rgba(0,0,0,0.6); }
 html[data-theme="greed"]    { --bg:#002e1c; --surface:#002e1c; --panel:#003824; --sidebar:#002115; --canvas:#002e1c; --border:#0f4a30; --pane-border:#0f4a30; --dragline:#155a3a; --tab-edge:var(--sel,var(--btn)); --accent:#3fbf6f; --accent-text:#002819; --text:#fffde8; --text2:#e0d49a; --muted:#c0aa68; --footer-text:#47a96e; --danger:#ff6666; --grain:0.26; --btn:var(--accent); --btn-text:#002819; --logo-pdf:var(--accent); --chrome:#001710; --modal:#001e13; --fade:rgba(0,0,0,0.6); }
 html[data-theme="cyanotic"] { --bg:#00263a; --surface:#00263a; --panel:#002e48; --sidebar:#001a28; --canvas:#00263a; --border:#183450; --pane-border:#183450; --dragline:#1e4162; --tab-edge:var(--sel,var(--btn)); --accent:#3aa0d8; --accent-text:#001e2e; --text:#fffde8; --text2:#e0d49a; --muted:#c0aa68; --footer-text:#6097c3; --danger:#ff6666; --grain:0.26; --btn:var(--accent); --btn-text:#001e2e; --logo-pdf:var(--accent); --chrome:#00121c; --modal:#001624; --fade:rgba(0,0,0,0.6); }
@@ -24,7 +24,7 @@ html[data-theme="delirium"] .tb-dl:hover,
 html[data-theme="delirium"] body .download-btn:hover { background:#ffa112; color:#1e1f22; filter:none; }
 html[data-theme="malaise"] .tb-dl:hover,
 html[data-theme="malaise"] body .download-btn:hover { background:#ffd3dd; color:#292c31; filter:none; }
-html[data-theme="black"] { --panel:#000000; --modal:#050505; }
+html[data-theme="black"] { --panel:#000000; --modal:#202020; }
 :root { --accent-dim: color-mix(in srgb, var(--accent) 16%, transparent); --chrome-bg:var(--sidebar); }
 
 html { --scroll-thumb: var(--accent); --scroll-thumb-hover: color-mix(in srgb, var(--accent) 82%, var(--text)); background: var(--bg); height: 100%; }
@@ -423,7 +423,7 @@ html:not([data-theme="light"]) .codeblock { background-color: color-mix(in srgb,
 .spec-table tr:nth-child(even) td { background: color-mix(in srgb, var(--panel) 50%, transparent); }
 /* Dark themes: the panel tint merges into the page, so use a distinctly darker stripe (like the app's bars) */
 html[data-theme="dark"]  .spec-table tr:nth-child(even) td { background: #262626; }
-html[data-theme="black"] .spec-table tr:nth-child(even) td { background: #050505; }
+html[data-theme="black"] .spec-table tr:nth-child(even) td { background: #202020; }
 
 @media (max-width: 900px) {
   .tb-nav a { padding: 6px 8px; font-size: 13px; }
