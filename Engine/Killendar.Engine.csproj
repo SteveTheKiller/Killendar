@@ -67,6 +67,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="Killendar" />
+    <InternalsVisibleTo Include="Killendar.Cli" />
     <InternalsVisibleTo Include="Killendar.Tests" />
     <InternalsVisibleTo Include="Killendar.Engine.Tests" />
   </ItemGroup>
