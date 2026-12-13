@@ -70,6 +70,27 @@ Then run `build-e_sqlcipher.sh` (in this folder). It compiles the amalgamation p
 34 LibTomCrypt files SQLCipher's libtomcrypt provider needs, with the same define set
 SQLitePCL.raw used, and strips the result.
 
+## libe_sqlcipher.so (Linux x64)
+
+The same SQLCipher and LibTomCrypt sources, crypto provider and key settings, built for the
+engine on Linux. A `.kcal` written on either system opens on the other.
+
+| | |
+|---|---|
+| SQLCipher | 4.20.0 community (SQLite 3.54.1) |
+| LibTomCrypt | 1.18.2 |
+| Toolchain | gcc 15.2.0 (Ubuntu 15.2.0-16ubuntu1) |
+| Needs | glibc 2.34 or later |
+| libe_sqlcipher.so sha256 | `d00b0391c8fba7d15fe282b8e8ce412437e06057eac9f99fb808072f7fa6fbcb` |
+
+Extract the SQLCipher and LibTomCrypt tarballs, generate the amalgamation as above, then run
+`build-libe_sqlcipher.sh` from that folder. `glibc-compat.h` is included into every file so the
+library still loads on distributions older than the build host.
+
+Nothing extracts this library at run time: the engine project copies it beside the program,
+where .NET finds it by name. Rebuild it whenever the DLL moves to a new SQLCipher version, so
+both systems keep the same one.
+
 ## Verification checklist (repeat on every rebuild)
 
 - PE32+ x64 DLL; imports limited to KERNEL32, ADVAPI32 and ucrt api-sets
