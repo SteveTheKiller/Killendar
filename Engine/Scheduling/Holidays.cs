@@ -40,7 +40,7 @@ namespace Killendar.Services
             Close();
             Name = Settings.Get(Setting) ?? "";
             if (Name.Length == 0) { Status = State.None; Changed?.Invoke(); return; }
-            if (string.Equals(Path.GetFileName(Name), Path.GetFileName(activeName), StringComparison.OrdinalIgnoreCase))
+            if (FileNames.Same(Path.GetFileName(Name), Path.GetFileName(activeName)))
             {
                 _active = open;
                 Status = State.Ready;

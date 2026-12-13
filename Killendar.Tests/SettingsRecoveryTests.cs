@@ -26,7 +26,7 @@ namespace Killendar.Tests
         {
             using var profile = new Profile();
             Settings.Set("ActiveKillendar", "Original.kcal");
-            using (new FileStream(profile.Path, FileMode.Open, FileAccess.Read, FileShare.Read))
+            using (TestPlatform.BlockReplacing(profile.Path))
             {
                 Settings.Set("ActiveKillendar", "Unpublished.kcal");
                 Assert.Equal("Original.kcal", Settings.Get("ActiveKillendar"));

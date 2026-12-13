@@ -63,7 +63,7 @@ namespace Killendar.Tests
             });
         }
 
-        [Fact]
+        [WindowsLockFact]
         public void DeniedPublicationReportsFailureAndPreservesExistingBytes()
         {
             WithTarget(target =>

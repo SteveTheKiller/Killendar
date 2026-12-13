@@ -228,7 +228,7 @@ namespace Killendar.Tests
         [Fact]
         public void DeletingOneUtcOccurrenceKeepsOtherStartOnSameDisplayDateAcrossReopenAndExport()
         {
-            Assert.Equal("Pacific Standard Time", TimeZoneInfo.Local.Id);
+            TestPlatform.RequirePacificTime();
             const string text = "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nUID:exact-occurrence-series\r\nDTSTART:20261101T073000Z\r\nDURATION:PT1H\r\nRRULE:FREQ=DAILY;COUNT=2\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
             string root = Path.Combine(TestScratch.Root + @"\exact-recurrence", Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(root);

@@ -67,7 +67,7 @@ namespace Killendar.Services
         internal static string FollowRenames(string name)
         {
             foreach (var (from, to) in _renames.ToArray())
-                if (string.Equals(name, from, StringComparison.OrdinalIgnoreCase)) name = to;
+                if (FileNames.Same(name, from)) name = to;
             return name;
         }
 
@@ -79,7 +79,7 @@ namespace Killendar.Services
             // The active setting is retargeted before anything else follows the rename. If it
             // cannot be saved (a sync client or antivirus holding settings.json), the rename is
             // undone: the next launch reads the old name from disk and must find the file there.
-            if (string.Equals(oldName, ActiveFile, StringComparison.OrdinalIgnoreCase) && !RetargetActive(newName))
+            if (FileNames.Same(oldName, ActiveFile) &&!RetargetActive(newName))
             {
                 File.Move(newPath, oldPath);
                 throw new SettingsWriteException(UiText.Loc("Str_Settings_RenameUndone"));
@@ -107,7 +107,7 @@ namespace Killendar.Services
         public static void DeleteKillendarAndRetarget(string name)
         {
             DeleteKillendar(name);
-            if (!string.Equals(name, ActiveFile, StringComparison.OrdinalIgnoreCase)) return;
+            if (!FileNames.Same(name, ActiveFile)) return;
             var left = ListKillendars();
             if (!RetargetActive(left.Count > 0 ? left[0] : DefaultFileName))
                 throw new SettingsWriteException(UiText.Loc("Str_Settings_DeleteNotSaved"));
@@ -150,6 +150,6 @@ namespace Killendar.Services
         private static bool SameDirectory(string left, string right) =>
             string.Equals(Path.GetFullPath(left).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar),
                           Path.GetFullPath(right).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar),
-                          StringComparison.OrdinalIgnoreCase);
+                          FileNames.Comparison);
     }
 }

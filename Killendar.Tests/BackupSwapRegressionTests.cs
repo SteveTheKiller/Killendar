@@ -22,7 +22,7 @@ namespace Killendar.Tests
             End = new DateTime(2026, 10, 22, 10, 0, 0),
         };
 
-        [Fact]
+        [WindowsLockFact]
         public void PasswordChangeReportsLockedOrphanFromInterruptedRekey()
         {
             using var fixture = new AppointmentFixture();
@@ -37,7 +37,7 @@ namespace Killendar.Tests
             Assert.Contains(orphan, fixture.Store.BackupsNotRekeyed);
         }
 
-        [Fact]
+        [WindowsLockFact]
         public void PasswordChangeReportsOldBackupWhenCleanupFails()
         {
             using var fixture = new AppointmentFixture();

@@ -25,10 +25,11 @@ namespace Killendar
                 Environment.SpecialFolder.ApplicationData);
 
         /// <summary>A blank or relative root is ignored rather than resolved against whatever the
-        /// current directory happens to be.</summary>
+        /// current directory happens to be. The folder is not verified: a new Linux account may not
+        /// have it yet, and .NET would then answer with an empty path.</summary>
         internal static string Resolve(string? root, string name, Environment.SpecialFolder folder) =>
             !string.IsNullOrWhiteSpace(root) && Path.IsPathRooted(root)
                 ? Path.Combine(Path.GetFullPath(root), name)
-                : Environment.GetFolderPath(folder);
+                : Environment.GetFolderPath(folder, Environment.SpecialFolderOption.DoNotVerify);
     }
 }

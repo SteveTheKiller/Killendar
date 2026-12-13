@@ -183,7 +183,7 @@ namespace Killendar.Tests
         [Fact]
         public void TwoUtcStartsCanShareOneDisplayDateRequiringExactIdentityFollowup()
         {
-            Assert.Equal("Pacific Standard Time", TimeZoneInfo.Local.Id);
+            TestPlatform.RequirePacificTime();
             var master = Assert.Single(IcsService.ParseText(Wrap("DTSTART:20261101T073000Z\r\nDURATION:PT1H\r\nRRULE:FREQ=DAILY;COUNT=2\r\n")).Events);
             var occurrences = Recurrence.Expand(master, new DateTime(2026, 11, 1), new DateTime(2026, 11, 2)).ToArray();
             Assert.Equal(2, occurrences.Length);

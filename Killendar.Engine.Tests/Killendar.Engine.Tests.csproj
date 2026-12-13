@@ -30,7 +30,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Shared Include="TestScratch" />
+    <Shared Include="TestScratch;TestPlatform" />
     <!-- Store, categories, passwords, backups, settings -->
     <Shared Include="BackupExportErrorRegressionTests;BackupRegressionTests;BackupSwapRegressionTests" />
     <Shared Include="CalendarOpenFailureTests;CategoryAssignmentTests;CategoryMutationTests" />

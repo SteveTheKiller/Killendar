@@ -12,7 +12,7 @@ namespace Killendar.Tests
     [Collection("Calendar settings")]
     public sealed class BackupExportErrorRegressionTests
     {
-        [Fact]
+        [WindowsLockFact]
         public void ExportThatFailsWritingReportsTheWriteFailure()
         {
             using var fixture = new AppointmentFixture();

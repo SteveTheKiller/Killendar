@@ -13,7 +13,7 @@ namespace Killendar.Tests
         [Fact]
         public void NativeMondayEveningWeeklySeriesRetainsItsCalendarDayAcrossExport()
         {
-            Assert.Equal("Pacific Standard Time", TimeZoneInfo.Local.Id);
+            TestPlatform.RequirePacificTime();
             var original = new CalendarEvent
             {
                 Start = new DateTime(2026, 10, 19, 20, 0, 0, DateTimeKind.Local),

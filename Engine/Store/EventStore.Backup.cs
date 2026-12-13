@@ -61,7 +61,7 @@ namespace Killendar.Services
             foreach (var path in Directory.GetFiles(dir, "*" + Extension))
             {
                 string stem = Path.GetFileNameWithoutExtension(path);
-                if (!stem.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) continue;
+                if (!stem.StartsWith(prefix, FileNames.Comparison)) continue;
                 if (DateTime.TryParseExact(stem.Substring(prefix.Length), BackupStamp,
                         CultureInfo.InvariantCulture, DateTimeStyles.None, out var taken))
                     found.Add(new BackupInfo(path, taken));
@@ -325,7 +325,7 @@ namespace Killendar.Services
             SweepRekeyLeftovers(file);
             var all = ListBackupsFor(file);
             var days = all.GroupBy(b => b.Taken.Date).Take(DailyKept).ToList();
-            var keep = new HashSet<string>(days.Select(d => d.First().Path), StringComparer.OrdinalIgnoreCase);
+            var keep = new HashSet<string>(days.Select(d => d.First().Path), FileNames.Comparer);
             if (days.Count > 0) keep.UnionWith(days[0].Select(b => b.Path));   // today's stay until tomorrow
             var dailyDates = new HashSet<DateTime>(days.Select(d => d.Key));
             foreach (var week in all.Where(b => !dailyDates.Contains(b.Taken.Date))
@@ -366,7 +366,7 @@ namespace Killendar.Services
                     if (!leftover.EndsWith(suffix, StringComparison.OrdinalIgnoreCase)) continue;
                     string backup = leftover.Substring(0, leftover.Length - suffix.Length);
                     string stem = Path.GetFileNameWithoutExtension(backup);
-                    if (!stem.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ||
+                    if (!stem.StartsWith(prefix, FileNames.Comparison) ||
                         !DateTime.TryParseExact(stem.Substring(prefix.Length), BackupStamp,
                             CultureInfo.InvariantCulture, DateTimeStyles.None, out _)) continue;
                     if (File.Exists(backup)) TryDelete(leftover);

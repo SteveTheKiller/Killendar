@@ -15,7 +15,8 @@ namespace Killendar.Services
     /// and neither stops the others from showing. Locking the app closes them all.
     ///
     /// Remembered as "ShownCalendars": file name|#RRGGBB entries separated by '*'. Neither
-    /// character can be in a Windows file name, so no name can break the list.
+    /// character can be in a Windows file name, and FileNames writes them another way on Linux, so
+    /// no name can break the list.
     /// </summary>
     public static class ShownCalendars
     {
@@ -54,9 +55,9 @@ namespace Killendar.Services
             foreach (var entry in (setting ?? "").Split('*'))
             {
                 var parts = entry.Split('|');
-                string name = parts[0].Trim();
+                string name = FileNames.FromListEntry(parts[0].Trim());
                 if (name.Length == 0 || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 ||
-                    result.Any(r => string.Equals(r.Item1, name, StringComparison.OrdinalIgnoreCase))) continue;
+                    result.Any(r => FileNames.Same(r.Item1, name))) continue;
                 string color = parts.Length > 1 && IsColor(parts[1].Trim()) ? parts[1].Trim() : Palette[result.Count % Palette.Length];
                 result.Add((name, color));
             }
@@ -64,7 +65,7 @@ namespace Killendar.Services
         }
 
         internal static string Format(IEnumerable<(string Name, string Color)> entries) =>
-            string.Join("*", entries.Select(e => e.Name + "|" + e.Color));
+            string.Join("*", entries.Select(e => FileNames.ToListEntry(e.Name) + "|" + e.Color));
 
         private static bool IsColor(string s) =>
             s.Length == 7 && s[0] == '#' && int.TryParse(s.Substring(1), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out _);
@@ -239,6 +240,6 @@ namespace Killendar.Services
         }
 
         private static bool SameFile(string a, string b) =>
-            string.Equals(Path.GetFileName(a), Path.GetFileName(b), StringComparison.OrdinalIgnoreCase);
+            FileNames.Same(Path.GetFileName(a), Path.GetFileName(b));
     }
 }

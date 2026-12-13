@@ -36,7 +36,7 @@ namespace Killendar.Tests
             File.WriteAllBytes(Path.Combine(_root, "B.kcal"), []);
             EventStore.SetActive("A.kcal");
 
-            using (new FileStream(Settings.FilePath, FileMode.Open, FileAccess.Read, FileShare.None))
+            using (TestPlatform.BlockReplacing(Settings.FilePath))
                 Assert.Throws<SettingsWriteException>(() => EventStore.DeleteKillendarAndRetarget("A.kcal"));
             Assert.False(File.Exists(Path.Combine(_root, "A.kcal")));
 
@@ -53,7 +53,7 @@ namespace Killendar.Tests
             File.WriteAllBytes(a, []);
             EventStore.SetActive("A.kcal");
 
-            using (new FileStream(Settings.FilePath, FileMode.Open, FileAccess.Read, FileShare.None))
+            using (TestPlatform.BlockReplacing(Settings.FilePath))
                 Assert.Throws<SettingsWriteException>(() => EventStore.RenameKillendar("A.kcal", "B.kcal"));
 
             Assert.True(File.Exists(a));
@@ -69,7 +69,7 @@ namespace Killendar.Tests
             Directory.CreateDirectory(other);
             EventStore.SetActive("A.kcal");
 
-            using (new FileStream(Settings.FilePath, FileMode.Open, FileAccess.Read, FileShare.None))
+            using (TestPlatform.BlockReplacing(Settings.FilePath))
                 Assert.Throws<SettingsWriteException>(() => EventStore.SetDataDir(other));
 
             Assert.Equal(Path.GetFullPath(_root), EventStore.DataDir);
@@ -79,7 +79,7 @@ namespace Killendar.Tests
         [Fact]
         public void FailedSettingsWriteSaysSo()
         {
-            using (new FileStream(Settings.FilePath, FileMode.Open, FileAccess.Read, FileShare.None))
+            using (TestPlatform.BlockReplacing(Settings.FilePath))
                 Assert.False(Settings.TrySet("ActiveKillendar", "Elsewhere.kcal"));
             Assert.True(Settings.TrySet("ActiveKillendar", "Elsewhere.kcal"));
         }
