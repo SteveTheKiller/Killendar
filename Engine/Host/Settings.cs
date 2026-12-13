@@ -15,8 +15,10 @@ namespace Killendar
     /// </summary>
     internal static class Settings
     {
-        private static readonly string Dir = Path.Combine(AppPaths.LocalData, "Killendar");
-        internal static readonly string FilePath = Path.Combine(Dir, "settings.json");
+        // Not readonly: the tests point both at a scratch profile, and .NET 10 refuses to set a
+        // readonly static field once the class is initialized.
+        private static string Dir = Path.Combine(AppPaths.LocalData, "Killendar");
+        internal static string FilePath = Path.Combine(Dir, "settings.json");
 
         private static Dictionary<string, string>? _cache;
         private static readonly object Gate = new object();

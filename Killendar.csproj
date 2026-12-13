@@ -52,6 +52,14 @@
     <EmbeddedResource Remove="Killendar.Cli\**\*" />
     <None Remove="Killendar.Tests\**\*" />
     <None Remove="Killendar.Cli\**\*" />
+    <Compile Remove="Engine\**;Killendar.Engine.Tests\**" />
+    <EmbeddedResource Remove="Engine\**;Killendar.Engine.Tests\**" />
+    <None Remove="Engine\**;Killendar.Engine.Tests\**" />
+  </ItemGroup>
+
+  <!-- The calendar without its interface: the store, repeats, reminders and the file formats. -->
+  <ItemGroup>
+    <ProjectReference Include="Engine\Killendar.Engine.csproj" />
   </ItemGroup>
 
   <!-- artifacts\ is test and coverage OUTPUT, not source. Keep the whole tree out of this
@@ -133,14 +141,11 @@
     <EmbeddedResource Include="CHANGELOG.md" LogicalName="CHANGELOG.md" />
   </ItemGroup>
 
-  <!-- SQLCipher native (x64) embedded for the single-exe build; SqlCipherBootstrap extracts it
-       to a per-version cache under %LOCALAPPDATA%\Killendar and preloads it before the first
-       database open. Vendored in third_party\sqlcipher (built from source, see its README);
-       no Condition - a missing crypto native must fail the build, not silently ship without it. -->
+  <!-- The SQLCipher native (x64) is embedded in Killendar.Engine.dll, which Costura embeds here.
+       SqlCipherBootstrap extracts it to a per-version cache under %LOCALAPPDATA%\Killendar and
+       preloads it before the first database open. Vendored in third_party\sqlcipher (built from
+       source, see its README). -->
   <ItemGroup>
-    <EmbeddedResource Include="third_party\sqlcipher\e_sqlcipher.dll">
-      <LogicalName>Killendar.SqlCipherNative.e_sqlcipher.dll</LogicalName>
-    </EmbeddedResource>
     <Content Include="third_party\sqlcipher\LICENSE-*.txt" CopyToOutputDirectory="PreserveNewest"
              CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>

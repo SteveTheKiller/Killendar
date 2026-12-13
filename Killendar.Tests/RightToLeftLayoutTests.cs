@@ -133,7 +133,7 @@ namespace Killendar.Tests
         [Fact]
         public void AnEnglishClockKeepsItsOrderInARightToLeftInterface()
         {
-            var direction = DateFormatManager.InterfaceDirection;
+            var direction = DateFormatManager.InterfaceIsRightToLeft;
             var culture = CultureInfo.CurrentCulture;
             var style = DateFormatManager.CurrentTime;
             var save = DateFormatManager.SetSetting;
@@ -144,23 +144,23 @@ namespace Killendar.Tests
                 CultureInfo.CurrentCulture = new CultureInfo("en-US");
                 var at = new DateTime(2026, 12, 21, 8, 30, 0);
 
-                DateFormatManager.InterfaceDirection = () => FlowDirection.RightToLeft;
+                DateFormatManager.InterfaceIsRightToLeft = () => true;
                 Assert.Equal("‎8 AM", DateFormatManager.HourLabel(8));
                 Assert.Equal("‎8:30 AM", DateFormatManager.Time(at));
 
-                DateFormatManager.InterfaceDirection = () => FlowDirection.LeftToRight;
+                DateFormatManager.InterfaceIsRightToLeft = () => false;
                 Assert.Equal("8 AM", DateFormatManager.HourLabel(8));
                 Assert.Equal("8:30 AM", DateFormatManager.Time(at));
 
                 // A region that reads right to left itself needs no mark.
-                DateFormatManager.InterfaceDirection = () => FlowDirection.RightToLeft;
+                DateFormatManager.InterfaceIsRightToLeft = () => true;
                 CultureInfo.CurrentCulture = new CultureInfo("ar-SA");
                 // Ordinal: a culture-aware search ignores the mark and "finds" it everywhere.
                 Assert.Equal(-1, DateFormatManager.HourLabel(8).IndexOf('‎'));
             }
             finally
             {
-                DateFormatManager.InterfaceDirection = direction;
+                DateFormatManager.InterfaceIsRightToLeft = direction;
                 CultureInfo.CurrentCulture = culture;
                 DateFormatManager.ApplyTime(style);
                 DateFormatManager.SetSetting = save;

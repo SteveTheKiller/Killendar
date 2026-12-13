@@ -33,8 +33,8 @@ namespace Killendar.Services
             _time = Enum.TryParse<TimeStyle>(GetSetting("TimeStyle"), out var t) ? t : _time;
         }
 
-        /// <summary>Which way the interface reads: the language's direction, swapped in tests.</summary>
-        internal static Func<System.Windows.FlowDirection> InterfaceDirection { get; set; } = () => LayoutDirection.Current;
+        /// <summary>Whether the host's interface reads right to left.</summary>
+        internal static Func<bool> InterfaceIsRightToLeft { get; set; } = () => false;
 
         private static TimeStyle _time = TimeStyle.FollowWindows;
         public static TimeStyle CurrentTime => _time;
@@ -132,7 +132,7 @@ namespace Killendar.Services
         /// with a left-to-right mark. Without it the line's direction puts the number after the AM.
         /// </summary>
         private static string InOrder(string time, CultureInfo culture) =>
-            InterfaceDirection() == System.Windows.FlowDirection.RightToLeft && !culture.TextInfo.IsRightToLeft
+            InterfaceIsRightToLeft() && !culture.TextInfo.IsRightToLeft
                 ? "‎" + time
                 : time;
 

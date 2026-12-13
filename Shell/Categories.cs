@@ -54,7 +54,7 @@ namespace Killendar.Shell
                 if (_selectedCategories.Add(name)) _categoryOrder.Add(name);
 
             FieldCategories.Children.Clear();
-            var defined = CategoryManager.Order;
+            var defined = CategoryDefinitions.Order;
 
             // Anything assigned but no longer defined still gets a chip, so opening an imported
             // appointment and saving it does not silently strip categories this Killendar has

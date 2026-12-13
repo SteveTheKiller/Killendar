@@ -19,6 +19,9 @@ namespace Killendar.Services
     /// bundle's loader probes Assembly.Location, which is empty under Costura, and crashes at
     /// startup.
     ///
+    /// All of this is Windows only. Elsewhere libe_sqlcipher.so sits beside the app and the runtime
+    /// finds it by name, so there is nothing to extract.
+    ///
     /// The cache stays under LOCALAPPDATA even though Killendar data roams in APPDATA - an
     /// extracted x64 native is machine state, not user state, and roaming it would be wrong.
     /// </summary>
@@ -41,7 +44,7 @@ namespace Killendar.Services
 
         public static void EnsureLoaded()
         {
-            if (_ready) return;
+            if (_ready || !RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) return;
             lock (_gate)
             {
                 if (_ready) return;

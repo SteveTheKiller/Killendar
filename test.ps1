@@ -12,25 +12,36 @@ Push-Location $PSScriptRoot
 try {
     $ResultsDirectory = [IO.Path]::GetFullPath($ResultsDirectory)
     New-Item -ItemType Directory -Path $ResultsDirectory -Force | Out-Null
-    $resultFile = Join-Path $ResultsDirectory 'tests.trx'
-    if (Test-Path -LiteralPath $resultFile) {
-        throw 'ResultsDirectory already contains tests.trx. Choose a new results directory.'
+    # The app's tests, then the engine's on modern .NET. One results file each, because two
+    # projects run through the solution would overwrite the same one.
+    $suites = [ordered]@{
+        'tests.trx'        = 'Killendar.Tests\Killendar.Tests.csproj'
+        'engine-tests.trx' = 'Killendar.Engine.Tests\Killendar.Engine.Tests.csproj'
+    }
+    foreach ($name in $suites.Keys) {
+        if (Test-Path -LiteralPath (Join-Path $ResultsDirectory $name)) {
+            throw "ResultsDirectory already contains $name. Choose a new results directory."
+        }
     }
     if (-not $env:KILLENDAR_TEST_ROOT) {
         $env:KILLENDAR_TEST_ROOT = Join-Path $env:USERPROFILE 'scratch\killendar-tests\disposable\profile'
     }
 
-    Write-Host 'Running Release tests' -ForegroundColor Cyan
-    dotnet test 'Killendar.sln' -c Release --nologo --logger 'trx;LogFileName=tests.trx' --results-directory $ResultsDirectory
-    if ($LASTEXITCODE -ne 0) { throw "Release tests failed (exit $LASTEXITCODE)." }
-    if (-not (Test-Path -LiteralPath $resultFile)) { throw 'The test runner produced no TRX results.' }
-    [xml]$results = Get-Content -LiteralPath $resultFile -Raw
-    $counters = $results.TestRun.ResultSummary.Counters
-    if (-not $counters -or [int]$counters.executed -le 0 -or [int]$counters.failed -ne 0 -or
-        $results.TestRun.ResultSummary.outcome -ne 'Completed') {
-        throw 'The test run did not complete successfully with executed tests.'
+    foreach ($name in $suites.Keys) {
+        $project = $suites[$name]
+        $resultFile = Join-Path $ResultsDirectory $name
+        Write-Host "Running Release tests: $project" -ForegroundColor Cyan
+        dotnet test $project -c Release --nologo --logger "trx;LogFileName=$name" --results-directory $ResultsDirectory
+        if ($LASTEXITCODE -ne 0) { throw "Release tests failed in $project (exit $LASTEXITCODE)." }
+        if (-not (Test-Path -LiteralPath $resultFile)) { throw "$project produced no TRX results." }
+        [xml]$results = Get-Content -LiteralPath $resultFile -Raw
+        $counters = $results.TestRun.ResultSummary.Counters
+        if (-not $counters -or [int]$counters.executed -le 0 -or [int]$counters.failed -ne 0 -or
+            $results.TestRun.ResultSummary.outcome -ne 'Completed') {
+            throw "$project did not complete successfully with executed tests."
+        }
     }
-    Write-Host "Tests passed. Results: $resultFile" -ForegroundColor Green
+    Write-Host "Tests passed. Results: $ResultsDirectory" -ForegroundColor Green
     exit 0
 }
 catch {

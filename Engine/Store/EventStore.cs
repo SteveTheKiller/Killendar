@@ -200,7 +200,7 @@ namespace Killendar.Services
                 candidate.EnsureSchema();
                 candidate.RepairUnreadableIds();
                 candidate.LoadIntoMemory();
-                CategoryManager.Refresh(candidate);
+                CategoryDefinitions.Refresh(candidate);
                 _db = db;
                 _events = candidate._events;
                 _password = string.IsNullOrEmpty(password) ? null : password;
@@ -213,7 +213,7 @@ namespace Killendar.Services
                 _events = [];
                 LoadError = ex.Message;
                 NeedsPassword = ex is SqliteException sqlite && IsKeyFailure(sqlite);
-                CategoryManager.Refresh(this);
+                CategoryDefinitions.Refresh(this);
                 SqliteConnection.ClearAllPools();
                 throw;
             }

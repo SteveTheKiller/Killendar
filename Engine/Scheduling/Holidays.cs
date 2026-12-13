@@ -116,7 +116,7 @@ namespace Killendar.Services
                     var last = CalendarDateSpan.VisibleAllDayEnd(ev.Start, ev.End).Date;
                     for (var d = ev.Start.Date; d <= last && d.Year <= year; d = d.AddDays(1))
                         if (d.Year == year && !days.ContainsKey(d))
-                            days[d] = string.IsNullOrWhiteSpace(ev.Title) ? LocaleManager.Loc("Str_Hol_Holiday") : ev.Title;
+                            days[d] = string.IsNullOrWhiteSpace(ev.Title) ? UiText.Loc("Str_Hol_Holiday") : ev.Title;
                 }
             }
             _years[year] = days;

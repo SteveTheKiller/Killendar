@@ -19,7 +19,7 @@ namespace Killendar.Tests
             using var fixture = new AppointmentFixture();
             fixture.Store.Add(new CalendarEvent { Title = "Category", Start = new DateTime(2026, 1, 5, 9, 0, 0),
                 End = new DateTime(2026, 1, 5, 10, 0, 0), Categories = "Red, Blue" });
-            string color = CategoryManager.HexOf("Red");
+            string color = CategoryDefinitions.HexOf("Red");
             int changes = 0;
             fixture.Store.Changed += () => changes++;
             Execute(fixture.Store.FilePath, "CREATE TRIGGER reject_definition BEFORE " + (delete ? "DELETE" : "UPDATE") +
@@ -29,8 +29,8 @@ namespace Killendar.Tests
 
             Assert.NotNull(fixture.Store.LoadError);
             Assert.Equal(1, changes);
-            Assert.Equal(color, CategoryManager.HexOf("Red"));
-            Assert.Equal(CategoryManager.OrphanHex, CategoryManager.HexOf("Important"));
+            Assert.Equal(color, CategoryDefinitions.HexOf("Red"));
+            Assert.Equal(CategoryDefinitions.OrphanHex, CategoryDefinitions.HexOf("Important"));
             Assert.Equal("Red, Blue", Assert.Single(fixture.Store.Events).Categories);
             string path = fixture.Store.FilePath;
             // Opening refuses a file with a trigger (KD-SEC-03), so the planted fault goes before
@@ -38,7 +38,7 @@ namespace Killendar.Tests
             Execute(path, "DROP TRIGGER reject_definition");
             fixture.Store.Close();
             fixture.Store.Open(path);
-            Assert.Equal(color, CategoryManager.HexOf("Red"));
+            Assert.Equal(color, CategoryDefinitions.HexOf("Red"));
             Assert.Equal("Red, Blue", Assert.Single(fixture.Store.Events).Categories);
             changes = 0;
 
@@ -46,9 +46,9 @@ namespace Killendar.Tests
 
             Assert.Null(fixture.Store.LoadError);
             Assert.Equal(1, changes);
-            Assert.Equal(CategoryManager.OrphanHex, CategoryManager.HexOf("Red"));
+            Assert.Equal(CategoryDefinitions.OrphanHex, CategoryDefinitions.HexOf("Red"));
             Assert.Equal(delete ? "Blue" : "Important, Blue", Assert.Single(fixture.Store.Events).Categories);
-            if (!delete) Assert.Equal(color, CategoryManager.HexOf("Important"));
+            if (!delete) Assert.Equal(color, CategoryDefinitions.HexOf("Important"));
         }
 
         [Theory]
@@ -101,7 +101,7 @@ namespace Killendar.Tests
             Assert.False(saved);
             Assert.Contains("add fault", fixture.Store.LoadError);
             Assert.DoesNotContain(fixture.Store.ListCategories(), c => c.Name == "Travel");
-            Assert.Equal(CategoryManager.OrphanHex, CategoryManager.HexOf("Travel"));
+            Assert.Equal(CategoryDefinitions.OrphanHex, CategoryDefinitions.HexOf("Travel"));
         }
 
         [Fact]
@@ -111,14 +111,14 @@ namespace Killendar.Tests
             Assert.True(fixture.Store.AddCategory("Travel", "#123456"));
             Execute(fixture.Store.FilePath, "CREATE TRIGGER reject_color BEFORE UPDATE ON categories " +
                 "BEGIN SELECT RAISE(ABORT, 'color fault'); END");
-            CategoryManager.Preview("Travel", "#ABCDEF");
+            CategoryDefinitions.Preview("Travel", "#ABCDEF");
 
             bool saved = fixture.Store.SetCategoryColor("Travel", "#ABCDEF");
 
             Assert.False(saved);
             Assert.Contains("color fault", fixture.Store.LoadError);
             Assert.Equal("#123456", fixture.Store.ListCategories().Single(c => c.Name == "Travel").Color);
-            Assert.Equal("#123456", CategoryManager.HexOf("Travel"), ignoreCase: true);
+            Assert.Equal("#123456", CategoryDefinitions.HexOf("Travel"), ignoreCase: true);
         }
 
         private static void Execute(string path, string sql)

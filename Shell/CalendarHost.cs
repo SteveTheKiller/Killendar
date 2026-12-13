@@ -38,7 +38,7 @@ namespace Killendar.Shell
             _store.Changed += () => { if (_agendaDay != null && AgendaScroll.Visibility == Visibility.Visible) BuildDayAgendaRows(); };
             // A color picker previewing a category repaints the calendar without writing, so it
             // cannot come through _store.Changed.
-            Services.CategoryManager.Previewed += () =>
+            Services.CategoryDefinitions.Previewed += () =>
             {
                 _calendar.Refresh();
                 RefreshCategoryChips();

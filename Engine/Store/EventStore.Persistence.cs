@@ -248,7 +248,7 @@ namespace Killendar.Services
                 lock (_writeGate) write();
                 // Category definitions are not part of an undo step, and a rename rewrites rows
                 // the history still holds old copies of.
-                if (refreshCategories) { CategoryManager.Refresh(this); ForgetHistory(); }
+                if (refreshCategories) { CategoryDefinitions.Refresh(this); ForgetHistory(); }
                 LoadError = null;
             }
             catch (Exception ex)
@@ -257,7 +257,7 @@ namespace Killendar.Services
                 try
                 {
                     if (_db != null) LoadIntoMemory(); else _events = [];
-                    if (refreshCategories) CategoryManager.Refresh(this);
+                    if (refreshCategories) CategoryDefinitions.Refresh(this);
                 }
                 catch (Exception reloadError)
                 {

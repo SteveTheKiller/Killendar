@@ -33,17 +33,21 @@ namespace Killendar.Tests
         public void SettingsSaveFailuresAreReadFromTheStringFiles()
         {
             var english = new List<string>();
-            foreach (string file in Directory.GetFiles(Path.Combine(Root(), "Services"), "*.cs"))
+            int thrown = 0;
+            foreach (string file in Directory.GetFiles(Path.Combine(Root(), "Services"), "*.cs")
+                .Concat(Directory.GetFiles(Path.Combine(Root(), "Engine", "Store"), "*.cs")))
             {
                 string text = File.ReadAllText(file);
                 foreach (Match call in Regex.Matches(text, @"new SettingsWriteException\("))
                 {
+                    thrown++;
                     string argument = Argument(text, call.Index + call.Length);
                     if (!Regex.IsMatch(argument, @"^\s*UiText\.Loc\(""Str_\w+""\)\s*$"))
                         english.Add(Path.GetFileName(file) + ": " + argument);
                 }
             }
             Assert.True(english.Count == 0, string.Join(Environment.NewLine, english));
+            Assert.NotEqual(0, thrown);   // the scan found the throws it is here to read
         }
 
         [Fact]

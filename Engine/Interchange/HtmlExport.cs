@@ -10,43 +10,6 @@ using Killendar.Models;
 
 namespace Killendar.Services
 {
-    /// <summary>How the web page lays the range out.</summary>
-    public enum HtmlLayout { Month, Week, Day, Agenda }
-
-    /// <summary>
-    /// The web page's layout and which private details it carries. Locations are on by default,
-    /// descriptions and attendees off: a printed page leaves the desk, and notes and other
-    /// people's addresses should only go with it when someone chose that. Remembered as one
-    /// setting ("HtmlExport").
-    /// </summary>
-    public sealed class HtmlOptions
-    {
-        public const string Setting = "HtmlExport";
-        public HtmlLayout Layout { get; set; } = HtmlLayout.Month;
-        public bool Locations { get; set; } = true;
-        public bool Descriptions { get; set; }
-        public bool Attendees { get; set; }
-
-        public string ToSetting() =>
-            Layout + ";" + (Locations ? "L" : "") + (Descriptions ? "D" : "") + (Attendees ? "A" : "");
-
-        public static HtmlOptions Parse(string? setting)
-        {
-            var options = new HtmlOptions();
-            if (string.IsNullOrEmpty(setting)) return options;
-            var parts = setting!.Split(';');
-            if (Enum.TryParse<HtmlLayout>(parts[0], out var layout) && Enum.IsDefined(typeof(HtmlLayout), layout))
-                options.Layout = layout;
-            if (parts.Length > 1)
-            {
-                options.Locations = parts[1].Contains('L');
-                options.Descriptions = parts[1].Contains('D');
-                options.Attendees = parts[1].Contains('A');
-            }
-            return options;
-        }
-    }
-
     /// <summary>
     /// Writes the calendar as a styled, self-contained web page: one month grid per month in the
     /// range. This is the export that covers "I want to print my calendar" - the page carries a
@@ -65,6 +28,9 @@ namespace Killendar.Services
     /// </summary>
     public static class HtmlExport
     {
+        /// <summary>The key of the theme the host is wearing, "dark" when it has none.</summary>
+        internal static Func<string> ThemeKey { get; set; } = () => "dark";
+
         public static void ExportToFile(List<CalendarEvent> events, DateTime from, DateTime toExclusive, string path,
                                         HtmlOptions? options = null)
         {
@@ -94,7 +60,7 @@ namespace Killendar.Services
 
             // Opens in the theme the app is wearing right now, so the page looks like the app
             // that made it; the switcher can take it anywhere from there.
-            string current = ThemeManager.Current.ToString().ToLowerInvariant();
+            string current = ThemeKey();
             if (!Array.Exists(Themes, theme => theme.Key == current)) current = "dark";
 
             sb.Append("<!DOCTYPE html>\n<html lang=\"")
@@ -155,10 +121,10 @@ namespace Killendar.Services
                               .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
             if (names.Count == 0) return;
             sb.Append("<div class=\"legend\"><span class=\"swlabel\">")
-              .Append(Html(LocaleManager.Loc("Str_Html_Legend"))).Append("</span>");
+              .Append(Html(UiText.Loc("Str_Html_Legend"))).Append("</span>");
             foreach (var name in names)
             {
-                string hex = CategoryManager.HexOf(name);
+                string hex = CategoryDefinitions.HexOf(name);
                 if (!IsHex(hex)) hex = "#888888";
                 sb.Append("<span class=\"cat\"><i style=\"background:").Append(hex).Append("\"></i>")
                   .Append(Html(name)).Append("</span>");
@@ -177,7 +143,7 @@ namespace Killendar.Services
         {
             string? name = EventStore.SplitCategories(ev.Categories).FirstOrDefault();
             if (name == null) return "";
-            string hex = CategoryManager.HexOf(name);
+            string hex = CategoryDefinitions.HexOf(name);
             if (!IsHex(hex)) return "";
             static double Channel(int c) { double v = c / 255.0; return v <= 0.03928 ? v / 12.92 : Math.Pow((v + 0.055) / 1.055, 2.4); }
             int rgb = Convert.ToInt32(hex!.Substring(1), 16);
@@ -209,7 +175,7 @@ namespace Killendar.Services
             while (week < toExclusive)
             {
                 sb.Append("<section class=\"week\">\n<h2>")
-                  .Append(Html(string.Format(LocaleManager.Loc("Str_Html_WeekOf"), DateFormatManager.Format(week))))
+                  .Append(Html(string.Format(UiText.Loc("Str_Html_WeekOf"), DateFormatManager.Format(week))))
                   .Append("</h2>\n<table>\n<thead><tr>");
                 for (int i = 0; i < 7; i++)
                 {
@@ -243,7 +209,7 @@ namespace Killendar.Services
                 if (onDay.Count == 0 && options.Layout == HtmlLayout.Agenda) { if (d.Date == DateTime.MaxValue.Date) break; continue; }
                 sb.Append("<section class=\"day\">\n<h2>").Append(Html(d.ToString("D", culture))).Append("</h2>\n");
                 if (onDay.Count == 0)
-                    sb.Append("<div class=\"det\">").Append(Html(LocaleManager.Loc("Str_Side_NoAppointments"))).Append("</div>");
+                    sb.Append("<div class=\"det\">").Append(Html(UiText.Loc("Str_Side_NoAppointments"))).Append("</div>");
                 foreach (var ev in onDay) AppendEntry(sb, ev, d, culture, options);
                 sb.Append("</section>\n");
                 if (d.Date == DateTime.MaxValue.Date) break;
@@ -350,7 +316,7 @@ namespace Killendar.Services
         }
 
         private static string TitleOf(CalendarEvent ev)
-            => string.IsNullOrWhiteSpace(ev.Title) ? LocaleManager.Loc("Str_Cal_NoTitle") : ev.Title;
+            => string.IsNullOrWhiteSpace(ev.Title) ? UiText.Loc("Str_Cal_NoTitle") : ev.Title;
 
         private static string Html(string s) => WebUtility.HtmlEncode(s ?? "");
 

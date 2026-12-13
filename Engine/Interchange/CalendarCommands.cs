@@ -38,7 +38,7 @@ namespace Killendar.Services
                         !input.TryGetProperty("days", out var daysValue) || daysValue.ValueKind != JsonValueKind.Number || !daysValue.TryGetInt32(out int days) || days < 1 || days > 31 ||
                         !input.TryGetProperty("limit", out var limitValue) || limitValue.ValueKind != JsonValueKind.Number || !limitValue.TryGetInt32(out int limit) || limit < 1 || limit > 100)
                         return Error("Provide a valid agenda date, up to 31 days, and a limit up to 100 events.");
-                    return JsonSerializer.Serialize(Cli.Program.Agenda(store, from, days, limit));
+                    return JsonSerializer.Serialize(AgendaQuery.Read(store, from, days, limit));
                 }
                 if (!store.IsOpen || input.ValueKind != JsonValueKind.Object ||
                     input.EnumerateObject().Any(p => p.Name != "title" && p.Name != "start" &&

@@ -67,7 +67,7 @@ cd Killendar
 dotnet build Killendar.csproj -c Release
 ```
 
-Requires the .NET Framework 4.8 developer pack and Visual Studio 2022 (or the Build Tools).
+Requires the .NET 10 SDK and the .NET Framework 4.8 developer pack.
 
 Before releasing, run `./test.ps1` and resolve any failures. It builds and runs the Release test suite and saves TRX results outside the checkout. Run `./release.ps1` afterward; it performs release preflight, packaging and publication without repeating the tests. Rerun `test.ps1` if the tested code changes.
 

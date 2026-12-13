@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The calendar itself, with no WPF and no interface: the .kcal store, categories, repeats,
+       reminders, holidays, and the .ics, .csv, .eml and web page formats. The desktop app
+       references this project and Costura embeds the built DLL in its single exe. net48 serves
+       the Windows app; net10.0 serves other hosts. Namespaces match the app's, so a file can
+       move between the two without touching its callers. Words, the theme's name and the reading
+       direction come from the host through the hooks in Host. -->
+  <PropertyGroup>
+    <TargetFrameworks>net48;net10.0</TargetFrameworks>
+    <LangVersion>14.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Killendar</RootNamespace>
+    <AssemblyName>Killendar.Engine</AssemblyName>
+    <!-- Killendar.csproj stays the single version source. SqlCipherBootstrap names its cache
+         folder after this version, so the two must not drift. -->
+    <Version>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\Killendar.csproj')), '&lt;Version&gt;([0-9]+\.[0-9]+\.[0-9]+)&lt;/Version&gt;').Groups[1].Value)</Version>
+    <FileVersion>$(Version).0</FileVersion>
+    <AssemblyVersion>$(Version).0</AssemblyVersion>
+    <Authors>Steve the Killer</Authors>
+    <Copyright>Copyright (c) 2026 Steve the Killer</Copyright>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="TimeZoneConverter" Version="8.0.1" />
+    <!-- The static SQLCipher provider, for the reason given in Killendar.csproj. -->
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.15" />
+    <PackageReference Include="SQLitePCLRaw.core" Version="3.0.5" />
+    <PackageReference Include="SQLitePCLRaw.provider.e_sqlcipher" Version="2.1.11" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
+    <!-- The same inventory pins as the app: patched versions, nothing compiled or shipped. -->
+    <PackageReference Include="System.Net.Http" Version="4.3.4" ExcludeAssets="all" />
+    <PackageReference Include="System.Text.RegularExpressions" Version="4.3.1" ExcludeAssets="all" />
+    <PackageReference Include="System.Runtime" Version="4.3.1" ExcludeAssets="all" />
+    <PackageReference Include="System.Security.Cryptography.Algorithms" Version="4.3.1" ExcludeAssets="all" />
+    <PackageReference Include="System.Security.Cryptography.X509Certificates" Version="4.3.2" ExcludeAssets="all" />
+    <PackageReference Include="PolySharp" Version="1.17.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!-- The x64 SQLCipher native for Windows. SqlCipherBootstrap extracts it on first use. No
+       Condition: a missing crypto native must fail the build, not silently ship without it. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\third_party\sqlcipher\e_sqlcipher.dll">
+      <Link>third_party\sqlcipher\e_sqlcipher.dll</Link>
+      <LogicalName>Killendar.SqlCipherNative.e_sqlcipher.dll</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <!-- The Linux build of the same library. It travels beside a modern .NET host's files, where
+       the runtime finds it by name. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <None Include="..\third_party\sqlcipher\libe_sqlcipher.so" Link="libe_sqlcipher.so"
+          Condition="Exists('..\third_party\sqlcipher\libe_sqlcipher.so')" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Killendar" />
+    <InternalsVisibleTo Include="Killendar.Tests" />
+    <InternalsVisibleTo Include="Killendar.Engine.Tests" />
+  </ItemGroup>
+
+</Project>

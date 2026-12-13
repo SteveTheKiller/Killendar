@@ -96,7 +96,7 @@ namespace Killendar.Services
                     // deleted, so stepping back never loses an appointment for good.
                     Trash([.. step.Rows.Where(r => (back ? r.Before : r.After) == null)
                                        .Select(r => _events.FirstOrDefault(e => e.Id == r.Id))
-                                       .Where(e => e != null)!]);
+                                       .OfType<CalendarEvent>()]);
                     foreach (var (id, before, after) in step.Rows)
                     {
                         var target = back ? before : after;

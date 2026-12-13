@@ -139,7 +139,7 @@ namespace Killendar.Views
                                     bool showEndTime = false, Action<ContextMenu, List<CardTile>>? extendCard = null)
         {
             bool other = ev.SourceCalendar.Length > 0;
-            string? category = other ? null : Services.CategoryManager.PrimaryOf(ev);
+            string? category = other ? null : Services.CategoryDefinitions.PrimaryOf(ev);
             string untitled = string.IsNullOrWhiteSpace(ev.Title) ? Services.LocaleManager.Loc("Str_Cal_NoTitle") : "";
             var chip = new ChipBorder(() => onClick(ev))
             {

@@ -35,7 +35,7 @@ namespace Killendar.Tests
                 store.Open(path);
                 var saved = store.GetInRange(appointment.Start.Date, appointment.Start.Date.AddDays(1)).Single();
                 Assert.Equal(expected, saved.Categories);
-                Assert.Equal(expected.Split(',')[0], CategoryManager.PrimaryOf(saved));
+                Assert.Equal(expected.Split(',')[0], CategoryDefinitions.PrimaryOf(saved));
             }
             finally
             {

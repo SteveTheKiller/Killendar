@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The tests of Killendar.Tests that need nothing but Killendar.Engine, run again on modern
+       .NET, where they also run on Linux. The files stay in Killendar.Tests, which keeps running
+       them on .NET Framework against the app; a new engine test goes there too, and its name in
+       the list below. A test that touches the editor, a window or another app class stays out. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Killendar.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- CA1416 warns about macOS for a byte-range lock that only a Windows test takes. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.analyzers" Version="2.3.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>analyzers</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <ProjectReference Include="..\Engine\Killendar.Engine.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Shared Include="TestScratch" />
+    <!-- Store, categories, passwords, backups, settings -->
+    <Shared Include="BackupExportErrorRegressionTests;BackupRegressionTests;BackupSwapRegressionTests" />
+    <Shared Include="CalendarOpenFailureTests;CategoryAssignmentTests;CategoryMutationTests" />
+    <Shared Include="ForeignKillendarFileTests;KdReviewRegressionTests;KillendarImportTests" />
+    <Shared Include="LegacyMigrationFailureTests;NativeCacheRegressionTests;OccurrenceDeletionTests" />
+    <Shared Include="PasswordExportFailureRegressionTests;PasswordRecoveryTests;RekeyLeftoverRegressionTests" />
+    <Shared Include="ReviewRoundStoreRegressionTests;SettingsRecoveryTests;SettingsWriteFailureRegressionTests" />
+    <Shared Include="SqlCipherUpgradeCompatTests;StoreCultureRegressionTests;UndoRegressionTests" />
+    <Shared Include="UnreadableIdRepairRegressionTests" />
+    <!-- Repeats, time zones, layout, quick entry -->
+    <Shared Include="CalendarDateSpanTests;CalendarLayoutTests;FreeTimeFinderTests" />
+    <Shared Include="GeneratedRecurrenceGapRegressionTests;QuickAddParserTests;RecurrenceBoundsRegressionTests" />
+    <Shared Include="RecurrenceCountRegressionTests;RecurrenceExpansionBoundsTests;RecurrenceOverlapRegressionTests" />
+    <Shared Include="RecurrenceTests;ReviewRoundZoneRegressionTests;SeriesExceptionRebaseRegressionTests" />
+    <Shared Include="WorkScheduleRegressionTests" />
+    <!-- .ics, .csv, .eml and web page -->
+    <Shared Include="CsvEncodingRegressionTests;CsvIdentityRegressionTests;CsvReminderRegressionTests" />
+    <Shared Include="CsvSpreadsheetRegressionTests;CustomTimeZoneImportTests;DottedStampRegressionTests" />
+    <Shared Include="EmlCharsetRegressionTests;HtmlExportColorTests;IcsAllDayCancellationRegressionTests" />
+    <Shared Include="IcsAmbiguousTimeRegressionTests;IcsDateUntilRegressionTests;IcsExactRecurrenceIdentityRegressionTests" />
+    <Shared Include="IcsExternalUidRegressionTests;IcsImportCapsRegressionTests;IcsLenientRecurrenceRegressionTests" />
+    <Shared Include="IcsNominalDurationRegressionTests;IcsOverrideIdentityRegressionTests;IcsQuotedParameterRegressionTests" />
+    <Shared Include="IcsRangeRegressionTests;IcsRecurrenceExportRegressionTests;IcsRecurrenceTimeBasisRegressionTests" />
+    <Shared Include="IcsSampleExportTests;IcsServiceRegressionTests;IcsTextEscapeRegressionTests" />
+    <Shared Include="IcsTimeZoneWriterRegressionTests;IcsUnclosedAlarmRegressionTests;IcsWeekStartRegressionTests" />
+    <Shared Include="ImportDateBoundsRegressionTests;InviteUpdateRegressionTests;ReviewRoundCsvRegressionTests" />
+    <Compile Include="@(Shared->'..\Killendar.Tests\%(Identity).cs')" />
+    <None Include="..\Killendar.Tests\Fixtures\*.kdb" LinkBase="Fixtures" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

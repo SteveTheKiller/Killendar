@@ -2,20 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Media;
-using Killendar.Models;
 
 namespace Killendar.Services
 {
     /// <summary>
-    /// The open Killendar's category definitions, cached for painting.
-    ///
-    /// Ported from KillerNotes' Tags.cs, which keeps the same split: the definitions (name plus
-    /// color) live in the database so they travel inside the file, and an event's assignment is
-    /// just a comma-separated list of names on the event itself. Nothing here is persisted - it
-    /// is a lookup so a view can turn "Work" into a brush without a query per chip.
-    ///
-    /// Refresh() is called whenever the store reloads (open, unlock, switch Killendar, or a
-    /// definition edit), which is cheap: a handful of rows.
+    /// Paints the open Killendar's categories. The names and colors themselves are
+    /// CategoryDefinitions in Killendar.Engine; this turns "Work" into a brush for a view.
     ///
     /// The brushes built here are deliberately literal SolidColorBrushes rather than
     /// SetResourceReference bindings, which is the opposite of the rule in CalendarChrome. That
@@ -31,65 +23,25 @@ namespace Killendar.Services
     /// </summary>
     internal static class CategoryManager
     {
-        /// <summary>Color for a name whose definition has been deleted. The assignment is left
-        /// alone on purpose in that case, so the event still shows the category, in neutral gray
-        /// rather than vanishing silently (KillerNotes' rule).</summary>
-        internal const string OrphanHex = "#9A9A9A";
-
-        private static Dictionary<string, string> _defs =
-            new(StringComparer.OrdinalIgnoreCase);
-
+        // Keyed by stored color, not by name: an edit that points a category at another color
+        // simply looks up another brush, so nothing here goes stale when the store reloads.
         private static readonly Dictionary<string, SolidColorBrush> _brushes =
             new(StringComparer.OrdinalIgnoreCase);
-
-        /// <summary>Definitions in the order the store returns them, for the pickers.</summary>
-        internal static List<(string Name, string Color)> Order { get; private set; } =
-            [];
-
-        /// <summary>Raised when a live preview repoints a color, so the views can repaint without
-        /// anything being written. Deliberately NOT raised by Refresh: Refresh runs inside
-        /// EventStore.Open(), before the calendar views exist, and every other caller of it
-        /// already raises EventStore.Changed straight afterwards.</summary>
-        internal static event Action? Previewed;
-
-        /// <summary>Points a category at a color WITHOUT touching the database, so the color
-        /// picker can preview live on the calendar the way KillerNotes previews a group title.
-        /// Nothing here persists: a Refresh, a commit, or the caller's own revert replaces it.</summary>
-        internal static void Preview(string name, string hex)
-        {
-            _defs[name] = hex;
-            _brushes.Remove(name);
-            Previewed?.Invoke();
-        }
-
-        /// <summary>Re-reads the definitions from the open Killendar.</summary>
-        internal static void Refresh(EventStore store)
-        {
-            Order = store.ListCategories();
-            var defs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var def in Order) defs[def.Name] = def.Color;
-            _defs = defs;
-            // Colors can be re-pointed by an edit, so the brush cache cannot outlive a refresh.
-            _brushes.Clear();
-        }
-
-        /// <summary>Hex for a defined category, or the orphan gray for one that is assigned to an
-        /// event but no longer defined.</summary>
-        internal static string HexOf(string name) =>
-            _defs.TryGetValue(name, out string? hex) ? hex : OrphanHex;
 
         /// <summary>Frozen brush for a category name. Frozen because the same brush is handed to
         /// every chip in every view and never mutated.</summary>
         internal static SolidColorBrush BrushOf(string name)
         {
-            if (_brushes.TryGetValue(name, out var cached)) return cached;
+            string hex = CategoryDefinitions.HexOf(name);
+            if (_brushes.TryGetValue(hex, out var cached)) return cached;
             var brush = new SolidColorBrush(ColorOf(name));
             brush.Freeze();
-            _brushes[name] = brush;
+            _brushes[hex] = brush;
             return brush;
         }
 
-        internal static Color ColorOf(string name) => GuardAgainstPane(ParseHex(Displayed(HexOf(name))));
+        internal static Color ColorOf(string name) =>
+            GuardAgainstPane(ParseHex(Displayed(CategoryDefinitions.HexOf(name))));
 
         /// <summary>98SE uses a white client area. If a stored category is effectively the same
         /// color, tint only its displayed brush toward the active accent so the appointment does
@@ -150,14 +102,5 @@ namespace Killendar.Services
         /// colors like the seeded yellow.</summary>
         internal static Brush ForegroundFor(Color c) =>
             Luminance(c) > 0.55 ? Brushes.Black : Brushes.White;
-
-        /// <summary>The category that paints an event: the first one assigned. An event with no
-        /// categories returns null and keeps the plain themed look.</summary>
-        internal static string? PrimaryOf(CalendarEvent ev)
-        {
-            var names = EventStore.SplitCategories(ev.Categories);
-            return names.Count > 0 ? names[0] : null;
-        }
-
     }
 }

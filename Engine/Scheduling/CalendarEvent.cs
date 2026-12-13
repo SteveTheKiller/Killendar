@@ -166,7 +166,7 @@ namespace Killendar.Models
         {
             get
             {
-                if (AllDay) return Services.LocaleManager.Loc("Str_Cal_AllDay");
+                if (AllDay) return Services.UiText.Loc("Str_Cal_AllDay");
                 if (SpansMultipleDays)
                     return Services.DateFormatManager.MonthDay(Start) + " " + Services.DateFormatManager.Time(Start) + " - " +
                            Services.DateFormatManager.MonthDay(End) + " " + Services.DateFormatManager.Time(End);

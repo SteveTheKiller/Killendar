@@ -206,7 +206,7 @@ namespace Killendar.Controls
             dlg.ColorChanged += c =>
             {
                 string hex = HexFromColor(c);
-                CategoryManager.Preview(name, hex);
+                CategoryDefinitions.Preview(name, hex);
                 PreviewRowSwatch(name, c);
             };
             if (dlg.ShowDialog() == true)
@@ -222,7 +222,7 @@ namespace Killendar.Controls
             }
             else
             {
-                CategoryManager.Preview(name, cur);
+                CategoryDefinitions.Preview(name, cur);
                 PreviewRowSwatch(name, ColorFromHex(cur));
             }
         }
