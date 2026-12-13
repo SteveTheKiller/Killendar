@@ -4,6 +4,12 @@ All notable changes to Killendar are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.1] - Unreleased
+
+### Changed
+
+- In the Black theme, panes are lighter than the window behind them and menus are lighter than the panes, so each one stands out.
+
 ## [1.6.0] - 2026-12-12
 
 Killendar 1.6.0 adds eight interface languages, four of them right to left, a hand tool for dragging the calendar, the Trash Polka theme and App Settings. The views are now tabs in the title bar, and right-click menus are tile cards.
