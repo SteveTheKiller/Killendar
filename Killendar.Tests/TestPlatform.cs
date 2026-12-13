@@ -25,12 +25,12 @@ namespace Killendar.Tests
 
         /// <summary>Makes <paramref name="path"/> impossible to replace until disposed: held open on
         /// Windows, in a read-only folder elsewhere.</summary>
-        internal static IDisposable BlockReplacing(string path)
+        internal static IDisposable BlockReplacing(string path, FileShare share = FileShare.None)
         {
 #if !NETFRAMEWORK
             if (!OperatingSystem.IsWindows()) return new ReadOnlyFolder(Path.GetDirectoryName(path)!);
 #endif
-            return new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None);
+            return new FileStream(path, FileMode.Open, FileAccess.Read, share);
         }
 
 #if !NETFRAMEWORK
