@@ -31,9 +31,9 @@ namespace Killendar.Screens
             (_wrong.Parent as Panel)?.Children.Remove(_wrong);
             var all = new StackPanel { Spacing = 6 };
             WrapPanel Row(params Control[] chips) { var row = Chips(); row.Margin = new(0, 10, 0, 0); row.Children.AddRange(chips); return row; }
-            Control Pick(string text, bool isOn, Action action) => K.Chip(text, isOn, () => { action(); Fill(); });
+            Control Pick(string icon, string text, string name, bool isOn, Action action) => K.Chip(text, isOn, () => { action(); Fill(); }, icon, name);
 
-            all.Children.Add(Row(Pick(W["Exp_Whole"], _whole, () => _whole = true), Pick(W["Exp_Range"], !_whole, () => _whole = false)));
+            all.Children.Add(Row(Pick("month", "", W["Exp_Whole"], _whole, () => _whole = true), Pick("range", "", W["Exp_Range"], !_whole, () => _whole = false)));
             if (!_whole)
             {
                 var dates = new Grid { ColumnDefinitions = new("*,*"), ColumnSpacing = 8, Margin = new(0, 4, 0, 0) };
@@ -47,19 +47,19 @@ namespace Killendar.Screens
                 dates.Children.AddRange([Day("Exp_From", _from, day => _from = day), until]);
                 all.Children.Add(dates);
             }
-            all.Children.Add(Row([.. Formats.Select((format, i) => Pick(NameOf(i), format == _format, () => _format = format))]));
+            all.Children.Add(Row([.. Formats.Select((format, i) => Pick(i switch { 0 => "month", 1 => "table", _ => "page" }, format[1..].ToUpperInvariant(), NameOf(i), format == _format, () => _format = format))]));
             if (_format == ".html") FillPage(all, Row);
             all.Children.Add(_wrong);
 
-            var save = K.TextButton(W["Phone_SaveCopy"], () => _ = Run(Save));
-            save.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center;
+            var ways = new Grid { ColumnDefinitions = new(App.Host.Share == null ? "*" : "*,*"), ColumnSpacing = 8, Margin = new(0, 18, 0, 0) };
+            ways.Children.Add(K.Primary("export", W["Phone_SaveCopy"], () => _ = Run(Save)));
             if (App.Host.Share is { } share)
             {
-                var main = K.Primary(W["Phone_Share"], () => _ = Run(path => { share(path, Transfer.TypeOf(path)); return Task.FromResult(true); }));
-                main.Margin = new(0, 18, 0, 0);
-                all.Children.Add(main);
+                var main = K.Primary("share", W["Phone_Share"], () => _ = Run(path => { share(path, Transfer.TypeOf(path)); return Task.FromResult(true); }));
+                Grid.SetColumn(main, 1);
+                ways.Children.Add(main);
             }
-            all.Children.Add(save);
+            all.Children.Add(ways);
             Child = Titled(W["Dlg_ExportTitle"], all);
         }
 
@@ -70,7 +70,7 @@ namespace Killendar.Screens
         {
             void Remember() => Settings.Set(HtmlOptions.Setting, _page.ToSetting());
             all.Children.Add(Heading(W["Exp_PageHead"]));
-            all.Children.Add(row([.. Enum.GetValues<HtmlLayout>().Select(layout => K.Chip(W["View_" + layout], layout == _page.Layout, () => { _page.Layout = layout; Remember(); Fill(); }))]));
+            all.Children.Add(row([.. Enum.GetValues<HtmlLayout>().Select(layout => K.Chip("", layout == _page.Layout, () => { _page.Layout = layout; Remember(); Fill(); }, layout.ToString().ToLowerInvariant(), W["View_" + layout]))]));
             void Switch(string key, bool on, Action<bool> changed) => all.Children.Add(Line(W[key], null, K.Switch(on, W[key], to => { changed(to); Remember(); })));
             Switch("Exp_IncLocations", _page.Locations, on => _page.Locations = on);
             Switch("Exp_IncDescriptions", _page.Descriptions, on => _page.Descriptions = on);
@@ -103,7 +103,7 @@ namespace Killendar.Screens
 
         private string Text(string key) => W.Find(key) ?? key;
 
-        private Task<bool> Ask(string body) => Dialogs.Ask(App, W["Dlg_ExportTitle"], body, W["Btn_Export"]);
+        private Task<bool> Ask(string body) => Dialogs.Ask(App, W["Dlg_ExportTitle"], body, "out", W["Btn_Export"]);
 
         private async Task<bool> Save(string path)
         {

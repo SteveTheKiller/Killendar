@@ -49,15 +49,15 @@ namespace Killendar.Screens
             if (!draft.IsNew)
             {
                 var last = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Center, ItemSpacing = 10, Margin = new(0, 14, 0, 0) };
-                if (app.Host.Share != null) last.Children.Add(K.TextButton(W["Phone_Share"], () => _ = Share()));
-                last.Children.Add(K.TextButton(W["Btn_Delete"], () => _ = Delete(), "WarnBrush"));
+                if (app.Host.Share != null) last.Children.Add(K.Act("share", W["Phone_Share"], () => _ = Share()));
+                last.Children.Add(K.Act("trash", W["Btn_Delete"],() => _ = Delete(), "WarnBrush"));
                 all.Children.Add(last);
             }
             FillWhen();
             FillCategories();
             FillRepeat();
             FillReminder();
-            Child = Titled(W[draft.IsNew ? "Side_New" : "Side_Edit"], all, K.TextButton(W["Btn_Save"], Save), _wrong);
+            Child = Titled(W[draft.IsNew ? "Side_New" : "Side_Edit"], all, K.Act("tick", W["Btn_Save"], Save), _wrong);
             if (draft.IsNew && draft.Title.Length == 0) AttachedToVisualTree += (_, _) => Kit.Focus(title);
         }
 
@@ -141,7 +141,7 @@ namespace Killendar.Screens
                 if (isFirst && chip.Content is TextBlock text) text.FontWeight = FontWeight.Bold;
                 _categories.Children.Add(chip);
             }
-            _categories.Children.Add(K.Chip(W["Phone_NewCategory"], false, NewCategory, icon: "plus"));
+            _categories.Children.Add(K.Chip("", false, NewCategory, icon: "plus", heard: W["Phone_NewCategory"]));
         }
 
         private void NewCategory()
@@ -183,7 +183,7 @@ namespace Killendar.Screens
             name.KeyDown += (_, e) => { if (e.Key == Key.Enter) { e.Handled = true; Add(); } };
             name.TextChanged += (_, _) => wrong.IsVisible = false;
             Paint();
-            dialog = Dialogs.Custom(App, W["Phone_NewCategory"], new StackPanel { Spacing = 10, Children = { K.Field(name), colors, wrong, K.Primary(W["Btn_CatAdd"], Add) } });
+            dialog = Dialogs.Custom(App, W["Phone_NewCategory"], new StackPanel { Spacing = 10, Children = { K.Field(name), colors, wrong, K.Primary("plus", W["Btn_CatAdd"], Add) } });
             Kit.Focus(name);
         }
 
@@ -235,7 +235,7 @@ namespace Killendar.Screens
                 string date = DateFormatManager.Format(day);
                 extra.Children.Add(K.Chip(date, false, () => { Draft.Extra.Remove(day); FillRepeat(); }, icon: "x", heard: W.Of("Rep_RemoveDate", date)));
             }
-            extra.Children.Add(K.Chip(W["Btn_Add"], false, () =>
+            extra.Children.Add(K.Chip("", false, () =>
             {
                 FillRepeat();
                 Pickers.Date(App, W["Rep_AlsoOn"], Draft.Start.Date, day => { if (!Draft.Extra.Contains(day)) Draft.Extra.Add(day); FillRepeat(); });
@@ -315,7 +315,7 @@ namespace Killendar.Screens
             if (meeting.Link is not { } link) return;
             // Where it leads is said before it is tapped.
             to.Children.Add(K.Text(W.Of("Meet_JoinOpens", new Uri(link).Host), 14, "MutedTextBrush"));
-            to.Children.Add(K.Primary(W["Meet_Join"], () => TopLevel.GetTopLevel(this)?.Launcher.LaunchUriAsync(new Uri(link))));
+            to.Children.Add(K.Primary("video", W["Meet_Join"], () => TopLevel.GetTopLevel(this)?.Launcher.LaunchUriAsync(new Uri(link))));
         }
 
         // ---- The ways out ----
@@ -342,7 +342,7 @@ namespace Killendar.Screens
             var one = Draft.Original!;
             if (Draft.HasChanges)
             {
-                if (!await Dialogs.Ask(App, W["Dlg_UnsavedDraftHead"], null, W["Btn_Save"])) return;
+                if (!await Dialogs.Ask(App, W["Dlg_UnsavedDraftHead"], null, "tick", W["Btn_Save"])) return;
                 Save();
                 if (Draft.Saved is not { } saved) return;
                 one = saved;
@@ -354,7 +354,7 @@ namespace Killendar.Screens
         {
             string title = Draft.Original!.Title;
             string detail = !Draft.IsOneOfMany ? "Dlg_DeleteDetail" : Draft.Reach switch { Reach.Series => "Dlg_DeleteSeriesDetail", Reach.Following => "Dlg_DeleteFollowingDetail", _ => "Dlg_DeleteOneDateDetail" };
-            if (!await Dialogs.Ask(App, W.Of("Dlg_DeleteMsg", title), W[detail], W["Btn_Delete"])) return;
+            if (!await Dialogs.Ask(App, W.Of("Dlg_DeleteMsg", title), W[detail], "trash", W["Btn_Delete"])) return;
             if (Draft.Delete() is { } problem) { _wrong.Say(problem); return; }
             App.Close(this);
             App.Calendar.Refresh();
@@ -365,7 +365,7 @@ namespace Killendar.Screens
         {
             if (!Draft.HasChanges) { base.Leave(); return; }
             Dialogs.Choose(App, W["Dlg_UnsavedDraftHead"], W["Dlg_DiscardDraftBody"],
-                (W["Btn_KeepEditing"], "MutedTextBrush", () => { }), (W["Btn_Discard"], "WarnBrush", () => App.Close(this)), (W["Btn_Save"], "PrimaryBrush", Save));
+                ("rename", W["Btn_KeepEditing"], "MutedTextBrush", () => { }), ("trash", W["Btn_Discard"], "WarnBrush", () => App.Close(this)), ("tick", W["Btn_Save"], "PrimaryBrush", Save));
         }
     }
 }

@@ -140,8 +140,8 @@ namespace Killendar.Screens
             }
             Draw();
             dialog = Dialogs.Custom(app, title, body, below: Dialogs.Answers(
-                k.TextButton(w["Btn_Cancel"], () => app.Close(dialog), "MutedTextBrush"),
-                k.TextButton(w["Btn_OK"], () => { app.Close(dialog); chosen(TimeSpan.FromMinutes(at)); })));
+                Dialogs.Cancel(app, () => app.Close(dialog)),
+                k.Act("tick", w["Btn_OK"],() => { app.Close(dialog); chosen(TimeSpan.FromMinutes(at)); })));
         }
     }
 }

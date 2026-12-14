@@ -166,7 +166,7 @@ namespace Killendar.Screens
             void Put(Control control, Dock side) { SetDock(control, side); row.Children.Add(control); }
             Put(K.IconButton("left", _view.Steps.Back, () => Turn(-1), 17), Dock.Left);
             Put(K.IconButton("right", _view.Steps.On, () => Turn(1), 17), Dock.Right);
-            if (Chosen != Today) Put(K.TextButton(W["Btn_Today"], () => GoTo(Today)), Dock.Right);
+            if (Chosen != Today) Put(K.Act("today", W["Btn_Today"], () => GoTo(Today)), Dock.Right);
             row.Children.Add(new Viewbox { StretchDirection = StretchDirection.DownOnly, HorizontalAlignment = HorizontalAlignment.Left, Margin = new(4, 0), Child = name });
             _head.Child = row;
         }

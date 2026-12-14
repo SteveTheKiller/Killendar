@@ -45,7 +45,7 @@ namespace Killendar.Screens
             (var field, _box) = K.Password(W["Phone_Password"]);
             _box.KeyDown += (_, e) => { if (e.Key == Key.Enter) { e.Handled = true; _ = Unlock(_box.Text ?? ""); } };
             _wrong = Wrong();
-            _unlock = K.Primary(W["Btn_Unlock"], () => _ = Unlock(_box.Text ?? ""));
+            _unlock = K.Primary("unlock", W["Btn_Unlock"], () => _ = Unlock(_box.Text ?? ""));
             var all = new StackPanel
             {
                 Spacing = 12, MaxWidth = 344, Margin = new(28, 24), VerticalAlignment = VerticalAlignment.Center,
@@ -159,11 +159,11 @@ namespace Killendar.Screens
         internal static void AddNew(AppView app, StackPanel to)
         {
             var (k, w) = (app.Kit, app.Kit.W);
-            var copy = k.TextButton(w["Phone_OpenCopy"], () => _ = Import(app));
+            var copy = k.Act("import", w["Phone_OpenCopy"], () => _ = Import(app), words: true);
             copy.HorizontalAlignment = HorizontalAlignment.Center;
             var note = k.Text(w["Phone_CopyNote"], 13.5, "MutedTextBrush");
             note.TextAlignment = TextAlignment.Center;
-            to.Children.AddRange([k.Primary(w["TT_NewKcal"], () => Create(app)), copy, note]);
+            to.Children.AddRange([k.Primary("plus", w["TT_NewKcal"], () => Create(app), words: true), copy, note]);
         }
 
         private void Menu(string file)
@@ -237,7 +237,7 @@ namespace Killendar.Screens
 
         private async Task Delete(string file)
         {
-            if (!await Dialogs.Ask(App, W.Of("Kc_DeleteHead", file), W["Kc_DeleteBody"], W["Btn_Delete"])) return;
+            if (!await Dialogs.Ask(App, W.Of("Kc_DeleteHead", file), W["Kc_DeleteBody"], "trash", W["Btn_Delete"])) return;
             bool active = Calendars.IsActive(file);
             if (active) App.PutAway();
             try
@@ -262,7 +262,7 @@ namespace Killendar.Screens
             var (again, second) = k.Password(w["Phone_ConfirmPassword"]);
             var wrong = Dialogs.Wrong(k);
             Dialog dialog = null!;
-            var make = k.Primary(w["Phone_Create"], () =>
+            var make = k.Primary("tick", w["Phone_Create"], () =>
             {
                 string stem = (name.Text ?? "").Trim(), password = box.Text ?? "";
                 if (stem.Length == 0) { wrong.Say(w["Phone_NeedName"]); return; }
@@ -331,7 +331,7 @@ namespace Killendar.Screens
             var all = new StackPanel { Spacing = 12, Margin = new(0, 8, 0, 0) };
             if (has)
             {
-                var now = K.Primary(W["Lock_Now"], app.Lock);
+                var now = K.Primary("lock", W["Lock_Now"], app.Lock, words: true);
                 now.Margin = new(0, 0, 0, 14);
                 all.Children.Add(now);
                 all.Children.Add(K.Text(W["Pw_ChangeHead"], 18));
@@ -340,12 +340,12 @@ namespace Killendar.Screens
             var (field, box) = K.Password(W["Phone_Password"]);
             var (again, second) = K.Password(W["Phone_ConfirmPassword"]);
             var wrong = Wrong();
-            var apply = K.Primary(W[has ? "Btn_Apply" : "Btn_Encrypt"], async () =>
+            var apply = K.Primary(has ? "tick" : "lock", W[has ? "Btn_Apply" : "Btn_Encrypt"], async () =>
             {
                 string password = box.Text ?? "";
                 if (password != (second.Text ?? "")) { wrong.Say(W["Status_PwMismatch"]); return; }
                 if (password.Length == 0 && !has) { Kit.Focus(box); return; }
-                if (password.Length == 0 && !await Dialogs.Ask(app, W["Phone_RemovePassword"], null, W["Phone_Remove"])) return;
+                if (password.Length == 0 && !await Dialogs.Ask(app, W["Phone_RemovePassword"], null, "unlock", W["Phone_Remove"])) return;
                 string file = EventStore.ActiveFile;
                 string? retained = null;
                 _ = app.Work(() =>
@@ -416,7 +416,7 @@ namespace Killendar.Screens
                 App.Close(dialog);
             }
             box.KeyDown += (_, e) => { if (e.Key == Key.Enter) { e.Handled = true; Check(); } };
-            dialog = Dialogs.Custom(App, W["Phone_Fingerprint"], new StackPanel { Spacing = 10, Children = { field, wrong, K.Primary(W["Phone_Continue"], Check) } }, W["Phone_FingerprintAsk"], () => done.TrySetResult(password));
+            dialog = Dialogs.Custom(App, W["Phone_Fingerprint"], new StackPanel { Spacing = 10, Children = { field, wrong, K.Primary("tick", W["Phone_Continue"], Check) } }, W["Phone_FingerprintAsk"], () => done.TrySetResult(password));
             Kit.Focus(box);
             if (await done.Task is { } right)
             {

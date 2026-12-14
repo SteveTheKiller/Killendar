@@ -42,7 +42,7 @@ namespace Killendar.Screens
             var file = K.Text(app.Store.DisplayName, 14, "MutedTextBrush", TextWrapping.NoWrap);
             file.Margin = new(8, 4, 8, 8);
             var list = new StackPanel { Margin = new(12, 0, 4, 0), Spacing = 2, Children = { file } };
-            var add = K.Primary(W["Side_New"], () =>
+            var add = K.Primary("plus", W["Side_New"], () =>
             {
                 if (!app.IsWide) app.ClosePanel();
                 app.Calendar.New();
@@ -50,16 +50,17 @@ namespace Killendar.Screens
             add.Margin = new(0, 0, 0, 10);
             list.Children.Add(add);
             foreach (var kind in Enum.GetValues<ViewKind>()) list.Children.Add(View(kind));
-            list.Children.Add(new Border { Height = 1, Background = K.P.Flat("CardBorderBrush"), Margin = new(4, 8, 4, 6) });
-            list.Children.Add(Row("import", W["Dlg_ImportTitle"], () => _ = Transfer.Pick(app)));
-            list.Children.Add(Row("out", W["Dlg_ExportTitle"], () =>
-            {
-                if (app.Store.Events.Count == 0) app.Toast(W["Status_NothingToExport"]); else app.Show(new ExportPage(app));
-            }));
 
             var rail = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom };
             foreach (var (icon, name, action) in new (string, string, Action)[]
             {
+                ("import", W["Dlg_ImportTitle"], () => _ = Transfer.Pick(app)),
+                ("out", W["Dlg_ExportTitle"], () =>
+                {
+                    if (app.Store.Events.Count == 0) { app.Toast(W["Status_NothingToExport"]); return; }
+                    if (!app.IsWide) app.ClosePanel();
+                    app.Show(new ExportPage(app));
+                }),
                 ("language", W["TT_Language"], () => Dialogs.Language(app)),
                 ("theme", W["TT_Theme"], () => Dialogs.Theme(app)),
                 ("settings", W["Settings_Title"], () => app.Show(new SettingsPage(app))),

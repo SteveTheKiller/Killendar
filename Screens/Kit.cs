@@ -116,9 +116,27 @@ namespace Killendar.Screens
         internal Tap IconButton(string icon, string name, Action action, double size = 20, double touch = Finger, string color = "TextBrush") =>
             Button(Icon(icon, size, color), name, action, touch);
 
-        internal Tap Primary(string text, Action action)
+        // An icon that says it alone, or one with words where it would leave somebody guessing. A screen reader
+        // always gets the words.
+        private Control Face(string icon, string text, double size, string color, bool words)
         {
-            var tap = Button(Text(text, 17, OnPrimary), text, action);
+            if (!words) return Icon(icon, 21, color);
+            var said = Text(text, size, color);
+            Grid.SetColumn(said, 1);
+            return new Grid { ColumnDefinitions = new("Auto,Auto"), ColumnSpacing = 10, Children = { Icon(icon, 18, color), said } };
+        }
+
+        /// <summary>Something to do, in a button without a face of its own.</summary>
+        internal Tap Act(string icon, string text, Action action, string color = "PrimaryBrush", bool words = false)
+        {
+            var tap = Button(Face(icon, text, 16, color, words), text, action);
+            tap.Padding = new(14, 0);
+            return tap;
+        }
+
+        internal Tap Primary(string icon, string text, Action action, bool words = false)
+        {
+            var tap = Button(Face(icon, text, 17, OnPrimary, words), text, action);
             tap.MinHeight = 50;
             tap.HorizontalAlignment = HorizontalAlignment.Stretch;
             if (IsOutlined)
@@ -140,6 +158,7 @@ namespace Killendar.Screens
         /// <summary>A little of the text color over whatever is behind, which shows in every theme.</summary>
         internal IBrush Veil(double strength) => new ImmutableSolidColorBrush(P.Color("TextBrush"), strength);
 
+        /// <summary>Words that lead somewhere.</summary>
         internal Tap TextButton(string text, Action action, string color = "PrimaryBrush")
         {
             var tap = Button(Text(text, 16, color), text, action);
@@ -151,6 +170,7 @@ namespace Killendar.Screens
         /// if it has one.</summary>
         internal ToggleButton Chip(string text, bool isOn, Action action, string? icon = null, string? heard = null, Color? color = null)
         {
+            string ink = isOn && color == null ? "SelectionFg" : "TextBrush";
             IBrush edge = color is { } own ? new ImmutableSolidColorBrush(own) : isOn ? P["SelectionBg"] : P["InputBorderBrush"];
             var words = Text(text, 15, wrap: TextWrapping.NoWrap);
             if (isOn) words.Foreground = color is { } fill ? new ImmutableSolidColorBrush(Palette.On(fill)) : P.Flat("SelectionFg");
@@ -158,7 +178,7 @@ namespace Killendar.Screens
             {
                 IsChecked = isOn, MinHeight = 42, MinWidth = 42, Padding = new(13, 0), CornerRadius = P.Corner(), BorderThickness = new(1), BorderBrush = edge,
                 Background = !isOn ? Brushes.Transparent : color == null ? P["SelectionBg"] : edge,
-                Content = icon == null ? words : new StackPanel { Orientation = Orientation.Horizontal, Spacing = 7, Children = { Icon(icon, 13), words } },
+                Content = icon == null ? words : text.Length == 0 ? Icon(icon, 20, ink) : new StackPanel { Orientation = Orientation.Horizontal, Spacing = 7, Children = { Icon(icon, icon == "x" ? 13 : 17, ink), words } },
                 Template = new FuncControlTemplate<ToggleButton>((chip, _) => new Border
                 {
                     [!Border.BackgroundProperty] = chip[!TemplatedControl.BackgroundProperty],

@@ -211,6 +211,8 @@ namespace Killendar.Screens.Tests
         public Task OneAppointmentIsShared() => Phone.Run(async phone =>
         {
             phone.Tap("Family reunion, 9:00 AM - 10:00 AM, Mel's");
+            // What an icon says alone has no words on the screen. Screen readers find it by its name.
+            foreach (string name in new[] { "Share", "Save", "Delete" }) Assert.True(phone.Find(name).IsVisible && !phone.Texts().Contains(name), name);
             phone.Tap("Share");
             string file = await Shared(phone);
             Assert.Equal("Family reunion.ics", Path.GetFileName(phone.Host.Shared[0]));

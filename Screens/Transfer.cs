@@ -102,7 +102,7 @@ namespace Killendar.Screens
             Grid.SetColumn(toggle, 1);
             dialog = Dialogs.Custom(app, w["Exp_WarnHead"], new StackPanel
             {
-                Children = { row, Dialogs.Answers(k.TextButton(w["Btn_Cancel"], () => app.Close(dialog), "MutedTextBrush"), k.TextButton(w["Btn_Export"], () => { yes = true; app.Close(dialog); })) },
+                Children = { row, Dialogs.Answers(Dialogs.Cancel(app, () => app.Close(dialog)), k.Act("out", w["Btn_Export"],() => { yes = true; app.Close(dialog); })) },
             }, w["Exp_WarnBody"], () => done.TrySetResult(yes));
             if (!await done.Task) return false;
             if (never) Options.Set(quiet, true);
@@ -142,7 +142,7 @@ namespace Killendar.Screens
             var plan = source.Plan(app.Store);
             if (source.Asks(plan))
             {
-                bool yes = await Dialogs.Ask(app, source.Question(plan, Text), source.Details(plan, Text), w["Btn_Import"]);
+                bool yes = await Dialogs.Ask(app, source.Question(plan, Text), source.Details(plan, Text), "import", w["Btn_Import"]);
                 if (!app.Store.IsOpen) return false;
                 if (!yes) return true;
             }
