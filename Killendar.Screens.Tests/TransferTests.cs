@@ -21,7 +21,7 @@ namespace Killendar.Screens.Tests
         {
             _ = Transfer.Receive(phone.App, Ics(Event("a@test", "Concert", 18)), "invite.ics");
             await phone.Until(() => phone.Shows("Concert"));
-            Assert.True(phone.Shows("Imported 1 appointments"));
+            Assert.True(phone.Shows("Appointments imported: 1"));
             Assert.Equal(new DateTime(2026, 12, 18), phone.App.Calendar.Chosen);
             Assert.Empty(Directory.GetFileSystemEntries(phone.Host.CacheFolder, "incoming*"));
         }, Family);
@@ -41,14 +41,14 @@ namespace Killendar.Screens.Tests
             _ = Transfer.Receive(phone.App, Ics(file[0]), "one.ics");
             await phone.Until(() => phone.Shows("Concert"));
             _ = Transfer.Receive(phone.App, Ics(file), "two.ics");
-            await phone.Until(() => phone.Shows("Import 1 appointments?"));
+            await phone.Until(() => phone.Shows("Import appointments (1)?"));
             Assert.True(phone.Shows("Already in this Killendar, will be skipped: 1"));
             phone.Picture("import-question");
             phone.Tap("Cancel");
             phone.Settle();
             Assert.Equal(2, phone.App.Store.Events.Count);
             _ = Transfer.Receive(phone.App, Ics(file), "two.ics");
-            await phone.Until(() => phone.Shows("Import 1 appointments?"));
+            await phone.Until(() => phone.Shows("Import appointments (1)?"));
             phone.Tap("Import");
             await phone.Until(() => phone.App.Store.Events.Count == 3);
         }, Family);
@@ -71,13 +71,13 @@ namespace Killendar.Screens.Tests
             phone.Tap("Unlock");
             await phone.Until(() => phone.Shows("Dentist"));
             _ = Transfer.Receive(phone.App, Ics(Event("a@test", "Concert", 13), Event("c@test", "Off", 13, "STATUS:CANCELLED\r\n")), "invite.ics");
-            await phone.Until(() => phone.Shows("Import 1 appointments?"));
+            await phone.Until(() => phone.Shows("Import appointments (1)?"));
             phone.App.Lock();
             phone.Settle();
-            Assert.False(phone.Shows("Concert") || phone.Shows("Import 1"));
+            Assert.False(phone.Shows("Concert") || phone.Shows("Import appointments"));
             phone.Type("Password", "correct horse");
             phone.Tap("Unlock");
-            await phone.Until(() => phone.Shows("Import 1 appointments?"));
+            await phone.Until(() => phone.Shows("Import appointments (1)?"));
             phone.Tap("Import");
             await phone.Until(() => phone.Shows("Concert"));
         }, Locked);
@@ -115,7 +115,7 @@ namespace Killendar.Screens.Tests
             string file = await Shared(phone);
             Assert.Equal("killendar-2026-12-13.ics", Path.GetFileName(phone.Host.Shared[0]));
             Assert.True(file.Contains("Family reunion") && file.Contains("Inventory"));
-            Assert.True(phone.Shows("Exported 3 appointments"));
+            Assert.True(phone.Shows("Appointments exported: 3"));
             Assert.Null(phone.App.Front);
         }, Busy);
 
