@@ -63,7 +63,7 @@ namespace Killendar.Tests
             new IcsTransfer(host, fixture.Store).Import(file);
 
             Assert.Single(fixture.Store.Events);
-            Assert.Equal("Imported 1 appointments. 1 had a date or time that could not be read and were skipped", host.Status);
+            Assert.Equal("Appointments imported: 1. Skipped because of an unreadable date or time: 1", host.Status);
         }
     }
 }

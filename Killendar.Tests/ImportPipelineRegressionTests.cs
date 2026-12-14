@@ -78,7 +78,7 @@ namespace Killendar.Tests
 
             new IcsTransfer(host, fixture.Store).Import(WriteIcs(fixture, Appointments(3)));
 
-            Assert.StartsWith("Imported 2 appointments", host.Status);
+            Assert.StartsWith("Appointments imported: 2", host.Status);
             Assert.Contains("Backup failed: ", host.Status);
         }
 
@@ -92,7 +92,7 @@ namespace Killendar.Tests
 
             Assert.Null(host.Confirmation);
             Assert.Equal(3, fixture.Store.Events.Count);
-            Assert.Equal("Imported 3 appointments", host.Status);
+            Assert.Equal("Appointments imported: 3", host.Status);
         }
 
         [Fact]
@@ -105,7 +105,7 @@ namespace Killendar.Tests
 
             new IcsTransfer(host, fixture.Store).Import(file);
 
-            Assert.Equal("Import 2 appointments?", host.Confirmation!.Value.Heading);
+            Assert.Equal("Import appointments (2)?", host.Confirmation!.Value.Heading);
             Assert.Contains("Already in this Killendar, will be skipped: 1", host.Confirmation!.Value.Detail);
             Assert.Single(fixture.Store.Events);
             Assert.Equal("Import canceled. Nothing was added.", host.Status);
@@ -122,7 +122,7 @@ namespace Killendar.Tests
 
             Assert.NotNull(host.Confirmation);
             Assert.Equal(3, fixture.Store.Events.Count);
-            Assert.Equal("Imported 2 appointments, skipped 1 already present", host.Status);
+            Assert.Equal("Appointments imported: 2, already present and skipped: 1", host.Status);
         }
 
         [Fact]
@@ -206,7 +206,7 @@ namespace Killendar.Tests
             new IcsTransfer(host, fixture.Store).Import(file);
 
             Assert.Single(fixture.Store.Events);
-            Assert.Equal("Imported 0 appointments, skipped 1 already present", host.Status);
+            Assert.Equal("Appointments imported: 0, already present and skipped: 1", host.Status);
         }
 
         [Fact]

@@ -121,7 +121,7 @@ namespace Killendar.Tests
             File.WriteAllText(file, Meeting("ATTACH:https://example.com/agenda.pdf"));
             var host = new EnglishCalendarHost();
             new IcsTransfer(host, fixture.Store).Import(file);
-            Assert.Equal("Imported 1 appointments. Some details Killendar does not store were left out of 1", host.Status);
+            Assert.Equal("Appointments imported: 1. Some details Killendar does not store were left out of 1", host.Status);
         }
 
         [Fact]
