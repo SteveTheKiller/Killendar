@@ -45,6 +45,10 @@ namespace Killendar.Shell
             dlg.CloseToTrayBox.Click += (_, _) => _about.SetCloseToTray(dlg.CloseToTrayBox.IsChecked == true);
 
             _appSettings = dlg;
+#if !NET48
+            // Not every Linux desktop has a tray, so the window always closes there.
+            dlg.CloseToTrayBox.Visibility = Visibility.Collapsed;
+#endif
             try
             {
                 FillAppSettings();

@@ -1,3 +1,5 @@
+using System.Windows.Media.Effects;
+using System.Windows.Media;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -6,6 +8,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using Killendar.Controls;
@@ -270,9 +273,9 @@ namespace Killendar.Features
             // sibling border, content border on top, grain over the surface.
             var shadow = new Border { CornerRadius = new CornerRadius(4), IsHitTestVisible = false };
             shadow.SetResourceReference(Border.BackgroundProperty, "BackgroundBrush");
-            shadow.Effect = new System.Windows.Media.Effects.DropShadowEffect
+            shadow.Effect = new DropShadowEffect
             {
-                Color = System.Windows.Media.Colors.Black,
+                Color = Colors.Black,
                 BlurRadius = 14, ShadowDepth = 2, Direction = 270, Opacity = 0.5
             };
 
@@ -321,7 +324,7 @@ namespace Killendar.Features
 
             _rangeHint = new TextBlock
             {
-                FontFamily = new System.Windows.Media.FontFamily("Consolas"),
+                FontFamily = new FontFamily("Consolas"),
                 FontSize = 11,
                 Margin = new Thickness(0, 8, 0, 0),
                 Visibility = Visibility.Collapsed
@@ -377,7 +380,7 @@ namespace Killendar.Features
             {
                 Width = 96,
                 Height = 26,
-                FontFamily = new System.Windows.Media.FontFamily("Consolas"),
+                FontFamily = new FontFamily("Consolas"),
                 FontSize = 12,
                 VerticalContentAlignment = VerticalAlignment.Center,
                 Margin = new Thickness(0, 0, 10, 0),
@@ -427,7 +430,7 @@ namespace Killendar.Features
         {
             var lbl = new TextBlock
             {
-                FontFamily = new System.Windows.Media.FontFamily("Consolas"),
+                FontFamily = new FontFamily("Consolas"),
                 FontSize = 10,
                 VerticalAlignment = VerticalAlignment.Center,
                 Margin = new Thickness(0, 0, 6, 0)
@@ -443,9 +446,9 @@ namespace Killendar.Features
             RunExport(DateTime.Today, DateTime.Today.AddDays(1), whole: true);
         }
 
-        private void RangeBox_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        private void RangeBox_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.Key != System.Windows.Input.Key.Enter) return;
+            if (e.Key != Key.Enter) return;
             e.Handled = true;
             ConfirmRange();
         }

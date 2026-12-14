@@ -171,6 +171,9 @@ namespace Killendar.Shell
 
         /// <summary>True when Windows has the window in a snap slot. Any failure reads as not
         /// snapped, which keeps the old behavior.</summary>
+#if !NET48
+        private bool InSnapSlot() => false;
+#else
         private bool InSnapSlot()
         {
             try
@@ -189,6 +192,8 @@ namespace Killendar.Shell
 
         private static Rect ToRect(RECT r) => new(r.left, r.top, r.right - r.left, r.bottom - r.top);
 
+#endif
+
         /// <summary>
         /// Whether a window showing <paramref name="window"/> (screen pixels) is snapped, given its
         /// restore rectangle <paramref name="normal"/> as GetWindowPlacement reports it, in
@@ -197,12 +202,13 @@ namespace Killendar.Shell
         /// </summary>
         internal static bool IsSnapped(Rect window, Rect normal, Rect work, Rect monitor)
         {
-            normal.Offset(work.Left - monitor.Left, work.Top - monitor.Top);   // workspace -> screen
+            normal = new Rect(normal.X + work.Left - monitor.Left, normal.Y + work.Top - monitor.Top, normal.Width, normal.Height);   // workspace -> screen
             const double slack = 1;   // a pixel of rounding
             return Math.Abs(window.Left - normal.Left) > slack || Math.Abs(window.Top - normal.Top) > slack ||
                    Math.Abs(window.Width - normal.Width) > slack || Math.Abs(window.Height - normal.Height) > slack;
         }
 
+#if NET48
         [StructLayout(LayoutKind.Sequential)]
         private struct WINDOWPLACEMENT
         {
@@ -218,6 +224,7 @@ namespace Killendar.Shell
         [DllImport("user32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         private static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
+#endif
 
         /// <summary>
         /// How much a window at <paramref name="left"/> and <paramref name="width"/> can grow toward
@@ -242,6 +249,9 @@ namespace Killendar.Shell
         /// SystemParameters.WorkArea is the primary monitor only, which would pull a window on
         /// another monitor back to the primary.
         /// </summary>
+#if !NET48
+        private Rect CurrentWorkArea() => SystemParameters.WorkArea;
+#else
         private Rect CurrentWorkArea()
         {
             try
@@ -264,6 +274,7 @@ namespace Killendar.Shell
             catch { /* fall back to the primary work area below */ }
             return SystemParameters.WorkArea;   // monitor interop is declared in Chrome.cs
         }
+#endif
 
         /// <summary>How far left the window had to be nudged to fit the grown width on screen.
         /// Given back when the panel closes, or the window creeps left every open/close cycle.</summary>

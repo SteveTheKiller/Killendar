@@ -40,7 +40,11 @@ namespace Killendar
         /// in OnStartup so it covers startup itself, which is where the worst ones live.</summary>
         private void HookCrashLogging()
         {
+#if NET48
             DispatcherUnhandledException += (_, e) => WriteCrashLog("dispatcher", e.Exception);
+#else
+            Avalonia.Threading.Dispatcher.UIThread.UnhandledException += (_, e) => WriteCrashLog("dispatcher", e.Exception);
+#endif
             // Background threads: the process is already going down by the time this runs, so
             // there is nothing to do but write.
             AppDomain.CurrentDomain.UnhandledException += (_, e) =>

@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Media;
 using Killendar.Features.About;
 
 namespace Killendar.Shell
@@ -24,7 +25,11 @@ namespace Killendar.Shell
         {
             try
             {
+#if NET48
                 Clipboard.SetText(Services.Diagnostics.Build(_store));
+#else
+                KillerFamily.Compat.Clipboard.SetText(Services.Diagnostics.Build(_store));
+#endif
                 StatusText.Text = Loc("Str_About_DiagnosticsCopied");
             }
             catch (System.Runtime.InteropServices.ExternalException)
@@ -70,7 +75,7 @@ namespace Killendar.Shell
             {
                 double bar = TryFindResource("TitleBarHeight") is double b ? b : 29;
                 double icon = TryFindResource("TitleIconSize") is double i ? i : 27;
-                double shift = TryFindResource("TitleLogoTransform") is System.Windows.Media.TranslateTransform t ? t.Y : 0;
+                double shift = TryFindResource("TitleLogoTransform") is TranslateTransform t ? t.Y : 0;
                 double above = (bar - icon) / 2 + shift;
                 top = System.Math.Max(0, System.Math.Round(above + icon + above - bar));
             }
@@ -90,7 +95,7 @@ namespace Killendar.Shell
             if (width <= 0 || height <= 0) return;
             double corner = TryFindResource("ControlCornerRadius") is CornerRadius r ? r.TopLeft : 0;
             double radius = System.Math.Max(0, corner - 1);
-            WhatsNewNotesClip.Clip = new System.Windows.Media.RectangleGeometry(new Rect(0, 0, width, height), radius, radius);
+            WhatsNewNotesClip.Clip = new RectangleGeometry(new Rect(0, 0, width, height), radius, radius);
         }
 
         // The classic frame dims behind an open overlay and comes back when it closes.

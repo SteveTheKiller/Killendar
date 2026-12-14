@@ -20,9 +20,15 @@ namespace Killendar.Services
             var inv = CultureInfo.InvariantCulture;
             var sb = new StringBuilder();
             sb.AppendLine("Killendar " + AppInfo.Version + (AppInfo.ReleaseDate.Length > 0 ? " (" + AppInfo.ReleaseDate + ")" : ""));
+#if NET48
             sb.AppendLine("Windows " + Environment.OSVersion.Version + (Environment.Is64BitOperatingSystem ? " 64-bit" : " 32-bit"));
             sb.AppendLine(".NET Framework " + Environment.Version);
             sb.AppendLine("Language " + LocaleManager.Current + ", Windows culture " + CultureInfo.CurrentCulture.Name);
+#else
+            sb.AppendLine(System.Runtime.InteropServices.RuntimeInformation.OSDescription + (Environment.Is64BitOperatingSystem ? " 64-bit" : " 32-bit"));
+            sb.AppendLine(".NET " + Environment.Version);
+            sb.AppendLine("Language " + LocaleManager.Current + ", system culture " + CultureInfo.CurrentCulture.Name);
+#endif
             sb.AppendLine("Theme " + ThemeManager.Current + ", accent " + ThemeManager.AccentChoiceFor(ThemeManager.Current));
             sb.AppendLine("Dates " + DateFormatManager.Current + ", clock " + DateFormatManager.CurrentTime +
                           ", week starts " + WeekStartManager.Current);

@@ -420,9 +420,13 @@ namespace Killendar.Controls
             if (SelectedFile is not string name) { DlgStatus.Text = Loc("Str_Kc_SelectFirst"); return; }
             try
             {
+#if NET48
                 var files = new System.Collections.Specialized.StringCollection
                     { Path.Combine(EventStore.DataDir, name) };
                 Clipboard.SetFileDropList(files);
+#else
+                KillerFamily.Compat.FileClipboard.Set(this, Path.Combine(EventStore.DataDir, name));
+#endif
                 DlgStatus.Text = string.Format(Loc("Str_Kc_Copied"), name);
             }
             catch (Exception ex)

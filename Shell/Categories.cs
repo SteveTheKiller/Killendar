@@ -201,6 +201,7 @@ namespace Killendar.Shell
         // Paint, so no theme trigger may override them. Hover dims, keyboard focus draws a ring.
         private static ControlTemplate ChipTemplate(System.Type target, double radius)
         {
+#if NET48
             var ring = new FrameworkElementFactory(typeof(Border), "ring");
             ring.SetValue(UIElement.IsHitTestVisibleProperty, false);
             ring.SetValue(Border.CornerRadiusProperty, new CornerRadius(radius + 1));
@@ -232,6 +233,9 @@ namespace Killendar.Shell
             focus.Setters.Add(new Setter(UIElement.VisibilityProperty, Visibility.Visible, "ring"));
             template.Triggers.Add(focus);
             return template;
+#else
+            return KillerFamily.Compat.ChipLook.Template(target, radius);
+#endif
         }
     }
 }

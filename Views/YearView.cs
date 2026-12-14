@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Windows;
+using System.Windows.Automation.Provider;
+using System.Windows.Automation.Peers;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -251,8 +253,9 @@ namespace Killendar.Views
                 "RuleBrush", typeof(Brush), typeof(MonthGrid),
                 new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
 
-            public MonthGrid() => SetResourceReference(RuleBrushProperty, "PaneBorderBrush");
+            public MonthGrid() => this.SetResourceReference(RuleBrushProperty, "PaneBorderBrush");
 
+#if NET48
             protected override void OnRender(DrawingContext dc)
             {
                 base.OnRender(dc);
@@ -268,6 +271,7 @@ namespace Killendar.Views
                     dc.Pop();
                 }
             }
+#endif
         }
 
         /// <summary>A day in the year grid. Its own type lets the shell leave the arrow keys to
@@ -275,21 +279,21 @@ namespace Killendar.Views
         internal sealed class DayCellGrid(Action open) : Grid
         {
             internal void Open() => open();
-            protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() => new Peer(this);
+            protected override AutomationPeer OnCreateAutomationPeer() => new Peer(this);
 
-            private sealed class Peer : System.Windows.Automation.Peers.FrameworkElementAutomationPeer,
-                System.Windows.Automation.Provider.IInvokeProvider
+            private sealed class Peer : FrameworkElementAutomationPeer,
+                IInvokeProvider
             {
                 public Peer(DayCellGrid owner) : base(owner) { }
-                protected override System.Windows.Automation.Peers.AutomationControlType GetAutomationControlTypeCore() =>
-                    System.Windows.Automation.Peers.AutomationControlType.Button;
+                protected override AutomationControlType GetAutomationControlTypeCore() =>
+                    AutomationControlType.Button;
                 protected override string GetClassNameCore() => "YearDay";
                 protected override bool IsControlElementCore() => true;
                 protected override bool IsContentElementCore() => true;
-                public override object GetPattern(System.Windows.Automation.Peers.PatternInterface patternInterface) =>
-                    patternInterface == System.Windows.Automation.Peers.PatternInterface.Invoke ? this : base.GetPattern(patternInterface);
+                public override object GetPattern(PatternInterface patternInterface) =>
+                    patternInterface == PatternInterface.Invoke ? this : base.GetPattern(patternInterface);
 
-                void System.Windows.Automation.Provider.IInvokeProvider.Invoke()
+                void IInvokeProvider.Invoke()
                 {
                     if (!IsEnabled()) throw new ElementNotEnabledException();
                     ((DayCellGrid)Owner).Open();

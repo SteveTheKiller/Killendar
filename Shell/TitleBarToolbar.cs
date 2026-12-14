@@ -353,7 +353,11 @@ namespace Killendar.Shell
             _titleBarHeight = h;
             var row = RootGrid.RowDefinitions[0];
             if (h > 0) row.Height = new GridLength(h);
+#if NET48
             else row.SetResourceReference(RowDefinition.HeightProperty, "TitleBarGridLength");
+#else
+            else row.Height = TryFindResource("TitleBarGridLength") is GridLength themed ? themed : row.Height;
+#endif
             SyncCaptionHeight();
             // The tabs are sized from the bar.
             FitViewTabs();

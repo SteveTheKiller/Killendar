@@ -1,7 +1,9 @@
+using System.Windows.Media.Effects;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Windows;
+using System.Windows.Controls.Primitives;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -215,8 +217,8 @@ namespace Killendar.Views
 
         private void RefreshBodyShadow()
         {
-            _bodySurface.Effect = ThemeManager.Current == Theme.SE98 ? null
-                : new System.Windows.Media.Effects.DropShadowEffect
+            _bodySurface.Effect = ThemeManager.Current == Services.Theme.SE98 ? null
+                : new DropShadowEffect
                 {
                     Color = Colors.Black,
                     BlurRadius = 16,
@@ -323,13 +325,13 @@ namespace Killendar.Views
         }
 
         // A ScrollViewer has two scrollbars, so the orientation is checked rather than assumed.
-        private static System.Windows.Controls.Primitives.ScrollBar? FindVerticalBar(DependencyObject root)
+        private static ScrollBar? FindVerticalBar(DependencyObject root)
         {
             int n = System.Windows.Media.VisualTreeHelper.GetChildrenCount(root);
             for (int i = 0; i < n; i++)
             {
                 var c = System.Windows.Media.VisualTreeHelper.GetChild(root, i);
-                if (c is System.Windows.Controls.Primitives.ScrollBar sb &&
+                if (c is ScrollBar sb &&
                     sb.Orientation == Orientation.Vertical) return sb;
                 var deeper = FindVerticalBar(c);
                 if (deeper != null) return deeper;

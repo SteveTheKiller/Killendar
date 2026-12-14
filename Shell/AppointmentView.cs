@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Controls;
 using Killendar.Features;
 
 // MainWindow's side of the appointment panel: it satisfies IAppointmentView by forwarding to the
@@ -49,9 +50,9 @@ namespace Killendar.Shell
             AllDayToggle.Content = caption.StartsWith("[x] ") || caption.StartsWith("[ ] ")
                 ? caption.Substring(4) : caption;
             AllDayToggle.IsChecked = !timesVisible;
-            FieldStartLabel.SetResourceReference(System.Windows.Controls.TextBlock.TextProperty,
+            FieldStartLabel.SetResourceReference(TextBlock.TextProperty,
                 timesVisible ? "Str_Fld_Starts" : "Str_Fld_From");
-            FieldEndLabel.SetResourceReference(System.Windows.Controls.TextBlock.TextProperty,
+            FieldEndLabel.SetResourceReference(TextBlock.TextProperty,
                 timesVisible ? "Str_Fld_Ends" : "Str_Fld_Through");
             // Hidden, not Collapsed: the boxes keep their space so the rows do not jump.
             var vis = timesVisible ? Visibility.Visible : Visibility.Hidden;
@@ -116,7 +117,7 @@ namespace Killendar.Shell
         /// Typing in either start box moves the calendar's marker. TextChanged, not LostFocus: the
         /// point is to see where you are landing WHILE you type.
         /// </summary>
-        private void FieldStart_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        private void FieldStart_TextChanged(object sender, TextChangedEventArgs e)
         {
             _appointments?.StartEdited();
             // "The second Tuesday" is read from the start, so its choices follow the date as typed.

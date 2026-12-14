@@ -19,6 +19,9 @@ namespace Killendar.Features
         internal static bool IdleDue(TimeSpan idle, int minutes) =>
             minutes > 0 && idle >= TimeSpan.FromMinutes(minutes);
 
+#if !NET48
+        internal static TimeSpan IdleTime() => IdleClock.Elapsed;
+#else
         /// <summary>Time since the last keyboard or mouse input anywhere in this Windows session,
         /// so reading another window counts as being there.</summary>
         internal static TimeSpan IdleTime()
@@ -37,5 +40,6 @@ namespace Killendar.Features
 
         [DllImport("user32.dll")]
         private static extern bool GetLastInputInfo(ref LastInputInfo info);
+#endif
     }
 }

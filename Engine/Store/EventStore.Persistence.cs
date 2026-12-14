@@ -286,8 +286,8 @@ namespace Killendar.Services
             {
                 using var sha = System.Security.Cryptography.SHA256.Create();
                 string fingerprint = Convert.ToBase64String(sha.ComputeHash(
-                    System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(new
-                    { ev.Title, ev.Start, ev.End, ev.AllDay, ev.Location, ev.Description, ev.Categories })));
+                    System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(new RequestFingerprint(
+                        ev.Title, ev.Start, ev.End, ev.AllDay, ev.Location, ev.Description, ev.Categories), EngineJson.Plain)));
                 ev.Created = ev.Modified = DateTime.UtcNow;
                 FitMonthWeek(ev);
                 bool saved = Commit(() =>
@@ -304,7 +304,7 @@ namespace Killendar.Services
                         if (reader.Read())
                         {
                             response = reader.GetString(0) == fingerprint ? reader.GetString(1)
-                                : System.Text.Json.JsonSerializer.Serialize(new { error = "This requestId belongs to a different appointment." });
+                                : EngineJson.Error("This requestId belongs to a different appointment.");
                             return;
                         }
                     }
@@ -320,7 +320,7 @@ namespace Killendar.Services
                 });
                 if (!saved) response = null;
             });
-            return response ?? System.Text.Json.JsonSerializer.Serialize(new { error = "Killendar could not save the appointment: " + LoadError });
+            return response ?? EngineJson.Error("Killendar could not save the appointment: " + LoadError);
         }
 
         public void Update(CalendarEvent ev) => Recorded(() => UpdateRow(ev));
