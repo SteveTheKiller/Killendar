@@ -34,8 +34,8 @@ public sealed class AppIcon : Avalonia.Controls.Control
     {
         if (Bounds.Width <= 0 || Source == null) return;
         double scale = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
-        var frame = Frame(Source as Uri ?? DialogChrome.IconUri!, Math.Max(   // set at startup, before any window
-1, (int)Math.Round(Bounds.Width * scale)));
+        // The app's own icon is set at startup, before any window.
+        var frame = Frame(Source as Uri ?? DialogChrome.IconUri!, Math.Max(1, (int)Math.Round(Bounds.Width * scale)));
         context.DrawImage(frame, new Rect(0, 0, frame.PixelSize.Width, frame.PixelSize.Height), new Rect(Bounds.Size));
     }
 }

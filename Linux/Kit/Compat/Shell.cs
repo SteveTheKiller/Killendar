@@ -374,9 +374,12 @@ public class Window : Avalonia.Controls.Window
     {
         OnClosing((System.ComponentModel.CancelEventArgs)e);
         base.OnClosing(e);
-        // Wayland wants a window's menus gone before the window; labwc ends the whole session over it.
-        if (!e.Cancel) { KillerFamily.Compat.ContextMenu.CloseOn(this); Popup.CloseOn(this); }
+        if (!e.Cancel) CloseWhatHangsOnIt();
     }
+    /// <summary>Closes the window's menus, popups and tooltips. Wayland wants them gone before the window goes, and labwc
+    /// ends the whole session over one left open. Closing does it by itself; call it before Hide.</summary>
+    internal void CloseWhatHangsOnIt() { KillerFamily.Compat.ContextMenu.CloseOn(this); Popup.CloseOn(this); OpenTips.CloseOn(this); }
+    static Window() => OpenTips.Watch();
     protected virtual void OnStateChanged(EventArgs e) => StateChanged?.Invoke(this, e);
     public event EventHandler? StateChanged;
     public EventHook<MouseWheelEventArgs> PreviewMouseWheel { get => ((Avalonia.Controls.Control)this).PreviewMouseWheel; set { } }
@@ -387,6 +390,22 @@ public class Window : Avalonia.Controls.Window
         base.OnPropertyChanged(change);
         OnPropertyChanged(new DependencyPropertyChangedEventArgs(change.Property, change.OldValue, change.NewValue));
         if (change.Property == WindowStateProperty) OnStateChanged(EventArgs.Empty);
+    }
+}
+
+/// <summary>The tooltips on screen, so a window can put its own away before it goes.</summary>
+internal static class OpenTips
+{
+    private static readonly List<Avalonia.Controls.Control> Shown = [];
+    internal static void Watch() => Avalonia.Controls.ToolTip.IsOpenProperty.Changed.AddClassHandler<Avalonia.Controls.Control>((owner, change) =>
+    {
+        Shown.Remove(owner);
+        if (change.NewValue is true) Shown.Add(owner);
+    });
+    internal static void CloseOn(TopLevel window)
+    {
+        foreach (var owner in Shown.ToArray())
+            if (KillerFamily.Compat.ContextMenu.RootOf(owner) == window) Avalonia.Controls.ToolTip.SetIsOpen(owner, false);
     }
 }
 

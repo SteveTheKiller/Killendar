@@ -173,6 +173,16 @@ public class TextBox : Avalonia.Controls.TextBox
     public ScrollBarVisibility VerticalScrollBarVisibility { get => ScrollViewer.GetVerticalScrollBarVisibility(this); set => ScrollViewer.SetVerticalScrollBarVisibility(this, value); }
 }
 
+/// <summary>WPF's password field: a text box that shows dots and gives its text as Password.</summary>
+public class PasswordBox : TextBox
+{
+    // Its own theme, not the text box's.
+    protected override Type StyleKeyOverride => typeof(PasswordBox);
+    public PasswordBox() { PasswordChar = '●'; TextChanged += (_, _) => PasswordChanged?.Invoke(this, new RoutedEventArgs()); }
+    public string Password { get => Text ?? ""; set => Text = value; }
+    public event RoutedEventHandler? PasswordChanged;
+}
+
 public interface IValueConverter : Avalonia.Data.Converters.IValueConverter
 {
     new object Convert(object value, Type targetType, object parameter, CultureInfo culture);

@@ -1,4 +1,3 @@
-using Avalonia.Platform;
 using Tmds.DBus.Protocol;
 
 namespace KillerFamily.Shell;
@@ -15,14 +14,15 @@ internal sealed partial class CloseToTray
     private string _appName = "";
     private Func<string, string> _loc = null!;
     private Func<bool> _isEnabled = null!;
-    private TrayIcon? _icon;
+    private KeptTrayIcon _icon = null!;
     private bool _exiting, _listening, _markup;
     private uint _shown;
 
     internal static CloseToTray Attach(Window window, string appName, Func<string, string> loc, Func<bool> isEnabled, Func<Avalonia.Controls.Control>? brand = null)
     {
         var tray = new CloseToTray { _window = window, _appName = appName, _loc = loc, _isEnabled = isEnabled };
-        window.Closed += (_, _) => tray.HideIcon();
+        tray._icon = new(appName, new Uri("avares://Killendar/Resources/kd-icon.png"), tray.ShowWindow, tray.Exit);
+        window.Closed += (_, _) => tray._icon.Remove();
         return tray;
     }
     internal static Avalonia.Controls.Control Brand(Avalonia.Controls.Control icon, string lead, string accent) => icon;
@@ -33,12 +33,9 @@ internal sealed partial class CloseToTray
         if (_exiting || !_isEnabled() || e is WindowClosingEventArgs { CloseReason: WindowCloseReason.ApplicationShutdown or WindowCloseReason.OSShutdown }) return false;
         e.Cancel = true;
         if (AskingDialog() is { } dialog) { dialog.Activate(); return true; }
-        // Wayland wants a window's menus gone before the window.
-        KillerFamily.Compat.ContextMenu.CloseOn(_window);
-        Popup.CloseOn(_window);
-        Killendar.Controls.OpenTips.CloseOn(_window);
+        _window.CloseWhatHangsOnIt();
         _window.Hide();
-        ShowIcon();
+        _icon.Show(string.Format(_loc("Str_Tray_Open"), _appName), _loc("Str_Tray_Exit"));   // without a tray, opening the app again is the way back
         return true;
     }
 
@@ -61,37 +58,6 @@ internal sealed partial class CloseToTray
 
     /// <summary>A dialog waiting for an answer. A desktop can close the window behind it, which would put the dialog away unanswered.</summary>
     private Avalonia.Controls.Window? AskingDialog() => _window.OwnedWindows.LastOrDefault(w => w.IsVisible);
-
-    // ---- The icon. It comes the first time the window goes away and stays until the app ends: Ubuntu's tray keeps
-    // showing an icon that was taken back, so a new one each time would pile up. ----
-    private void ShowIcon()
-    {
-        try
-        {
-            string openText = string.Format(_loc("Str_Tray_Open"), _appName), exitText = _loc("Str_Tray_Exit");
-            if (_icon != null)
-            {
-                if (_icon.Menu is { Items: [NativeMenuItem first, NativeMenuItem last] }) (first.Header, last.Header) = (openText, exitText);   // the language can have changed
-                return;
-            }
-            NativeMenuItem open = new(openText), exit = new(exitText);
-            open.Click += (_, _) => ShowWindow();
-            exit.Click += (_, _) => Exit();
-            using var picture = AssetLoader.Open(new Uri("avares://Killendar/Resources/kd-icon.png"));
-            _icon = new TrayIcon { Icon = new WindowIcon(picture), ToolTipText = _appName, Menu = new NativeMenu { Items = { open, exit } } };
-            _icon.Clicked += (_, _) => ShowWindow();
-            TrayIcon.SetIcons(Application.Current!, [_icon]);   // it reaches the desktop only as the application's own icon
-        }
-        catch { HideIcon(); }   // no session bus: opening the app again is the way back
-    }
-    private void HideIcon()
-    {
-        var icon = _icon;
-        _icon = null;
-        if (icon == null) return;
-        Application.Current?.ClearValue(TrayIcon.IconsProperty);
-        icon.Dispose();
-    }
 
     // ---- Notifications ----
     /// <summary>Shows a notification unless the window is in front. Clicking it brings the window back. A newer one takes the place of the last.</summary>

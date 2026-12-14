@@ -340,6 +340,27 @@ def configure(namespaces='',row='x:Object',rows=None,late_bound=(),own_hints=())
     if namespaces: HEAD=HEAD.replace(' xmlns:svc=',f' {namespaces} xmlns:svc=',1)
     ROW=rowtype[0]=row
     ROWS.update(rows or {}); LATE_BOUND.update(late_bound); OWN_HINTS.update(own_hints)
+FOLLOWS={'Content','Text','Foreground','Background','BorderBrush','BorderThickness','CornerRadius','Margin','Padding','FontFamily','FontSize','Fill'}
+def followed(s):
+    """Named elements outside templates and styles take their theme references through c:Wpf.Follow."""
+    depth=0; out=[]
+    for part in re.split(r'(<[^<>]*>)',s):
+        m=re.match(r'<(/?)(\w+:)?(ControlTemplate|DataTemplate|Style|ControlTheme)\b',part)
+        if m and not part.endswith('/>'): depth+=-1 if m.group(1) else 1
+        elif depth==0 and part.startswith('<') and re.search(r'\sx?:?Name="',part):
+            refs=[(k,v) for k,v in re.findall(r'\s(\w+)="\{DynamicResource ([^}"]+)\}"',part) if k in FOLLOWS]
+            if refs:
+                for k,v in refs: part=part.replace(' %s="{DynamicResource %s}"'%(k,v),'',1)
+                cut=-2 if part.endswith('/>') else -1
+                part=part[:cut]+' c:Wpf.Follow="%s"'%';'.join('%s=%s'%r for r in refs)+part[cut:]; auto['followed']+=len(refs)
+        out.append(part)
+    return ''.join(out)
+def follow_named():
+    """Call it once, before the pages, when the app's code sets colors, texts or margins on elements it named: in WPF
+    such a value stays, and a plain DynamicResource here would write over it at the next theme change."""
+    global write
+    plain=write
+    def write(p,s): plain(p,followed(s) if p.endswith('.axaml') and not s.startswith('<ResourceDictionary') else s)
 def run(name,f):
     for c in(auto,dropped,hand): c.clear()
     f(); stats[name]=(dict(auto),dict(dropped),dict(hand))

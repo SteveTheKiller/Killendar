@@ -1,4 +1,4 @@
-// What Killendar asks of WPF beyond the family compat layer in Kit. Each of these is a candidate for the Kit.
+// What Killendar asks of WPF beyond the family compat layer in Kit.
 global using AutomationPeer = Avalonia.Automation.Peers.AutomationPeer;
 global using AutomationControlType = Avalonia.Automation.Peers.AutomationControlType;
 global using FrameworkElementAutomationPeer = KillerFamily.Compat.ElementPeer;
@@ -26,16 +26,6 @@ namespace KillerFamily.Compat
         protected virtual Freezable CreateInstanceCore() => throw new NotSupportedException();
         protected void BeginAnimation(AvaloniaProperty property, AnimationTimeline? slide) =>
             Animator.Run(this, property, slide, GetValue(property) is double now ? now : 0, at => SetValue(property, at));
-    }
-
-    /// <summary>WPF's password field: a text box that shows dots and gives its text as Password.</summary>
-    public class PasswordBox : TextBox
-    {
-        // Its own theme, not the text box's.
-        protected override Type StyleKeyOverride => typeof(PasswordBox);
-        public PasswordBox() { PasswordChar = '●'; TextChanged += (_, _) => PasswordChanged?.Invoke(this, new RoutedEventArgs()); }
-        public string Password { get => Text ?? ""; set => Text = value; }
-        public event RoutedEventHandler? PasswordChanged;
     }
 
     /// <summary>Keeps a glyph's margin on its ink while its text or font changes.</summary>
@@ -208,29 +198,6 @@ namespace Microsoft.Win32
         private static SessionSwitchEventHandler? _switch;
         static SystemEvents() => Killendar.ScreenLock.Locked += () => _switch?.Invoke(typeof(SystemEvents), new(SessionSwitchReason.SessionLock));
         public static event SessionSwitchEventHandler? SessionSwitch { add { _switch += value; Killendar.ScreenLock.Watch(); } remove => _switch -= value; }
-    }
-}
-namespace Killendar.Controls
-{
-    /// <summary>Puts tooltips away before their window goes. Wayland wants a window's popups gone first; labwc ends the whole session over one left open.</summary>
-    internal static class OpenTips
-    {
-        private static readonly List<Avalonia.Controls.Control> Shown = [];
-        internal static void Watch()
-        {
-            Avalonia.Controls.ToolTip.IsOpenProperty.Changed.AddClassHandler<Avalonia.Controls.Control>((owner, change) =>
-            {
-                Shown.Remove(owner);
-                if (change.NewValue is true) Shown.Add(owner);
-            });
-            Avalonia.Controls.Control.LoadedEvent.AddClassHandler<Avalonia.Controls.Window>((window, _) => { window.Closing -= Closing; window.Closing += Closing; });
-        }
-        private static void Closing(object? window, WindowClosingEventArgs e) => CloseOn((TopLevel)window!);
-        internal static void CloseOn(TopLevel window)
-        {
-            foreach (var owner in Shown.ToArray())
-                if (KillerFamily.Compat.ContextMenu.RootOf(owner) == window) Avalonia.Controls.ToolTip.SetIsOpen(owner, false);
-        }
     }
 }
 namespace Killendar.Features

@@ -35,26 +35,7 @@ def but(f,*pairs):
         try: f()
         finally: w.write=real
     return go
-FOLLOWS={'Content','Text','Foreground','Background','BorderBrush','BorderThickness','CornerRadius','Margin','Padding','FontFamily','FontSize','Fill'}
-def follow(s):
-    """Named elements outside templates and styles take their theme references through c:Wpf.Follow."""
-    depth=0; out=[]
-    for part in re.split(r'(<[^<>]*>)',s):
-        m=re.match(r'<(/?)(\w+:)?(ControlTemplate|DataTemplate|Style|ControlTheme)\b',part)
-        if m and not part.endswith('/>'): depth+=-1 if m.group(1) else 1
-        elif depth==0 and part.startswith('<') and re.search(r'\sx?:?Name="',part):
-            refs=[(k,v) for k,v in re.findall(r'\s(\w+)="\{DynamicResource ([^}"]+)\}"',part) if k in FOLLOWS]
-            if refs:
-                for k,v in refs: part=part.replace(' %s="{DynamicResource %s}"'%(k,v),'',1)
-                cut=-2 if part.endswith('/>') else -1
-                part=part[:cut]+' c:Wpf.Follow="%s"'%';'.join('%s=%s'%r for r in refs)+part[cut:]; w.auto['followed']+=len(refs)
-        out.append(part)
-    return ''.join(out)
-_write=w.write
-def _followed(p,s):
-    if p.endswith('.axaml') and not s.lstrip().startswith('<ResourceDictionary') and 'Controls/Controls' not in p and 'AppStyles' not in p and 'Themes' not in p and 'Strings' not in p: s=follow(s)
-    _write(p,s)
-w.write=_followed
+w.follow_named()
 w.run('Controls.xaml (used part)',lambda:w.dictionary('Controls/Controls.xaml',CONTROLS))
 # A style cannot name an element of the template it styles, so the caption finds the chip's face as its nearest Border.
 w.run('AppStyles.xaml',but(lambda:w.dictionary('Controls/AppStyles.xaml'),('<Binding Path="Background" ElementName="border"/>','<Binding Path="Background" RelativeSource="{RelativeSource AncestorType=Border}"/>')))
