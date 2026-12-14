@@ -26,8 +26,12 @@ app=$root/opt/Killendar
 doc=$root/usr/share/doc/killendar
 [ "$(readlink "$root/usr/bin/killendar")" = /opt/Killendar/Killendar ] || fail "killendar is not on the PATH"
 entry=$root/usr/share/applications/Killendar.desktop
-program=$(sed -n 's/^Exec=\([^ ]*\).*/\1/p' "$entry")
-[ -x "$root$program" ] || fail "the menu entry starts $program, which is not in the package"
+programs=$(sed -n 's/^Exec=\([^ ]*\).*/\1/p' "$entry")
+[ -n "$programs" ] || fail "the menu entry starts nothing"
+for program in $programs; do   # Open, and Exit for a desktop without a tray
+    [ -x "$root$program" ] || fail "the menu entry starts $program, which is not in the package"
+done
+grep -qx 'Exec=/opt/Killendar/Killendar --exit' "$entry" || fail "the menu entry has no Exit"
 [ -f "$root/usr/share/icons/hicolor/128x128/apps/$(sed -n 's/^Icon=//p' "$entry").png" ] || fail "the menu entry's icon is missing"
 grep -q 'pattern="\*\.kcal"' "$root/usr/share/mime/packages/killendar.xml" || fail "calendar files have no type"
 [ -f "$app/libe_sqlcipher.so" ] || fail "the encrypted database library is missing"
