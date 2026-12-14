@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Texts that only the phone and tablet app has. Everything else comes from the Windows app's
+         own files in the Strings folder of the repository. -->
+    <sys:String x:Key="Str_Phone_Back">返回</sys:String>
+    <sys:String x:Key="Str_Phone_Actions">操作</sys:String>
+    <sys:String x:Key="Str_Phone_Working">請稍候</sys:String>
+
+    <sys:String x:Key="Str_Phone_Name">名稱</sys:String>
+    <sys:String x:Key="Str_Phone_NeedName">請先輸入名稱</sys:String>
+    <sys:String x:Key="Str_Phone_Create">建立</sys:String>
+    <sys:String x:Key="Str_Phone_OpenCopy">開啟電腦上的副本</sys:String>
+    <sys:String x:Key="Str_Phone_CopyNote">副本與原始檔案各自獨立。在這裡所做的變更不會自動回到電腦上。</sys:String>
+    <sys:String x:Key="Str_Phone_SaveCopy">儲存副本</sys:String>
+    <sys:String x:Key="Str_Phone_Share">分享</sys:String>
+    <sys:String x:Key="Str_Phone_NoKillendar">這個檔案不是 Killendar</sys:String>
+    <sys:String x:Key="Str_Phone_OtherFile">開啟其他 Killendar</sys:String>
+
+    <sys:String x:Key="Str_Phone_AllDay">整天</sys:String>
+    <sys:String x:Key="Str_Phone_NewCategory">新增類別</sys:String>
+    <sys:String x:Key="Str_Phone_Category">類別</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteBefore">提前 1 分鐘</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteLater">延後 1 分鐘</sys:String>
+    <sys:String x:Key="Str_Phone_PrevYear">上一年</sys:String>
+    <sys:String x:Key="Str_Phone_NextYear">下一年</sys:String>
+
+    <!-- The snooze buttons are side by side on a notification, so they have to be short. -->
+    <sys:String x:Key="Str_Phone_Reminder">提醒</sys:String>
+    <sys:String x:Key="Str_Phone_Snooze">{0} 分鐘後提醒</sys:String>
+    <sys:String x:Key="Str_Phone_SnoozeHour">1 小時後提醒</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOff">通知已關閉</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOffHint">允許通知後才能顯示提醒。</sys:String>
+
+    <sys:String x:Key="Str_Phone_Password">密碼</sys:String>
+    <sys:String x:Key="Str_Phone_PasswordOptional">密碼（選填）</sys:String>
+    <sys:String x:Key="Str_Phone_ConfirmPassword">確認密碼</sys:String>
+    <sys:String x:Key="Str_Phone_ShowPassword">顯示密碼</sys:String>
+    <sys:String x:Key="Str_Phone_HidePassword">隱藏密碼</sys:String>
+    <sys:String x:Key="Str_Phone_RemovePassword">要移除密碼嗎？</sys:String>
+    <sys:String x:Key="Str_Phone_Remove">移除</sys:String>
+
+    <sys:String x:Key="Str_Phone_Display">顯示</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreen">全螢幕</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreenHint">隱藏狀態列和導覽按鈕。從螢幕邊緣滑動即可顯示。</sys:String>
+    <sys:String x:Key="Str_Phone_Lock">鎖定</sys:String>
+    <sys:String x:Key="Str_Phone_LockScreen">螢幕鎖定時一併鎖定</sys:String>
+    <sys:String x:Key="Str_Phone_LockAfter">切換到其他應用程式多久後鎖定</sys:String>
+    <sys:String x:Key="Str_Phone_AtOnce">立即</sys:String>
+    <sys:String x:Key="Str_Phone_OneMinute">1 分鐘後</sys:String>
+
+    <sys:String x:Key="Str_Phone_Fingerprint">使用指紋解鎖</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintHint">您的密碼也一直有效。</sys:String>
+    <sys:String x:Key="Str_Phone_NeedsPassword">僅適用於設定密碼的 Killendar。</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintAsk">請輸入一次密碼。手機的安全硬體會保管密碼，而且只有您的指紋才能取出。</sys:String>
+    <sys:String x:Key="Str_Phone_Continue">繼續</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintFailed">手機無法保管密碼。指紋解鎖仍為關閉狀態。</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintGone">這支手機上的指紋已變更。請輸入密碼，然後在設定中重新開啟指紋解鎖。</sys:String>
+    <sys:String x:Key="Str_Phone_UseFingerprint">使用指紋</sys:String>
+    <sys:String x:Key="Str_Phone_UsePassword">使用密碼</sys:String>
+    <sys:String x:Key="Str_Phone_UnlockTitle">解鎖 {0}</sys:String>
+
+    <!-- Instead of the Windows app's texts, which name Windows. -->
+    <sys:String x:Key="Str_Date_FollowWindows">跟隨手機</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">依檔案自訂且這支手機上沒有的時區重複，因此保留第一個日期的時間：{0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">。{0} 個依這支手機上沒有的時區重複，保留第一個日期的時間</sys:String>
+</ResourceDictionary>

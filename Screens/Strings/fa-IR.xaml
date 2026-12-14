@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Texts that only the phone and tablet app has. Everything else comes from the Windows app's
+         own files in the Strings folder of the repository. -->
+    <sys:String x:Key="Str_Phone_Back">بازگشت</sys:String>
+    <sys:String x:Key="Str_Phone_Actions">اقدام‌ها</sys:String>
+    <sys:String x:Key="Str_Phone_Working">یک لحظه</sys:String>
+
+    <sys:String x:Key="Str_Phone_Name">نام</sys:String>
+    <sys:String x:Key="Str_Phone_NeedName">ابتدا یک نام وارد کنید</sys:String>
+    <sys:String x:Key="Str_Phone_Create">ایجاد</sys:String>
+    <sys:String x:Key="Str_Phone_OpenCopy">باز کردن یک نسخه از رایانه</sys:String>
+    <sys:String x:Key="Str_Phone_CopyNote">این نسخه از اصل جداست. آنچه اینجا تغییر می‌دهید خودبه‌خود به رایانه برنمی‌گردد.</sys:String>
+    <sys:String x:Key="Str_Phone_SaveCopy">ذخیره یک نسخه</sys:String>
+    <sys:String x:Key="Str_Phone_Share">هم‌رسانی</sys:String>
+    <sys:String x:Key="Str_Phone_NoKillendar">این فایل یک Killendar نیست</sys:String>
+    <sys:String x:Key="Str_Phone_OtherFile">باز کردن Killendar دیگر</sys:String>
+
+    <sys:String x:Key="Str_Phone_AllDay">تمام روز</sys:String>
+    <sys:String x:Key="Str_Phone_NewCategory">دسته جدید</sys:String>
+    <sys:String x:Key="Str_Phone_Category">دسته</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteBefore">یک دقیقه زودتر</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteLater">یک دقیقه دیرتر</sys:String>
+    <sys:String x:Key="Str_Phone_PrevYear">سال قبل</sys:String>
+    <sys:String x:Key="Str_Phone_NextYear">سال بعد</sys:String>
+
+    <!-- The snooze buttons are side by side on a notification, so they have to be short. -->
+    <sys:String x:Key="Str_Phone_Reminder">یادآور</sys:String>
+    <sys:String x:Key="Str_Phone_Snooze">تعویق {0} دقیقه</sys:String>
+    <sys:String x:Key="Str_Phone_SnoozeHour">تعویق 1 ساعت</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOff">اعلان‌ها خاموش است</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOffHint">تا زمانی که اجازه ندهید، یادآورها نمایش داده نمی‌شوند.</sys:String>
+
+    <sys:String x:Key="Str_Phone_Password">گذرواژه</sys:String>
+    <sys:String x:Key="Str_Phone_PasswordOptional">گذرواژه (اختیاری)</sys:String>
+    <sys:String x:Key="Str_Phone_ConfirmPassword">تأیید گذرواژه</sys:String>
+    <sys:String x:Key="Str_Phone_ShowPassword">نمایش گذرواژه</sys:String>
+    <sys:String x:Key="Str_Phone_HidePassword">پنهان کردن گذرواژه</sys:String>
+    <sys:String x:Key="Str_Phone_RemovePassword">گذرواژه حذف شود؟</sys:String>
+    <sys:String x:Key="Str_Phone_Remove">حذف</sys:String>
+
+    <sys:String x:Key="Str_Phone_Display">نمایش</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreen">تمام‌صفحه</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreenHint">نوار وضعیت و دکمه‌های پیمایش را پنهان می‌کند. برای دیدن آن‌ها از لبه صفحه بکشید.</sys:String>
+    <sys:String x:Key="Str_Phone_Lock">قفل</sys:String>
+    <sys:String x:Key="Str_Phone_LockScreen">قفل شدن همراه با صفحه</sys:String>
+    <sys:String x:Key="Str_Phone_LockAfter">قفل شدن پس از مدتی در برنامه‌ای دیگر</sys:String>
+    <sys:String x:Key="Str_Phone_AtOnce">بی‌درنگ</sys:String>
+    <sys:String x:Key="Str_Phone_OneMinute">پس از 1 دقیقه</sys:String>
+
+    <sys:String x:Key="Str_Phone_Fingerprint">باز کردن قفل با اثر انگشت</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintHint">گذرواژه شما هم همیشه کار می‌کند.</sys:String>
+    <sys:String x:Key="Str_Phone_NeedsPassword">فقط برای Killendar دارای گذرواژه.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintAsk">گذرواژه را یک بار وارد کنید. سخت‌افزار امن گوشی آن را نگه می‌دارد و فقط با اثر انگشت شما تحویل می‌دهد.</sys:String>
+    <sys:String x:Key="Str_Phone_Continue">ادامه</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintFailed">گوشی نتوانست گذرواژه را نگه دارد. باز کردن قفل با اثر انگشت خاموش می‌ماند.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintGone">اثر انگشت‌های این گوشی تغییر کرده‌اند. گذرواژه خود را وارد کنید و سپس باز کردن قفل با اثر انگشت را دوباره در تنظیمات روشن کنید.</sys:String>
+    <sys:String x:Key="Str_Phone_UseFingerprint">استفاده از اثر انگشت</sys:String>
+    <sys:String x:Key="Str_Phone_UsePassword">استفاده از گذرواژه</sys:String>
+    <sys:String x:Key="Str_Phone_UnlockTitle">باز کردن قفل {0}</sys:String>
+
+    <!-- Instead of the Windows app's texts, which name Windows. -->
+    <sys:String x:Key="Str_Date_FollowWindows">پیروی از گوشی</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">تکرار در منطقه زمانی‌ای که فایل تعریف کرده و این گوشی ندارد، پس زمان‌های تاریخ اولشان را نگه می‌دارند: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. {0} مورد در منطقه زمانی‌ای که این گوشی ندارد تکرار می‌شود و زمان‌های تاریخ اولش را نگه می‌دارد</sys:String>
+</ResourceDictionary>

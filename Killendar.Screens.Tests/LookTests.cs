@@ -71,6 +71,33 @@ namespace Killendar.Screens.Tests
             foreach (var (_, file) in Words.Languages) Assert.NotEqual(file, Words.NameOf(file));
         }
 
+        private static Dictionary<string, string> PhoneTexts(string language)
+        {
+            using var stream = typeof(Words).Assembly.GetManifestResourceStream("PhoneStrings/" + language + ".xaml");
+            Assert.NotNull(stream);
+            System.Xml.Linq.XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
+            return System.Xml.Linq.XDocument.Load(stream).Root!.Elements().ToDictionary(e => (string)e.Attribute(x + "Key")!, e => e.Value);
+        }
+
+        public static TheoryData<string> OtherLanguages => [.. Words.Languages.Skip(1).Select(l => l.File)];
+
+        // A language may say more texts in its own way than English has here.
+        [Theory, MemberData(nameof(OtherLanguages))]
+        public void EveryLanguageHasThePhonesOwnTexts(string language)
+        {
+            const char shortDash = (char)0x2013, longDash = (char)0x2014;
+            var (english, texts) = (PhoneTexts("en-US"), PhoneTexts(language));
+            Assert.Empty(english.Keys.Except(texts.Keys));
+            Assert.All(texts.Values, text => Assert.False(string.IsNullOrWhiteSpace(text) || text.Contains(shortDash) || text.Contains(longDash) || text.Contains("TODO"), text));
+            foreach (var (key, said) in english)
+            {
+                Assert.Equal((said.Contains("{0}"), said.Count(c => c == '{')), (texts[key].Contains("{0}"), texts[key].Count(c => c == '{')));
+                if (said.Contains(' ')) Assert.NotEqual(said, texts[key]);
+            }
+            // They stand side by side on a notification.
+            Assert.All(new[] { "Str_Phone_Snooze", "Str_Phone_SnoozeHour" }, key => Assert.InRange(texts[key].Length, 1, 24));
+        }
+
         [Fact]
         public void TextsComeInTheLanguageWithoutTheDesktopsShortcuts()
         {

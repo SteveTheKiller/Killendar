@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Texts that only the phone and tablet app has. Everything else comes from the Windows app's
+         own files in the Strings folder of the repository. -->
+    <sys:String x:Key="Str_Phone_Back">Назад</sys:String>
+    <sys:String x:Key="Str_Phone_Actions">Дії</sys:String>
+    <sys:String x:Key="Str_Phone_Working">Хвилинку</sys:String>
+
+    <sys:String x:Key="Str_Phone_Name">Назва</sys:String>
+    <sys:String x:Key="Str_Phone_NeedName">Спершу введіть назву</sys:String>
+    <sys:String x:Key="Str_Phone_Create">Створити</sys:String>
+    <sys:String x:Key="Str_Phone_OpenCopy">Відкрити копію з комп'ютера</sys:String>
+    <sys:String x:Key="Str_Phone_CopyNote">Копія не пов'язана з оригіналом. Зміни, зроблені тут, самі на комп'ютер не повернуться.</sys:String>
+    <sys:String x:Key="Str_Phone_SaveCopy">Зберегти копію</sys:String>
+    <sys:String x:Key="Str_Phone_Share">Поділитися</sys:String>
+    <sys:String x:Key="Str_Phone_NoKillendar">Це не файл Killendar</sys:String>
+    <sys:String x:Key="Str_Phone_OtherFile">Відкрити інший Killendar</sys:String>
+
+    <sys:String x:Key="Str_Phone_AllDay">Увесь день</sys:String>
+    <sys:String x:Key="Str_Phone_NewCategory">Нова категорія</sys:String>
+    <sys:String x:Key="Str_Phone_Category">Категорія</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteBefore">На хвилину раніше</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteLater">На хвилину пізніше</sys:String>
+    <sys:String x:Key="Str_Phone_PrevYear">Попередній рік</sys:String>
+    <sys:String x:Key="Str_Phone_NextYear">Наступний рік</sys:String>
+
+    <!-- The snooze buttons are side by side on a notification, so they have to be short. -->
+    <sys:String x:Key="Str_Phone_Reminder">Нагадування</sys:String>
+    <sys:String x:Key="Str_Phone_Snooze">Відкласти на {0} хв</sys:String>
+    <sys:String x:Key="Str_Phone_SnoozeHour">Відкласти на 1 год</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOff">Сповіщення вимкнено</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOffHint">Нагадування не з'являтимуться, доки ви не дозволите сповіщення.</sys:String>
+
+    <sys:String x:Key="Str_Phone_Password">Пароль</sys:String>
+    <sys:String x:Key="Str_Phone_PasswordOptional">Пароль (необов'язково)</sys:String>
+    <sys:String x:Key="Str_Phone_ConfirmPassword">Підтвердьте пароль</sys:String>
+    <sys:String x:Key="Str_Phone_ShowPassword">Показати пароль</sys:String>
+    <sys:String x:Key="Str_Phone_HidePassword">Сховати пароль</sys:String>
+    <sys:String x:Key="Str_Phone_RemovePassword">Прибрати пароль?</sys:String>
+    <sys:String x:Key="Str_Phone_Remove">Прибрати</sys:String>
+
+    <sys:String x:Key="Str_Phone_Display">Екран</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreen">Повний екран</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreenHint">Ховає рядок стану та кнопки навігації. Проведіть від краю, щоб їх побачити.</sys:String>
+    <sys:String x:Key="Str_Phone_Lock">Блокування</sys:String>
+    <sys:String x:Key="Str_Phone_LockScreen">Блокувати разом з екраном</sys:String>
+    <sys:String x:Key="Str_Phone_LockAfter">Блокувати після роботи в іншому застосунку</sys:String>
+    <sys:String x:Key="Str_Phone_AtOnce">Одразу</sys:String>
+    <sys:String x:Key="Str_Phone_OneMinute">Через 1 хв</sys:String>
+
+    <sys:String x:Key="Str_Phone_Fingerprint">Розблокування відбитком пальця</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintHint">Пароль теж завжди працює.</sys:String>
+    <sys:String x:Key="Str_Phone_NeedsPassword">Лише для Killendar із паролем.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintAsk">Введіть пароль один раз. Захищений модуль телефону збереже його й видасть лише за вашим відбитком пальця.</sys:String>
+    <sys:String x:Key="Str_Phone_Continue">Продовжити</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintFailed">Телефон не зміг зберегти пароль. Розблокування відбитком пальця залишається вимкненим.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintGone">Відбитки пальців на цьому телефоні змінилися. Введіть пароль, а потім знову ввімкніть розблокування відбитком пальця в налаштуваннях.</sys:String>
+    <sys:String x:Key="Str_Phone_UseFingerprint">За відбитком пальця</sys:String>
+    <sys:String x:Key="Str_Phone_UsePassword">Ввести пароль</sys:String>
+    <sys:String x:Key="Str_Phone_UnlockTitle">Розблокувати {0}</sys:String>
+
+    <!-- Instead of the Windows app's texts, which name Windows. -->
+    <sys:String x:Key="Str_Date_FollowWindows">Як на телефоні</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">Повторюються в часовому поясі, який задано у файлі й якого немає на цьому телефоні, тому зберігають час першої дати: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. {0} повторюються в часовому поясі, якого немає на цьому телефоні, і зберігають час першої дати</sys:String>
+</ResourceDictionary>

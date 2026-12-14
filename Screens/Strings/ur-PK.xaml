@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Texts that only the phone and tablet app has. Everything else comes from the Windows app's
+         own files in the Strings folder of the repository. -->
+    <sys:String x:Key="Str_Phone_Back">واپس</sys:String>
+    <sys:String x:Key="Str_Phone_Actions">کارروائیاں</sys:String>
+    <sys:String x:Key="Str_Phone_Working">ایک لمحہ</sys:String>
+
+    <sys:String x:Key="Str_Phone_Name">نام</sys:String>
+    <sys:String x:Key="Str_Phone_NeedName">پہلے کوئی نام درج کریں</sys:String>
+    <sys:String x:Key="Str_Phone_Create">بنائیں</sys:String>
+    <sys:String x:Key="Str_Phone_OpenCopy">کمپیوٹر سے ایک نقل کھولیں</sys:String>
+    <sys:String x:Key="Str_Phone_CopyNote">نقل اصل سے الگ ہوتی ہے۔ یہاں کی گئی تبدیلیاں خود بخود کمپیوٹر پر واپس نہیں جاتیں۔</sys:String>
+    <sys:String x:Key="Str_Phone_SaveCopy">ایک نقل محفوظ کریں</sys:String>
+    <sys:String x:Key="Str_Phone_Share">شیئر کریں</sys:String>
+    <sys:String x:Key="Str_Phone_NoKillendar">یہ فائل Killendar نہیں ہے</sys:String>
+    <sys:String x:Key="Str_Phone_OtherFile">دوسرا Killendar کھولیں</sys:String>
+
+    <sys:String x:Key="Str_Phone_AllDay">پورا دن</sys:String>
+    <sys:String x:Key="Str_Phone_NewCategory">نیا زمرہ</sys:String>
+    <sys:String x:Key="Str_Phone_Category">زمرہ</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteBefore">ایک منٹ پہلے کریں</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteLater">ایک منٹ بعد کریں</sys:String>
+    <sys:String x:Key="Str_Phone_PrevYear">پچھلا سال</sys:String>
+    <sys:String x:Key="Str_Phone_NextYear">اگلا سال</sys:String>
+
+    <!-- The snooze buttons are side by side on a notification, so they have to be short. -->
+    <sys:String x:Key="Str_Phone_Reminder">یاددہانی</sys:String>
+    <sys:String x:Key="Str_Phone_Snooze">{0} منٹ مؤخر</sys:String>
+    <sys:String x:Key="Str_Phone_SnoozeHour">1 گھنٹہ مؤخر</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOff">اطلاعات بند ہیں</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOffHint">اجازت دینے تک یاددہانیاں نہیں دکھائی جا سکتیں۔</sys:String>
+
+    <sys:String x:Key="Str_Phone_Password">پاس ورڈ</sys:String>
+    <sys:String x:Key="Str_Phone_PasswordOptional">پاس ورڈ (اختیاری)</sys:String>
+    <sys:String x:Key="Str_Phone_ConfirmPassword">پاس ورڈ کی تصدیق کریں</sys:String>
+    <sys:String x:Key="Str_Phone_ShowPassword">پاس ورڈ دکھائیں</sys:String>
+    <sys:String x:Key="Str_Phone_HidePassword">پاس ورڈ چھپائیں</sys:String>
+    <sys:String x:Key="Str_Phone_RemovePassword">پاس ورڈ ہٹائیں؟</sys:String>
+    <sys:String x:Key="Str_Phone_Remove">ہٹائیں</sys:String>
+
+    <sys:String x:Key="Str_Phone_Display">ڈسپلے</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreen">فل اسکرین</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreenHint">اسٹیٹس بار اور نیویگیشن بٹن چھپاتا ہے۔ انہیں دیکھنے کے لیے کنارے سے سوائپ کریں۔</sys:String>
+    <sys:String x:Key="Str_Phone_Lock">قفل</sys:String>
+    <sys:String x:Key="Str_Phone_LockScreen">اسکرین لاک ہونے پر مقفل کریں</sys:String>
+    <sys:String x:Key="Str_Phone_LockAfter">دوسری ایپ میں کچھ وقت کے بعد مقفل کریں</sys:String>
+    <sys:String x:Key="Str_Phone_AtOnce">فوراً</sys:String>
+    <sys:String x:Key="Str_Phone_OneMinute">1 منٹ بعد</sys:String>
+
+    <sys:String x:Key="Str_Phone_Fingerprint">فنگر پرنٹ سے غیر مقفل کریں</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintHint">آپ کا پاس ورڈ بھی ہمیشہ کام کرتا ہے۔</sys:String>
+    <sys:String x:Key="Str_Phone_NeedsPassword">صرف پاس ورڈ والے Killendar کے لیے۔</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintAsk">پاس ورڈ ایک بار درج کریں۔ فون کا محفوظ ہارڈویئر اسے رکھتا ہے اور صرف آپ کے فنگر پرنٹ پر دیتا ہے۔</sys:String>
+    <sys:String x:Key="Str_Phone_Continue">جاری رکھیں</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintFailed">فون پاس ورڈ نہیں رکھ سکا۔ فنگر پرنٹ سے غیر مقفل کرنا بند رہے گا۔</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintGone">اس فون کے فنگر پرنٹ بدل گئے ہیں۔ اپنا پاس ورڈ درج کریں، پھر ترتیبات میں فنگر پرنٹ سے غیر مقفل کرنا دوبارہ آن کریں۔</sys:String>
+    <sys:String x:Key="Str_Phone_UseFingerprint">فنگر پرنٹ استعمال کریں</sys:String>
+    <sys:String x:Key="Str_Phone_UsePassword">پاس ورڈ استعمال کریں</sys:String>
+    <sys:String x:Key="Str_Phone_UnlockTitle">{0} کو غیر مقفل کریں</sys:String>
+
+    <!-- Instead of the Windows app's texts, which name Windows. -->
+    <sys:String x:Key="Str_Date_FollowWindows">فون کے مطابق</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">فائل میں بیان کردہ ایسے ٹائم زون پر دہرائی جاتی ہیں جو اس فون میں نہیں ہے، اس لیے وہ اپنی پہلی تاریخ کے اوقات رکھتی ہیں: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">۔ {0} ایسے ٹائم زون پر دہرائی جاتی ہیں جو اس فون میں نہیں ہے اور اپنی پہلی تاریخ کے اوقات رکھتی ہیں</sys:String>
+</ResourceDictionary>

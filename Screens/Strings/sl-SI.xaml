@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Texts that only the phone and tablet app has. Everything else comes from the Windows app's
+         own files in the Strings folder of the repository. -->
+    <sys:String x:Key="Str_Phone_Back">Nazaj</sys:String>
+    <sys:String x:Key="Str_Phone_Actions">Dejanja</sys:String>
+    <sys:String x:Key="Str_Phone_Working">Trenutek</sys:String>
+
+    <sys:String x:Key="Str_Phone_Name">Ime</sys:String>
+    <sys:String x:Key="Str_Phone_NeedName">Najprej vnesi ime</sys:String>
+    <sys:String x:Key="Str_Phone_Create">Ustvari</sys:String>
+    <sys:String x:Key="Str_Phone_OpenCopy">Odpri kopijo iz računalnika</sys:String>
+    <sys:String x:Key="Str_Phone_CopyNote">Kopija je ločena od izvirnika. Kar spremeniš tukaj, se ne prenese samodejno nazaj v računalnik.</sys:String>
+    <sys:String x:Key="Str_Phone_SaveCopy">Shrani kopijo</sys:String>
+    <sys:String x:Key="Str_Phone_Share">Deli</sys:String>
+    <sys:String x:Key="Str_Phone_NoKillendar">Ta datoteka ni Killendar</sys:String>
+    <sys:String x:Key="Str_Phone_OtherFile">Uporabi drug Killendar</sys:String>
+
+    <sys:String x:Key="Str_Phone_AllDay">Ves dan</sys:String>
+    <sys:String x:Key="Str_Phone_NewCategory">Nova kategorija</sys:String>
+    <sys:String x:Key="Str_Phone_Category">Kategorija</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteBefore">Minuto prej</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteLater">Minuto pozneje</sys:String>
+    <sys:String x:Key="Str_Phone_PrevYear">Prejšnje leto</sys:String>
+    <sys:String x:Key="Str_Phone_NextYear">Naslednje leto</sys:String>
+
+    <!-- The snooze buttons are side by side on a notification, so they have to be short. -->
+    <sys:String x:Key="Str_Phone_Reminder">Opomnik</sys:String>
+    <sys:String x:Key="Str_Phone_Snooze">Odloži za {0} min</sys:String>
+    <sys:String x:Key="Str_Phone_SnoozeHour">Odloži za 1 uro</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOff">Obvestila so izklopljena</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOffHint">Opomnikov ni mogoče prikazati, dokler obvestila niso dovoljena.</sys:String>
+
+    <sys:String x:Key="Str_Phone_Password">Geslo</sys:String>
+    <sys:String x:Key="Str_Phone_PasswordOptional">Geslo (neobvezno)</sys:String>
+    <sys:String x:Key="Str_Phone_ConfirmPassword">Potrdi geslo</sys:String>
+    <sys:String x:Key="Str_Phone_ShowPassword">Pokaži geslo</sys:String>
+    <sys:String x:Key="Str_Phone_HidePassword">Skrij geslo</sys:String>
+    <sys:String x:Key="Str_Phone_RemovePassword">Želiš odstraniti geslo?</sys:String>
+    <sys:String x:Key="Str_Phone_Remove">Odstrani</sys:String>
+
+    <sys:String x:Key="Str_Phone_Display">Zaslon</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreen">Celozaslonski način</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreenHint">Skrije vrstico stanja in gumbe za krmarjenje. Za prikaz podrsni z roba.</sys:String>
+    <sys:String x:Key="Str_Phone_Lock">Zaklepanje</sys:String>
+    <sys:String x:Key="Str_Phone_LockScreen">Zakleni ob zaklepu zaslona</sys:String>
+    <sys:String x:Key="Str_Phone_LockAfter">Zakleni po času v drugi aplikaciji</sys:String>
+    <sys:String x:Key="Str_Phone_AtOnce">Takoj</sys:String>
+    <sys:String x:Key="Str_Phone_OneMinute">Po 1 minuti</sys:String>
+
+    <sys:String x:Key="Str_Phone_Fingerprint">Odkleni s prstnim odtisom</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintHint">Vedno deluje tudi geslo.</sys:String>
+    <sys:String x:Key="Str_Phone_NeedsPassword">Samo za Killendar z geslom.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintAsk">Geslo vnesi enkrat. Varna strojna oprema telefona ga hrani in ga izda samo za tvoj prstni odtis.</sys:String>
+    <sys:String x:Key="Str_Phone_Continue">Nadaljuj</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintFailed">Telefon ni mogel shraniti gesla. Odklepanje s prstnim odtisom ostaja izklopljeno.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintGone">Prstni odtisi v tem telefonu so se spremenili. Vnesi geslo, nato v nastavitvah znova vklopi odklepanje s prstnim odtisom.</sys:String>
+    <sys:String x:Key="Str_Phone_UseFingerprint">Uporabi prstni odtis</sys:String>
+    <sys:String x:Key="Str_Phone_UsePassword">Uporabi geslo</sys:String>
+    <sys:String x:Key="Str_Phone_UnlockTitle">Odkleni {0}</sys:String>
+
+    <!-- Instead of the Windows app's texts, which name Windows. -->
+    <sys:String x:Key="Str_Date_FollowWindows">Uporabi nastavitev telefona</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">Ponavljajo se v časovnem pasu, ki ga določa datoteka in ga telefon nima, zato ohranijo čase prvega datuma: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. {0} se ponavlja v časovnem pasu, ki ga telefon nima, in ohrani čase prvega datuma</sys:String>
+</ResourceDictionary>

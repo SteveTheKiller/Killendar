@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Texts that only the phone and tablet app has. Everything else comes from the Windows app's
+         own files in the Strings folder of the repository. -->
+    <sys:String x:Key="Str_Phone_Back">Назад</sys:String>
+    <sys:String x:Key="Str_Phone_Actions">Действия</sys:String>
+    <sys:String x:Key="Str_Phone_Working">Одну минуту</sys:String>
+
+    <sys:String x:Key="Str_Phone_Name">Название</sys:String>
+    <sys:String x:Key="Str_Phone_NeedName">Сначала введите название</sys:String>
+    <sys:String x:Key="Str_Phone_Create">Создать</sys:String>
+    <sys:String x:Key="Str_Phone_OpenCopy">Открыть копию с компьютера</sys:String>
+    <sys:String x:Key="Str_Phone_CopyNote">Копия не связана с оригиналом. Изменения, сделанные здесь, сами на компьютер не вернутся.</sys:String>
+    <sys:String x:Key="Str_Phone_SaveCopy">Сохранить копию</sys:String>
+    <sys:String x:Key="Str_Phone_Share">Поделиться</sys:String>
+    <sys:String x:Key="Str_Phone_NoKillendar">Это не файл Killendar</sys:String>
+    <sys:String x:Key="Str_Phone_OtherFile">Открыть другой Killendar</sys:String>
+
+    <sys:String x:Key="Str_Phone_AllDay">Весь день</sys:String>
+    <sys:String x:Key="Str_Phone_NewCategory">Новая категория</sys:String>
+    <sys:String x:Key="Str_Phone_Category">Категория</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteBefore">На минуту раньше</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteLater">На минуту позже</sys:String>
+    <sys:String x:Key="Str_Phone_PrevYear">Предыдущий год</sys:String>
+    <sys:String x:Key="Str_Phone_NextYear">Следующий год</sys:String>
+
+    <!-- The snooze buttons are side by side on a notification, so they have to be short. -->
+    <sys:String x:Key="Str_Phone_Reminder">Напоминание</sys:String>
+    <sys:String x:Key="Str_Phone_Snooze">Отложить на {0} мин</sys:String>
+    <sys:String x:Key="Str_Phone_SnoozeHour">Отложить на 1 час</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOff">Уведомления отключены</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOffHint">Напоминания не появятся, пока вы не разрешите уведомления.</sys:String>
+
+    <sys:String x:Key="Str_Phone_Password">Пароль</sys:String>
+    <sys:String x:Key="Str_Phone_PasswordOptional">Пароль (необязательно)</sys:String>
+    <sys:String x:Key="Str_Phone_ConfirmPassword">Подтвердите пароль</sys:String>
+    <sys:String x:Key="Str_Phone_ShowPassword">Показать пароль</sys:String>
+    <sys:String x:Key="Str_Phone_HidePassword">Скрыть пароль</sys:String>
+    <sys:String x:Key="Str_Phone_RemovePassword">Убрать пароль?</sys:String>
+    <sys:String x:Key="Str_Phone_Remove">Убрать</sys:String>
+
+    <sys:String x:Key="Str_Phone_Display">Экран</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreen">Полный экран</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreenHint">Скрывает строку состояния и кнопки навигации. Проведите от края, чтобы их увидеть.</sys:String>
+    <sys:String x:Key="Str_Phone_Lock">Блокировка</sys:String>
+    <sys:String x:Key="Str_Phone_LockScreen">Блокировать вместе с экраном</sys:String>
+    <sys:String x:Key="Str_Phone_LockAfter">Блокировать после работы в другом приложении</sys:String>
+    <sys:String x:Key="Str_Phone_AtOnce">Сразу</sys:String>
+    <sys:String x:Key="Str_Phone_OneMinute">Через 1 мин</sys:String>
+
+    <sys:String x:Key="Str_Phone_Fingerprint">Разблокировка отпечатком пальца</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintHint">Пароль тоже всегда работает.</sys:String>
+    <sys:String x:Key="Str_Phone_NeedsPassword">Только для Killendar с паролем.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintAsk">Введите пароль один раз. Защищённый модуль телефона сохранит его и выдаст только по вашему отпечатку пальца.</sys:String>
+    <sys:String x:Key="Str_Phone_Continue">Продолжить</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintFailed">Телефон не смог сохранить пароль. Разблокировка отпечатком пальца остаётся выключенной.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintGone">Отпечатки пальцев на этом телефоне изменились. Введите пароль, а затем снова включите разблокировку отпечатком пальца в настройках.</sys:String>
+    <sys:String x:Key="Str_Phone_UseFingerprint">По отпечатку пальца</sys:String>
+    <sys:String x:Key="Str_Phone_UsePassword">Ввести пароль</sys:String>
+    <sys:String x:Key="Str_Phone_UnlockTitle">Разблокировать {0}</sys:String>
+
+    <!-- Instead of the Windows app's texts, which name Windows. -->
+    <sys:String x:Key="Str_Date_FollowWindows">Как на телефоне</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">Повторяются в часовом поясе, который задан в файле и которого нет на этом телефоне, поэтому сохраняют время первой даты: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. {0} повторяются в часовом поясе, которого нет на этом телефоне, и сохраняют время первой даты</sys:String>
+</ResourceDictionary>

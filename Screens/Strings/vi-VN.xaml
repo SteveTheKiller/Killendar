@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Texts that only the phone and tablet app has. Everything else comes from the Windows app's
+         own files in the Strings folder of the repository. -->
+    <sys:String x:Key="Str_Phone_Back">Quay lại</sys:String>
+    <sys:String x:Key="Str_Phone_Actions">Thao tác</sys:String>
+    <sys:String x:Key="Str_Phone_Working">Chờ một chút</sys:String>
+
+    <sys:String x:Key="Str_Phone_Name">Tên</sys:String>
+    <sys:String x:Key="Str_Phone_NeedName">Hãy nhập tên trước</sys:String>
+    <sys:String x:Key="Str_Phone_Create">Tạo</sys:String>
+    <sys:String x:Key="Str_Phone_OpenCopy">Mở bản sao từ máy tính</sys:String>
+    <sys:String x:Key="Str_Phone_CopyNote">Bản sao tách biệt với bản gốc. Những gì bạn thay đổi ở đây không tự quay về máy tính.</sys:String>
+    <sys:String x:Key="Str_Phone_SaveCopy">Lưu bản sao</sys:String>
+    <sys:String x:Key="Str_Phone_Share">Chia sẻ</sys:String>
+    <sys:String x:Key="Str_Phone_NoKillendar">Tệp này không phải là Killendar</sys:String>
+    <sys:String x:Key="Str_Phone_OtherFile">Dùng Killendar khác</sys:String>
+
+    <sys:String x:Key="Str_Phone_AllDay">Cả ngày</sys:String>
+    <sys:String x:Key="Str_Phone_NewCategory">Danh mục mới</sys:String>
+    <sys:String x:Key="Str_Phone_Category">Danh mục</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteBefore">Sớm hơn một phút</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteLater">Muộn hơn một phút</sys:String>
+    <sys:String x:Key="Str_Phone_PrevYear">Năm trước</sys:String>
+    <sys:String x:Key="Str_Phone_NextYear">Năm tiếp theo</sys:String>
+
+    <!-- The snooze buttons are side by side on a notification, so they have to be short. -->
+    <sys:String x:Key="Str_Phone_Reminder">Nhắc nhở</sys:String>
+    <sys:String x:Key="Str_Phone_Snooze">Báo lại {0} phút</sys:String>
+    <sys:String x:Key="Str_Phone_SnoozeHour">Báo lại 1 giờ</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOff">Thông báo đang tắt</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOffHint">Chưa thể hiển thị nhắc nhở cho đến khi bạn cho phép.</sys:String>
+
+    <sys:String x:Key="Str_Phone_Password">Mật khẩu</sys:String>
+    <sys:String x:Key="Str_Phone_PasswordOptional">Mật khẩu (không bắt buộc)</sys:String>
+    <sys:String x:Key="Str_Phone_ConfirmPassword">Xác nhận mật khẩu</sys:String>
+    <sys:String x:Key="Str_Phone_ShowPassword">Hiện mật khẩu</sys:String>
+    <sys:String x:Key="Str_Phone_HidePassword">Ẩn mật khẩu</sys:String>
+    <sys:String x:Key="Str_Phone_RemovePassword">Xóa mật khẩu?</sys:String>
+    <sys:String x:Key="Str_Phone_Remove">Xóa</sys:String>
+
+    <sys:String x:Key="Str_Phone_Display">Màn hình</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreen">Toàn màn hình</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreenHint">Ẩn thanh trạng thái và các nút điều hướng. Vuốt từ cạnh màn hình để xem chúng.</sys:String>
+    <sys:String x:Key="Str_Phone_Lock">Khóa</sys:String>
+    <sys:String x:Key="Str_Phone_LockScreen">Khóa khi màn hình khóa</sys:String>
+    <sys:String x:Key="Str_Phone_LockAfter">Khóa sau một thời gian ở ứng dụng khác</sys:String>
+    <sys:String x:Key="Str_Phone_AtOnce">Ngay lập tức</sys:String>
+    <sys:String x:Key="Str_Phone_OneMinute">Sau 1 phút</sys:String>
+
+    <sys:String x:Key="Str_Phone_Fingerprint">Mở khóa bằng vân tay</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintHint">Mật khẩu của bạn cũng luôn dùng được.</sys:String>
+    <sys:String x:Key="Str_Phone_NeedsPassword">Chỉ dành cho Killendar có mật khẩu.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintAsk">Nhập mật khẩu một lần. Phần cứng bảo mật của điện thoại sẽ giữ mật khẩu và chỉ đưa ra khi có vân tay của bạn.</sys:String>
+    <sys:String x:Key="Str_Phone_Continue">Tiếp tục</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintFailed">Điện thoại không thể giữ mật khẩu. Mở khóa bằng vân tay vẫn tắt.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintGone">Vân tay trên điện thoại này đã thay đổi. Hãy nhập mật khẩu, rồi bật lại mở khóa bằng vân tay trong phần cài đặt.</sys:String>
+    <sys:String x:Key="Str_Phone_UseFingerprint">Dùng vân tay</sys:String>
+    <sys:String x:Key="Str_Phone_UsePassword">Dùng mật khẩu</sys:String>
+    <sys:String x:Key="Str_Phone_UnlockTitle">Mở khóa {0}</sys:String>
+
+    <!-- Instead of the Windows app's texts, which name Windows. -->
+    <sys:String x:Key="Str_Date_FollowWindows">Theo điện thoại</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">Lặp lại theo múi giờ do tệp tự định nghĩa mà điện thoại này không có, nên giữ giờ của ngày đầu tiên: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. {0} lặp lại theo múi giờ điện thoại này không có và giữ giờ của ngày đầu tiên</sys:String>
+</ResourceDictionary>

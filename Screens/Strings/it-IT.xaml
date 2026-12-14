@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Texts that only the phone and tablet app has. Everything else comes from the Windows app's
+         own files in the Strings folder of the repository. -->
+    <sys:String x:Key="Str_Phone_Back">Indietro</sys:String>
+    <sys:String x:Key="Str_Phone_Actions">Azioni</sys:String>
+    <sys:String x:Key="Str_Phone_Working">Un momento</sys:String>
+
+    <sys:String x:Key="Str_Phone_Name">Nome</sys:String>
+    <sys:String x:Key="Str_Phone_NeedName">Inserisci prima un nome</sys:String>
+    <sys:String x:Key="Str_Phone_Create">Crea</sys:String>
+    <sys:String x:Key="Str_Phone_OpenCopy">Apri una copia da un computer</sys:String>
+    <sys:String x:Key="Str_Phone_CopyNote">Una copia è separata dall'originale. Ciò che modifichi qui non torna da solo sul computer.</sys:String>
+    <sys:String x:Key="Str_Phone_SaveCopy">Salva una copia</sys:String>
+    <sys:String x:Key="Str_Phone_Share">Condividi</sys:String>
+    <sys:String x:Key="Str_Phone_NoKillendar">Questo file non è un Killendar</sys:String>
+    <sys:String x:Key="Str_Phone_OtherFile">Usa un altro Killendar</sys:String>
+
+    <sys:String x:Key="Str_Phone_AllDay">Tutto il giorno</sys:String>
+    <sys:String x:Key="Str_Phone_NewCategory">Nuova categoria</sys:String>
+    <sys:String x:Key="Str_Phone_Category">Categoria</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteBefore">Un minuto prima</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteLater">Un minuto dopo</sys:String>
+    <sys:String x:Key="Str_Phone_PrevYear">Anno precedente</sys:String>
+    <sys:String x:Key="Str_Phone_NextYear">Anno successivo</sys:String>
+
+    <!-- The snooze buttons are side by side on a notification, so they have to be short. -->
+    <sys:String x:Key="Str_Phone_Reminder">Promemoria</sys:String>
+    <sys:String x:Key="Str_Phone_Snooze">Posticipa {0} min</sys:String>
+    <sys:String x:Key="Str_Phone_SnoozeHour">Posticipa 1 ora</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOff">Le notifiche sono disattivate</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOffHint">I promemoria non possono essere mostrati finché non li consenti.</sys:String>
+
+    <sys:String x:Key="Str_Phone_Password">Password</sys:String>
+    <sys:String x:Key="Str_Phone_PasswordOptional">Password (facoltativa)</sys:String>
+    <sys:String x:Key="Str_Phone_ConfirmPassword">Conferma password</sys:String>
+    <sys:String x:Key="Str_Phone_ShowPassword">Mostra password</sys:String>
+    <sys:String x:Key="Str_Phone_HidePassword">Nascondi password</sys:String>
+    <sys:String x:Key="Str_Phone_RemovePassword">Rimuovere la password?</sys:String>
+    <sys:String x:Key="Str_Phone_Remove">Rimuovi</sys:String>
+
+    <sys:String x:Key="Str_Phone_Display">Schermo</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreen">Schermo intero</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreenHint">Nasconde la barra di stato e i pulsanti di navigazione. Scorri dal bordo per vederli.</sys:String>
+    <sys:String x:Key="Str_Phone_Lock">Blocco</sys:String>
+    <sys:String x:Key="Str_Phone_LockScreen">Blocca quando si blocca lo schermo</sys:String>
+    <sys:String x:Key="Str_Phone_LockAfter">Blocca dopo un tempo in un'altra app</sys:String>
+    <sys:String x:Key="Str_Phone_AtOnce">Subito</sys:String>
+    <sys:String x:Key="Str_Phone_OneMinute">Dopo 1 minuto</sys:String>
+
+    <sys:String x:Key="Str_Phone_Fingerprint">Sblocca con l'impronta digitale</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintHint">Anche la password funziona sempre.</sys:String>
+    <sys:String x:Key="Str_Phone_NeedsPassword">Solo per un Killendar con password.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintAsk">Inserisci la password una volta. L'hardware sicuro del telefono la conserva e la fornisce solo con la tua impronta digitale.</sys:String>
+    <sys:String x:Key="Str_Phone_Continue">Continua</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintFailed">Il telefono non è riuscito a conservare la password. Lo sblocco con l'impronta digitale resta disattivato.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintGone">Le impronte digitali su questo telefono sono cambiate. Inserisci la password, poi riattiva lo sblocco con l'impronta digitale nelle impostazioni.</sys:String>
+    <sys:String x:Key="Str_Phone_UseFingerprint">Usa l'impronta digitale</sys:String>
+    <sys:String x:Key="Str_Phone_UsePassword">Usa la password</sys:String>
+    <sys:String x:Key="Str_Phone_UnlockTitle">Sblocca {0}</sys:String>
+
+    <!-- Instead of the Windows app's texts, which name Windows. -->
+    <sys:String x:Key="Str_Date_FollowWindows">Segui il telefono</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">Si ripetono in un fuso orario definito dal file che questo telefono non ha, quindi mantengono gli orari della prima data: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. {0} si ripetono in un fuso orario che questo telefono non ha e mantengono gli orari della prima data</sys:String>
+</ResourceDictionary>

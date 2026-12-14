@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Texts that only the phone and tablet app has. Everything else comes from the Windows app's
+         own files in the Strings folder of the repository. -->
+    <sys:String x:Key="Str_Phone_Back">Артқа</sys:String>
+    <sys:String x:Key="Str_Phone_Actions">Әрекеттер</sys:String>
+    <sys:String x:Key="Str_Phone_Working">Бір сәт</sys:String>
+
+    <sys:String x:Key="Str_Phone_Name">Атауы</sys:String>
+    <sys:String x:Key="Str_Phone_NeedName">Алдымен атауын енгізіңіз</sys:String>
+    <sys:String x:Key="Str_Phone_Create">Жасау</sys:String>
+    <sys:String x:Key="Str_Phone_OpenCopy">Компьютерден көшірме ашу</sys:String>
+    <sys:String x:Key="Str_Phone_CopyNote">Көшірме түпнұсқадан бөлек. Осында өзгерткеніңіз компьютерге өздігінен қайтпайды.</sys:String>
+    <sys:String x:Key="Str_Phone_SaveCopy">Көшірмесін сақтау</sys:String>
+    <sys:String x:Key="Str_Phone_Share">Бөлісу</sys:String>
+    <sys:String x:Key="Str_Phone_NoKillendar">Бұл файл Killendar емес</sys:String>
+    <sys:String x:Key="Str_Phone_OtherFile">Басқа Killendar пайдалану</sys:String>
+
+    <sys:String x:Key="Str_Phone_AllDay">Күні бойы</sys:String>
+    <sys:String x:Key="Str_Phone_NewCategory">Жаңа санат</sys:String>
+    <sys:String x:Key="Str_Phone_Category">Санат</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteBefore">Бір минут ертерек</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteLater">Бір минут кейінірек</sys:String>
+    <sys:String x:Key="Str_Phone_PrevYear">Алдыңғы жыл</sys:String>
+    <sys:String x:Key="Str_Phone_NextYear">Келесі жыл</sys:String>
+
+    <!-- The snooze buttons are side by side on a notification, so they have to be short. -->
+    <sys:String x:Key="Str_Phone_Reminder">Ескерткіш</sys:String>
+    <sys:String x:Key="Str_Phone_Snooze">Кейін: {0} мин</sys:String>
+    <sys:String x:Key="Str_Phone_SnoozeHour">Кейін: 1 сағ</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOff">Хабарландырулар өшірулі</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOffHint">Хабарландыруларға рұқсат бермегенше, ескерткіштер көрсетілмейді.</sys:String>
+
+    <sys:String x:Key="Str_Phone_Password">Құпия сөз</sys:String>
+    <sys:String x:Key="Str_Phone_PasswordOptional">Құпия сөз (міндетті емес)</sys:String>
+    <sys:String x:Key="Str_Phone_ConfirmPassword">Құпия сөзді растау</sys:String>
+    <sys:String x:Key="Str_Phone_ShowPassword">Құпия сөзді көрсету</sys:String>
+    <sys:String x:Key="Str_Phone_HidePassword">Құпия сөзді жасыру</sys:String>
+    <sys:String x:Key="Str_Phone_RemovePassword">Құпия сөз алынсын ба?</sys:String>
+    <sys:String x:Key="Str_Phone_Remove">Алып тастау</sys:String>
+
+    <sys:String x:Key="Str_Phone_Display">Экран</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreen">Толық экран</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreenHint">Күй жолағы мен навигация түймелерін жасырады. Оларды көру үшін экран шетінен сырғытыңыз.</sys:String>
+    <sys:String x:Key="Str_Phone_Lock">Құлыптау</sys:String>
+    <sys:String x:Key="Str_Phone_LockScreen">Экранмен бірге құлыптау</sys:String>
+    <sys:String x:Key="Str_Phone_LockAfter">Басқа қолданбада болған уақыттан кейін құлыптау</sys:String>
+    <sys:String x:Key="Str_Phone_AtOnce">Бірден</sys:String>
+    <sys:String x:Key="Str_Phone_OneMinute">1 минуттан кейін</sys:String>
+
+    <sys:String x:Key="Str_Phone_Fingerprint">Саусақ ізімен ашу</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintHint">Құпия сөзіңіз де әрқашан жұмыс істейді.</sys:String>
+    <sys:String x:Key="Str_Phone_NeedsPassword">Тек құпия сөзі бар Killendar үшін.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintAsk">Құпия сөзді бір рет енгізіңіз. Телефонның қауіпсіз жабдығы оны сақтайды және тек саусақ ізіңіз арқылы береді.</sys:String>
+    <sys:String x:Key="Str_Phone_Continue">Жалғастыру</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintFailed">Телефон құпия сөзді сақтай алмады. Саусақ ізімен ашу өшірулі қалады.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintGone">Бұл телефондағы саусақ іздері өзгерді. Құпия сөзді енгізіп, саусақ ізімен ашуды баптауларда қайта қосыңыз.</sys:String>
+    <sys:String x:Key="Str_Phone_UseFingerprint">Саусақ ізін пайдалану</sys:String>
+    <sys:String x:Key="Str_Phone_UsePassword">Құпия сөзді пайдалану</sys:String>
+    <sys:String x:Key="Str_Phone_UnlockTitle">Құлпын ашу: {0}</sys:String>
+
+    <!-- Instead of the Windows app's texts, which name Windows. -->
+    <sys:String x:Key="Str_Date_FollowWindows">Телефон бойынша</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">Файл өзі анықтаған, бұл телефонда жоқ уақыт белдеуінде қайталанады, сондықтан бірінші күннің уақытын сақтайды: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. {0} бұл телефонда жоқ уақыт белдеуінде қайталанады және бірінші күннің уақытын сақтайды</sys:String>
+</ResourceDictionary>

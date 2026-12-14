@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Texts that only the phone and tablet app has. Everything else comes from the Windows app's
+         own files in the Strings folder of the repository. -->
+    <sys:String x:Key="Str_Phone_Back">পিছনে</sys:String>
+    <sys:String x:Key="Str_Phone_Actions">কাজ</sys:String>
+    <sys:String x:Key="Str_Phone_Working">একটু অপেক্ষা করুন</sys:String>
+
+    <sys:String x:Key="Str_Phone_Name">নাম</sys:String>
+    <sys:String x:Key="Str_Phone_NeedName">আগে একটি নাম লিখুন</sys:String>
+    <sys:String x:Key="Str_Phone_Create">তৈরি করুন</sys:String>
+    <sys:String x:Key="Str_Phone_OpenCopy">কম্পিউটার থেকে একটি কপি খুলুন</sys:String>
+    <sys:String x:Key="Str_Phone_CopyNote">কপিটি মূল ফাইল থেকে আলাদা। এখানে যা বদলাবেন, তা নিজে থেকে কম্পিউটারে ফিরে যায় না।</sys:String>
+    <sys:String x:Key="Str_Phone_SaveCopy">একটি কপি সংরক্ষণ করুন</sys:String>
+    <sys:String x:Key="Str_Phone_Share">শেয়ার করুন</sys:String>
+    <sys:String x:Key="Str_Phone_NoKillendar">ফাইলটি Killendar নয়</sys:String>
+    <sys:String x:Key="Str_Phone_OtherFile">অন্য Killendar ব্যবহার করুন</sys:String>
+
+    <sys:String x:Key="Str_Phone_AllDay">সারাদিন</sys:String>
+    <sys:String x:Key="Str_Phone_NewCategory">নতুন বিভাগ</sys:String>
+    <sys:String x:Key="Str_Phone_Category">বিভাগ</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteBefore">এক মিনিট এগিয়ে আনুন</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteLater">এক মিনিট পিছিয়ে দিন</sys:String>
+    <sys:String x:Key="Str_Phone_PrevYear">আগের বছর</sys:String>
+    <sys:String x:Key="Str_Phone_NextYear">পরের বছর</sys:String>
+
+    <!-- The snooze buttons are side by side on a notification, so they have to be short. -->
+    <sys:String x:Key="Str_Phone_Reminder">রিমাইন্ডার</sys:String>
+    <sys:String x:Key="Str_Phone_Snooze">{0} মিনিট পরে</sys:String>
+    <sys:String x:Key="Str_Phone_SnoozeHour">১ ঘণ্টা পরে</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOff">নোটিফিকেশন বন্ধ আছে</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOffHint">নোটিফিকেশনের অনুমতি না দিলে রিমাইন্ডার দেখানো যাবে না।</sys:String>
+
+    <sys:String x:Key="Str_Phone_Password">পাসওয়ার্ড</sys:String>
+    <sys:String x:Key="Str_Phone_PasswordOptional">পাসওয়ার্ড (ঐচ্ছিক)</sys:String>
+    <sys:String x:Key="Str_Phone_ConfirmPassword">পাসওয়ার্ড নিশ্চিত করুন</sys:String>
+    <sys:String x:Key="Str_Phone_ShowPassword">পাসওয়ার্ড দেখান</sys:String>
+    <sys:String x:Key="Str_Phone_HidePassword">পাসওয়ার্ড লুকান</sys:String>
+    <sys:String x:Key="Str_Phone_RemovePassword">পাসওয়ার্ড সরাবেন?</sys:String>
+    <sys:String x:Key="Str_Phone_Remove">সরান</sys:String>
+
+    <sys:String x:Key="Str_Phone_Display">ডিসপ্লে</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreen">পূর্ণ স্ক্রিন</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreenHint">স্ট্যাটাস বার ও নেভিগেশন বোতাম লুকিয়ে রাখে। দেখতে হলে প্রান্ত থেকে সোয়াইপ করুন।</sys:String>
+    <sys:String x:Key="Str_Phone_Lock">লক</sys:String>
+    <sys:String x:Key="Str_Phone_LockScreen">স্ক্রিন লক হলে লক করুন</sys:String>
+    <sys:String x:Key="Str_Phone_LockAfter">অন্য অ্যাপে কিছু সময় থাকার পর লক করুন</sys:String>
+    <sys:String x:Key="Str_Phone_AtOnce">সঙ্গে সঙ্গে</sys:String>
+    <sys:String x:Key="Str_Phone_OneMinute">১ মিনিট পরে</sys:String>
+
+    <sys:String x:Key="Str_Phone_Fingerprint">আঙুলের ছাপ দিয়ে আনলক</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintHint">আপনার পাসওয়ার্ডও সবসময় কাজ করবে।</sys:String>
+    <sys:String x:Key="Str_Phone_NeedsPassword">শুধু পাসওয়ার্ড থাকা Killendar-এর জন্য।</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintAsk">পাসওয়ার্ডটি একবার লিখুন। ফোনের সুরক্ষিত হার্ডওয়্যার এটি রেখে দেয় এবং শুধু আপনার আঙুলের ছাপ পেলেই দেয়।</sys:String>
+    <sys:String x:Key="Str_Phone_Continue">চালিয়ে যান</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintFailed">ফোন পাসওয়ার্ডটি রাখতে পারেনি। আঙুলের ছাপ দিয়ে আনলক বন্ধই থাকছে।</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintGone">এই ফোনের আঙুলের ছাপ বদলে গেছে। আপনার পাসওয়ার্ড লিখুন, তারপর সেটিংসে আঙুলের ছাপ দিয়ে আনলক আবার চালু করুন।</sys:String>
+    <sys:String x:Key="Str_Phone_UseFingerprint">আঙুলের ছাপ ব্যবহার করুন</sys:String>
+    <sys:String x:Key="Str_Phone_UsePassword">পাসওয়ার্ড ব্যবহার করুন</sys:String>
+    <sys:String x:Key="Str_Phone_UnlockTitle">{0} আনলক করুন</sys:String>
+
+    <!-- Instead of the Windows app's texts, which name Windows. -->
+    <sys:String x:Key="Str_Date_FollowWindows">ফোন অনুসরণ করুন</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">ফাইলের নিজস্ব এমন সময় অঞ্চলে পুনরাবৃত্ত যা এই ফোনে নেই, তাই প্রথম তারিখের সময় রাখে: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">। {0}টি এমন সময় অঞ্চলে পুনরাবৃত্ত যা এই ফোনে নেই, প্রথম তারিখের সময় রাখে</sys:String>
+</ResourceDictionary>

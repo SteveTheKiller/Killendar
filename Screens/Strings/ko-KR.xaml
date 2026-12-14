@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Texts that only the phone and tablet app has. Everything else comes from the Windows app's
+         own files in the Strings folder of the repository. -->
+    <sys:String x:Key="Str_Phone_Back">뒤로</sys:String>
+    <sys:String x:Key="Str_Phone_Actions">작업</sys:String>
+    <sys:String x:Key="Str_Phone_Working">잠시만 기다려 주세요</sys:String>
+
+    <sys:String x:Key="Str_Phone_Name">이름</sys:String>
+    <sys:String x:Key="Str_Phone_NeedName">먼저 이름을 입력하세요</sys:String>
+    <sys:String x:Key="Str_Phone_Create">만들기</sys:String>
+    <sys:String x:Key="Str_Phone_OpenCopy">컴퓨터에서 가져온 사본 열기</sys:String>
+    <sys:String x:Key="Str_Phone_CopyNote">사본은 원본과 별개입니다. 여기서 바꾼 내용은 컴퓨터로 저절로 돌아가지 않습니다.</sys:String>
+    <sys:String x:Key="Str_Phone_SaveCopy">사본 저장</sys:String>
+    <sys:String x:Key="Str_Phone_Share">공유</sys:String>
+    <sys:String x:Key="Str_Phone_NoKillendar">이 파일은 Killendar가 아닙니다</sys:String>
+    <sys:String x:Key="Str_Phone_OtherFile">다른 Killendar 열기</sys:String>
+
+    <sys:String x:Key="Str_Phone_AllDay">종일</sys:String>
+    <sys:String x:Key="Str_Phone_NewCategory">새 범주</sys:String>
+    <sys:String x:Key="Str_Phone_Category">범주</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteBefore">1분 앞당기기</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteLater">1분 늦추기</sys:String>
+    <sys:String x:Key="Str_Phone_PrevYear">이전 해</sys:String>
+    <sys:String x:Key="Str_Phone_NextYear">다음 해</sys:String>
+
+    <!-- The snooze buttons are side by side on a notification, so they have to be short. -->
+    <sys:String x:Key="Str_Phone_Reminder">알림</sys:String>
+    <sys:String x:Key="Str_Phone_Snooze">{0}분 후 다시 알림</sys:String>
+    <sys:String x:Key="Str_Phone_SnoozeHour">1시간 후 다시 알림</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOff">알림이 꺼져 있습니다</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOffHint">알림을 허용하기 전에는 미리 알림을 표시할 수 없습니다.</sys:String>
+
+    <sys:String x:Key="Str_Phone_Password">암호</sys:String>
+    <sys:String x:Key="Str_Phone_PasswordOptional">암호 (선택 사항)</sys:String>
+    <sys:String x:Key="Str_Phone_ConfirmPassword">암호 확인</sys:String>
+    <sys:String x:Key="Str_Phone_ShowPassword">암호 표시</sys:String>
+    <sys:String x:Key="Str_Phone_HidePassword">암호 숨기기</sys:String>
+    <sys:String x:Key="Str_Phone_RemovePassword">암호를 제거하시겠습니까?</sys:String>
+    <sys:String x:Key="Str_Phone_Remove">제거</sys:String>
+
+    <sys:String x:Key="Str_Phone_Display">화면</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreen">전체 화면</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreenHint">상태 표시줄과 탐색 버튼을 숨깁니다. 가장자리에서 밀면 다시 보입니다.</sys:String>
+    <sys:String x:Key="Str_Phone_Lock">잠금</sys:String>
+    <sys:String x:Key="Str_Phone_LockScreen">화면이 잠기면 잠그기</sys:String>
+    <sys:String x:Key="Str_Phone_LockAfter">다른 앱으로 이동한 뒤 잠그기까지의 시간</sys:String>
+    <sys:String x:Key="Str_Phone_AtOnce">즉시</sys:String>
+    <sys:String x:Key="Str_Phone_OneMinute">1분 후</sys:String>
+
+    <sys:String x:Key="Str_Phone_Fingerprint">지문으로 잠금 해제</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintHint">암호도 언제나 사용할 수 있습니다.</sys:String>
+    <sys:String x:Key="Str_Phone_NeedsPassword">암호가 있는 Killendar에만 사용할 수 있습니다.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintAsk">암호를 한 번 입력하세요. 휴대전화의 보안 하드웨어가 암호를 보관하고 본인의 지문으로만 내줍니다.</sys:String>
+    <sys:String x:Key="Str_Phone_Continue">계속</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintFailed">휴대전화에 암호를 보관하지 못했습니다. 지문 잠금 해제는 꺼진 상태로 유지됩니다.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintGone">이 휴대전화의 지문이 변경되었습니다. 암호를 입력한 다음 설정에서 지문 잠금 해제를 다시 켜세요.</sys:String>
+    <sys:String x:Key="Str_Phone_UseFingerprint">지문 사용</sys:String>
+    <sys:String x:Key="Str_Phone_UsePassword">암호 사용</sys:String>
+    <sys:String x:Key="Str_Phone_UnlockTitle">{0} 잠금 해제</sys:String>
+
+    <!-- Instead of the Windows app's texts, which name Windows. -->
+    <sys:String x:Key="Str_Date_FollowWindows">휴대전화 설정 따르기</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">파일에 정의되어 있지만 이 휴대전화에 없는 표준 시간대로 반복되므로 첫 날짜의 시간을 유지합니다: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. {0}개는 이 휴대전화에 없는 표준 시간대로 반복되므로 첫 날짜의 시간을 유지합니다</sys:String>
+</ResourceDictionary>

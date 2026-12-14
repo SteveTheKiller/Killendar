@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Texts that only the phone and tablet app has. Everything else comes from the Windows app's
+         own files in the Strings folder of the repository. -->
+    <sys:String x:Key="Str_Phone_Back">पीछे</sys:String>
+    <sys:String x:Key="Str_Phone_Actions">कार्रवाइयाँ</sys:String>
+    <sys:String x:Key="Str_Phone_Working">एक क्षण</sys:String>
+
+    <sys:String x:Key="Str_Phone_Name">नाम</sys:String>
+    <sys:String x:Key="Str_Phone_NeedName">पहले कोई नाम दर्ज करें</sys:String>
+    <sys:String x:Key="Str_Phone_Create">बनाएँ</sys:String>
+    <sys:String x:Key="Str_Phone_OpenCopy">कंप्यूटर की प्रतिलिपि खोलें</sys:String>
+    <sys:String x:Key="Str_Phone_CopyNote">प्रतिलिपि मूल से अलग होती है। यहाँ किए गए बदलाव अपने आप कंप्यूटर पर वापस नहीं जाते।</sys:String>
+    <sys:String x:Key="Str_Phone_SaveCopy">प्रतिलिपि सहेजें</sys:String>
+    <sys:String x:Key="Str_Phone_Share">साझा करें</sys:String>
+    <sys:String x:Key="Str_Phone_NoKillendar">यह फ़ाइल Killendar नहीं है</sys:String>
+    <sys:String x:Key="Str_Phone_OtherFile">दूसरा Killendar खोलें</sys:String>
+
+    <sys:String x:Key="Str_Phone_AllDay">पूरा दिन</sys:String>
+    <sys:String x:Key="Str_Phone_NewCategory">नई श्रेणी</sys:String>
+    <sys:String x:Key="Str_Phone_Category">श्रेणी</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteBefore">एक मिनट पहले करें</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteLater">एक मिनट बाद करें</sys:String>
+    <sys:String x:Key="Str_Phone_PrevYear">पिछला वर्ष</sys:String>
+    <sys:String x:Key="Str_Phone_NextYear">अगला वर्ष</sys:String>
+
+    <!-- The snooze buttons are side by side on a notification, so they have to be short. -->
+    <sys:String x:Key="Str_Phone_Reminder">अनुस्मारक</sys:String>
+    <sys:String x:Key="Str_Phone_Snooze">{0} मिनट स्नूज़</sys:String>
+    <sys:String x:Key="Str_Phone_SnoozeHour">1 घंटा स्नूज़</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOff">सूचनाएँ बंद हैं</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOffHint">अनुमति देने तक अनुस्मारक नहीं दिखाए जा सकते।</sys:String>
+
+    <sys:String x:Key="Str_Phone_Password">पासवर्ड</sys:String>
+    <sys:String x:Key="Str_Phone_PasswordOptional">पासवर्ड (वैकल्पिक)</sys:String>
+    <sys:String x:Key="Str_Phone_ConfirmPassword">पासवर्ड की पुष्टि करें</sys:String>
+    <sys:String x:Key="Str_Phone_ShowPassword">पासवर्ड दिखाएँ</sys:String>
+    <sys:String x:Key="Str_Phone_HidePassword">पासवर्ड छिपाएँ</sys:String>
+    <sys:String x:Key="Str_Phone_RemovePassword">पासवर्ड हटाएँ?</sys:String>
+    <sys:String x:Key="Str_Phone_Remove">हटाएँ</sys:String>
+
+    <sys:String x:Key="Str_Phone_Display">डिस्प्ले</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreen">पूर्ण स्क्रीन</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreenHint">स्टेटस बार और नेविगेशन बटन छिपाता है। उन्हें देखने के लिए किनारे से स्वाइप करें।</sys:String>
+    <sys:String x:Key="Str_Phone_Lock">लॉक</sys:String>
+    <sys:String x:Key="Str_Phone_LockScreen">स्क्रीन लॉक होने पर लॉक करें</sys:String>
+    <sys:String x:Key="Str_Phone_LockAfter">दूसरे ऐप में कुछ समय बाद लॉक करें</sys:String>
+    <sys:String x:Key="Str_Phone_AtOnce">तुरंत</sys:String>
+    <sys:String x:Key="Str_Phone_OneMinute">1 मिनट बाद</sys:String>
+
+    <sys:String x:Key="Str_Phone_Fingerprint">फ़िंगरप्रिंट से अनलॉक करें</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintHint">आपका पासवर्ड भी हमेशा काम करता है।</sys:String>
+    <sys:String x:Key="Str_Phone_NeedsPassword">केवल पासवर्ड वाले Killendar के लिए।</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintAsk">पासवर्ड एक बार दर्ज करें। फ़ोन का सुरक्षित हार्डवेयर उसे रखता है और केवल आपके फ़िंगरप्रिंट पर देता है।</sys:String>
+    <sys:String x:Key="Str_Phone_Continue">जारी रखें</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintFailed">फ़ोन पासवर्ड नहीं रख सका। फ़िंगरप्रिंट से अनलॉक बंद रहेगा।</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintGone">इस फ़ोन के फ़िंगरप्रिंट बदल गए हैं। अपना पासवर्ड दर्ज करें, फिर सेटिंग में फ़िंगरप्रिंट से अनलॉक दोबारा चालू करें।</sys:String>
+    <sys:String x:Key="Str_Phone_UseFingerprint">फ़िंगरप्रिंट का उपयोग करें</sys:String>
+    <sys:String x:Key="Str_Phone_UsePassword">पासवर्ड का उपयोग करें</sys:String>
+    <sys:String x:Key="Str_Phone_UnlockTitle">{0} अनलॉक करें</sys:String>
+
+    <!-- Instead of the Windows app's texts, which name Windows. -->
+    <sys:String x:Key="Str_Date_FollowWindows">फ़ोन के अनुसार</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">फ़ाइल में परिभाषित ऐसे समय क्षेत्र पर दोहराए जाने वाले जो इस फ़ोन में नहीं है, इसलिए वे अपनी पहली तारीख का समय रखते हैं: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">। {0} ऐसे समय क्षेत्र पर दोहराए जाते हैं जो इस फ़ोन में नहीं है और अपनी पहली तारीख का समय रखते हैं</sys:String>
+</ResourceDictionary>

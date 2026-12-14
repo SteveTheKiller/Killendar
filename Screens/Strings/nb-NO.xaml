@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Texts that only the phone and tablet app has. Everything else comes from the Windows app's
+         own files in the Strings folder of the repository. -->
+    <sys:String x:Key="Str_Phone_Back">Tilbake</sys:String>
+    <sys:String x:Key="Str_Phone_Actions">Handlinger</sys:String>
+    <sys:String x:Key="Str_Phone_Working">Et øyeblikk</sys:String>
+
+    <sys:String x:Key="Str_Phone_Name">Navn</sys:String>
+    <sys:String x:Key="Str_Phone_NeedName">Skriv inn et navn først</sys:String>
+    <sys:String x:Key="Str_Phone_Create">Opprett</sys:String>
+    <sys:String x:Key="Str_Phone_OpenCopy">Åpne en kopi fra en datamaskin</sys:String>
+    <sys:String x:Key="Str_Phone_CopyNote">En kopi er atskilt fra originalen. Det du endrer her, går ikke tilbake til datamaskinen av seg selv.</sys:String>
+    <sys:String x:Key="Str_Phone_SaveCopy">Lagre en kopi</sys:String>
+    <sys:String x:Key="Str_Phone_Share">Del</sys:String>
+    <sys:String x:Key="Str_Phone_NoKillendar">Denne filen er ikke en Killendar</sys:String>
+    <sys:String x:Key="Str_Phone_OtherFile">Bruk en annen Killendar</sys:String>
+
+    <sys:String x:Key="Str_Phone_AllDay">Hele dagen</sys:String>
+    <sys:String x:Key="Str_Phone_NewCategory">Ny kategori</sys:String>
+    <sys:String x:Key="Str_Phone_Category">Kategori</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteBefore">Ett minutt tidligere</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteLater">Ett minutt senere</sys:String>
+    <sys:String x:Key="Str_Phone_PrevYear">Forrige år</sys:String>
+    <sys:String x:Key="Str_Phone_NextYear">Neste år</sys:String>
+
+    <!-- The snooze buttons are side by side on a notification, so they have to be short. -->
+    <sys:String x:Key="Str_Phone_Reminder">Påminnelse</sys:String>
+    <sys:String x:Key="Str_Phone_Snooze">Slumre {0} min</sys:String>
+    <sys:String x:Key="Str_Phone_SnoozeHour">Slumre 1 time</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOff">Varsler er slått av</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOffHint">Påminnelser kan ikke vises før du tillater dem.</sys:String>
+
+    <sys:String x:Key="Str_Phone_Password">Passord</sys:String>
+    <sys:String x:Key="Str_Phone_PasswordOptional">Passord (valgfritt)</sys:String>
+    <sys:String x:Key="Str_Phone_ConfirmPassword">Bekreft passord</sys:String>
+    <sys:String x:Key="Str_Phone_ShowPassword">Vis passord</sys:String>
+    <sys:String x:Key="Str_Phone_HidePassword">Skjul passord</sys:String>
+    <sys:String x:Key="Str_Phone_RemovePassword">Fjerne passordet?</sys:String>
+    <sys:String x:Key="Str_Phone_Remove">Fjern</sys:String>
+
+    <sys:String x:Key="Str_Phone_Display">Skjerm</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreen">Fullskjerm</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreenHint">Skjuler statuslinjen og navigasjonsknappene. Sveip fra kanten for å se dem.</sys:String>
+    <sys:String x:Key="Str_Phone_Lock">Lås</sys:String>
+    <sys:String x:Key="Str_Phone_LockScreen">Lås når skjermen låses</sys:String>
+    <sys:String x:Key="Str_Phone_LockAfter">Lås etter tid i en annen app</sys:String>
+    <sys:String x:Key="Str_Phone_AtOnce">Med en gang</sys:String>
+    <sys:String x:Key="Str_Phone_OneMinute">Etter 1 minutt</sys:String>
+
+    <sys:String x:Key="Str_Phone_Fingerprint">Lås opp med fingeravtrykk</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintHint">Passordet ditt virker alltid også.</sys:String>
+    <sys:String x:Key="Str_Phone_NeedsPassword">Bare for en Killendar med passord.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintAsk">Skriv inn passordet én gang. Telefonens sikre maskinvare tar vare på det og gir det bare ut mot fingeravtrykket ditt.</sys:String>
+    <sys:String x:Key="Str_Phone_Continue">Fortsett</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintFailed">Telefonen kunne ikke ta vare på passordet. Opplåsing med fingeravtrykk forblir av.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintGone">Fingeravtrykkene på denne telefonen er endret. Skriv inn passordet, og slå på opplåsing med fingeravtrykk igjen i innstillingene.</sys:String>
+    <sys:String x:Key="Str_Phone_UseFingerprint">Bruk fingeravtrykk</sys:String>
+    <sys:String x:Key="Str_Phone_UsePassword">Bruk passord</sys:String>
+    <sys:String x:Key="Str_Phone_UnlockTitle">Lås opp {0}</sys:String>
+
+    <!-- Instead of the Windows app's texts, which name Windows. -->
+    <sys:String x:Key="Str_Date_FollowWindows">Følg telefonen</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">Gjentas i en tidssone filen selv definerer og denne telefonen ikke har, så de beholder tidene fra første dato: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. {0} gjentas i en tidssone denne telefonen ikke har og beholder tidene fra første dato</sys:String>
+</ResourceDictionary>

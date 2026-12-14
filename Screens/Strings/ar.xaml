@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Texts that only the phone and tablet app has. Everything else comes from the Windows app's
+         own files in the Strings folder of the repository. -->
+    <sys:String x:Key="Str_Phone_Back">رجوع</sys:String>
+    <sys:String x:Key="Str_Phone_Actions">الإجراءات</sys:String>
+    <sys:String x:Key="Str_Phone_Working">لحظة واحدة</sys:String>
+
+    <sys:String x:Key="Str_Phone_Name">الاسم</sys:String>
+    <sys:String x:Key="Str_Phone_NeedName">أدخل اسمًا أولاً</sys:String>
+    <sys:String x:Key="Str_Phone_Create">إنشاء</sys:String>
+    <sys:String x:Key="Str_Phone_OpenCopy">فتح نسخة من حاسوب</sys:String>
+    <sys:String x:Key="Str_Phone_CopyNote">النسخة منفصلة عن الأصل. ما تغيّره هنا لا يعود إلى الحاسوب من تلقاء نفسه.</sys:String>
+    <sys:String x:Key="Str_Phone_SaveCopy">حفظ نسخة</sys:String>
+    <sys:String x:Key="Str_Phone_Share">مشاركة</sys:String>
+    <sys:String x:Key="Str_Phone_NoKillendar">هذا الملف ليس Killendar</sys:String>
+    <sys:String x:Key="Str_Phone_OtherFile">فتح Killendar آخر</sys:String>
+
+    <sys:String x:Key="Str_Phone_AllDay">طوال اليوم</sys:String>
+    <sys:String x:Key="Str_Phone_NewCategory">فئة جديدة</sys:String>
+    <sys:String x:Key="Str_Phone_Category">الفئة</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteBefore">تقديم دقيقة واحدة</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteLater">تأخير دقيقة واحدة</sys:String>
+    <sys:String x:Key="Str_Phone_PrevYear">السنة السابقة</sys:String>
+    <sys:String x:Key="Str_Phone_NextYear">السنة التالية</sys:String>
+
+    <!-- The snooze buttons are side by side on a notification, so they have to be short. -->
+    <sys:String x:Key="Str_Phone_Reminder">تذكير</sys:String>
+    <sys:String x:Key="Str_Phone_Snooze">غفوة {0} دقيقة</sys:String>
+    <sys:String x:Key="Str_Phone_SnoozeHour">غفوة ساعة</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOff">الإشعارات متوقفة</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOffHint">لا يمكن عرض التذكيرات حتى تسمح بالإشعارات.</sys:String>
+
+    <sys:String x:Key="Str_Phone_Password">كلمة المرور</sys:String>
+    <sys:String x:Key="Str_Phone_PasswordOptional">كلمة المرور (اختيارية)</sys:String>
+    <sys:String x:Key="Str_Phone_ConfirmPassword">تأكيد كلمة المرور</sys:String>
+    <sys:String x:Key="Str_Phone_ShowPassword">إظهار كلمة المرور</sys:String>
+    <sys:String x:Key="Str_Phone_HidePassword">إخفاء كلمة المرور</sys:String>
+    <sys:String x:Key="Str_Phone_RemovePassword">هل تريد إزالة كلمة المرور؟</sys:String>
+    <sys:String x:Key="Str_Phone_Remove">إزالة</sys:String>
+
+    <sys:String x:Key="Str_Phone_Display">العرض</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreen">ملء الشاشة</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreenHint">يخفي شريط الحالة وأزرار التنقل. اسحب من الحافة لإظهارها.</sys:String>
+    <sys:String x:Key="Str_Phone_Lock">القفل</sys:String>
+    <sys:String x:Key="Str_Phone_LockScreen">القفل عند قفل الشاشة</sys:String>
+    <sys:String x:Key="Str_Phone_LockAfter">القفل بعد مدة في تطبيق آخر</sys:String>
+    <sys:String x:Key="Str_Phone_AtOnce">فورًا</sys:String>
+    <sys:String x:Key="Str_Phone_OneMinute">بعد دقيقة واحدة</sys:String>
+
+    <sys:String x:Key="Str_Phone_Fingerprint">إلغاء القفل ببصمة الإصبع</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintHint">كلمة المرور تعمل دائمًا أيضًا.</sys:String>
+    <sys:String x:Key="Str_Phone_NeedsPassword">فقط للـ Killendar الذي له كلمة مرور.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintAsk">أدخل كلمة المرور مرة واحدة. يحتفظ بها العتاد الآمن في الهاتف ولا يسلّمها إلا ببصمة إصبعك.</sys:String>
+    <sys:String x:Key="Str_Phone_Continue">متابعة</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintFailed">تعذّر على الهاتف الاحتفاظ بكلمة المرور. يبقى إلغاء القفل ببصمة الإصبع متوقفًا.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintGone">تغيّرت بصمات الأصابع على هذا الهاتف. أدخل كلمة المرور، ثم شغّل إلغاء القفل ببصمة الإصبع من جديد في الإعدادات.</sys:String>
+    <sys:String x:Key="Str_Phone_UseFingerprint">استخدام بصمة الإصبع</sys:String>
+    <sys:String x:Key="Str_Phone_UsePassword">استخدام كلمة المرور</sys:String>
+    <sys:String x:Key="Str_Phone_UnlockTitle">إلغاء قفل {0}</sys:String>
+
+    <!-- Instead of the Windows app's texts, which name Windows. -->
+    <sys:String x:Key="Str_Date_FollowWindows">اتباع الهاتف</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">تتكرر على منطقة زمنية يعرّفها الملف وليست في هذا الهاتف، لذلك تحتفظ بأوقات أول تاريخ لها: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. {0} تتكرر على منطقة زمنية ليست في هذا الهاتف وتحتفظ بأوقات أول تاريخ لها</sys:String>
+</ResourceDictionary>

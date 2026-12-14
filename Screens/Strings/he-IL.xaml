@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Texts that only the phone and tablet app has. Everything else comes from the Windows app's
+         own files in the Strings folder of the repository. -->
+    <sys:String x:Key="Str_Phone_Back">חזרה</sys:String>
+    <sys:String x:Key="Str_Phone_Actions">פעולות</sys:String>
+    <sys:String x:Key="Str_Phone_Working">רק רגע</sys:String>
+
+    <sys:String x:Key="Str_Phone_Name">שם</sys:String>
+    <sys:String x:Key="Str_Phone_NeedName">יש להזין שם תחילה</sys:String>
+    <sys:String x:Key="Str_Phone_Create">יצירה</sys:String>
+    <sys:String x:Key="Str_Phone_OpenCopy">פתיחת עותק ממחשב</sys:String>
+    <sys:String x:Key="Str_Phone_CopyNote">העותק נפרד מהמקור. שינויים שנעשים כאן לא חוזרים מעצמם למחשב.</sys:String>
+    <sys:String x:Key="Str_Phone_SaveCopy">שמירת עותק</sys:String>
+    <sys:String x:Key="Str_Phone_Share">שיתוף</sys:String>
+    <sys:String x:Key="Str_Phone_NoKillendar">הקובץ הזה אינו Killendar</sys:String>
+    <sys:String x:Key="Str_Phone_OtherFile">פתיחת Killendar אחר</sys:String>
+
+    <sys:String x:Key="Str_Phone_AllDay">כל היום</sys:String>
+    <sys:String x:Key="Str_Phone_NewCategory">קטגוריה חדשה</sys:String>
+    <sys:String x:Key="Str_Phone_Category">קטגוריה</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteBefore">דקה אחת מוקדם יותר</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteLater">דקה אחת מאוחר יותר</sys:String>
+    <sys:String x:Key="Str_Phone_PrevYear">השנה הקודמת</sys:String>
+    <sys:String x:Key="Str_Phone_NextYear">השנה הבאה</sys:String>
+
+    <!-- The snooze buttons are side by side on a notification, so they have to be short. -->
+    <sys:String x:Key="Str_Phone_Reminder">תזכורת</sys:String>
+    <sys:String x:Key="Str_Phone_Snooze">דחייה {0} דק׳</sys:String>
+    <sys:String x:Key="Str_Phone_SnoozeHour">דחייה לשעה</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOff">ההתראות כבויות</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOffHint">אי אפשר להציג תזכורות עד שההתראות יאושרו.</sys:String>
+
+    <sys:String x:Key="Str_Phone_Password">סיסמה</sys:String>
+    <sys:String x:Key="Str_Phone_PasswordOptional">סיסמה (לא חובה)</sys:String>
+    <sys:String x:Key="Str_Phone_ConfirmPassword">אישור הסיסמה</sys:String>
+    <sys:String x:Key="Str_Phone_ShowPassword">הצגת הסיסמה</sys:String>
+    <sys:String x:Key="Str_Phone_HidePassword">הסתרת הסיסמה</sys:String>
+    <sys:String x:Key="Str_Phone_RemovePassword">להסיר את הסיסמה?</sys:String>
+    <sys:String x:Key="Str_Phone_Remove">הסרה</sys:String>
+
+    <sys:String x:Key="Str_Phone_Display">תצוגה</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreen">מסך מלא</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreenHint">מסתיר את שורת המצב ואת לחצני הניווט. החלקה מהקצה מציגה אותם.</sys:String>
+    <sys:String x:Key="Str_Phone_Lock">נעילה</sys:String>
+    <sys:String x:Key="Str_Phone_LockScreen">נעילה כשהמסך ננעל</sys:String>
+    <sys:String x:Key="Str_Phone_LockAfter">נעילה אחרי זמן ביישום אחר</sys:String>
+    <sys:String x:Key="Str_Phone_AtOnce">מיד</sys:String>
+    <sys:String x:Key="Str_Phone_OneMinute">לאחר דקה</sys:String>
+
+    <sys:String x:Key="Str_Phone_Fingerprint">ביטול נעילה בטביעת אצבע</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintHint">גם הסיסמה תמיד עובדת.</sys:String>
+    <sys:String x:Key="Str_Phone_NeedsPassword">רק עבור Killendar עם סיסמה.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintAsk">יש להזין את הסיסמה פעם אחת. החומרה המאובטחת של הטלפון שומרת אותה ומוסרת אותה רק תמורת טביעת האצבע שלך.</sys:String>
+    <sys:String x:Key="Str_Phone_Continue">המשך</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintFailed">הטלפון לא הצליח לשמור את הסיסמה. ביטול הנעילה בטביעת אצבע נשאר כבוי.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintGone">טביעות האצבע בטלפון הזה השתנו. יש להזין את הסיסמה, ואז להפעיל מחדש בהגדרות את ביטול הנעילה בטביעת אצבע.</sys:String>
+    <sys:String x:Key="Str_Phone_UseFingerprint">שימוש בטביעת אצבע</sys:String>
+    <sys:String x:Key="Str_Phone_UsePassword">שימוש בסיסמה</sys:String>
+    <sys:String x:Key="Str_Phone_UnlockTitle">ביטול הנעילה של {0}</sys:String>
+
+    <!-- Instead of the Windows app's texts, which name Windows. -->
+    <sys:String x:Key="Str_Date_FollowWindows">לפי הטלפון</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">חוזרות באזור זמן שהקובץ מגדיר ואינו קיים בטלפון הזה, ולכן הן שומרות את השעות של התאריך הראשון: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. {0} חוזרות באזור זמן שאינו קיים בטלפון הזה ושומרות את השעות של התאריך הראשון</sys:String>
+</ResourceDictionary>

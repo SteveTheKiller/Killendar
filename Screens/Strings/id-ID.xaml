@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Texts that only the phone and tablet app has. Everything else comes from the Windows app's
+         own files in the Strings folder of the repository. -->
+    <sys:String x:Key="Str_Phone_Back">Kembali</sys:String>
+    <sys:String x:Key="Str_Phone_Actions">Tindakan</sys:String>
+    <sys:String x:Key="Str_Phone_Working">Sebentar</sys:String>
+
+    <sys:String x:Key="Str_Phone_Name">Nama</sys:String>
+    <sys:String x:Key="Str_Phone_NeedName">Masukkan nama terlebih dahulu</sys:String>
+    <sys:String x:Key="Str_Phone_Create">Buat</sys:String>
+    <sys:String x:Key="Str_Phone_OpenCopy">Buka salinan dari komputer</sys:String>
+    <sys:String x:Key="Str_Phone_CopyNote">Salinan terpisah dari aslinya. Perubahan di sini tidak kembali ke komputer dengan sendirinya.</sys:String>
+    <sys:String x:Key="Str_Phone_SaveCopy">Simpan salinan</sys:String>
+    <sys:String x:Key="Str_Phone_Share">Bagikan</sys:String>
+    <sys:String x:Key="Str_Phone_NoKillendar">Berkas ini bukan Killendar</sys:String>
+    <sys:String x:Key="Str_Phone_OtherFile">Gunakan Killendar lain</sys:String>
+
+    <sys:String x:Key="Str_Phone_AllDay">Sepanjang hari</sys:String>
+    <sys:String x:Key="Str_Phone_NewCategory">Kategori baru</sys:String>
+    <sys:String x:Key="Str_Phone_Category">Kategori</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteBefore">Satu menit lebih awal</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteLater">Satu menit lebih lambat</sys:String>
+    <sys:String x:Key="Str_Phone_PrevYear">Tahun sebelumnya</sys:String>
+    <sys:String x:Key="Str_Phone_NextYear">Tahun berikutnya</sys:String>
+
+    <!-- The snooze buttons are side by side on a notification, so they have to be short. -->
+    <sys:String x:Key="Str_Phone_Reminder">Pengingat</sys:String>
+    <sys:String x:Key="Str_Phone_Snooze">Tunda {0} mnt</sys:String>
+    <sys:String x:Key="Str_Phone_SnoozeHour">Tunda 1 jam</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOff">Notifikasi nonaktif</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOffHint">Pengingat tidak dapat ditampilkan sebelum Anda mengizinkannya.</sys:String>
+
+    <sys:String x:Key="Str_Phone_Password">Kata sandi</sys:String>
+    <sys:String x:Key="Str_Phone_PasswordOptional">Kata sandi (opsional)</sys:String>
+    <sys:String x:Key="Str_Phone_ConfirmPassword">Konfirmasi kata sandi</sys:String>
+    <sys:String x:Key="Str_Phone_ShowPassword">Tampilkan kata sandi</sys:String>
+    <sys:String x:Key="Str_Phone_HidePassword">Sembunyikan kata sandi</sys:String>
+    <sys:String x:Key="Str_Phone_RemovePassword">Hapus kata sandi?</sys:String>
+    <sys:String x:Key="Str_Phone_Remove">Hapus</sys:String>
+
+    <sys:String x:Key="Str_Phone_Display">Tampilan</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreen">Layar penuh</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreenHint">Menyembunyikan bilah status dan tombol navigasi. Geser dari tepi untuk melihatnya.</sys:String>
+    <sys:String x:Key="Str_Phone_Lock">Kunci</sys:String>
+    <sys:String x:Key="Str_Phone_LockScreen">Kunci saat layar terkunci</sys:String>
+    <sys:String x:Key="Str_Phone_LockAfter">Kunci setelah beberapa waktu di aplikasi lain</sys:String>
+    <sys:String x:Key="Str_Phone_AtOnce">Segera</sys:String>
+    <sys:String x:Key="Str_Phone_OneMinute">Setelah 1 menit</sys:String>
+
+    <sys:String x:Key="Str_Phone_Fingerprint">Buka kunci dengan sidik jari</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintHint">Kata sandi Anda juga selalu berfungsi.</sys:String>
+    <sys:String x:Key="Str_Phone_NeedsPassword">Hanya untuk Killendar yang memakai kata sandi.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintAsk">Masukkan kata sandi sekali. Perangkat keras aman di ponsel menyimpannya dan hanya memberikannya dengan sidik jari Anda.</sys:String>
+    <sys:String x:Key="Str_Phone_Continue">Lanjutkan</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintFailed">Ponsel tidak dapat menyimpan kata sandi. Buka kunci dengan sidik jari tetap nonaktif.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintGone">Sidik jari di ponsel ini telah berubah. Masukkan kata sandi Anda, lalu aktifkan lagi buka kunci dengan sidik jari di pengaturan.</sys:String>
+    <sys:String x:Key="Str_Phone_UseFingerprint">Gunakan sidik jari</sys:String>
+    <sys:String x:Key="Str_Phone_UsePassword">Gunakan kata sandi</sys:String>
+    <sys:String x:Key="Str_Phone_UnlockTitle">Buka kunci {0}</sys:String>
+
+    <!-- Instead of the Windows app's texts, which name Windows. -->
+    <sys:String x:Key="Str_Date_FollowWindows">Ikuti ponsel</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">Berulang pada zona waktu yang ditentukan berkas tetapi tidak dimiliki ponsel ini, sehingga tetap memakai waktu tanggal pertamanya: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. {0} berulang pada zona waktu yang tidak dimiliki ponsel ini dan tetap memakai waktu tanggal pertamanya</sys:String>
+</ResourceDictionary>

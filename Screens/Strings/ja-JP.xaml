@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Texts that only the phone and tablet app has. Everything else comes from the Windows app's
+         own files in the Strings folder of the repository. -->
+    <sys:String x:Key="Str_Phone_Back">戻る</sys:String>
+    <sys:String x:Key="Str_Phone_Actions">操作</sys:String>
+    <sys:String x:Key="Str_Phone_Working">お待ちください</sys:String>
+
+    <sys:String x:Key="Str_Phone_Name">名前</sys:String>
+    <sys:String x:Key="Str_Phone_NeedName">先に名前を入力してください</sys:String>
+    <sys:String x:Key="Str_Phone_Create">作成</sys:String>
+    <sys:String x:Key="Str_Phone_OpenCopy">パソコンからのコピーを開く</sys:String>
+    <sys:String x:Key="Str_Phone_CopyNote">コピーは元のファイルとは別のものです。ここでの変更が自動的にパソコンへ戻ることはありません。</sys:String>
+    <sys:String x:Key="Str_Phone_SaveCopy">コピーを保存</sys:String>
+    <sys:String x:Key="Str_Phone_Share">共有</sys:String>
+    <sys:String x:Key="Str_Phone_NoKillendar">このファイルは Killendar ではありません</sys:String>
+    <sys:String x:Key="Str_Phone_OtherFile">別の Killendar を開く</sys:String>
+
+    <sys:String x:Key="Str_Phone_AllDay">終日</sys:String>
+    <sys:String x:Key="Str_Phone_NewCategory">新しいカテゴリ</sys:String>
+    <sys:String x:Key="Str_Phone_Category">カテゴリ</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteBefore">1 分早める</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteLater">1 分遅らせる</sys:String>
+    <sys:String x:Key="Str_Phone_PrevYear">前の年</sys:String>
+    <sys:String x:Key="Str_Phone_NextYear">次の年</sys:String>
+
+    <!-- The snooze buttons are side by side on a notification, so they have to be short. -->
+    <sys:String x:Key="Str_Phone_Reminder">リマインダー</sys:String>
+    <sys:String x:Key="Str_Phone_Snooze">{0} 分後に再通知</sys:String>
+    <sys:String x:Key="Str_Phone_SnoozeHour">1 時間後に再通知</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOff">通知がオフです</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOffHint">通知を許可するまで、リマインダーを表示できません。</sys:String>
+
+    <sys:String x:Key="Str_Phone_Password">パスワード</sys:String>
+    <sys:String x:Key="Str_Phone_PasswordOptional">パスワード (任意)</sys:String>
+    <sys:String x:Key="Str_Phone_ConfirmPassword">パスワードの確認</sys:String>
+    <sys:String x:Key="Str_Phone_ShowPassword">パスワードを表示</sys:String>
+    <sys:String x:Key="Str_Phone_HidePassword">パスワードを非表示</sys:String>
+    <sys:String x:Key="Str_Phone_RemovePassword">パスワードを削除しますか?</sys:String>
+    <sys:String x:Key="Str_Phone_Remove">削除</sys:String>
+
+    <sys:String x:Key="Str_Phone_Display">画面</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreen">全画面表示</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreenHint">ステータスバーとナビゲーションボタンを隠します。画面の端からスワイプすると表示されます。</sys:String>
+    <sys:String x:Key="Str_Phone_Lock">ロック</sys:String>
+    <sys:String x:Key="Str_Phone_LockScreen">画面のロックと同時にロック</sys:String>
+    <sys:String x:Key="Str_Phone_LockAfter">別のアプリに移ってからロックするまでの時間</sys:String>
+    <sys:String x:Key="Str_Phone_AtOnce">すぐに</sys:String>
+    <sys:String x:Key="Str_Phone_OneMinute">1 分後</sys:String>
+
+    <sys:String x:Key="Str_Phone_Fingerprint">指紋でロック解除</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintHint">パスワードもいつでも使えます。</sys:String>
+    <sys:String x:Key="Str_Phone_NeedsPassword">パスワード付きの Killendar でのみ使えます。</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintAsk">パスワードを一度入力してください。スマートフォンの安全なハードウェアに保管され、あなたの指紋でのみ取り出されます。</sys:String>
+    <sys:String x:Key="Str_Phone_Continue">続ける</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintFailed">スマートフォンにパスワードを保管できませんでした。指紋によるロック解除はオフのままです。</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintGone">このスマートフォンの指紋が変更されました。パスワードを入力してから、設定で指紋によるロック解除をもう一度オンにしてください。</sys:String>
+    <sys:String x:Key="Str_Phone_UseFingerprint">指紋を使う</sys:String>
+    <sys:String x:Key="Str_Phone_UsePassword">パスワードを使う</sys:String>
+    <sys:String x:Key="Str_Phone_UnlockTitle">{0} のロックを解除</sys:String>
+
+    <!-- Instead of the Windows app's texts, which name Windows. -->
+    <sys:String x:Key="Str_Date_FollowWindows">スマートフォンに合わせる</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">ファイルで定義されていてこのスマートフォンにないタイム ゾーンで繰り返すため、最初の日の時刻のままになります: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">。{0} 件はこのスマートフォンにないタイム ゾーンで繰り返すため、最初の日の時刻のままです</sys:String>
+</ResourceDictionary>
