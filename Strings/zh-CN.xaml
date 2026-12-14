@@ -71,7 +71,7 @@
     <sys:String x:Key="Str_Err_DateRange">此日程超出了支持的日期范围。</sys:String>
 
     <sys:String x:Key="Str_Dlg_DeleteMsg">删除"{0}"?</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteDetail">此操作无法撤销。</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteDetail">30 天内可从“已删除”中恢复。</sys:String>
 
     <sys:String x:Key="Str_Fld_Repeats">重复</sys:String>
     <sys:String x:Key="Str_Rep_Never">不重复</sys:String>
@@ -113,7 +113,7 @@
     <sys:String x:Key="Str_Err_RepeatEnd">请说明重复何时结束，或设为永不结束。</sys:String>
     <sys:String x:Key="Str_Err_RepeatInterval">请输入大于零的整数。</sys:String>
     <sys:String x:Key="Str_Dlg_DeleteOneDateDetail">只删除这一天，系列中的其余日期保留。</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">该系列的所有日期都会被删除。此操作无法撤销。</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">该系列的所有日期都会被删除。30 天内可从“已删除”中恢复。</sys:String>
 
     <sys:String x:Key="Str_Status_Ready">就绪</sys:String>
     <sys:String x:Key="Str_Status_Added">已添加 {0}</sys:String>

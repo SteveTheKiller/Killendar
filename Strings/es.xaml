@@ -71,7 +71,7 @@
     <sys:String x:Key="Str_Err_DateRange">Esta cita supera el intervalo de fechas admitido.</sys:String>
 
     <sys:String x:Key="Str_Dlg_DeleteMsg">¿Eliminar "{0}"?</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteDetail">Esto no se puede deshacer.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteDetail">Puede restaurarla desde Eliminadas durante 30 días.</sys:String>
 
     <sys:String x:Key="Str_Fld_Repeats">SE REPITE</sys:String>
     <sys:String x:Key="Str_Rep_Never">Nunca</sys:String>
@@ -113,7 +113,7 @@
     <sys:String x:Key="Str_Err_RepeatEnd">Indica cuándo termina la repetición, o que no termine nunca.</sys:String>
     <sys:String x:Key="Str_Err_RepeatInterval">Introduce un número entero mayor que cero.</sys:String>
     <sys:String x:Key="Str_Dlg_DeleteOneDateDetail">Solo se quita esta fecha. El resto de la serie se mantiene.</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">Se quitan todas las fechas de esta serie. Esto no se puede deshacer.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">Se quitan todas las fechas de esta serie. Puede restaurarla desde Eliminadas durante 30 días.</sys:String>
 
     <sys:String x:Key="Str_Status_Ready">Listo</sys:String>
     <sys:String x:Key="Str_Status_Added">Se añadió {0}</sys:String>

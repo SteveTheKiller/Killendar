@@ -115,7 +115,7 @@
 
     <!-- Delete confirmation. {0} is the appointment title. -->
     <sys:String x:Key="Str_Dlg_DeleteMsg">למחוק את "{0}"?</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteDetail">אי אפשר לבטל פעולה זו.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteDetail">אפשר לשחזר מתוך "נמחקו" במשך 30 יום.</sys:String>
 
     <!-- Status line. {0} is a title or a count. -->
     <!-- Repeats. Weekday letters are NOT here: they come from the culture, along with the order
@@ -160,7 +160,7 @@
     <sys:String x:Key="Str_Err_RepeatEnd">יש לציין מתי החזרה מסתיימת, או להגדיר שלא תסתיים.</sys:String>
     <sys:String x:Key="Str_Err_RepeatInterval">יש להזין מספר שלם גדול מאפס.</sys:String>
     <sys:String x:Key="Str_Dlg_DeleteOneDateDetail">רק התאריך הזה יוסר. שאר הסדרה תישאר.</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">כל התאריכים בסדרה הזו יוסרו. אי אפשר לבטל פעולה זו.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">כל התאריכים בסדרה הזו יוסרו. אפשר לשחזר אותה מתוך "נמחקו" במשך 30 יום.</sys:String>
 
     <sys:String x:Key="Str_Status_Ready">מוכן</sys:String>
     <sys:String x:Key="Str_Status_Added">{0} נוסף</sys:String>

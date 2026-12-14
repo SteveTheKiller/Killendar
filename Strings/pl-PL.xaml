@@ -249,7 +249,7 @@
     <sys:String x:Key="Str_Err_EndBeforeStart">Spotkanie musi zakończyć się po rozpoczęciu.</sys:String>
     <sys:String x:Key="Str_Err_DateRange">To spotkanie wykracza poza obsługiwany zakres dat.</sys:String>
     <sys:String x:Key="Str_Dlg_DeleteMsg">Usunąć &quot;{0}&quot;?</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteDetail">Tej operacji nie można cofnąć.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteDetail">Przez 30 dni można je przywrócić z listy Usunięte.</sys:String>
     <sys:String x:Key="Str_Fld_Repeats">POWTARZANIE</sys:String>
     <sys:String x:Key="Str_Rep_Ends">KONIEC</sys:String>
     <sys:String x:Key="Str_Rep_EndNever">Nigdy</sys:String>
@@ -280,7 +280,7 @@
     <sys:String x:Key="Str_Err_RepeatEnd">Określ koniec powtarzania lub ustaw brak końca.</sys:String>
     <sys:String x:Key="Str_Err_RepeatInterval">Wpisz liczbę całkowitą większą od zera.</sys:String>
     <sys:String x:Key="Str_Dlg_DeleteOneDateDetail">Usunięta zostanie tylko ta data. Reszta serii pozostanie bez zmian.</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">Usunięte zostaną wszystkie daty z tej serii. Tej operacji nie można cofnąć.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">Usunięte zostaną wszystkie daty z tej serii. Przez 30 dni można ją przywrócić z listy Usunięte.</sys:String>
     <sys:String x:Key="Str_Status_ImportedSkipped">Zaimportowano {0} spotkań; pominięto {1}, które już istniały</sys:String>
     <sys:String x:Key="Str_Status_ImportRepeat">. {0} było cyklicznych; dodano tylko pierwszą datę</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">Powtarzają się w strefie czasowej zdefiniowanej przez plik, której Windows nie ma, więc zachowują godziny pierwszego terminu: {0}</sys:String>

@@ -71,7 +71,7 @@
     <sys:String x:Key="Str_Err_DateRange">Tato schůzka přesahuje podporovaný rozsah dat.</sys:String>
 
     <sys:String x:Key="Str_Dlg_DeleteMsg">Smazat "{0}"?</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteDetail">Tohle nejde vrátit zpět.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteDetail">Po dobu 30 dní to můžete obnovit ve Smazaných.</sys:String>
 
     <sys:String x:Key="Str_Fld_Repeats">OPAKOVÁNÍ</sys:String>
     <sys:String x:Key="Str_Rep_Never">Nikdy</sys:String>
@@ -113,7 +113,7 @@
     <sys:String x:Key="Str_Err_RepeatEnd">Uveď, kdy opakování končí, nebo že nekončí nikdy.</sys:String>
     <sys:String x:Key="Str_Err_RepeatInterval">Zadej celé číslo větší než nula.</sys:String>
     <sys:String x:Key="Str_Dlg_DeleteOneDateDetail">Odstraní se jen toto datum. Zbytek série zůstane.</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">Odstraní se všechna data této série. Tohle nejde vrátit zpět.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">Odstraní se všechna data této série. Po dobu 30 dní ji můžete obnovit ve Smazaných.</sys:String>
 
     <sys:String x:Key="Str_Status_Ready">Připraveno</sys:String>
     <sys:String x:Key="Str_Status_Added">{0} přidáno</sys:String>

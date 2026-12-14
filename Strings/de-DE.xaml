@@ -71,7 +71,7 @@
     <sys:String x:Key="Str_Err_DateRange">Dieser Termin geht über den unterstützten Datumsbereich hinaus.</sys:String>
 
     <sys:String x:Key="Str_Dlg_DeleteMsg">"{0}" löschen?</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteDetail">Das kann nicht rückgängig gemacht werden.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteDetail">Sie können den Termin 30 Tage lang unter „Gelöscht“ wiederherstellen.</sys:String>
 
     <sys:String x:Key="Str_Fld_Repeats">WIEDERHOLUNG</sys:String>
     <sys:String x:Key="Str_Rep_Never">Nie</sys:String>
@@ -113,7 +113,7 @@
     <sys:String x:Key="Str_Err_RepeatEnd">Gib an, wann die Wiederholung endet, oder dass sie nie endet.</sys:String>
     <sys:String x:Key="Str_Err_RepeatInterval">Gib eine ganze Zahl größer als null ein.</sys:String>
     <sys:String x:Key="Str_Dlg_DeleteOneDateDetail">Nur dieser Termin wird entfernt. Der Rest der Serie bleibt.</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">Alle Termine dieser Serie werden entfernt. Das kann nicht rückgängig gemacht werden.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">Alle Termine dieser Serie werden entfernt. Sie können sie 30 Tage lang unter „Gelöscht“ wiederherstellen.</sys:String>
 
     <sys:String x:Key="Str_Status_Ready">Bereit</sys:String>
     <sys:String x:Key="Str_Status_Added">{0} hinzugefügt</sys:String>
