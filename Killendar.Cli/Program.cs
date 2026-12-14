@@ -22,6 +22,8 @@ namespace Killendar.Cli
                 args = args.Take(args.Length - 1).ToArray();
             if (args.Length >= 1 && (args[0] == "--help" || args[0] == "help"))
                 return Help(args);
+            if (args.Length == 2 && args[0] is "agenda" or "create" && args[1] is "--help" or "-h" or "-?" or "/?")
+                return Help(["help", args[0]]);
             if (args.Length == 2 && args[0] == "create")
             {
                 try
