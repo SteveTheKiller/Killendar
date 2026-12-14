@@ -175,7 +175,12 @@ namespace Killendar.Screens
             var row = new DockPanel { Margin = new(4, 0) };
             void Put(Control control, Dock side) { SetDock(control, side); row.Children.Add(control); }
             // Android keeps a swipe from the edge for itself, as Back, and a tablet has no swipe for the panel.
-            Put(_panelButton = K.IconButton("menu", W["TT_PanelShow"], App.OpenPanel, 19), Dock.Left);
+            // The ring tells its arrow from the two that change the period.
+            _panelButton = K.IconButton("right", W["TT_PanelShow"], App.OpenPanel, 15, 42);
+            (_panelButton.Width, _panelButton.Height, _panelButton.Margin) = (42, 42, new((Kit.Finger - 42) / 2));
+            (_panelButton.CornerRadius, _panelButton.BorderThickness, _panelButton.BorderBrush) = (new(21), new(1), K.Veil(0.3));
+            _panelButton.Colors(K.Veil(0.09), K.P.Flat("RowHoverBrush"));
+            Put(_panelButton, Dock.Left);
             PlaceButton();
             Put(K.IconButton("left", _view.Steps.Back, () => Turn(-1), 17), Dock.Left);
             // With a camera in the line, every button is on one side of it and the name has the other.
