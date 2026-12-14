@@ -1,10 +1,7 @@
 using System.Windows.Media.Effects;
 using System.Windows.Media;
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
@@ -12,7 +9,6 @@ using System.Windows.Input;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using Killendar.Controls;
-using Killendar.Models;
 using Killendar.Services;
 
 namespace Killendar.Features
@@ -28,7 +24,6 @@ namespace Killendar.Features
     internal sealed class IcsTransfer
     {
         private const string SuppressExportWarningKey = "SuppressPlaintextExportWarning";
-        private const int WholeExportOccurrenceLimit = 50000;
 
         private readonly ICalendarHost _host;
         private readonly EventStore _store;
@@ -64,12 +59,10 @@ namespace Killendar.Features
             try
             {
                 using var cancel = new CancellationTokenSource();
-                string extension = Path.GetExtension(path).ToLowerInvariant();
-
-                var reading = Task.Run(() => Read(path, extension, cancel.Token), cancel.Token);
+                var reading = Task.Run(() => CalendarImport.Read(path, Path.GetExtension(path), cancel.Token), cancel.Token);
                 if (_host.WaitOrCancel(string.Format(_host.Loc("Str_Imp_Reading"), Path.GetFileName(path)), reading))
                     cancel.Cancel();
-                ImportSource source;
+                CalendarImport source;
                 try { source = reading.GetAwaiter().GetResult(); }
                 catch (OperationCanceledException) { Stopped(); return; }
 
@@ -80,20 +73,8 @@ namespace Killendar.Features
                 }
 
                 // Back on the window's thread: compare against the calendar as it is now.
-                if (source.Csv)
-                {
-                    var importable = CsvService.Importable(_store, source.Events);
-                    source.AlreadyPresent = source.Events.Count - importable.Count;
-                    source.Events = importable;
-                }
-                var plan = _store.PlanImport(source.Events, source.CanceledEvents, source.CanceledOccurrences);
-                plan.AlreadyPresent += source.AlreadyPresent;
-                // Changing or removing appointments already here always asks first.
-                bool ask = plan.ChangesExisting || (plan.Fresh.Count > 0 && source.Losses(plan));
-                string head = plan.ChangesExisting
-                    ? string.Format(_host.Loc("Str_Imp_PreviewChanges"), plan.Fresh.Count, plan.NewerInvites, plan.Cancellations)
-                    : string.Format(_host.Loc("Str_Imp_PreviewHead"), plan.Fresh.Count);
-                if (ask && !_host.ConfirmImport(head, Preview(source, plan)))
+                var plan = source.Plan(_store);
+                if (source.Asks(plan) && !_host.ConfirmImport(source.Question(plan, _host.Loc), source.Details(plan, _host.Loc)))
                 {
                     Stopped();
                     return;
@@ -111,125 +92,15 @@ namespace Killendar.Features
                     _store.PublishImport(plan);
                 }
 
-                // The safety backup before the write is best effort, and a failed one is said.
-                _host.SetStatus(Summary(source, plan) + (plan.BackupError == null ? ""
-                    : " " + string.Format(_host.Loc("Str_Status_BackupFailed"), plan.BackupError)));
-            }
-            catch (ImportLimitException)
-            {
-                _host.SetStatus(string.Format(_host.Loc("Str_Status_ImportTooLarge"),
-                    ImportLimits.MaxBytes / (1024 * 1024), ImportLimits.MaxEvents));
+                _host.SetStatus(source.Summary(plan, _host.Loc));
             }
             catch (Exception ex)
             {
-                _host.SetStatus(string.Format(_host.Loc("Str_Status_ImportFailed"), ex.Message));
+                _host.SetStatus(CalendarImport.Failure(ex, _host.Loc));
             }
         }
 
         private void Stopped() => _host.SetStatus(_host.Loc("Str_Status_ImportStopped"));
-
-        /// <summary>What a file yielded, whichever format it was. Runs on a worker thread, so it
-        /// never touches the store: the window keeps running while it reads, and a command-line
-        /// request can change the calendar in the meantime.</summary>
-        private ImportSource Read(string path, string extension, CancellationToken cancel)
-        {
-            switch (extension)
-            {
-                case ".csv":
-                {
-                    var parsed = CsvService.ParseFile(path, cancel);
-                    // Not the Outlook column set: refused whole, with the expected columns named.
-                    // Guessing at arbitrary columns means guessing what "Date" means and getting
-                    // it wrong, which corrupts quietly - worse than a clear no.
-                    if (!parsed.HeaderValid) return new ImportSource { Refusal = "Str_Status_CsvBadHeader" };
-                    return new ImportSource
-                    {
-                        Events = parsed.Events,
-                        Csv = true,
-                        Unreadable = parsed.Unreadable,
-                        Malformed = parsed.Malformed,
-                    };
-                }
-                case ".eml":
-                {
-                    string? ics = EmlService.ExtractCalendarText(path);
-                    if (ics == null) return new ImportSource { Refusal = "Str_Status_NoInvite" };
-                    return ImportSource.From(IcsService.ParseText(ics, cancel));
-                }
-                default:
-                    return ImportSource.From(IcsService.ParseFile(path, cancel));
-            }
-        }
-
-        private string Preview(ImportSource source, ImportPlan plan)
-        {
-            var lines = new List<string>();
-            void Line(int count, string key)
-            {
-                if (count > 0) lines.Add(string.Format(_host.Loc(key), count));
-            }
-            Line(plan.NewerInvites, "Str_Imp_PvNewer");
-            Line(plan.Cancellations, "Str_Imp_PvCancelsHere");
-            Line(plan.AlreadyPresent, "Str_Imp_PvDuplicates");
-            Line(source.Canceled - plan.Cancellations, "Str_Imp_PvCanceled");
-            Line(source.LostDetails, "Str_Imp_PvLost");
-            Line(source.Repeating, "Str_Imp_PvRepeat");
-            Line(source.ZoneApproximated, "Str_Imp_PvZone");
-            Line(source.Unreadable + source.Malformed + source.Unsupported, "Str_Imp_PvSkipped");
-            return string.Join("\n", lines);
-        }
-
-        private string Summary(ImportSource source, ImportPlan plan)
-        {
-            int added = plan.Fresh.Count;
-            var status = new StringBuilder(plan.AlreadyPresent > 0
-                ? string.Format(_host.Loc("Str_Status_ImportedSkipped"), added, plan.AlreadyPresent)
-                : string.Format(_host.Loc("Str_Status_Imported"), added));
-
-            // Everything the file contained that Killendar could not keep is SAID, not
-            // swallowed. A repeat rule too exotic to draw in particular imports as a single
-            // date, and the user has no way of discovering that except by missing the second
-            // occurrence.
-            Note(status, plan.NewerInvites, "Str_Status_ImportNewer");
-            Note(status, plan.Cancellations, "Str_Status_ImportCancelsHere");
-            Note(status, source.Repeating,   "Str_Status_ImportRepeat");
-            Note(status, source.ZoneApproximated, "Str_Status_ImportZone");
-            Note(status, source.Unreadable,  "Str_Status_ImportUnreadable");
-            Note(status, source.Malformed,   "Str_Status_ImportMalformed");
-            Note(status, source.Unsupported - source.UnsupportedRanges, "Str_Status_ImportUnsupported");
-            Note(status, source.UnsupportedRanges, "Str_Status_ImportUnsupportedRanges");
-            Note(status, source.Canceled - plan.Cancellations, "Str_Status_ImportCanceled");
-            Note(status, source.LostDetails, "Str_Status_ImportLostDetails");
-            return status.ToString();
-        }
-
-        private sealed class ImportSource
-        {
-            internal List<CalendarEvent> Events = [];
-            internal string? Refusal;
-            internal bool Csv;
-            internal int AlreadyPresent, Repeating, Unreadable, Malformed, Unsupported, UnsupportedRanges, Canceled, LostDetails, ZoneApproximated;
-            internal List<CalendarEvent> CanceledEvents = [];
-            internal List<CalendarEvent> CanceledOccurrences = [];
-
-            internal static ImportSource From(IcsParseResult parsed) => new()
-            {
-                Events = parsed.Events,
-                Repeating = parsed.Repeating,
-                Unreadable = parsed.Unreadable,
-                Unsupported = parsed.Unsupported,
-                UnsupportedRanges = parsed.UnsupportedRanges,
-                Canceled = parsed.Canceled,
-                LostDetails = parsed.LostDetails,
-                ZoneApproximated = parsed.ZoneApproximated,
-                CanceledEvents = parsed.CanceledEvents,
-                CanceledOccurrences = parsed.CanceledOccurrences,
-            };
-
-            /// <summary>Anything the user would not get back by importing this file.</summary>
-            internal bool Losses(ImportPlan plan) => plan.AlreadyPresent + Repeating + Unreadable + Malformed +
-                                                     Unsupported + Canceled + LostDetails + ZoneApproximated > 0;
-        }
 
         // ── Export: scope flyout, then the picker, then the format the extension names ──
 
@@ -467,17 +338,6 @@ namespace Killendar.Features
             RunExport(f.Date, t.Date == DateTime.MaxValue.Date ? DateTime.MaxValue : t.Date.AddDays(1), whole: false);
         }
 
-        /// <summary>The file name the export picker offers: a Gregorian date whatever the region's calendar.</summary>
-        /// <summary>The status after an export. Repeats whose time zone could not be written went
-        /// out on UTC's clock rather than failing the export, and the user is told how many.</summary>
-        internal static string ExportedStatus(Func<string, string> loc, int count, int zoneFallbacks)
-        {
-            string status = string.Format(loc("Str_Status_Exported"), count);
-            return zoneFallbacks == 0 ? status : status + string.Format(loc("Str_Status_ExportZoneUtc"), zoneFallbacks);
-        }
-
-        internal static string SuggestedExportName(DateTime today) => FormattableString.Invariant($"killendar-{today:yyyy-MM-dd}.ics");
-
         private void RunExport(DateTime from, DateTime toEx, bool whole)
         {
             if (!ConfirmPlaintextExport()) return;
@@ -486,71 +346,19 @@ namespace Killendar.Features
             {
                 Title = _host.Loc("Str_Dlg_ExportTitle"),
                 Filter = _host.Loc("Str_Dlg_ExportFilter"),
-                FileName = SuggestedExportName(DateTime.Today),
+                FileName = CalendarExport.SuggestedName(DateTime.Today),
                 DefaultExt = ".ics"
             };
             if (dlg.ShowDialog(_host.Window) != true) return;
 
             try
             {
-                string format = Path.GetExtension(dlg.FileName).ToLowerInvariant();
-                if (whole && (format == ".csv" || format == ".htm" || format == ".html"))
-                {
-                    WholeCalendarSpan(out from, out toEx);
-                    if (_store.Events.Any(e => e.IsSeries && e.RepeatCount <= 0 && !e.RepeatUntil.HasValue))
-                    {
-                        var lastDay = toEx == DateTime.MaxValue ? toEx.Date : toEx.AddDays(-1).Date;
-                        var warning = new ConfirmDialog(_host.Loc("Str_Dlg_ExportTitle"),
-                            string.Format(_host.Loc("Str_Exp_ForeverRange"),
-                                DateFormatManager.Format(from), DateFormatManager.Format(lastDay)),
-                            _host.Loc("Str_Btn_Export"), _host.Loc("Str_Btn_Cancel")) { Owner = _host.Window };
-                        warning.ShowDialog();
-                        if (!warning.Confirmed) return;
-                    }
-                }
-                int count, zoneFallbacks = 0;
-                switch (format)
-                {
-                    // CSV and HTML get EXPANDED occurrences - one row or chip per date, which is
-                    // what a spreadsheet reader or a printed month expects. GetInRange does the
-                    // expansion, so overrides and skipped dates behave exactly as on screen.
-                    case ".csv":
-                    {
-                        var rows = GatherRangeRows(from, toEx);
-                        if (CsvService.RequiresSpreadsheetProtection(rows))
-                        {
-                            var warning = new ConfirmDialog(_host.Loc("Str_Dlg_ExportTitle"),
-                                _host.Loc("Str_Exp_CsvSafety"), _host.Loc("Str_Btn_Export"),
-                                _host.Loc("Str_Btn_Cancel")) { Owner = _host.Window };
-                            warning.ShowDialog();
-                            if (!warning.Confirmed) return;
-                        }
-                        CsvService.ExportToFile(rows, dlg.FileName);
-                        count = rows.Count;
-                        break;
-                    }
-
-                    case ".htm":
-                    case ".html":
-                    {
-                        var rows = GatherRangeRows(from, toEx);
-                        HtmlExport.ExportToFile(rows, from, toEx, dlg.FileName, HtmlOptions.Parse(Settings.Get(HtmlOptions.Setting)));
-                        count = rows.Count;
-                        break;
-                    }
-
-                    // .ics keeps series as RULES, not expanded rows - that is the format's whole
-                    // point, and the receiving calendar rebuilds the dates itself.
-                    default:
-                    {
-                        var evs = whole ? [.. _store.Events] : SelectForIcs(from, toEx);
-                        zoneFallbacks = IcsService.ExportToFile(evs, dlg.FileName);
-                        count = evs.Count;
-                        break;
-                    }
-                }
-
-                _host.SetStatus(ExportedStatus(_host.Loc, count, zoneFallbacks));
+                var export = new CalendarExport(_store, _host.Loc).Prepare(Path.GetExtension(dlg.FileName), from, toEx, whole);
+                if (export.EndlessUntil is { } lastDay && !ConfirmExport(string.Format(_host.Loc("Str_Exp_ForeverRange"),
+                        DateFormatManager.Format(export.From), DateFormatManager.Format(lastDay)))) return;
+                if (export.MarksFormulas && !ConfirmExport(_host.Loc("Str_Exp_CsvSafety"))) return;
+                int zoneFallbacks = export.Write(dlg.FileName, HtmlOptions.Parse(Settings.Get(HtmlOptions.Setting)));
+                _host.SetStatus(CalendarExport.Done(_host.Loc, export.Rows.Count, zoneFallbacks));
             }
             catch (Exception ex)
             {
@@ -558,110 +366,11 @@ namespace Killendar.Features
             }
         }
 
-        /// <summary>
-        /// Which STORED rows a ranged .ics export carries. A series is included WHOLE when any of
-        /// its occurrences falls in the range - clipping an RRULE to a window means rewriting the
-        /// rule, and a rewritten rule that disagrees with the original is worse than a file that
-        /// carries a few dates beyond the window. A series travels with all its overrides, even
-        /// ones outside the range: an override is part of the series' truth, and dropping it
-        /// resurrects the date it replaced.
-        /// </summary>
-        internal List<CalendarEvent> SelectForIcs(DateTime from, DateTime toEx)
+        private bool ConfirmExport(string body)
         {
-            var masters = new HashSet<Guid>();
-            foreach (var e in _store.Events)
-                if (e.IsSeries && Recurrence.Expand(e, from, toEx).Any())
-                    masters.Add(e.Id);
-                else if (e.IsOverride && e.Start < toEx && e.End > from)
-                    masters.Add(e.SeriesKey);
-
-            var result = new List<CalendarEvent>();
-            foreach (var e in _store.Events)
-            {
-                if (e.IsSeries)       { if (masters.Contains(e.Id)) result.Add(e); }
-                else if (e.IsOverride) { if (masters.Contains(e.SeriesKey) ||
-                                             (e.Start < toEx && e.End > from)) result.Add(e); }
-                else                  { if (e.Start < toEx && e.End > from) result.Add(e); }
-            }
-            return result;
-        }
-
-        /// <summary>
-        /// The span "whole calendar" means for the formats that need real dates (CSV, HTML).
-        /// First appointment to last, where "last" for a series is its final occurrence - worked
-        /// out exactly for a count- or date-limited series. A never-ending series contributes
-        /// at least its first year, and its chosen export range is confirmed before publication.
-        /// </summary>
-        internal void WholeCalendarSpan(out DateTime from, out DateTime toEx)
-        {
-            var today = DateTime.Today;
-            from = today;
-            var last  = today;
-
-            foreach (var e in _store.Events)
-            {
-                if (e.Start.Date < from) from = e.Start.Date;
-
-                if (!e.IsSeries)
-                {
-                    if (e.End.Date > last) last = e.End.Date;
-                    continue;
-                }
-
-                if (e.RepeatCount <= 0 && !e.RepeatUntil.HasValue)
-                {
-                    var anchor = e.Start.Date > today ? e.Start.Date : today;
-                    var cap = anchor.Year == 9999 ? DateTime.MaxValue.Date : anchor.AddYears(1);
-                    if (cap > last) last = cap;
-                    continue;
-                }
-
-                int count = 0;
-                foreach (var occ in Recurrence.Expand(e, e.Start, DateTime.MaxValue))
-                {
-                    if (++count > WholeExportOccurrenceLimit) RequireExportRange();
-                    if (occ.End.Date > last) last = occ.End.Date;
-                }
-            }
-
-            toEx = last == DateTime.MaxValue.Date ? DateTime.MaxValue : last.AddDays(1);
-            // The combined span can extend another series beyond its individual horizon.
-            // Bound the total work before GetInRange materializes the flattened export.
-            int total = 0;
-            foreach (var e in _store.Events.Where(e => e.IsSeries))
-                foreach (var occurrence in Recurrence.Expand(e, from, toEx))
-                    if (++total > WholeExportOccurrenceLimit) RequireExportRange();
-        }
-
-        /// <summary>
-        /// The expanded rows a CSV or HTML export of [from, toEx) carries. The same occurrence
-        /// ceiling as the whole-calendar path applies, counted lazily so an endless series over a
-        /// century stops at the limit instead of materializing every date.
-        /// </summary>
-        internal List<CalendarEvent> GatherRangeRows(DateTime from, DateTime toEx)
-        {
-            int total = 0;
-            foreach (var e in _store.Events.Where(e => e.IsSeries))
-                foreach (var occurrence in Recurrence.Expand(e, from, toEx))
-                    if (++total > WholeExportOccurrenceLimit) RequireExportRange();
-            return _store.GetInRange(from, toEx);
-        }
-
-        private void RequireExportRange()
-            => throw new InvalidOperationException(string.Format(
-                _host?.Loc("Str_Exp_RangeRequired") ?? "Whole calendar export supports up to {0} recurring appointments. Choose a date range.",
-                WholeExportOccurrenceLimit.ToString("N0")));
-
-        /// <summary>
-        /// Appends one caveat sentence to the import status when its count is non-zero. No
-        /// separator is added here: each locale's string carries its OWN leading punctuation,
-        /// because the sentence break is "." in Latin scripts, "。" in Japanese and Chinese and
-        /// "।" in Bengali. Hardcoding ". " would put a Western full stop in every language.
-        /// </summary>
-        private void Note(StringBuilder status, int count, string key)
-        {
-            if (count <= 0) return;
-            status.Append(string.Format(_host.Loc(key), count));
+            var warning = new ConfirmDialog(_host.Loc("Str_Dlg_ExportTitle"), body, _host.Loc("Str_Btn_Export"), _host.Loc("Str_Btn_Cancel")) { Owner = _host.Window };
+            warning.ShowDialog();
+            return warning.Confirmed;
         }
 
         /// <summary>

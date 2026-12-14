@@ -57,6 +57,7 @@
     <Shared Include="IcsSampleExportTests;IcsServiceRegressionTests;IcsTextEscapeRegressionTests" />
     <Shared Include="IcsTimeZoneWriterRegressionTests;IcsUnclosedAlarmRegressionTests;IcsWeekStartRegressionTests" />
     <Shared Include="ImportDateBoundsRegressionTests;InviteUpdateRegressionTests;ReviewRoundCsvRegressionTests" />
+    <Shared Include="CalendarTransferTests" />
     <Compile Include="@(Shared->'..\Killendar.Tests\%(Identity).cs')" />
     <None Include="..\Killendar.Tests\Fixtures\*.kdb" LinkBase="Fixtures" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

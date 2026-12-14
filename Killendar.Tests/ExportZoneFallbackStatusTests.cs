@@ -1,4 +1,4 @@
-using Killendar.Features;
+using Killendar.Services;
 using Xunit;
 
 namespace Killendar.Tests
@@ -11,7 +11,7 @@ namespace Killendar.Tests
         public void AnExportWithoutFallbacksReportsOnlyTheCount()
         {
             var host = new EnglishCalendarHost();
-            Assert.Equal("Exported 12 appointments", IcsTransfer.ExportedStatus(host.Loc, 12, 0));
+            Assert.Equal("Exported 12 appointments", CalendarExport.Done(host.Loc, 12, 0));
         }
 
         [Fact]
@@ -19,7 +19,7 @@ namespace Killendar.Tests
         {
             var host = new EnglishCalendarHost();
             Assert.Equal("Exported 12 appointments. 2 repeating appointments were written in UTC because their time zone could not be exported",
-                IcsTransfer.ExportedStatus(host.Loc, 12, 2));
+                CalendarExport.Done(host.Loc, 12, 2));
         }
     }
 }
