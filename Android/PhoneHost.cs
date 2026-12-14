@@ -66,7 +66,9 @@ namespace Killendar.Phone
             send.PutExtra(Intent.ExtraStream, file);
             send.AddFlags(ActivityFlags.GrantReadUriPermission);
             send.ClipData = ClipData.NewRawUri("", file);   // the permission goes to whichever app is picked
-            activity.StartActivity(Intent.CreateChooser(send, (string?)null));
+            var choice = Intent.CreateChooser(send, (string?)null)!;
+            choice.PutExtra(Intent.ExtraExcludeComponents, new Android.OS.IParcelable[] { activity.ComponentName! });   // this app takes calendar files too
+            activity.StartActivity(choice);
         }
 
         // ---- Reminders ----
