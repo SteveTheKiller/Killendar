@@ -114,6 +114,11 @@ namespace Killendar.Shell
             };
             window.OpenRequested += reminder =>
             {
+#if !NET48
+                // Wayland places both in the middle and raises neither, so the count would cover the unlock prompt.
+                // Unlocking shows what is due again.
+                if (_security.IsLocked) window.Close();
+#endif
                 ShowFromTray();
                 Activate();
                 if (reminder != null && !_security.IsLocked) ReminderOpen.Run(_appointments.ConfirmReplace, () => ShowDayAgenda(reminder.Start.Date, reminder.Id));
