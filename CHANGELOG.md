@@ -9,6 +9,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Fixed
 
 - The file picker's places list fills its pane when the picker opens at a larger size than last time.
+- The toolbar's button labels are back to their full size, with a small gap under the icon.
 
 ### Changed
 
