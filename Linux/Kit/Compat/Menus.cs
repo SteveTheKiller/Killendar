@@ -128,6 +128,12 @@ public class Popup : Avalonia.Controls.Primitives.Popup
         PlacementGravity = Avalonia.Controls.Primitives.PopupPositioning.PopupGravity.BottomRight;
         Opened += (_, _) => { if (Child is { } child && TopLevel.GetTopLevel(child) is { } top) Avalonia.Media.TextOptions.SetTextRenderingMode(top, TextRenderingMode.Antialias); };
     }
+    /// <summary>A popup made in code belongs to no window, so it has no colors or theme: it joins the one it opens on.</summary>
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        if (change.Property == IsOpenProperty && IsOpen && Parent == null && PlacementTarget is { } target) ((Avalonia.Controls.ISetLogicalParent)this).SetParent(target);
+        base.OnPropertyChanged(change);
+    }
     public bool AllowsTransparency { get => true; set { } }
     public bool StaysOpen { get => !IsLightDismissEnabled; set => IsLightDismissEnabled = !value; }
     public new CustomPopupPlacementCallback? CustomPopupPlacementCallback { get; set { field = value; base.CustomPopupPlacementCallback = CustomPlacement.Wrap(value, () => PlacementTarget); } }
