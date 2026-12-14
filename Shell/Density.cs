@@ -37,8 +37,7 @@ namespace Killendar.Shell
 
         private void InitDensity()
         {
-            CalendarChrome.Density =
-                int.TryParse(Settings.Get("TimeGridDensity"), out int d) ? d : 0;   // the property clamps
+            CalendarChrome.Density = CalendarChrome.DensityFrom(Settings.Get("TimeGridDensity"));
             if (int.TryParse(Settings.Get("SidebarDensity"), out int sidebar))
                 _sidebarDensity = Math.Max(0, Math.Min(CalendarChrome.MaxDensity, sidebar));
             // Right-click (or the menu key) offers the day panel's detail levels.

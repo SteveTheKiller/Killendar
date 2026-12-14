@@ -17,6 +17,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Changed
 
+- Month shows appointment titles from the first run instead of bare colored stripes, and Week and Day start with half-hour lines. A detail level you picked yourself stays.
 - In the Black theme, panes are lighter than the window behind them and menus are lighter than the panes, so each one stands out.
 - About shows the SHA-256 in two lines of the same length, which makes the card narrower.
 
