@@ -14,9 +14,9 @@ namespace Killendar.Screens.Tests
         private static void Busy()
         {
             Phone.Calendar("Family", null,
-                Phone.At(13, 9, "Breakfast with Dave", place: "Mel's"), Phone.At(13, 18, "Band practice", 120), Phone.Days(13, 1, "Mom's birthday"),
-                Phone.At(17, 14, "Dentist", 30), Phone.Days(21, 4, "Cabin"), Phone.At(2, 20, "Show at the Forum", 180),
-                Phone.At(5, 10, "Inventory", month: 1), Phone.At(22, 12, "Lunch"));
+                Phone.At(13, 9, "Breakfast with Dave", place: "Mel's", category: "Orange"), Phone.At(13, 18, "Band practice", 120, category: "Purple"), Phone.Days(13, 1, "Mom's birthday", "Green"),
+                Phone.At(17, 14, "Dentist", 30, category: "Red"), Phone.Days(21, 4, "Cabin", "Green"), Phone.At(2, 20, "Show at the Forum", 180, category: "Purple"),
+                Phone.At(5, 10, "Inventory", month: 1, category: "Blue"), Phone.At(22, 12, "Lunch", category: "Yellow"));
         }
 
         [Fact]
