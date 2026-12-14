@@ -99,7 +99,15 @@ namespace Killendar.Shell
         }
 
         // The classic frame dims behind an open overlay and comes back when it closes.
-        partial void OnOverlayShowing(UIElement overlay) => ClassicFrameChrome.Opacity = 0.42;
+        partial void OnOverlayShowing(UIElement overlay)
+        {
+            ClassicFrameChrome.Opacity = 0.42;
+#if !NET48
+            // A Linux program carries no signature inside it; the checksum is what there is to compare.
+            foreach (var value in new[] { AboutPublisherBlock, AboutThumbprintBlock })
+                if (value.Parent is Panel row) row.IsVisible = false;
+#endif
+        }
         partial void OnOverlayHidden(UIElement overlay) => ClassicFrameChrome.Opacity = 1;
     }
 }

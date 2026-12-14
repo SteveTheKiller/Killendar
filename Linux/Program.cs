@@ -87,6 +87,8 @@ static class Program
         if (!App.Instance.Claim(App.PendingOpenFile)) return App.Instance.HandedOver ? 0 : 1;
         // WPF lets a button draw outside its own box; Avalonia cuts it off there (theme radios sit 8 px to the left).
         Visual.ClipToBoundsProperty.OverrideDefaultValue<Avalonia.Controls.Button>(false);
+        // A WPF list takes the keyboard itself, so a dialog can open with its results ready for the arrows and Enter.
+        InputElement.FocusableProperty.OverrideDefaultValue<Avalonia.Controls.ListBox>(true);
         // WPF registers pack: addresses; the shared files name their theme files and fonts with them.
         if (!UriParser.IsKnownScheme("pack")) UriParser.Register(new GenericUriParser(GenericUriParserOptions.GenericAuthority), "pack", -1);
         // Card header lines fade and scroll like a tab title, as App.xaml.cs sets them on Windows.
