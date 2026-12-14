@@ -967,5 +967,10 @@ html[dir="rtl"] .kbd-row .k { text-align: right; }
 html[dir="rtl"] b, html[dir="rtl"] strong, html[dir="rtl"] td:not([data-i18n]) { unicode-bidi: plaintext; }
 html[dir="rtl"] td:not([data-i18n]) { text-align: right; }
 html[dir="rtl"] .hero-blurbs, html[dir="rtl"] .hero-grid, html[dir="rtl"] .features h2 { text-align: right; }
+/* The corner dots stay at the right, where the left-hand text now starts. */
+@media (min-width: 761px) {
+  html[dir="rtl"] .statusbar .left { padding-right: 10px; }
+  html[dir="rtl"] .statusbar .right { padding-right: 0; text-align: left; }
+}
 /* The toggles sit at the left end of the mirrored top bar, so their popups open rightward. */
 html[dir="rtl"] .lang-menu, html[dir="rtl"] .acc-pop { right: auto; left: 0; }
