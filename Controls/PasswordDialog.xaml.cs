@@ -64,5 +64,14 @@ namespace Killendar.Controls
         private void PwBox_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == Key.Enter) OK_Click(sender, e);
-        }    }
+        }
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            if (e.Handled || e.Key != Key.Escape) return;
+            e.Handled = true;
+            Cancel_Click(this, e);
+        }
+    }
 }

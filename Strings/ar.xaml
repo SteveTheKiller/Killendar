@@ -166,31 +166,31 @@
     <sys:String x:Key="Str_Status_Added">تمت إضافة {0}</sys:String>
     <sys:String x:Key="Str_Status_Saved">تم حفظ {0}</sys:String>
     <sys:String x:Key="Str_Status_Deleted">تم حذف {0}</sys:String>
-    <sys:String x:Key="Str_Status_Imported">تم استيراد {0} من المواعيد</sys:String>
-    <sys:String x:Key="Str_Status_ImportedSkipped">تم استيراد {0} من المواعيد، وتخطي {1} موجودة مسبقًا</sys:String>
+    <sys:String x:Key="Str_Status_Imported">المواعيد المستوردة: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportedSkipped">المواعيد المستوردة: {0}، وتم تخطي الموجودة مسبقًا: {1}</sys:String>
     <!-- Import caveats, appended to the line above. Each carries its OWN leading sentence break,
          because that mark is not "." in every language. -->
-    <sys:String x:Key="Str_Status_ImportRepeat">. {0} متكررة، وأُضيف أول تاريخ فقط</sys:String>
+    <sys:String x:Key="Str_Status_ImportRepeat">. مواعيد متكررة أُضيف أول تاريخ لها فقط: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">تتكرر على منطقة زمنية يعرّفها الملف وليست في Windows، لذلك تحتفظ بأوقات أول تاريخ لها: {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportZone">. {0} تتكرر على منطقة زمنية ليست في Windows وتحتفظ بأوقات أول تاريخ لها</sys:String>
-    <sys:String x:Key="Str_Status_ImportUnreadable">. {0} بلا تاريخ مقروء وتم تخطيها</sys:String>
-    <sys:String x:Key="Str_Status_ImportUnsupported">. {0} كانت مهام أو ملاحظات لا يخزنها Killendar</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. مواعيد تتكرر على منطقة زمنية ليست في Windows وتحتفظ بأوقات أول تاريخ لها: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportUnreadable">. تم تخطيها لعدم وجود تاريخ مقروء: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportUnsupported">. مهام أو ملاحظات لا يخزنها Killendar: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportUnsupportedRanges">. تم تخطي التعديلات غير المدعومة التي تؤثر في التكرارات المستقبلية: {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportCanceled">. {0} كانت اجتماعات ملغاة ولم تتم إضافتها</sys:String>
+    <sys:String x:Key="Str_Status_ImportCanceled">. اجتماعات ملغاة لم تتم إضافتها: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportLostDetails">. تُركت بعض التفاصيل التي لا يخزنها Killendar من {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportMalformed">. {0} بها تاريخ أو وقت تتعذر قراءته وتم تخطيها</sys:String>
+    <sys:String x:Key="Str_Status_ImportMalformed">. تم تخطيها لأن التاريخ أو الوقت تتعذر قراءته: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportStopped">تم إلغاء الاستيراد. لم تتم إضافة أي شيء.</sys:String>
     <sys:String x:Key="Str_Status_ImportTooLarge">هذا الملف كبير أو معقد جدًا للاستيراد. يستورد Killendar حتى {0} ميغابايت و{1} من المواعيد دفعة واحدة.</sys:String>
     <sys:String x:Key="Str_Imp_Reading">جارٍ قراءة {0}</sys:String>
-    <sys:String x:Key="Str_Imp_Saving">جارٍ إضافة {0} من المواعيد</sys:String>
-    <sys:String x:Key="Str_Imp_Applying">جارٍ حفظ {0} من التغييرات</sys:String>
+    <sys:String x:Key="Str_Imp_Saving">جارٍ إضافة المواعيد: {0}</sys:String>
+    <sys:String x:Key="Str_Imp_Applying">جارٍ حفظ التغييرات: {0}</sys:String>
     <sys:String x:Key="Str_Imp_ProgressHint">لا تتم إضافة شيء حتى ينتهي الاستيراد.</sys:String>
-    <sys:String x:Key="Str_Imp_PreviewHead">استيراد {0} من المواعيد؟</sys:String>
+    <sys:String x:Key="Str_Imp_PreviewHead">استيراد المواعيد ({0})؟</sys:String>
     <sys:String x:Key="Str_Imp_PreviewChanges">استيراد {0} جديدة، وتحديث {1}، وإزالة {2} ملغاة؟</sys:String>
     <sys:String x:Key="Str_Imp_PvNewer">دعوات أحدث، ستحدّث الموعد هنا: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvCancelsHere">ألغاها المنظّم، ستُزال من هنا: {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportNewer">. تم تحديث {0} من دعوات أحدث</sys:String>
-    <sys:String x:Key="Str_Status_ImportCancelsHere">. تمت إزالة {0} ألغاها المنظّم</sys:String>
+    <sys:String x:Key="Str_Status_ImportNewer">. تم تحديثها من دعوات أحدث: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportCancelsHere">. تمت إزالتها لأن المنظّم ألغاها: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvDuplicates">موجودة مسبقًا في Killendar هذا، ستُتخطى: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvCanceled">اجتماعات ملغاة، لن تتم إضافتها: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvLost">بها تفاصيل لا يخزنها Killendar: {0}</sys:String>
@@ -265,13 +265,13 @@
     <sys:String x:Key="Str_Status_LockNeedsPassword">لا يمكن قفل Killendar إلا إذا كانت له كلمة مرور. عيّن كلمة مرور أولًا بزر القفل.</sys:String>
     <sys:String x:Key="Str_Status_Unlocked">تم إلغاء القفل</sys:String>
     <sys:String x:Key="Str_Status_ImportFailed">فشل الاستيراد: {0}</sys:String>
-    <sys:String x:Key="Str_Status_Exported">تم تصدير {0} من المواعيد</sys:String>
-    <sys:String x:Key="Str_Status_ExportZoneUtc">. تمت كتابة {0} من المواعيد المتكررة بالتوقيت العالمي المنسق UTC لتعذّر تصدير منطقتها الزمنية</sys:String>
+    <sys:String x:Key="Str_Status_Exported">المواعيد المصدَّرة: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ExportZoneUtc">. مواعيد متكررة كُتبت بالتوقيت العالمي المنسق UTC لتعذّر تصدير منطقتها الزمنية: {0}</sys:String>
     <sys:String x:Key="Str_Status_ExportFailed">فشل التصدير: {0}</sys:String>
     <sys:String x:Key="Str_Status_NothingToExport">لا يوجد ما يُصدَّر</sys:String>
     <sys:String x:Key="Str_Status_LoadError">تعذّر فتح هذا الـ Killendar: {0}</sys:String>
     <sys:String x:Key="Str_Status_MigrationWarning">تعذّر استيراد ملف events.json القديم وتُرك دون تغيير: {0}</sys:String>
-    <sys:String x:Key="Str_Status_Migrated">تم نقل {0} من المواعيد إلى Killendar الخاص بك</sys:String>
+    <sys:String x:Key="Str_Status_Migrated">المواعيد المنقولة إلى Killendar الخاص بك: {0}</sys:String>
 
     <!-- File dialogs. The CSV column names inside Str_Status_CsvBadHeader stay in English in
          EVERY locale: they are Outlook's literal header words, matched by name, not labels. -->
@@ -635,8 +635,8 @@
     <sys:String x:Key="Str_Rem_Dismiss">تجاهل</sys:String>
     <sys:String x:Key="Str_Rem_DismissAll">تجاهل الكل</sys:String>
     <sys:String x:Key="Str_Rem_Open">فتح Killendar</sys:String>
-    <sys:String x:Key="Str_Rem_Locked">حان موعد {0} تذكيرات. افتح قفل Killendar لعرضها.</sys:String>
-    <sys:String x:Key="Str_Rem_DueCount">حان موعد {0} تذكيرات. افتح Killendar لعرضها.</sys:String>
+    <sys:String x:Key="Str_Rem_Locked">التذكيرات المستحقة: {0}. افتح قفل Killendar لعرضها.</sys:String>
+    <sys:String x:Key="Str_Rem_DueCount">التذكيرات المستحقة: {0}. افتح Killendar لعرضها.</sys:String>
     <sys:String x:Key="Str_Rem_More">و{0} أخرى</sys:String>
     <sys:String x:Key="Str_TT_Duplicate">تكرار (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_Status_Duplicated">هذه نسخة. غيّر ما تحتاجه ثم احفظ.</sys:String>

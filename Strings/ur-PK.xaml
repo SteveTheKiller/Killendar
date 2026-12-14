@@ -166,31 +166,31 @@
     <sys:String x:Key="Str_Status_Added">{0} شامل ہو گئی</sys:String>
     <sys:String x:Key="Str_Status_Saved">{0} محفوظ ہو گئی</sys:String>
     <sys:String x:Key="Str_Status_Deleted">{0} حذف ہو گئی</sys:String>
-    <sys:String x:Key="Str_Status_Imported">{0} ملاقاتیں درآمد ہوئیں</sys:String>
-    <sys:String x:Key="Str_Status_ImportedSkipped">{0} ملاقاتیں درآمد ہوئیں، {1} پہلے سے موجود ہونے کی وجہ سے چھوڑ دی گئیں</sys:String>
+    <sys:String x:Key="Str_Status_Imported">درآمد شدہ ملاقاتیں: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportedSkipped">درآمد شدہ ملاقاتیں: {0}، پہلے سے موجود ہونے کی وجہ سے چھوڑی گئیں: {1}</sys:String>
     <!-- Import caveats, appended to the line above. Each carries its OWN leading sentence break,
          because that mark is not "." in every language. -->
-    <sys:String x:Key="Str_Status_ImportRepeat">۔ {0} دہرائی جاتی ہیں، اور صرف پہلی تاریخ شامل کی گئی</sys:String>
+    <sys:String x:Key="Str_Status_ImportRepeat">۔ دہرائی جانے والی، جن کی صرف پہلی تاریخ شامل کی گئی: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">فائل میں بیان کردہ ایسے ٹائم زون پر دہرائی جاتی ہیں جو Windows میں نہیں ہے، اس لیے وہ اپنی پہلی تاریخ کے اوقات رکھتی ہیں: {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportZone">۔ {0} ایسے ٹائم زون پر دہرائی جاتی ہیں جو Windows میں نہیں ہے اور اپنی پہلی تاریخ کے اوقات رکھتی ہیں</sys:String>
-    <sys:String x:Key="Str_Status_ImportUnreadable">۔ {0} کی کوئی پڑھنے کے قابل تاریخ نہیں تھی اور انہیں چھوڑ دیا گیا</sys:String>
-    <sys:String x:Key="Str_Status_ImportUnsupported">۔ {0} کام یا نوٹس تھے، جنہیں Killendar محفوظ نہیں کرتا</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">۔ ایسے ٹائم زون پر دہرائی جانے والی جو Windows میں نہیں ہے، پہلی تاریخ کے اوقات رکھے گئے: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportUnreadable">۔ پڑھنے کے قابل تاریخ نہ ہونے کی وجہ سے چھوڑی گئیں: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportUnsupported">۔ کام یا نوٹس، جنہیں Killendar محفوظ نہیں کرتا: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportUnsupportedRanges">۔ آئندہ واقعات پر اثر انداز ہونے والی غیر تعاون یافتہ ترامیم چھوڑ دی گئیں: {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportCanceled">۔ {0} منسوخ شدہ میٹنگیں تھیں اور شامل نہیں کی گئیں</sys:String>
+    <sys:String x:Key="Str_Status_ImportCanceled">۔ منسوخ شدہ میٹنگیں، جو شامل نہیں کی گئیں: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportLostDetails">۔ کچھ تفصیلات جو Killendar محفوظ نہیں کرتا {0} سے چھوڑ دی گئیں</sys:String>
-    <sys:String x:Key="Str_Status_ImportMalformed">۔ {0} میں ایسی تاریخ یا وقت تھا جو پڑھا نہیں جا سکا اور انہیں چھوڑ دیا گیا</sys:String>
+    <sys:String x:Key="Str_Status_ImportMalformed">۔ تاریخ یا وقت پڑھا نہ جا سکنے کی وجہ سے چھوڑی گئیں: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportStopped">درآمد منسوخ کر دی گئی۔ کچھ بھی شامل نہیں کیا گیا۔</sys:String>
     <sys:String x:Key="Str_Status_ImportTooLarge">یہ فائل درآمد کرنے کے لیے بہت بڑی یا پیچیدہ ہے۔ Killendar ایک وقت میں {0} MB اور {1} ملاقاتوں تک درآمد کرتا ہے۔</sys:String>
     <sys:String x:Key="Str_Imp_Reading">{0} پڑھی جا رہی ہے</sys:String>
-    <sys:String x:Key="Str_Imp_Saving">{0} ملاقاتیں شامل کی جا رہی ہیں</sys:String>
-    <sys:String x:Key="Str_Imp_Applying">{0} تبدیلیاں محفوظ کی جا رہی ہیں</sys:String>
+    <sys:String x:Key="Str_Imp_Saving">ملاقاتیں شامل کی جا رہی ہیں: {0}</sys:String>
+    <sys:String x:Key="Str_Imp_Applying">تبدیلیاں محفوظ کی جا رہی ہیں: {0}</sys:String>
     <sys:String x:Key="Str_Imp_ProgressHint">درآمد مکمل ہونے تک کچھ بھی شامل نہیں ہوتا۔</sys:String>
-    <sys:String x:Key="Str_Imp_PreviewHead">{0} ملاقاتیں درآمد کریں؟</sys:String>
+    <sys:String x:Key="Str_Imp_PreviewHead">ملاقاتیں درآمد کریں ({0})؟</sys:String>
     <sys:String x:Key="Str_Imp_PreviewChanges">{0} نئی درآمد کریں، {1} اپ ڈیٹ کریں، {2} منسوخ شدہ ہٹائیں؟</sys:String>
     <sys:String x:Key="Str_Imp_PvNewer">نئے دعوت نامے، یہاں ملاقات کو اپ ڈیٹ کریں گے: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvCancelsHere">منتظم نے منسوخ کیں، یہاں سے ہٹا دی جائیں گی: {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportNewer">۔ نئے دعوت ناموں سے {0} اپ ڈیٹ ہوئیں</sys:String>
-    <sys:String x:Key="Str_Status_ImportCancelsHere">۔ منتظم کی منسوخ کردہ {0} ہٹا دی گئیں</sys:String>
+    <sys:String x:Key="Str_Status_ImportNewer">۔ نئے دعوت ناموں سے اپ ڈیٹ ہوئیں: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportCancelsHere">۔ منتظم کے منسوخ کرنے پر ہٹائی گئیں: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvDuplicates">اس Killendar میں پہلے سے موجود ہیں، چھوڑ دی جائیں گی: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvCanceled">منسوخ شدہ میٹنگیں، شامل نہیں کی جائیں گی: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvLost">ان میں ایسی تفصیلات ہیں جو Killendar محفوظ نہیں کرتا: {0}</sys:String>
@@ -265,13 +265,13 @@
     <sys:String x:Key="Str_Status_LockNeedsPassword">صرف پاس ورڈ والا Killendar مقفل کیا جا سکتا ہے۔ پہلے لاک بٹن سے پاس ورڈ لگائیں۔</sys:String>
     <sys:String x:Key="Str_Status_Unlocked">غیر مقفل ہو گیا</sys:String>
     <sys:String x:Key="Str_Status_ImportFailed">درآمد ناکام ہو گئی: {0}</sys:String>
-    <sys:String x:Key="Str_Status_Exported">{0} اپائنٹمنٹس برآمد کی گئیں</sys:String>
-    <sys:String x:Key="Str_Status_ExportZoneUtc">۔ {0} دہرائی جانے والی اپائنٹمنٹس UTC میں لکھی گئیں کیونکہ ان کا ٹائم زون برآمد نہیں ہو سکا</sys:String>
+    <sys:String x:Key="Str_Status_Exported">برآمد شدہ ملاقاتیں: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ExportZoneUtc">۔ دہرائی جانے والی ملاقاتیں، جو UTC میں لکھی گئیں کیونکہ ان کا ٹائم زون برآمد نہیں ہو سکا: {0}</sys:String>
     <sys:String x:Key="Str_Status_ExportFailed">برآمد ناکام ہو گئی: {0}</sys:String>
     <sys:String x:Key="Str_Status_NothingToExport">برآمد کرنے کے لیے کچھ نہیں</sys:String>
     <sys:String x:Key="Str_Status_LoadError">یہ Killendar نہیں کھولا جا سکا: {0}</sys:String>
     <sys:String x:Key="Str_Status_MigrationWarning">آپ کی پرانی events.json درآمد نہیں ہو سکی اور جوں کی توں چھوڑ دی گئی: {0}</sys:String>
-    <sys:String x:Key="Str_Status_Migrated">{0} اپائنٹمنٹس آپ کے Killendar میں منتقل کر دی گئیں</sys:String>
+    <sys:String x:Key="Str_Status_Migrated">آپ کے Killendar میں منتقل شدہ ملاقاتیں: {0}</sys:String>
 
     <!-- File dialogs. The CSV column names inside Str_Status_CsvBadHeader stay in English in
          EVERY locale: they are Outlook's literal header words, matched by name, not labels. -->
@@ -635,8 +635,8 @@
     <sys:String x:Key="Str_Rem_Dismiss">بند کریں</sys:String>
     <sys:String x:Key="Str_Rem_DismissAll">سب بند کریں</sys:String>
     <sys:String x:Key="Str_Rem_Open">Killendar کھولیں</sys:String>
-    <sys:String x:Key="Str_Rem_Locked">{0} یاددہانیاں واجب ہیں۔ انہیں دیکھنے کے لیے Killendar کا قفل کھولیں۔</sys:String>
-    <sys:String x:Key="Str_Rem_DueCount">{0} یاددہانیاں واجب ہیں۔ انہیں دیکھنے کے لیے Killendar کھولیں۔</sys:String>
+    <sys:String x:Key="Str_Rem_Locked">واجب یاددہانیاں: {0}۔ انہیں دیکھنے کے لیے Killendar کا قفل کھولیں۔</sys:String>
+    <sys:String x:Key="Str_Rem_DueCount">واجب یاددہانیاں: {0}۔ انہیں دیکھنے کے لیے Killendar کھولیں۔</sys:String>
     <sys:String x:Key="Str_Rem_More">اور {0} مزید</sys:String>
     <sys:String x:Key="Str_TT_Duplicate">نقل بنائیں (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_Status_Duplicated">یہ ایک نقل ہے۔ جو چاہیں بدلیں اور محفوظ کریں۔</sys:String>

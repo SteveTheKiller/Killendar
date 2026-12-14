@@ -122,5 +122,15 @@ namespace Killendar.Controls
 
         private void DismissAll_Click(object sender, RoutedEventArgs e) => DismissedAll?.Invoke(_due);
 
-        private void Close_Click(object sender, RoutedEventArgs e) => Close();    }
+        // The window never takes the keyboard by itself, so this is an Escape meant for it.
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            if (e.Handled || e.Key != Key.Escape) return;
+            e.Handled = true;
+            Close();
+        }
+
+        private void Close_Click(object sender, RoutedEventArgs e) => Close();
+    }
 }

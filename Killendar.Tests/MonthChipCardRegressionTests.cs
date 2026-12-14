@@ -88,6 +88,16 @@ namespace Killendar.Tests
             finally { CalendarChrome.Density = density; }
         });
 
+        // A first run drew appointments in Month as bare stripes, with nothing to say what they were.
+        [Theory]
+        [InlineData(null, 1)]
+        [InlineData("", 1)]
+        [InlineData("0", 0)]
+        [InlineData("3", 3)]
+        [InlineData("9", 3)]
+        public void MonthShowsTitlesUntilSomeonePicksAnotherDetail(string? saved, int expected) =>
+            Assert.Equal(expected, CalendarChrome.DensityFrom(saved));
+
         // GD-005: the rolling label used English order in every language.
         [Theory]
         [InlineData("en-US", "November 2 - November 29, 2026")]

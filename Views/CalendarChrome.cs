@@ -76,6 +76,11 @@ namespace Killendar.Views
 
         private static int _density;
 
+        /// <summary>The density step for the saved setting. Until one is saved it is 1, the first
+        /// step at which Month shows titles; step 0 draws only stripes.</summary>
+        internal static int DensityFrom(string? saved) =>
+            int.TryParse(saved, out int step) ? Math.Max(0, Math.Min(MaxDensity, step)) : 1;
+
         /// <summary>Current density step, 0 to MaxDensity. Clamped on set.</summary>
         internal static int Density
         {

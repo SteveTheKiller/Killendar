@@ -167,31 +167,31 @@
     <sys:String x:Key="Str_Status_Added">Added {0}</sys:String>
     <sys:String x:Key="Str_Status_Saved">Saved {0}</sys:String>
     <sys:String x:Key="Str_Status_Deleted">Deleted {0}</sys:String>
-    <sys:String x:Key="Str_Status_Imported">Imported {0} appointments</sys:String>
-    <sys:String x:Key="Str_Status_ImportedSkipped">Imported {0} appointments, skipped {1} already present</sys:String>
+    <sys:String x:Key="Str_Status_Imported">Appointments imported: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportedSkipped">Appointments imported: {0}, already present and skipped: {1}</sys:String>
     <!-- Import caveats, appended to the line above. Each carries its OWN leading sentence break,
          because that mark is not "." in every language. -->
-    <sys:String x:Key="Str_Status_ImportRepeat">. {0} repeat, and only the first date was added</sys:String>
+    <sys:String x:Key="Str_Status_ImportRepeat">. Repeating in a way Killendar cannot show, only the first date added: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">Repeat on a time zone the file defines and Windows does not have, so they keep their first date's times: {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportZone">. {0} repeat on a time zone Windows does not have and keep their first date's times</sys:String>
-    <sys:String x:Key="Str_Status_ImportUnreadable">. {0} had no readable date and were skipped</sys:String>
-    <sys:String x:Key="Str_Status_ImportUnsupported">. {0} were tasks or notes, which Killendar does not store</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. Repeating on a time zone Windows does not have, the first date's times kept: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportUnreadable">. Skipped without a readable date: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportUnsupported">. Tasks or notes, which Killendar does not store: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportUnsupportedRanges">. Unsupported edits affecting future occurrences were skipped: {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportCanceled">. {0} were canceled meetings and were not added</sys:String>
+    <sys:String x:Key="Str_Status_ImportCanceled">. Canceled meetings not added: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportLostDetails">. Some details Killendar does not store were left out of {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportMalformed">. {0} had a date or time that could not be read and were skipped</sys:String>
+    <sys:String x:Key="Str_Status_ImportMalformed">. Skipped because of an unreadable date or time: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportStopped">Import canceled. Nothing was added.</sys:String>
     <sys:String x:Key="Str_Status_ImportTooLarge">This file is too large or too complex to import. Killendar imports up to {0} MB and {1} appointments at once.</sys:String>
     <sys:String x:Key="Str_Imp_Reading">Reading {0}</sys:String>
-    <sys:String x:Key="Str_Imp_Saving">Adding {0} appointments</sys:String>
-    <sys:String x:Key="Str_Imp_Applying">Saving {0} changes</sys:String>
+    <sys:String x:Key="Str_Imp_Saving">Adding appointments: {0}</sys:String>
+    <sys:String x:Key="Str_Imp_Applying">Saving changes: {0}</sys:String>
     <sys:String x:Key="Str_Imp_ProgressHint">Nothing is added until the import finishes.</sys:String>
-    <sys:String x:Key="Str_Imp_PreviewHead">Import {0} appointments?</sys:String>
+    <sys:String x:Key="Str_Imp_PreviewHead">Import appointments ({0})?</sys:String>
     <sys:String x:Key="Str_Imp_PreviewChanges">Import {0} new, update {1}, remove {2} canceled?</sys:String>
     <sys:String x:Key="Str_Imp_PvNewer">Newer invites, will update the appointment here: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvCancelsHere">Canceled by the organizer, will be removed here: {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportNewer">. Updated {0} from newer invites</sys:String>
-    <sys:String x:Key="Str_Status_ImportCancelsHere">. Removed {0} the organizer canceled</sys:String>
+    <sys:String x:Key="Str_Status_ImportNewer">. Updated from newer invites: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportCancelsHere">. Removed because the organizer canceled: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvDuplicates">Already in this Killendar, will be skipped: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvCanceled">Canceled meetings, will not be added: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvLost">Have details Killendar does not store: {0}</sys:String>
@@ -266,13 +266,13 @@
     <sys:String x:Key="Str_Status_LockNeedsPassword">Only a Killendar with a password can be locked. Set one with the lock button first.</sys:String>
     <sys:String x:Key="Str_Status_Unlocked">Unlocked</sys:String>
     <sys:String x:Key="Str_Status_ImportFailed">Import failed: {0}</sys:String>
-    <sys:String x:Key="Str_Status_Exported">Exported {0} appointments</sys:String>
-    <sys:String x:Key="Str_Status_ExportZoneUtc">. {0} repeating appointments were written in UTC because their time zone could not be exported</sys:String>
+    <sys:String x:Key="Str_Status_Exported">Appointments exported: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ExportZoneUtc">. Repeating appointments written in UTC because their time zone could not be exported: {0}</sys:String>
     <sys:String x:Key="Str_Status_ExportFailed">Export failed: {0}</sys:String>
     <sys:String x:Key="Str_Status_NothingToExport">Nothing to export</sys:String>
     <sys:String x:Key="Str_Status_LoadError">Could not open this Killendar: {0}</sys:String>
     <sys:String x:Key="Str_Status_MigrationWarning">Your old events.json could not be imported and was left untouched: {0}</sys:String>
-    <sys:String x:Key="Str_Status_Migrated">Migrated {0} appointments into your Killendar</sys:String>
+    <sys:String x:Key="Str_Status_Migrated">Appointments moved into your Killendar: {0}</sys:String>
 
     <!-- File dialogs. The CSV column names inside Str_Status_CsvBadHeader stay in English in
          EVERY locale: they are Outlook's literal header words, matched by name, not labels. -->
@@ -636,8 +636,8 @@
     <sys:String x:Key="Str_Rem_Dismiss">Dismiss</sys:String>
     <sys:String x:Key="Str_Rem_DismissAll">Dismiss all</sys:String>
     <sys:String x:Key="Str_Rem_Open">Open Killendar</sys:String>
-    <sys:String x:Key="Str_Rem_Locked">{0} reminders are due. Unlock Killendar to see them.</sys:String>
-    <sys:String x:Key="Str_Rem_DueCount">{0} reminders are due. Open Killendar to see them.</sys:String>
+    <sys:String x:Key="Str_Rem_Locked">Reminders due: {0}. Unlock Killendar to see them.</sys:String>
+    <sys:String x:Key="Str_Rem_DueCount">Reminders due: {0}. Open Killendar to see them.</sys:String>
     <sys:String x:Key="Str_Rem_More">and {0} more</sys:String>
     <sys:String x:Key="Str_TT_Duplicate">Duplicate (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_Status_Duplicated">This is a copy. Change what you need and save.</sys:String>
