@@ -115,7 +115,7 @@
 
     <!-- Delete confirmation. {0} is the appointment title. -->
     <sys:String x:Key="Str_Dlg_DeleteMsg">Vill du ta bort "{0}"?</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteDetail">Det går inte att ångra.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteDetail">Du kan återställa den från Borttagna i 30 dagar.</sys:String>
 
     <!-- Status line. {0} is a title or a count. -->
     <!-- Repeats. Weekday letters are NOT here: they come from the culture, along with the order
@@ -160,7 +160,7 @@
     <sys:String x:Key="Str_Err_RepeatEnd">Ange när upprepningen slutar, eller låt den aldrig sluta.</sys:String>
     <sys:String x:Key="Str_Err_RepeatInterval">Ange ett heltal större än noll.</sys:String>
     <sys:String x:Key="Str_Dlg_DeleteOneDateDetail">Bara det här datumet tas bort. Resten av serien finns kvar.</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">Alla datum i serien tas bort. Det går inte att ångra.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">Alla datum i serien tas bort. Du kan återställa den från Borttagna i 30 dagar.</sys:String>
 
     <sys:String x:Key="Str_Status_Ready">Klar</sys:String>
     <sys:String x:Key="Str_Status_Added">Lade till {0}</sys:String>

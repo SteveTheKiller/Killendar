@@ -115,7 +115,7 @@
 
     <!-- Delete confirmation. {0} is the appointment title. -->
     <sys:String x:Key="Str_Dlg_DeleteMsg">Hapus "{0}"?</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteDetail">Tindakan ini tidak dapat dibatalkan.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteDetail">Anda dapat memulihkannya dari Dihapus selama 30 hari.</sys:String>
 
     <!-- Status line. {0} is a title or a count. -->
     <!-- Repeats. Weekday letters are NOT here: they come from the culture, along with the order
@@ -160,7 +160,7 @@
     <sys:String x:Key="Str_Err_RepeatEnd">Tentukan kapan pengulangan berakhir, atau atur agar tidak pernah berakhir.</sys:String>
     <sys:String x:Key="Str_Err_RepeatInterval">Masukkan bilangan bulat lebih besar dari nol.</sys:String>
     <sys:String x:Key="Str_Dlg_DeleteOneDateDetail">Hanya tanggal ini yang dihapus. Sisa seri tetap ada.</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">Semua tanggal dalam seri ini dihapus. Tindakan ini tidak dapat dibatalkan.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">Semua tanggal dalam seri ini dihapus. Anda dapat memulihkannya dari Dihapus selama 30 hari.</sys:String>
 
     <sys:String x:Key="Str_Status_Ready">Siap</sys:String>
     <sys:String x:Key="Str_Status_Added">{0} ditambahkan</sys:String>

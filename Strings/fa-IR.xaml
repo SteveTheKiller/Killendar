@@ -115,7 +115,7 @@
 
     <!-- Delete confirmation. {0} is the appointment title. -->
     <sys:String x:Key="Str_Dlg_DeleteMsg">«{0}» حذف شود؟</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteDetail">این کار قابل بازگشت نیست.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteDetail">تا 30 روز می‌توانید آن را از «حذف‌شده‌ها» بازیابی کنید.</sys:String>
 
     <!-- Status line. {0} is a title or a count. -->
     <!-- Repeats. Weekday letters are NOT here: they come from the culture, along with the order
@@ -160,7 +160,7 @@
     <sys:String x:Key="Str_Err_RepeatEnd">بگویید تکرار کی تمام می‌شود، یا آن را بدون پایان بگذارید.</sys:String>
     <sys:String x:Key="Str_Err_RepeatInterval">یک عدد صحیح بزرگ‌تر از صفر وارد کنید.</sys:String>
     <sys:String x:Key="Str_Dlg_DeleteOneDateDetail">فقط این تاریخ حذف می‌شود. بقیه مجموعه می‌ماند.</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">همه تاریخ‌های این مجموعه حذف می‌شوند. این کار قابل بازگشت نیست.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">همه تاریخ‌های این مجموعه حذف می‌شوند. تا 30 روز می‌توانید آن را از «حذف‌شده‌ها» بازیابی کنید.</sys:String>
 
     <sys:String x:Key="Str_Status_Ready">آماده</sys:String>
     <sys:String x:Key="Str_Status_Added">{0} اضافه شد</sys:String>

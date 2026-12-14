@@ -105,7 +105,7 @@
     <sys:String x:Key="Str_Err_DateRange">Questo appuntamento supera l'intervallo di date supportato.</sys:String>
 
     <sys:String x:Key="Str_Dlg_DeleteMsg">Eliminare "{0}"?</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteDetail">Questa operazione non si può annullare.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteDetail">Puoi ripristinarlo da Eliminati per 30 giorni.</sys:String>
 
     <sys:String x:Key="Str_Fld_Repeats">SI RIPETE</sys:String>
     <sys:String x:Key="Str_Rep_Never">Mai</sys:String>
@@ -147,7 +147,7 @@
     <sys:String x:Key="Str_Err_RepeatEnd">Indica quando finisce la ripetizione, o imposta che non finisca mai.</sys:String>
     <sys:String x:Key="Str_Err_RepeatInterval">Inserisci un numero intero maggiore di zero.</sys:String>
     <sys:String x:Key="Str_Dlg_DeleteOneDateDetail">Viene rimossa solo questa data. Il resto della serie rimane.</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">Vengono rimosse tutte le date di questa serie. Questa operazione non si può annullare.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">Vengono rimosse tutte le date di questa serie. Puoi ripristinarla da Eliminati per 30 giorni.</sys:String>
 
     <sys:String x:Key="Str_Status_Ready">Pronto</sys:String>
     <sys:String x:Key="Str_Status_Added">Aggiunto {0}</sys:String>

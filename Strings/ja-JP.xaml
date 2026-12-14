@@ -71,7 +71,7 @@
     <sys:String x:Key="Str_Err_DateRange">この予定は対応する日付の範囲を超えています。</sys:String>
 
     <sys:String x:Key="Str_Dlg_DeleteMsg">"{0}" を削除しますか?</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteDetail">この操作は元に戻せません。</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteDetail">30 日間は「削除済み」から元に戻せます。</sys:String>
 
     <sys:String x:Key="Str_Fld_Repeats">繰り返し</sys:String>
     <sys:String x:Key="Str_Rep_Never">なし</sys:String>
@@ -113,7 +113,7 @@
     <sys:String x:Key="Str_Err_RepeatEnd">繰り返しの終わりを指定するか、終わらない設定にしてください。</sys:String>
     <sys:String x:Key="Str_Err_RepeatInterval">0 より大きい整数を入力してください。</sys:String>
     <sys:String x:Key="Str_Dlg_DeleteOneDateDetail">この日だけ削除されます。ほかの予定はそのままです。</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">この繰り返しの予定がすべて削除されます。元に戻せません。</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">この繰り返しの予定がすべて削除されます。30 日間は「削除済み」から元に戻せます。</sys:String>
 
     <sys:String x:Key="Str_Status_Ready">準備完了</sys:String>
     <sys:String x:Key="Str_Status_Added">{0} を追加しました</sys:String>

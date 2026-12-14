@@ -71,7 +71,7 @@
     <sys:String x:Key="Str_Err_DateRange">এই অ্যাপয়েন্টমেন্টটি সমর্থিত তারিখের সীমা ছাড়িয়ে যায়।</sys:String>
 
     <sys:String x:Key="Str_Dlg_DeleteMsg">"{0}" মুছবেন?</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteDetail">এটি ফেরানো যাবে না।</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteDetail">30 দিন পর্যন্ত “মুছে ফেলা” থেকে এটি ফেরানো যাবে।</sys:String>
 
     <sys:String x:Key="Str_Fld_Repeats">পুনরাবৃত্তি</sys:String>
     <sys:String x:Key="Str_Rep_Never">কখনও নয়</sys:String>
@@ -113,7 +113,7 @@
     <sys:String x:Key="Str_Err_RepeatEnd">পুনরাবৃত্তি কবে শেষ হবে বলুন, অথবা কখনও শেষ না হতে দিন।</sys:String>
     <sys:String x:Key="Str_Err_RepeatInterval">শূন্যের চেয়ে বড় একটি পূর্ণসংখ্যা লিখুন।</sys:String>
     <sys:String x:Key="Str_Dlg_DeleteOneDateDetail">শুধু এই তারিখটি সরানো হবে। সিরিজের বাকিটা থাকবে।</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">এই সিরিজের সব তারিখ সরানো হবে। এটি ফেরানো যাবে না।</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">এই সিরিজের সব তারিখ সরানো হবে। 30 দিন পর্যন্ত “মুছে ফেলা” থেকে এটি ফেরানো যাবে।</sys:String>
 
     <sys:String x:Key="Str_Status_Ready">প্রস্তুত</sys:String>
     <sys:String x:Key="Str_Status_Added">{0} যোগ করা হয়েছে</sys:String>

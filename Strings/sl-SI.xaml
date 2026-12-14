@@ -96,7 +96,7 @@
     <sys:String x:Key="Str_Err_EndBeforeStart">Konec mora biti po začetku.</sys:String>
     <sys:String x:Key="Str_Err_DateRange">Ta dogodek sega zunaj podprtega datumskega obsega.</sys:String>
     <sys:String x:Key="Str_Dlg_DeleteMsg">Izbrišem »{0}«?</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteDetail">Tega ni mogoče razveljaviti.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteDetail">30 dni ga lahko obnovite iz razdelka Izbrisano.</sys:String>
     <sys:String x:Key="Str_Fld_Repeats">PONAVLJANJE</sys:String>
     <sys:String x:Key="Str_Rep_Never">Nikoli</sys:String>
     <sys:String x:Key="Str_Rep_Daily">Dnevno</sys:String>
@@ -137,7 +137,7 @@
     <sys:String x:Key="Str_Err_RepeatEnd">Določi konec ponavljanja ali izberi ponavljanje brez konca.</sys:String>
     <sys:String x:Key="Str_Err_RepeatInterval">Vnesi celo število, večje od nič.</sys:String>
     <sys:String x:Key="Str_Dlg_DeleteOneDateDetail">Odstranjen bo samo ta datum. Preostali niz bo ohranjen.</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">Odstranjeni bodo vsi datumi v tem nizu. Tega ni mogoče razveljaviti.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">Odstranjeni bodo vsi datumi v tem nizu. 30 dni ga lahko obnovite iz razdelka Izbrisano.</sys:String>
     <sys:String x:Key="Str_Status_Ready">Pripravljeno</sys:String>
     <sys:String x:Key="Str_Status_Added">Dodano: {0}</sys:String>
     <sys:String x:Key="Str_Status_Saved">Shranjeno: {0}</sys:String>

@@ -117,7 +117,7 @@
 
     <!-- Delete confirmation. {0} is the appointment title. -->
     <sys:String x:Key="Str_Dlg_DeleteMsg">Удалить "{0}"?</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteDetail">Это действие нельзя отменить.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteDetail">В течение 30 дней её можно восстановить из раздела «Удалённые».</sys:String>
 
     <!-- Status line. {0} is a title or a count. -->
     <!-- Repeats. Weekday letters are NOT here: they come from the culture, along with the order
@@ -162,7 +162,7 @@
     <sys:String x:Key="Str_Err_RepeatEnd">Укажите, когда повтор заканчивается, или сделайте его бесконечным.</sys:String>
     <sys:String x:Key="Str_Err_RepeatInterval">Введите целое число больше нуля.</sys:String>
     <sys:String x:Key="Str_Dlg_DeleteOneDateDetail">Удаляется только эта дата. Остальная серия остаётся.</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">Удаляются все даты этой серии. Это действие нельзя отменить.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">Удаляются все даты этой серии. В течение 30 дней её можно восстановить из раздела «Удалённые».</sys:String>
 
     <sys:String x:Key="Str_Status_Ready">Готово</sys:String>
     <sys:String x:Key="Str_Status_Added">Добавлено {0}</sys:String>

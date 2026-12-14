@@ -116,7 +116,7 @@
 
     <!-- Delete confirmation. {0} is the appointment title. -->
     <sys:String x:Key="Str_Dlg_DeleteMsg">"{0}" жойылсын ба?</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteDetail">Мұны кері қайтару мүмкін емес.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteDetail">30 күн бойы «Жойылғандар» ішінен қалпына келтіруге болады.</sys:String>
 
     <!-- Status line. {0} is a title or a count. -->
     <!-- Repeats. Weekday letters are NOT here: they come from the culture, along with the order
@@ -161,7 +161,7 @@
     <sys:String x:Key="Str_Err_RepeatEnd">Қайталану қашан аяқталатынын көрсетіңіз немесе оны шексіз етіңіз.</sys:String>
     <sys:String x:Key="Str_Err_RepeatInterval">Нөлден үлкен бүтін сан енгізіңіз.</sys:String>
     <sys:String x:Key="Str_Dlg_DeleteOneDateDetail">Тек осы күн жойылады. Серияның қалғаны сақталады.</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">Осы серияның барлық күні жойылады. Мұны кері қайтару мүмкін емес.</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">Осы серияның барлық күні жойылады. 30 күн бойы «Жойылғандар» ішінен қалпына келтіруге болады.</sys:String>
 
     <sys:String x:Key="Str_Status_Ready">Дайын</sys:String>
     <sys:String x:Key="Str_Status_Added">{0} қосылды</sys:String>

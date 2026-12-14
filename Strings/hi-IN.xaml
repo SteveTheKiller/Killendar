@@ -115,7 +115,7 @@
 
     <!-- Delete confirmation. {0} is the appointment title. -->
     <sys:String x:Key="Str_Dlg_DeleteMsg">"{0}" हटाएँ?</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteDetail">इसे पूर्ववत नहीं किया जा सकता।</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteDetail">इसे 30 दिनों तक “हटाए गए” से पुनर्स्थापित किया जा सकता है।</sys:String>
 
     <!-- Status line. {0} is a title or a count. -->
     <!-- Repeats. Weekday letters are NOT here: they come from the culture, along with the order
@@ -160,7 +160,7 @@
     <sys:String x:Key="Str_Err_RepeatEnd">बताएँ कि दोहराव कब समाप्त होता है, या उसे कभी समाप्त न होने पर सेट करें।</sys:String>
     <sys:String x:Key="Str_Err_RepeatInterval">शून्य से बड़ी पूर्ण संख्या दर्ज करें।</sys:String>
     <sys:String x:Key="Str_Dlg_DeleteOneDateDetail">केवल यह तारीख हटेगी। श्रृंखला की बाकी तारीखें बनी रहेंगी।</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">इस श्रृंखला की हर तारीख हट जाएगी। इसे पूर्ववत नहीं किया जा सकता।</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">इस श्रृंखला की हर तारीख हट जाएगी। इसे 30 दिनों तक “हटाए गए” से पुनर्स्थापित किया जा सकता है।</sys:String>
 
     <sys:String x:Key="Str_Status_Ready">तैयार</sys:String>
     <sys:String x:Key="Str_Status_Added">{0} जोड़ा गया</sys:String>

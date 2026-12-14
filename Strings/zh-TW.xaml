@@ -71,7 +71,7 @@
     <sys:String x:Key="Str_Err_DateRange">此行程超出了支援的日期範圍。</sys:String>
 
     <sys:String x:Key="Str_Dlg_DeleteMsg">刪除「{0}」?</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteDetail">此操作無法復原。</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteDetail">30 天內可從「已刪除」中還原。</sys:String>
 
     <sys:String x:Key="Str_Fld_Repeats">重複</sys:String>
     <sys:String x:Key="Str_Rep_Never">不重複</sys:String>
@@ -113,7 +113,7 @@
     <sys:String x:Key="Str_Err_RepeatEnd">請說明重複何時結束，或設為永不結束。</sys:String>
     <sys:String x:Key="Str_Err_RepeatInterval">請輸入大於零的整數。</sys:String>
     <sys:String x:Key="Str_Dlg_DeleteOneDateDetail">只刪除這一天，系列中的其餘日期保留。</sys:String>
-    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">該系列的所有日期都會被刪除。此操作無法復原。</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteSeriesDetail">該系列的所有日期都會被刪除。30 天內可從「已刪除」中還原。</sys:String>
 
     <sys:String x:Key="Str_Status_Ready">就緒</sys:String>
     <sys:String x:Key="Str_Status_Added">已新增 {0}</sys:String>
