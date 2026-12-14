@@ -24,7 +24,7 @@ namespace KillerFamily.Controls
         /// <summary>Pixels a notch moves for each line of the Windows wheel setting.</summary>
         public const double PerLine = 40;
 
-#if NET48
+#if NET48 || WINDOWS
         private static bool _registered;
 
         private static readonly PropertyInfo? HandlesWheel =
@@ -50,7 +50,7 @@ namespace KillerFamily.Controls
             return delta / 120.0 * perNotch;
         }
 
-#if NET48
+#if NET48 || WINDOWS
         private static void OnWheel(object sender, MouseWheelEventArgs e)
         {
             if (e.Handled || e.Delta == 0 || sender is not ScrollViewer sv) return;

@@ -62,7 +62,7 @@ def main_window():
     w.load=named; w.window('Shell/MainWindow'); w.load=load
 w.run('MainWindow.xaml',main_window)
 w.run('MonthView.xaml',lambda:(w.write('Views/MonthView.axaml',w.control(w.begin('Views/MonthView'))),w.hooks('Views/MonthView','Killendar.Views','MonthView',True)))
-w.run('ConfirmDialog.xaml',but(lambda:w.dialog('Controls/ConfirmDialog'),('  <Border.Effect>','  <controls:PickerBorder.Effect>'),('  </Border.Effect>','  </controls:PickerBorder.Effect>')))
+w.run('ConfirmDialog.xaml',lambda:w.dialog('Controls/ConfirmDialog'))
 w.run('dialogs',lambda:[w.dialog('Controls/'+d) for d in('PasswordDialog','AppSettingsDialog','CategoriesDialog','KillendarsDialog','QuickAddDialog','SearchDialog','FreeTimeDialog','RemindersWindow','FileDialog')])
 w.run('parts',lambda:(w.write('Controls/DialogTitleBar.axaml',w.control(w.begin('Controls/DialogTitleBar'))),w.hooks('Controls/DialogTitleBar','Killendar.Controls','DialogTitleBar',True)))
 w.report()

@@ -80,7 +80,7 @@ namespace Killendar.Shell
             }
             if (e.ButtonState != MouseButtonState.Pressed) return;
             e.Handled = true;
-#if NET48
+#if NET48 || WINDOWS
             var hwnd = new WindowInteropHelper(this).Handle;
             if (hwnd != IntPtr.Zero) SendMessage(hwnd, WM_NCLBUTTONDOWN, new IntPtr(HTCAPTION), IntPtr.Zero);
 #else

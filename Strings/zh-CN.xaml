@@ -414,6 +414,9 @@
     <sys:String x:Key="Str_QA_Documents">文档</sys:String>
     <sys:String x:Key="Str_QA_Downloads">下载</sys:String>
     <sys:String x:Key="Str_QA_Pictures">图片</sys:String>
+    <sys:String x:Key="Str_QA_Music">音乐</sys:String>
+    <sys:String x:Key="Str_QA_Videos">视频</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">本地磁盘</sys:String>
     <sys:String x:Key="Str_Col_Name">名称</sys:String>
     <sys:String x:Key="Str_Col_Size">大小</sys:String>
     <sys:String x:Key="Str_Col_Modified">修改时间</sys:String>

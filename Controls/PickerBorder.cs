@@ -2,7 +2,7 @@ using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-#if NET48
+#if NET48 || WINDOWS
 using BorderBase = System.Windows.Controls.Border;
 #else
 using BorderBase = KillerFamily.Compat.DrawnBorder;   // Avalonia seals its own Border's drawing

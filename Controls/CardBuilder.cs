@@ -1625,7 +1625,7 @@ namespace KillerFamily.Controls
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(30, 12, 0, 0)
             };
             // It points the way the flyout opens, which is left in a right-to-left card.
-#if NET48
+#if NET48 || WINDOWS
             var arrow = new Style(typeof(TextBlock));
             arrow.Setters.Add(new Setter(TextBlock.TextProperty, char.ConvertFromUtf32(0xE76C)));
             var mirrored = new Trigger { Property = FrameworkElement.FlowDirectionProperty, Value = FlowDirection.RightToLeft };

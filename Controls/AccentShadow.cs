@@ -7,13 +7,13 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Media;
-#if NET48
+#if NET48 || WINDOWS
 using System.Windows.Media.Effects;
 #endif
 
 namespace KillerFamily.Theming
 {
-#if NET48
+#if NET48 || WINDOWS
     /// <summary>Uses the logo color for headings, raised with the family bevel.</summary>
     public static class HeadingAccent
     {
@@ -81,7 +81,7 @@ namespace KillerFamily.Theming
         internal const double RimWidth = 1.0;
 
         private static bool _initialized;
-#if NET48
+#if NET48 || WINDOWS
         private static readonly IValueConverter Converter = new OutlineConverter();
         private static readonly DependencyProperty TrackedProperty = DependencyProperty.RegisterAttached(
             "Tracked", typeof(bool), typeof(AccentShadow), new PropertyMetadata(false));
@@ -90,7 +90,7 @@ namespace KillerFamily.Theming
             { "PrimaryBrush", "PrimaryHoverBrush", "PrimaryPressedBrush", "AccentLogo", "OutlineBtnBrush",
               "HeaderLineBrush", "SelectionAccent", "RadioAccent" };
 
-#if NET48
+#if NET48 || WINDOWS
         internal static void Initialize()
         {
             if (_initialized) return;
@@ -113,7 +113,7 @@ namespace KillerFamily.Theming
             return app != null && app.TryFindResource("WordmarkAccentShadowOpacity") is double opacity && opacity > 0;
         }
 
-#if NET48
+#if NET48 || WINDOWS
         /// <summary>Call after a theme change. Binds the outline on text that was set aside while the
         /// previous theme wanted none.</summary>
         internal static void Refresh()
@@ -182,7 +182,7 @@ namespace KillerFamily.Theming
             return false;
         }
 
-#if NET48
+#if NET48 || WINDOWS
         private sealed class OutlineConverter : IValueConverter
         {
             private readonly Dictionary<double, Outline> _byScale = new Dictionary<double, Outline>();

@@ -486,6 +486,9 @@
     <sys:String x:Key="Str_QA_Documents">Документы</sys:String>
     <sys:String x:Key="Str_QA_Downloads">Загрузки</sys:String>
     <sys:String x:Key="Str_QA_Pictures">Изображения</sys:String>
+    <sys:String x:Key="Str_QA_Music">Музыка</sys:String>
+    <sys:String x:Key="Str_QA_Videos">Видео</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">Локальный диск</sys:String>
     <sys:String x:Key="Str_Col_Name">имя</sys:String>
     <sys:String x:Key="Str_Col_Size">размер</sys:String>
     <sys:String x:Key="Str_Col_Modified">изменён</sys:String>

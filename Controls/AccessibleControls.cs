@@ -5,7 +5,7 @@ using System.Globalization;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows;
-#if NET48
+#if NET48 || WINDOWS
 using System.Windows.Automation;
 using System.Windows.Automation.Peers;
 #endif
@@ -17,7 +17,7 @@ using System.Windows.Media;
 
 namespace KillerFamily.Accessibility
 {
-#if NET48
+#if NET48 || WINDOWS
     internal static class AccessibleControls
     {
         private static bool _initialized;
@@ -373,7 +373,7 @@ namespace KillerFamily.Accessibility
     /// system highlight. WPF builds a new outline each time focus moves, so it follows theme
     /// changes.
     /// </summary>
-#if NET48
+#if NET48 || WINDOWS
     internal sealed class FocusRing : FrameworkElement
 #else
     internal sealed class FocusRing : DrawnElement
@@ -387,7 +387,7 @@ namespace KillerFamily.Accessibility
 
         public FocusRing()
         {
-#if NET48
+#if NET48 || WINDOWS
             SnapsToDevicePixels = true;
 #endif
             UseLayoutRounding = true;
@@ -444,7 +444,7 @@ namespace KillerFamily.Accessibility
 
         private Brush RingBrush()
         {
-#if NET48
+#if NET48 || WINDOWS
             if (SystemParameters.HighContrast) return SystemColors.HighlightBrush;
 #endif
             Brush? text = TryFindResource("TextBrush") as Brush;
@@ -455,7 +455,7 @@ namespace KillerFamily.Accessibility
                 if (surfaces.All(surface => Contrast(Over(accent.Color, surface), surface) >= MinimumContrast))
                     return accent;
             }
-#if NET48
+#if NET48 || WINDOWS
             return text ?? SystemColors.WindowTextBrush;
 #else
             return text ?? Brushes.Gray;
@@ -493,7 +493,7 @@ namespace KillerFamily.Accessibility
         }
     }
 
-#if NET48
+#if NET48 || WINDOWS
     /// <summary>
     /// An icon drawn from a symbol font. The control it decorates carries the name, so the
     /// glyph stays out of the automation tree instead of being read as a private-use character.

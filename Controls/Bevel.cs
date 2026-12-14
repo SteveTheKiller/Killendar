@@ -88,7 +88,7 @@ namespace KillerFamily.Theming
             target.Effect = SystemParameters.HighContrast ? null : For(target, size);
         }
 
-#if !NET48
+#if !(NET48 || WINDOWS)
         /// <summary>Avalonia takes no pixel shaders as effects, so the lettering stays flat.</summary>
         internal static IEffect? For(Visual visual, double fontSize) => null;
 #else

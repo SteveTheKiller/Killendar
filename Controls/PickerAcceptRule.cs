@@ -32,7 +32,7 @@ namespace Killendar.Controls
         // Path.IsPathFullyQualified does not exist on .NET Framework, which the apps target.
         private static bool IsFullyQualified(string path)
         {
-#if !NET48
+#if !(NET48 || WINDOWS)
             return Path.IsPathFullyQualified(path);
 #else
             if (path.StartsWith(@"\\") || path.StartsWith("//"))

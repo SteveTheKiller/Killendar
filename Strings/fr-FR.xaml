@@ -414,6 +414,9 @@
     <sys:String x:Key="Str_QA_Documents">Documents</sys:String>
     <sys:String x:Key="Str_QA_Downloads">Téléchargements</sys:String>
     <sys:String x:Key="Str_QA_Pictures">Images</sys:String>
+    <sys:String x:Key="Str_QA_Music">Musique</sys:String>
+    <sys:String x:Key="Str_QA_Videos">Vidéos</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">Disque local</sys:String>
     <sys:String x:Key="Str_Col_Name">nom</sys:String>
     <sys:String x:Key="Str_Col_Size">taille</sys:String>
     <sys:String x:Key="Str_Col_Modified">modifié</sys:String>

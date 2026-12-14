@@ -7,6 +7,13 @@ using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+#if NET48 || WINDOWS
+using LinkPeer = System.Windows.Automation.Peers.AutomationPeer;
+using LinkPeerKind = System.Windows.Automation.Peers.AutomationControlType;
+#else
+using LinkPeer = Avalonia.Automation.Peers.AutomationPeer;
+using LinkPeerKind = Avalonia.Automation.Peers.AutomationControlType;
+#endif
 
 namespace KillerFamily.Controls
 {
@@ -197,14 +204,14 @@ namespace KillerFamily.Controls
     /// </summary>
     public class LinkText : TextBlock
     {
-        protected override AutomationPeer OnCreateAutomationPeer() => new LinkTextPeer(this);
+        protected override LinkPeer OnCreateAutomationPeer() => new LinkTextPeer(this);
 
         private sealed class LinkTextPeer : TextBlockAutomationPeer, IInvokeProvider
         {
             public LinkTextPeer(LinkText owner) : base(owner) { }
 
-            protected override AutomationControlType GetAutomationControlTypeCore()
-                => AutomationControlType.Hyperlink;
+            protected override LinkPeerKind GetAutomationControlTypeCore()
+                => LinkPeerKind.Hyperlink;
 
             protected override string GetClassNameCore() => nameof(LinkText);
 

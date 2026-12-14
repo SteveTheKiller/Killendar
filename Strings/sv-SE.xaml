@@ -484,6 +484,9 @@
     <sys:String x:Key="Str_QA_Documents">Dokument</sys:String>
     <sys:String x:Key="Str_QA_Downloads">Hämtade filer</sys:String>
     <sys:String x:Key="Str_QA_Pictures">Bilder</sys:String>
+    <sys:String x:Key="Str_QA_Music">Musik</sys:String>
+    <sys:String x:Key="Str_QA_Videos">Videor</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">Lokal disk</sys:String>
     <sys:String x:Key="Str_Col_Name">namn</sys:String>
     <sys:String x:Key="Str_Col_Size">storlek</sys:String>
     <sys:String x:Key="Str_Col_Modified">ändrad</sys:String>

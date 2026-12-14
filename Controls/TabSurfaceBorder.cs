@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using Killendar.Services;
-#if NET48
+#if NET48 || WINDOWS
 using BorderBase = System.Windows.Controls.Border;
 #else
 using BorderBase = KillerFamily.Compat.DrawnBorder;   // Avalonia seals its own Border's drawing
@@ -194,7 +194,7 @@ namespace Killendar.Controls
         }
 
         public static readonly DependencyProperty FootEdgeProperty = DependencyProperty.Register(
-            nameof(FootEdge), typeof(Border), typeof(TabSurfaceBorder),
+            nameof(FootEdge), typeof(BorderBase), typeof(TabSurfaceBorder),
             new FrameworkPropertyMetadata(null, (d, _) => ((TabSurfaceBorder)d).MeasureFoot()));
         /// <summary>
         /// The pane whose edge line the foot's curves land on (FilePane.TabFootEdge). Where that line runs is measured, not
@@ -203,9 +203,9 @@ namespace Killendar.Controls
         /// placed in whole units landed half a row off it, a blocky ear one pixel above the line at each foot
         /// (Steve, 2026-11-27, bottom tabs at 125%).
         /// </summary>
-        public Border? FootEdge
+        public BorderBase? FootEdge
         {
-            get => (Border?)GetValue(FootEdgeProperty);
+            get => (BorderBase?)GetValue(FootEdgeProperty);
             set => SetValue(FootEdgeProperty, value);
         }
 
@@ -347,7 +347,7 @@ namespace Killendar.Controls
             return Color.FromArgb((byte)Math.Round(c.A * Math.Max(0, Math.Min(1, brush.Opacity))), c.R, c.G, c.B);
         }
 
-#if NET48
+#if NET48 || WINDOWS
         private static readonly DependencyPropertyKey FaceBleedPropertyKey = DependencyProperty.RegisterReadOnly(
             nameof(FaceBleed), typeof(Thickness), typeof(TabSurfaceBorder), new PropertyMetadata(new Thickness(0)));
         public static readonly DependencyProperty FaceBleedProperty = FaceBleedPropertyKey.DependencyProperty;
@@ -375,7 +375,7 @@ namespace Killendar.Controls
             var bleed = Flares(out CornerRadius r, out _)
                 ? new Thickness(FlareLeft && r.TopLeft >= 2 ? -r.TopLeft : 0, 0, FlareRight && r.TopRight >= 2 ? -r.TopRight : 0, 0)
                 : new Thickness(0);
-#if NET48
+#if NET48 || WINDOWS
             if (FaceBleed != bleed) SetValue(FaceBleedPropertyKey, bleed);
 #else
             SetValue(FaceBleedProperty, bleed);

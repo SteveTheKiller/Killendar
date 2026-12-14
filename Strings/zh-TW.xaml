@@ -414,6 +414,9 @@
     <sys:String x:Key="Str_QA_Documents">文件</sys:String>
     <sys:String x:Key="Str_QA_Downloads">下載</sys:String>
     <sys:String x:Key="Str_QA_Pictures">圖片</sys:String>
+    <sys:String x:Key="Str_QA_Music">音樂</sys:String>
+    <sys:String x:Key="Str_QA_Videos">影片</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">本機磁碟</sys:String>
     <sys:String x:Key="Str_Col_Name">名稱</sys:String>
     <sys:String x:Key="Str_Col_Size">大小</sys:String>
     <sys:String x:Key="Str_Col_Modified">修改時間</sys:String>

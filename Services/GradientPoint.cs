@@ -1,4 +1,4 @@
-#if NET48
+#if NET48 || WINDOWS
 using System.Windows;
 using System.Windows.Media;
 #endif
@@ -8,7 +8,7 @@ namespace Killendar.Services
     /// <summary>Gradients in 0 to 1 coordinates, which the two UI toolkits state with different types.</summary>
     internal static class GradientPoint
     {
-#if NET48
+#if NET48 || WINDOWS
         internal static Point At(double x, double y) => new(x, y);
         /// <summary>A point in the brush's own units, for BrushMappingMode.Absolute.</summary>
         internal static Point Px(double x, double y) => new(x, y);

@@ -114,7 +114,7 @@ namespace Killendar.Controls
             Shift(title).BeginAnimation(TranslateTransform.XProperty, slide);
         }
 
-#if NET48
+#if NET48 || WINDOWS
         /// <summary>
         /// For a card header line (CardBuilder.LineScroll): a second after the clip is shown, a cut-off line
         /// scrolls to its end, holds there, and slides back, so the whole line is read without hovering

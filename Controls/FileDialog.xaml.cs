@@ -168,7 +168,7 @@ namespace Killendar.Controls
         {
             if (string.IsNullOrEmpty(path)) return (Presence.No, "");
             try { return (await OnStaWorker(() => probe(path), ProbeTimeout, ProbeKey(probe, path)) ? Presence.Yes : Presence.No, ""); }
-#if NET48
+#if NET48 || WINDOWS
             catch (TimeoutException) { return (Presence.Unknown, new System.ComponentModel.Win32Exception(1460).Message); }
 #else
             catch (TimeoutException error) { return (Presence.Unknown, error.Message); }
@@ -191,7 +191,7 @@ namespace Killendar.Controls
         {
             // Written by hand: .NET Framework apps share this file and lack the two-argument GetFullPath.
             if (typed.Length == 0 || _currentDir.Length == 0) return typed;
-#if !NET48
+#if !(NET48 || WINDOWS)
             return Path.GetFullPath(typed == "~" || typed.StartsWith("~/")
                 ? Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) + typed[1..] : typed, _currentDir);
 #else
@@ -222,7 +222,7 @@ namespace Killendar.Controls
         /// these on .NET Framework.</summary>
         internal static bool IsMalformedTyped(string typed)
         {
-#if !NET48
+#if !(NET48 || WINDOWS)
             // Every character but the zero one is allowed in a name here, and the limit counts bytes.
             return typed.Contains('\0') || typed.Split('/').Any(part => System.Text.Encoding.UTF8.GetByteCount(part) > 255);
 #else
@@ -264,7 +264,7 @@ namespace Killendar.Controls
 
         private static bool IsFullyQualified(string path)
         {
-#if !NET48
+#if !(NET48 || WINDOWS)
             return Path.IsPathFullyQualified(path);
 #else
             if (path.StartsWith(@"\\") || path.StartsWith("//")) return true;
@@ -511,7 +511,7 @@ namespace Killendar.Controls
             // visible. Open: caret at the end. Folder: there is no name box, so the button.
             if (_mode == FileDialogMode.Folder) AcceptButton.Focus();
             else FileNameBox.Focus();
-#if !NET48
+#if !(NET48 || WINDOWS)
             // Avalonia drops a focus request made before the window is up.
             Opened += (_, _) => { if (_mode == FileDialogMode.Folder) AcceptButton.Focus(); else FileNameBox.Focus(); };
 #endif
@@ -669,15 +669,17 @@ namespace Killendar.Controls
             {
                 // Collecting the names touches no pinned folder. Each folder's existence is then
                 // checked on its own worker under its own timeout, so one dead share drops only itself.
-                var candidates = await OnStaWorker(() => CollectPlaces(pinnedPaths), ProbeTimeout, "places");
+                string localDisk = Loc("Str_QA_LocalDisk");
+                var candidates = await OnStaWorker(() => CollectPlaces(pinnedPaths, localDisk), ProbeTimeout, "places");
                 found = await KeepExistingPlacesAsync(candidates, PlaceExists, ProbeTimeout);
             }
             catch { found = pinnedPaths.Select(path => ((string?)null, path, true)).ToList(); }
             if (build != _placesBuild) return;
 
+            // Quick Access names its folders in the Windows language, so the standard ones are named here instead.
             Places.Clear();
             foreach (var place in found)
-                Places.Add(new PickerPlace(place.Label ?? LabelFor(place.Path), place.Path, place.Pinned));
+                Places.Add(new PickerPlace(StandardLabel(place.Path) ?? place.Label ?? LabelFor(place.Path), place.Path, place.Pinned));
             SyncPlacesSelection();
         }
 
@@ -694,7 +696,7 @@ namespace Killendar.Controls
 
         /// <summary>Runs on a worker, so it touches no WPF state; a null label means "name it from the path".
         /// Pinned folders and drive roots come back marked for an existence check, which the caller does.</summary>
-        private static List<(string? Label, string Path, bool Pinned, bool Check)> CollectPlaces(List<string> pinnedPaths)
+        private static List<(string? Label, string Path, bool Pinned, bool Check)> CollectPlaces(List<string> pinnedPaths, string localDisk)
         {
             var found = new List<(string? Label, string Path, bool Pinned, bool Check)>();
             var added = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -705,7 +707,7 @@ namespace Killendar.Controls
             foreach (var place in ExplorerQuickAccessPlaces())
                 if (added.Add(place.Path.TrimEnd('\\'))) found.Add((place.Label.Length > 0 ? place.Label : null, place.Path, false, false));
 
-#if !NET48
+#if !(NET48 || WINDOWS)
             foreach (var (label, path) in MountedPlaces())
                 if (added.Add(path)) found.Add((label, path, false, true));
             return found;
@@ -714,11 +716,11 @@ namespace Killendar.Controls
             {
                 foreach (var d in DriveInfo.GetDrives().Where(d => d.IsReady))
                 {
-                    string label;
-                    try { label = string.IsNullOrWhiteSpace(d.VolumeLabel) ? d.DriveType.ToString() : d.VolumeLabel.Trim(); }
-                    catch { label = d.DriveType.ToString(); }
+                    string? volume = null;
+                    try { volume = d.VolumeLabel; }
+                    catch { /* a drive that won't give its name is listed without one */ }
                     if (added.Add(d.RootDirectory.FullName.TrimEnd('\\')))
-                        found.Add(($"{d.Name.TrimEnd('\\')}  {label}", d.RootDirectory.FullName, false, true));
+                        found.Add((PickerPlace.DriveLabel(d.Name, volume, d.DriveType, localDisk), d.RootDirectory.FullName, false, true));
                 }
             }
             catch (IOException) { }
@@ -779,7 +781,7 @@ namespace Killendar.Controls
                 if (slot != null) lock (InFlight) InFlight.Remove(slot);
                 if (failure != null) done.SetException(failure); else done.SetResult(result);
             }) { IsBackground = true };
-#if NET48
+#if NET48 || WINDOWS
             thread.SetApartmentState(System.Threading.ApartmentState.STA);
 #endif
             thread.Start();
@@ -792,7 +794,7 @@ namespace Killendar.Controls
             return await work;
         }
 
-#if NET48
+#if NET48 || WINDOWS
         /// <summary>
         /// Explorer's Quick Access entries, read through the Shell.Application COM object.
         ///
@@ -866,8 +868,16 @@ namespace Killendar.Controls
             }.Where(p => !string.IsNullOrEmpty(p))];
         }
 
-        /// <summary>Localized label for the five standard folders, plain folder name otherwise.</summary>
+        /// <summary>Localized label for a standard folder, plain folder name otherwise.</summary>
         private static string LabelFor(string path)
+        {
+            string p = path.TrimEnd('\\');
+            var name = Path.GetFileName(p);
+            return StandardLabel(path) ?? (name.Length == 0 ? p : name);
+        }
+
+        /// <summary>The standard folders' names in the app's language, or null for any other folder.</summary>
+        private static string? StandardLabel(string path)
         {
             string p = path.TrimEnd('\\');
             bool Is(string other) => other.Length > 0 &&
@@ -879,9 +889,9 @@ namespace Killendar.Controls
             if (Is(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads")))
                                                                                        return Loc("Str_QA_Downloads");
             if (Is(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures)))   return Loc("Str_QA_Pictures");
-
-            var name = Path.GetFileName(p);
-            return name.Length == 0 ? p : name;
+            if (Is(Environment.GetFolderPath(Environment.SpecialFolder.MyMusic)))      return Loc("Str_QA_Music");
+            if (Is(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos)))     return Loc("Str_QA_Videos");
+            return null;
         }
 
         private void PinPlace(string path)
@@ -944,7 +954,7 @@ namespace Killendar.Controls
             while (d != null)
             {
                 if (d is ListBoxItem lbi) return lbi.DataContext as T;
-#if NET48
+#if NET48 || WINDOWS
                 d = d is System.Windows.Media.Visual or System.Windows.Media.Media3D.Visual3D
                     ? System.Windows.Media.VisualTreeHelper.GetParent(d)
                     : LogicalTreeHelper.GetParent(d);
@@ -1208,7 +1218,7 @@ namespace Killendar.Controls
             while (d != null)
             {
                 if (d is TreeViewItem tvi) return tvi.DataContext as FolderNode;
-#if NET48
+#if NET48 || WINDOWS
                 d = d is System.Windows.Media.Visual or System.Windows.Media.Media3D.Visual3D
                     ? System.Windows.Media.VisualTreeHelper.GetParent(d)
                     : LogicalTreeHelper.GetParent(d);
@@ -1439,8 +1449,8 @@ namespace Killendar.Controls
                     _selectionText = en.Name;
                     FileNameBox.Text = en.Name;
                 }
-                SelName.Text = en.Name;
-                SelMeta.Text = en.IsFolder ? en.ModifiedLabel : $"{en.SizeLabel}  |  {en.ModifiedLabel}";
+                SelName.Text = BidiText.Isolate(en.Name);
+                SelMeta.Text = BidiText.LeftToRight(en.IsFolder ? en.ModifiedLabel : $"{en.SizeLabel}  |  {en.ModifiedLabel}");
                 UpdateImagePreview(en);
             }
             else
@@ -1608,7 +1618,7 @@ namespace Killendar.Controls
             int folders = _raw.Count(x => x.IsFolder);
             int shown   = Entries.Count(x => !x.IsFolder);
             var leaf    = Path.GetFileName(_currentDir.TrimEnd('\\'));
-            SelName.Text = leaf.Length == 0 ? _currentDir : leaf;
+            SelName.Text = BidiText.Isolate(leaf.Length == 0 ? _currentDir : leaf);
             SelMeta.Text = string.Format(Loc("Str_Sum_Counts"), folders, shown);
             if (!IsDirectoryListingComplete && !string.IsNullOrWhiteSpace(_listingError)) SelMeta.Text += " | " + _listingError;
         }
@@ -2088,7 +2098,7 @@ namespace Killendar.Controls
             int ht = HitTestEdge(e.GetPosition(this));
             if (ht == 0) return;
             e.Handled = true;
-#if NET48
+#if NET48 || WINDOWS
             SendMessage(new System.Windows.Interop.WindowInteropHelper(this).Handle,
                         WM_NCLBUTTONDOWN, new IntPtr(ht), IntPtr.Zero);
         }

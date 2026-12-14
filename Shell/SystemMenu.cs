@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
-#if NET48
+#if NET48 || WINDOWS
 using System.Runtime.InteropServices;
 #endif
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
-#if NET48
+#if NET48 || WINDOWS
 using System.Windows.Interop;
 #endif
 using System.Windows.Media;
@@ -79,7 +79,7 @@ namespace Killendar.Shell
 
         private ContextMenu? _sysMenu;
 
-#if NET48
+#if NET48 || WINDOWS
         /// <summary>
         /// Call from WndProc. Returns true when the message was ours and the native menu should
         /// be suppressed.
@@ -280,7 +280,7 @@ namespace Killendar.Shell
             }
         }
 
-#if NET48
+#if NET48 || WINDOWS
         private void SendSysCommand(int cmd)
         {
             var hwnd = new WindowInteropHelper(this).Handle;

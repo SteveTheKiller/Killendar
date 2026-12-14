@@ -484,6 +484,9 @@
     <sys:String x:Key="Str_QA_Documents">מסמכים</sys:String>
     <sys:String x:Key="Str_QA_Downloads">הורדות</sys:String>
     <sys:String x:Key="Str_QA_Pictures">תמונות</sys:String>
+    <sys:String x:Key="Str_QA_Music">מוזיקה</sys:String>
+    <sys:String x:Key="Str_QA_Videos">סרטונים</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">דיסק מקומי</sys:String>
     <sys:String x:Key="Str_Col_Name">שם</sys:String>
     <sys:String x:Key="Str_Col_Size">גודל</sys:String>
     <sys:String x:Key="Str_Col_Modified">תאריך שינוי</sys:String>

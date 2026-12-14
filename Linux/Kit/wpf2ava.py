@@ -257,6 +257,8 @@ def conv(e,intemplate=False):
         if n.endswith('.ToolTip'): ch.append(El('ToolTip.Tip',{},[conv(x) for x in kids(k)])); continue
         if n.endswith('.Background') and kids(k) and kids(k)[0].tagName=='ImageBrush': a['Background']='{DynamicResource GrainTileBrush}'; auto['elements']+=1; continue
         r=conv(k,intemplate)
+        # A PickerBorder is no Border here, so what WPF writes as Border.Effect has to name its own class.
+        if tag=='controls:PickerBorder' and n.startswith('Border.'): r.tag=tag+n[6:]
         if r: ch.append(r)
     if a.pop('ContentSource',None)=='Header': a['Content']='{TemplateBinding Header}'; a['ContentTemplate']='{TemplateBinding HeaderTemplate}'
     if tag=='ContentPresenter' and intemplate:

@@ -485,6 +485,9 @@
     <sys:String x:Key="Str_QA_Documents">Dokumentumok</sys:String>
     <sys:String x:Key="Str_QA_Downloads">Letöltések</sys:String>
     <sys:String x:Key="Str_QA_Pictures">Képek</sys:String>
+    <sys:String x:Key="Str_QA_Music">Zene</sys:String>
+    <sys:String x:Key="Str_QA_Videos">Videók</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">Helyi lemez</sys:String>
     <sys:String x:Key="Str_Col_Name">nevet</sys:String>
     <sys:String x:Key="Str_Col_Size">méretet</sys:String>
     <sys:String x:Key="Str_Col_Modified">módosított</sys:String>

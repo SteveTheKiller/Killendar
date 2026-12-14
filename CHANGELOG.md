@@ -9,6 +9,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Fixed
 
 - The file picker's places list fills its pane when the picker opens at a larger size than last time.
+- The file picker names Music, Videos and local disks in Killendar's language, and file names read in the right order in right-to-left languages.
 - The toolbar's button labels are back to their full size, with a small gap under the icon.
 - Search and Find open time highlight the selected row in the theme's color instead of Windows blue.
 - Deleting an appointment or a whole series says it can be restored from Deleted for 30 days, instead of claiming it cannot be undone.

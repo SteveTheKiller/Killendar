@@ -7,7 +7,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
-#if !NET48
+#if !(NET48 || WINDOWS)
 using Image = Killendar.Controls.AppIcon;   // the Linux icon draws itself and is not an Image
 #endif
 
