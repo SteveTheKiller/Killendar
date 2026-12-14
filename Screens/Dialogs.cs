@@ -94,7 +94,7 @@ namespace Killendar.Screens
                 tap.HorizontalContentAlignment = HorizontalAlignment.Stretch;
                 content = tap;
             }
-            return new Border { Child = content, MinHeight = 52, Padding = new(0, 3), BorderBrush = K.P.Flat("CardBorderBrush"), BorderThickness = new(0, 0, 0, 1) };
+            return new Border { Child = content, MinHeight = 52, Padding = new(0, 8), BorderBrush = K.P.Flat("MenuBorderBrush"), BorderThickness = new(0, 0, 0, 1) };
         }
 
         protected static WrapPanel Chips() => new() { ItemSpacing = 6, LineSpacing = 6 };

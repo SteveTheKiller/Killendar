@@ -443,7 +443,7 @@ namespace Killendar.Screens
                 (chip.Padding, chip.MinWidth, chip.HorizontalAlignment) = (default, 0, HorizontalAlignment.Stretch);
                 days.Children.Add(chip);
             }
-            all.Children.Add(new Border { Child = days, Padding = new(0, 0, 0, 12), BorderBrush = K.P.Flat("CardBorderBrush"), BorderThickness = new(0, 0, 0, 1) });
+            all.Children.Add(new Border { Child = days, Padding = new(0, 0, 0, 12), BorderBrush = K.P.Flat("MenuBorderBrush"), BorderThickness = new(0, 0, 0, 1) });
 
             string Hour(int hour) => hour == 24 ? W["Work_EndOfDay"] : DateFormatManager.Time(DateTime.Today.AddHours(hour));
             int from = WorkSchedule.StartHour, to = WorkSchedule.EndHour;

@@ -133,5 +133,21 @@ namespace Killendar.Screens.Tests
             phone.App.Show(new SettingsPage(phone.App));
             phone.Picture(name);
         }, () => { Busy(); Settings.Set("Theme", theme); Settings.Set("Locale", language); }, width, height);
+
+        // The phone's own texts, with notifications off, in languages with long words and other scripts.
+        [Theory]
+        [InlineData("Light", "De")]
+        [InlineData("Dark", "HuHU")]
+        [InlineData("Light", "RuRU")]
+        [InlineData("98SE", "UrPK")]
+        [InlineData("Dark", "Bn")]
+        [InlineData("Light", "JaJP")]
+        public Task ItSpeaksEveryLanguage(string theme, string language) => Phone.Run(phone =>
+        {
+            phone.Host.Allowed = false;
+            phone.App.Show(new SettingsPage(phone.App));
+            phone.Picture("settings-words-" + language);
+            Assert.NotNull(phone.Find(phone.App.Kit.W["Phone_NotifyOff"]));
+        }, () => { Busy(); Settings.Set("Theme", theme); Settings.Set("Locale", language); }, 360, 1300);
     }
 }
