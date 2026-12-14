@@ -370,7 +370,13 @@ public class Window : Avalonia.Controls.Window
     public object? TryFindResource(object key) => WpfExtensions.TryFindResource(this, key);
     public object? FindName(string name) => WpfExtensions.FindName(this, name);
     protected virtual void OnClosing(System.ComponentModel.CancelEventArgs e) { }
-    protected override void OnClosing(WindowClosingEventArgs e) { OnClosing((System.ComponentModel.CancelEventArgs)e); base.OnClosing(e); }
+    protected override void OnClosing(WindowClosingEventArgs e)
+    {
+        OnClosing((System.ComponentModel.CancelEventArgs)e);
+        base.OnClosing(e);
+        // Wayland wants a window's menus gone before the window; labwc ends the whole session over it.
+        if (!e.Cancel) { KillerFamily.Compat.ContextMenu.CloseOn(this); Popup.CloseOn(this); }
+    }
     protected virtual void OnStateChanged(EventArgs e) => StateChanged?.Invoke(this, e);
     public event EventHandler? StateChanged;
     public EventHook<MouseWheelEventArgs> PreviewMouseWheel { get => ((Avalonia.Controls.Control)this).PreviewMouseWheel; set { } }
