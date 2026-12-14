@@ -13,6 +13,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Search and Find open time highlight the selected row in the theme's color instead of Windows blue.
 - Deleting an appointment or a whole series says it can be restored from Deleted for 30 days, instead of claiming it cannot be undone.
 - Editing one date of a series no longer shows a Repeats label with nothing under it.
+- Escape closes Categories, Manage Killendars, the password prompt and the reminders window, like every other dialog.
 
 ### Changed
 

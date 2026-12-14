@@ -495,5 +495,15 @@ namespace Killendar.Controls
             Close();
         }
 
-        private void Close_Click(object sender, RoutedEventArgs e) => Close();    }
+        // Not the preview event: Escape in a rename box cancels the rename and stops there.
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            if (e.Handled || e.Key != Key.Escape) return;
+            e.Handled = true;
+            Close();
+        }
+
+        private void Close_Click(object sender, RoutedEventArgs e) => Close();
+    }
 }

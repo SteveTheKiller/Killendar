@@ -275,7 +275,8 @@ namespace Killendar.Controls
             box.KeyDown += (_, e) =>
             {
                 if (e.Key == Key.Enter) Commit(true);
-                else if (e.Key == Key.Escape) Commit(false);
+                // Handled, so the Escape that cancels a rename does not close the dialog too.
+                else if (e.Key == Key.Escape) { Commit(false); e.Handled = true; }
             };
             // Rebuilding the rows during the mouse-down that moved the focus would swallow that click.
             box.LostFocus += (_, _) => ClickGuard.RunAfterClick(this, () => Commit(true));
@@ -320,6 +321,14 @@ namespace Killendar.Controls
             $"#{c.R:X2}{c.G:X2}{c.B:X2}";
 
         // ---- Chrome ----
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            if (e.Handled || e.Key != Key.Escape) return;
+            e.Handled = true;
+            Close();
+        }
 
         private void Close_Click(object sender, RoutedEventArgs e) => Close();
     }
