@@ -678,7 +678,7 @@
                                          that starts its week on Monday gets them that way without
                                          seven more translated strings, and the pattern captions
                                          come from the same table the summary line reads. -->
-                                    <TextBlock Text="{DynamicResource Str_Fld_Repeats}" Foreground="{DynamicResource DimTextBrush}" FontFamily="{DynamicResource UiFont}" FontSize="10"/>
+                                    <TextBlock x:Name="RepeatsLabel" Text="{DynamicResource Str_Fld_Repeats}" Foreground="{DynamicResource DimTextBrush}" FontFamily="{DynamicResource UiFont}" FontSize="10"/>
                                     <WrapPanel Margin="0,4,0,0">
                                         <Button x:Name="RepeatFreqButton" Style="{StaticResource DropdownButton}"
                                                 AutomationProperties.Name="{DynamicResource Str_Fld_Repeats}"

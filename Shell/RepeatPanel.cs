@@ -185,7 +185,7 @@ namespace Killendar.Shell
         {
             set
             {
-                RepeatFreqButton.Visibility = value ? Visibility.Visible : Visibility.Collapsed;
+                RepeatsLabel.Visibility = RepeatFreqButton.Visibility = value ? Visibility.Visible : Visibility.Collapsed;
                 if (!value)
                 {
                     RepeatDetail.Visibility = Visibility.Collapsed;
@@ -406,7 +406,7 @@ namespace Killendar.Shell
                 if (SeriesScopeRow.Visibility == Visibility.Visible)
                 {
                     bool pattern = _editWholeSeries || following;
-                    RepeatFreqButton.Visibility = pattern ? Visibility.Visible : Visibility.Collapsed;
+                    RepeatsLabel.Visibility = RepeatFreqButton.Visibility = pattern ? Visibility.Visible : Visibility.Collapsed;
                     RepeatDetail.Visibility  = pattern && _repeatFreq != RepeatFreq.None
                                                ? Visibility.Visible : Visibility.Collapsed;
                     RepeatIntervalRow.Visibility = RepeatDetail.Visibility;
