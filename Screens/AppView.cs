@@ -175,7 +175,14 @@ namespace Killendar.Screens
                 insets.DisplayEdgeToEdgePreference = true;
                 // This comes after every layout. The keyboard's own event does not come when another app
                 // covers this one and takes the keyboard away with it.
-                insets.SafeAreaChanged += (_, _) => PlaceAgain();
+                var hideAgain = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2.5) };
+                hideAgain.Tick += (_, _) => { hideAgain.Stop(); if (Options.Is("FullScreen")) ApplyFullScreen(); };
+                insets.SafeAreaChanged += (_, _) =>
+                {
+                    PlaceAgain();
+                    // A swipe from the edge brought the bars out, and where it also goes back they would stay.
+                    if (Options.Is("FullScreen") && Host.CanHideNavigation && insets.IsSystemBarVisible == true) hideAgain.Start();
+                };
                 // Android tells how high its bars are before the window knows its scale, and not again after.
                 top.ScalingChanged += (_, _) => PlaceAgain();
             }
@@ -225,7 +232,9 @@ namespace Killendar.Screens
 
         internal void ApplyFullScreen()
         {
-            if (TopLevel.GetTopLevel(this)?.InsetsManager is { } insets) insets.IsSystemBarVisible = !Options.Is("FullScreen");
+            bool full = Options.Is("FullScreen");
+            if (TopLevel.GetTopLevel(this)?.InsetsManager is { } insets) insets.IsSystemBarVisible = !(full && Host.CanHideNavigation);
+            Host.FullScreenSet(full);   // after Avalonia, which has its own idea of what a swipe does then
             PlaceSafely();
         }
 

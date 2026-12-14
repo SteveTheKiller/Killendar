@@ -41,6 +41,13 @@ namespace Killendar.Screens
         /// <summary>Asks for that, or opens the system's settings where it may not ask anymore.</summary>
         internal virtual void AskToRemind() { }
 
+        /// <summary>False where a swipe from the edge would stop going back if the navigation bar were hidden.
+        /// Full screen then hides only the status bar, which the host does itself.</summary>
+        internal virtual bool CanHideNavigation => true;
+
+        /// <summary>Full screen was switched on or off, or has to be set again.</summary>
+        internal virtual void FullScreenSet(bool on) { }
+
         /// <summary>What the camera takes of the screen while the system's bars are hidden. Only where the
         /// system goes on counting a hidden bar as covered, which Android did before 11. Otherwise null.</summary>
         internal virtual Avalonia.Thickness? FullScreenEdges(double scale) => null;
