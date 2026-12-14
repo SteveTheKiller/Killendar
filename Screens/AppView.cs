@@ -165,6 +165,7 @@ namespace Killendar.Screens
             }
             void PlaceAgain() => PlaceKeyboard(top.InputPane?.State == InputPaneState.Open, top.InputPane?.OccludedRect ?? default);
             if (top.InputPane is { } keyboard) keyboard.StateChanged += (_, change) => PlaceKeyboard(change.NewState == InputPaneState.Open, change.EndRect);
+            top.KeyDown += KeyPressed;
             top.BackRequested += (_, back) => back.Handled = Back();
             PlaceSafely();
             ApplyFullScreen();
@@ -538,9 +539,9 @@ namespace Killendar.Screens
 
         // ---- Keys of a real keyboard ----
 
-        protected override void OnKeyDown(KeyEventArgs e)
+        // From the window, because nothing in the app may have the focus.
+        private void KeyPressed(object? sender, KeyEventArgs e)
         {
-            base.OnKeyDown(e);
             if (e.Handled) return;
             if (e.Key == Key.Escape) { e.Handled = Back(); return; }
             if (_layers.Count > 0 || !Store.IsOpen || e.KeyModifiers != KeyModifiers.None) return;
@@ -548,6 +549,11 @@ namespace Killendar.Screens
             {
                 case Key.F9: if (_panelOpen) ClosePanel(); else OpenPanel(); break;
                 case Key.T: Calendar.GoTo(Today); break;
+                case Key.M: Calendar.Show(ViewKind.Month); break;
+                case Key.W: Calendar.Show(ViewKind.Week); break;
+                case Key.D: Calendar.Show(ViewKind.Day); break;
+                case Key.A: Calendar.Show(ViewKind.Agenda); break;
+                case Key.Y: Calendar.Show(ViewKind.Year); break;
                 default: return;
             }
             e.Handled = true;

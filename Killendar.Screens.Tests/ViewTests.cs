@@ -1,0 +1,214 @@
+using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Input;
+using Avalonia.VisualTree;
+using Killendar.Services;
+using Xunit;
+
+namespace Killendar.Screens.Tests
+{
+    /// <summary>Week, Day, Agenda and Year, and the way between them.</summary>
+    public sealed class ViewTests
+    {
+        // The week of December 13, 2026, which starts on that Sunday in English.
+        private static void Busy()
+        {
+            Phone.Calendar("Family", null,
+                Phone.At(13, 9, "Breakfast with Dave", place: "Mel's"), Phone.At(14, 9, "Standup", 30), Phone.At(14, 9, "Plumber", 120), Phone.At(14, 13, "Lunch"),
+                Phone.At(17, 14, "Dentist", 30), Phone.Days(15, 3, "Conference"), Phone.Days(13, 1, "Mom's birthday"), Phone.At(18, 22, "Night train", 600),
+                Phone.At(5, 10, "Inventory", month: 1, year: 2027),Phone.At(2, 20, "Show at the Forum", 180));
+        }
+
+        private static void Go(Phone phone, string view)
+        {
+            phone.OpenPanel();
+            phone.Tap(view);
+            Assert.False(phone.App.IsPanelOpen);
+        }
+
+        private static Control Chip(Phone phone, string starts) => phone.App.GetVisualDescendants().OfType<Control>()
+            .First(c => c.IsEffectivelyVisible && AutomationProperties.GetName(c)?.StartsWith(starts, StringComparison.Ordinal) == true);
+
+        private static Rect Place(Phone phone, string starts)
+        {
+            var chip = Chip(phone, starts);
+            return new(chip.TranslatePoint(default, phone.Window)!.Value, chip.Bounds.Size);
+        }
+
+        [Fact]
+        public Task AWeekHasItsSevenDaysAndEachAppointmentInItsColumn() => Phone.Run(phone =>
+        {
+            Go(phone, "Week");
+            Assert.True(phone.Shows("Dec 13 - Dec 19"), string.Join(" | ", phone.Texts()));
+            phone.Picture("week-dark");
+            Rect sunday = Place(phone, "Breakfast with Dave"), standup = Place(phone, "Standup"), plumber = Place(phone, "Plumber"), lunch = Place(phone, "Lunch"), dentist = Place(phone, "Dentist");
+            Assert.True(sunday.Right <= standup.X && plumber.Right <= dentist.X);
+            Assert.Equal(sunday.Y, standup.Y, 1.0);       // both at nine
+            Assert.True(lunch.Y > standup.Y);
+            Assert.True(plumber.Height > standup.Height * 2);
+            Assert.True(standup.Right <= plumber.X || plumber.Right <= standup.X);   // side by side, not one on the other
+            Assert.True(lunch.Width > standup.Width * 1.5);                         // nothing beside it
+            Rect three = Place(phone, "Conference");
+            Assert.True(three.Width > lunch.Width * 2.5 && three.Y < sunday.Y);     // one bar over three days, above the hours
+        }, Busy);
+
+        [Fact]
+        public Task WeeksGoForwardAndBackAndTodayComesBack() => Phone.Run(phone =>
+        {
+            Go(phone, "Week");
+            phone.Tap("Next week");
+            Assert.True(phone.Shows("Dec 20 - Dec 26"));
+            phone.Tap("Previous week");
+            phone.Tap("Previous week");
+            Assert.True(phone.Shows("Dec 6 - Dec 12"));
+            phone.Tap("Today");
+            Assert.True(phone.Shows("Dec 13 - Dec 19"));
+        }, Busy);
+
+        [Fact]
+        public Task TheWorkWeekLeavesTheWeekendOut() => Phone.Run(phone =>
+        {
+            phone.Tap(phone.Day(16));
+            Go(phone, "Week");
+            phone.Tap("5-day work week");
+            Assert.True(phone.Shows("Dec 14 - Dec 18"));
+            Assert.Equal("1", Settings.Get("WorkWeek"));
+            phone.Picture("week-five");
+            phone.Tap("5-day work week");
+            Assert.True(phone.Shows("Dec 13 - Dec 19"));
+        }, Busy);
+
+        // A day is opened from the week by its name, and the view stays through a step and a restart of the app.
+        [Fact]
+        public Task ADayOpensFromTheWeek() => Phone.Run(phone =>
+        {
+            Go(phone, "Week");
+            phone.Tap("Friday, December 18, 2026");
+            Assert.True(phone.Shows("Fri, Dec 18"), string.Join(" | ", phone.Texts()));
+            Assert.Equal("Day", Settings.Get("PhoneView"));
+            Chip(phone, "Night train");
+            phone.Tap("Next");
+            Assert.True(phone.Shows("Sat, Dec 19"));
+            Chip(phone, "Night train");   // until eight in the morning
+            phone.Picture("day-second");
+            phone.Tap("Next");
+            Assert.True(phone.Shows("Sun, Dec 20"));
+            Assert.Throws<InvalidOperationException>(() => Chip(phone, "Night train"));
+        }, Busy);
+
+        [Fact]
+        public Task TheDayOpensInTheMorningAndStaysWhereItWasLeft() => Phone.Run(async phone =>
+        {
+            Go(phone, "Day");
+            phone.Picture("day-dark");
+            var nine = Place(phone, "Breakfast with Dave");
+            Assert.InRange(nine.Y, 60, 400);
+            await phone.Drag(new(200, 500), new(200, 400));
+            double moved = Place(phone, "Breakfast with Dave").Y;
+            Assert.True(moved < nine.Y - 50, $"{nine.Y} and then {moved}");
+            phone.Tap("Next");
+            phone.Tap("Previous");
+            Assert.Equal(moved, Place(phone, "Breakfast with Dave").Y, 1.0);
+        }, Busy);
+
+        [Fact]
+        public Task TheAgendaListsWhatIsComing() => Phone.Run(phone =>
+        {
+            Go(phone, "Agenda");
+            phone.Picture("agenda");
+            Assert.True(phone.Shows("Dec 13 - Feb 10"), string.Join(" | ", phone.Texts()));
+            Assert.False(phone.Shows("Show at the Forum"));
+            Assert.True(phone.Shows("Inventory"));
+            string[] all = [.. phone.Texts()];
+            Assert.True(Array.IndexOf(all, "Plumber") < Array.IndexOf(all, "Dentist"));
+            Assert.True(phone.Shows("TODAY"));
+            Assert.False(phone.Shows("Wednesday, December 16"));   // nothing starts there
+            phone.Tap("Thursday, December 17, 2026");
+            Assert.True(phone.Shows("Thu, Dec 17"));
+        }, Busy);
+
+        [Fact]
+        public Task AnEmptyAgendaSaysSo() => Phone.Run(phone =>
+        {
+            Go(phone, "Agenda");
+            Assert.True(phone.Shows("Nothing scheduled in this window."));
+        }, () => Phone.Calendar("Family", null));
+
+        [Fact]
+        public Task TheYearShowsWhereItIsBusyAndOpensAMonth() => Phone.Run(phone =>
+        {
+            Go(phone, "Year");
+            phone.Picture("year");
+            Assert.True(phone.Shows("2026"));
+            var months = phone.App.GetVisualDescendants().OfType<YearMonth>().ToArray();
+            Assert.Equal(12, months.Length);
+            Assert.Equal([0, 1, 0, 2, 3, 1, 1, 2], new[] { 1, 2, 12, 13, 14, 15, 16, 17 }.Select(months[11].LevelOf));
+            Assert.Equal(1, months[11].LevelOf(19));   // the night train arrives
+            Assert.All(months, m => Assert.True(phone.Middle(m).Y < 700));   // all of it on one screen
+            phone.Tap("January 2026");
+            Assert.True(phone.Shows("January 2026"));
+            Assert.Equal("Month", Settings.Get("PhoneView"));
+        }, Busy);
+
+        [Fact]
+        public Task TheViewIsTheSameNextTime() => Phone.Run(phone =>
+        {
+            Assert.Equal(12, phone.App.GetVisualDescendants().OfType<YearMonth>().Count());
+        }, () => { Busy(); Settings.Set("PhoneView", "Year"); });
+
+        [Fact]
+        public Task TheWindowsAppsKeysWorkOnATablet() => Phone.Run(phone =>
+        {
+            foreach (var (key, view) in new[] { (Key.W, "Week"), (Key.D, "Day"), (Key.A, "Agenda"), (Key.Y, "Year"), (Key.M, "Month") })
+            {
+                phone.Window.KeyPress(key, RawInputModifiers.None, PhysicalKey.None, null);
+                phone.Settle();
+                Assert.Equal(view, Settings.Get("PhoneView"));
+                phone.Picture("tablet-" + view);
+            }
+        }, Busy, width: 1280, height: 800);
+
+        [Theory]
+        [InlineData("Light", "Orange", "EnUS")]
+        [InlineData("TrashPolka", "Red", "EnUS")]
+        [InlineData("98SE", "Blue", "De")]
+        [InlineData("Dark", "Teal", "Ar")]
+        public Task EveryViewIsDrawnInEveryLook(string theme, string accent, string language) => Phone.Run(async phone =>
+        {
+            if (theme == "TrashPolka") await Task.Delay(1500);
+            foreach (string view in Enum.GetNames<ViewKind>())
+            {
+                phone.App.Calendar.Show(Enum.Parse<ViewKind>(view));
+                phone.Picture($"{view}-{theme}-{language}");
+            }
+            Assert.Empty(phone.Host.Problems);
+        }, () => { Busy(); Settings.Set("Theme", theme); Settings.Set(Palette.AccentSetting(theme), accent); Settings.Set("Locale", language); });
+
+        [Fact]
+        public Task OnItsSideTheWeekStillFits() => Phone.Run(phone =>
+        {
+            phone.App.Calendar.Show(ViewKind.Week);
+            phone.Picture("week-landscape");
+            phone.App.Calendar.Show(ViewKind.Year);
+            phone.Picture("year-landscape");
+            Assert.Empty(phone.Host.Problems);
+        }, Busy, width: 720, height: 360);
+
+        // The end of the calendar .NET has is no place to fall off.
+        [Fact]
+        public Task TheLastDaysThereAreDoNoHarm() => Phone.Run(phone =>
+        {
+            foreach (var day in new[] { DateTime.MinValue.Date, DateTime.MaxValue.Date })
+                foreach (var view in Enum.GetValues<ViewKind>())
+                {
+                    phone.App.Calendar.Show(view, day);
+                    phone.Settle();
+                    phone.App.Calendar.Turn(day == DateTime.MinValue ? -1 : 1);
+                    phone.Settle();
+                }
+            Assert.Empty(phone.Host.Problems);
+        }, Busy);
+    }
+}

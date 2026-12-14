@@ -128,10 +128,10 @@ namespace Killendar.Screens.Tests
             return all;
         }
 
-        internal static CalendarEvent At(int day, int hour, string title, int minutes = 60, int month = 12, string place = "", string category = "") => new()
+        internal static CalendarEvent At(int day, int hour, string title, int minutes = 60, int month = 12, string place = "", string category = "", int year = 2026) => new()
         {
             Title = title, Location = place, Categories = category,
-            Start = new DateTime(2026, month, day, hour, 0, 0), End = new DateTime(2026, month, day, hour, 0, 0).AddMinutes(minutes),
+            Start = new DateTime(year, month, day, hour, 0, 0), End = new DateTime(year, month, day, hour, 0, 0).AddMinutes(minutes),
         };
 
         internal static CalendarEvent Days(int first, int count, string title, string category = "") => new()
@@ -197,6 +197,21 @@ namespace Killendar.Screens.Tests
         {
             var finger = Window.TouchBegin(from);
             for (int i = 1; i <= 10; i++) Window.TouchMove(finger, new(from.X + (to.X - from.X) * i / 10, from.Y + (to.Y - from.Y) * i / 10));
+            Window.TouchEnd(finger, to);
+            Settle();
+        }
+
+        /// <summary>Moves what is under the finger and lets go of it standing still, so that nothing rolls on.</summary>
+        internal async Task Drag(Point from, Point to)
+        {
+            var finger = Window.TouchBegin(from);
+            for (int i = 1; i <= 10; i++)
+            {
+                await Task.Delay(15);
+                Window.TouchMove(finger, new(from.X + (to.X - from.X) * i / 10, from.Y + (to.Y - from.Y) * i / 10));
+            }
+            await Task.Delay(250);
+            Window.TouchMove(finger, to);
             Window.TouchEnd(finger, to);
             Settle();
         }

@@ -41,7 +41,8 @@ namespace Killendar.Screens
 
             var file = K.Text(app.Store.DisplayName, 14, "MutedTextBrush", TextWrapping.NoWrap);
             file.Margin = new(8, 4, 8, 8);
-            var list = new StackPanel { Margin = new(12, 0, 4, 0), Children = { file, View("month", W["View_Month"], true) } };
+            var list = new StackPanel { Margin = new(12, 0, 4, 0), Spacing = 2, Children = { file } };
+            foreach (var kind in Enum.GetValues<ViewKind>()) list.Children.Add(View(kind));
 
             var rail = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom };
             foreach (var (icon, name, action) in new (string, string, Action)[]
@@ -63,10 +64,15 @@ namespace Killendar.Screens
         }
 
         // The one that is shown has the solid selection of the Windows app.
-        private Tap View(string icon, string name, bool isShown)
+        private Tap View(ViewKind kind)
         {
-            string color = isShown ? "SelectionFg" : "TextBrush";
-            var row = K.Button(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, Children = { K.Icon(icon, 20, color), K.Text(name, 16, color) } }, name, () => { if (!app.IsWide) app.ClosePanel(); });
+            bool isShown = kind == app.Calendar.Kind;
+            string color = isShown ? "SelectionFg" : "TextBrush", name = W["View_" + kind];
+            var row = K.Button(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, Children = { K.Icon(kind.ToString().ToLowerInvariant(), 20, color), K.Text(name, 16, color) } }, name, () =>
+            {
+                app.Calendar.Show(kind);
+                if (!app.IsWide) app.ClosePanel();
+            });
             Kit.Stretch(row);
             if (isShown) { row.Colors(K.P["SelectionBg"], K.P["SelectionBg"]); AutomationProperties.SetItemStatus(row, W["Kc_FlagActive"]); }
             return row;

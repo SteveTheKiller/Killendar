@@ -40,11 +40,6 @@ namespace Killendar.Screens
             void Set(string name, Color color) => _brushes[name] = new ImmutableSolidColorBrush(color);
             static Color Each(Color of, Func<byte, double> channel) =>
                 Avalonia.Media.Color.FromRgb((byte)channel(of.R), (byte)channel(of.G), (byte)channel(of.B));
-            static Color Mix(Color from, Color to, double part)
-            {
-                byte One(byte a, byte b) => (byte)Math.Round(a + (b - a) * part);
-                return Avalonia.Media.Color.FromRgb(One(from.R, to.R), One(from.G, to.G), One(from.B, to.B));
-            }
             if (!_brushes.ContainsKey("InputFieldBrush")) Set("InputFieldBrush", Color("SurfaceBrush"));
             if (se98) Set("ChipBrush", Each(Color("PrimaryBrush"), v => 255 * 0.84 + v * 0.16));
             else if (!_brushes.ContainsKey("ChipBrush")) Set("ChipBrush", Color("RowHoverBrush"));
@@ -91,6 +86,12 @@ namespace Killendar.Screens
         internal static Color On(Color ground) => Contrast(ground, Ink) >= Contrast(ground, Colors.White) ? Ink : Colors.White;
 
         private static readonly Color Ink = Avalonia.Media.Color.FromRgb(0x11, 0x11, 0x11);
+
+        internal static Color Mix(Color from, Color to, double part)
+        {
+            byte One(byte a, byte b) => (byte)Math.Round(a + (b - a) * part);
+            return Avalonia.Media.Color.FromRgb(One(from.R, to.R), One(from.G, to.G), One(from.B, to.B));
+        }
 
         internal static double Luminance(Color c)
         {
