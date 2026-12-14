@@ -76,17 +76,11 @@ namespace Killendar.Controls
 
         private static FrameworkElement Row(string main, string detail)
         {
-            var row = new StackPanel { Margin = new Thickness(2, 3, 2, 3) };
-            // Brushes set explicitly: a TextBlock built in code inherits black, not the theme.
-            var heading = new TextBlock { Text = main, FontSize = 12.5, TextTrimming = TextTrimming.CharacterEllipsis };
-            heading.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            row.Children.Add(heading);
+            // Both lines take their color from the row (PickerRow), which changes it on the selected one.
+            var row = new StackPanel();
+            row.Children.Add(new TextBlock { Text = main, FontSize = 12.5, TextTrimming = TextTrimming.CharacterEllipsis });
             if (detail.Length > 0)
-            {
-                var line = new TextBlock { Text = detail, FontSize = 10.5, TextTrimming = TextTrimming.CharacterEllipsis };
-                line.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
-                row.Children.Add(line);
-            }
+                row.Children.Add(new TextBlock { Text = detail, FontSize = 10.5, Opacity = 0.75, TextTrimming = TextTrimming.CharacterEllipsis });
             return row;
         }
 

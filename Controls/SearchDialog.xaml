@@ -37,7 +37,7 @@
                                Foreground="{DynamicResource DimTextBrush}" TextWrapping="Wrap" Margin="0,4,0,8"/>
                     <StackPanel x:Name="SpanRow" Orientation="Horizontal" Margin="0,0,0,8"/>
                     <ListBox x:Name="Results" MaxHeight="320" MinHeight="40" Background="Transparent" BorderThickness="0"
-                             HorizontalContentAlignment="Stretch"
+                             HorizontalContentAlignment="Stretch" ItemContainerStyle="{StaticResource PickerRow}"
                              AutomationProperties.Name="{DynamicResource Str_Search_Results}"
                              MouseDoubleClick="Results_MouseDoubleClick" PreviewKeyDown="Results_PreviewKeyDown"/>
                     <TextBlock x:Name="EmptyText" FontSize="11" Foreground="{DynamicResource DimTextBrush}"
