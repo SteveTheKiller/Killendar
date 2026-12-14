@@ -74,6 +74,10 @@ namespace Killendar.Phone
                 ? new(cut.SafeInsetLeft / scale, cut.SafeInsetTop / scale, cut.SafeInsetRight / scale, Math.Max(shown, cut.SafeInsetBottom) / scale) : new(0, 0, 0, shown / scale);
         }
 
+        internal override Avalonia.Rect? CameraHole(double scale) =>
+            activity.Window?.DecorView.RootWindowInsets?.DisplayCutout?.BoundingRectTop is { IsEmpty: false } hole
+                ? new(hole.Left / scale, hole.Top / scale, hole.Width() / scale, hole.Height() / scale) : null;
+
         internal override void HideFromSwitcher(bool hide)
         {
             if (OperatingSystem.IsAndroidVersionAtLeast(33)) activity.SetRecentsScreenshotEnabled(!hide);

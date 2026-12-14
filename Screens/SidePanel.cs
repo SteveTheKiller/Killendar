@@ -10,7 +10,8 @@ namespace Killendar.Screens
     /// <summary>The app's name, the file, the views and the icon rail on the inner edge.</summary>
     internal sealed class SidePanel(AppView app) : Surface
     {
-        private const double RailWidth = 50;
+        private const double RailWidth = 50, Tool = 46;
+        private Tap? _books;
 
         private Kit K => app.Kit;
         private Words W => app.Kit.W;
@@ -35,8 +36,8 @@ namespace Killendar.Screens
             var head = new DockPanel { Margin = new(10, 0, 0, 0) };
             foreach (var tool in new[]
             {
-                K.IconButton(has ? "lock" : "unlock", W[has ? "Lock_Change" : "Pw_SetHead"], () => app.Show(new PasswordPage(app)), 19, 46),
-                K.IconButton("books", W["TT_Killendars"], () => app.Show(new FilesPage(app)), 19, 46),
+                K.IconButton(has ? "lock" : "unlock", W[has ? "Lock_Change" : "Pw_SetHead"], () => app.Show(new PasswordPage(app)), 19, Tool),
+                _books = K.IconButton("books", W["TT_Killendars"], () => app.Show(new FilesPage(app)), 19, Tool),
             }) { DockPanel.SetDock(tool, Dock.Right); head.Children.Add(tool); }
             head.Children.Add(about);
 
@@ -99,6 +100,11 @@ namespace Killendar.Screens
             return row;
         }
 
-        internal void Place() => Padding = new(app.Safe.Left, app.Safe.Top, 0, app.Safe.Bottom);
+        internal void Place()
+        {
+            Padding = new(app.Safe.Left, app.HeadTop, 0, app.Safe.Bottom);
+            // A camera in the line goes between its two tools.
+            if (_books != null) _books.Margin = new(0, 0, app.Hole is { } hole ? Math.Max(0, Width - RailWidth - Tool - hole.Left) : 0, 0);
+        }
     }
 }

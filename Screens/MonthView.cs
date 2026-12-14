@@ -105,6 +105,7 @@ namespace Killendar.Screens
                 if (At(i) is not { } day) continue;
                 var cell = new Tap { Tag = day, HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
                 cell.Click += (_, _) => Pane.GoTo(day);
+                cell.ContextRequested += (_, e) => { e.Handled = true; Offer(day); };   // a finger held on it, or the right mouse button
                 string[] heard = [day.ToString("D", CultureInfo.CurrentCulture), .. Holidays.NameOf(day) is { } holiday ? [holiday] : Array.Empty<string>(), .. On(day).Select(Pane.TitleOf)];
                 AutomationProperties.SetName(cell, string.Join(", ", heard));
                 _cells[day] = cell;
@@ -118,6 +119,18 @@ namespace Killendar.Screens
             }
             void Put(Control control, int row, int column) { Grid.SetRow(control, row); Grid.SetColumn(control, column); _month.Children.Add(control); }
             FillDay();
+        }
+
+        private void Offer(DateTime day)
+        {
+            _mayTurn = false;
+            Pane.GoTo(day);
+            Dialogs.List(Pane.App, day.ToString("D", CultureInfo.CurrentCulture),
+            [
+                (W["Side_New"], "plus", false, () => Pane.New()),
+                (W["View_Day"], "day", false, () => Pane.Show(ViewKind.Day)),
+                (W["View_Week"], "week", false, () => Pane.Show(ViewKind.Week)),
+            ]);
         }
 
         private void Paint(DateTime day)

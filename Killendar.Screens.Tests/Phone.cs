@@ -40,6 +40,8 @@ namespace Killendar.Screens.Tests
         internal override Action<string, string>? Share => (path, _) => Shared.Add(path);
         internal Thickness? Edges { get; set; }
         internal override Thickness? FullScreenEdges(double scale) => Edges;
+        internal Rect? Hole { get; set; }
+        internal override Rect? CameraHole(double scale) => Hole;
         internal TestFinger? Finger { get; set; }
         internal List<string> Shared { get; } = [];
         internal bool Hidden { get; private set; }

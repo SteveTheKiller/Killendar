@@ -47,9 +47,20 @@ namespace Killendar.Screens
         /// <summary>Keeps clear of what the system draws over. The keyboard needs the copyright's room.</summary>
         internal void Place()
         {
-            Padding = App.Safe;
+            Padding = _title == null ? App.Safe : new(App.Safe.Left, App.HeadTop, App.Safe.Right, App.Safe.Bottom);
             _copyright?.IsVisible = !App.IsKeyboardOpen;
+            if (_title is not { Child: { } heading }) return;
+            _title.Margin = new(TitleGap, 0, 0, 0);
+            if (App.Hole is not { } hole) return;
+            // Before the camera if it fits there, and otherwise behind it, where there is more room.
+            const double start = 6 + Kit.Finger;
+            heading.Measure(Size.Infinity);
+            if (start + TitleGap + heading.DesiredSize.Width <= hole.Left) return;
+            _title.Margin = new(hole.Right + TitleGap - start, 0, 0, 0);
         }
+
+        private const double TitleGap = 6;
+        private Viewbox? _title;
 
         /// <summary>The title row with what the page is for at its end and, below it, whatever scrolls. What is
         /// under the title stays in sight.</summary>
@@ -61,9 +72,9 @@ namespace Killendar.Screens
             top.Children.Add(back);
             if (action != null) { DockPanel.SetDock(action, Dock.Right); top.Children.Add(action); }
             var heading = K.Text(title, 20, wrap: TextWrapping.NoWrap);
-            heading.Margin = new(6, 0, 0, 0);
             AutomationProperties.SetHeadingLevel(heading, 1);
-            top.Children.Add(heading);
+            _title = new Viewbox { StretchDirection = StretchDirection.DownOnly, HorizontalAlignment = HorizontalAlignment.Left, Margin = new(TitleGap, 0, 0, 0), Child = heading };
+            top.Children.Add(_title);
             DockPanel.SetDock(top, Dock.Top);
             var scroll = Dialogs.Scroll(new Border { Child = content, MaxWidth = 640, Padding = new(18, 0, 18, 24) });
             if (under == null) return new DockPanel { Children = { top, scroll } };

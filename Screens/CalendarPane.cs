@@ -60,6 +60,8 @@ namespace Killendar.Screens
 
         private readonly Border _body = new();
         private Border? _head;
+        private Tap? _panelButton;
+        private Rect? _around;   // the camera that the line at the top was made to go around
         private CalendarView? _view;
 
         internal CalendarPane(AppView app)
@@ -121,7 +123,14 @@ namespace Killendar.Screens
         internal void Place()
         {
             var safe = App.Safe;
-            Margin = new(App is { IsWide: true, IsPanelOpen: true } ? 0 : safe.Left, safe.Top, safe.Right, safe.Bottom);
+            Margin = new(App is { IsWide: true, IsPanelOpen: true } ? 0 : safe.Left, App.HeadTop, safe.Right, safe.Bottom);
+            if (App.Hole != _around && _head != null) FillHead(); else PlaceButton();
+        }
+
+        // Beside the open panel it has nothing to do. Under the panel it stays, so that the line does not move.
+        private void PlaceButton()
+        {
+            if (_panelButton != null) _panelButton.IsVisible = App is not { IsWide: true, IsPanelOpen: true };
         }
 
         internal void GoTo(DateTime day)
@@ -158,16 +167,28 @@ namespace Killendar.Screens
 
         private void FillHead()
         {
+            _around = App.Hole;
             _head!.Child = null;
             if (!App.Store.IsOpen || _view == null) return;
             var name = K.Painted(_view.Period, 25, "PeriodLabelBrush");
             AutomationProperties.SetHeadingLevel(name, 1);
             var row = new DockPanel { Margin = new(4, 0) };
             void Put(Control control, Dock side) { SetDock(control, side); row.Children.Add(control); }
+            // Android keeps a swipe from the edge for itself, as Back, and a tablet has no swipe for the panel.
+            Put(_panelButton = K.IconButton("menu", W["TT_PanelShow"], App.OpenPanel, 19), Dock.Left);
+            PlaceButton();
             Put(K.IconButton("left", _view.Steps.Back, () => Turn(-1), 17), Dock.Left);
-            Put(K.IconButton("right", _view.Steps.On, () => Turn(1), 17), Dock.Right);
-            if (Chosen != Today) Put(K.Act("today", W["Btn_Today"], () => GoTo(Today)), Dock.Right);
-            row.Children.Add(new Viewbox { StretchDirection = StretchDirection.DownOnly, HorizontalAlignment = HorizontalAlignment.Left, Margin = new(4, 0), Child = name });
+            // With a camera in the line, every button is on one side of it and the name has the other.
+            var end = _around == null ? Dock.Right : Dock.Left;
+            Put(K.IconButton("right", _view.Steps.On, () => Turn(1), 17), end);
+            if (Chosen != Today) Put(K.Act("today", W["Btn_Today"], () => GoTo(Today)), end);
+            var period = new Viewbox { StretchDirection = StretchDirection.DownOnly, HorizontalAlignment = HorizontalAlignment.Left, Margin = new(4, 0), Child = name };
+            row.Children.Add(period);
+            if (_around is { } hole)
+            {
+                double taken = row.Margin.Left + (Chosen != Today ? 4 : 3) * Kit.Finger;
+                period.Margin = new(Math.Max(4, hole.Right + 4 - taken), 0, 4, 0);
+            }
             _head.Child = row;
         }
 

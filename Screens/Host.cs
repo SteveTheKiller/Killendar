@@ -52,6 +52,9 @@ namespace Killendar.Screens
         /// system goes on counting a hidden bar as covered, which Android did before 11. Otherwise null.</summary>
         internal virtual Avalonia.Thickness? FullScreenEdges(double scale) => null;
 
+        /// <summary>The camera in the top edge of the screen, measured from the top left. Null where there is none.</summary>
+        internal virtual Avalonia.Rect? CameraHole(double scale) => null;
+
         /// <summary>Keeps the picture of the app in the list of open apps empty.</summary>
         internal virtual void HideFromSwitcher(bool hide) { }
 

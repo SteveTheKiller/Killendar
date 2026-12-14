@@ -223,11 +223,30 @@ namespace Killendar.Screens
         {
             var top = TopLevel.GetTopLevel(this);
             Safe = (Options.Is("FullScreen") ? Host.FullScreenEdges(top?.RenderScaling ?? 1) : null) ?? top?.InsetsManager?.SafeAreaPadding ?? default;
+            Hole = FindHole(top);
             if (IsKeyboardOpen) Safe = new(Safe.Left, Safe.Top, Safe.Right, 0);
             _root.Margin = new(0, 0, 0, _keyboard);
             Calendar.Place();
             Side.Place();
             foreach (var layer in _layers) if (layer.View is Page page) page.Place();
+        }
+
+        /// <summary>The camera that the line at the top goes around in full screen, measured from where the
+        /// text begins. Null where that line stays under whatever is at the top.</summary>
+        internal Rect? Hole { get; private set; }
+
+        /// <summary>Where the line at the top begins.</summary>
+        internal double HeadTop => Hole == null ? Safe.Top : 0;
+
+        // Android counts the whole strip beside a camera as covered, as high as the status bar, also while
+        // that is hidden. A small camera near the middle leaves room for buttons and a title on both sides.
+        private Rect? FindHole(TopLevel? top)
+        {
+            if (!Options.Is("FullScreen") || IsWide || Safe.Top <= 0 || Safe.Left + Safe.Right > 0) return null;
+            if (Host.CanHideNavigation && top?.InsetsManager?.IsSystemBarVisible == true) return null;
+            if (Host.CameraHole(top?.RenderScaling ?? 1) is not { } hole || hole.Bottom > 58 || hole.Width > 70) return null;
+            if (hole.Left < 140 || Bounds.Width - hole.Right < 140) return null;
+            return FlowDirection == FlowDirection.RightToLeft ? new(Bounds.Width - hole.Right, hole.Y, hole.Width, hole.Height) : hole;
         }
 
         internal void ApplyFullScreen()
@@ -553,6 +572,7 @@ namespace Killendar.Screens
                 _panelOpen = IsWide && Options.Is("PanelBeside", true);
             }
             PlacePanel();
+            PlaceSafely();
             DrawInk();
         }
 
