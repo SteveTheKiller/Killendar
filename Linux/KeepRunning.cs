@@ -4,9 +4,9 @@ using Tmds.DBus.Protocol;
 namespace KillerFamily.Shell;
 
 /// <summary>
-/// Closing the window can leave the app running, so reminders still arrive. Desktops with a tray show an icon while the
-/// window is away. GNOME has none, so there the way back is opening the app again, which reaches the running one, or
-/// clicking a reminder's notification.
+/// Closing the window can leave the app running, so reminders still arrive. Desktops with a tray then show an icon.
+/// Plain GNOME has no tray, so there the way back is opening the app again, which reaches the running one, or clicking
+/// a reminder's notification.
 /// </summary>
 internal sealed partial class CloseToTray
 {
@@ -44,7 +44,6 @@ internal sealed partial class CloseToTray
 
     internal void ShowWindow()
     {
-        HideIcon();
         if (!_window.IsVisible) _window.Show();
         if (_window.WindowState == WindowState.Minimized) _window.WindowState = WindowState.Normal;
         (AskingDialog() ?? _window).Activate();
@@ -63,12 +62,19 @@ internal sealed partial class CloseToTray
     /// <summary>A dialog waiting for an answer. A desktop can close the window behind it, which would put the dialog away unanswered.</summary>
     private Avalonia.Controls.Window? AskingDialog() => _window.OwnedWindows.LastOrDefault(w => w.IsVisible);
 
-    // ---- The icon, there only while the window is away ----
+    // ---- The icon. It comes the first time the window goes away and stays until the app ends: Ubuntu's tray keeps
+    // showing an icon that was taken back, so a new one each time would pile up. ----
     private void ShowIcon()
     {
         try
         {
-            NativeMenuItem open = new(string.Format(_loc("Str_Tray_Open"), _appName)), exit = new(_loc("Str_Tray_Exit"));
+            string openText = string.Format(_loc("Str_Tray_Open"), _appName), exitText = _loc("Str_Tray_Exit");
+            if (_icon != null)
+            {
+                if (_icon.Menu is { Items: [NativeMenuItem first, NativeMenuItem last] }) (first.Header, last.Header) = (openText, exitText);   // the language can have changed
+                return;
+            }
+            NativeMenuItem open = new(openText), exit = new(exitText);
             open.Click += (_, _) => ShowWindow();
             exit.Click += (_, _) => Exit();
             using var picture = AssetLoader.Open(new Uri("avares://Killendar/Resources/kd-icon.png"));
