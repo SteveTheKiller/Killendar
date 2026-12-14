@@ -36,9 +36,9 @@ namespace Killendar.Tests
                 Assert.Equal("Valid", Assert.Single(store.Events).Title);
                 Assert.Equal(1, refreshes);
                 Assert.Contains(". Unsupported edits affecting future occurrences were skipped: 1", host.Status);
-                if (includeTask) Assert.Contains("1 were tasks or notes", host.Status);
-                else Assert.DoesNotContain("tasks or notes", host.Status);
-                Assert.DoesNotContain("2 were tasks or notes", host.Status);
+                if (includeTask) Assert.Contains(". Tasks or notes, which Killendar does not store: 1", host.Status);
+                else Assert.DoesNotContain("Tasks or notes", host.Status);
+                Assert.DoesNotContain("does not store: 2", host.Status);
             }
             finally
             {

@@ -11,14 +11,14 @@ namespace Killendar.Tests
         public void AnExportWithoutFallbacksReportsOnlyTheCount()
         {
             var host = new EnglishCalendarHost();
-            Assert.Equal("Exported 12 appointments", CalendarExport.Done(host.Loc, 12, 0));
+            Assert.Equal("Appointments exported: 12", CalendarExport.Done(host.Loc, 12, 0));
         }
 
         [Fact]
         public void FallbacksToUtcAreSaid()
         {
             var host = new EnglishCalendarHost();
-            Assert.Equal("Exported 12 appointments. 2 repeating appointments were written in UTC because their time zone could not be exported",
+            Assert.Equal("Appointments exported: 12. Repeating appointments written in UTC because their time zone could not be exported: 2",
                 CalendarExport.Done(host.Loc, 12, 2));
         }
     }

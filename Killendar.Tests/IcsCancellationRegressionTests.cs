@@ -66,7 +66,7 @@ namespace Killendar.Tests
             new IcsTransfer(host, fixture.Store).Import(file);
 
             Assert.Empty(fixture.Store.Events);
-            Assert.Equal("Imported 0 appointments. 1 were canceled meetings and were not added", host.Status);
+            Assert.Equal("Appointments imported: 0. Canceled meetings not added: 1", host.Status);
         }
     }
 }
