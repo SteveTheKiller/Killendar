@@ -32,9 +32,11 @@ internal sealed partial class CloseToTray
     {
         if (_exiting || !_isEnabled() || e is WindowClosingEventArgs { CloseReason: WindowCloseReason.ApplicationShutdown or WindowCloseReason.OSShutdown }) return false;
         e.Cancel = true;
+        if (AskingDialog() is { } dialog) { dialog.Activate(); return true; }
         // Wayland wants a window's menus gone before the window.
         KillerFamily.Compat.ContextMenu.CloseOn(_window);
         Popup.CloseOn(_window);
+        Killendar.Controls.OpenTips.CloseOn(_window);
         _window.Hide();
         ShowIcon();
         return true;
@@ -45,17 +47,21 @@ internal sealed partial class CloseToTray
         HideIcon();
         if (!_window.IsVisible) _window.Show();
         if (_window.WindowState == WindowState.Minimized) _window.WindowState = WindowState.Normal;
-        _window.Activate();
+        (AskingDialog() ?? _window).Activate();
     }
 
     /// <summary>Exit on the icon, or on the app's launcher entry: the window comes back and closes the normal way, so it can still ask about a draft.</summary>
     internal void Exit()
     {
         ShowWindow();
+        if (AskingDialog() is { } dialog) { dialog.Activate(); return; }
         _exiting = true;
         _window.Close();
         _exiting = false;   // still here only when the draft was kept
     }
+
+    /// <summary>A dialog waiting for an answer. A desktop can close the window behind it, which would put the dialog away unanswered.</summary>
+    private Avalonia.Controls.Window? AskingDialog() => _window.OwnedWindows.LastOrDefault(w => w.IsVisible);
 
     // ---- The icon, there only while the window is away ----
     private void ShowIcon()

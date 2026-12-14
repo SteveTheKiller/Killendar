@@ -37,11 +37,45 @@ SAID={
  'zh-TW':('跟隨系統','隨螢幕','隨螢幕鎖定','登入時啟動'),
 }
 
+# GNOME has no tray, so closing to one is named for what it does there too.
+RUNNING_KEYS=('Str_About_CloseToTray','Str_About_CloseToTrayHint')
+RUNNING={
+ 'ar':('الاستمرار في العمل بعد الإغلاق','يبقى التطبيق قيد التشغيل بعد إغلاق النافذة، فتصل التذكيرات. افتحه مرة أخرى لإظهار النافذة.'),
+ 'bn':('বন্ধ করার পরেও চালু রাখুন','উইন্ডো বন্ধ করলেও অ্যাপটি চলতে থাকে, তাই রিমাইন্ডার আসে। উইন্ডো ফেরাতে অ্যাপটি আবার খুলুন।'),
+ 'cs-CZ':('Po zavření nechat běžet','Po zavření okna aplikace běží dál, takže připomenutí přicházejí. Okno vrátíte opětovným spuštěním aplikace.'),
+ 'de-DE':('Nach dem Schließen weiterlaufen','Die App läuft nach dem Schließen des Fensters weiter, damit Erinnerungen ankommen. Öffne sie erneut, um das Fenster zurückzuholen.'),
+ 'en-US':('Keep running after closing','Closing the window keeps the app running, so reminders still arrive. Open it again to bring the window back.'),
+ 'es':('Seguir en ejecución al cerrar','Al cerrar la ventana, la aplicación sigue en ejecución y los recordatorios llegan. Ábrela de nuevo para recuperar la ventana.'),
+ 'fa-IR':('ادامه اجرا پس از بستن','با بستن پنجره، برنامه در حال اجرا می‌ماند تا یادآورها برسند. برای بازگرداندن پنجره، برنامه را دوباره باز کنید.'),
+ 'fr-FR':('Rester actif après la fermeture','Fermer la fenêtre laisse l’application active, et les rappels arrivent toujours. Rouvrez-la pour retrouver la fenêtre.'),
+ 'he-IL':('להמשיך לפעול אחרי הסגירה','סגירת החלון משאירה את האפליקציה פועלת, כך שהתזכורות ממשיכות להגיע. פתיחה חוזרת שלה מחזירה את החלון.'),
+ 'hi-IN':('बंद करने के बाद भी चालू रखें','विंडो बंद करने पर भी ऐप चलता रहता है, ताकि रिमाइंडर आते रहें। विंडो वापस लाने के लिए ऐप को फिर से खोलें।'),
+ 'hu-HU':('Bezárás után is fusson','Az ablak bezárása után az alkalmazás tovább fut, így az emlékeztetők megérkeznek. Az ablakot az alkalmazás újbóli megnyitása hozza vissza.'),
+ 'id-ID':('Tetap berjalan setelah ditutup','Menutup jendela membuat aplikasi tetap berjalan, sehingga pengingat tetap muncul. Buka lagi aplikasinya untuk menampilkan jendela.'),
+ 'it-IT':('Resta in esecuzione dopo la chiusura','Chiudendo la finestra l\'app resta in esecuzione e i promemoria continuano ad arrivare. Aprila di nuovo per riavere la finestra.'),
+ 'ja-JP':('閉じても実行を続ける','ウィンドウを閉じてもアプリは実行を続け、リマインダーが届きます。もう一度開くとウィンドウが戻ります。'),
+ 'kk-KZ':('Жапқаннан кейін де жұмыс істей беру','Терезені жапқанда қолданба жұмысын жалғастырады, сондықтан еске салғыштар келе береді. Терезені қайтару үшін қолданбаны қайта ашыңыз.'),
+ 'ko-KR':('닫은 후에도 계속 실행','창을 닫아도 앱이 계속 실행되어 미리 알림이 옵니다. 앱을 다시 열면 창이 돌아옵니다.'),
+ 'nb-NO':('Fortsett å kjøre etter lukking','Appen fortsetter å kjøre når du lukker vinduet, så påminnelser fortsatt kommer. Åpne den igjen for å få vinduet tilbake.'),
+ 'pl-PL':('Działaj dalej po zamknięciu','Po zamknięciu okna aplikacja działa dalej, więc przypomnienia nadal przychodzą. Otwórz ją ponownie, aby przywrócić okno.'),
+ 'pt-BR':('Continuar em execução ao fechar','Ao fechar a janela, o aplicativo continua em execução e os lembretes chegam. Abra-o de novo para trazer a janela de volta.'),
+ 'ru-RU':('Продолжать работу после закрытия','После закрытия окна приложение продолжает работать, и напоминания приходят. Чтобы вернуть окно, откройте приложение снова.'),
+ 'sl-SI':('Po zaprtju naj teče naprej','Po zaprtju okna program teče naprej, zato opomniki še prihajajo. Okno vrnete tako, da program znova odprete.'),
+ 'sv-SE':('Fortsätt köra efter stängning','Appen fortsätter att köras när du stänger fönstret, så påminnelser kommer fram. Öppna den igen för att få tillbaka fönstret.'),
+ 'tr-TR':('Kapattıktan sonra çalışmaya devam et','Pencereyi kapatınca uygulama çalışmaya devam eder, böylece anımsatıcılar gelir. Pencereyi geri getirmek için uygulamayı yeniden açın.'),
+ 'uk-UA':('Продовжувати роботу після закриття','Після закриття вікна застосунок працює далі, і нагадування надходять. Щоб повернути вікно, відкрийте застосунок знову.'),
+ 'ur-PK':('بند کرنے کے بعد بھی چلتا رہے','ونڈو بند کرنے پر بھی ایپ چلتی رہتی ہے، اس لیے یاد دہانیاں آتی رہتی ہیں۔ ونڈو واپس لانے کے لیے ایپ دوبارہ کھولیں۔'),
+ 'vi-VN':('Tiếp tục chạy sau khi đóng','Đóng cửa sổ thì ứng dụng vẫn chạy nên lời nhắc vẫn đến. Mở lại ứng dụng để hiện lại cửa sổ.'),
+ 'zh-CN':('关闭后继续运行','关闭窗口后应用会继续运行，提醒仍会送达。再次打开应用即可恢复窗口。'),
+ 'zh-TW':('關閉後繼續執行','關閉視窗後應用程式會繼續執行，提醒仍會送達。再次開啟應用程式即可恢復視窗。'),
+}
+
 def said(language,s):
     def put(key,change):
         nonlocal s
         s,n=re.subn(r'(x:Key="%s"[^>]*>)([^<]*)(?=<)'%key,lambda m:m.group(1)+change(m.group(2)),s)
         if n!=1: raise SystemExit('words: %s has %s %d times'%(language,key,n))
     for key,text in zip(KEYS,SAID[language]): put(key,lambda _,t=text:t)
+    for key,text in zip(RUNNING_KEYS,RUNNING[language]): put(key,lambda _,t=text:t)
     for key in NAMED: put(key,lambda t:t.replace('a Windowst','a Linuxot').replace('Windows','Linux'))
     return s

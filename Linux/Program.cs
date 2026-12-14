@@ -37,6 +37,7 @@ public partial class App : Application
         RequestedThemeVariant = ThemeManager.Current is Theme.SE98 or Theme.Light ? Avalonia.Styling.ThemeVariant.Light : Avalonia.Styling.ThemeVariant.Dark;
         KillerFamily.Compat.TreeExtensions.TrackInput();
         Features.IdleClock.Watch();
+        OpenTips.Watch();
         // A tooltip sits inside a margin that holds its shadow, so it moves back by that margin.
         ToolTip.HorizontalOffsetProperty.OverrideDefaultValue<Control>(-8);
         ToolTip.VerticalOffsetProperty.OverrideDefaultValue<Control>(14);

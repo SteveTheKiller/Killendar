@@ -210,6 +210,29 @@ namespace Microsoft.Win32
         public static event SessionSwitchEventHandler? SessionSwitch { add { _switch += value; Killendar.ScreenLock.Watch(); } remove => _switch -= value; }
     }
 }
+namespace Killendar.Controls
+{
+    /// <summary>Puts tooltips away before their window goes. Wayland wants a window's popups gone first; labwc ends the whole session over one left open.</summary>
+    internal static class OpenTips
+    {
+        private static readonly List<Avalonia.Controls.Control> Shown = [];
+        internal static void Watch()
+        {
+            Avalonia.Controls.ToolTip.IsOpenProperty.Changed.AddClassHandler<Avalonia.Controls.Control>((owner, change) =>
+            {
+                Shown.Remove(owner);
+                if (change.NewValue is true) Shown.Add(owner);
+            });
+            Avalonia.Controls.Control.LoadedEvent.AddClassHandler<Avalonia.Controls.Window>((window, _) => { window.Closing -= Closing; window.Closing += Closing; });
+        }
+        private static void Closing(object? window, WindowClosingEventArgs e) => CloseOn((TopLevel)window!);
+        internal static void CloseOn(TopLevel window)
+        {
+            foreach (var owner in Shown.ToArray())
+                if (KillerFamily.Compat.ContextMenu.RootOf(owner) == window) Avalonia.Controls.ToolTip.SetIsOpen(owner, false);
+        }
+    }
+}
 namespace Killendar.Features
 {
     /// <summary>How long nothing was typed or clicked in Killendar. Linux has no one way to ask about the other windows.</summary>
