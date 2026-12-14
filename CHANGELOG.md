@@ -16,6 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - With two monitors at different scales, Killendar stays sharp on both instead of blurring on one.
 - A locked Killendar brought back from the tray asks for its password again, instead of staying blank after an earlier Cancel.
 - Address suggestions appear in every interface language. Before, they only worked in English, German and French.
+- The address suggestions list uses the theme's colors and font instead of black text on a dark list, and long addresses wrap.
 - Import, export and reminder messages read correctly when the count is one, in all 18 languages that got it wrong.
 - Escape closes Categories, Manage Killendars, the password prompt and the reminders window, like every other dialog.
 
