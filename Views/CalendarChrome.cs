@@ -359,7 +359,7 @@ namespace Killendar.Views
             {
                 // A popup lives outside its owner's visual tree. Removing a locked calendar's
                 // chip must dismiss the copied appointment details as well as the chip itself.
-                if (element.ContextMenu is ContextMenu card && !ReferenceEquals(card, _placeholder))
+                if (element.ContextMenu is { } card && !ReferenceEquals(card, _placeholder))
                     card.IsOpen = false;
             };
         }
@@ -430,7 +430,7 @@ namespace Killendar.Views
             var tb = new Glyph
             {
                 Text = char.ConvertFromUtf32(codepoint),
-                FontFamily = new FontFamily("Segoe MDL2 Assets"),
+                FontFamily = new System.Windows.Media.FontFamily("Segoe MDL2 Assets"),
                 FontSize = 12,
                 VerticalAlignment = VerticalAlignment.Center,
             };

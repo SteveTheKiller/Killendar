@@ -26,7 +26,6 @@ namespace Killendar.Shell
             _tray = KillerFamily.Shell.CloseToTray.Attach(this, Services.AppInfo.DisplayName, Loc, () => AboutController.CloseToTrayEnabled,
                 brand: () => KillerFamily.Shell.CloseToTray.Brand(new Controls.AppIcon { Source = WordmarkTitleIcon.Source }, "The ", "Killendar"));
             new KillerFamily.Accessibility.OverlayFocus(this).Track(ShortcutsOverlay, AboutOverlay, WhatsNewOverlay);
-#if NET48
             var titleFrames = System.Windows.Media.Imaging.BitmapDecoder.Create(
                 new System.Uri("pack://application:,,,/Resources/kd-icon.ico"),
                 System.Windows.Media.Imaging.BitmapCreateOptions.None,
@@ -36,9 +35,6 @@ namespace Killendar.Shell
             {
                 icon.Source = titleFrames[0];
             }
-#else
-            InitializeLinux();
-#endif
             InitSidebarResize();
             InitSidebarSide();   // SidebarDock.cs - left or right of the calendar
             InitRailOrder();

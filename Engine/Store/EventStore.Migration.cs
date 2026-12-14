@@ -61,7 +61,7 @@ namespace Killendar.Services
             try
             {
                 old = (JsonSerializer.Deserialize<List<CalendarEvent>>(File.ReadAllText(json),
-                           EngineJson.AnyCase)
+                           new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
                        ?? []).Where(ev => ev != null).ToList();
             }
             catch (Exception ex)

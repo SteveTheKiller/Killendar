@@ -2,11 +2,8 @@
 using System;
 using System.Diagnostics;
 using System.Windows;
-using System.Windows.Automation.Provider;
-using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Media;
 
 namespace KillerFamily.Controls
 {
@@ -42,8 +39,8 @@ namespace KillerFamily.Controls
 
         /// <summary>The resource a pressed link takes its color from, and the color when no theme has it.</summary>
         public const string PressedBrushKey = "DangerRed";
-        private static readonly Brush PressedFallback =
-            (Brush)new SolidColorBrush(Color.FromRgb(0xE0, 0x44, 0x44)).GetAsFrozen();
+        private static readonly System.Windows.Media.Brush PressedFallback =
+            (System.Windows.Media.Brush)new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xE0, 0x44, 0x44)).GetAsFrozen();
 
         public static readonly DependencyProperty IsLinkProperty = DependencyProperty.RegisterAttached(
             "IsLink", typeof(bool), typeof(FooterLink), new PropertyMetadata(false, OnIsLinkChanged));
@@ -166,8 +163,8 @@ namespace KillerFamily.Controls
             // own value and clears it again.
             bool inherits = ReferenceEquals(text.ReadLocalValue(TextBlock.ForegroundProperty), DependencyProperty.UnsetValue)
                 || (bool)text.GetValue(RedIsLocalProperty);
-            var color = pressed ? el.TryFindResource(PressedBrushKey) as Brush ?? PressedFallback
-                : over ? el.TryFindResource(HoverBrushKey) as Brush
+            var color = pressed ? el.TryFindResource(PressedBrushKey) as System.Windows.Media.Brush ?? PressedFallback
+                : over ? el.TryFindResource(HoverBrushKey) as System.Windows.Media.Brush
                 : null;
             if (color != null && inherits) { text.SetValue(RedIsLocalProperty, true); text.Foreground = color; }
             else if (color != null) text.SetCurrentValue(TextBlock.ForegroundProperty, color);
@@ -197,24 +194,24 @@ namespace KillerFamily.Controls
     /// </summary>
     public class LinkText : TextBlock
     {
-        protected override AutomationPeer OnCreateAutomationPeer() => new LinkTextPeer(this);
+        protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() => new LinkTextPeer(this);
 
-        private sealed class LinkTextPeer : TextBlockAutomationPeer, IInvokeProvider
+        private sealed class LinkTextPeer : System.Windows.Automation.Peers.TextBlockAutomationPeer, System.Windows.Automation.Provider.IInvokeProvider
         {
             public LinkTextPeer(LinkText owner) : base(owner) { }
 
-            protected override AutomationControlType GetAutomationControlTypeCore()
-                => AutomationControlType.Hyperlink;
+            protected override System.Windows.Automation.Peers.AutomationControlType GetAutomationControlTypeCore()
+                => System.Windows.Automation.Peers.AutomationControlType.Hyperlink;
 
             protected override string GetClassNameCore() => nameof(LinkText);
 
             // A link is a control a screen reader stops on, unlike body text.
             protected override bool IsControlElementCore() => true;
 
-            public override object? GetPattern(PatternInterface patternInterface)
-                => patternInterface == PatternInterface.Invoke ? this : base.GetPattern(patternInterface);
+            public override object? GetPattern(System.Windows.Automation.Peers.PatternInterface patternInterface)
+                => patternInterface == System.Windows.Automation.Peers.PatternInterface.Invoke ? this : base.GetPattern(patternInterface);
 
-            void IInvokeProvider.Invoke()
+            void System.Windows.Automation.Provider.IInvokeProvider.Invoke()
             {
                 if (!IsEnabled()) throw new System.Windows.Automation.ElementNotEnabledException();
                 FooterLink.Click((UIElement)Owner);

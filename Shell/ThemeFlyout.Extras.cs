@@ -22,7 +22,7 @@ namespace Killendar.Shell
             _themePicker.ThemeChangeTransition = apply => apply();
             _themePicker.AccentChangeTransition = CrossfadeAccent;
             _themePicker.ThemeApplied = () =>
-                DwmChrome.SetRoundedCorners(this, rounded: ThemeManager.Current != Services.Theme.SE98
+                DwmChrome.SetRoundedCorners(this, rounded: ThemeManager.Current != Theme.SE98
                                                            && WindowState == WindowState.Normal);
         }
 
@@ -45,7 +45,7 @@ namespace Killendar.Shell
                     96, 96, PixelFormats.Pbgra32);
                 bitmap.Render(root);
                 bitmap.Freeze();
-                ghost = new Image { Source = (BitmapSource)bitmap, Stretch = Stretch.Fill, IsHitTestVisible = false };
+                ghost = new Image { Source = bitmap, Stretch = Stretch.Fill, IsHitTestVisible = false };
                 Panel.SetZIndex(ghost, 10000);
                 if (root is Grid grid)
                 {

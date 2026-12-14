@@ -24,7 +24,6 @@ namespace KillerFamily.Controls
         /// <summary>Pixels a notch moves for each line of the Windows wheel setting.</summary>
         public const double PerLine = 40;
 
-#if NET48
         private static bool _registered;
 
         private static readonly PropertyInfo? HandlesWheel =
@@ -40,7 +39,6 @@ namespace KillerFamily.Controls
             EventManager.RegisterClassHandler(typeof(ScrollViewer), UIElement.MouseWheelEvent, new MouseWheelEventHandler(OnWheel));
         }
 
-#endif
         /// <summary>Pixels one wheel movement scrolls. <paramref name="wheelLines"/> is
         /// SystemParameters.WheelScrollLines: -1 is one screen at a time and 0 turns the wheel off.</summary>
         public static double Step(int delta, int wheelLines, double viewport)
@@ -50,7 +48,6 @@ namespace KillerFamily.Controls
             return delta / 120.0 * perNotch;
         }
 
-#if NET48
         private static void OnWheel(object sender, MouseWheelEventArgs e)
         {
             if (e.Handled || e.Delta == 0 || sender is not ScrollViewer sv) return;
@@ -77,6 +74,5 @@ namespace KillerFamily.Controls
             DependencyObject owner = ItemsControl.GetItemsOwner(panel) ?? (DependencyObject)panel;
             return VirtualizingPanel.GetScrollUnit(owner) != ScrollUnit.Pixel;
         }
-#endif
     }
 }

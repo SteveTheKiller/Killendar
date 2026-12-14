@@ -153,13 +153,14 @@ namespace Killendar.Controls
                 double y = head(root);
                 if (!double.IsNaN(y) && y > bounds.Top && y < bounds.Bottom)
                 {
-                    bounds = new Rect(bounds.X, y, bounds.Width, bounds.Bottom - y);
+                    bounds.Height = bounds.Bottom - y;
+                    bounds.Y = y;
                 }
             }
             if (_side != SidebarSide.Top && pane.GetValue(VisibleFootProperty) is Func<FrameworkElement, double> foot)
             {
                 double y = foot(root);
-                if (!double.IsNaN(y) && y > bounds.Top && y < bounds.Bottom) bounds = new Rect(bounds.X, bounds.Y, bounds.Width, y - bounds.Top);
+                if (!double.IsNaN(y) && y > bounds.Top && y < bounds.Bottom) bounds.Height = y - bounds.Top;
             }
             return bounds;
         }
@@ -385,7 +386,7 @@ namespace Killendar.Controls
                 Point desired = _pane.PointToScreen(new Point(alignRight ? _pane.ActualWidth - Inset : Inset, Inset));
                 Point origin = element.PointToScreen(new Point());
                 Vector position = desired - origin - faceOffset;
-                if (cardEndsAtPoint) position -= new Vector(faceWidth, 0);
+                if (cardEndsAtPoint) position.X -= faceWidth;
                 return [new CustomPopupPlacement((Point)position, PopupPrimaryAxis.None)];
             };
     }

@@ -1,6 +1,3 @@
-using System.Windows.Controls.Primitives;
-using System.Windows.Media.Media3D;
-using System.Windows.Media;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -132,11 +129,11 @@ namespace Killendar.Controls
 
         internal static bool IsOnRow(DependencyObject? source)
         {
-            for (var node = source; node != null; node = node is Visual
-                     ? VisualTreeHelper.GetParent(node)
+            for (var node = source; node != null; node = node is System.Windows.Media.Visual or System.Windows.Media.Media3D.Visual3D
+                     ? System.Windows.Media.VisualTreeHelper.GetParent(node)
                      : LogicalTreeHelper.GetParent(node))
             {
-                if (node is ScrollBar) return false;
+                if (node is System.Windows.Controls.Primitives.ScrollBar) return false;
                 if (node is ListBoxItem) return true;
             }
             return false;

@@ -48,7 +48,7 @@ namespace Killendar.Shell
             DensityBtn.ContextMenuOpening += (_, e) =>
             {
                 e.Handled = true;
-                var menu = (ContextMenu)DensityBtn.ContextMenu!;
+                var menu = DensityBtn.ContextMenu;
                 BuildPanelDetailMenu(menu);
                 menu.IsOpen = true;
                 Controls.Anim.FadeIn(menu);

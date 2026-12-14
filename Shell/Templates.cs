@@ -117,7 +117,7 @@ namespace Killendar.Shell
             NewEventBtn.ContextMenu = Controls.KillendarCards.Menu();
             NewEventBtn.ContextMenuOpening += (_, e) =>
             {
-                var menu = (ContextMenu)NewEventBtn.ContextMenu!;
+                var menu = NewEventBtn.ContextMenu;
                 Controls.KillendarCards.Prepare(menu);
                 menu.Items.Add(Controls.KillendarCards.Header(menu, Loc("Str_Tpl_NewFrom"), Killendar.Services.DateFormatManager.Format(_calendar.Anchor.Date)));
                 menu.Items.Add(Controls.KillendarCards.Grid(menu, TemplateTiles(_calendar.Anchor.Date)));

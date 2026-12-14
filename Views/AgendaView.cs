@@ -1,5 +1,3 @@
-using System.Windows.Input;
-using System.Windows.Media;
 using System;
 using System.Collections.Generic;
 using System.Windows;
@@ -201,8 +199,8 @@ namespace Killendar.Views
                 {
                     Orientation = Orientation.Horizontal,
                     Margin = new Thickness(0, 14, 0, 4),
-                    Background = Brushes.Transparent,
-                    Cursor = Cursors.Hand
+                    Background = System.Windows.Media.Brushes.Transparent,
+                    Cursor = System.Windows.Input.Cursors.Hand
                 };
                 var headDate = date;
                 head.MouseLeftButtonDown += (_, e) =>

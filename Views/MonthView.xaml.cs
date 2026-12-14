@@ -17,7 +17,7 @@ namespace Killendar.Views
         /// restarting at the hovered cell's corner, which made the texture jump on hover.</summary>
         private Brush? AlignedGrain(FrameworkElement target)
         {
-            if (TryFindResource("GrainTileBrush") is not ImageBrush tile) return null;
+            if (TryFindResource("GrainTileBrush") is not TileBrush tile) return null;
             var origin = target.TranslatePoint(new Point(0, 0), MonthSilhouetteGrain);
             double w = tile.Viewport.Width > 0 ? tile.Viewport.Width : 256, h = tile.Viewport.Height > 0 ? tile.Viewport.Height : 256;
             // Whole device pixels: a fractional shift resamples the tile and softens the grain.
@@ -27,19 +27,14 @@ namespace Killendar.Views
             // distance into the tile, reuses it instead of cloning and freezing a new one.
             var key = (tile, dx, dy);
             if (_grainBrushes.TryGetValue(key, out var cached)) return cached;
-#if NET48
             var aligned = tile.CloneCurrentValue();
             aligned.Transform = new TranslateTransform(-dx, -dy);
-#else
-            var aligned = new ImageBrush(tile.Source) { TileMode = tile.TileMode, Stretch = tile.Stretch, Opacity = tile.Opacity,
-                DestinationRect = new RelativeRect(new Rect(-dx, -dy, w, h), RelativeUnit.Absolute) };
-#endif
             aligned.Freeze();
             _grainBrushes[key] = aligned;
             return aligned;
         }
 
-        private readonly System.Collections.Generic.Dictionary<(ImageBrush Tile, double X, double Y), Brush> _grainBrushes = [];
+        private readonly System.Collections.Generic.Dictionary<(TileBrush Tile, double X, double Y), Brush> _grainBrushes = [];
 
         private EventStore? _store;
         private Dictionary<DateTime, List<CalendarEvent>> _gridDays = [];

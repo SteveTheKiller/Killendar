@@ -80,8 +80,8 @@ namespace Killendar.Controls
             var mask = new LinearGradientBrush
             {
                 MappingMode = BrushMappingMode.Absolute,
-                StartPoint = Killendar.Services.GradientPoint.Px(0, 0),
-                EndPoint = Killendar.Services.GradientPoint.Px(0, height)
+                StartPoint = new Point(0, 0),
+                EndPoint = new Point(0, height)
             };
             mask.GradientStops.Add(new GradientStop(top ? faded : Colors.Black, 0));
             mask.GradientStops.Add(new GradientStop(Colors.Black, edge));

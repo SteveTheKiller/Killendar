@@ -10,7 +10,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Media;
-using System.Windows.Threading;
 
 namespace Killendar.Controls
 {
@@ -96,13 +95,13 @@ namespace Killendar.Controls
                 if (IsDrive && !_iconRequested)
                 {
                     _iconRequested = true;
-                    LoadIcon(Dispatcher.CurrentDispatcher);
+                    LoadIcon(System.Windows.Threading.Dispatcher.CurrentDispatcher);
                 }
                 return _icon ?? Services.ShellIcons.Small(Path, true);
             }
         }
 
-        private async void LoadIcon(Dispatcher dispatcher)
+        private async void LoadIcon(System.Windows.Threading.Dispatcher dispatcher)
         {
             var image = await Task.Run(() => Services.ShellIcons.Place(Path)).ConfigureAwait(false);
             if (dispatcher.HasShutdownStarted || dispatcher.HasShutdownFinished) return;

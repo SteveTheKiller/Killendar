@@ -1,16 +1,10 @@
 using System;
 using System.Collections.Generic;
-#if NET48
 using System.Runtime.InteropServices;
-#endif
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using System.Windows.Input;
-#if NET48
 using System.Windows.Interop;
-#endif
-using System.Windows.Media;
 using KillerFamily.Accessibility;
 
 // ============================================================
@@ -79,7 +73,6 @@ namespace Killendar.Shell
 
         private ContextMenu? _sysMenu;
 
-#if NET48
         /// <summary>
         /// Call from WndProc. Returns true when the message was ours and the native menu should
         /// be suppressed.
@@ -174,7 +167,6 @@ namespace Killendar.Shell
             _sysMenu.IsOpen = true;
             Controls.Anim.FadeIn(_sysMenu);
         }
-#endif
 
         /// <summary>The popup origin that puts the visible card, not its transparent halo, at
         /// <paramref name="cardCorner"/>. Both are in DIPs.</summary>
@@ -270,17 +262,16 @@ namespace Killendar.Shell
             return menu;
         }
 
-        private static IEnumerable<ButtonBase> FindTiles(DependencyObject root)
+        private static IEnumerable<System.Windows.Controls.Primitives.ButtonBase> FindTiles(DependencyObject root)
         {
-            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+            for (int i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(root); i++)
             {
-                var child = VisualTreeHelper.GetChild(root, i);
-                if (child is ButtonBase button) yield return button;
+                var child = System.Windows.Media.VisualTreeHelper.GetChild(root, i);
+                if (child is System.Windows.Controls.Primitives.ButtonBase button) yield return button;
                 foreach (var inner in FindTiles(child)) yield return inner;
             }
         }
 
-#if NET48
         private void SendSysCommand(int cmd)
         {
             var hwnd = new WindowInteropHelper(this).Handle;
@@ -292,6 +283,5 @@ namespace Killendar.Shell
 
         [DllImport("user32.dll")]
         private static extern bool PostMessage(IntPtr hWnd, int Msg, IntPtr wParam, IntPtr lParam);
-#endif
     }
 }

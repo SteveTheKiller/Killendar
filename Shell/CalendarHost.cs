@@ -1,4 +1,3 @@
-using System.Windows.Input;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -241,7 +240,7 @@ namespace Killendar.Shell
                 new KillerFamily.Controls.CardTile("\uE8FD", Loc("Str_MonthMode_Rolling"), rolling ? null : "R",
                     () => _calendar.SetMonthRollingMode(true)) { Checked = rolling },
             }));
-            Controls.KillendarCards.Keys(menu, (Key.R, ModifierKeys.None,
+            Controls.KillendarCards.Keys(menu, (System.Windows.Input.Key.R, System.Windows.Input.ModifierKeys.None,
                 () => _calendar.SetMonthRollingMode(!rolling)));
         }
 

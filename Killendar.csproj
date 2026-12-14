@@ -52,10 +52,9 @@
     <EmbeddedResource Remove="Killendar.Cli\**\*" />
     <None Remove="Killendar.Tests\**\*" />
     <None Remove="Killendar.Cli\**\*" />
-    <Compile Remove="Engine\**;Killendar.Engine.Tests\**;Linux\**" />
-    <EmbeddedResource Remove="Engine\**;Killendar.Engine.Tests\**;Linux\**" />
-    <None Remove="Engine\**;Killendar.Engine.Tests\**;Linux\**" />
-    <Page Remove="Linux\**" />
+    <Compile Remove="Engine\**;Killendar.Engine.Tests\**" />
+    <EmbeddedResource Remove="Engine\**;Killendar.Engine.Tests\**" />
+    <None Remove="Engine\**;Killendar.Engine.Tests\**" />
   </ItemGroup>
 
   <!-- The calendar without its interface: the store, repeats, reminders and the file formats. -->

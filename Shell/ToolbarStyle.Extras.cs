@@ -1,4 +1,3 @@
-using System.Windows;
 using System.Collections.Generic;
 using System.Windows.Controls;
 
@@ -108,17 +107,17 @@ namespace Killendar.Shell
                 // row FitViewTabs widens the tab and evens the name's margins (TitleBarToolbar.cs).
                 var label = new TextBlock
                 {
-                    Margin = new Thickness(ViewTabLabelInset, 0, 0, 0),
-                    VerticalAlignment = VerticalAlignment.Center,
-                    HorizontalAlignment = HorizontalAlignment.Center,
+                    Margin = new System.Windows.Thickness(ViewTabLabelInset, 0, 0, 0),
+                    VerticalAlignment = System.Windows.VerticalAlignment.Center,
+                    HorizontalAlignment = System.Windows.HorizontalAlignment.Center,
                 };
                 label.SetResourceReference(TextBlock.TextProperty, key);
                 var row = new Grid();
                 row.Children.Add(new KillerFamily.Accessibility.Glyph
                 {
                     Text = glyph, FontFamily = MdlFont, FontSize = 14,
-                    VerticalAlignment = VerticalAlignment.Center,
-                    HorizontalAlignment = HorizontalAlignment.Left,
+                    VerticalAlignment = System.Windows.VerticalAlignment.Center,
+                    HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
                 });
                 row.Children.Add(label);
                 // The Month mode arrow rides inside the Month tab at its right end, so the strip starts with

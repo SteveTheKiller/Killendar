@@ -1,5 +1,4 @@
 using System.Windows;
-using System.Windows.Input;
 
 namespace Killendar.Shell
 {
@@ -38,10 +37,10 @@ namespace Killendar.Shell
         /// real key in SystemKey. A text field never claims an Alt chord, so this works while typing.
         /// The F1 table lists it on the Alt+Shift layer (Shell/ShortcutsOverlay.cs, KsLayer.AltShift).
         /// </summary>
-        private bool HandleFilmGrainKey(KeyEventArgs e)
+        private bool HandleFilmGrainKey(System.Windows.Input.KeyEventArgs e)
         {
-            var key = e.Key == Key.System ? e.SystemKey : e.Key;
-            if (key != Key.G ||
+            var key = e.Key == System.Windows.Input.Key.System ? e.SystemKey : e.Key;
+            if (key != System.Windows.Input.Key.G ||
                 System.Windows.Input.Keyboard.Modifiers !=
                 (System.Windows.Input.ModifierKeys.Alt | System.Windows.Input.ModifierKeys.Shift)) return false;
             if (!e.IsRepeat) _themePicker.ToggleFilmGrain();   // Controls/ThemePicker.cs

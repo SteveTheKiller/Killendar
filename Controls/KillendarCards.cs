@@ -1,4 +1,3 @@
-using System.Windows.Media;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -71,7 +70,7 @@ namespace Killendar.Controls
                     Content = "\uE74D", Tag = HeaderDeleteTag, IsEnabled = deleteEnabled,
                     ToolTip = CardBuilder.Tip(deleteName, deleteKeys),
                     VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0),
-                    FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 14,
+                    FontFamily = new System.Windows.Media.FontFamily("Segoe MDL2 Assets"), FontSize = 14,
                 };
                 button.SetResourceReference(FrameworkElement.StyleProperty, "ToolbarButton");
                 AutomationProperties.SetName(button, deleteName);

@@ -142,13 +142,9 @@ namespace Killendar.Views
         /// <summary>The Space the focused control would have had, now that no drag came of it.</summary>
         internal static void PassSpaceOn(UIElement? focused, KeyEventArgs from)
         {
-#if NET48
             if (focused == null || from.InputSource == null) return;
             foreach (var routed in new[] { Keyboard.KeyDownEvent, Keyboard.KeyUpEvent })
                 focused.RaiseEvent(new KeyEventArgs(from.KeyboardDevice, from.InputSource, from.Timestamp, Key.Space) { RoutedEvent = routed });
-#else
-            KillerFamily.Compat.SpaceKey.Press(focused);
-#endif
         }
 
         private void ShowCursor()

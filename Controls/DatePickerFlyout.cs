@@ -257,11 +257,7 @@ namespace Killendar.Controls
             var content = new FrameworkElementFactory(typeof(ContentPresenter));
             content.SetValue(ContentPresenter.ContentProperty, new TemplateBindingExtension(ContentControl.ContentProperty));
             border.AppendChild(content);
-#if NET48
             button.Style = new Style(button.GetType());
-#else
-            button.Style = null;
-#endif
             button.Template = new ControlTemplate(button.GetType()) { VisualTree = border };
             button.Padding = new Thickness(0);
             button.BorderThickness = new Thickness(0);

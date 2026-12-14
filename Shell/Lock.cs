@@ -1,4 +1,3 @@
-using System.Windows.Input;
 using System.Linq;
 using System;
 using System.Collections.Generic;
@@ -162,7 +161,7 @@ namespace Killendar.Shell
                 new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE7EF), Loc("Str_Lock_WithWindows"), null,
                     () => Settings.Set(AutoLock.WindowsSetting, withWindows ? "0" : "1")) { Checked = withWindows, Shown = Loc("Str_Card_ShownWithWindows") },
             ]));
-            Controls.KillendarCards.Keys(menu, (Key.L, ModifierKeys.Control, LockAndAsk));
+            Controls.KillendarCards.Keys(menu, (System.Windows.Input.Key.L, System.Windows.Input.ModifierKeys.Control, LockAndAsk));
             menu.IsOpen = true;
         }
     }

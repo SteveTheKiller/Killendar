@@ -29,22 +29,14 @@ namespace KillerFamily.Layout
             if (d is not TextBlock text) return;
             if (!(bool)e.NewValue)
             {
-#if NET48
                 BindingOperations.ClearBinding(text, FrameworkElement.MarginProperty);
-#else
-                InkWatch.Stop(text);
-#endif
                 return;
             }
-#if NET48
             var binding = new MultiBinding { Converter = InkOffset.Instance };
             foreach (var dp in new[] { TextBlock.TextProperty, TextBlock.FontFamilyProperty, TextBlock.FontSizeProperty,
                                        TextBlock.FontStyleProperty, TextBlock.FontWeightProperty, TextBlock.FontStretchProperty })
                 binding.Bindings.Add(new Binding { Path = new PropertyPath(dp), RelativeSource = RelativeSource.Self });
             BindingOperations.SetBinding(text, FrameworkElement.MarginProperty, binding);
-#else
-            InkWatch.Start(text, Offset);
-#endif
         }
 
         /// <summary>The margin that moves the glyph's ink center onto its box center.</summary>
