@@ -61,6 +61,19 @@ namespace Killendar.Tests
             Assert.False(LocationLookupPolicy.ShouldStart(false, true, true, false, "abc"));
             Assert.False(LocationLookupPolicy.ShouldStart(false, true, true, true, " ab "));
         }
+
+        // The service answers any other language with an error, and "default" with each place's local name.
+        [Theory]
+        [InlineData("en-US", "en")]
+        [InlineData("de-DE", "de")]
+        [InlineData("fr-FR", "fr")]
+        [InlineData("es", "default")]
+        [InlineData("ru-RU", "default")]
+        [InlineData("zh-CN", "default")]
+        [InlineData("", "default")]
+        public void OnlyALanguageTheServiceKnowsIsAskedFor(string culture, string asked) =>
+            Assert.Equal("https://photon.komoot.io/api/?limit=12&lang=" + asked + "&q=Main%20St%20%26%205th",
+                LocationLookupPolicy.Url("Main St & 5th", System.Globalization.CultureInfo.GetCultureInfo(culture)));
     }
 
     /// <summary>The title bars drag only while the button is still down; a touch tap or fast click
