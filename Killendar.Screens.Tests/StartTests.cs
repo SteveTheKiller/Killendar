@@ -169,14 +169,15 @@ namespace Killendar.Screens.Tests
         [Fact]
         public Task AboutHasTheSentenceTheLinksAndTheFactsOfTheApk() => Phone.Run(async phone =>
         {
-            phone.Host.Signed = ("CN=Test", "AABB");
+            string certificate = string.Concat(Enumerable.Repeat("AABBCCDD", 4)), end = string.Concat(Enumerable.Repeat("11223344", 4));
+            phone.Host.Signed = ("CN=Test", certificate + end);
             phone.Host.App = EventStore.ActivePath;
             phone.OpenPanel();
             phone.Tap("About Killendar");
             foreach (string link in new[] { "Killer Tools", "killendar.net", "github.com/SteveTheKiller/Killendar" }) phone.Find(link);
             string sum = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Phone.Bytes()));
-            await phone.Until(() => phone.Shows(sum));
-            foreach (string fact in new[] { "2.0.0", "CN=Test", "AABB", "APK SHA-256" }) Assert.True(phone.Shows(fact), fact);
+            await phone.Until(() => phone.Shows(sum[..32] + "\n" + sum[32..]));   // two lines of the same length
+            foreach (string fact in new[] { "2.0.0", "CN=Test", certificate + "\n" + end, "APK SHA-256" }) Assert.True(phone.Shows(fact), fact);
             phone.Picture("about");
         }, () => Phone.Calendar("Family", null));
     }

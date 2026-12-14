@@ -487,10 +487,13 @@ namespace Killendar.Screens
         // Letters and digits that mean the same in every language, so they always read from left to right.
         private TextBlock Code(string text)
         {
-            var code = K.Text(text, 12.5, "MutedTextBrush");
+            var code = K.Text(Halves(text), 12.5, "MutedTextBrush");
             code.FlowDirection = FlowDirection.LeftToRight;
             return code;
         }
+
+        // A SHA-256 is too long for one line, and two halves are easier to compare than a line and a rest.
+        private static string Halves(string text) => text.Length == 64 ? text[..32] + "\n" + text[32..] : text;
 
         private Tap Link(string address)
         {
@@ -508,7 +511,7 @@ namespace Killendar.Screens
                 into.Text = await Task.Run(() =>
                 {
                     using var bytes = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
-                    return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes));
+                    return Halves(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)));
                 });
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { App.Host.Log(ex); into.Text = ex.Message; }
