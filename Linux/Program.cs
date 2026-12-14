@@ -64,6 +64,8 @@ public partial class App : Application
         if (Args.Contains("--demo")) { IsDemo = true; DemoData.Build(); }
 
         var window = new Shell.MainWindow();
+        if (Args.Contains(KillerFamily.Deployment.StartupRegistration.MinimizedArgument))
+            window.Opened += (_, _) => Avalonia.Threading.Dispatcher.UIThread.Post(() => window.WindowState = WindowState.Minimized);   // Wayland has no window to put away before it is shown
         Instance.Forwarded += path => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
         {
             window.ShowFromTray();

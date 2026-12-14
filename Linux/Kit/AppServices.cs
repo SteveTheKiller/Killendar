@@ -1,5 +1,5 @@
 // What App Settings and the About card ask of the platform. No Linux release exists to update to, no exe here carries a
-// Windows signature, and there is no registry, so those parts answer "nothing" instead of pretending.
+// Windows signature, so those parts answer "nothing" instead of pretending.
 namespace Killendar.Services
 {
     internal sealed class UpdateVerificationException(string message) : Exception(message);
@@ -30,5 +30,30 @@ namespace Killendar.Services
 }
 namespace KillerFamily.Deployment
 {
-    internal static class StartupRegistration { internal static bool IsEnabled(string appName) => false; internal static bool Set(string appName, bool enabled) => false; }
+    /// <summary>Start at login: one entry in the user's autostart folder, which every desktop reads, with the app's own name on it.</summary>
+    internal static class StartupRegistration
+    {
+        internal const string MinimizedArgument = "--minimized";
+        private static string Entry(string appName) => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "autostart", appName.ToLowerInvariant() + ".desktop");
+        /// <summary>False as well when the desktop's own startup settings switched the entry off.</summary>
+        internal static bool IsEnabled(string appName)
+        {
+            try { return !File.ReadLines(Entry(appName)).Any(line => line.Trim() is "Hidden=true" or "X-GNOME-Autostart-enabled=false"); }
+            catch { return false; }
+        }
+        internal static bool Set(string appName, bool enabled)
+        {
+            try
+            {
+                string entry = Entry(appName);
+                if (!enabled) { File.Delete(entry); return true; }
+                // Inside the quotes of an Exec line these four are escaped, and the file format takes each backslash twice; % starts a field.
+                string exe = string.Concat(Environment.ProcessPath!.Select(c => c switch { '\\' => @"\\\\", '"' or '`' or '$' => @"\\" + c, '%' => "%%", _ => c.ToString() }));
+                Directory.CreateDirectory(Path.GetDirectoryName(entry)!);
+                File.WriteAllText(entry, $"[Desktop Entry]\nType=Application\nName={appName}\nExec=\"{exe}\" {MinimizedArgument}\nIcon={appName.ToLowerInvariant()}\nTerminal=false\n");
+                return true;
+            }
+            catch { return false; }
+        }
+    }
 }

@@ -202,8 +202,13 @@ namespace Microsoft.Win32
     public enum SessionSwitchReason { SessionLock, SessionUnlock }
     public sealed class SessionSwitchEventArgs(SessionSwitchReason reason) : EventArgs { public SessionSwitchReason Reason => reason; }
     public delegate void SessionSwitchEventHandler(object sender, SessionSwitchEventArgs e);
-    /// <summary>Nothing listens to the desktop's own screen lock yet, so this never fires.</summary>
-    public static class SystemEvents { public static event SessionSwitchEventHandler? SessionSwitch { add { } remove { } } }
+    /// <summary>Only the lock is told; nothing here asks about the unlock.</summary>
+    public static class SystemEvents
+    {
+        private static SessionSwitchEventHandler? _switch;
+        static SystemEvents() => Killendar.ScreenLock.Locked += () => _switch?.Invoke(typeof(SystemEvents), new(SessionSwitchReason.SessionLock));
+        public static event SessionSwitchEventHandler? SessionSwitch { add { _switch += value; Killendar.ScreenLock.Watch(); } remove => _switch -= value; }
+    }
 }
 namespace KillerFamily.Shell
 {
