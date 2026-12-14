@@ -158,11 +158,33 @@ namespace Killendar.Screens.Tests
         }, Busy);
 
         [Fact]
-        public Task TheCopyrightLineIsAtTheBottom() => Phone.Run(phone =>
+        public Task TheCopyrightLineIsInAboutAndNotUnderTheCalendar() => Phone.Run(phone =>
         {
-            var line = phone.Find("© 2026 Steve the Killer");
-            Assert.True(line.TranslatePoint(new(0, line.Bounds.Height), phone.Window)!.Value.Y >= 719);
+            Assert.False(phone.Shows(Copyright));
+            phone.OpenPanel();
+            phone.Tap("About Killendar");
+            Assert.True(phone.Shows(Copyright));
         }, Busy);
+
+        private const string Copyright = "© 2026 Steve the Killer";
+
+        [Fact]
+        public Task TheCopyrightLineIsAtTheBottomOfTheFirstScreen() => Phone.Run(phone => AtTheBottom(phone));
+
+        [Fact]
+        public Task AndOfTheOneThatAsksForThePassword() => Phone.Run(phone =>
+        {
+            AtTheBottom(phone);
+            phone.App.PlaceKeyboard(true, new(0, 420, 360, 300));
+            phone.Settle();
+            Assert.False(phone.Shows(Copyright));
+        }, () => Phone.Calendar("Family", "secret"));
+
+        private static void AtTheBottom(Phone phone)
+        {
+            var line = phone.Find(Copyright);
+            Assert.True(line.TranslatePoint(new(0, line.Bounds.Height), phone.Window)!.Value.Y >= 719);
+        }
 
         [Fact]
         public Task SettingsHaveTheScreenAndTheLock() => Phone.Run(phone =>

@@ -56,10 +56,10 @@ namespace Killendar.Screens
     /// last one, and one of the views.</summary>
     internal sealed class CalendarPane : DockPanel
     {
-        private const double HeadHeight = 50, FootHeight = 28;
+        private const double HeadHeight = 50;
 
         private readonly Border _body = new();
-        private Border? _head, _foot;
+        private Border? _head;
         private CalendarView? _view;
 
         internal CalendarPane(AppView app)
@@ -88,15 +88,7 @@ namespace Killendar.Screens
             Children.Clear();
             _head = new Border { Height = HeadHeight };
             SetDock(_head, Dock.Top);
-            const string copyright = "© 2026 Steve the Killer";
-            var line = K.Text(copyright, 13, "MutedTextBrush");
-            (line.Opacity, line.FlowDirection) = (0.8, FlowDirection.LeftToRight);
-            var site = K.Button(line, copyright, () => App.Browse("thekiller.net"), 0);
-            (site.Height, site.HorizontalAlignment) = (FootHeight, HorizontalAlignment.Stretch);
-            AutomationProperties.SetControlTypeOverride(site, AutomationControlType.Hyperlink);
-            _foot = new Border { Child = site };
-            SetDock(_foot, Dock.Bottom);
-            Children.AddRange([_head, _foot, _body]);
+            Children.AddRange([_head, _body]);
             MakeView();
             Place();
             Refresh();
@@ -128,10 +120,8 @@ namespace Killendar.Screens
         /// <summary>Keeps clear of what the system draws over, on the sides where nothing else does.</summary>
         internal void Place()
         {
-            if (_foot == null) return;
             var safe = App.Safe;
             Margin = new(App is { IsWide: true, IsPanelOpen: true } ? 0 : safe.Left, safe.Top, safe.Right, safe.Bottom);
-            _foot.IsVisible = !App.IsKeyboardOpen;
         }
 
         internal void GoTo(DateTime day)

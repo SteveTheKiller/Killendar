@@ -204,7 +204,7 @@ namespace Killendar.Screens
             _root.Margin = new(0, 0, 0, _keyboard);
             Calendar.Place();
             Side.Place();
-            foreach (var layer in _layers) if (layer.View is Page page) page.Padding = Safe;
+            foreach (var layer in _layers) if (layer.View is Page page) page.Place();
         }
 
         internal void ApplyFullScreen()
@@ -350,7 +350,7 @@ namespace Killendar.Screens
 
         internal void Show(Control view, Action? closed = null, bool canBack = true)
         {
-            if (view is Page page) page.Padding = Safe;
+            if (view is Page page) page.Place();
             _layers.Add(new(view, closed, canBack));
             _front.Children.Add(view);
         }
@@ -399,7 +399,7 @@ namespace Killendar.Screens
                 BorderThickness = new(1),
                 CornerRadius = new(8),
                 Padding = new(16, 10),
-                Margin = new(24, 0, 24, 46 + Safe.Bottom),
+                Margin = new(24, 0, 24, 24 + Safe.Bottom),
                 MaxWidth = 480,
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Bottom,

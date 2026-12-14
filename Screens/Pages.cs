@@ -22,7 +22,7 @@ namespace Killendar.Screens
             sign.HorizontalAlignment = HorizontalAlignment.Center;
             var all = new StackPanel { Spacing = 18, MaxWidth = 344, Margin = new(28), VerticalAlignment = VerticalAlignment.Center, Children = { Kit.AppIcon(76), sign, new Border { Height = 12 } } };
             FilesPage.AddNew(app, all);
-            Child = new ScrollViewer { Content = all };
+            Child = new DockPanel { Children = { Copyright(), new ScrollViewer { Content = all } } };
         }
     }
 
@@ -68,9 +68,9 @@ namespace Killendar.Screens
                 W["Phone_OtherFile"], () => app.Show(new FilesPage(app)));
             other.Padding = new(14, 0);
             other.HorizontalAlignment = HorizontalAlignment.Center;
-            other.Margin = new(0, 0, 0, 14);
+            other.Margin = new(0, 0, 0, 6);
             DockPanel.SetDock(other, Dock.Bottom);
-            Child = new DockPanel { Children = { other, Dialogs.Scroll(all) } };
+            Child = new DockPanel { Children = { Copyright(), other, Dialogs.Scroll(all) } };
         }
 
         private bool _asking;
@@ -449,7 +449,7 @@ namespace Killendar.Screens
                 StretchDirection = StretchDirection.DownOnly, HorizontalAlignment = HorizontalAlignment.Left,
                 Child = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 15, Children = { Kit.AppIcon(58), K.Wordmark(26) } },
             };
-            Child = Titled(W["TT_About"], new StackPanel
+            var about = Titled(W["TT_About"], new StackPanel
             {
                 Spacing = 14, Margin = new(0, 10, 0, 0),
                 Children =
@@ -464,6 +464,7 @@ namespace Killendar.Screens
                     },
                 },
             });
+            Child = new DockPanel { Children = { Copyright(), about } };
         }
 
         // The sentence of the Windows app, with the same link in it.

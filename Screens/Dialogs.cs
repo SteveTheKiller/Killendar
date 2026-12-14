@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Automation;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Shapes;
@@ -25,6 +26,28 @@ namespace Killendar.Screens
 
         /// <summary>Back was asked for. A page with something to lose asks first.</summary>
         internal virtual void Leave() => App.Close(this);
+
+        private Control? _copyright;
+
+        /// <summary>The line at the bottom of the first screens and of About. Nothing else has room for it.</summary>
+        protected Control Copyright()
+        {
+            const string text = "© 2026 Steve the Killer";
+            var line = K.Text(text, 13, "MutedTextBrush", TextWrapping.NoWrap);
+            (line.Opacity, line.FlowDirection) = (0.8, FlowDirection.LeftToRight);
+            var site = K.Button(line, text, () => App.Browse("thekiller.net"), 0);
+            (site.Height, site.HorizontalAlignment) = (28, HorizontalAlignment.Stretch);
+            AutomationProperties.SetControlTypeOverride(site, AutomationControlType.Hyperlink);
+            DockPanel.SetDock(site, Dock.Bottom);
+            return _copyright = site;
+        }
+
+        /// <summary>Keeps clear of what the system draws over. The keyboard needs the copyright's room.</summary>
+        internal void Place()
+        {
+            Padding = App.Safe;
+            _copyright?.IsVisible = !App.IsKeyboardOpen;
+        }
 
         /// <summary>The title row with what the page is for at its end and, below it, whatever scrolls. What is
         /// under the title stays in sight.</summary>
