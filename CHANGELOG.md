@@ -6,6 +6,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.6.1] - Unreleased
 
+### Fixed
+
+- The file picker's places list fills its pane when the picker opens at a larger size than last time.
+
 ### Changed
 
 - In the Black theme, panes are lighter than the window behind them and menus are lighter than the panes, so each one stands out.

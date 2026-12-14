@@ -304,7 +304,6 @@ namespace Killendar.Controls
         private const string ShowHiddenKey = "FileDlgShowHidden";
         private const string RecentsKey    = "FileDlgRecents";
         private const string PinnedKey     = "FileDlgPinned";
-        private const string PlacesHKey    = "FileDlgPlacesH";
         private const string LastOpenKey   = "FileDlgLastOpenDir";
         private const string LastSaveKey   = "FileDlgLastSaveDir";
         private const string SortKeyKey    = "FileDlgSortKey";
@@ -411,9 +410,6 @@ namespace Killendar.Controls
                         Top  = y;
                     }
                 }
-                if (double.TryParse(Services.ThemeManager.GetSetting(PlacesHKey),
-                        System.Globalization.NumberStyles.Float, ci, out double ph) && ph >= 56)
-                    PlacesRow.Height = new GridLength(Math.Min(ph, 600));
             }
             catch { /* registry unavailable - defaults are fine */ }
 
@@ -435,7 +431,6 @@ namespace Killendar.Controls
                     Services.ThemeManager.SetSetting("FileDlgH", ActualHeight.ToString(ci));
                     Services.ThemeManager.SetSetting("FileDlgX", Left.ToString(ci));
                     Services.ThemeManager.SetSetting("FileDlgY", Top.ToString(ci));
-                    Services.ThemeManager.SetSetting(PlacesHKey, PlacesRow.ActualHeight.ToString(ci));
                 }
                 catch { /* not worth failing the close */ }
             };
