@@ -4,6 +4,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Media.TextFormatting;
 using Avalonia.VisualTree;
 using Killendar.Models;
 using Killendar.Services;
@@ -189,15 +190,7 @@ namespace Killendar.Screens
             double height = DayColumn.HeightOf(placed);
             return Pane.Chip(one, (text, muted) =>
             {
-                if (_isWeek)
-                {
-                    // Whole lines only, and letters instead of dots where even a word is too wide.
-                    const double line = 14;
-                    var title = Pane.Text(Pane.TitleOf(one), 11, text, height < 2 * line + 4 ? TextWrapping.NoWrap : TextWrapping.Wrap);
-                    (title.LineHeight, title.MaxLines, title.TextTrimming) = (line, Math.Max(1, (int)((height - 4) / line)), TextTrimming.None);
-                    (title.Margin, title.VerticalAlignment) = (new(3, 2, 0, 2), VerticalAlignment.Top);
-                    return title;
-                }
+                if (_isWeek) return new NarrowTitle(Pane.Text(Pane.TitleOf(one), 11, text)) { Margin = new(3, 2, 0, 2) };
                 var words = new StackPanel { Margin = new(8, height < 30 ? 0 : 4, 4, 0) };
                 words.Children.Add(Pane.Text(Pane.TitleOf(one), 15, text, TextWrapping.NoWrap));
                 if (height < 44) return words;
@@ -207,6 +200,65 @@ namespace Killendar.Screens
                 if (hasPlace && isTall) words.Children.Add(Pane.Text(one.Location, 13, muted, TextWrapping.NoWrap));
                 return words;
             }, _isWeek ? 2 : 4);
+        }
+    }
+
+    /// <summary>A title in a block that can be narrower than a word. Words are never broken. One that
+    /// nearly fits is made a little smaller. Where a good part of the longest one would be cut off, and
+    /// the block is longer than it is wide, the title runs down along the block instead.</summary>
+    internal sealed class NarrowTitle : Panel
+    {
+        private const double Line = 14, Enough = 0.7, Smallest = 9.5;
+
+        private readonly TextBlock _title;
+        private readonly string _text;
+        private readonly string[] _words;
+        private readonly double _longest, _size;
+        private bool _isSideways;
+
+        internal NarrowTitle(TextBlock title)
+        {
+            (_title, _size) = (title, title.FontSize);
+            (title.LineHeight, title.TextTrimming) = (Line, TextTrimming.None);
+            (title.HorizontalAlignment, title.VerticalAlignment) = (HorizontalAlignment.Stretch, VerticalAlignment.Stretch);
+            // Chinese and Japanese can go on to the next line after any character, so there is nothing to keep together.
+            _text = title.Text ?? "";
+            _words = _text.Any(c => c is >= '⺀' and < '가') ? [] : _text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+            _longest = _words.Select(WidthOf).DefaultIfEmpty(0).Max();
+            Children.Add(title);
+        }
+
+        private double WidthOf(string text) => new TextLayout(text, new Typeface(Kit.Sans), _size, null).Width;
+
+        // The layout breaks a word that is wider than the line, so then the lines are made here.
+        private string Lines(double width)
+        {
+            var lines = new List<string>();
+            foreach (string word in _words)
+                if (lines.Count > 0 && WidthOf(lines[^1] + " " + word) <= width) lines[^1] += " " + word;
+                else lines.Add(word);
+            return string.Join("\n", lines);
+        }
+
+        protected override Size MeasureOverride(Size available)
+        {
+            _isSideways = _longest * Enough > available.Width && Math.Min(_longest, available.Height) > available.Width * 1.5;
+            var room = _isSideways ? new Size(available.Height, available.Width) : available;
+            // A hair less than the room, which the layout rounds.
+            double width = room.Width - 1, size = _longest <= width ? _size : Math.Max(Smallest, _size * width / _longest);
+            bool fits = _longest * size / _size <= width;
+            (_title.FontSize, _title.Text, _title.TextWrapping) = (size, fits ? _text : Lines(width * _size / size), fits ? TextWrapping.Wrap : TextWrapping.NoWrap);
+            _title.MaxLines = Math.Max(1, (int)(room.Height / Line));
+            _title.Measure(room);
+            return default;
+        }
+
+        protected override Size ArrangeOverride(Size size)
+        {
+            _title.RenderTransformOrigin = RelativePoint.TopLeft;
+            _title.RenderTransform = _isSideways ? new MatrixTransform(new Matrix(0, 1, -1, 0, size.Width, 0)) : null;
+            _title.Arrange(_isSideways ? new(0, 0, size.Height, size.Width) : new(size));
+            return size;
         }
     }
 

@@ -54,6 +54,31 @@ namespace Killendar.Screens.Tests
             Assert.True(three.Width > lunch.Width * 2.5 && three.Y < sunday.Y);     // one bar over three days, above the hours
         }, Busy);
 
+        // Beside another one, a block is about as wide as two letters.
+        [Fact]
+        public Task ANarrowTitleIsNeverBrokenInsideAWord() => Phone.Run(phone =>
+        {
+            Go(phone, "Week");
+            var titles = phone.App.GetVisualDescendants().OfType<DayColumn>().SelectMany(c => c.GetVisualDescendants().OfType<TextBlock>()).ToList();
+            Assert.Contains(titles, t => t.Text == "Plumber");
+            foreach (var title in titles)
+                foreach (var line in title.TextLayout.TextLines)
+                {
+                    int end = line.FirstTextSourceIndex + line.Length;
+                    Assert.True(end >= title.Text!.Length || char.IsWhiteSpace(title.Text[end - 1]), title.Text + " is broken at " + end);
+                }
+            // Two hours are long enough to read it along the block.
+            var plumber = titles.Single(t => t.Text == "Plumber");
+            Assert.True(plumber.TextLayout.WidthIncludingTrailingWhitespace <= plumber.Bounds.Width, "Plumber is cut off");
+            Assert.NotNull(plumber.RenderTransform);
+            // Half an hour gives it no more room that way, and a word that nearly fits is made to fit.
+            foreach (string upright in new[] { "Lunch", "Standup", "Breakfast with Dave", "Dentist" }) Assert.Null(titles.Single(t => t.Text!.Replace('\n', ' ') == upright).RenderTransform);
+            var dentist = titles.Single(t => t.Text == "Dentist");
+            Assert.True(dentist.TextLayout.WidthIncludingTrailingWhitespace <= dentist.Bounds.Width, "Dentist is cut off");
+        }, () => Phone.Calendar("Family", null,
+            Phone.At(13, 9, "Breakfast with Dave"), Phone.At(14, 9, "Standup", 30), Phone.At(14, 9, "Plumber", 120), Phone.At(14, 13, "Lunch"),
+            Phone.At(15, 9, "The Orchestra", 120), Phone.At(16, 9, "Orchestra"), Phone.At(17, 14, "Dentist", 30)));
+
         [Fact]
         public Task WeeksGoForwardAndBackAndTodayComesBack() => Phone.Run(phone =>
         {
