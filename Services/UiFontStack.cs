@@ -25,6 +25,17 @@ namespace Killendar.Services
         /// <summary>Lacquer over the interface stack: the heading stack.</summary>
         internal static string Heading(string? cultureName) => "./Fonts/#Lacquer, " + For(cultureName);
 
+        /// <summary>True for Chinese, Japanese and Korean, whose ideographs and Hangul blocks fill the em
+        /// box and read larger than Latin text at the same size.</summary>
+        internal static bool IsCjk(string? cultureName) =>
+            IsLanguage(cultureName ?? "", "zh") || IsLanguage(cultureName ?? "", "ja") || IsLanguage(cultureName ?? "", "ko");
+
+        /// <summary>The space above a toolbar caption under its icon. CJK glyphs start nearly at the top of the
+        /// line while Latin text starts well inside it, so Chinese and Japanese take 3 more to sit as far below
+        /// the icon, and Hangul, which rises higher still, takes 4.</summary>
+        internal static double ToolbarCaptionUnderGap(string? cultureName) =>
+            IsLanguage(cultureName ?? "", "ko") ? 6.0 : IsCjk(cultureName) ? 5.0 : 2.0;
+
         private static string CjkFace(string name)
         {
             if (IsLanguage(name, "ja")) return "Yu Gothic UI, ";

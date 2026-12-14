@@ -58,7 +58,9 @@ namespace Killendar.Services
         /// </summary>
         internal static void SetUiLanguage(string language)
         {
-            bool changed = UiFontStack.For(language) != UiFontStack.For(UiLanguage);
+            // Traditional Chinese shares the Latin stack but not its caption gap.
+            bool changed = UiFontStack.For(language) != UiFontStack.For(UiLanguage) ||
+                           UiFontStack.ToolbarCaptionUnderGap(language) != UiFontStack.ToolbarCaptionUnderGap(UiLanguage);
             UiLanguage = language;
             if (!changed) return;
             KillerSansUiStack = UiStack(language);
@@ -1086,6 +1088,10 @@ namespace Killendar.Services
             SetIfAbsent("SearchSectionFontSize", 18.0);
             SetIfAbsent("SearchSectionFontWeight", FontWeights.Normal);
             SetIfAbsent("ModeButtonFontWeight", FontWeights.SemiBold);
+            // The toolbar captions (Shell/ToolbarStyle.cs) read their sizes and gap from here.
+            SetIfAbsent("ToolbarCaptionFontSize", 16.0);
+            SetIfAbsent("ToolbarCaptionUnderFontSize", 14.0);
+            SetIfAbsent("ToolbarCaptionUnderMargin", new Thickness(0, UiFontStack.ToolbarCaptionUnderGap(UiLanguage), 0, 0));
             // The titlebar text beside the wordmark (the elevated caption) sits on the wordmark
             // baseline in Killer Sans, as KillerPDF's filename and KillerScan's subtitle do. A flat
             // theme keeps its caption font beside its plain title.
