@@ -6597,6 +6597,10 @@ if (I18N["ko"]) Object.assign(I18N["ko"], {"b3d":"테마 14가지, 28개 언어,
 if (I18N["sv"]) Object.assign(I18N["sv"], {"tk_alt_move": "Flytta fönstret", "tk_alt_resize": "Ändra fönstrets storlek från närmaste kant eller hörn"});
 if (I18N["ko"]) Object.assign(I18N["ko"], {"tk_alt_move": "창 이동", "tk_alt_resize": "가장 가까운 가장자리나 모서리에서 창 크기 조정"});
 
+// The keyboard map's first layer button, in every language.
+Object.entries({ ar: "الأساس", bn: "মূল", cs: "ZÁKLAD", de: "BASIS", es: "BASE", fa: "پایه", fr: "BASE", he: "בסיס", hi: "आधार", hu: "ALAP", id: "DASAR", it: "BASE", ja: "基本", kk: "НЕГІЗГІ", ko: "기본", nb: "GRUNNLAG", pl: "PODSTAWOWA", pt: "BASE", ru: "ОСНОВНОЙ", sl: "OSNOVA", sv: "BAS", tr: "TEMEL", uk: "ОСНОВНИЙ", ur: "بنیادی", vi: "CƠ BẢN", "zh-CN": "基本", "zh-TW": "基本" })
+  .forEach(([lang, text]) => { (I18N[lang] || (I18N[lang] = {})).kbm_base = text; });
+
 // Arabic (ar).
 Object.assign(I18N["ar"] || (I18N["ar"] = {}), {
  "package_install_intro": "أو ثبّته من الطرفية:",
