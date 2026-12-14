@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Killendar application manifest (1.6.1). Same declarations as KillerPDF's, the family reference.
+<!-- Killendar application manifest (2.0.0). Same declarations as KillerPDF's, the family reference.
      Per-monitor DPI awareness (V2) lets WPF redraw the window at each monitor's own scale; without it
      Windows stretches a bitmap of the window, so with two monitors at different scales the app was
      blurry on one of them. -->
