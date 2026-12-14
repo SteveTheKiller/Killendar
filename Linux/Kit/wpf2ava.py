@@ -113,6 +113,20 @@ def trigger(t,root,nm):
         groups.setdefault(f'{root}{sel}'+(f' /template/ {nm[tn].replace(":","|")}#{tn}' if tn else ''),[]).append(x)
     auto['triggers']+=1
     return [El('Style',{'Selector':k},v) for k,v in groups.items()]
+def themed_visibility(ch,st):
+    """A part whose visibility one trigger takes from the theme uses c:Wpf.Visibility for its start value and in every
+    other trigger too. With IsVisible in some of them the part would stay as the first trigger left it."""
+    def part(s): return s.a.get('Selector','').rpartition('#')[2]
+    parts={part(s) for s in st for k in s.ch if k.a.get('Property')=='c:Wpf.Visibility'}
+    if not parts: return
+    def turn(v): return {'True':'Visible','False':'Collapsed'}.get(v,v)
+    for s in st:
+        for k in s.ch:
+            if part(s) in parts and k.a.get('Property')=='IsVisible': k.a.update(Property='c:Wpf.Visibility',Value=turn(k.a['Value']))
+    def walk(e):
+        if e.a.get('x:Name') in parts and not e.a.get('IsVisible','').startswith('{') and 'c:Wpf.Visibility' not in e.a: e.a['c:Wpf.Visibility']=turn(e.a.pop('IsVisible','True'))
+        for k in e.ch: walk(k)
+    for e in ch: walk(e)
 def template(e,root='^'):
     """ControlTemplate -> (template, styles made from its triggers)."""
     nm=names(e,{}); st=[]; ch=[]
@@ -120,6 +134,7 @@ def template(e,root='^'):
         if k.tagName=='ControlTemplate.Triggers':
             for t in kids(k): st+=trigger(t,root,nm)
         else: ch.append(conv(k,intemplate=True))
+    themed_visibility(ch,st)
     return El('ControlTemplate',{'TargetType':ttype(e.getAttribute('TargetType'))} if e.hasAttribute('TargetType') else {},ch),st
 def style(e,key=None):
     t=ttype(e.getAttribute('TargetType')); a={}

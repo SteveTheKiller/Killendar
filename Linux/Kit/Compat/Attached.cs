@@ -60,7 +60,11 @@ public sealed class Wpf : AvaloniaObject
             else if (c.NewValue is "Bottom") e.CornerRadius = new(r.TopLeft, r.TopRight, 0, 0);
         });
         OpaqueProperty.Changed.AddClassHandler<Visual>((e, c) => e.IsVisible = c.NewValue is not 0.0);
-        VisibilityProperty.Changed.AddClassHandler<Visual>((e, c) => { if (c.NewValue is Visibility v) e.IsVisible = v == Visibility.Visible; });
+        VisibilityProperty.Changed.AddClassHandler<Visual>((e, c) =>
+        {
+            // The theme gives the value itself, a template its name.
+            if (c.NewValue is Visibility v || c.NewValue is string name && Enum.TryParse(name, out v)) e.IsVisible = v == Visibility.Visible;
+        });
         SwitchProperty.Changed.AddClassHandler<StyledElement>((e, c) =>
         {
             if (Class(c.OldValue) is { } old) e.Classes.Remove(old);

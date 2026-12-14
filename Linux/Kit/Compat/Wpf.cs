@@ -192,7 +192,20 @@ public static class BindingOperations
     public static bool IsDataBound(AvaloniaObject target, AvaloniaProperty property) => Bound.TryGetValue(target, out var bound) && bound == property;
     public static void SetBinding(AvaloniaObject target, AvaloniaProperty property, Binding binding)
     {
-        target.Bind(property, ((AvaloniaObject)binding.Source!).GetObservable(property));
+        var source = (AvaloniaObject)binding.Source!;
+        if (binding.Path is "ActualWidth" or "ActualHeight")   // here a part of Bounds, not a property of its own
+        {
+            bool width = binding.Path == "ActualWidth";
+            target.Bind(property, source.GetObservable(Visual.BoundsProperty, at => (object?)(width ? at.Width : at.Height)));
+        }
+        else
+        {
+            // A path Avalonia has under another name reads the property it is bound to.
+            var from = AvaloniaPropertyRegistry.Instance.FindRegistered(source, binding.Path) ?? property;
+            target.Bind(property, source.GetObservable(from));
+            if (binding.Mode == BindingMode.TwoWay)
+                target.PropertyChanged += (_, e) => { if (e.Property == property) source.SetCurrentValue(from, e.NewValue); };
+        }
         Bound.AddOrUpdate(target, property);
     }
 }
