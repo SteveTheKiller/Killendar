@@ -181,6 +181,18 @@ namespace Killendar.Screens
             _head.Child = row;
         }
 
+        /// <summary>A new appointment at this time or, as in the Windows app, at nine on the chosen day.</summary>
+        internal void New(DateTime? at = null)
+        {
+            if (App.Store.IsOpen) App.Show(new EditorPage(App, Draft.New(App.Store, at ?? Chosen.AddHours(9))));
+        }
+
+        internal void Open(CalendarEvent one)
+        {
+            if (one.SourceCalendar.Length > 0) App.Toast(W.Of("Status_OtherCalendar", one.SourceCalendar));
+            else App.Show(new EditorPage(App, Draft.Of(App.Store, one)));
+        }
+
         // ---- How an appointment looks, the same in every view ----
 
         internal string TitleOf(CalendarEvent one) => string.IsNullOrWhiteSpace(one.Title) ? W["Cal_NoTitle"] : one.Title;
@@ -199,16 +211,20 @@ namespace Killendar.Screens
             string.Join(", ", new[] { TitleOf(one), one.TimeLabel, one.Location, one.SourceCalendar }.Where(t => t.Length > 0));
 
         /// <summary>The card of an appointment. Like in the Windows app it is filled with its category's
-        /// color, or has the theme's own fill and the accent at its edge.</summary>
-        internal Border Chip(CalendarEvent one, Func<IBrush, IBrush, Control> content, double edge = 4)
+        /// color, or has the theme's own fill and the accent at its edge. Tapping it opens it.</summary>
+        internal Tap Chip(CalendarEvent one, Func<IBrush, IBrush, Control> content, double edge = 4)
         {
             var own = Own(one);
             IBrush text = own is { } fill ? new SolidColorBrush(Palette.On(fill)) : K.P.Flat("TextBrush");
-            var chip = new Border
+            var chip = new Tap
             {
-                Child = content(text, own == null ? K.P.Flat("MutedTextBrush") : text), CornerRadius = K.P.Corner(), ClipToBounds = true,
-                Background = own == null ? K.P["ChipBrush"] : ColorOf(one), BorderBrush = ColorOf(one), BorderThickness = new(edge, 0, 0, 0),
+                Content = content(text, own == null ? K.P.Flat("MutedTextBrush") : text), CornerRadius = K.P.Corner(), ClipToBounds = true,
+                BorderBrush = ColorOf(one), BorderThickness = new(edge, 0, 0, 0),
+                HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch,
             };
+            var down = own is { } color ? Palette.Mix(color, Palette.On(color), 0.2) : Palette.Mix(K.P.Color("ChipBrush"), K.P.Color("TextBrush"), 0.2);
+            chip.Colors(own == null ? K.P["ChipBrush"] : ColorOf(one), new SolidColorBrush(down));
+            chip.Click += (_, _) => Open(one);
             AutomationProperties.SetName(chip, Heard(one));
             return chip;
         }
@@ -221,7 +237,7 @@ namespace Killendar.Screens
         }
 
         /// <summary>An appointment as a row of a list: when, what and where.</summary>
-        internal Border Row(CalendarEvent one, DateTime day)
+        internal Tap Row(CalendarEvent one, DateTime day)
         {
             var chip = Chip(one, (text, muted) =>
             {

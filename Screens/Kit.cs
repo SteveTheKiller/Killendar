@@ -147,6 +147,33 @@ namespace Killendar.Screens
             return tap;
         }
 
+        /// <summary>One of several choices that are all in sight. Solid while it is chosen, in a color of its own
+        /// if it has one.</summary>
+        internal ToggleButton Chip(string text, bool isOn, Action action, string? icon = null, string? heard = null, Color? color = null)
+        {
+            IBrush edge = color is { } own ? new ImmutableSolidColorBrush(own) : isOn ? P["SelectionBg"] : P["InputBorderBrush"];
+            var words = Text(text, 15, wrap: TextWrapping.NoWrap);
+            if (isOn) words.Foreground = color is { } fill ? new ImmutableSolidColorBrush(Palette.On(fill)) : P.Flat("SelectionFg");
+            var chip = new ToggleButton
+            {
+                IsChecked = isOn, MinHeight = 42, MinWidth = 42, Padding = new(13, 0), CornerRadius = P.Corner(), BorderThickness = new(1), BorderBrush = edge,
+                Background = !isOn ? Brushes.Transparent : color == null ? P["SelectionBg"] : edge,
+                Content = icon == null ? words : new StackPanel { Orientation = Orientation.Horizontal, Spacing = 7, Children = { Icon(icon, 13), words } },
+                Template = new FuncControlTemplate<ToggleButton>((chip, _) => new Border
+                {
+                    [!Border.BackgroundProperty] = chip[!TemplatedControl.BackgroundProperty],
+                    [!Border.BorderBrushProperty] = chip[!TemplatedControl.BorderBrushProperty],
+                    [!Border.BorderThicknessProperty] = chip[!TemplatedControl.BorderThicknessProperty],
+                    [!Border.CornerRadiusProperty] = chip[!TemplatedControl.CornerRadiusProperty],
+                    [!Border.PaddingProperty] = chip[!TemplatedControl.PaddingProperty],
+                    Child = new ContentPresenter { [!ContentPresenter.ContentProperty] = chip[!ContentControl.ContentProperty], HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
+                }),
+            };
+            chip.Click += (_, _) => action();
+            AutomationProperties.SetName(chip, heard ?? text);
+            return chip;
+        }
+
         private static IBrush Pressed(Color color) => new ImmutableSolidColorBrush(Palette.Luminance(color) > 0.5
             ? new Color(color.A, (byte)(color.R * 0.8), (byte)(color.G * 0.8), (byte)(color.B * 0.8))
             : new Color(color.A, (byte)(color.R + (255 - color.R) / 5), (byte)(color.G + (255 - color.G) / 5), (byte)(color.B + (255 - color.B) / 5)));

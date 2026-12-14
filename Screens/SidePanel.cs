@@ -42,6 +42,13 @@ namespace Killendar.Screens
             var file = K.Text(app.Store.DisplayName, 14, "MutedTextBrush", TextWrapping.NoWrap);
             file.Margin = new(8, 4, 8, 8);
             var list = new StackPanel { Margin = new(12, 0, 4, 0), Spacing = 2, Children = { file } };
+            var add = K.Primary(W["Side_New"], () =>
+            {
+                if (!app.IsWide) app.ClosePanel();
+                app.Calendar.New();
+            });
+            add.Margin = new(0, 0, 0, 10);
+            list.Children.Add(add);
             foreach (var kind in Enum.GetValues<ViewKind>()) list.Children.Add(View(kind));
 
             var rail = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom };

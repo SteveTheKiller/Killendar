@@ -4,6 +4,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.VisualTree;
 using Killendar.Models;
 using Killendar.Services;
 
@@ -98,6 +99,12 @@ namespace Killendar.Screens
             {
                 var day = first.AddDays(i);
                 var column = new DayColumn(K.P, day, Pane.Today);
+                // A free place starts a new appointment there, on the full or the half hour.
+                column.Tapped += (_, e) =>
+                {
+                    if ((e.Source as Visual)?.FindAncestorOfType<Tap>(includeSelf: true) != null) return;
+                    Pane.New(day.AddMinutes(Math.Clamp((int)(e.GetPosition(column).Y / HourHeight * 2), 0, 47) * 30));
+                };
                 // The last day there is has no end to be cut at.
                 if (day < DateTime.MaxValue.Date)
                     foreach (var placed in CalendarLayout.PlaceTimedDay(events, day)) column.Add(placed, Block(placed));
@@ -176,7 +183,7 @@ namespace Killendar.Screens
             return Beside(null, scroll);
         }
 
-        private Border Block(CalendarLayout.TimedPlacement placed)
+        private Tap Block(CalendarLayout.TimedPlacement placed)
         {
             var one = placed.Event;
             double height = DayColumn.HeightOf(placed);
@@ -216,6 +223,7 @@ namespace Killendar.Screens
         internal DayColumn(Palette colors, DateTime day, DateTime today)
         {
             _day = day;
+            Background = Brushes.Transparent;   // all of it takes the finger
             ClipToBounds = true;
             Children.Add(new Lines(colors, day, today));
         }

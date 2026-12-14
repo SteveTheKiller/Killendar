@@ -18,6 +18,13 @@
     <sys:String x:Key="Str_Phone_NoKillendar">That file is not a Killendar</sys:String>
     <sys:String x:Key="Str_Phone_OtherFile">Use another Killendar</sys:String>
 
+    <sys:String x:Key="Str_Phone_AllDay">All day</sys:String>
+    <sys:String x:Key="Str_Phone_NewCategory">New category</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteBefore">One minute earlier</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteLater">One minute later</sys:String>
+    <sys:String x:Key="Str_Phone_PrevYear">Previous year</sys:String>
+    <sys:String x:Key="Str_Phone_NextYear">Next year</sys:String>
+
     <sys:String x:Key="Str_Phone_Password">Password</sys:String>
     <sys:String x:Key="Str_Phone_PasswordOptional">Password (optional)</sys:String>
     <sys:String x:Key="Str_Phone_ConfirmPassword">Confirm password</sys:String>

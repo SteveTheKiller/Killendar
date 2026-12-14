@@ -23,20 +23,27 @@ namespace Killendar.Screens
             Background = app.Kit.Ground("BackgroundBrush");
         }
 
-        /// <summary>The title row and, below it, whatever scrolls.</summary>
-        protected Control Titled(string title, Control content)
+        /// <summary>Back was asked for. A page with something to lose asks first.</summary>
+        internal virtual void Leave() => App.Close(this);
+
+        /// <summary>The title row with what the page is for at its end and, below it, whatever scrolls. What is
+        /// under the title stays in sight.</summary>
+        protected Control Titled(string title, Control content, Control? action = null, Control? under = null)
         {
             var top = new DockPanel { Height = 56, Margin = new(6, 0, 6, 0) };
-            var back = K.IconButton("back", W["Phone_Back"], () => App.Close(this), 18);
+            var back = K.IconButton("back", W["Phone_Back"], Leave, 18);
             DockPanel.SetDock(back, Dock.Left);
             top.Children.Add(back);
+            if (action != null) { DockPanel.SetDock(action, Dock.Right); top.Children.Add(action); }
             var heading = K.Text(title, 20, wrap: TextWrapping.NoWrap);
             heading.Margin = new(6, 0, 0, 0);
             AutomationProperties.SetHeadingLevel(heading, 1);
             top.Children.Add(heading);
             DockPanel.SetDock(top, Dock.Top);
             var scroll = Dialogs.Scroll(new Border { Child = content, MaxWidth = 640, Padding = new(18, 0, 18, 24) });
-            return new DockPanel { Children = { top, scroll } };
+            if (under == null) return new DockPanel { Children = { top, scroll } };
+            DockPanel.SetDock(under, Dock.Top);
+            return new DockPanel { Children = { top, under, scroll } };
         }
 
         protected TextBlock Heading(string text)
@@ -115,11 +122,21 @@ namespace Killendar.Screens
             return head;
         }
 
-        private static StackPanel Answers(params Control[] buttons)
+        // Long answers take more than one line rather than being cut off.
+        internal static WrapPanel Answers(params Control[] buttons)
         {
-            var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Spacing = 4, Margin = new(0, 14, 0, 0) };
+            var row = new WrapPanel { ItemsAlignment = WrapPanelItemsAlignment.End, ItemSpacing = 4, Margin = new(0, 14, 0, 0) };
             row.Children.AddRange(buttons);
             return row;
+        }
+
+        /// <summary>A question with answers of its own. Back means none of them.</summary>
+        internal static void Choose(AppView app, string title, string body, params (string Text, string Color, Action Action)[] answers)
+        {
+            var content = Head(app.Kit, title, body);
+            var dialog = new Dialog(app, content);
+            content.Children.Add(Answers([.. answers.Select(a => app.Kit.TextButton(a.Text, () => { app.Close(dialog); a.Action(); }, a.Color))]));
+            app.Show(dialog);
         }
 
         /// <summary>A yes or no question. The other button and Back both mean no.</summary>
@@ -183,12 +200,19 @@ namespace Killendar.Screens
         }
 
         /// <summary>A card with the caller's own content below its title. What is beside the content stays
-        /// in sight while the content scrolls.</summary>
-        internal static Dialog Custom(AppView app, string title, Control content, string? body = null, Action? closed = null, Control? beside = null)
+        /// in sight while the content scrolls, and so is what is below it.</summary>
+        internal static Dialog Custom(AppView app, string title, Control content, string? body = null, Action? closed = null, Control? beside = null, Control? below = null)
         {
             var head = Head(app.Kit, title, body);
             Panel all = head;
-            if (beside == null) head.Children.Add(content);
+            if (below != null)
+            {
+                DockPanel.SetDock(head, Dock.Top);
+                DockPanel.SetDock(below, Dock.Bottom);
+                head.Margin = new(4, 2, 4, 8);
+                all = new DockPanel { Children = { head, below, Scroll(content) } };
+            }
+            else if (beside == null) head.Children.Add(content);
             else
             {
                 DockPanel.SetDock(head, Dock.Top);
@@ -197,7 +221,7 @@ namespace Killendar.Screens
                 Grid.SetColumn(edge, 1);
                 all = new DockPanel { Children = { head, new Grid { ColumnDefinitions = new("*,Auto"), Children = { Scroll(content), edge } } } };
             }
-            var dialog = new Dialog(app, all, scrolls: beside == null);
+            var dialog = new Dialog(app, all, scrolls: beside == null && below == null);
             app.Show(dialog, closed);
             return dialog;
         }

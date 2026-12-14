@@ -182,10 +182,18 @@ namespace Killendar.Screens
 
         internal bool IsKeyboardOpen => _keyboard > 0;
 
-        private void PlaceKeyboard(bool open, Rect keyboard)
+        internal void PlaceKeyboard(bool open, Rect keyboard)
         {
+            double before = _keyboard;
             _keyboard = open && keyboard.Height > 0 && TopLevel.GetTopLevel(this) is { } top ? Math.Max(0, top.ClientSize.Height - keyboard.Top) : 0;
             PlaceSafely();
+            // The field was in sight when it was tapped, and may be behind the keyboard that came for it.
+            if (_keyboard > before) Dispatcher.UIThread.Post(() =>
+            {
+                if (TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is not TextBox box) return;
+                var field = box.Parent?.Parent as Control ?? box;   // with its frame (Kit.Field)
+                field.BringIntoView(new Rect(field.Bounds.Size).Inflate(10));
+            }, DispatcherPriority.Background);
         }
 
         private void PlaceSafely()
@@ -244,7 +252,17 @@ namespace Killendar.Screens
             Side.Build();
             Calendar.Refresh();
             if (!IsWide) ClosePanel(atOnce: true);
+            if (_unfinished.Remove(EventStore.ActiveFile, out var draft)) Show(new EditorPage(this, draft));
             _ = Backup();
+        }
+
+        // What was being written when its Killendar closed, by file. The lock cannot wait for an answer, so
+        // the question whether to save comes after the password.
+        private readonly Dictionary<string, Draft> _unfinished = [];
+
+        private void KeepUnfinished()
+        {
+            if (Store.IsOpen && _layers.Select(l => l.View).OfType<EditorPage>().FirstOrDefault() is { Draft: { HasChanges: true } draft }) _unfinished[EventStore.ActiveFile] = draft;
         }
 
         private async Task Backup()
@@ -253,9 +271,11 @@ namespace Killendar.Screens
             if (error != null) Toast(Kit.W.Of("Status_BackupFailed", error));
         }
 
-        /// <summary>Closes the Killendar. Nothing of it stays on the screen or in memory.</summary>
+        /// <summary>Closes the Killendar. Nothing of it stays on the screen. In memory there is only an
+        /// appointment that was still being written.</summary>
         internal void PutAway()
         {
+            KeepUnfinished();
             Store.Close();
             Holidays.Close();
             ShownCalendars.CloseAll();
@@ -358,7 +378,7 @@ namespace Killendar.Screens
             if (_layers.Count > 0)
             {
                 if (!_layers[^1].CanBack) return false;
-                Close(_layers[^1].View);
+                if (_layers[^1].View is Page page) page.Leave(); else Close(_layers[^1].View);
                 return true;
             }
             if (!_panelOpen || IsWide) return false;
@@ -548,6 +568,7 @@ namespace Killendar.Screens
             switch (e.Key)
             {
                 case Key.F9: if (_panelOpen) ClosePanel(); else OpenPanel(); break;
+                case Key.N: Calendar.New(); break;
                 case Key.T: Calendar.GoTo(Today); break;
                 case Key.M: Calendar.Show(ViewKind.Month); break;
                 case Key.W: Calendar.Show(ViewKind.Week); break;
