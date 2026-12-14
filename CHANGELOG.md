@@ -10,6 +10,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 - The file picker's places list fills its pane when the picker opens at a larger size than last time.
 - The toolbar's button labels are back to their full size, with a small gap under the icon.
+- Search and Find open time highlight the selected row in the theme's color instead of Windows blue.
 
 ### Changed
 
