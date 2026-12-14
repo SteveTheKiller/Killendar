@@ -69,7 +69,7 @@ namespace Killendar.Tests
             try
             {
                 CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("th-TH");
-                Assert.Equal("killendar-2026-11-03.ics", Killendar.Features.IcsTransfer.SuggestedExportName(new DateTime(2026, 11, 3)));
+                Assert.Equal("killendar-2026-11-03.ics", Killendar.Services.CalendarExport.SuggestedName(new DateTime(2026, 11, 3)));
             }
             finally
             {
