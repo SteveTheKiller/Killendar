@@ -16,6 +16,8 @@ public class ContextMenu : Avalonia.Controls.ContextMenu
         // The menu's place is worked out before its theme applies, so the halo's offset is the property's own default.
         HorizontalOffsetProperty.OverrideDefaultValue<ContextMenu>(-17);
         VerticalOffsetProperty.OverrideDefaultValue<ContextMenu>(-13);
+        // An open menu has the keyboard, whatever is in it, so Escape and the arrows reach it.
+        FocusableProperty.OverrideDefaultValue<ContextMenu>(true);
         Avalonia.Controls.Control.ContextMenuProperty.Changed.AddClassHandler<Avalonia.Controls.Control>((owner, change) =>
     {
         if (change.OldValue is Avalonia.Controls.ContextMenu old) Owners.Remove(old);
@@ -63,6 +65,8 @@ public class ContextMenu : Avalonia.Controls.ContextMenu
     }
     private Rect? Place(Avalonia.Controls.Control c) => Avalonia.VisualExtensions.TransformToVisual(c, this) is { } map ? new Rect(c.Bounds.Size).TransformToAABB(map) : null;
     protected override Type StyleKeyOverride => typeof(ContextMenu);
+    /// <summary>A panel put straight into a menu gets this kit's row, whose theme the app sets, not Avalonia's blue one.</summary>
+    protected override Avalonia.Controls.Control CreateContainerForItemOverride(object? item, int index, object? recycleKey) => new MenuItem();
     public new event RoutedEventHandler? Opened;
     public new event RoutedEventHandler? Closed;
     public bool StaysOpen { get; set { field = value; Held = false; } }
@@ -105,6 +109,7 @@ public class MenuItem : PeeredMenuItem
     protected new virtual System.Windows.Automation.Peers.AutomationPeer? OnCreateAutomationPeer() => null;
     public static readonly StyledProperty<string> InputGestureTextProperty = AvaloniaProperty.Register<MenuItem, string>(nameof(InputGestureText), "");
     protected override Type StyleKeyOverride => typeof(MenuItem);
+    protected override Avalonia.Controls.Control CreateContainerForItemOverride(object? item, int index, object? recycleKey) => new MenuItem();
     public string InputGestureText { get => GetValue(InputGestureTextProperty); set => SetValue(InputGestureTextProperty, value); }
     public static readonly AvaloniaProperty StyleProperty = ThemeProperty;
     protected void SetResourceReference(AvaloniaProperty property, object key) => WpfExtensions.SetResourceReference(this, property, key);
