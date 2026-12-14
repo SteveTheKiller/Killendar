@@ -66,6 +66,20 @@ namespace Killendar.Tests
             Assert.DoesNotContain("killendar agenda", output);
         }
 
+        [Theory]
+        [InlineData("create", "--help", CreateUsage)]
+        [InlineData("create", "-h", CreateUsage)]
+        [InlineData("create", "/?", CreateUsage)]
+        [InlineData("agenda", "--help", AgendaUsage)]
+        public void ACommandFollowedByHelpPrintsItsHelpWithoutTheApp(string command, string help, string usage)
+        {
+            var (code, output, error) = Run(command, help);
+
+            Assert.Equal(0, code);
+            Assert.Equal("", error);
+            Assert.Contains(usage, output);
+        }
+
         [Fact]
         public void HelpAloneStillListsEveryCommand()
         {
