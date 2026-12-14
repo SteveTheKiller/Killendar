@@ -7,6 +7,7 @@ using Avalonia.Controls.Shapes;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.VisualTree;
 using Killendar.Services;
 
 namespace Killendar.Screens
@@ -131,7 +132,7 @@ namespace Killendar.Screens
     /// <summary>A card in the middle of the screen. Touching beside it closes it.</summary>
     internal sealed class Dialog : Panel
     {
-        internal Dialog(AppView app, Control content, bool scrolls = true)
+        internal Dialog(AppView app, Control content, bool scrolls = true, double width = 420)
         {
             var scrim = new Border { Background = new SolidColorBrush(Colors.Black, 0.55) };
             scrim.Tapped += (_, _) => app.Close(this);
@@ -139,6 +140,7 @@ namespace Killendar.Screens
             var card = app.Kit.Card(scrolls ? Dialogs.Scroll(content) : content);
             card.Margin = new(18 + app.Safe.Left, app.Safe.Top + 18, 18 + app.Safe.Right, app.Safe.Bottom + 18);
             card.VerticalAlignment = VerticalAlignment.Center;
+            card.MaxWidth = width;
             Children.Add(card);
             KeyboardNavigation.SetTabNavigation(this, KeyboardNavigationMode.Cycle);
         }
@@ -249,7 +251,7 @@ namespace Killendar.Screens
 
         /// <summary>A card with the caller's own content below its title. What is beside the content stays
         /// in sight while the content scrolls, and so is what is below it.</summary>
-        internal static Dialog Custom(AppView app, string title, Control content, string? body = null, Action? closed = null, Control? beside = null, Control? below = null)
+        internal static Dialog Custom(AppView app, string title, Control content, string? body = null, Action? closed = null, Control? beside = null, Control? below = null, double width = 420)
         {
             var head = Head(app.Kit, title, body);
             Panel all = head;
@@ -269,15 +271,27 @@ namespace Killendar.Screens
                 Grid.SetColumn(edge, 1);
                 all = new DockPanel { Children = { head, new Grid { ColumnDefinitions = new("*,Auto"), Children = { Scroll(content), edge } } } };
             }
-            var dialog = new Dialog(app, all, scrolls: beside == null && below == null);
+            var dialog = new Dialog(app, all, scrolls: beside == null && below == null, width);
             app.Show(dialog, closed);
             return dialog;
         }
 
-        internal static void Language(AppView app) => List(app, app.Kit.W["TT_Language"], Words.Languages.Select(l =>
-            (Words.NameOf(l.File), (string?)null, l.Name == app.Kit.W.Language, (Action)(() => { Settings.Set("Locale", l.Name); app.Restyle(); }))));
+        /// <summary>The languages by the names they call themselves, with the round flags of the Windows app.</summary>
+        internal static void Language(AppView app)
+        {
+            var k = app.Kit;
+            Dialog dialog = null!;
+            var all = new StackPanel();
+            foreach (var (name, file) in Words.Languages)
+            {
+                var row = k.Row(Words.NameOf(file), () => { app.Close(dialog); Settings.Set("Locale", name); app.Restyle(); }, isChosen: name == k.W.Language, before: new Flag(k, name, 28));
+                if (name == k.W.Language) row.Loaded += (_, _) => row.BringIntoView();
+                all.Children.Add(row);
+            }
+            dialog = Custom(app, k.W["TT_Language"], all);
+        }
 
-        /// <summary>The themes by name and, for those that have them, the accents as dots below each other
+        /// <summary>The themes by name and, for those that have them, the accents as pills below each other
         /// at the end, as in the Windows app.</summary>
         internal static void Theme(AppView app)
         {
@@ -291,20 +305,31 @@ namespace Killendar.Screens
                 app.Restyle();
                 if (Palette.HasAccents(theme)) Theme(app);
             }
-            StackPanel? dots = null;
+            UniformGrid? pills = null;
             if (Palette.HasAccents(k.P.Theme))
             {
-                dots = new StackPanel();
+                pills = new UniformGrid { Columns = 1, RowSpacing = 8, Width = 42 };
                 foreach (string accent in Palette.Accents)
                 {
                     bool chosen = accent == k.P.Accent;
-                    var dot = new Border
-                    {
-                        Width = 32, Height = 32, CornerRadius = new(16), BorderThickness = new(chosen ? 2 : 0), BorderBrush = k.P.Flat("TextBrush"),
-                        Child = new Ellipse { Fill = new Palette(k.P.Theme, accent).Flat("PrimaryBrush"), Width = 24, Height = 24 },
-                    };
-                    dots.Children.Add(k.Button(dot, w["Color_" + accent], () => Again(k.P.Theme, accent), 46));
+                    // Each shows its accent the way a selection does.
+                    var face = new Palette(k.P.Theme, accent)["SelectionBg"];
+                    var pill = k.Button(new Control(), w["Color_" + accent], () => Again(k.P.Theme, accent), 42);
+                    (pill.HorizontalAlignment, pill.VerticalAlignment) = (HorizontalAlignment.Stretch, VerticalAlignment.Stretch);
+                    (pill.CornerRadius, pill.BorderThickness) = (new(k.P.Theme == "98SE" ? 0 : 14), new(3));
+                    pill.BorderBrush = chosen ? k.P.Flat("TextBrush") : Brushes.Transparent;
+                    pill.Colors(face, face);
+                    if (chosen) AutomationProperties.SetItemStatus(pill, w["Kc_FlagActive"]);
+                    pills.Children.Add(pill);
                 }
+                // They fill the height of the card, and scroll where that is too low for them.
+                pills.Loaded += (_, _) =>
+                {
+                    if (pills.FindAncestorOfType<ScrollViewer>() is not { } scroll) return;
+                    void Fit() => pills.MinHeight = scroll.Viewport.Height;
+                    scroll.SizeChanged += (_, _) => Fit();
+                    Fit();
+                };
             }
             var all = new StackPanel();
             foreach (string theme in Palette.Themes)
@@ -319,7 +344,7 @@ namespace Killendar.Screens
                 if (theme == k.P.Theme) row.Loaded += (_, _) => row.BringIntoView();
                 all.Children.Add(row);
             }
-            dialog = Custom(app, w["TT_Theme"], all, beside: dots);
+            dialog = Custom(app, w["TT_Theme"], all, beside: pills);
         }
     }
 }

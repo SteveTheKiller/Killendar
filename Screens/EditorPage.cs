@@ -147,49 +147,11 @@ namespace Killendar.Screens
         private void NewCategory()
         {
             FillCategories();
-            var name = K.Box(W["Phone_Name"]);
-            var wrong = Wrong();
-            // The name is written on the label itself, in the color it is going to have.
-            var label = K.Field(name);
-            var colors = new UniformGrid { Columns = 4, ColumnSpacing = 6, RowSpacing = 6 };
-            string picked = Palette.Accents[0];
-            Dialog dialog = null!;
-            static Color Of(string accent) => new Palette("Dark", accent).Color("PrimaryBrush");
-            void Paint()
+            CategoryCard.Show(App, null, made =>
             {
-                var ink = Palette.On(Of(picked));
-                label.Background = label.BorderBrush = new SolidColorBrush(Of(picked));
-                name.Foreground = name.CaretBrush = name.PlaceholderForeground = new SolidColorBrush(ink);
-                colors.Children.Clear();
-                foreach (string accent in Palette.Accents)
-                {
-                    var color = Of(accent);
-                    Control tick = accent == picked ? K.Icon("tick", 22) : new Control();
-                    if (tick is Viewbox { Child: Canvas { Children: [Avalonia.Controls.Shapes.Path line] } }) (line.Stroke, line.StrokeThickness) = (new SolidColorBrush(Palette.On(color)), 2.6);
-                    var tap = K.Button(tick, W["Color_" + accent], () => { picked = accent; Paint(); });
-                    (tap.HorizontalAlignment, tap.MinHeight) = (HorizontalAlignment.Stretch, 52);
-                    tap.Colors(new SolidColorBrush(color), new SolidColorBrush(color, 0.7));
-                    if (accent == picked) AutomationProperties.SetItemStatus(tap, W["Kc_FlagActive"]);
-                    colors.Children.Add(tap);
-                }
-            }
-            void Add()
-            {
-                // A comma separates the names in an appointment, so none can have one.
-                string text = (name.Text ?? "").Replace(",", "", StringComparison.Ordinal).Trim();
-                if (text.Length == 0) { wrong.Say(W["Cat_NeedName"]); return; }
-                if (App.Store.ListCategories().Any(c => string.Equals(c.Name, text, StringComparison.OrdinalIgnoreCase))) { wrong.Say(W["Cat_Exists"]); return; }
-                var color = Of(picked);
-                if (!App.Store.AddCategory(text, $"#{color.R:X2}{color.G:X2}{color.B:X2}")) { wrong.Say(App.Store.LoadError ?? ""); return; }
-                if (!Draft.Has(text)) Draft.Toggle(text);
-                App.Close(dialog);
+                if (!Draft.Has(made)) Draft.Toggle(made);
                 FillCategories();
-            }
-            name.KeyDown += (_, e) => { if (e.Key == Key.Enter) { e.Handled = true; Add(); } };
-            name.TextChanged += (_, _) => wrong.IsVisible = false;
-            Paint();
-            dialog = Dialogs.Custom(App, W["Phone_NewCategory"], new StackPanel { Spacing = 10, Children = { label, colors, wrong, K.Primary("plus", W["Btn_CatAdd"], Add) } });
-            Kit.Focus(name);
+            });
         }
 
         // ---- Repeats ----

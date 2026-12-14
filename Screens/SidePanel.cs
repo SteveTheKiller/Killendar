@@ -61,6 +61,7 @@ namespace Killendar.Screens
                     if (!app.IsWide) app.ClosePanel();
                     app.Show(new ExportPage(app));
                 }),
+                ("label", W["Cat_Title"], () => app.Show(new CategoriesPage(app))),
                 ("language", W["TT_Language"], () => Dialogs.Language(app)),
                 ("theme", W["TT_Theme"], () => Dialogs.Theme(app)),
                 ("settings", W["Settings_Title"], () => app.Show(new SettingsPage(app))),

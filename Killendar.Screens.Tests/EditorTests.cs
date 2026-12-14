@@ -174,7 +174,8 @@ namespace Killendar.Screens.Tests
         [InlineData("98SE", "De", "Blue", "category-98")]
         [InlineData("TrashPolka", "En", "Red", "category-polka")]
         [InlineData("Dark", "Ar", "Green", "category-arabic")]
-        public Task TheNameOfANewCategoryIsWrittenInItsColor(string theme, string language, string color, string picture) => Phone.Run(phone =>
+        [InlineData("Black", "En", "Teal", "category-landscape", 720, 360)]
+        public Task TheNameOfANewCategoryIsWrittenInItsColor(string theme, string language, string color, string picture, double width = 360, double height = 720) => Phone.Run(phone =>
         {
             var w = phone.App.Kit.W;
             phone.App.Calendar.New();
@@ -185,7 +186,7 @@ namespace Killendar.Screens.Tests
             var name = (TextBox)phone.Find(w["Phone_Name"]);
             var label = name.GetVisualAncestors().OfType<Border>().First(b => b.MinHeight == 50);
             Assert.Equal(new Palette("Dark", color).Color("PrimaryBrush"), Assert.IsType<SolidColorBrush>(label.Background).Color);
-        }, () => { Empty(); Settings.Set("Theme", theme); Settings.Set("Locale", language); });
+        }, () => { Empty(); Settings.Set("Theme", theme); Settings.Set("Locale", language); }, width, height);
 
         [Fact]
         public Task ACategoryMadeHereIsChosenAtOnce() => Phone.Run(phone =>

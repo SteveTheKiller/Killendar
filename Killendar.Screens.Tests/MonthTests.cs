@@ -151,7 +151,11 @@ namespace Killendar.Screens.Tests
             phone.Tap("Light");
             Assert.Equal("Light", phone.App.Kit.P.Theme);
             phone.App.Back();
+            phone.Tap("Theme");
+            phone.Picture("themes-light");
+            phone.App.Back();
             phone.Tap("Language");
+            phone.Picture("languages");
             phone.Tap("Deutsch (Deutschland)");
             Assert.True(phone.Shows("Dezember 2026"));
             Assert.Equal("De", Settings.Get("Locale"));
