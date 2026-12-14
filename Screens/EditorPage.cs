@@ -149,21 +149,26 @@ namespace Killendar.Screens
             FillCategories();
             var name = K.Box(W["Phone_Name"]);
             var wrong = Wrong();
-            var colors = new WrapPanel();
+            // The name is written on the label itself, in the color it is going to have.
+            var label = K.Field(name);
+            var colors = new UniformGrid { Columns = 4, ColumnSpacing = 6, RowSpacing = 6 };
             string picked = Palette.Accents[0];
             Dialog dialog = null!;
             static Color Of(string accent) => new Palette("Dark", accent).Color("PrimaryBrush");
             void Paint()
             {
+                var ink = Palette.On(Of(picked));
+                label.Background = label.BorderBrush = new SolidColorBrush(Of(picked));
+                name.Foreground = name.CaretBrush = name.PlaceholderForeground = new SolidColorBrush(ink);
                 colors.Children.Clear();
                 foreach (string accent in Palette.Accents)
                 {
-                    var dot = new Border
-                    {
-                        Width = 34, Height = 34, CornerRadius = new(17), BorderThickness = new(accent == picked ? 2 : 0), BorderBrush = K.P.Flat("TextBrush"),
-                        Child = new Ellipse { Fill = new SolidColorBrush(Of(accent)), Width = 25, Height = 25 },
-                    };
-                    var tap = K.Button(dot, W["Color_" + accent], () => { picked = accent; Paint(); });
+                    var color = Of(accent);
+                    Control tick = accent == picked ? K.Icon("tick", 22) : new Control();
+                    if (tick is Viewbox { Child: Canvas { Children: [Avalonia.Controls.Shapes.Path line] } }) (line.Stroke, line.StrokeThickness) = (new SolidColorBrush(Palette.On(color)), 2.6);
+                    var tap = K.Button(tick, W["Color_" + accent], () => { picked = accent; Paint(); });
+                    (tap.HorizontalAlignment, tap.MinHeight) = (HorizontalAlignment.Stretch, 52);
+                    tap.Colors(new SolidColorBrush(color), new SolidColorBrush(color, 0.7));
                     if (accent == picked) AutomationProperties.SetItemStatus(tap, W["Kc_FlagActive"]);
                     colors.Children.Add(tap);
                 }
@@ -183,7 +188,7 @@ namespace Killendar.Screens
             name.KeyDown += (_, e) => { if (e.Key == Key.Enter) { e.Handled = true; Add(); } };
             name.TextChanged += (_, _) => wrong.IsVisible = false;
             Paint();
-            dialog = Dialogs.Custom(App, W["Phone_NewCategory"], new StackPanel { Spacing = 10, Children = { K.Field(name), colors, wrong, K.Primary("plus", W["Btn_CatAdd"], Add) } });
+            dialog = Dialogs.Custom(App, W["Phone_NewCategory"], new StackPanel { Spacing = 10, Children = { label, colors, wrong, K.Primary("plus", W["Btn_CatAdd"], Add) } });
             Kit.Focus(name);
         }
 

@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Media;
 using Avalonia.VisualTree;
 using Killendar.Models;
 using Killendar.Services;
@@ -167,6 +168,24 @@ namespace Killendar.Screens.Tests
             phone.Tap("Delete");
             Assert.Equal(["12-11 08:00 Pills", "12-12 08:00 Pills", "12-14 08:00 Vitamins", "12-15 08:00 Vitamins"], Saved(phone));
         }, Daily);
+
+        [Theory]
+        [InlineData("Light", "En", "Yellow", "category-light")]
+        [InlineData("98SE", "De", "Blue", "category-98")]
+        [InlineData("TrashPolka", "En", "Red", "category-polka")]
+        [InlineData("Dark", "Ar", "Green", "category-arabic")]
+        public Task TheNameOfANewCategoryIsWrittenInItsColor(string theme, string language, string color, string picture) => Phone.Run(phone =>
+        {
+            var w = phone.App.Kit.W;
+            phone.App.Calendar.New();
+            phone.Settle();
+            phone.Tap(w["Phone_NewCategory"]);
+            phone.Tap(w["Color_" + color]);
+            phone.Picture(picture);
+            var name = (TextBox)phone.Find(w["Phone_Name"]);
+            var label = name.GetVisualAncestors().OfType<Border>().First(b => b.MinHeight == 50);
+            Assert.Equal(new Palette("Dark", color).Color("PrimaryBrush"), Assert.IsType<SolidColorBrush>(label.Background).Color);
+        }, () => { Empty(); Settings.Set("Theme", theme); Settings.Set("Locale", language); });
 
         [Fact]
         public Task ACategoryMadeHereIsChosenAtOnce() => Phone.Run(phone =>
