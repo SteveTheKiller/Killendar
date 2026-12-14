@@ -2,11 +2,13 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Pipes;
+using System.Text;
+#if NET48
 using System.Runtime.InteropServices;
 using System.Security.AccessControl;
 using System.Security.Principal;
-using System.Text;
 using Microsoft.Win32.SafeHandles;
+#endif
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Threading;
@@ -105,6 +107,7 @@ namespace Killendar.Services
 
         private const string InvalidCommand = "{\"error\":\"Invalid calendar command\"}";
 
+#if NET48
         private static string PipeName => "Killendar-" + Process.GetCurrentProcess().SessionId + "-CalendarCommands";
 
         internal static void RequireAvailable(string? pipeName = null)
@@ -117,22 +120,39 @@ namespace Killendar.Services
         [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [return: MarshalAs(UnmanagedType.Bool)]
         private static extern bool WaitNamedPipe(string name, uint timeout);
+#else
+        // One per data folder, beside the socket a second launch hands its file to (Linux/OneInstance.cs).
+        private static string PipeName => App.Instance.PipeName + "-CalendarCommands";
+
+        /// <summary>Nothing to ask ahead of time here: connecting says whether Killendar is open.</summary>
+        internal static void RequireAvailable(string? pipeName = null) { }
+#endif
 
         public static string Send(string request) => Send(request, PipeName, null);
 
         internal static string Send(string request, string pipeName,
+#if NET48
             Func<PipeStream, SecurityIdentifier?>? serverOwner)
+#else
+            object? serverOwner)
+#endif
         {
             try
             {
                 RequireAvailable(pipeName);
+#if NET48
                 using var pipe = new NamedPipeClientStream(".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous);
                 pipe.Connect(2000);
                 PipeGuard.RequireCurrentUserServer(pipe, serverOwner);
+#else
+                // CurrentUserOnly asks the system who is at the other end and refuses another account.
+                using var pipe = new NamedPipeClientStream(".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+                pipe.Connect(2000);
+#endif
                 if (!WriteResponse(pipe, request, ExchangeTimeout)) throw new IOException("Calendar command could not be sent.");
                 return ReadLine(pipe, ExchangeTimeout, MaxResponseBytes) ?? throw new IOException("Killendar did not answer the calendar command.");
             }
-            catch (Exception ex) when (ex is IOException || ex is TimeoutException)
+            catch (Exception ex) when (ex is IOException || ex is TimeoutException || ex is UnauthorizedAccessException)
             {
                 throw new InvalidOperationException("Open and unlock Killendar before using calendar commands through KillerMCP.", ex);
             }
@@ -157,6 +177,7 @@ namespace Killendar.Services
     /// one. Servers restrict access to the current user; clients refuse a server owned by anyone else.</summary>
     internal static class PipeGuard
     {
+#if NET48
         [DllImport("kernel32.dll", SetLastError = true), DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         private static extern bool GetNamedPipeServerProcessId(SafePipeHandle pipe, out uint processId);
 
@@ -209,6 +230,10 @@ namespace Killendar.Services
             return new NamedPipeServerStream(name, direction, 1, PipeTransmissionMode.Byte,
                 PipeOptions.Asynchronous, 0, 0, security);
         }
+#else
+        internal static NamedPipeServerStream CreateServer(string name, PipeDirection direction) =>
+            new(name, direction, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+#endif
 
         /// <summary>Serves one connection at a time until <paramref name="stop"/> or disposal. A failure
         /// to create the pipe (a squatter holds the name, access denied) waits 250 ms, doubling to

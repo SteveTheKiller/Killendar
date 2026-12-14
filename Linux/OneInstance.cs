@@ -13,7 +13,7 @@ internal sealed class OneInstance(string name) : IDisposable
     private volatile bool _disposed;
     private static string Folder => Path.Combine(AppPaths.LocalData, "Killendar");
     // Named after the data folder, so a second profile is a second Killendar.
-    private string PipeName => name + "-" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(Folder)))[..16];
+    internal string PipeName => name + "-" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(Folder)))[..16];
     internal bool HandedOver { get; private set; }
     internal event Action<string>? Forwarded;
 

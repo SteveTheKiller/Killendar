@@ -3,6 +3,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Killendar.Services;
 using Microsoft.Data.Sqlite;
 
@@ -62,7 +63,7 @@ namespace Killendar.Cli
                 if (database == null)
                 {
                     CalendarCommandPipe.RequireAvailable(pipeName);
-                    string request = JsonSerializer.Serialize(new { command = "agenda", date = args[1], days, limit });
+                    string request = new JsonObject { ["command"] = "agenda", ["date"] = args[1], ["days"] = days, ["limit"] = limit }.ToJsonString();
                     string response = pipeName == null ? CalendarCommandPipe.Send(request) : CalendarCommandPipe.Send(request, pipeName, null);
                     using var result = JsonDocument.Parse(response);
                     if (result.RootElement.ValueKind == JsonValueKind.Object && result.RootElement.TryGetProperty("error", out var error))
@@ -72,7 +73,7 @@ namespace Killendar.Cli
                     return 0;
                 }
                 var events = Agenda(database, from, days, limit);
-                Console.WriteLine(JsonSerializer.Serialize(events));
+                Console.WriteLine(JsonSerializer.Serialize(events, EngineJson.Plain));
                 return 0;
             }
             catch (SqliteException ex) when (ex.SqliteErrorCode == 26 || ex.SqliteExtendedErrorCode == 26)

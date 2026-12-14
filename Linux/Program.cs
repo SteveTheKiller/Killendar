@@ -73,6 +73,7 @@ public partial class App : Application
             PendingOpenFile = file;
             window.HandlePendingOpenFile();
         });
+        CalendarCommandPipe.Start(Avalonia.Threading.Dispatcher.UIThread, window.HandleCalendarCommand);
         ((IClassicDesktopStyleApplicationLifetime)ApplicationLifetime!).MainWindow = window;
         base.OnFrameworkInitializationCompleted();
     }
@@ -83,6 +84,7 @@ static class Program
     [STAThread]
     public static int Main(string[] args)
     {
+        if (KillerFamily.CommandLine.CommandLineEntry.GetArguments(args, ["agenda", "create"]) is { } command) return Cli.Program.Main(command);
         App.Args = args;
         App.PendingOpenFile = App.CalendarPathFrom(args);
         // Two programs on one calendar file are two writers, so a second launch hands over and leaves.
