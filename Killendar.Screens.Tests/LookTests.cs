@@ -1,0 +1,103 @@
+using System.Globalization;
+using Avalonia.Media;
+using Xunit;
+
+namespace Killendar.Screens.Tests
+{
+    /// <summary>Themes and texts, as the app reads them.</summary>
+    public sealed class LookTests
+    {
+        // Every brush the screens ask for.
+        private static readonly string[] Needed =
+        [
+            "BackgroundBrush", "PaneBrush", "SurfaceBrush", "InputFieldBrush", "TextBrush", "MutedTextBrush", "DimTextBrush", "PrimaryBrush", "OnPrimaryBrush",
+            "AccentLogo", "RowHoverBrush", "SelectionBg", "SelectionFg", "MenuBackgroundBrush", "MenuBorderBrush", "MenuTextBrush", "CardBorderBrush",
+            "InputBorderBrush", "PaneBorderBrush", "WarnBrush", "ChipBrush", "CalendarWeekendBrush", "CalendarOutsideMonthBrush", "PeriodLabelBrush",
+        ];
+
+        public static TheoryData<string, string> Looks()
+        {
+            var all = new TheoryData<string, string>();
+            foreach (string theme in Palette.Themes)
+                foreach (string accent in Palette.HasAccents(theme) ? Palette.Accents : ["Green"]) all.Add(theme, accent);
+            return all;
+        }
+
+        [Theory]
+        [MemberData(nameof(Looks))]
+        public void EveryThemeHasWhatTheScreensAskForAndCanBeRead(string theme, string accent)
+        {
+            var palette = new Palette(theme, accent);
+            Assert.Equal(theme, palette.Theme);
+            foreach (string name in Needed) Assert.NotNull(palette[name]);
+            Assert.True(Palette.Contrast(palette.Color("TextBrush"), palette.Color("PaneBrush")) >= 4.5, "text on the calendar");
+            Assert.True(Palette.Contrast(palette.Color("TextBrush"), palette.Color("BackgroundBrush")) >= 4.5, "text on the panel");
+            Assert.True(Palette.Contrast(palette.Color("OnPrimaryBrush"), palette.Color("PrimaryBrush")) >= 3, "text on a button");
+        }
+
+        // The colors are the ones in the Windows app's theme files, and for the calendar what Services/AppTheme.cs makes of them.
+        [Theory]
+        [InlineData("Dark", "Red", "PrimaryBrush", "#E25A55")]
+        [InlineData("Dark", "Green", "PrimaryBrush", "#22BB56")]
+        [InlineData("Dark", "Red", "PaneBrush", "#3A3A3A")]
+        [InlineData("Dark", "Red", "InputFieldBrush", "#333333")]
+        [InlineData("Dark", "Red", "ChipBrush", "#4A4A4A")]
+        [InlineData("Dark", "Red", "CalendarOutsideMonthBrush", "#161616")]
+        [InlineData("Dark", "Red", "CalendarWeekendBrush", "#38000000")]
+        [InlineData("Dark", "Red", "PeriodLabelBrush", "#DD504B")]
+        [InlineData("98SE", "Blue", "PaneBrush", "#FFFFFF")]
+        [InlineData("98SE", "Blue", "InputFieldBrush", "#FFFFFF")]
+        [InlineData("98SE", "Blue", "ChipBrush", "#D6D6EA")]
+        [InlineData("98SE", "Blue", "CalendarOutsideMonthBrush", "#7A7A7A")]
+        [InlineData("98SE", "Blue", "CalendarWeekendBrush", "#18000000")]
+        [InlineData("TrashPolka", "Red", "PeriodLabelBrush", "#F2F2F2")]
+        public void ColorsAreTheWindowsAppsOwn(string theme, string accent, string name, string color) =>
+            Assert.Equal(Color.Parse(color), new Palette(theme, accent).Color(name));
+
+        [Fact]
+        public void TheAppStartsInTheWindowsAppsThemeAndAccent()
+        {
+            Assert.Equal("Dark", new Palette("Nonsense", "Red").Theme);
+            Assert.Equal(("Red", "Green", "Red", "Blue"), (Palette.FirstAccent("Dark"), Palette.FirstAccent("Light"), Palette.FirstAccent("Black"), Palette.FirstAccent("98SE")));
+        }
+
+        [Fact]
+        public void EveryLanguageFileIsOfferedAndOnlyThose()
+        {
+            string[] files = [.. typeof(Words).Assembly.GetManifestResourceNames().Where(n => n.StartsWith("Strings/")).Select(n => n[8..^5]).Order()];
+            Assert.Equal(files, Words.Languages.Select(l => l.File).Order());
+            foreach (var (_, file) in Words.Languages) Assert.NotEqual(file, Words.NameOf(file));
+        }
+
+        [Fact]
+        public void TextsComeInTheLanguageWithoutTheDesktopsShortcuts()
+        {
+            var english = new Words("EnUS");
+            Assert.Equal("Duplicate", english.Name("TT_Duplicate"));
+            Assert.Equal("Delete Work.kcal?", english.Of("Kc_DeleteHead", "Work.kcal"));
+            Assert.Equal("Monat", new Words("De")["View_Month"]);
+            Assert.True(new Words("Ar").IsRightToLeft);
+            Assert.False(english.IsRightToLeft);
+        }
+
+        // A key that no file has would show up on the screen as the key itself.
+        [Fact]
+        public void ATextThatIsNowhereIsNoticed()
+        {
+            var words = new Words("De");
+            Assert.Empty(words.Missing);
+            Assert.Equal("NoSuchText", words["NoSuchText"]);
+            Assert.Equal(["NoSuchText"], words.Missing);
+        }
+
+        [Theory]
+        [InlineData("de-AT", "De")]
+        [InlineData("zh-Hant-HK", "ZhTW")]
+        [InlineData("zh-Hans-CN", "ZhCN")]
+        [InlineData("pt-PT", "PtBR")]
+        [InlineData("nn-NO", "NbNO")]
+        [InlineData("fi-FI", "EnUS")]
+        public void TheAppStartsInThePhonesLanguage(string culture, string language) =>
+            Assert.Equal(language, Words.For(CultureInfo.GetCultureInfo(culture)));
+    }
+}

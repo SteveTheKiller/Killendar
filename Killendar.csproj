@@ -58,6 +58,14 @@
     <Page Remove="Linux\**" />
   </ItemGroup>
 
+  <!-- The phone app and its screens are projects of their own. None of it is in the Windows app. -->
+  <ItemGroup>
+    <Compile Remove="Screens\**;Killendar.Screens.Tests\**;Android\**" />
+    <EmbeddedResource Remove="Screens\**;Killendar.Screens.Tests\**;Android\**" />
+    <None Remove="Screens\**;Killendar.Screens.Tests\**;Android\**" />
+    <Page Remove="Screens\**;Android\**" />
+  </ItemGroup>
+
   <!-- The calendar without its interface: the store, repeats, reminders and the file formats. -->
   <ItemGroup>
     <ProjectReference Include="Engine\Killendar.Engine.csproj" />
