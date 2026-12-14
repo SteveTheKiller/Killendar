@@ -77,6 +77,7 @@ namespace Killendar.Controls
             var label = new TextBlock
             {
                 Text = name, VerticalAlignment = VerticalAlignment.Center,
+                Background = Brushes.Transparent,   // a click beside the letters counts on Linux too
                 Cursor = Cursors.IBeam, ToolTip = Loc("Str_TT_CatRename")
             };
             Grid.SetColumn(label, 1);

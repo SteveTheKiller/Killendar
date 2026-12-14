@@ -77,6 +77,22 @@ namespace KillerFamily.Compat
             return all;
         } };
     }
+    /// <summary>The color picker's wide eyedropper button: its face takes the hover fill, its icon keeps the accent.</summary>
+    internal static class EyedropperLook
+    {
+        internal static ControlTemplate Template(IBrush hover) => new(typeof(Button)) { Make = owner =>
+        {
+            var shown = new ContentPresenter { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+            shown.Bind(ContentPresenter.ContentProperty, owner.GetObservable(ContentControl.ContentProperty));
+            var face = new Border { CornerRadius = new(4), Child = shown };
+            face.Bind(Border.BorderBrushProperty, owner.GetObservable(TemplatedControl.BorderBrushProperty));
+            face.Bind(Border.BorderThicknessProperty, owner.GetObservable(TemplatedControl.BorderThicknessProperty));
+            void Paint() => face.Background = owner.IsPointerOver ? hover : owner.Background;
+            owner.PointerEntered += (_, _) => Paint(); owner.PointerExited += (_, _) => Paint();
+            Paint();
+            return face;
+        } };
+    }
     /// <summary>Text in a menu row that takes the row's own highlight color.</summary>
     internal static class RowInk
     {
@@ -177,15 +193,6 @@ namespace Killendar.Controls
     {
         internal static bool SetRoundedCorners(Window _, bool rounded) => false;
         internal static void SetThemeBorder(Window _) { }
-    }
-    /// <summary>The picker itself is not part of this port yet: it says so and leaves the color as it was.</summary>
-    internal sealed class ColorPickerDialog(Avalonia.Controls.Window owner, Color color)
-    {
-        public Color SelectedColor => color;
-        public event Action<Color>? ColorChanged { add { } remove { } }
-        public KillerFamily.Compat.Window? Owner { get; set; }
-        public bool? ShowDialog() { ConfirmDialog.ShowNotice("Picking a color is not part of the Linux version yet.", Owner); return false; }
-        internal static bool TryParseHex(string? text, out Color c) { c = Colors.Black; return text != null && Color.TryParse("#" + text.Trim().TrimStart('#'), out c); }
     }
     /// <summary>The palette changes at once; the crossfade is not part of this port yet.</summary>
     internal static class ThemeTransition { internal static void CrossFade(Avalonia.Controls.Control surface, Action applyTheme) => applyTheme(); }

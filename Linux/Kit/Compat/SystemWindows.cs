@@ -228,6 +228,7 @@ namespace System.Windows.Automation
     public static class AutomationProperties
     {
         public static readonly AvaloniaProperty NameProperty = Avalonia.Automation.AutomationProperties.NameProperty;
+        public static void SetAutomationId(StyledElement e, string id) => Avalonia.Automation.AutomationProperties.SetAutomationId(e, id);
         public static void SetHelpText(StyledElement e, string? text) => Avalonia.Automation.AutomationProperties.SetHelpText(e, text);
         public static void SetName(StyledElement e, string? name) => Avalonia.Automation.AutomationProperties.SetName(e, name);
         public static string GetName(StyledElement e) => Avalonia.Automation.AutomationProperties.GetName(e) ?? "";

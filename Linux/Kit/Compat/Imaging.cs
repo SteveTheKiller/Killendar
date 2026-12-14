@@ -12,11 +12,11 @@ namespace System.Windows.Media
 }
 namespace System.Windows.Media.Imaging
 {
-    /// <summary>The app icon draws itself from its own file, so a decoded icon is only a mark that there is one.</summary>
+    /// <summary>An icon draws itself from its file (AppIcon), so a decoded one only says which file that is.</summary>
     public sealed class BitmapDecoder
     {
-        public object[] Frames { get; } = [Killendar.Controls.AppIcon.Main];
-        public static BitmapDecoder Create(Uri _, BitmapCreateOptions create, BitmapCacheOption cache) => new();
+        public object[] Frames { get; private init; } = [];
+        public static BitmapDecoder Create(Uri file, BitmapCreateOptions create, BitmapCacheOption cache) => new() { Frames = [file] };
     }
     public enum PngInterlaceOption { Off }
     public enum BitmapCreateOptions { None, IgnoreImageCache }

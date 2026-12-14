@@ -35,6 +35,7 @@ public static class Cursors
     public static Cursor Wait { get; } = new(StandardCursorType.Wait);
     public static Cursor SizeNESW { get; } = new(StandardCursorType.BottomLeftCorner);
     public static Cursor SizeNWSE { get; } = new(StandardCursorType.BottomRightCorner);
+    public static Cursor Cross { get; } = new(StandardCursorType.Cross);
     public static Cursor SizeNS { get; } = new(StandardCursorType.SizeNorthSouth);
 }
 public static class ShellExtensions
@@ -320,6 +321,8 @@ public class DrawnBorder : PeeredDecorator, Avalonia.Rendering.ICustomHitTest
     }
 }
 
+public enum WindowStyle { SingleBorderWindow, None }
+public enum ResizeMode { CanResize, NoResize }
 /// <summary>The window members the shared files call without a receiver, which extensions cannot supply.</summary>
 public class Window : Avalonia.Controls.Window
 {
@@ -337,6 +340,8 @@ public class Window : Avalonia.Controls.Window
         var frame = new Avalonia.Threading.DispatcherFrame();
         Closed += (_, _) => frame.Continue = false;
         _modal = true;
+        // The button whose click opens this still has the mouse, and would take the first click here too.
+        PointerCapture.Last?.Pointer.Capture(null);
         if (owner != null) _ = ShowDialog(owner); else Show();
         Avalonia.Threading.Dispatcher.UIThread.PushFrame(frame);
         _modal = false;
@@ -347,6 +352,10 @@ public class Window : Avalonia.Controls.Window
     /// <summary>Keys on their way down to the focused control.</summary>
     protected virtual void OnPreviewKeyDown(KeyEventArgs e) { }
     public Window() => AddHandler(KeyDownEvent, (_, e) => { Keyboard.Modifiers = e.KeyModifiers; OnPreviewKeyDown(e); }, RoutingStrategies.Tunnel);
+    // For a window made in code; the translator sets these for one made in XAML.
+    public WindowStyle WindowStyle { get; set { field = value; if (value == WindowStyle.None) WindowDecorations = Avalonia.Controls.WindowDecorations.None; } }
+    public bool AllowsTransparency { get; set { field = value; if (value) TransparencyLevelHint = [WindowTransparencyLevel.Transparent]; } }
+    public ResizeMode ResizeMode { get; set { field = value; CanResize = value != ResizeMode.NoResize; } }
     protected void DragEdge(WindowEdge edge) { if (PointerCapture.Last is PointerPressedEventArgs press) BeginResizeDrag(edge, press); }
     public void DragMove() { if (PointerCapture.Last is PointerPressedEventArgs press) BeginMoveDrag(press); }
     public object FindResource(object key) => TryFindResource(key) ?? throw new KeyNotFoundException(key.ToString());

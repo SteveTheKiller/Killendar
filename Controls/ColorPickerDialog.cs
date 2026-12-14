@@ -9,6 +9,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Effects;
 using System.Windows.Shapes;
 
 namespace Killendar.Controls
@@ -77,7 +78,7 @@ namespace Killendar.Controls
 
         // Brush, not SolidColorBrush: eight themes paint surfaces or panes with gradients, and the
         // old hard cast threw the moment the picker opened under them.
-        private static Brush R(string key) => Application.Current.Resources[key] as Brush ?? Brushes.Transparent;
+        private static Brush R(string key) => Application.Current.TryFindResource(key) as Brush ?? Brushes.Transparent;
         private static string L(string key, string fallback) =>
             Application.Current.TryFindResource(key) as string ?? fallback;
 
@@ -120,7 +121,7 @@ namespace Killendar.Controls
             double shadowOpacity = Application.Current.TryFindResource("FlyoutShadowOpacity") is double opacity ? opacity : 0.55;
             if (shadowOpacity > 0)
             {
-                card.Effect = new System.Windows.Media.Effects.DropShadowEffect
+                card.Effect = new DropShadowEffect
                 { Color = Colors.Black, BlurRadius = 18, ShadowDepth = 3, Direction = 270, Opacity = shadowOpacity };
             }
             // Top 4: the square sits as close under the caption band as KillerPDF's does.
@@ -172,12 +173,12 @@ namespace Killendar.Controls
             var pickRow = new DockPanel { LastChildFill = true };
             _svHue = new Rectangle { Height = SvH };
             var svWhite = new Rectangle { Height = SvH, IsHitTestVisible = false,
-                Fill = new LinearGradientBrush(Color.FromArgb(255, 255, 255, 255), Color.FromArgb(0, 255, 255, 255), 0) };
+                Fill = Ramp(Color.FromArgb(255, 255, 255, 255), Color.FromArgb(0, 255, 255, 255), down: false) };
             var svBlack = new Rectangle { Height = SvH, IsHitTestVisible = false,
-                Fill = new LinearGradientBrush(Color.FromArgb(0, 0, 0, 0), Color.FromArgb(255, 0, 0, 0), 90) };
+                Fill = Ramp(Color.FromArgb(0, 0, 0, 0), Color.FromArgb(255, 0, 0, 0), down: true) };
             _svThumb = new Canvas { Height = SvH, IsHitTestVisible = false };
             var svDot = new Ellipse { Width = 12, Height = 12, Stroke = Brushes.White, StrokeThickness = 2, Fill = Brushes.Transparent,
-                Effect = new System.Windows.Media.Effects.DropShadowEffect { Color = Colors.Black, BlurRadius = 2, ShadowDepth = 0, Opacity = 0.8 } };
+                Effect = new DropShadowEffect { Color = Colors.Black, BlurRadius = 2, ShadowDepth = 0, Opacity = 0.8 } };
             _svThumb.Children.Add(svDot);
             _svGrid = new Grid { Height = SvH };
             var svGrid = _svGrid;
@@ -241,12 +242,19 @@ namespace Killendar.Controls
                 Background = R("BackgroundBrush"), BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1),
                 // No Cursor here: the crosshair belongs to the capture window that opens on click.
                 Content = CrosshairIcon(), ToolTip = L("Str_TT_Eyedropper", "Pick a color from anywhere on screen"),
+#if NET48
                 Template = MakeBtnTemplate()
+#else
+                Template = KillerFamily.Compat.EyedropperLook.Template(R("InputBorderBrush"))
+#endif
             };
             System.Windows.Automation.AutomationProperties.SetName(eyedrop, L("Str_TT_Eyedropper", "Pick a color from anywhere on screen"));
             eyedrop.Click += (_, _) => RunEyedropper();
             Grid.SetColumn(eyedrop, 2);
             topRow.Children.Add(eyedrop);
+#if !NET48
+            OfferEyedropper(eyedrop);
+#endif
             panel.Children.Add(topRow);
 
             var fieldRow = new Grid { Margin = new Thickness(0, 8, 0, 0) };
@@ -344,6 +352,19 @@ namespace Killendar.Controls
 
         // ---- Eyedropper (desktop-wide) ----
 
+#if !NET48
+        /// <summary>The preview has the whole row until the desktop says that it can pick a color.</summary>
+        private async void OfferEyedropper(Button eyedrop)
+        {
+            eyedrop.Visibility = Visibility.Collapsed;
+            Grid.SetColumnSpan(_newSwatch, 3);
+            if (!await ScreenColor.Offered) return;
+            Grid.SetColumnSpan(_newSwatch, 1);
+            eyedrop.Visibility = Visibility.Visible;
+        }
+
+        private async void RunEyedropper() { if (await ScreenColor.Pick() is { } picked) SetFromColor(picked); }
+#else
         private void RunEyedropper()
         {
             var capture = new Window
@@ -371,6 +392,7 @@ namespace Killendar.Controls
             capture.KeyDown += (_, e) => { if (e.Key == Key.Escape) { capture.DialogResult = false; capture.Close(); } };
             capture.ShowDialog();
         }
+#endif
 
         // ---- Saved swatches ----
 
@@ -463,7 +485,10 @@ namespace Killendar.Controls
             Background = R("BackgroundBrush"), Foreground = R("TextBrush"),
             BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1),
             CaretBrush = R("TextBrush"), SelectionBrush = R("PrimaryBrush"),
-            Padding = new Thickness(4, 0, 4, 0), Template = MakeTextBoxTemplate(),
+            Padding = new Thickness(4, 0, 4, 0),
+#if NET48
+            Template = MakeTextBoxTemplate(),
+#endif
             // The framework's stock Cut/Copy/Paste menu ignores app-level styling, so these
             // inputs take the app's themed one like every other text box in the family.
             ContextMenu = Application.Current.TryFindResource("TextInputContextMenu") as ContextMenu
@@ -513,9 +538,13 @@ namespace Killendar.Controls
             var ring = new Ellipse { Width = 15, Height = 15, StrokeThickness = 2,
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
                 Fill = Brushes.Transparent };
-            foreach (var shape in new Shape[] { vertical, horizontal, ring })
+            foreach (var shape in new FrameworkElement[] { vertical, horizontal, ring })
+#if !NET48
+                shape.SetResourceReference(shape is Ellipse ? Shape.StrokeProperty : Shape.FillProperty, "PrimaryBrush");   // the button's resting color
+#else
                 shape.SetBinding(shape is Ellipse ? Shape.StrokeProperty : Shape.FillProperty,
                     new Binding("Foreground") { RelativeSource = new RelativeSource(RelativeSourceMode.FindAncestor, typeof(Button), 1) });
+#endif
             g.Children.Add(vertical);
             g.Children.Add(horizontal);
             g.Children.Add(ring);
@@ -557,6 +586,7 @@ namespace Killendar.Controls
             return b;
         }
 
+#if NET48
         private static ControlTemplate MakeTextBoxTemplate()
         {
             var b = new FrameworkElementFactory(typeof(Border));
@@ -589,11 +619,21 @@ namespace Killendar.Controls
             t.Triggers.Add(hover);
             return t;
         }
+#endif
 
         private static LinearGradientBrush HueStripBrush()
         {
-            var g = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(0, 1) };
+            var g = new LinearGradientBrush { StartPoint = Services.GradientPoint.At(0, 0), EndPoint = Services.GradientPoint.At(0, 1) };
             for (int i = 0; i <= 6; i++) g.GradientStops.Add(new GradientStop(HsvToRgb(i * 60, 1, 1), i / 6.0));
+            return g;
+        }
+
+        /// <summary>One color running into another, to the right or down.</summary>
+        private static LinearGradientBrush Ramp(Color from, Color to, bool down)
+        {
+            var g = new LinearGradientBrush { StartPoint = Services.GradientPoint.At(0, 0), EndPoint = Services.GradientPoint.At(down ? 0 : 1, down ? 1 : 0) };
+            g.GradientStops.Add(new GradientStop(from, 0));
+            g.GradientStops.Add(new GradientStop(to, 1));
             return g;
         }
 
@@ -643,11 +683,13 @@ namespace Killendar.Controls
             return Color.FromRgb((byte)Math.Round((r + m) * 255), (byte)Math.Round((g + m) * 255), (byte)Math.Round((b + m) * 255));
         }
 
+#if NET48
         [StructLayout(LayoutKind.Sequential)] private struct POINT { public int X; public int Y; }
         [DllImport("user32.dll")] private static extern bool GetCursorPos(out POINT p);
         [DllImport("user32.dll")] private static extern IntPtr GetDC(IntPtr hwnd);
         [DllImport("user32.dll")] private static extern int ReleaseDC(IntPtr hwnd, IntPtr hdc);
         [DllImport("gdi32.dll")] private static extern uint GetPixel(IntPtr hdc, int x, int y);
+#endif
     }
 
     /// <summary>The picker's keyboard rules, kept free of the window: Enter or Space invokes a
