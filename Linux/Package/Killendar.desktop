@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Killendar
+GenericName=Calendar
+Comment=A calendar with no account, kept on this computer
+Exec=/opt/Killendar/Killendar %f
+Icon=killendar
+Terminal=false
+Categories=Office;Calendar;
+Keywords=calendar;appointment;agenda;reminder;ics;
+MimeType=application/x-killendar;text/calendar;
+StartupWMClass=Killendar
