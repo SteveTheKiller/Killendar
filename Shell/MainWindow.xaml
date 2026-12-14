@@ -1188,8 +1188,9 @@
         <!-- ================= ABOUT OVERLAY (F12) ================= -->
         <Grid x:Name="AboutOverlay" Grid.RowSpan="3" Panel.ZIndex="9000" Visibility="Collapsed"
               Background="#88000000" MouseLeftButtonDown="AboutOverlay_Click">
-            <!-- No fixed width: the SHA-256 line never wraps, so it sizes the info panel and the
-                 info panel sizes the card. The header pins its width to that panel. -->
+            <!-- No fixed width: the longest line, which is the thumbprint, sizes the info panel and the
+                 info panel sizes the card. An unsigned build has no thumbprint, so the panel has a least
+                 width. The SHA-256 comes in two lines. The header pins its width to that panel. -->
             <Grid VerticalAlignment="Center" HorizontalAlignment="Center" MouseLeftButtonDown="AboutCard_Click">
                 <Border Background="{DynamicResource OverlayWindowBrush}" CornerRadius="{DynamicResource PanelCornerRadius}" IsHitTestVisible="False">
                     <Border.Effect>
@@ -1251,7 +1252,7 @@
                                 </StackPanel>
                             </Grid>
 
-                            <Grid x:Name="AboutInfoGrid">
+                            <Grid x:Name="AboutInfoGrid" MinWidth="280">
                                 <Border Background="{DynamicResource AboutPanelBrush}" CornerRadius="{DynamicResource ControlCornerRadius}" IsHitTestVisible="False">
                                     <Border.Effect>
                                         <DropShadowEffect Color="Black" BlurRadius="14" ShadowDepth="2" Direction="270" Opacity="{DynamicResource FlyoutShadowOpacity}"/>

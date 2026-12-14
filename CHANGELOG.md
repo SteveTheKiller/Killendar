@@ -14,6 +14,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Changed
 
 - In the Black theme, panes are lighter than the window behind them and menus are lighter than the panes, so each one stands out.
+- About shows the SHA-256 in two lines of the same length, which makes the card narrower.
 
 ## [1.6.0] - 2026-12-12
 
