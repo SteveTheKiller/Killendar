@@ -284,7 +284,7 @@ namespace Killendar.Screens
             var all = new StackPanel();
             foreach (var (name, file) in Words.Languages)
             {
-                var row = k.Row(Words.NameOf(file), () => { app.Close(dialog); Settings.Set("Locale", name); app.Restyle(); }, isChosen: name == k.W.Language, before: new Flag(k, name, 28));
+                var row = k.Row(Words.NameOf(file), () => { app.Close(dialog); Settings.Set("Locale", name); app.Restyle(); }, isChosen: name == k.W.Language, after: new Flag(k, name, 28));
                 if (name == k.W.Language) row.Loaded += (_, _) => row.BringIntoView();
                 all.Children.Add(row);
             }
