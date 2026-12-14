@@ -212,11 +212,9 @@ namespace Killendar.Screens
         {
             try
             {
-                string folder = System.IO.Path.Combine(App.Host.CacheFolder, "shared");
-                if (Directory.Exists(folder)) Directory.Delete(folder, true);
-                string copy = System.IO.Path.Combine(Directory.CreateDirectory(folder).FullName, file);
+                string copy = Transfer.ToShare(App, file);
                 File.Copy(Calendars.PathOf(file), copy);
-                share(copy, "application/octet-stream");
+                share(copy, Transfer.TypeOf(copy));
             }
             catch (Exception ex) when (ex is not OutOfMemoryException) { App.Host.Log(ex); App.Toast(W.Of("Kc_CopyFailed", ex.Message)); }
         }

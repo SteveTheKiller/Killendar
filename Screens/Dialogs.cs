@@ -95,6 +95,29 @@ namespace Killendar.Screens
             return new Border { Child = content, MinHeight = 52, Padding = new(0, 3), BorderBrush = K.P.Flat("CardBorderBrush"), BorderThickness = new(0, 0, 0, 1) };
         }
 
+        protected static WrapPanel Chips() => new() { ItemSpacing = 6, LineSpacing = 6 };
+
+        protected TextBlock Label(string key)
+        {
+            var label = K.Text(W[key], 12.5, "MutedTextBrush");
+            label.Margin = new(0, 12, 0, 0);
+            return label;
+        }
+
+        /// <summary>A field that is tapped instead of typed in.</summary>
+        protected Tap Choose(string label, string shown, Action action, string? heard = null)
+        {
+            var row = new DockPanel();
+            var arrow = K.Icon("down", 11, "MutedTextBrush");
+            DockPanel.SetDock(arrow, Dock.Right);
+            row.Children.AddRange([arrow, K.Text(shown, 16, wrap: TextWrapping.NoWrap)]);
+            var tap = K.Button(row, label + ", " + (heard ?? shown), action, 50);
+            (tap.HorizontalAlignment, tap.HorizontalContentAlignment, tap.Padding) = (HorizontalAlignment.Stretch, HorizontalAlignment.Stretch, new(12, 0));
+            (tap.BorderBrush, tap.BorderThickness) = (K.P["InputBorderBrush"], new(1));
+            tap.Colors(K.P["InputFieldBrush"], K.P["RowHoverBrush"]);
+            return tap;
+        }
+
         protected Control Choice(string value) => new StackPanel
         {
             Orientation = Orientation.Horizontal, Spacing = 8,

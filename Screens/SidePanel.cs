@@ -50,6 +50,12 @@ namespace Killendar.Screens
             add.Margin = new(0, 0, 0, 10);
             list.Children.Add(add);
             foreach (var kind in Enum.GetValues<ViewKind>()) list.Children.Add(View(kind));
+            list.Children.Add(new Border { Height = 1, Background = K.P.Flat("CardBorderBrush"), Margin = new(4, 8, 4, 6) });
+            list.Children.Add(Row("import", W["Dlg_ImportTitle"], () => _ = Transfer.Pick(app)));
+            list.Children.Add(Row("out", W["Dlg_ExportTitle"], () =>
+            {
+                if (app.Store.Events.Count == 0) app.Toast(W["Status_NothingToExport"]); else app.Show(new ExportPage(app));
+            }));
 
             var rail = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom };
             foreach (var (icon, name, action) in new (string, string, Action)[]
@@ -74,14 +80,19 @@ namespace Killendar.Screens
         private Tap View(ViewKind kind)
         {
             bool isShown = kind == app.Calendar.Kind;
-            string color = isShown ? "SelectionFg" : "TextBrush", name = W["View_" + kind];
-            var row = K.Button(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, Children = { K.Icon(kind.ToString().ToLowerInvariant(), 20, color), K.Text(name, 16, color) } }, name, () =>
+            var row = Row(kind.ToString().ToLowerInvariant(), W["View_" + kind], () => app.Calendar.Show(kind), isShown ? "SelectionFg" : "TextBrush");
+            if (isShown) { row.Colors(K.P["SelectionBg"], K.P["SelectionBg"]); AutomationProperties.SetItemStatus(row, W["Kc_FlagActive"]); }
+            return row;
+        }
+
+        private Tap Row(string icon, string name, Action action, string color = "TextBrush")
+        {
+            var row = K.Button(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, Children = { K.Icon(icon, 20, color), K.Text(name, 16, color) } }, name, () =>
             {
-                app.Calendar.Show(kind);
                 if (!app.IsWide) app.ClosePanel();
+                action();
             });
             Kit.Stretch(row);
-            if (isShown) { row.Colors(K.P["SelectionBg"], K.P["SelectionBg"]); AutomationProperties.SetItemStatus(row, W["Kc_FlagActive"]); }
             return row;
         }
 

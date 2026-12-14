@@ -96,6 +96,7 @@ namespace Killendar.Screens
             DateFormatManager.SetSetting = Settings.Set;
             DateFormatManager.InterfaceIsRightToLeft = () => Kit.W.IsRightToLeft;
             DateFormatManager.Initialize();
+            HtmlExport.ThemeKey = () => Kit.P.Theme == "98SE" ? "se98" : Kit.P.Theme.ToLowerInvariant();
             WeekStartManager.GetSetting = Settings.Get;
             WeekStartManager.SetSetting = Settings.Set;
             WorkSchedule.Load(Settings.Get(WorkSchedule.DaysSetting), Settings.Get(WorkSchedule.HoursSetting));
@@ -254,6 +255,8 @@ namespace Killendar.Screens
             if (!IsWide) ClosePanel(atOnce: true);
             if (_unfinished.Remove(EventStore.ActiveFile, out var draft)) Show(new EditorPage(this, draft));
             _ = Backup();
+            // After the work that opened it, if there was any, is over.
+            Dispatcher.UIThread.Post(() => _ = Transfer.TakeWaiting(this), DispatcherPriority.Background);
         }
 
         // What was being written when its Killendar closed, by file. The lock cannot wait for an answer, so
@@ -284,6 +287,12 @@ namespace Killendar.Screens
 
         private bool _working, _lockAfterwards;
 
+        internal bool IsWorking => _working;
+
+        /// <summary>Calendar files that have arrived and are not taken in yet (<see cref="Transfer"/>).</summary>
+        internal Queue<(string Path, string Kind)> Waiting { get; } = [];
+        internal bool IsImporting { get; set; }
+
         /// <summary>Does something slow with the file off the screen's own thread. Until it is done,
         /// nothing else can be touched and the app does not lock itself.</summary>
         internal async Task Work(Action work, Action done, Action<Exception> failed)
@@ -301,7 +310,7 @@ namespace Killendar.Screens
             try { if (problem == null) done(); else failed(problem); }
             // Nobody waits for this task, so nobody else would hear of it.
             catch (Exception ex) when (ex is not OutOfMemoryException) { Host.Log(ex); Toast(ex.Message); }
-            if (!_lockAfterwards) return;
+            if (!_lockAfterwards) { Dispatcher.UIThread.Post(() => _ = Transfer.TakeWaiting(this), DispatcherPriority.Background); return; }
             _lockAfterwards = false;
             Lock();
         }

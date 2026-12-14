@@ -48,9 +48,10 @@ namespace Killendar.Screens
             if (draft.Meeting is { } meeting) ShowMeeting(all, meeting);
             if (!draft.IsNew)
             {
-                var delete = K.TextButton(W["Btn_Delete"], () => _ = Delete(), "WarnBrush");
-                (delete.HorizontalAlignment, delete.Margin) = (HorizontalAlignment.Center, new(0, 14, 0, 0));
-                all.Children.Add(delete);
+                var last = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Center, ItemSpacing = 10, Margin = new(0, 14, 0, 0) };
+                if (app.Host.Share != null) last.Children.Add(K.TextButton(W["Phone_Share"], () => _ = Share()));
+                last.Children.Add(K.TextButton(W["Btn_Delete"], () => _ = Delete(), "WarnBrush"));
+                all.Children.Add(last);
             }
             FillWhen();
             FillCategories();
@@ -63,15 +64,6 @@ namespace Killendar.Screens
         internal Draft Draft { get; }
 
         // ---- The parts it is made of ----
-
-        private static WrapPanel Chips() => new() { ItemSpacing = 6, LineSpacing = 6 };
-
-        private TextBlock Label(string key)
-        {
-            var label = K.Text(W[key], 12.5, "MutedTextBrush");
-            label.Margin = new(0, 12, 0, 0);
-            return label;
-        }
 
         private TextBox Entry(string key, string text, Action<string> changed)
         {
@@ -94,20 +86,6 @@ namespace Killendar.Screens
             box.Text = value > 0 ? value.ToString(CultureInfo.CurrentCulture) : "";
             box.TextChanged += (_, _) => changed(int.TryParse(Digits(box.Text), NumberStyles.None, CultureInfo.InvariantCulture, out int number) ? number : 0);
             return K.Field(box);
-        }
-
-        // A field that is tapped instead of typed in.
-        private Tap Choose(string label, string shown, Action action, string? heard = null)
-        {
-            var row = new DockPanel();
-            var arrow = K.Icon("down", 11, "MutedTextBrush");
-            DockPanel.SetDock(arrow, Dock.Right);
-            row.Children.AddRange([arrow, K.Text(shown, 16, wrap: TextWrapping.NoWrap)]);
-            var tap = K.Button(row, label + ", " + (heard ?? shown), action, 50);
-            (tap.HorizontalAlignment, tap.HorizontalContentAlignment, tap.Padding) = (HorizontalAlignment.Stretch, HorizontalAlignment.Stretch, new(12, 0));
-            (tap.BorderBrush, tap.BorderThickness) = (K.P["InputBorderBrush"], new(1));
-            tap.Colors(K.P["InputFieldBrush"], K.P["RowHoverBrush"]);
-            return tap;
         }
 
         // ---- When ----
@@ -356,6 +334,20 @@ namespace Killendar.Screens
             App.Close(this);
             App.Calendar.Show(App.Calendar.Kind, saved.Start.Date);
             App.Toast(said);
+        }
+
+        // What is in the file is what is shared, so changes are saved first.
+        private async Task Share()
+        {
+            var one = Draft.Original!;
+            if (Draft.HasChanges)
+            {
+                if (!await Dialogs.Ask(App, W["Dlg_UnsavedDraftHead"], null, W["Btn_Save"])) return;
+                Save();
+                if (Draft.Saved is not { } saved) return;
+                one = saved;
+            }
+            await Transfer.Share(App, one);
         }
 
         private async Task Delete()
