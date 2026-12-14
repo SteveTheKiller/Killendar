@@ -68,11 +68,14 @@ public partial class MainWindow : Features.About.IAboutDraftGuard
     private void FadeInContent() => RootGrid.Opacity = 1;
     private void ApplyGrainTexture() => GrainTexture.Apply(this, "GrainBrush", "TitleGrainBrush", "ToolbarGrainBrush", "StatusGrainBrush", "FlyoutGrainBrush");
 
+    internal void ExitForGood() => _tray.Exit();
+
     // Closing asks about an open draft, as Chrome.Extras.cs does on Windows.
     internal bool ConfirmDraftBeforeExit() => _security.IsLocked ? ((Features.ISecurityHost)this).ConfirmDiscardDraft() : _appointments.ConfirmReplace();
     bool Features.About.IAboutDraftGuard.ConfirmDraftBeforeExit() => ConfirmDraftBeforeExit();
     protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
     {
+        if (_tray.KeepRunning(e)) return;   // the window only goes away, so an open draft stays open
         if (!ConfirmDraftBeforeExit()) { e.Cancel = true; return; }
         base.OnClosing(e);
     }

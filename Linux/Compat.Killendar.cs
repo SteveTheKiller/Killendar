@@ -210,18 +210,6 @@ namespace Microsoft.Win32
         public static event SessionSwitchEventHandler? SessionSwitch { add { _switch += value; Killendar.ScreenLock.Watch(); } remove => _switch -= value; }
     }
 }
-namespace KillerFamily.Shell
-{
-    internal sealed partial class CloseToTray
-    {
-        private Window _window = null!;
-        /// <summary>There is no tray icon on Linux yet: closing the window ends the app, and nothing is announced outside it.</summary>
-        internal static CloseToTray Attach(Window window, string appName, Func<string, string> loc, Func<bool> isEnabled, Func<Avalonia.Controls.Control>? brand = null) => new() { _window = window };
-        internal static Avalonia.Controls.Control Brand(Avalonia.Controls.Control icon, string lead, string accent) => icon;
-        internal bool Notify(string title, string text) => false;
-        internal void ShowWindow() { if (_window.WindowState == WindowState.Minimized) _window.WindowState = WindowState.Normal; _window.Activate(); }
-    }
-}
 namespace Killendar.Features
 {
     /// <summary>How long nothing was typed or clicked in Killendar. Linux has no one way to ask about the other windows.</summary>

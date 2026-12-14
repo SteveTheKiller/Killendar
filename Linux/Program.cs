@@ -68,6 +68,7 @@ public partial class App : Application
             window.Opened += (_, _) => Avalonia.Threading.Dispatcher.UIThread.Post(() => window.WindowState = WindowState.Minimized);   // Wayland has no window to put away before it is shown
         Instance.Forwarded += path => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
         {
+            if (path == Program.Exit) { window.ExitForGood(); return; }
             window.ShowFromTray();
             if (CalendarPathFrom([path]) is not { } file) return;
             PendingOpenFile = file;
@@ -81,10 +82,18 @@ public partial class App : Application
 
 static class Program
 {
+    /// <summary>What the launcher entry's Exit starts the app with. It ends the one that is running, which a desktop without a tray has no icon for.</summary>
+    internal const string Exit = "--exit";
+
     [STAThread]
     public static int Main(string[] args)
     {
         if (KillerFamily.CommandLine.CommandLineEntry.GetArguments(args, ["agenda", "create"]) is { } command) return Cli.Program.Main(command);
+        if (args is [Exit])
+        {
+            if (App.Instance.Claim(Exit)) { App.Instance.Dispose(); return 0; }   // nothing was running
+            return App.Instance.HandedOver ? 0 : 1;
+        }
         App.Args = args;
         App.PendingOpenFile = App.CalendarPathFrom(args);
         // Two programs on one calendar file are two writers, so a second launch hands over and leaves.
