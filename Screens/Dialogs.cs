@@ -137,7 +137,7 @@ namespace Killendar.Screens
             var scrim = new Border { Background = new SolidColorBrush(Colors.Black, 0.55) };
             scrim.Tapped += (_, _) => app.Close(this);
             Children.Add(scrim);
-            var card = app.Kit.Card(scrolls ? Dialogs.Scroll(content) : content);
+            var card = app.Kit.Card(scrolls ? new Scroller(content, new(Kit.CardPadding), new(app.Kit.CardCorner)) : content);
             card.Margin = new(18 + app.Safe.Left, app.Safe.Top + 18, 18 + app.Safe.Right, app.Safe.Bottom + 18);
             card.VerticalAlignment = VerticalAlignment.Center;
             card.MaxWidth = width;
@@ -148,7 +148,7 @@ namespace Killendar.Screens
 
     internal static class Dialogs
     {
-        internal static ScrollViewer Scroll(Control inside) => new() { Content = inside, VerticalScrollBarVisibility = ScrollBarVisibility.Hidden };
+        internal static ScrollViewer Scroll(Control inside) => new Scroller(inside);
 
         internal static TextBlock Wrong(Kit k)
         {
@@ -255,21 +255,22 @@ namespace Killendar.Screens
         {
             var head = Head(app.Kit, title, body);
             Panel all = head;
+            double room = Kit.CardPadding, corner = app.Kit.CardCorner;
             if (below != null)
             {
                 DockPanel.SetDock(head, Dock.Top);
                 DockPanel.SetDock(below, Dock.Bottom);
                 head.Margin = new(4, 2, 4, 8);
-                all = new DockPanel { Children = { head, below, Scroll(content) } };
+                all = new DockPanel { Children = { head, below, new Scroller(content, new(room, 0)) } };
             }
             else if (beside == null) head.Children.Add(content);
             else
             {
                 DockPanel.SetDock(head, Dock.Top);
                 head.Margin = new(4, 2, 4, 8);
-                var edge = new Border { BorderBrush = app.Kit.P["MenuBorderBrush"], BorderThickness = new(1, 0, 0, 0), Padding = new(6, 0, 0, 0), Margin = new(6, 0, 0, 0), Child = Scroll(beside) };
+                var edge = new Border { BorderBrush = app.Kit.P["MenuBorderBrush"], BorderThickness = new(1, 0, 0, 0), Child = new Scroller(beside, new(6, 0, room, room), new(0, 0, corner, 0)) { Margin = new(0, 0, -room, -room) } };
                 Grid.SetColumn(edge, 1);
-                all = new DockPanel { Children = { head, new Grid { ColumnDefinitions = new("*,Auto"), Children = { Scroll(content), edge } } } };
+                all = new DockPanel { Children = { head, new Grid { ColumnDefinitions = new("*,Auto"), Children = { new Scroller(content, new(room, 0, 6, room), new(0, 0, 0, corner)) { Margin = new(-room, 0, 0, -room) }, edge } } } };
             }
             var dialog = new Dialog(app, all, scrolls: beside == null && below == null, width);
             app.Show(dialog, closed);
@@ -325,8 +326,8 @@ namespace Killendar.Screens
                 // They fill the height of the card, and scroll where that is too low for them.
                 pills.Loaded += (_, _) =>
                 {
-                    if (pills.FindAncestorOfType<ScrollViewer>() is not { } scroll) return;
-                    void Fit() => pills.MinHeight = scroll.Viewport.Height;
+                    if (pills.FindAncestorOfType<Scroller>() is not { } scroll) return;
+                    void Fit() => pills.MinHeight = Math.Max(0, scroll.Viewport.Height - scroll.Room);
                     scroll.SizeChanged += (_, _) => Fit();
                     Fit();
                 };

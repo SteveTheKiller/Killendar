@@ -39,6 +39,20 @@ namespace Killendar.Screens.Tests
             Assert.Equal(Words.Languages.Length, phone.App.Front!.GetVisualDescendants().OfType<Flag>().Count(f => f.HasPicture));
         }, Busy);
 
+        [Theory]
+        [InlineData("Dark", 1)]
+        [InlineData("98SE", 0)]
+        public Task AMenuThatGoesOnHasAShadowWhereItDoes(string theme, double full) => Phone.Run(phone =>
+        {
+            Open(phone, "TT_Language");
+            var scroll = phone.App.Front!.GetVisualDescendants().OfType<Scroller>().First();
+            Assert.Equal((0, full), (scroll.ShadowAbove, scroll.ShadowBelow));
+            scroll.ScrollToEnd();
+            phone.Settle();
+            Assert.Equal((full, 0), (scroll.ShadowAbove, scroll.ShadowBelow));
+            phone.Picture("language-end-" + theme);
+        }, () => { Busy(); Settings.Set("Theme", theme); });
+
         [Fact]
         public Task ACategoryGetsAnyColorByItsNumber() => Phone.Run(phone =>
         {

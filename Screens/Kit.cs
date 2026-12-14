@@ -318,6 +318,11 @@ namespace Killendar.Screens
         }
 
         /// <summary>The card that menus and questions are on.</summary>
+        internal const double CardPadding = 14;
+
+        /// <summary>The corners of what reaches a card's edge, just inside of its line.</summary>
+        internal double CardCorner => Math.Max(0, Math.Min(9, P.Corner("PanelCornerRadius").TopLeft * 1.5) - 1);
+
         internal Border Card(Control content) => new()
         {
             Child = content,
@@ -326,7 +331,7 @@ namespace Killendar.Screens
             BorderThickness = new(1),
             CornerRadius = new(Math.Min(9, P.Corner("PanelCornerRadius").TopLeft * 1.5)),
             BoxShadow = BoxShadows.Parse("0 8 28 0 #B0000000"),
-            Padding = new(14),
+            Padding = new(CardPadding),
             MaxWidth = 420,
         };
 

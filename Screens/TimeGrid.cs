@@ -27,7 +27,8 @@ namespace Killendar.Screens
         internal TimeGrid(CalendarPane pane, bool isWeek) : base(pane)
         {
             _isWeek = isWeek;
-            _scroll = Dialogs.Scroll(_hours);
+            // A day always goes on above and below, so a shadow there would say nothing.
+            _scroll = new ScrollViewer { Content = _hours, VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Hidden };
             DockPanel.SetDock(_head, Dock.Top);
             DockPanel.SetDock(_allDay, Dock.Top);
             Child = new DockPanel { Children = { _head, _allDay, _scroll } };
