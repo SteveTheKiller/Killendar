@@ -63,6 +63,8 @@ namespace Killendar.Shell
                 if (WindowState == WindowState.Minimized) _unlockDeclined = false;
                 AskToUnlockWhenSeen();
             };
+            // Closing to the tray puts it away too, without a state change.
+            IsVisibleChanged += (_, _) => { if (!IsVisible) _unlockDeclined = false; };
         }
 
         private void OnSessionSwitch(object sender, SessionSwitchEventArgs e)
