@@ -244,6 +244,7 @@ namespace Killendar.Screens
             {
                 EventStore.DeleteKillendarAndRetarget(file);
                 App.Host.Fingerprint?.Forget(file);
+                if (active) App.ForgetReminders();   // the next one may be locked and not say anything for a while
                 App.Toast(W.Of("Kc_Deleted", file));
             }
             catch (Exception ex) when (ex is not OutOfMemoryException) { App.Host.Log(ex); App.Toast(W.Of("Kc_DeleteFailed", ex.Message)); }
@@ -455,6 +456,7 @@ namespace Killendar.Screens
             int? reminder = Reminders.ParseDefault(Settings.Get(Reminders.DefaultSetting));
             Pick(all, Name("Lbl_DefaultReminder"), Ahead(reminder), Reminders.Choices.Select(m => (int?)m).Prepend(null).Select(m =>
                 (Ahead(m), m == reminder, (Action)(() => Settings.Set(Reminders.DefaultSetting, m?.ToString(CultureInfo.InvariantCulture) ?? "")))));
+            if (App.Host.MayRemind == false) all.Children.Add(Line(W["Phone_NotifyOff"], W["Phone_NotifyOffHint"], K.Icon("right", 12, "MutedTextBrush"), App.Host.AskToRemind));
         }
 
         private void Pick(StackPanel all, string title, string now, IEnumerable<(string Text, bool IsChosen, Action Action)> choices) =>

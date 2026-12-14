@@ -45,6 +45,12 @@ namespace Killendar.Screens.Tests
         internal bool Hidden { get; private set; }
         internal List<Exception> Problems { get; } = [];
         internal override void HideFromSwitcher(bool hide) => Hidden = hide;
+        internal int Reminded { get; private set; }
+        internal override void Remind() => Reminded++;
+        internal bool? Allowed { get; set; }
+        internal override bool? MayRemind => Allowed;
+        internal int Asked { get; private set; }
+        internal override void AskToRemind() => Asked++;
         internal override void Log(Exception problem) => Problems.Add(problem);
     }
 

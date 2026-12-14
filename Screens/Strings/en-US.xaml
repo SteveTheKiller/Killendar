@@ -26,6 +26,13 @@
     <sys:String x:Key="Str_Phone_PrevYear">Previous year</sys:String>
     <sys:String x:Key="Str_Phone_NextYear">Next year</sys:String>
 
+    <!-- The snooze buttons are side by side on a notification, so they have to be short. -->
+    <sys:String x:Key="Str_Phone_Reminder">Reminder</sys:String>
+    <sys:String x:Key="Str_Phone_Snooze">Snooze {0} min</sys:String>
+    <sys:String x:Key="Str_Phone_SnoozeHour">Snooze 1 hour</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOff">Notifications are off</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOffHint">Reminders cannot be shown until you allow them.</sys:String>
+
     <sys:String x:Key="Str_Phone_Password">Password</sys:String>
     <sys:String x:Key="Str_Phone_PasswordOptional">Password (optional)</sys:String>
     <sys:String x:Key="Str_Phone_ConfirmPassword">Confirm password</sys:String>

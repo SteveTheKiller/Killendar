@@ -31,6 +31,16 @@ namespace Killendar.Screens
 
         internal virtual IFingerprint? Fingerprint => null;
 
+        /// <summary>The plan in <see cref="ReminderBook"/> is another one. The system shows what is due, takes
+        /// back what no longer is, and wakes for the next.</summary>
+        internal virtual void Remind() { }
+
+        /// <summary>Whether the person lets the app show notifications. Null where nobody has to.</summary>
+        internal virtual bool? MayRemind => null;
+
+        /// <summary>Asks for that, or opens the system's settings where it may not ask anymore.</summary>
+        internal virtual void AskToRemind() { }
+
         /// <summary>What the camera takes of the screen while the system's bars are hidden. Only where the
         /// system goes on counting a hidden bar as covered, which Android did before 11. Otherwise null.</summary>
         internal virtual Avalonia.Thickness? FullScreenEdges(double scale) => null;

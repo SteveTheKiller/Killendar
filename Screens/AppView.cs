@@ -47,6 +47,8 @@ namespace Killendar.Screens
             Serve();
             Calendar = new CalendarPane(this);
             Side = new SidePanel(this);
+            Store.Changed += PlanReminders;
+            ReminderBook.Answered += PlanReminders;
 
             Grid.SetColumn(_calendarHost, 1);
             foreach (var layer in new Control[] { _scrim, _over, _front }) Grid.SetColumnSpan(layer, 2);
@@ -107,6 +109,7 @@ namespace Killendar.Screens
         {
             SetCulture();
             if (Store.IsOpen) Calendar.Refresh();
+            PlanReminders();
         }
 
         /// <summary>Months and weekdays are written in the language of the app. The phone's own region
@@ -142,6 +145,7 @@ namespace Killendar.Screens
             Kit = MakeKit();
             SetCulture();
             Build();
+            PlanReminders();
         }
 
         private void Build()
@@ -236,7 +240,7 @@ namespace Killendar.Screens
                 // Opening a file that is gone would make an empty one under its name.
                 if (!File.Exists(EventStore.ActivePath))
                 {
-                    if (EventStore.ListKillendars() is not [var first, ..]) { Show(new WelcomePage(this), canBack: false); return; }
+                    if (EventStore.ListKillendars() is not [var first, ..]) { ForgetReminders(); Show(new WelcomePage(this), canBack: false); return; }
                     EventStore.SetActive(first);
                 }
                 if (EventStore.ActiveIsEncrypted()) { Show(new UnlockPage(this), canBack: false); return; }
@@ -264,8 +268,68 @@ namespace Killendar.Screens
             if (!IsWide) ClosePanel(atOnce: true);
             if (_unfinished.Remove(EventStore.ActiveFile, out var draft)) Show(new EditorPage(this, draft));
             _ = Backup();
+            PlanReminders();
+            ShowReminder();
             // After the work that opened it, if there was any, is over.
             Dispatcher.UIThread.Post(() => _ = Transfer.TakeWaiting(this), DispatcherPriority.Background);
+        }
+
+        // ---- Reminders ----
+
+        private bool _planning;
+
+        /// <summary>Tells the phone what to remind of, once after however many changes. The calendar may be
+        /// changed on another thread.</summary>
+        internal void PlanReminders()
+        {
+            if (_planning) return;
+            _planning = true;
+            Dispatcher.UIThread.Post(() =>
+            {
+                _planning = false;
+                if (_working) return;   // asked for again when the work is done
+                try
+                {
+                    // What is closed keeps its last plan.
+                    if (Store.IsOpen) ReminderBook.Plan(Store, Kit.W, _now().DateTime);
+                    Host.Remind();
+                    if (!Store.IsOpen || IsAway || Host.MayRemind != false || Options.Is("AskedToRemind") || !Store.Events.Any(e => e.ReminderMinutes != null)) return;
+                    Options.Set("AskedToRemind", true);
+                    Host.AskToRemind();
+                }
+                catch (Exception ex) when (ex is not OutOfMemoryException) { Host.Log(ex); }
+            }, DispatcherPriority.Background);
+        }
+
+        /// <summary>The calendar that the plan was made from is gone.</summary>
+        internal void ForgetReminders()
+        {
+            ReminderBook.Clear();
+            Host.Remind();
+        }
+
+        private (Guid Id, DateTime Start)? _toShow;
+
+        /// <summary>A notification was tapped: its day, after the password if there is one. It has been seen then.</summary>
+        internal void OpenReminder(string key)
+        {
+            string[] parts = key.Split('|');
+            if (parts.Length != 2 || !Guid.TryParse(parts[0], out var id) || !long.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out long ticks) || ticks > DateTime.MaxValue.Ticks) return;
+            _toShow = (id, new DateTime(ticks, DateTimeKind.Utc));
+            ReminderBook.Dismiss(key);
+            if (Store.IsOpen) ShowReminder();
+        }
+
+        private void ShowReminder()
+        {
+            if (_toShow is not { } which) return;
+            _toShow = null;
+            if (Store.Events.FirstOrDefault(e => e.Id == which.Id) is not { } one) return;
+            // Not over something that is being written or done.
+            if (_layers.Any(l => l.View is EditorPage || !l.CanBack)) return;
+            CloseAll();
+            if (!IsWide) ClosePanel(atOnce: true);
+            Calendar.Show(ViewKind.Day, one.AllDay ? which.Start : which.Start.ToLocalTime());
         }
 
         // What was being written when its Killendar closed, by file. The lock cannot wait for an answer, so
@@ -315,6 +379,7 @@ namespace Killendar.Screens
             try { await Task.Run(work); }
             catch (Exception ex) when (ex is not OutOfMemoryException) { Host.Log(ex); problem = ex; }
             _working = false;
+            PlanReminders();
             Close(wait);
             try { if (problem == null) done(); else failed(problem); }
             // Nobody waits for this task, so nobody else would hear of it.
@@ -345,7 +410,11 @@ namespace Killendar.Screens
         }
 
         /// <summary>The window is going away for good. Another one may follow in the same process.</summary>
-        internal void Ended() => PutAway();
+        internal void Ended()
+        {
+            ReminderBook.Answered -= PlanReminders;
+            PutAway();
+        }
 
         /// <summary>Nobody is looking at the app, so it asks for nothing.</summary>
         internal bool IsAway { get; private set; }

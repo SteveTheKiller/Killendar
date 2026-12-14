@@ -70,6 +70,29 @@ namespace Killendar.Services
             return times;
         }
 
+        /// <summary>What is due now and what comes due in the coming span, earliest first, for a system
+        /// that has to show it while Killendar is closed.</summary>
+        internal List<(DueReminder Reminder, bool Snoozed)> PlannedReminders(DateTime now, TimeSpan ahead)
+        {
+            if (_db == null || !_events.Any(e => e.ReminderMinutes.HasValue)) return [];
+            var states = ReminderStates();
+            var nowUtc = now.ToUniversalTime();
+            var lead = _events.Max(Reminders.Lead);
+            bool Snoozed(Guid id, string key) => states.TryGetValue((id, key), out var s) && !s.Dismissed && s.SnoozeUntil > DateTime.MinValue;
+            var all = DueReminders(now).ConvertAll(d => (d, Snoozed(d.Id, ToStore(d.Occurrence, d.AllDay))));
+            foreach (var occ in GetInRange((nowUtc - Reminders.MissedGrace - lead).ToLocalTime().Date, (nowUtc + ahead + lead).ToLocalTime().Date.AddDays(1)))
+            {
+                if (Reminders.FireTime(occ) is not DateTime fire) continue;
+                string key = OccurrenceKey(occ);
+                if (states.TryGetValue((occ.Id, key), out var state) && state.Dismissed) continue;
+                bool snoozed = Snoozed(occ.Id, key);
+                if (snoozed && state.SnoozeUntil.ToUniversalTime() > fire.ToUniversalTime()) fire = state.SnoozeUntil;
+                if (fire.ToUniversalTime() <= nowUtc || fire.ToUniversalTime() > nowUtc + ahead) continue;
+                all.Add((new DueReminder(occ.Id, occ.Start, occ.Title, occ.Location, occ.Start, occ.End, occ.AllDay, fire), snoozed));
+            }
+            return [.. all.OrderBy(a => a.Item1.Fire.ToUniversalTime())];
+        }
+
         public void DismissReminder(DueReminder reminder) => SaveReminderState(reminder, dismissed: true, DateTime.MinValue);
 
         public void SnoozeReminder(DueReminder reminder, DateTime until) => SaveReminderState(reminder, dismissed: false, until);
