@@ -1,0 +1,59 @@
+using System.Globalization;
+
+namespace Killendar.Screens
+{
+    /// <summary>What only the system the app runs on can do. What Avalonia offers itself, such as
+    /// picking files, the keyboard and the status bar, is not here. Where the calendars and the settings
+    /// are kept is the engine's own affair (AppPaths), and has to be told before it is first used.</summary>
+    internal class Host
+    {
+        /// <summary>A folder whose files may disappear between two runs.</summary>
+        internal virtual string CacheFolder => Path.GetTempPath();
+
+        internal virtual string Version => "";
+
+        /// <summary>The phone's own language and region, whatever the app is set to.</summary>
+        internal virtual CultureInfo Region => CultureInfo.CurrentCulture;
+
+        /// <summary>Who signed the app, and the SHA-256 of the certificate. The system has checked the
+        /// signature before it installed the app. Null when there is none.</summary>
+        internal virtual (string Publisher, string Thumbprint)? Signature => null;
+
+        /// <summary>The file the app was installed from.</summary>
+        internal virtual string? AppFile => null;
+
+        /// <summary>Hands a file to the system's share menu. Null where there is none.</summary>
+        internal virtual Action<string, string>? Share => null;
+
+        internal virtual IFingerprint? Fingerprint => null;
+
+        /// <summary>What the camera takes of the screen while the system's bars are hidden. Only where the
+        /// system goes on counting a hidden bar as covered, which Android did before 11. Otherwise null.</summary>
+        internal virtual Avalonia.Thickness? FullScreenEdges(double scale) => null;
+
+        /// <summary>Keeps the picture of the app in the list of open apps empty.</summary>
+        internal virtual void HideFromSwitcher(bool hide) { }
+
+        internal virtual void Log(Exception problem) => System.Diagnostics.Trace.WriteLine(problem);
+    }
+
+    /// <summary>Passwords that only a registered fingerprint gets out again. Each is kept under the name
+    /// of its file.</summary>
+    internal interface IFingerprint
+    {
+        /// <summary>The phone has a reader and somebody's finger is registered on it.</summary>
+        bool IsReady { get; }
+
+        bool Holds(string name);
+
+        /// <summary>Asks for the finger, then keeps the password. False when the person called it off.</summary>
+        Task<bool> Keep(string name, string password, string title, string cancel);
+
+        /// <summary>Asks for the finger and returns the password. Null when the person called it off or
+        /// the system no longer gives it out, such as after a new finger was registered. Holds tells
+        /// the two apart.</summary>
+        Task<string?> Get(string name, string title, string cancel);
+
+        void Forget(string name);
+    }
+}

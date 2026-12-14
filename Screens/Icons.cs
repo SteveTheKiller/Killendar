@@ -1,0 +1,43 @@
+using Avalonia.Media;
+
+namespace Killendar.Screens
+{
+    /// <summary>The app's own line icons, each drawn on a 24 by 24 field. The Windows app uses the icon
+    /// font that comes with Windows, which no other system has.</summary>
+    internal static class Icons
+    {
+        private static readonly Dictionary<string, string> Lines = new()
+        {
+            ["right"] = "M9,5 L16,12 L9,19",
+            ["left"] = "M15,5 L8,12 L15,19",
+            ["down"] = "M5,9 L12,16 L19,9",
+            ["up"] = "M5,15 L12,8 L19,15",
+            ["back"] = "M20,12 L4,12 M11,5 L4,12 L11,19",
+            ["tick"] = "M4,13 L9.5,18.5 L20,6.5",
+            ["more"] = "M5,12 L5.01,12 M12,12 L12.01,12 M19,12 L19.01,12",
+            ["books"] = "M4,4 L8,4 L8,20 L4,20 Z M8,4 L12,4 L12,20 L8,20 Z M12.6,5.2 L16.2,4.2 L20.3,19.4 L16.7,20.4 Z M4,8 L12,8",
+            ["month"] = "M3,5 L21,5 L21,21 L3,21 Z M3,10 L21,10 M8,2.5 L8,7 M16,2.5 L16,7 M7.5,14 L7.51,14 M12,14 L12.01,14 M16.5,14 L16.51,14 M7.5,17.5 L7.51,17.5 M12,17.5 L12.01,17.5",
+            ["lock"] = "M5,11 L19,11 L19,21 L5,21 Z M8,11 L8,7 A4,4 0 0 1 16,7 L16,11",
+            ["unlock"] = "M5,11 L19,11 L19,21 L5,21 Z M8,11 L8,7 A4,4 0 0 1 15.6,5.2",
+            // A globe with characters in front of it, as in the Windows app. Never the bare globe.
+            ["language"] = "M14.5,8.5 A6,6 0 1 0 8.5,14.5 M2.5,8.5 L14.5,8.5 M8.5,2.5 C11.5,6 11.5,11 8.5,14.5 C5.5,11 5.5,6 8.5,2.5 M2.5,22 L5.5,15.5 L8.5,22 M3.6,19.8 L7.4,19.8 M12,12.5 L22,12.5 M17,10.5 L17,12.5 M20,12.5 C19,17 16,20 12.5,21.8 M14,12.5 C15,17 18,20 21.8,21.8",
+            ["theme"] = "M12,3 C6.5,3 3,7 3,12 C3,17 7,21 12,21 C14,21 14.5,19.6 13.8,18.2 C13,16.5 14,15 16,15 L18,15 C20,15 21,13.6 21,11.5 C21,6.6 17,3 12,3 Z M7.5,11.5 L7.51,11.5 M10.5,7.5 L10.51,7.5 M15.5,7.5 L15.51,7.5 M7.8,15.5 L7.81,15.5",
+            ["settings"] = "M10.2,3 L13.8,3 L14.4,5.7 L16.6,6.9 L19.2,6.1 L21,9.2 L19,11 L19,13 L21,14.8 L19.2,17.9 L16.6,17.1 L14.4,18.3 L13.8,21 L10.2,21 L9.6,18.3 L7.4,17.1 L4.8,17.9 L3,14.8 L5,13 L5,11 L3,9.2 L4.8,6.1 L7.4,6.9 L9.6,5.7 Z M12,9 A3,3 0 1 1 11.99,9 Z",
+            ["trash"] = "M4,6 L20,6 M9,6 L9,3.5 L15,3.5 L15,6 M6,6 L7,21 L17,21 L18,6 M10,10 L10,17 M14,10 L14,17",
+            ["rename"] = "M4,20 L5,16 L16.5,4.5 L19.5,7.5 L8,19 Z M14,7 L17,10",
+            ["share"] = "M14,5 L21,11 L14,17 L14,13.5 C9,13.5 6,15 3.5,19 C4,13 7,9 14,8.5 Z",
+            ["export"] = "M4,4 L17,4 L20,7 L20,20 L4,20 Z M8,4 L8,9 L15,9 L15,4 M7,20 L7,13 L17,13 L17,20",
+            ["eye"] = "M2,12 C6,5.5 18,5.5 22,12 C18,18.5 6,18.5 2,12 Z M12,9 A3,3 0 1 1 11.99,9 Z",
+            ["eyeoff"] = "M2,12 C6,5.5 18,5.5 22,12 C18,18.5 6,18.5 2,12 Z M12,9 A3,3 0 1 1 11.99,9 Z M4,20 L20,4",
+            ["fingerprint"] = "M5,16.5 C6,14.5 6,13 6,11.5 A6,6 0 0 1 18,11.5 C18,14 17.8,16 17.2,18 M9,11.5 A3,3 0 0 1 15,11.5 C15,15 14.5,18 13,21 M12,11.5 C12,15 11,18 9,20.5 M8.8,15 C8.4,16.6 7.7,18 6.8,19.2 M4.5,7.5 A9,9 0 0 1 8,3.9 M11,2.9 A9,9 0 0 1 20.5,8.5 C21,10 21,12 20.8,14",
+        };
+
+        private static readonly Dictionary<string, StreamGeometry> Made = [];
+
+        internal static Geometry Get(string name)
+        {
+            if (!Made.TryGetValue(name, out var made)) Made[name] = made = StreamGeometry.Parse(Lines[name]);
+            return made;
+        }
+    }
+}

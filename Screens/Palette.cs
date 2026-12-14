@@ -40,12 +40,22 @@ namespace Killendar.Screens
             void Set(string name, Color color) => _brushes[name] = new ImmutableSolidColorBrush(color);
             static Color Each(Color of, Func<byte, double> channel) =>
                 Avalonia.Media.Color.FromRgb((byte)channel(of.R), (byte)channel(of.G), (byte)channel(of.B));
+            static Color Mix(Color from, Color to, double part)
+            {
+                byte One(byte a, byte b) => (byte)Math.Round(a + (b - a) * part);
+                return Avalonia.Media.Color.FromRgb(One(from.R, to.R), One(from.G, to.G), One(from.B, to.B));
+            }
             if (!_brushes.ContainsKey("InputFieldBrush")) Set("InputFieldBrush", Color("SurfaceBrush"));
             if (se98) Set("ChipBrush", Each(Color("PrimaryBrush"), v => 255 * 0.84 + v * 0.16));
             else if (!_brushes.ContainsKey("ChipBrush")) Set("ChipBrush", Color("RowHoverBrush"));
             Set("CalendarWeekendBrush", new Color((byte)(se98 ? 24 : 56), 0, 0, 0));
             Set("CalendarOutsideMonthBrush", Each(Color("PaneBrush"), v => v * (se98 ? 0.48 : 0.38)));
-            Set("PeriodLabelBrush", Color(Theme == "TrashPolka" ? "TextBrush" : "AccentLogo"));
+            // The Windows app dims these dates until some themes hide them. Here they can be tapped, so they stay readable.
+            var outside = Color("CalendarOutsideMonthBrush");
+            var faint = Color("DimTextBrush");
+            for (double part = 0.5; Contrast(faint, outside) < 3 && part <= 1; part += 0.1) faint = Mix(outside, On(outside), part);
+            Set("OutsideMonthTextBrush", faint);
+            Set("PeriodLabelBrush",Color(Theme == "TrashPolka" ? "TextBrush" : "AccentLogo"));
         }
 
         internal string Theme { get; }

@@ -1,0 +1,176 @@
+using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Controls;
+using Avalonia.Media;
+using Avalonia.VisualTree;
+using Killendar.Services;
+using Xunit;
+
+namespace Killendar.Screens.Tests
+{
+    /// <summary>The month and the chosen day's appointments under it.</summary>
+    public sealed class MonthTests
+    {
+        private static void Busy()
+        {
+            Phone.Calendar("Family", null,
+                Phone.At(13, 9, "Breakfast with Dave", place: "Mel's"), Phone.At(13, 18, "Band practice", 120), Phone.Days(13, 1, "Mom's birthday"),
+                Phone.At(17, 14, "Dentist", 30), Phone.Days(21, 4, "Cabin"), Phone.At(2, 20, "Show at the Forum", 180),
+                Phone.At(5, 10, "Inventory", month: 1), Phone.At(22, 12, "Lunch"));
+        }
+
+        [Fact]
+        public Task TheMonthOpensOnTodayWithItsAppointmentsInOrder() => Phone.Run(phone =>
+        {
+            Assert.True(phone.Shows("December 2026"));
+            string[] titles = [.. phone.Texts().Where(t => t is "Breakfast with Dave" or "Band practice" or "Mom's birthday" or "Dentist")];
+            Assert.Equal(["Mom's birthday", "Breakfast with Dave", "Band practice"], titles);
+            Assert.True(phone.Shows("9:00 AM"));
+            Assert.True(phone.Shows("Mel's"));
+            phone.Picture("month-dark");
+        }, Busy);
+
+        [Fact]
+        public Task ADayShowsItsOwnAppointmentsAndOneWithoutAnySaysSo() => Phone.Run(phone =>
+        {
+            phone.Tap(phone.Day(17));
+            Assert.True(phone.Shows("Dentist"));
+            Assert.False(phone.Shows("Band practice"));
+            phone.Tap(phone.Day(22));   // the second day of four, and one of its own
+            Assert.True(phone.Shows("Cabin"));
+            Assert.True(phone.Shows("Lunch"));
+            phone.Tap(phone.Day(18));
+            Assert.True(phone.Shows("No appointments on this day"));
+            phone.Tap("Today");
+            Assert.True(phone.Shows("Band practice"));
+        }, Busy);
+
+        [Fact]
+        public Task MonthsChangeByButtonAndByFinger() => Phone.Run(phone =>
+        {
+            phone.Tap("Next month");
+            Assert.True(phone.Shows("January 2027"));
+            phone.Tap("Previous month");
+            phone.Tap("Previous month");
+            Assert.True(phone.Shows("November 2026"));
+            Assert.True(phone.Shows("No appointments on this day"));
+            var middle = phone.Middle(phone.Day(18, 11));
+            phone.Swipe(middle, middle - new Point(0, 120));
+            Assert.True(phone.Shows("December 2026"));
+            Assert.True(phone.Shows("Band practice"));   // back in this month, today is the chosen day again
+            middle = phone.Middle(phone.Day(16));
+            phone.Swipe(middle, middle + new Point(0, 120));
+            Assert.True(phone.Shows("November 2026"));
+        }, Busy);
+
+        [Fact]
+        public Task ADayOfTheNextMonthGoesThere() => Phone.Run(phone =>
+        {
+            phone.Tap(phone.App.GetVisualDescendants().OfType<Button>().Single(b => b.Tag is DateTime d && d == new DateTime(2027, 1, 2)));
+            Assert.True(phone.Shows("January 2027"));
+        }, Busy);
+
+        [Fact]
+        public Task AScreenReaderHearsTheDateAndWhatIsOnIt() => Phone.Run(phone =>
+            Assert.Equal("Thursday, December 17, 2026, Dentist", AutomationProperties.GetName(phone.Day(17))), Busy);
+
+        [Fact]
+        public Task TheChosenDayHasTheThemesOwnSelection() => Phone.Run(phone =>
+        {
+            IBrush? Fill(int day) => phone.Day(day).GetVisualDescendants().OfType<Border>().First().Background;   // a gradient in most themes
+            phone.Tap(phone.Day(17));
+            Assert.Equal(phone.App.Kit.P["SelectionBg"], Fill(17));
+            Assert.NotEqual(phone.App.Kit.P["SelectionBg"], Fill(13));
+        }, Busy);
+
+        // The grid follows the language's own first day of the week, and the names are in that language.
+        [Theory]
+        [InlineData("De", "Dezember 2026", "Sonntag, 13. Dezember 2026", "Mo", "german")]
+        [InlineData("JaJP", "2026年12月", "2026年12月13日日曜日", "日", "japanese")]
+        [InlineData("Ar", "ديسمبر 2026", "الأحد، 13 ديسمبر 2026", "السبت", "arabic")]
+        [InlineData("FaIR", "دسامبر 2026", "یکشنبه 13 دسامبر 2026", "شنبه", "persian")]
+        public Task DatesAreInTheLanguageOfTheApp(string language, string month, string day, string firstDay, string picture) => Phone.Run(phone =>
+        {
+            phone.Picture("month-" + picture);
+            Assert.True(phone.Shows(month), string.Join(" | ", phone.Texts()));
+            Assert.True(phone.Shows(day), string.Join(" | ", phone.Texts()));
+            Assert.StartsWith(firstDay, phone.App.Calendar.WeekdayNames[0]);
+        }, () => { Busy(); Settings.Set("Locale", language); });
+
+        [Theory]
+        [InlineData("Light", "Green")]
+        [InlineData("Black", "Red")]
+        [InlineData("98SE", "Blue")]
+        [InlineData("TrashPolka", "Red")]
+        [InlineData("Ectoplasm", "Green")]
+        public Task EveryThemeDrawsTheMonth(string theme, string accent) => Phone.Run(async phone =>
+        {
+            if (theme == "TrashPolka") await Task.Delay(1500);   // its ink is drawn on another thread
+            phone.Picture("month-" + theme);
+            phone.OpenPanel();
+            phone.Picture("panel-" + theme);
+            Assert.True(phone.App.IsPanelOpen);
+            Assert.Empty(phone.Host.Problems);
+        }, () => { Busy(); Settings.Set("Theme", theme); Settings.Set(Palette.AccentSetting(theme), accent); });
+
+        [Fact]
+        public Task OnItsSideTheDayStandsBesideTheMonth() => Phone.Run(phone =>
+        {
+            phone.Picture("month-landscape");
+            var day = phone.Day(13);
+            var title = phone.App.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Text == "Mom's birthday");
+            Assert.True(phone.Middle(title).X > phone.Middle(day).X + 200);
+        }, Busy, width: 720, height: 360);
+
+        [Fact]
+        public Task OnATabletThePanelStandsBesideTheCalendar() => Phone.Run(phone =>
+        {
+            phone.Picture("month-tablet");
+            Assert.True(phone.App.IsWide && phone.App.IsPanelOpen);
+            phone.Find("App Settings");
+        }, Busy, width: 1280, height: 800);
+
+        [Fact]
+        public Task ThePanelComesWithASwipeAndGoesWithBack() => Phone.Run(phone =>
+        {
+            Assert.False(phone.App.IsPanelOpen);
+            phone.OpenPanel();
+            Assert.True(phone.App.IsPanelOpen);
+            phone.Picture("panel-dark");
+            Assert.True(phone.App.Back());
+            Assert.False(phone.App.IsPanelOpen);
+            Assert.False(phone.App.Back());   // and then out of the app
+        }, Busy);
+
+        [Fact]
+        public Task ThemeAndLanguageChangeAtOnce() => Phone.Run(phone =>
+        {
+            phone.OpenPanel();
+            phone.Tap("Theme");
+            phone.Picture("themes");
+            phone.Tap("Light");
+            Assert.Equal("Light", phone.App.Kit.P.Theme);
+            phone.App.Back();
+            phone.Tap("Language");
+            phone.Tap("Deutsch (Deutschland)");
+            Assert.True(phone.Shows("Dezember 2026"));
+            Assert.Equal("De", Settings.Get("Locale"));
+        }, Busy);
+
+        [Fact]
+        public Task TheCopyrightLineIsAtTheBottom() => Phone.Run(phone =>
+        {
+            var line = phone.Find("© 2026 Steve the Killer");
+            Assert.True(line.TranslatePoint(new(0, line.Bounds.Height), phone.Window)!.Value.Y >= 719);
+        }, Busy);
+
+        [Fact]
+        public Task SettingsHaveTheScreenAndTheLock() => Phone.Run(phone =>
+        {
+            phone.OpenPanel();
+            phone.Tap("App Settings");
+            phone.Picture("settings");
+            foreach (string text in new[] { "Full screen", "Lock when the screen locks", "Lock after time in another app" }) Assert.True(phone.Shows(text), text);
+        }, Busy);
+    }
+}

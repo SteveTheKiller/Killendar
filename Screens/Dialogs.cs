@@ -1,0 +1,253 @@
+using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Shapes;
+using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Killendar.Services;
+
+namespace Killendar.Screens
+{
+    /// <summary>Something that covers the whole screen, with a title and a way back at the top.</summary>
+    internal class Page : Border
+    {
+        protected AppView App { get; }
+        protected Kit K => App.Kit;
+        protected Words W => App.Kit.W;
+
+        protected Page(AppView app)
+        {
+            App = app;
+            Background = app.Kit.Ground("BackgroundBrush");
+        }
+
+        /// <summary>The title row and, below it, whatever scrolls.</summary>
+        protected Control Titled(string title, Control content)
+        {
+            var top = new DockPanel { Height = 56, Margin = new(6, 0, 6, 0) };
+            var back = K.IconButton("back", W["Phone_Back"], () => App.Close(this), 18);
+            DockPanel.SetDock(back, Dock.Left);
+            top.Children.Add(back);
+            var heading = K.Text(title, 20, wrap: TextWrapping.NoWrap);
+            heading.Margin = new(6, 0, 0, 0);
+            AutomationProperties.SetHeadingLevel(heading, 1);
+            top.Children.Add(heading);
+            DockPanel.SetDock(top, Dock.Top);
+            var scroll = Dialogs.Scroll(new Border { Child = content, MaxWidth = 640, Padding = new(18, 0, 18, 24) });
+            return new DockPanel { Children = { top, scroll } };
+        }
+
+        protected TextBlock Heading(string text)
+        {
+            var heading = K.Text(text, 14, "PrimaryBrush");
+            heading.Margin = new(0, 18, 0, 2);
+            AutomationProperties.SetHeadingLevel(heading, 2);
+            return heading;
+        }
+
+        /// <summary>One setting: what it is, what that means, and its control at the end.</summary>
+        protected Border Line(string title, string? hint, Control? control, Action? pressed = null)
+        {
+            var words = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { K.Text(title) } };
+            if (hint != null) { var small = K.Text(hint, 12.5, "DimTextBrush"); small.Margin = new(0, 2, 0, 0); words.Children.Add(small); }
+            var row = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 14, Children = { words } };
+            if (control != null) { Grid.SetColumn(control, 1); row.Children.Add(control); }
+            Control content = row;
+            if (pressed != null)
+            {
+                var tap = K.Button(row, title, pressed, 50);
+                tap.HorizontalAlignment = HorizontalAlignment.Stretch;
+                tap.HorizontalContentAlignment = HorizontalAlignment.Stretch;
+                content = tap;
+            }
+            return new Border { Child = content, MinHeight = 52, Padding = new(0, 3), BorderBrush = K.P.Flat("CardBorderBrush"), BorderThickness = new(0, 0, 0, 1) };
+        }
+
+        protected Control Choice(string value) => new StackPanel
+        {
+            Orientation = Orientation.Horizontal, Spacing = 8,
+            Children = { K.Text(value, 15, "MutedTextBrush"), K.Icon("down", 11, "MutedTextBrush") },
+        };
+
+        /// <summary>The line under a field that says what is wrong with it.</summary>
+        protected TextBlock Wrong() => Dialogs.Wrong(K);
+    }
+
+    /// <summary>A card in the middle of the screen. Touching beside it closes it.</summary>
+    internal sealed class Dialog : Panel
+    {
+        internal Dialog(AppView app, Control content, bool scrolls = true)
+        {
+            var scrim = new Border { Background = new SolidColorBrush(Colors.Black, 0.55) };
+            scrim.Tapped += (_, _) => app.Close(this);
+            Children.Add(scrim);
+            var card = app.Kit.Card(scrolls ? Dialogs.Scroll(content) : content);
+            card.Margin = new(18 + app.Safe.Left, app.Safe.Top + 18, 18 + app.Safe.Right, app.Safe.Bottom + 18);
+            card.VerticalAlignment = VerticalAlignment.Center;
+            Children.Add(card);
+            KeyboardNavigation.SetTabNavigation(this, KeyboardNavigationMode.Cycle);
+        }
+    }
+
+    internal static class Dialogs
+    {
+        internal static ScrollViewer Scroll(Control inside) => new() { Content = inside, VerticalScrollBarVisibility = ScrollBarVisibility.Hidden };
+
+        internal static TextBlock Wrong(Kit k)
+        {
+            var wrong = k.Text("", 13.5, "WarnBrush");
+            wrong.IsVisible = false;
+            AutomationProperties.SetLiveSetting(wrong, AutomationLiveSetting.Assertive);
+            return wrong;
+        }
+
+        internal static void Say(this TextBlock wrong, string text) => (wrong.Text, wrong.IsVisible) = (text, true);
+
+        private static StackPanel Head(Kit k, string title, string? body)
+        {
+            var head = new StackPanel { Spacing = 8, Margin = new(4, 2, 4, 0) };
+            var text = k.Text(title, 18);
+            AutomationProperties.SetHeadingLevel(text, 1);
+            head.Children.Add(text);
+            if (!string.IsNullOrEmpty(body)) head.Children.Add(k.Text(body, 14.5, "MutedTextBrush"));
+            return head;
+        }
+
+        private static StackPanel Answers(params Control[] buttons)
+        {
+            var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Spacing = 4, Margin = new(0, 14, 0, 0) };
+            row.Children.AddRange(buttons);
+            return row;
+        }
+
+        /// <summary>A yes or no question. The other button and Back both mean no.</summary>
+        internal static Task<bool> Ask(AppView app, string title, string? body, string yes)
+        {
+            var done = new TaskCompletionSource<bool>();
+            var content = Head(app.Kit, title, body);
+            var dialog = new Dialog(app, content);
+            bool answer = false;
+            content.Children.Add(Answers(
+                app.Kit.TextButton(app.Kit.W["Btn_Cancel"], () => app.Close(dialog), "MutedTextBrush"),
+                app.Kit.TextButton(yes, () => { answer = true; app.Close(dialog); })));
+            app.Show(dialog, () => done.TrySetResult(answer));
+            return done.Task;
+        }
+
+        /// <summary>Asks for a line of text. Null when it was called off. Check returns what is wrong with
+        /// an answer, or null.</summary>
+        internal static Task<string?> Line(AppView app, string title, string text, string yes, Func<string, string?>? check = null)
+        {
+            var done = new TaskCompletionSource<string?>();
+            var k = app.Kit;
+            var content = Head(k, title, null);
+            var dialog = new Dialog(app, content);
+            var box = k.Box("");
+            box.Text = text;
+            AutomationProperties.SetName(box, title);
+            var wrong = Wrong(k);
+            string? answer = null;
+            void Accept()
+            {
+                string value = (box.Text ?? "").Trim();
+                if (check?.Invoke(value) is { } problem) { wrong.Say(problem); return; }
+                answer = value;
+                app.Close(dialog);
+            }
+            box.KeyDown += (_, e) => { if (e.Key == Key.Enter) { e.Handled = true; Accept(); } };
+            content.Children.Add(k.Field(box));
+            content.Children.Add(wrong);
+            content.Children.Add(Answers(k.TextButton(k.W["Btn_Cancel"], () => app.Close(dialog), "MutedTextBrush"), k.TextButton(yes, Accept)));
+            app.Show(dialog, () => done.TrySetResult(answer));
+            box.SelectAll();
+            Kit.Focus(box);
+            return done.Task;
+        }
+
+        /// <summary>A list to choose one from. Each choice closes the card and then does its work.</summary>
+        internal static void List(AppView app, string title, IEnumerable<(string Text, string? Icon, bool IsChosen, Action Action)> choices)
+        {
+            var content = Head(app.Kit, title, null);
+            var dialog = new Dialog(app, content);
+            var rows = new StackPanel();
+            foreach (var (text, icon, isChosen, action) in choices)
+            {
+                var row = app.Kit.Row(text, () => { app.Close(dialog); action(); }, icon, isChosen);
+                if (isChosen) row.Loaded += (_, _) => row.BringIntoView();
+                rows.Children.Add(row);
+            }
+            content.Children.Add(rows);
+            app.Show(dialog);
+        }
+
+        /// <summary>A card with the caller's own content below its title. What is beside the content stays
+        /// in sight while the content scrolls.</summary>
+        internal static Dialog Custom(AppView app, string title, Control content, string? body = null, Action? closed = null, Control? beside = null)
+        {
+            var head = Head(app.Kit, title, body);
+            Panel all = head;
+            if (beside == null) head.Children.Add(content);
+            else
+            {
+                DockPanel.SetDock(head, Dock.Top);
+                head.Margin = new(4, 2, 4, 8);
+                var edge = new Border { BorderBrush = app.Kit.P["MenuBorderBrush"], BorderThickness = new(1, 0, 0, 0), Padding = new(6, 0, 0, 0), Margin = new(6, 0, 0, 0), Child = Scroll(beside) };
+                Grid.SetColumn(edge, 1);
+                all = new DockPanel { Children = { head, new Grid { ColumnDefinitions = new("*,Auto"), Children = { Scroll(content), edge } } } };
+            }
+            var dialog = new Dialog(app, all, scrolls: beside == null);
+            app.Show(dialog, closed);
+            return dialog;
+        }
+
+        internal static void Language(AppView app) => List(app, app.Kit.W["TT_Language"], Words.Languages.Select(l =>
+            (Words.NameOf(l.File), (string?)null, l.Name == app.Kit.W.Language, (Action)(() => { Settings.Set("Locale", l.Name); app.Restyle(); }))));
+
+        /// <summary>The themes by name and, for those that have them, the accents as dots below each other
+        /// at the end, as in the Windows app.</summary>
+        internal static void Theme(AppView app)
+        {
+            var (k, w) = (app.Kit, app.Kit.W);
+            Dialog dialog = null!;
+            void Again(string theme, string? accent)
+            {
+                Settings.Set("Theme", theme);
+                if (accent != null) Settings.Set(Palette.AccentSetting(theme), accent);
+                app.Close(dialog);
+                app.Restyle();
+                if (Palette.HasAccents(theme)) Theme(app);
+            }
+            StackPanel? dots = null;
+            if (Palette.HasAccents(k.P.Theme))
+            {
+                dots = new StackPanel();
+                foreach (string accent in Palette.Accents)
+                {
+                    bool chosen = accent == k.P.Accent;
+                    var dot = new Border
+                    {
+                        Width = 32, Height = 32, CornerRadius = new(16), BorderThickness = new(chosen ? 2 : 0), BorderBrush = k.P.Flat("TextBrush"),
+                        Child = new Ellipse { Fill = new Palette(k.P.Theme, accent).Flat("PrimaryBrush"), Width = 24, Height = 24 },
+                    };
+                    dots.Children.Add(k.Button(dot, w["Color_" + accent], () => Again(k.P.Theme, accent), 46));
+                }
+            }
+            var all = new StackPanel();
+            foreach (string theme in Palette.Themes)
+            {
+                var colors = new Palette(theme, Settings.Get(Palette.AccentSetting(theme)) ?? Palette.FirstAccent(theme));
+                var sample = new Border
+                {
+                    Width = 28, Height = 28, CornerRadius = new(14), Background = colors.Flat("PaneBrush"), BorderBrush = k.P.Flat("DimTextBrush"), BorderThickness = new(1),
+                    Child = new Ellipse { Width = 12, Height = 12, Fill = colors.Flat("PrimaryBrush") },
+                };
+                var row = k.Row(w["Theme_" + theme], () => Again(theme, null), isChosen: theme == k.P.Theme, before: sample);
+                if (theme == k.P.Theme) row.Loaded += (_, _) => row.BringIntoView();
+                all.Children.Add(row);
+            }
+            dialog = Custom(app, w["TT_Theme"], all, beside: dots);
+        }
+    }
+}

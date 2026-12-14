@@ -1,0 +1,556 @@
+using System.Globalization;
+using Avalonia;
+using Avalonia.Animation;
+using Avalonia.Animation.Easings;
+using Avalonia.Automation;
+using Avalonia.Controls;
+using Avalonia.Controls.Platform;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Styling;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using Killendar.Services;
+
+namespace Killendar.Screens
+{
+    /// <summary>
+    /// The whole app: the calendar over all of the screen, the panel that a swipe brings out, and whatever
+    /// page or question is in front of them. On a tablet the panel stands beside the calendar.
+    /// </summary>
+    internal sealed class AppView : UserControl
+    {
+        /// <summary>From this size on there is room for the panel beside the calendar.</summary>
+        private const double TabletWidth = 700, TabletHeight = 560, PanelWidth = 350;
+
+        private readonly Grid _root = new() { ColumnDefinitions = new("Auto,*") };
+        private readonly Panel _calendarHost = new(), _beside = new(), _over = new(), _front = new();
+        private readonly Border _scrim = new() { Background = new SolidColorBrush(Colors.Black, 0.66), IsVisible = false, Opacity = 0 };
+        private readonly TranslateTransform _slide = new();
+        private readonly List<Layer> _layers = [];
+        private readonly Func<DateTimeOffset> _now;
+        private readonly LockRules _locks;
+        private Border? _toast;
+        private DispatcherTimer? _toastEnds;
+        private bool _panelOpen, _started;
+
+        private sealed record Layer(Control View, Action? Closed, bool CanBack);
+
+        internal AppView(Host host, Func<DateTimeOffset>? now = null)
+        {
+            Host = host;
+            _now = now ?? (() => DateTimeOffset.Now);
+            _locks = new LockRules(() => Store.HasPassword, _now);
+            Kit = MakeKit();
+            Serve();
+            Calendar = new CalendarPane(this);
+            Side = new SidePanel(this);
+
+            Grid.SetColumn(_calendarHost, 1);
+            foreach (var layer in new Control[] { _scrim, _over, _front }) Grid.SetColumnSpan(layer, 2);
+            _root.Children.AddRange([_beside, _calendarHost, _scrim, _over, _front]);
+            _over.HorizontalAlignment = HorizontalAlignment.Left;
+            _over.RenderTransform = _slide;
+            _scrim.Tapped += (_, _) => ClosePanel();
+            Content = _root;
+            AddHandler(PointerPressedEvent, SwipePressed, RoutingStrategies.Tunnel, true);
+            AddHandler(PointerMovedEvent, SwipeMoved, RoutingStrategies.Tunnel, true);
+            AddHandler(PointerReleasedEvent, SwipeReleased, RoutingStrategies.Tunnel, true);
+            Build();
+        }
+
+        internal Host Host { get; }
+        internal EventStore Store { get; } = new();
+        internal Kit Kit { get; private set; }
+        internal CalendarPane Calendar { get; }
+        internal SidePanel Side { get; }
+
+        internal DateTime Today => _now().Date;
+
+        /// <summary>Off in tests, which look at the app between two frames.</summary>
+        internal static bool Moves = true;
+
+        // ---- Start, theme and language ----
+
+        private Kit MakeKit()
+        {
+            string theme = Settings.Get("Theme") ?? "Dark";
+            var palette = new Palette(theme, Settings.Get(Palette.AccentSetting(theme)) ?? Palette.FirstAccent(theme));
+            if (_ink?.IsFor(palette) != true)
+            {
+                _ink?.Stop();
+                _ink = Ink.Has(palette) ? new Ink(palette, Host.Log) : null;
+                DrawInk();
+            }
+            return new Kit(palette, new Words(Settings.Get("Locale") ?? Words.For(Host.Region)), _ink);
+        }
+
+        // What the engine asks of the app it is in. The Windows app does the same when it starts.
+        private void Serve()
+        {
+            UiText.Lookup = name => Kit.W.Find(name);
+            SetCulture();
+            DateFormatManager.GetSetting = Settings.Get;
+            DateFormatManager.SetSetting = Settings.Set;
+            DateFormatManager.InterfaceIsRightToLeft = () => Kit.W.IsRightToLeft;
+            DateFormatManager.Initialize();
+            WeekStartManager.GetSetting = Settings.Get;
+            WeekStartManager.SetSetting = Settings.Set;
+            WorkSchedule.Load(Settings.Get(WorkSchedule.DaysSetting), Settings.Get(WorkSchedule.HoursSetting));
+        }
+
+        /// <summary>Months and weekdays are written in the language of the app. The phone's own region
+        /// counts as long as it speaks that language.</summary>
+        private void SetCulture()
+        {
+            var own = CultureInfo.GetCultureInfo(Kit.W.Tag);
+            var culture = (CultureInfo)(Host.Region.TwoLetterISOLanguageName == own.TwoLetterISOLanguageName ? Host.Region : own).Clone();
+            // The calendar that is drawn is the Gregorian one, so its names have to be too.
+            if (culture.DateTimeFormat.Calendar is not GregorianCalendar && culture.OptionalCalendars.OfType<GregorianCalendar>().FirstOrDefault() is { } gregorian)
+            {
+                culture.DateTimeFormat.Calendar = gregorian;
+                // With it .NET takes patterns that put the year first. These languages write the day first.
+                (culture.DateTimeFormat.LongDatePattern, culture.DateTimeFormat.YearMonthPattern) = ("dddd d MMMM yyyy", "MMMM yyyy");
+            }
+            CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = culture;
+            CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = culture;
+            WeekStartManager.Initialize(culture.DateTimeFormat.FirstDayOfWeek);
+        }
+
+        private Ink? _ink;
+
+        private void DrawInk()
+        {
+            if (TopLevel.GetTopLevel(this) is { } top) _ink?.Draw(Bounds.Size, top.RenderScaling);
+        }
+
+        /// <summary>Draws everything again after a change of theme, accent or language.</summary>
+        internal void Restyle()
+        {
+            Kit = MakeKit();
+            SetCulture();
+            Build();
+        }
+
+        private void Build()
+        {
+            FontFamily = Kit.Sans;
+            Foreground = Kit.P.Flat("TextBrush");
+            Background = Kit.HasInk ? Kit.Ground("PaneBrush") : Kit.P.Flat("PaneBrush");
+            FlowDirection = Kit.W.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            if (Application.Current is { } app) app.RequestedThemeVariant = Kit.P.IsDark ? ThemeVariant.Dark : ThemeVariant.Light;
+            Calendar.Build();
+            Side.Build();
+            if (_calendarHost.Children.Count == 0) _calendarHost.Children.Add(Calendar);
+            PlacePanel();
+            ApplyFullScreen();
+        }
+
+        protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+        {
+            base.OnAttachedToVisualTree(e);
+            if (TopLevel.GetTopLevel(this) is not { } top) return;
+            top.ScalingChanged += (_, _) => DrawInk();
+            TopLevel.SetAutoSafeAreaPadding(this, false);
+            if (top.InsetsManager is { } insets)
+            {
+                insets.DisplayEdgeToEdgePreference = true;
+                // This comes after every layout. The keyboard's own event does not come when another app
+                // covers this one and takes the keyboard away with it.
+                insets.SafeAreaChanged += (_, _) => PlaceAgain();
+                // Android tells how high its bars are before the window knows its scale, and not again after.
+                top.ScalingChanged += (_, _) => PlaceAgain();
+            }
+            void PlaceAgain() => PlaceKeyboard(top.InputPane?.State == InputPaneState.Open, top.InputPane?.OccludedRect ?? default);
+            if (top.InputPane is { } keyboard) keyboard.StateChanged += (_, change) => PlaceKeyboard(change.NewState == InputPaneState.Open, change.EndRect);
+            top.BackRequested += (_, back) => back.Handled = Back();
+            PlaceSafely();
+            ApplyFullScreen();
+            if (_started) return;
+            _started = true;
+            // After the first picture, so the app shows up before it asks for a password.
+            Dispatcher.UIThread.Post(OpenCalendar, DispatcherPriority.Background);
+        }
+
+        private double _keyboard;
+
+        /// <summary>The parts of the screen that the system draws over: the status bar and the navigation bar.</summary>
+        internal Thickness Safe { get; private set; }
+
+        internal bool IsKeyboardOpen => _keyboard > 0;
+
+        private void PlaceKeyboard(bool open, Rect keyboard)
+        {
+            _keyboard = open && keyboard.Height > 0 && TopLevel.GetTopLevel(this) is { } top ? Math.Max(0, top.ClientSize.Height - keyboard.Top) : 0;
+            PlaceSafely();
+        }
+
+        private void PlaceSafely()
+        {
+            var top = TopLevel.GetTopLevel(this);
+            Safe = (Options.Is("FullScreen") ? Host.FullScreenEdges(top?.RenderScaling ?? 1) : null) ?? top?.InsetsManager?.SafeAreaPadding ?? default;
+            if (IsKeyboardOpen) Safe = new(Safe.Left, Safe.Top, Safe.Right, 0);
+            _root.Margin = new(0, 0, 0, _keyboard);
+            Calendar.Place();
+            Side.Place();
+            foreach (var layer in _layers) if (layer.View is Page page) page.Padding = Safe;
+        }
+
+        internal void ApplyFullScreen()
+        {
+            if (TopLevel.GetTopLevel(this)?.InsetsManager is { } insets) insets.IsSystemBarVisible = !Options.Is("FullScreen");
+            PlaceSafely();
+        }
+
+        internal void Browse(string address) => TopLevel.GetTopLevel(this)?.Launcher.LaunchUriAsync(new Uri("https://" + address));
+
+        // ---- The open Killendar ----
+
+        /// <summary>Opens the Killendar in use, or asks for its password first.</summary>
+        internal void OpenCalendar()
+        {
+            try
+            {
+                Store.Prepare();
+                // Opening a file that is gone would make an empty one under its name.
+                if (!File.Exists(EventStore.ActivePath))
+                {
+                    if (EventStore.ListKillendars() is not [var first, ..]) { Show(new WelcomePage(this), canBack: false); return; }
+                    EventStore.SetActive(first);
+                }
+                if (EventStore.ActiveIsEncrypted()) { Show(new UnlockPage(this), canBack: false); return; }
+                Store.Open(EventStore.ActivePath);
+                Opened();
+            }
+            catch (Exception ex) when (ex is not OutOfMemoryException)
+            {
+                Host.Log(ex);
+                // The file is there and stays as it is. Another one can be chosen.
+                Show(new FilesPage(this), canBack: false);
+                Toast(Kit.W.Of("Status_LoadError", ex.Message));
+            }
+        }
+
+        /// <summary>A Killendar has just been opened.</summary>
+        internal void Opened()
+        {
+            CloseAll();
+            Host.HideFromSwitcher(Store.HasPassword);
+            ShownCalendars.Reload(EventStore.ActiveFile);
+            Holidays.Load(Store, EventStore.ActiveFile);
+            Side.Build();
+            Calendar.Refresh();
+            if (!IsWide) ClosePanel(atOnce: true);
+            _ = Backup();
+        }
+
+        private async Task Backup()
+        {
+            var (_, error) = await Store.BackupIfDueWithErrorAsync(_now().DateTime);
+            if (error != null) Toast(Kit.W.Of("Status_BackupFailed", error));
+        }
+
+        /// <summary>Closes the Killendar. Nothing of it stays on the screen or in memory.</summary>
+        internal void PutAway()
+        {
+            Store.Close();
+            Holidays.Close();
+            ShownCalendars.CloseAll();
+            Calendar.Refresh();
+        }
+
+        private bool _working, _lockAfterwards;
+
+        /// <summary>Does something slow with the file off the screen's own thread. Until it is done,
+        /// nothing else can be touched and the app does not lock itself.</summary>
+        internal async Task Work(Action work, Action done, Action<Exception> failed)
+        {
+            var card = Kit.Card(Kit.Text(Kit.W["Phone_Working"], 17));
+            (card.HorizontalAlignment, card.VerticalAlignment) = (HorizontalAlignment.Center, VerticalAlignment.Center);
+            var wait = new Border { Background = new SolidColorBrush(Colors.Black, 0.6), Child = card };
+            _working = true;
+            Show(wait, canBack: false);
+            Exception? problem = null;
+            try { await Task.Run(work); }
+            catch (Exception ex) when (ex is not OutOfMemoryException) { Host.Log(ex); problem = ex; }
+            _working = false;
+            Close(wait);
+            try { if (problem == null) done(); else failed(problem); }
+            // Nobody waits for this task, so nobody else would hear of it.
+            catch (Exception ex) when (ex is not OutOfMemoryException) { Host.Log(ex); Toast(ex.Message); }
+            if (!_lockAfterwards) return;
+            _lockAfterwards = false;
+            Lock();
+        }
+
+        // ---- Locking ----
+
+        /// <summary>Puts the app behind its password.</summary>
+        internal void Lock()
+        {
+            if (_working) { _lockAfterwards = true; return; }
+            if (!Store.HasPassword) return;
+            PutAway();
+            CloseAll();
+            ClosePanel(atOnce: true);
+            Show(new UnlockPage(this), canBack: false);
+        }
+
+        /// <summary>The app went out of sight. The system may end it at any time from here on.</summary>
+        internal void Left()
+        {
+            IsAway = true;
+            if (_locks.Left()) Lock();
+        }
+
+        /// <summary>The window is going away for good. Another one may follow in the same process.</summary>
+        internal void Ended() => PutAway();
+
+        /// <summary>Nobody is looking at the app, so it asks for nothing.</summary>
+        internal bool IsAway { get; private set; }
+
+        internal void Returned()
+        {
+            IsAway = false;
+            if (_locks.Returned()) Lock();
+            else (Front as UnlockPage)?.Greet();
+            Calendar.NewDay();
+        }
+
+        internal void ScreenLocked()
+        {
+            IsAway = true;
+            if (_locks.ScreenLocked()) Lock();
+        }
+
+        // ---- Pages and questions in front ----
+
+        internal void Show(Control view, Action? closed = null, bool canBack = true)
+        {
+            if (view is Page page) page.Padding = Safe;
+            _layers.Add(new(view, closed, canBack));
+            _front.Children.Add(view);
+        }
+
+        internal void Close(Control view)
+        {
+            int at = _layers.FindIndex(l => ReferenceEquals(l.View, view));
+            if (at < 0) return;
+            var layer = _layers[at];
+            _layers.RemoveAt(at);
+            _front.Children.Remove(view);
+            layer.Closed?.Invoke();
+        }
+
+        internal void CloseAll()
+        {
+            while (_layers.Count > 0) Close(_layers[^1].View);
+        }
+
+        internal Control? Front => _layers.Count > 0 ? _layers[^1].View : null;
+
+        /// <summary>Back, from the button or the gesture. False leaves it to the system, which leaves the app.</summary>
+        internal bool Back()
+        {
+            if (_layers.Count > 0)
+            {
+                if (!_layers[^1].CanBack) return false;
+                Close(_layers[^1].View);
+                return true;
+            }
+            if (!_panelOpen || IsWide) return false;
+            ClosePanel();
+            return true;
+        }
+
+        /// <summary>A line that says what happened and goes away by itself.</summary>
+        internal void Toast(string text)
+        {
+            if (_toast != null) _root.Children.Remove(_toast);
+            _toastEnds?.Stop();
+            _toast = new Border
+            {
+                Child = Kit.Text(text, 14.5, "MenuTextBrush"),
+                Background = Kit.Ground("MenuBackgroundBrush"),
+                BorderBrush = Kit.P["MenuBorderBrush"],
+                BorderThickness = new(1),
+                CornerRadius = new(8),
+                Padding = new(16, 10),
+                Margin = new(24, 0, 24, 46 + Safe.Bottom),
+                MaxWidth = 480,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Bottom,
+                IsHitTestVisible = false,
+            };
+            AutomationProperties.SetLiveSetting(_toast, AutomationLiveSetting.Polite);
+            AutomationProperties.SetName(_toast, text);
+            Grid.SetColumnSpan(_toast, 2);
+            _root.Children.Add(_toast);
+            _toastEnds = new DispatcherTimer(TimeSpan.FromSeconds(Math.Clamp(text.Length / 14.0, 3, 9)), DispatcherPriority.Background, (timer, _) =>
+            {
+                ((DispatcherTimer)timer!).Stop();
+                if (_toast != null) _root.Children.Remove(_toast);
+                _toast = null;
+            });
+            _toastEnds.Start();
+        }
+
+        // ---- The panel ----
+
+        internal bool IsWide => Bounds.Width >= TabletWidth && Bounds.Height + _keyboard >= TabletHeight;
+        internal bool IsPanelOpen => _panelOpen;
+
+        private double Wide => Math.Min(Math.Min(PanelWidth + Safe.Left, Math.Max(300, Bounds.Width * 0.85)), Math.Max(0, Bounds.Width - 44));
+
+        private bool _wasWide;
+        private Size _measuredFor;
+
+        // With the screen off, Android leaves a surface one pixel wide to measure for and the app is still
+        // placed on the whole screen. Once the right size is back, everything has its right size again, but
+        // a control that is given the same place as before does not place what is in it again.
+        protected override Size MeasureOverride(Size available)
+        {
+            var size = base.MeasureOverride(available);
+            if (available != _measuredFor)
+            {
+                _measuredFor = available;
+                foreach (var inside in this.GetSelfAndVisualDescendants().OfType<Layoutable>()) inside.InvalidateArrange();
+            }
+            return size;
+        }
+
+        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+        {
+            base.OnPropertyChanged(change);
+            if (change.Property != BoundsProperty || Side == null) return;
+            if (IsWide != _wasWide && Bounds.Width > 0)
+            {
+                _wasWide = IsWide;
+                // Beside the calendar it is where it was last left, and over it it starts out of the way.
+                _panelOpen = IsWide && Options.Is("PanelBeside", true);
+            }
+            PlacePanel();
+            DrawInk();
+        }
+
+        private void PlacePanel()
+        {
+            var home = IsWide ? _beside : _over;
+            if (Side.Parent is Panel other && !ReferenceEquals(other, home)) other.Children.Remove(Side);
+            if (Side.Parent == null) home.Children.Add(Side);
+            Side.Width = IsWide ? PanelWidth + Safe.Left : Wide;
+            _over.Width = Wide;
+            Settle(animate: false);
+        }
+
+        internal void OpenPanel()
+        {
+            if (!Store.IsOpen) return;
+            _panelOpen = true;
+            if (IsWide) Options.Set("PanelBeside", true);
+            Settle();
+        }
+
+        internal void ClosePanel(bool atOnce = false)
+        {
+            _panelOpen = false;
+            if (IsWide && !atOnce) Options.Set("PanelBeside", false);
+            Settle(!atOnce);
+        }
+
+        private void Settle(bool animate = true)
+        {
+            _beside.IsVisible = IsWide && _panelOpen;
+            Slide(_panelOpen ? 0 : -Wide, animate);
+            Calendar.Place();
+        }
+
+        // Where text runs from right to left the whole app is mirrored, and so is this.
+        private void Slide(double to, bool animate)
+        {
+            bool shown = !IsWide && (to > -Wide || _swiping);
+            bool slides = animate && Moves;
+            _slide.Transitions = slides ? [new DoubleTransition { Property = TranslateTransform.XProperty, Duration = TimeSpan.FromMilliseconds(190), Easing = new CubicEaseOut() }] : null;
+            _scrim.Transitions = slides ? [new DoubleTransition { Property = OpacityProperty, Duration = TimeSpan.FromMilliseconds(190) }] : null;
+            if (shown) _over.IsVisible = _scrim.IsVisible = true;
+            _slide.X = IsWide ? 0 : to;
+            _scrim.Opacity = IsWide || Wide == 0 ? 0 : 1 + to / Wide;
+            if (shown) return;
+            // Out of sight it must also be out of the way of keys and screen readers.
+            void Hide() { if (!_panelOpen && !_swiping || IsWide) _over.IsVisible = _scrim.IsVisible = false; }
+            if (slides) DispatcherTimer.RunOnce(Hide, TimeSpan.FromMilliseconds(210)); else Hide();
+        }
+
+        // ---- The swipe ----
+
+        private Point _swipeFrom;
+        private ulong _swipeSince;
+        private bool _swipeMayStart, _swiping;
+        private double _swipeStartX;
+
+        private void SwipePressed(object? sender, PointerPressedEventArgs e)
+        {
+            _swipeMayStart = e.Pointer.Type == PointerType.Touch && e.Pointer.IsPrimary && !IsWide && Store.IsOpen && _layers.Count == 0;
+            (_swipeFrom, _swipeSince) = (e.GetPosition(this), e.Timestamp);
+        }
+
+        private void SwipeMoved(object? sender, PointerEventArgs e)
+        {
+            if (!_swipeMayStart && !_swiping) return;
+            var moved = e.GetPosition(this) - _swipeFrom;
+            if (!_swiping)
+            {
+                // Up and down is for the months and for scrolling.
+                if (Math.Abs(moved.Y) > 14) { _swipeMayStart = false; return; }
+                if (Math.Abs(moved.X) < 14 || Math.Abs(moved.X) < Math.Abs(moved.Y) * 1.5) return;
+                if (moved.X > 0 == _panelOpen) { _swipeMayStart = false; return; }
+                _swiping = true;
+                _swipeStartX = moved.X;
+                e.Pointer.Capture(this);
+            }
+            double x = (_panelOpen ? 0 : -Wide) + moved.X - _swipeStartX;
+            Slide(Math.Clamp(x, -Wide, 0), animate: false);
+            e.Handled = true;
+        }
+
+        private void SwipeReleased(object? sender, PointerReleasedEventArgs e)
+        {
+            _swipeMayStart = false;
+            if (!_swiping) return;
+            _swiping = false;
+            e.Pointer.Capture(null);
+            e.Handled = true;
+            double moved = e.GetPosition(this).X - _swipeFrom.X, speed = moved / Math.Max(1, e.Timestamp - _swipeSince);
+            // A flick is enough. A slow drag has to pass the middle.
+            bool open = Math.Abs(speed) > 0.45 ? speed > 0 : _slide.X > -Wide / 2;
+            if (open) OpenPanel(); else ClosePanel();
+        }
+
+        protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
+        {
+            base.OnPointerCaptureLost(e);
+            if (!_swiping) return;
+            _swiping = false;
+            Settle();
+        }
+
+        // ---- Keys of a real keyboard ----
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            if (e.Handled) return;
+            if (e.Key == Key.Escape) { e.Handled = Back(); return; }
+            if (_layers.Count > 0 || !Store.IsOpen || e.KeyModifiers != KeyModifiers.None) return;
+            switch (e.Key)
+            {
+                case Key.F9: if (_panelOpen) ClosePanel(); else OpenPanel(); break;
+                case Key.T: Calendar.GoTo(Today); break;
+                default: return;
+            }
+            e.Handled = true;
+        }
+    }
+}
