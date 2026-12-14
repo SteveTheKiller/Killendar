@@ -16,6 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - With two monitors at different scales, Killendar stays sharp on both instead of blurring on one.
 - A locked Killendar brought back from the tray asks for its password again, instead of staying blank after an earlier Cancel.
 - Address suggestions appear in every interface language, not only English, German and French. The list uses the theme's colors instead of black text on a dark background, and long addresses wrap.
+- Agenda keeps a time like 10:30 AM - 11:30 AM on one line.
 - On the command line, `create --help` and `agenda --help` print that command's help, even when Killendar is closed or locked.
 - Import, export and reminder messages read correctly when the count is one, in all 18 languages that got it wrong.
 - Escape closes Categories, Manage Killendars, the password prompt and the reminders window, like every other dialog.
