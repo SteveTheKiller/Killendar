@@ -15,6 +15,10 @@ namespace Killendar.Screens
         /// <summary>The phone's own language and region, whatever the app is set to.</summary>
         internal virtual CultureInfo Region => CultureInfo.CurrentCulture;
 
+        /// <summary>The phone's own switch for the 24-hour clock, which the region does not know about.
+        /// Null where there is none.</summary>
+        internal virtual bool? Uses24Hours => null;
+
         /// <summary>Who signed the app, and the SHA-256 of the certificate. The system has checked the
         /// signature before it installed the app. Null when there is none.</summary>
         internal virtual (string Publisher, string Thumbprint)? Signature => null;

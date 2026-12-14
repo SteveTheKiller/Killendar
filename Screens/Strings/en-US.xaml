@@ -52,4 +52,9 @@
     <sys:String x:Key="Str_Phone_UseFingerprint">Use fingerprint</sys:String>
     <sys:String x:Key="Str_Phone_UsePassword">Use password</sys:String>
     <sys:String x:Key="Str_Phone_UnlockTitle">Unlock {0}</sys:String>
+
+    <!-- Instead of the Windows app's texts, which name Windows. -->
+    <sys:String x:Key="Str_Date_FollowWindows">Follow the phone</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">Repeat on a time zone the file defines and this phone does not have, so they keep their first date's times: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. {0} repeat on a time zone this phone does not have and keep their first date's times</sys:String>
 </ResourceDictionary>

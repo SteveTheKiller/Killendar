@@ -12,8 +12,8 @@ namespace Killendar.Screens
     internal sealed class AgendaView : CalendarView
     {
         // The setting and the lengths are the Windows app's.
-        private static readonly int[] Lengths = [7, 14, 30, 60, 90, 180, 365];
-        private static int Days => Lengths.Contains(Options.Number("AgendaDays", 60)) ? Options.Number("AgendaDays", 60) : 60;
+        internal static readonly int[] Lengths = [7, 14, 30, 60, 90, 180, 365];
+        internal static int Days => Lengths.Contains(Options.Number("AgendaDays", 60)) ? Options.Number("AgendaDays", 60) : 60;
 
         private readonly StackPanel _list = new() { Spacing = 6, Margin = new(12, 4, 12, 12), MaxWidth = 720 };
         private readonly ScrollViewer _scroll;

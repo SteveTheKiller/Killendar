@@ -30,6 +30,8 @@ namespace Killendar.Screens.Tests
         internal override string CacheFolder { get; } = Directory.CreateDirectory(Path.Combine(TestScratch.Profile, "cache")).FullName;
         internal override string Version => "2.0.0";
         internal override CultureInfo Region => CultureInfo.GetCultureInfo("en-US");
+        internal bool? Clock { get; set; }
+        internal override bool? Uses24Hours => Clock;
         internal (string Publisher, string Thumbprint)? Signed { get; set; }
         internal override (string Publisher, string Thumbprint)? Signature => Signed;
         internal string? App { get; set; }
@@ -105,6 +107,10 @@ namespace Killendar.Screens.Tests
             Set("FilePath", Path.Combine(folder, "settings.json"));
             Set("_cache", null);
             Settings.Set("KillendarDataDir", Path.Combine(folder, "calendars"));
+            // The engine keeps the last choice for as long as the process runs.
+            DateFormatManager.SetSetting = (_, _) => { };
+            DateFormatManager.Apply(DateStyle.Iso);
+            DateFormatManager.ApplyTime(TimeStyle.FollowWindows);
         }
 
         /// <summary>A calendar with these appointments in it. The last one made is the one in use.</summary>

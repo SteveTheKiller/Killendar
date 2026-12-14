@@ -102,6 +102,13 @@ namespace Killendar.Screens
             WorkSchedule.Load(Settings.Get(WorkSchedule.DaysSetting), Settings.Get(WorkSchedule.HoursSetting));
         }
 
+        /// <summary>The phone's own settings may have changed while the app was out of sight.</summary>
+        internal void FollowPhone()
+        {
+            SetCulture();
+            if (Store.IsOpen) Calendar.Refresh();
+        }
+
         /// <summary>Months and weekdays are written in the language of the app. The phone's own region
         /// counts as long as it speaks that language.</summary>
         private void SetCulture()
@@ -115,6 +122,8 @@ namespace Killendar.Screens
                 // With it .NET takes patterns that put the year first. These languages write the day first.
                 (culture.DateTimeFormat.LongDatePattern, culture.DateTimeFormat.YearMonthPattern) = ("dddd d MMMM yyyy", "MMMM yyyy");
             }
+            if (Host.Uses24Hours is { } whole) culture.DateTimeFormat.ShortTimePattern = whole ? "HH:mm" : "h:mm tt";
+            if (string.IsNullOrWhiteSpace(culture.DateTimeFormat.AMDesignator)) (culture.DateTimeFormat.AMDesignator, culture.DateTimeFormat.PMDesignator) = ("AM", "PM");
             CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = culture;
             CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = culture;
             WeekStartManager.Initialize(culture.DateTimeFormat.FirstDayOfWeek);

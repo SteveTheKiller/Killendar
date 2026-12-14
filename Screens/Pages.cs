@@ -392,7 +392,69 @@ namespace Killendar.Screens
             int minutes = LockRules.Minutes;
             string After(int m) => m < 0 ? W["Lock_IdleNever"] : m == 0 ? W["Phone_AtOnce"] : m == 1 ? W["Phone_OneMinute"] : W.Of("Lock_IdleMinutes", m);
             Pick(all, W["Phone_LockAfter"], After(minutes), LockRules.Choices.Select(m => (After(m), m == minutes, (Action)(() => Options.Set(LockRules.AfterMinutes, m)))));
+
+            all.Children.Add(Heading(W["TT_DateSettings"]));
+            FillDates(all);
+
+            // A choice fills the page again. What was in sight stays there.
+            double at = Scrolled()?.Offset.Y ?? 0;
             Child = Titled(W["Settings_Title"], all);
+            if (at == 0) return;
+            UpdateLayout();
+            Scrolled()!.Offset = new(0, at);
+        }
+
+        private ScrollViewer? Scrolled() => (Child as Panel)?.Children.OfType<ScrollViewer>().FirstOrDefault();
+
+        private void FillDates(StackPanel all)
+        {
+            var names = CultureInfo.CurrentCulture.DateTimeFormat;
+            // The Windows app has these as small headings that begin without a capital.
+            string Name(string key) { string text = W[key]; return char.ToUpper(text[0], CultureInfo.CurrentCulture) + text[1..]; }
+            (string, bool, Action) One(string text, bool isOn, Action action) => (text, isOn, () => { action(); App.Calendar.Refresh(); });
+            void Work(string setting, string value)
+            {
+                Settings.Set(setting, value);
+                WorkSchedule.Load(Settings.Get(WorkSchedule.DaysSetting), Settings.Get(WorkSchedule.HoursSetting));
+            }
+
+            string Date(DateStyle style) => W["Date_" + style];
+            Pick(all, Name("Lbl_DateFormat"), Date(DateFormatManager.Current), Enum.GetValues<DateStyle>().Select(s => One(Date(s), s == DateFormatManager.Current, () => DateFormatManager.Apply(s))));
+            string Clock(TimeStyle style) => W[style switch { TimeStyle.TwelveHour => "Time_12", TimeStyle.TwentyFourHour => "Time_24", _ => "Date_FollowWindows" }];
+            Pick(all, Name("Lbl_TimeFormat"), Clock(DateFormatManager.CurrentTime), Enum.GetValues<TimeStyle>().Select(s => One(Clock(s), s == DateFormatManager.CurrentTime, () => DateFormatManager.ApplyTime(s))));
+            string Start(WeekStartStyle style) => style switch { WeekStartStyle.Sunday => names.GetDayName(DayOfWeek.Sunday), WeekStartStyle.Monday => names.GetDayName(DayOfWeek.Monday), _ => W["Date_FollowWindows"] };
+            Pick(all, Name("Lbl_WeekStart"), Start(WeekStartManager.Current), Enum.GetValues<WeekStartStyle>().Select(s => One(Start(s), s == WeekStartManager.Current, () => WeekStartManager.Apply(s))));
+
+            all.Children.Add(K.Text(Name("Lbl_WorkDays")));
+            all.Children[^1].Margin = new(0, 14, 0, 8);
+            var days = new Avalonia.Controls.Primitives.UniformGrid { Columns = 7, ColumnSpacing = 5 };
+            for (int i = 0; i < 7; i++)
+            {
+                var day = (DayOfWeek)(((int)WeekStartManager.FirstDay + i) % 7);
+                var chip = K.Chip(names.GetShortestDayName(day), WorkSchedule.IsWorkday(day), () =>
+                {
+                    var chosen = WorkSchedule.Days.ToHashSet();
+                    if (!chosen.Remove(day)) chosen.Add(day);
+                    if (chosen.Count > 0) Work(WorkSchedule.DaysSetting, WorkSchedule.FormatDays(chosen));
+                    App.Calendar.Refresh();
+                    Fill();
+                }, heard: names.GetDayName(day));
+                (chip.Padding, chip.MinWidth, chip.HorizontalAlignment) = (default, 0, HorizontalAlignment.Stretch);
+                days.Children.Add(chip);
+            }
+            all.Children.Add(new Border { Child = days, Padding = new(0, 0, 0, 12), BorderBrush = K.P.Flat("CardBorderBrush"), BorderThickness = new(0, 0, 0, 1) });
+
+            string Hour(int hour) => hour == 24 ? W["Work_EndOfDay"] : DateFormatManager.Time(DateTime.Today.AddHours(hour));
+            int from = WorkSchedule.StartHour, to = WorkSchedule.EndHour;
+            Pick(all, W["Work_StartsA11y"], Hour(from), Enumerable.Range(0, to).Select(h => One(Hour(h), h == from, () => Work(WorkSchedule.HoursSetting, WorkSchedule.FormatHours(h, to)))));
+            Pick(all, W["Work_EndsA11y"], Hour(to), Enumerable.Range(from + 1, 24 - from).Select(h => One(Hour(h), h == to, () => Work(WorkSchedule.HoursSetting, WorkSchedule.FormatHours(from, h)))));
+
+            string Length(int count) => W.Of("Agenda_Days", count);
+            Pick(all, Name("Lbl_AgendaDays"), Length(AgendaView.Days), AgendaView.Lengths.Select(d => One(Length(d), d == AgendaView.Days, () => Options.Set("AgendaDays", d))));
+            string Ahead(int? minutes) => Reminders.Label(minutes, false, key => W[key["Str_".Length..]]);
+            int? reminder = Reminders.ParseDefault(Settings.Get(Reminders.DefaultSetting));
+            Pick(all, Name("Lbl_DefaultReminder"), Ahead(reminder), Reminders.Choices.Select(m => (int?)m).Prepend(null).Select(m =>
+                (Ahead(m), m == reminder, (Action)(() => Settings.Set(Reminders.DefaultSetting, m?.ToString(CultureInfo.InvariantCulture) ?? "")))));
         }
 
         private void Pick(StackPanel all, string title, string now, IEnumerable<(string Text, bool IsChosen, Action Action)> choices) =>
