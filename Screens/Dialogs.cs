@@ -13,7 +13,7 @@ using Killendar.Services;
 namespace Killendar.Screens
 {
     /// <summary>Something that covers the whole screen, with a title and a way back at the top.</summary>
-    internal class Page : Border
+    internal class Page : Surface
     {
         protected AppView App { get; }
         protected Kit K => App.Kit;
@@ -23,6 +23,7 @@ namespace Killendar.Screens
         {
             App = app;
             Background = app.Kit.Ground("BackgroundBrush");
+            Cover(app.Kit.P);
         }
 
         /// <summary>Back was asked for. A page with something to lose asks first.</summary>
@@ -256,7 +257,7 @@ namespace Killendar.Screens
             var head = Head(app.Kit, title, body);
             Panel all = head;
             double room = Kit.CardPadding, corner = app.Kit.CardCorner;
-            if (below != null)
+            if (below != null && beside == null)
             {
                 DockPanel.SetDock(head, Dock.Top);
                 DockPanel.SetDock(below, Dock.Bottom);
@@ -268,9 +269,19 @@ namespace Killendar.Screens
             {
                 DockPanel.SetDock(head, Dock.Top);
                 head.Margin = new(4, 2, 4, 8);
-                var edge = new Border { BorderBrush = app.Kit.P["MenuBorderBrush"], BorderThickness = new(1, 0, 0, 0), Child = new Scroller(beside, new(6, 0, room, room), new(0, 0, corner, 0)) { Margin = new(0, 0, -room, -room) } };
+                // With something below them they end there and not at the edge of the card.
+                var (end, round) = below == null ? (room, corner) : (0, 0);
+                var edge = new Border { BorderBrush = app.Kit.P["MenuBorderBrush"], BorderThickness = new(1, 0, 0, 0), Child = new Scroller(beside, new(6, 0, room, end), new(0, 0, round, 0)) { Margin = new(0, 0, -room, -end) } };
                 Grid.SetColumn(edge, 1);
-                all = new DockPanel { Children = { head, new Grid { ColumnDefinitions = new("*,Auto"), Children = { new Scroller(content, new(room, 0, 6, room), new(0, 0, 0, corner)) { Margin = new(-room, 0, 0, -room) }, edge } } } };
+                var both = new DockPanel { Children = { head } };
+                if (below != null)
+                {
+                    var foot = new Border { BorderBrush = app.Kit.P["MenuBorderBrush"], BorderThickness = new(0, 1, 0, 0), Margin = new(-room, 0), Padding = new(room, 4, room, 0), Child = below };
+                    DockPanel.SetDock(foot, Dock.Bottom);
+                    both.Children.Add(foot);
+                }
+                both.Children.Add(new Grid { ColumnDefinitions = new("*,Auto"), Children = { new Scroller(content, new(room, 0, 6, end), new(0, 0, 0, round)) { Margin = new(-room, 0, 0, -end) }, edge } });
+                all = both;
             }
             var dialog = new Dialog(app, all, scrolls: beside == null && below == null, width);
             app.Show(dialog, closed);
@@ -345,7 +356,11 @@ namespace Killendar.Screens
                 if (theme == k.P.Theme) row.Loaded += (_, _) => row.BringIntoView();
                 all.Children.Add(row);
             }
-            dialog = Custom(app, w["TT_Theme"], all, beside: pills);
+            string name = w["Theme_FilmGrain"];
+            var grain = k.Switch(Grain.IsOn, name, on => Grain.Turn(app, on));
+            Grid.SetColumn(grain, 1);
+            var line = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 14, Margin = new(8, 0, 4, 0), Children = { k.Text(name), grain } };
+            dialog = Custom(app, w["TT_Theme"], all, beside: pills, below: line);
         }
     }
 }

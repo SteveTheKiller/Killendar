@@ -130,7 +130,9 @@ namespace Killendar.Screens
             if (today) number.FontWeight = FontWeight.Bold;
             var dots = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3, Height = 6, HorizontalAlignment = HorizontalAlignment.Center };
             foreach (var one in On(day).Take(4)) dots.Children.Add(new Ellipse { Width = 6, Height = 6, Fill = chosen ? K.P.Flat("SelectionFg") : Pane.ColorOf(one) });
-            cell.Content = new StackPanel { Spacing = 4, VerticalAlignment = VerticalAlignment.Center, Children = { number, dots } };
+            var all = new Panel { Children = { new StackPanel { Spacing = 4, VerticalAlignment = VerticalAlignment.Center, Children = { number, dots } } } };
+            if (chosen || !inMonth) all.Children.Insert(0, new Grain(K.P));   // its color covers what is behind the month
+            cell.Content = all;
             cell.BorderBrush = K.P["PrimaryBrush"];
             cell.BorderThickness = new(today && !chosen ? 1 : 0);
             cell.Colors(chosen ? K.P["SelectionBg"] : !inMonth ? K.P["CalendarOutsideMonthBrush"] : WorkSchedule.IsDayOff(day) ? K.P["CalendarWeekendBrush"] : null,

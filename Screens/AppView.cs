@@ -26,7 +26,7 @@ namespace Killendar.Screens
         private const double TabletWidth = 700, TabletHeight = 560, PanelWidth = 350;
 
         private readonly Grid _root = new() { ColumnDefinitions = new("Auto,*") };
-        private readonly Panel _calendarHost = new(), _beside = new(), _over = new(), _front = new();
+        private readonly Panel _grain = new(), _calendarHost = new(), _beside = new(), _over = new(), _front = new();
         private readonly Border _scrim = new() { Background = new SolidColorBrush(Colors.Black, 0.66), IsVisible = false, Opacity = 0 };
         private readonly TranslateTransform _slide = new();
         private readonly List<Layer> _layers = [];
@@ -56,7 +56,7 @@ namespace Killendar.Screens
             _over.HorizontalAlignment = HorizontalAlignment.Left;
             _over.RenderTransform = _slide;
             _scrim.Tapped += (_, _) => ClosePanel();
-            Content = _root;
+            Content = new Panel { Children = { _grain, _root } };
             AddHandler(PointerPressedEvent, SwipePressed, RoutingStrategies.Tunnel, true);
             AddHandler(PointerMovedEvent, SwipeMoved, RoutingStrategies.Tunnel, true);
             AddHandler(PointerReleasedEvent, SwipeReleased, RoutingStrategies.Tunnel, true);
@@ -153,6 +153,8 @@ namespace Killendar.Screens
             FontFamily = Kit.Sans;
             Foreground = Kit.P.Flat("TextBrush");
             Background = Kit.HasInk ? Kit.Ground("PaneBrush") : Kit.P.Flat("PaneBrush");
+            _grain.Children.Clear();
+            _grain.Children.Add(new Grain(Kit.P));
             FlowDirection = Kit.W.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             if (Application.Current is { } app) app.RequestedThemeVariant = Kit.P.IsDark ? ThemeVariant.Dark : ThemeVariant.Light;
             Calendar.Build();
@@ -478,7 +480,7 @@ namespace Killendar.Screens
         {
             if (_toast != null) _root.Children.Remove(_toast);
             _toastEnds?.Stop();
-            _toast = new Border
+            var toast = new Surface
             {
                 Child = Kit.Text(text, 14.5, "MenuTextBrush"),
                 Background = Kit.Ground("MenuBackgroundBrush"),
@@ -492,6 +494,8 @@ namespace Killendar.Screens
                 VerticalAlignment = VerticalAlignment.Bottom,
                 IsHitTestVisible = false,
             };
+            toast.Cover(Kit.P);
+            _toast = toast;
             AutomationProperties.SetLiveSetting(_toast, AutomationLiveSetting.Polite);
             AutomationProperties.SetName(_toast, text);
             Grid.SetColumnSpan(_toast, 2);

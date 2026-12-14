@@ -33,6 +33,11 @@
     <Compile Include="..\Controls\LanguageFlags.cs" Link="LanguageFlags.cs" />
   </ItemGroup>
 
+  <!-- The film grain, the same way (Grain.cs). -->
+  <ItemGroup>
+    <Compile Include="..\Controls\GrainTexture.cs" Link="GrainTexture.cs" />
+  </ItemGroup>
+
   <!-- The Windows app's own themes and texts, read as plain XML (Palette.cs, Words.cs), so that there
        is one copy of each. Texts only a phone needs are in Strings here. -->
   <ItemGroup>

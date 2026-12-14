@@ -56,6 +56,7 @@ namespace System.Windows
         public bool IsHitTestVisible { get; set; }
         public VerticalAlignment VerticalAlignment { get; set; }
         public void SetResourceReference(object property, string name) { }
+        public object? FindName(string name) => null;
     }
 }
 
@@ -87,7 +88,7 @@ namespace System.Windows.Shapes
 
 namespace System.Windows.Media
 {
-    internal enum Stretch { Fill }
+    internal enum Stretch { Fill, None }
 
     internal static class ColorConverter
     {

@@ -56,6 +56,10 @@ namespace Killendar.Screens
         internal string Theme { get; }
         internal string Accent { get; }
 
+        /// <summary>How strong the film grain is. 98SE has none, and Black only its bright specks.</summary>
+        internal double GrainOpacity { get; private set; }
+        internal bool GrainHighlightsOnly { get; private set; }
+
         internal static bool HasAccents(string theme) => theme is "Dark" or "Light" or "Black" or "98SE" or "TrashPolka";
 
         private static string BuiltInAccent(string theme) => theme == "TrashPolka" ? "Red" : "Green";
@@ -127,6 +131,12 @@ namespace Killendar.Screens
                         break;
                     case "CornerRadius":
                         _corners[key] = double.Parse(element.Value.Split(',')[0], CultureInfo.InvariantCulture);
+                        break;
+                    case "Double" when key == "GrainOpacity":
+                        GrainOpacity = double.Parse(element.Value, CultureInfo.InvariantCulture);
+                        break;
+                    case "Boolean" when key == "GrainHighlightsOnly":
+                        GrainHighlightsOnly = bool.Parse(element.Value);
                         break;
                 }
             }

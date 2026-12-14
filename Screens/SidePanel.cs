@@ -8,7 +8,7 @@ using Avalonia.Media;
 namespace Killendar.Screens
 {
     /// <summary>The app's name, the file, the views and the icon rail on the inner edge.</summary>
-    internal sealed class SidePanel(AppView app) : Border
+    internal sealed class SidePanel(AppView app) : Surface
     {
         private const double RailWidth = 50;
 
@@ -20,6 +20,7 @@ namespace Killendar.Screens
             Background = K.Ground("BackgroundBrush");
             BorderBrush = K.P.Flat("PaneBorderBrush");
             BorderThickness = new(0, 0, 1, 0);
+            Cover(K.P);
 
             // On a narrow screen it gets smaller, never cut off.
             var brand = new Viewbox

@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Headless;
 using Avalonia.VisualTree;
 using Killendar.Services;
 using Xunit;
@@ -51,6 +52,38 @@ namespace Killendar.Screens.Tests
             phone.Settle();
             Assert.Equal((full, 0), (scroll.ShadowAbove, scroll.ShadowBelow));
             phone.Picture("language-end-" + theme);
+        }, () => { Busy(); Settings.Set("Theme", theme); });
+
+        // The colors in an empty piece of the month's ground and in the side panel's.
+        private static int ColorsIn(Phone phone, PixelRect part)
+        {
+            phone.Settle();
+            using var frame = phone.Window.CaptureRenderedFrame()!;
+            var pixels = new int[part.Width * part.Height];
+            var held = System.Runtime.InteropServices.GCHandle.Alloc(pixels, System.Runtime.InteropServices.GCHandleType.Pinned);
+            try { frame.CopyPixels(part, held.AddrOfPinnedObject(), pixels.Length * 4, part.Width * 4); }
+            finally { held.Free(); }
+            return pixels.Distinct().Count();
+        }
+
+        [Theory]
+        [InlineData("Dark", true)]
+        [InlineData("Delirium", true)]
+        [InlineData("98SE", false)]
+        public Task TheFilmGrainIsOnTheGroundsAndCanBeTurnedOff(string theme, bool has) => Phone.Run(phone =>
+        {
+            // Below the last appointment, where the app has nothing else.
+            var empty = new PixelRect(60, 640, 1, 50);
+            Assert.Equal(has, ColorsIn(phone, empty) > 10);
+            phone.Picture("grain-month-" + theme);
+            Open(phone, "TT_Theme");
+            phone.Picture("grain-menu-" + theme);
+            phone.Tap("Film Grain");
+            Assert.Equal("0", Settings.Get("FilmGrain"));
+            phone.Picture("grain-off-" + theme);
+            phone.App.Back();
+            phone.App.ClosePanel(atOnce: true);
+            Assert.Equal(1, ColorsIn(phone, empty));
         }, () => { Busy(); Settings.Set("Theme", theme); });
 
         [Fact]
