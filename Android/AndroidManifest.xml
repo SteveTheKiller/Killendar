@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="internalOnly">
+  <!-- Calendars stay out of Google's backup and out of a move to another phone. Copies are made by hand.
+       The app has no permission for the internet and sends nothing anywhere. -->
+  <application android:label="Killendar" android:icon="@mipmap/app_icon" android:supportsRtl="true"
+               android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/no_backup">
+    <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.files"
+              android:exported="false" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/shared_files" />
+    </provider>
+  </application>
+  <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+  <!-- Reminders. The phone asks about notifications when the first reminder is set. Alarms at the minute
+       are part of what a calendar is, so from Android 13 on nobody is asked about those. -->
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+  <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <uses-permission android:name="android.permission.VIBRATE" />
+</manifest>

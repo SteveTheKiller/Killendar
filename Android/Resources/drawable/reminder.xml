@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The sign in the status bar. Android takes only its shape: the calendar of the app's own icons (Icons.cs). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp"
+        android:viewportWidth="24" android:viewportHeight="24">
+  <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M3,5 L21,5 L21,21 L3,21 Z M3,10 L21,10 M8,2.5 L8,7 M16,2.5 L16,7 M8,15.5 L11,18 L16,13" />
+</vector>
