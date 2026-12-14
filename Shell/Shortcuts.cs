@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 
 // The Killendar - keyboard shortcuts. Partial of MainWindow.
@@ -370,7 +371,7 @@ namespace Killendar.Shell
             // they are not inside the editor's tree); a check box or chip in the editor uses the
             // arrows to move between its neighbors.
             bool owner = focused is ComboBox || focused is ComboBoxItem ||
-                         (inEditor && focused is System.Windows.Controls.Primitives.ToggleButton);
+                         (inEditor && focused is ToggleButton);
             return owner && (key is >= Key.A and <= Key.Z || key is >= Key.D0 and <= Key.D9 ||
                              key is Key.Left or Key.Right or Key.OemComma or Key.OemPeriod);
         }
@@ -382,23 +383,23 @@ namespace Killendar.Shell
         /// keyboard users: Tab, Shift+Tab, Space and Enter reach the title-bar buttons (and the modifier
         /// press that starts Shift+Tab), and the window menu keys Alt+F4 and Alt+Space are never taken.
         /// Anything else still asks for the password.</summary>
-        internal static LockedKeyAction Decide(bool isLocked, bool declined, System.Windows.Input.Key key,
-            System.Windows.Input.Key systemKey, System.Windows.Input.ModifierKeys modifiers)
+        internal static LockedKeyAction Decide(bool isLocked, bool declined, Key key,
+            Key systemKey, ModifierKeys modifiers)
         {
             if (!isLocked) return LockedKeyAction.PassThrough;
-            var real = key == System.Windows.Input.Key.System ? systemKey : key;
-            if (key == System.Windows.Input.Key.System &&
-                (real == System.Windows.Input.Key.F4 || real == System.Windows.Input.Key.Space))
+            var real = key == Key.System ? systemKey : key;
+            if (key == Key.System &&
+                (real == Key.F4 || real == Key.Space))
                 return LockedKeyAction.PassThrough;
             if (!declined) return LockedKeyAction.AskToUnlock;
             switch (real)
             {
-                case System.Windows.Input.Key.LeftShift: case System.Windows.Input.Key.RightShift:
-                case System.Windows.Input.Key.LeftCtrl: case System.Windows.Input.Key.RightCtrl:
-                case System.Windows.Input.Key.LeftAlt: case System.Windows.Input.Key.RightAlt:
+                case Key.LeftShift: case Key.RightShift:
+                case Key.LeftCtrl: case Key.RightCtrl:
+                case Key.LeftAlt: case Key.RightAlt:
                     return LockedKeyAction.PassThrough;
-                case System.Windows.Input.Key.Tab: case System.Windows.Input.Key.Space: case System.Windows.Input.Key.Enter:
-                    bool plain = (modifiers & (System.Windows.Input.ModifierKeys.Control | System.Windows.Input.ModifierKeys.Alt)) == 0;
+                case Key.Tab: case Key.Space: case Key.Enter:
+                    bool plain = (modifiers & (ModifierKeys.Control | ModifierKeys.Alt)) == 0;
                     return plain ? LockedKeyAction.PassThrough : LockedKeyAction.AskToUnlock;
                 default:
                     return LockedKeyAction.AskToUnlock;

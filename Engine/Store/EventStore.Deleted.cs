@@ -33,7 +33,7 @@ namespace Killendar.Services
 
         internal static readonly TimeSpan DeletedRetention = TimeSpan.FromDays(30);
 
-        private static readonly JsonSerializerOptions DeletedJson = new() { IgnoreReadOnlyProperties = true };
+        private static readonly JsonSerializerOptions DeletedJson = EngineJson.Stored;
 
         /// <summary>Files rows in the trash. Called inside the deleting transaction, so the two
         /// can never disagree.</summary>

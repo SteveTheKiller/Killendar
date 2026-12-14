@@ -38,7 +38,7 @@ namespace Killendar.Services
                         !input.TryGetProperty("days", out var daysValue) || daysValue.ValueKind != JsonValueKind.Number || !daysValue.TryGetInt32(out int days) || days < 1 || days > 31 ||
                         !input.TryGetProperty("limit", out var limitValue) || limitValue.ValueKind != JsonValueKind.Number || !limitValue.TryGetInt32(out int limit) || limit < 1 || limit > 100)
                         return Error("Provide a valid agenda date, up to 31 days, and a limit up to 100 events.");
-                    return JsonSerializer.Serialize(AgendaQuery.Read(store, from, days, limit));
+                    return JsonSerializer.Serialize(AgendaQuery.Read(store, from, days, limit), EngineJson.Plain);
                 }
                 if (!store.IsOpen || input.ValueKind != JsonValueKind.Object ||
                     input.EnumerateObject().Any(p => p.Name != "title" && p.Name != "start" &&
@@ -90,14 +90,11 @@ namespace Killendar.Services
             catch (JsonException) { return Error("The appointment request is not valid JSON."); }
         }
 
-        internal static string AppointmentResponse(CalendarEvent appointment) => JsonSerializer.Serialize(new
-                {
-                    id = appointment.Id,
-                    title = appointment.Title,
-                    start = appointment.Start.ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture),
-                    end = appointment.End.ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture),
-                    allDay = appointment.AllDay
-                });
+        internal static string AppointmentResponse(CalendarEvent appointment) => JsonSerializer.Serialize(new AppointmentReceipt(
+            appointment.Id, appointment.Title,
+            appointment.Start.ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture),
+            appointment.End.ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture),
+            appointment.AllDay), EngineJson.Plain);
 
         private static bool RequiredText(JsonElement input, string name, int max, out string? value)
         {
@@ -113,6 +110,6 @@ namespace Killendar.Services
             return field.ValueKind == JsonValueKind.String && (value = field.GetString()) != null && value.Length <= max;
         }
 
-        private static string Error(string message) => JsonSerializer.Serialize(new { error = message });
+        private static string Error(string message) => EngineJson.Error(message);
     }
 }

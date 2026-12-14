@@ -38,18 +38,18 @@ namespace Killendar.Services
         /// <summary>The interface language the font stacks are built for, a culture name such as "zh-CN".</summary>
         internal static string UiLanguage { get; private set; } = "en-US";
         internal static FontFamily KillerSansUiStack { get; private set; } = UiStack(UiLanguage);
-        internal static readonly FontFamily KillerSansFont = new(new Uri("pack://application:,,,/"), "./Fonts/#Killer Sans");
+        internal static readonly FontFamily KillerSansFont = UiFontStack.Family(new Uri("pack://application:,,,/"), "./Fonts/#Killer Sans");
         internal static FontFamily LacquerHeadingStack { get; private set; } = HeadingStack(UiLanguage);
         // The title bar's file name: Killer Sans over the language's fallbacks, so a CJK name is not left to the
         // system default face.
         internal static FontFamily KillerSansTitleStack { get; private set; } = TitleStack(UiLanguage);
 
         private static FontFamily UiStack(string language) =>
-            new(new Uri($"pack://application:,,,/{AssemblyName};component/"), UiFontStack.For(language));
+            UiFontStack.Family(new Uri($"pack://application:,,,/{AssemblyName};component/"), UiFontStack.For(language));
         private static FontFamily TitleStack(string language) =>
-            new(new Uri("pack://application:,,,/"), UiFontStack.Title(language));
+            UiFontStack.Family(new Uri("pack://application:,,,/"), UiFontStack.Title(language));
         private static FontFamily HeadingStack(string language) =>
-            new(new Uri("pack://application:,,,/"), UiFontStack.Heading(language));
+            UiFontStack.Family(new Uri("pack://application:,,,/"), UiFontStack.Heading(language));
 
         /// <summary>
         /// Builds the font stacks for an interface language and republishes the theme when they
@@ -76,7 +76,7 @@ namespace Killendar.Services
         public static double Radius(string key, double fallback)
         {
             var v = System.Windows.Application.Current?.TryFindResource(key);
-            if (v is System.Windows.CornerRadius cr) return cr.TopLeft;
+            if (v is CornerRadius cr) return cr.TopLeft;
             if (v is double d) return d;
             return fallback;
         }
@@ -699,8 +699,8 @@ namespace Killendar.Services
             // 'FontFamily'", the Mourning theme-switch crash.
             if (!combined.Contains("DetailsNameFont"))
                 combined["DetailsNameFont"] =
-                    Application.Current?.TryFindResource("BrandSansFont") as System.Windows.Media.FontFamily
-                    ?? new System.Windows.Media.FontFamily("Consolas");
+                    Application.Current?.TryFindResource("BrandSansFont") as FontFamily
+                    ?? new FontFamily("Consolas");
             // The About card's content inset - 0 like the old AboutCaptionMargin the wrapper
             // borrowed; 98SE adds top room under the caption band.
             SetIfAbsent("AboutContentMargin", new Thickness(0));
@@ -814,7 +814,7 @@ namespace Killendar.Services
                 var c = solid.Color;
                 var top = c;
                 var bottom = Color.FromArgb(c.A, (byte)(c.R * 0.84), (byte)(c.G * 0.84), (byte)(c.B * 0.84));
-                var gradient = new LinearGradientBrush(top, bottom, 90);
+                var gradient = GradientPoint.Down(top, bottom);
                 gradient.Freeze();
                 return gradient;
             }
@@ -932,7 +932,7 @@ namespace Killendar.Services
             SetIfAbsent("ComboChevMargin", new Thickness(5, 0, 0, 0));
             SetIfAbsent("ComboChevGlyphMargin", new Thickness(0, 1, 0, 0));
             SetIfAbsent("ComboChevGlyph", "\uE70D");
-            SetIfAbsent("ComboChevFont", new System.Windows.Media.FontFamily("Segoe MDL2 Assets"));
+            SetIfAbsent("ComboChevFont", new FontFamily("Segoe MDL2 Assets"));
             // The footer STATUS cell's inner inset. Deliberately its own key rather than reusing
             // FooterCellPadding, which belongs to the version cell and carries a different number.
             // Default is the literal MainWindow.xaml had, so the twelve rounded themes do not move.
@@ -1078,7 +1078,7 @@ namespace Killendar.Services
             // the wordmark, falling back to Killer Sans UI for scripts Lacquer does not cover. 98SE keeps
             // Killer Sans. Secondary headings, the footer and the interface stay Killer Sans.
             SetIfAbsent("HeadingFont", combined.Contains("UseDialogCaption") && combined["UseDialogCaption"] is bool fh && fh
-                ? new FontFamily(new Uri("pack://application:,,,/"), "./Fonts/#Killer Sans") : LacquerHeadingStack);
+                ? KillerSansFont : LacquerHeadingStack);
             // KillerSearch is a product name, so it keeps Lacquer even on 98SE. The search box's own
             // section labels follow HeadingFont, except where 98SE sets them to its interface face.
             SetIfAbsent("SearchTitleFont", LacquerHeadingStack);
@@ -1188,8 +1188,8 @@ namespace Killendar.Services
                 // fill - and 98SE gets the black bold E8BB on the gray caption-button face with
                 // no hover change at all.
                 combined["AboutCloseGlyph"] = flat ? "\uE8BB" : "\u2715";
-                combined["AboutCloseFont"]  = flat ? new System.Windows.Media.FontFamily("Segoe MDL2 Assets")
-                                                   : new System.Windows.Media.FontFamily("Segoe UI");
+                combined["AboutCloseFont"]  = flat ? new FontFamily("Segoe MDL2 Assets")
+                                                   : new FontFamily("Segoe UI");
                 // 8 on 98SE: the 16x14 caption button has a 2 px bevel all round, and at the old
                 // 11 the bold X filled the whole face, jammed against the left highlight and the
                 // bottom shadow. 8 draws it centered with the bevel clear, the Win98 proportion.
@@ -1434,7 +1434,7 @@ namespace Killendar.Services
                 if (combined["TabActiveRingBrush"] is SolidColorBrush ring)
                 {
                     var c = ring.Color;
-                    var fade = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(0, 1) };
+                    var fade = new LinearGradientBrush { StartPoint = GradientPoint.At(0, 0), EndPoint = GradientPoint.At(0, 1) };
                     fade.GradientStops.Add(new GradientStop(c, 0));
                     fade.GradientStops.Add(new GradientStop(c, 0.3));
                     fade.GradientStops.Add(new GradientStop(Color.FromArgb(0, c.R, c.G, c.B), 1));

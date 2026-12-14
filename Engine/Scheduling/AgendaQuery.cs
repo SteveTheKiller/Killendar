@@ -42,17 +42,8 @@ namespace Killendar.Services
             return [.. store.GetInRange(from.Date, from.Date.AddDays(days))
                     .OrderBy(ev => ev.Start.Date).ThenBy(ev => ev.AllDay ? 0 : 1).ThenBy(ev => ev.Start)
                     .Take(limit)
-                    .Select(ev => (object)new
-                    {
-                        id = ev.Id,
-                        title = ev.Title,
-                        start = ev.Start.ToString("o"),
-                        end = ev.End.ToString("o"),
-                        allDay = ev.AllDay,
-                        location = ev.Location,
-                        categories = ev.Categories,
-                        recurring = ev.IsSeries || ev.IsOccurrence,
-                    })];
+                    .Select(ev => (object)new AgendaRow(ev.Id, ev.Title, ev.Start.ToString("o"), ev.End.ToString("o"),
+                        ev.AllDay, ev.Location, ev.Categories, ev.IsSeries || ev.IsOccurrence))];
         }
     }
 }

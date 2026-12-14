@@ -1,0 +1,115 @@
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Markup.Xaml;
+using Killendar.Controls;
+using Killendar.Services;
+
+namespace Killendar;
+
+public partial class App : Application
+{
+    private const string AppName = "Killendar";
+    internal static string[] Args = [];
+    internal static string? Option(string name) { int i = Array.IndexOf(Args, "--" + name); return i >= 0 && i + 1 < Args.Length ? Args[i + 1] : null; }
+    internal static bool IsPortable() => false;
+    internal static bool IsDemo { get; private set; }
+    /// <summary>A calendar or .ics named on the command line, waiting for the window to finish opening.</summary>
+    internal static string? PendingOpenFile;
+    internal static readonly OneInstance Instance = new("Killendar");
+
+    internal static string? CalendarPathFrom(string[] args) => args.FirstOrDefault(a => !a.StartsWith('-') && File.Exists(a)
+        && Path.GetExtension(a).ToLowerInvariant() is ".kcal" or ".ics") is { } path ? Path.GetFullPath(path) : null;
+
+    public override void Initialize() => AvaloniaXamlLoader.Load(this);
+    public override void OnFrameworkInitializationCompleted()
+    {
+        HookCrashLogging();
+        AppTheme.Configure();
+        LayoutDirection.Install();
+        ThemeManager.GetSetting = Settings.Get;
+        ThemeManager.SetSetting = Settings.Set;
+        ThemeManager.Initialize();
+        if (Option("theme") is { } name)
+        {
+            var theme = name == "98SE" ? Theme.SE98 : Enum.Parse<Theme>(name);
+            ThemeManager.Apply(theme);
+            if (Option("accent") is { } accent) ThemeManager.ApplyAccent(theme, Enum.Parse<Accent>(accent));
+        }
+        RequestedThemeVariant = ThemeManager.Current is Theme.SE98 or Theme.Light ? Avalonia.Styling.ThemeVariant.Light : Avalonia.Styling.ThemeVariant.Dark;
+        KillerFamily.Compat.TreeExtensions.TrackInput();
+        Features.IdleClock.Watch();
+        // A tooltip sits inside a margin that holds its shadow, so it moves back by that margin.
+        ToolTip.HorizontalOffsetProperty.OverrideDefaultValue<Control>(-8);
+        ToolTip.VerticalOffsetProperty.OverrideDefaultValue<Control>(14);
+        ContentControl.ContentProperty.Changed.AddClassHandler<ToolTip>((tip, _) => KillerFamily.Layout.TooltipTextConverter.SetWrapContent(tip, true));
+        KillerFamily.Accessibility.AccessibleControls.Initialize();
+        KillerFamily.Theming.AccentShadow.Initialize();
+        ThemeManager.ThemeChanged += KillerFamily.Theming.AccentShadow.Refresh;
+        KillerFamily.Layout.ShortcutHints.Initialize(Settings.Get, Settings.Set);
+        Resources.MergedDictionaries.Add((IResourceProvider)AvaloniaXamlLoader.Load(new Uri("avares://Killendar/Controls/Controls.xaml")));
+        Resources.MergedDictionaries.Add((IResourceProvider)AvaloniaXamlLoader.Load(new Uri("avares://Killendar/Controls/AppStyles.xaml")));
+        Resources.MergedDictionaries.Add(new System.Windows.ResourceDictionary { Source = new Uri("pack://application:,,,/Strings/en-US.xaml") });
+        FilmGrain.Initialize();
+
+        // The region's week start, read before the interface language changes the culture.
+        DayOfWeek regionFirstDay = System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.FirstDayOfWeek;
+        if (Option("lang") is { } lang) Settings.Set("Locale", Enum.GetValues<Locale>().First(l => (LocaleManager.FileFor(l) ?? "en-US") == lang).ToString());
+        LocaleManager.Initialize();
+        DateFormatManager.GetSetting = Settings.Get;
+        DateFormatManager.SetSetting = Settings.Set;
+        DateFormatManager.Initialize();
+        WeekStartManager.GetSetting = Settings.Get;
+        WeekStartManager.SetSetting = Settings.Set;
+        WeekStartManager.Initialize(regionFirstDay);
+        GrainTexture.Publish();
+        if (Args.Contains("--demo")) { IsDemo = true; DemoData.Build(); }
+
+        var window = new Shell.MainWindow();
+        Instance.Forwarded += path => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        {
+            window.ShowFromTray();
+            if (CalendarPathFrom([path]) is not { } file) return;
+            PendingOpenFile = file;
+            window.HandlePendingOpenFile();
+        });
+        ((IClassicDesktopStyleApplicationLifetime)ApplicationLifetime!).MainWindow = window;
+        base.OnFrameworkInitializationCompleted();
+    }
+}
+
+static class Program
+{
+    [STAThread]
+    public static int Main(string[] args)
+    {
+        App.Args = args;
+        App.PendingOpenFile = App.CalendarPathFrom(args);
+        // Two programs on one calendar file are two writers, so a second launch hands over and leaves.
+        if (!App.Instance.Claim(App.PendingOpenFile)) return App.Instance.HandedOver ? 0 : 1;
+        // WPF lets a button draw outside its own box; Avalonia cuts it off there (theme radios sit 8 px to the left).
+        Visual.ClipToBoundsProperty.OverrideDefaultValue<Avalonia.Controls.Button>(false);
+        // WPF registers pack: addresses; the shared files name their theme files and fonts with them.
+        if (!UriParser.IsKnownScheme("pack")) UriParser.Register(new GenericUriParser(GenericUriParserOptions.GenericAuthority), "pack", -1);
+        // Card header lines fade and scroll like a tab title, as App.xaml.cs sets them on Windows.
+        KillerFamily.Controls.CardBuilder.LineScroll = clip => { TabTitleScroll.SetHoverSource(clip, clip); TabTitleScroll.PlayWhenShown(clip); };
+        var app = AppBuilder.Configure<App>().UsePlatformDetect().With(new FontManagerOptions
+        {
+            DefaultFamilyName = "avares://Killendar/Fonts/#Killer Sans UI",
+            // The Windows faces the themes name, as their closest faces here.
+            FontFamilyMappings = new Dictionary<string, FontFamily>
+            {
+                ["Segoe MDL2 Assets"] = new("avares://Killendar/Fonts/#Killer Icons"),
+                ["Marlett"] = new("avares://Killendar/Fonts/#Killer Icons"),
+                ["Segoe UI"] = new("avares://Killendar/Fonts/#Killer Sans UI"),
+                ["Microsoft Sans Serif"] = new("Liberation Sans"), ["Consolas"] = new("Liberation Mono"), ["Courier New"] = new("Liberation Mono"),
+            },
+        }).LogToTrace(Avalonia.Logging.LogEventLevel.Warning);
+        System.Diagnostics.Trace.Listeners.Add(new System.Diagnostics.TextWriterTraceListener(Console.Error));
+        if (OperatingSystem.IsLinux())
+            app = Environment.GetEnvironmentVariable("WAYLAND_DISPLAY") is { Length: > 0 } && !args.Contains("--x11")
+                ? app.With(new WaylandPlatformOptions { GlProfiles = [], ForceDrawnDecorations = true }).UseWayland()
+                : app.With(new X11PlatformOptions { RenderingMode = [X11RenderingMode.Software] });
+        int exit = app.StartWithClassicDesktopLifetime(args);
+        App.Instance.Dispose();
+        return exit;
+    }
+}

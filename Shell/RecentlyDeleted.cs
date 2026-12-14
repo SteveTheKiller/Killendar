@@ -59,6 +59,7 @@ namespace Killendar.Shell
             foreach (var (line, brush) in lines.Children.Cast<FrameworkElement>().Zip(new[] { "TextBrush", "DimTextBrush" }, (l, b) => (l, b)))
             {
                 var text = line as TextBlock ?? ((Panel)((Border)line).Child).Children.OfType<TextBlock>().First();
+#if NET48
                 var look = new Style(typeof(TextBlock));
                 look.Setters.Add(new Setter(TextBlock.ForegroundProperty, new DynamicResourceExtension(brush)));
                 var lit = new DataTrigger { Binding = new Binding(nameof(MenuItem.IsHighlighted)) { Source = entry }, Value = true };
@@ -66,6 +67,9 @@ namespace Killendar.Shell
                 look.Triggers.Add(lit);
                 text.ClearValue(TextBlock.ForegroundProperty);
                 text.Style = look;
+#else
+                KillerFamily.Compat.RowInk.Follow(text, entry, brush, "MenuHoverTextBrush");
+#endif
             }
             entry.Header = lines;
             var id = item.Id;

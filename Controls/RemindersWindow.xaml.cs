@@ -1,3 +1,4 @@
+using System.Windows.Media;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -70,7 +71,7 @@ namespace Killendar.Controls
             row.ColumnDefinitions.Add(new ColumnDefinition());
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
-            var text = new PressablePanel { Cursor = Cursors.Hand, Background = System.Windows.Media.Brushes.Transparent };
+            var text = new PressablePanel { Cursor = Cursors.Hand, Background = Brushes.Transparent };
             string title = string.IsNullOrWhiteSpace(reminder.Title) ? Loc("Str_Cal_NoTitle") : reminder.Title;
             // Brushes set explicitly: a TextBlock built in code inherits black, not the theme.
             var heading = new TextBlock { Text = title, FontSize = 13, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
@@ -114,7 +115,7 @@ namespace Killendar.Controls
             return menu;
         }
 
-        private static void AutomationPropertiesName(DependencyObject element, string name) =>
+        private static void AutomationPropertiesName(FrameworkElement element, string name) =>
             System.Windows.Automation.AutomationProperties.SetName(element, name);
 
         private void Open_Click(object sender, RoutedEventArgs e) => OpenRequested?.Invoke(_due.FirstOrDefault());

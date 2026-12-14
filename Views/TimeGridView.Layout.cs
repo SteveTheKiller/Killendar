@@ -65,7 +65,7 @@ namespace Killendar.Views
                     VerticalAlignment = VerticalAlignment.Center,
                     ToolTip = LocaleManager.Loc("Str_TT_WorkWeek"),
                 };
-                ww.SetResourceReference(StyleProperty,
+                ww.SetResourceReference(FrameworkElement.StyleProperty,
                     CalendarChrome.WorkWeek ? "OutlineButton" : "SurfaceButton");
                 ww.Click += (_, _) => CalendarChrome.WorkWeekToggle?.Invoke();
                 Grid.SetColumn(ww, 0);
@@ -185,7 +185,7 @@ namespace Killendar.Views
                 // day's agenda in the sidebar - the empty slots below stay the explicit create.
                 // Transparent, not null: a null Background gets no mouse events. (2026-07-30)
                 head.Background ??= Brushes.Transparent;
-                head.Cursor = System.Windows.Input.Cursors.Hand;
+                head.Cursor = Cursors.Hand;
                 var headDate = date;
                 head.MouseLeftButtonDown += (_, e) =>
                 {

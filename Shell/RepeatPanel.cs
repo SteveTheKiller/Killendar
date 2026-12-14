@@ -1,3 +1,4 @@
+using System.Windows.Input;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -107,7 +108,7 @@ namespace Killendar.Shell
             RepeatExtraAdd.Click += (_, _) => Add();
             FieldRepeatExtra.KeyDown += (_, e) =>
             {
-                if (e.Key != System.Windows.Input.Key.Enter) return;
+                if (e.Key != Key.Enter) return;
                 e.Handled = true;
                 Add();
             };

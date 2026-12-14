@@ -2,11 +2,17 @@ using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using Killendar.Services;
+#if NET48
+using BorderBase = System.Windows.Controls.Border;
+#else
+using BorderBase = KillerFamily.Compat.DrawnBorder;   // Avalonia seals its own Border's drawing
+#endif
 
 namespace Killendar.Controls
 {
     /// <summary>Joins a selected tab's face to its content as the intervening menu collapses.</summary>
-    public class TabSurfaceBorder : Border
+    public class TabSurfaceBorder : BorderBase
     {
         public TabSurfaceBorder()
         {
@@ -129,7 +135,7 @@ namespace Killendar.Controls
                 {
                     Rect span = f.Quarter.Bounds;
                     var fade = new LinearGradientBrush { MappingMode = BrushMappingMode.Absolute,
-                        StartPoint = new Point(0, span.Top), EndPoint = new Point(0, Math.Max(span.Top, span.Bottom - Landing(h).Row)) };
+                        StartPoint = GradientPoint.Px(0, span.Top), EndPoint = GradientPoint.Px(0, Math.Max(span.Top, span.Bottom - Landing(h).Row)) };
                     fade.GradientStops.Add(new GradientStop(Color.FromArgb(0, shade.R, shade.G, shade.B), 0));
                     fade.GradientStops.Add(new GradientStop(shade, 1));
                     fade.Freeze();
@@ -316,11 +322,11 @@ namespace Killendar.Controls
         {
             Color c;
             if (brush is SolidColorBrush solid) c = solid.Color;
-            else if (brush is LinearGradientBrush linear && linear.MappingMode == BrushMappingMode.RelativeToBoundingBox
-                     && linear.GradientStops.Count > 0 && linear.RelativeTransform.Value.IsIdentity && linear.Transform.Value.IsIdentity)
+            else if (brush is LinearGradientBrush linear && linear.GradientStops.Count > 0
+                     && GradientPoint.Ends(linear, out Point start, out Point end))
             {
-                Vector run = linear.EndPoint - linear.StartPoint;
-                double t = run.LengthSquared > 0 ? Math.Max(0, Math.Min(1, ((rel - linear.StartPoint) * run) / run.LengthSquared)) : 0;
+                Vector run = end - start, along = rel - start;
+                double t = run.LengthSquared > 0 ? Math.Max(0, Math.Min(1, (along * run) / run.LengthSquared)) : 0;
                 GradientStop? below = null, above = null;
                 foreach (GradientStop stop in linear.GradientStops)
                 {
@@ -341,9 +347,14 @@ namespace Killendar.Controls
             return Color.FromArgb((byte)Math.Round(c.A * Math.Max(0, Math.Min(1, brush.Opacity))), c.R, c.G, c.B);
         }
 
+#if NET48
         private static readonly DependencyPropertyKey FaceBleedPropertyKey = DependencyProperty.RegisterReadOnly(
             nameof(FaceBleed), typeof(Thickness), typeof(TabSurfaceBorder), new PropertyMetadata(new Thickness(0)));
         public static readonly DependencyProperty FaceBleedProperty = FaceBleedPropertyKey.DependencyProperty;
+#else
+        // Typed, because the tab's template binds to it.
+        public static readonly StyledProperty<Thickness> FaceBleedProperty = AvaloniaProperty.Register<TabSurfaceBorder, Thickness>(nameof(FaceBleed));
+#endif
         /// <summary>
         /// How far the face's ink and grain reach out past each side, under the foot's curves (negative, for a Margin).
         /// The face beside the tab inside each curve is face too: a solid fill there showed as a flat patch in the middle
@@ -364,7 +375,11 @@ namespace Killendar.Controls
             var bleed = Flares(out CornerRadius r, out _)
                 ? new Thickness(FlareLeft && r.TopLeft >= 2 ? -r.TopLeft : 0, 0, FlareRight && r.TopRight >= 2 ? -r.TopRight : 0, 0)
                 : new Thickness(0);
+#if NET48
             if (FaceBleed != bleed) SetValue(FaceBleedPropertyKey, bleed);
+#else
+            SetValue(FaceBleedProperty, bleed);
+#endif
         }
 
         /// <summary>The solid ground under the tab's ink while a theme motif paints it, or null.</summary>
@@ -506,7 +521,7 @@ namespace Killendar.Controls
             if (w < 6 || h < 4) return;
             // The template flips this border upside down for a bottom strip; draw in screen
             // orientation by flipping back.
-            dc.PushTransform(new MatrixTransform(1, 0, 0, -1, 0, h));
+            dc.PushTransform(new MatrixTransform(new Matrix(1, 0, 0, -1, 0, h)));
             Brush light = (TryFindResource("BevelLightBrush") as Brush) ?? Brushes.White;
             Brush shadow = (TryFindResource("BevelDarkBrush") as Brush) ?? Brushes.Gray;
             Brush dark = (TryFindResource("BevelOuterDarkBrush") as Brush) ?? Brushes.Black;
@@ -584,7 +599,7 @@ namespace Killendar.Controls
             if (brush is SolidColorBrush solid)
             {
                 var color = solid.Color;
-                var fade = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(0, 1) };
+                var fade = new LinearGradientBrush { StartPoint = GradientPoint.At(0, 0), EndPoint = GradientPoint.At(0, 1) };
                 fade.GradientStops.Add(new GradientStop(Color.FromArgb(0, color.R, color.G, color.B), 0));
                 fade.GradientStops.Add(new GradientStop(color, 0.75));
                 fade.Freeze();
@@ -647,9 +662,9 @@ namespace Killendar.Controls
             }
             var area = new RectangleGeometry(new Rect(0, 0, 1, 1));
             var overlay = new DrawingGroup { Opacity = progress };
-            overlay.Children.Add(new GeometryDrawing(content, null, area));
+            overlay.Children.Add(new GeometryDrawing { Brush = content, Geometry = area });
             var layers = new DrawingGroup();
-            layers.Children.Add(new GeometryDrawing(menu, null, area));
+            layers.Children.Add(new GeometryDrawing { Brush = menu, Geometry = area });
             layers.Children.Add(overlay);
             // Freezing this drawing would recursively freeze its borrowed theme brushes.
             var brush = new DrawingBrush(layers);
