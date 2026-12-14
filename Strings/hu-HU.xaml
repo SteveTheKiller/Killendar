@@ -171,11 +171,11 @@
     <sys:String x:Key="Str_Status_ImportedSkipped">{0} találkozó importálva, {1} kihagyva, mert már jelen van</sys:String>
     <!-- Import caveats, appended to the line above. Each carries its OWN leading sentence break,
          because that mark is not "." in every language. -->
-    <sys:String x:Key="Str_Status_ImportRepeat">. {0} ismétlés, és csak az első dátum került hozzáadásra</sys:String>
+    <sys:String x:Key="Str_Status_ImportRepeat">. Ismétlődő találkozók, amelyeknek csak az első dátuma került be: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">Olyan időzónában ismétlődnek, amelyet a fájl határoz meg és a Windows nem ismer, ezért megtartják az első időpont idejét: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">. {0} a Windows által nem ismert időzónában ismétlődik, és megtartja az első időpont idejét</sys:String>
-    <sys:String x:Key="Str_Status_ImportUnreadable">. A(z) {0} nem tartalmazott olvasható dátumot, ezért kihagyták</sys:String>
-    <sys:String x:Key="Str_Status_ImportUnsupported">. {0} feladatok vagy megjegyzések voltak, amelyeket a Killendar nem tárol</sys:String>
+    <sys:String x:Key="Str_Status_ImportUnreadable">. Olvasható dátum hiányában kihagyva: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportUnsupported">. Feladatok vagy megjegyzések, amelyeket a Killendar nem tárol: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportUnsupportedRanges">. A jövőbeli előfordulásokat érintő, nem támogatott módosítások kihagyva: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportCanceled">. Lemondott értekezletek, nem lettek hozzáadva: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportLostDetails">. A Killendar által nem tárolt részletek kimaradtak: {0}</sys:String>

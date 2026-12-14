@@ -167,15 +167,15 @@
     <sys:String x:Key="Str_Status_Added">{0} adicionado</sys:String>
     <sys:String x:Key="Str_Status_Saved">{0} salvo</sys:String>
     <sys:String x:Key="Str_Status_Deleted">{0} excluído</sys:String>
-    <sys:String x:Key="Str_Status_Imported">{0} compromissos importados</sys:String>
-    <sys:String x:Key="Str_Status_ImportedSkipped">{0} compromissos importados, {1} ignorados por já existirem</sys:String>
+    <sys:String x:Key="Str_Status_Imported">Compromissos importados: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportedSkipped">Compromissos importados: {0}, ignorados por já existirem: {1}</sys:String>
     <!-- Import caveats, appended to the line above. Each carries its OWN leading sentence break,
          because that mark is not "." in every language. -->
-    <sys:String x:Key="Str_Status_ImportRepeat">. {0} se repetem, e somente a primeira data foi adicionada</sys:String>
+    <sys:String x:Key="Str_Status_ImportRepeat">. Repetem-se, e somente a primeira data foi adicionada: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">Repetem-se em um fuso horário definido pelo arquivo que o Windows não tem, então mantêm os horários da primeira data: {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportZone">. {0} se repetem em um fuso horário que o Windows não tem e mantêm os horários da primeira data</sys:String>
-    <sys:String x:Key="Str_Status_ImportUnreadable">. {0} não tinham data legível e foram ignorados</sys:String>
-    <sys:String x:Key="Str_Status_ImportUnsupported">. {0} eram tarefas ou notas, que o Killendar não armazena</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. Repetem-se em um fuso horário que o Windows não tem e mantêm os horários da primeira data: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportUnreadable">. Ignorados por não terem data legível: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportUnsupported">. Tarefas ou notas, que o Killendar não armazena: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportUnsupportedRanges">. Alterações não compatíveis que afetam ocorrências futuras foram ignoradas: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportCanceled">. Reuniões canceladas não foram adicionadas: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportLostDetails">. Detalhes que o Killendar não armazena foram omitidos: {0}</sys:String>
@@ -183,15 +183,15 @@
     <sys:String x:Key="Str_Status_ImportStopped">Importação cancelada. Nada foi adicionado.</sys:String>
     <sys:String x:Key="Str_Status_ImportTooLarge">Este arquivo é grande ou complexo demais para importar. O Killendar importa até {0} MB e {1} compromissos por vez.</sys:String>
     <sys:String x:Key="Str_Imp_Reading">Lendo {0}</sys:String>
-    <sys:String x:Key="Str_Imp_Saving">Adicionando {0} compromissos</sys:String>
-    <sys:String x:Key="Str_Imp_Applying">Salvando {0} alterações</sys:String>
+    <sys:String x:Key="Str_Imp_Saving">Adicionando compromissos: {0}</sys:String>
+    <sys:String x:Key="Str_Imp_Applying">Salvando alterações: {0}</sys:String>
     <sys:String x:Key="Str_Imp_ProgressHint">Nada é adicionado até a importação terminar.</sys:String>
-    <sys:String x:Key="Str_Imp_PreviewHead">Importar {0} compromissos?</sys:String>
+    <sys:String x:Key="Str_Imp_PreviewHead">Importar compromissos ({0})?</sys:String>
     <sys:String x:Key="Str_Imp_PreviewChanges">Importar {0} novos, atualizar {1}, remover {2} cancelados?</sys:String>
     <sys:String x:Key="Str_Imp_PvNewer">Convites mais recentes, vão atualizar o compromisso aqui: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvCancelsHere">Cancelados pelo organizador, serão removidos aqui: {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportNewer">. {0} atualizados por convites mais recentes</sys:String>
-    <sys:String x:Key="Str_Status_ImportCancelsHere">. {0} cancelados pelo organizador removidos</sys:String>
+    <sys:String x:Key="Str_Status_ImportNewer">. Atualizados por convites mais recentes: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportCancelsHere">. Removidos porque o organizador cancelou: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvDuplicates">Já estão neste Killendar, serão ignorados: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvCanceled">Reuniões canceladas, não serão adicionadas: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvLost">Têm detalhes que o Killendar não armazena: {0}</sys:String>
@@ -266,13 +266,13 @@
     <sys:String x:Key="Str_Status_LockNeedsPassword">Só um Killendar com senha pode ser bloqueado. Defina uma primeiro no botão do cadeado.</sys:String>
     <sys:String x:Key="Str_Status_Unlocked">Desbloqueado</sys:String>
     <sys:String x:Key="Str_Status_ImportFailed">Falha na importação: {0}</sys:String>
-    <sys:String x:Key="Str_Status_Exported">{0} compromissos exportados</sys:String>
-    <sys:String x:Key="Str_Status_ExportZoneUtc">. {0} compromissos que se repetem foram gravados em UTC porque não foi possível exportar o fuso horário deles</sys:String>
+    <sys:String x:Key="Str_Status_Exported">Compromissos exportados: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ExportZoneUtc">. Compromissos que se repetem gravados em UTC porque não foi possível exportar o fuso horário deles: {0}</sys:String>
     <sys:String x:Key="Str_Status_ExportFailed">Falha na exportação: {0}</sys:String>
     <sys:String x:Key="Str_Status_NothingToExport">Nada para exportar</sys:String>
     <sys:String x:Key="Str_Status_LoadError">Não foi possível abrir este Killendar: {0}</sys:String>
     <sys:String x:Key="Str_Status_MigrationWarning">Não foi possível importar o seu events.json antigo, que foi deixado sem alterações: {0}</sys:String>
-    <sys:String x:Key="Str_Status_Migrated">{0} compromissos migrados para o seu Killendar</sys:String>
+    <sys:String x:Key="Str_Status_Migrated">Compromissos migrados para o seu Killendar: {0}</sys:String>
 
     <!-- File dialogs. The CSV column names inside Str_Status_CsvBadHeader stay in English in
          EVERY locale: they are Outlook's literal header words, matched by name, not labels. -->
@@ -636,8 +636,8 @@
     <sys:String x:Key="Str_Rem_Dismiss">Dispensar</sys:String>
     <sys:String x:Key="Str_Rem_DismissAll">Dispensar todos</sys:String>
     <sys:String x:Key="Str_Rem_Open">Abrir o Killendar</sys:String>
-    <sys:String x:Key="Str_Rem_Locked">{0} lembretes pendentes. Desbloqueie o Killendar para vê-los.</sys:String>
-    <sys:String x:Key="Str_Rem_DueCount">{0} lembretes pendentes. Abra o Killendar para vê-los.</sys:String>
+    <sys:String x:Key="Str_Rem_Locked">Lembretes pendentes: {0}. Desbloqueie o Killendar para vê-los.</sys:String>
+    <sys:String x:Key="Str_Rem_DueCount">Lembretes pendentes: {0}. Abra o Killendar para vê-los.</sys:String>
     <sys:String x:Key="Str_Rem_More">e mais {0}</sys:String>
     <sys:String x:Key="Str_TT_Duplicate">Duplicar (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_Status_Duplicated">Esta é uma cópia. Altere o que precisar e salve.</sys:String>

@@ -126,6 +126,7 @@ namespace Killendar.Tests
         [Fact]
         public void ACalendarFileKeepsTheRepeatAndTheOthersGetEveryDate()
         {
+            System.IO.Packaging.PackUriHelper.Create(new Uri("file:///calendar.html"));   // registers pack: before any theme code
             using var fixture = new AppointmentFixture();
             fixture.Store.Add(Daily(3));
             var export = new CalendarExport(fixture.Store);

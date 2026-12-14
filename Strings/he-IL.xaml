@@ -166,31 +166,31 @@
     <sys:String x:Key="Str_Status_Added">{0} נוסף</sys:String>
     <sys:String x:Key="Str_Status_Saved">{0} נשמר</sys:String>
     <sys:String x:Key="Str_Status_Deleted">{0} נמחק</sys:String>
-    <sys:String x:Key="Str_Status_Imported">יובאו {0} פגישות</sys:String>
-    <sys:String x:Key="Str_Status_ImportedSkipped">יובאו {0} פגישות, דולגו {1} שכבר קיימות</sys:String>
+    <sys:String x:Key="Str_Status_Imported">פגישות שיובאו: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportedSkipped">פגישות שיובאו: {0}, דולגו כי הן כבר קיימות: {1}</sys:String>
     <!-- Import caveats, appended to the line above. Each carries its OWN leading sentence break,
          because that mark is not "." in every language. -->
-    <sys:String x:Key="Str_Status_ImportRepeat">. {0} חוזרות, ורק התאריך הראשון נוסף</sys:String>
+    <sys:String x:Key="Str_Status_ImportRepeat">. פגישות חוזרות שרק התאריך הראשון שלהן נוסף: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">חוזרות באזור זמן שהקובץ מגדיר ואינו קיים ב-Windows, ולכן הן שומרות את השעות של התאריך הראשון: {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportZone">. {0} חוזרות באזור זמן שאינו קיים ב-Windows ושומרות את השעות של התאריך הראשון</sys:String>
-    <sys:String x:Key="Str_Status_ImportUnreadable">. ב-{0} לא היה תאריך קריא והן דולגו</sys:String>
-    <sys:String x:Key="Str_Status_ImportUnsupported">. {0} היו משימות או הערות, ש-Killendar אינו שומר</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. פגישות חוזרות באזור זמן שאינו קיים ב-Windows, ששומרות את השעות של התאריך הראשון: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportUnreadable">. דולגו כי אין להן תאריך קריא: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportUnsupported">. משימות או הערות, ש-Killendar אינו שומר: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportUnsupportedRanges">. דולגו עריכות שאינן נתמכות שמשפיעות על מופעים עתידיים: {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportCanceled">. {0} היו פגישות שבוטלו ולא נוספו</sys:String>
+    <sys:String x:Key="Str_Status_ImportCanceled">. פגישות שבוטלו ולא נוספו: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportLostDetails">. חלק מהפרטים ש-Killendar אינו שומר הושמטו מתוך {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportMalformed">. ב-{0} היו תאריך או שעה שלא ניתן לקרוא והן דולגו</sys:String>
+    <sys:String x:Key="Str_Status_ImportMalformed">. דולגו בגלל תאריך או שעה שלא ניתן לקרוא: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportStopped">הייבוא בוטל. לא נוסף דבר.</sys:String>
     <sys:String x:Key="Str_Status_ImportTooLarge">הקובץ הזה גדול או מורכב מדי לייבוא. Killendar מייבא עד {0} MB ו-{1} פגישות בבת אחת.</sys:String>
     <sys:String x:Key="Str_Imp_Reading">קורא את {0}</sys:String>
-    <sys:String x:Key="Str_Imp_Saving">מוסיף {0} פגישות</sys:String>
-    <sys:String x:Key="Str_Imp_Applying">שומר {0} שינויים</sys:String>
+    <sys:String x:Key="Str_Imp_Saving">מוסיף פגישות: {0}</sys:String>
+    <sys:String x:Key="Str_Imp_Applying">שומר שינויים: {0}</sys:String>
     <sys:String x:Key="Str_Imp_ProgressHint">שום דבר לא נוסף עד שהייבוא מסתיים.</sys:String>
-    <sys:String x:Key="Str_Imp_PreviewHead">לייבא {0} פגישות?</sys:String>
+    <sys:String x:Key="Str_Imp_PreviewHead">לייבא פגישות ({0})?</sys:String>
     <sys:String x:Key="Str_Imp_PreviewChanges">לייבא {0} חדשות, לעדכן {1}, להסיר {2} שבוטלו?</sys:String>
     <sys:String x:Key="Str_Imp_PvNewer">הזמנות חדשות יותר, יעדכנו את הפגישה כאן: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvCancelsHere">בוטלו על ידי המארגן, יוסרו מכאן: {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportNewer">. עודכנו {0} מהזמנות חדשות יותר</sys:String>
-    <sys:String x:Key="Str_Status_ImportCancelsHere">. הוסרו {0} שהמארגן ביטל</sys:String>
+    <sys:String x:Key="Str_Status_ImportNewer">. עודכנו מהזמנות חדשות יותר: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportCancelsHere">. הוסרו כי המארגן ביטל אותן: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvDuplicates">כבר קיימות ב-Killendar הזה, ידולגו: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvCanceled">פגישות שבוטלו, לא יתווספו: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvLost">יש בהן פרטים ש-Killendar אינו שומר: {0}</sys:String>
@@ -265,13 +265,13 @@
     <sys:String x:Key="Str_Status_LockNeedsPassword">אפשר לנעול רק Killendar שמוגדרת לו סיסמה. יש להגדיר סיסמה קודם בעזרת כפתור הנעילה.</sys:String>
     <sys:String x:Key="Str_Status_Unlocked">הנעילה בוטלה</sys:String>
     <sys:String x:Key="Str_Status_ImportFailed">הייבוא נכשל: {0}</sys:String>
-    <sys:String x:Key="Str_Status_Exported">יוצאו {0} פגישות</sys:String>
-    <sys:String x:Key="Str_Status_ExportZoneUtc">. {0} פגישות חוזרות נכתבו ב-UTC כי לא ניתן היה לייצא את אזור הזמן שלהן</sys:String>
+    <sys:String x:Key="Str_Status_Exported">פגישות שיוצאו: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ExportZoneUtc">. פגישות חוזרות שנכתבו ב-UTC כי לא ניתן היה לייצא את אזור הזמן שלהן: {0}</sys:String>
     <sys:String x:Key="Str_Status_ExportFailed">הייצוא נכשל: {0}</sys:String>
     <sys:String x:Key="Str_Status_NothingToExport">אין מה לייצא</sys:String>
     <sys:String x:Key="Str_Status_LoadError">לא ניתן היה לפתוח את ה-Killendar הזה: {0}</sys:String>
     <sys:String x:Key="Str_Status_MigrationWarning">לא ניתן היה לייבא את events.json הישן שלך, והוא נשאר ללא שינוי: {0}</sys:String>
-    <sys:String x:Key="Str_Status_Migrated">הועברו {0} פגישות אל ה-Killendar שלך</sys:String>
+    <sys:String x:Key="Str_Status_Migrated">פגישות שהועברו אל ה-Killendar שלך: {0}</sys:String>
 
     <!-- File dialogs. The CSV column names inside Str_Status_CsvBadHeader stay in English in
          EVERY locale: they are Outlook's literal header words, matched by name, not labels. -->
@@ -635,8 +635,8 @@
     <sys:String x:Key="Str_Rem_Dismiss">סגירה</sys:String>
     <sys:String x:Key="Str_Rem_DismissAll">סגירת הכול</sys:String>
     <sys:String x:Key="Str_Rem_Open">פתיחת Killendar</sys:String>
-    <sys:String x:Key="Str_Rem_Locked">הגיע הזמן של {0} תזכורות. יש לבטל את הנעילה של Killendar כדי לראות אותן.</sys:String>
-    <sys:String x:Key="Str_Rem_DueCount">הגיע הזמן של {0} תזכורות. יש לפתוח את Killendar כדי לראות אותן.</sys:String>
+    <sys:String x:Key="Str_Rem_Locked">תזכורות שהגיע זמנן: {0}. יש לבטל את הנעילה של Killendar כדי לראות אותן.</sys:String>
+    <sys:String x:Key="Str_Rem_DueCount">תזכורות שהגיע זמנן: {0}. יש לפתוח את Killendar כדי לראות אותן.</sys:String>
     <sys:String x:Key="Str_Rem_More">ועוד {0}</sys:String>
     <sys:String x:Key="Str_TT_Duplicate">שכפול (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_Status_Duplicated">זה עותק. יש לשנות את מה שצריך ולשמור.</sys:String>

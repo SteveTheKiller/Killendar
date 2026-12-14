@@ -166,31 +166,31 @@
     <sys:String x:Key="Str_Status_Added">Lade till {0}</sys:String>
     <sys:String x:Key="Str_Status_Saved">Sparade {0}</sys:String>
     <sys:String x:Key="Str_Status_Deleted">Tog bort {0}</sys:String>
-    <sys:String x:Key="Str_Status_Imported">Importerade {0} händelser</sys:String>
-    <sys:String x:Key="Str_Status_ImportedSkipped">Importerade {0} händelser, hoppade över {1} som redan fanns</sys:String>
+    <sys:String x:Key="Str_Status_Imported">Importerade händelser: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportedSkipped">Importerade händelser: {0}, hoppades över eftersom de redan fanns: {1}</sys:String>
     <!-- Import caveats, appended to the line above. Each carries its OWN leading sentence break,
          because that mark is not "." in every language. -->
-    <sys:String x:Key="Str_Status_ImportRepeat">. {0} upprepas, och bara det första datumet lades till</sys:String>
+    <sys:String x:Key="Str_Status_ImportRepeat">. Upprepas, men bara det första datumet lades till: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">Upprepas i en tidszon som filen definierar men som Windows saknar, så de behåller tiderna från sitt första datum: {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportZone">. {0} upprepas i en tidszon som Windows saknar och behåller tiderna från sitt första datum</sys:String>
-    <sys:String x:Key="Str_Status_ImportUnreadable">. {0} hade inget läsbart datum och hoppades över</sys:String>
-    <sys:String x:Key="Str_Status_ImportUnsupported">. {0} var uppgifter eller anteckningar, som Killendar inte sparar</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. Upprepas i en tidszon som Windows saknar och behåller tiderna från sitt första datum: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportUnreadable">. Hoppades över utan läsbart datum: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportUnsupported">. Uppgifter eller anteckningar, som Killendar inte sparar: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportUnsupportedRanges">. Ändringar som påverkar framtida förekomster stöds inte och hoppades över: {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportCanceled">. {0} var inställda möten och lades inte till</sys:String>
+    <sys:String x:Key="Str_Status_ImportCanceled">. Inställda möten som inte lades till: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportLostDetails">. Vissa uppgifter som Killendar inte sparar utelämnades från {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportMalformed">. {0} hade ett datum eller en tid som inte kunde läsas och hoppades över</sys:String>
+    <sys:String x:Key="Str_Status_ImportMalformed">. Hoppades över på grund av oläsligt datum eller oläslig tid: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportStopped">Importen avbröts. Ingenting lades till.</sys:String>
     <sys:String x:Key="Str_Status_ImportTooLarge">Filen är för stor eller för komplex för att importeras. Killendar importerar upp till {0} MB och {1} händelser åt gången.</sys:String>
     <sys:String x:Key="Str_Imp_Reading">Läser {0}</sys:String>
-    <sys:String x:Key="Str_Imp_Saving">Lägger till {0} händelser</sys:String>
-    <sys:String x:Key="Str_Imp_Applying">Sparar {0} ändringar</sys:String>
+    <sys:String x:Key="Str_Imp_Saving">Lägger till händelser: {0}</sys:String>
+    <sys:String x:Key="Str_Imp_Applying">Sparar ändringar: {0}</sys:String>
     <sys:String x:Key="Str_Imp_ProgressHint">Ingenting läggs till förrän importen är klar.</sys:String>
-    <sys:String x:Key="Str_Imp_PreviewHead">Vill du importera {0} händelser?</sys:String>
+    <sys:String x:Key="Str_Imp_PreviewHead">Vill du importera händelser ({0})?</sys:String>
     <sys:String x:Key="Str_Imp_PreviewChanges">Importera {0} nya, uppdatera {1} och ta bort {2} inställda?</sys:String>
     <sys:String x:Key="Str_Imp_PvNewer">Nyare inbjudningar, uppdaterar händelsen här: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvCancelsHere">Inställda av organisatören, tas bort här: {0}</sys:String>
-    <sys:String x:Key="Str_Status_ImportNewer">. Uppdaterade {0} från nyare inbjudningar</sys:String>
-    <sys:String x:Key="Str_Status_ImportCancelsHere">. Tog bort {0} som organisatören ställde in</sys:String>
+    <sys:String x:Key="Str_Status_ImportNewer">. Uppdaterade från nyare inbjudningar: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportCancelsHere">. Borttagna eftersom organisatören ställde in: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvDuplicates">Finns redan i den här Killendar-filen, hoppas över: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvCanceled">Inställda möten, läggs inte till: {0}</sys:String>
     <sys:String x:Key="Str_Imp_PvLost">Har uppgifter som Killendar inte sparar: {0}</sys:String>
@@ -265,13 +265,13 @@
     <sys:String x:Key="Str_Status_LockNeedsPassword">Bara en Killendar-fil med lösenord kan låsas. Ange ett med låsknappen först.</sys:String>
     <sys:String x:Key="Str_Status_Unlocked">Upplåst</sys:String>
     <sys:String x:Key="Str_Status_ImportFailed">Importen misslyckades: {0}</sys:String>
-    <sys:String x:Key="Str_Status_Exported">Exporterade {0} händelser</sys:String>
-    <sys:String x:Key="Str_Status_ExportZoneUtc">. {0} återkommande händelser skrevs i UTC eftersom deras tidszon inte kunde exporteras</sys:String>
+    <sys:String x:Key="Str_Status_Exported">Exporterade händelser: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ExportZoneUtc">. Återkommande händelser som skrevs i UTC eftersom deras tidszon inte kunde exporteras: {0}</sys:String>
     <sys:String x:Key="Str_Status_ExportFailed">Exporten misslyckades: {0}</sys:String>
     <sys:String x:Key="Str_Status_NothingToExport">Inget att exportera</sys:String>
     <sys:String x:Key="Str_Status_LoadError">Det gick inte att öppna den här Killendar-filen: {0}</sys:String>
     <sys:String x:Key="Str_Status_MigrationWarning">Din gamla events.json kunde inte importeras och lämnades orörd: {0}</sys:String>
-    <sys:String x:Key="Str_Status_Migrated">Flyttade {0} händelser till din Killendar</sys:String>
+    <sys:String x:Key="Str_Status_Migrated">Händelser flyttade till din Killendar: {0}</sys:String>
 
     <!-- File dialogs. The CSV column names inside Str_Status_CsvBadHeader stay in English in
          EVERY locale: they are Outlook's literal header words, matched by name, not labels. -->
@@ -635,8 +635,8 @@
     <sys:String x:Key="Str_Rem_Dismiss">Stäng</sys:String>
     <sys:String x:Key="Str_Rem_DismissAll">Stäng alla</sys:String>
     <sys:String x:Key="Str_Rem_Open">Öppna Killendar</sys:String>
-    <sys:String x:Key="Str_Rem_Locked">{0} påminnelser väntar. Lås upp Killendar för att se dem.</sys:String>
-    <sys:String x:Key="Str_Rem_DueCount">{0} påminnelser väntar. Öppna Killendar för att se dem.</sys:String>
+    <sys:String x:Key="Str_Rem_Locked">Väntande påminnelser: {0}. Lås upp Killendar för att se dem.</sys:String>
+    <sys:String x:Key="Str_Rem_DueCount">Väntande påminnelser: {0}. Öppna Killendar för att se dem.</sys:String>
     <sys:String x:Key="Str_Rem_More">och {0} till</sys:String>
     <sys:String x:Key="Str_TT_Duplicate">Duplicera (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_Status_Duplicated">Det här är en kopia. Ändra det du behöver och spara.</sys:String>
