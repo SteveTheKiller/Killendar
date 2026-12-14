@@ -126,7 +126,9 @@ namespace Killendar.Tests
         [Fact]
         public void ACalendarFileKeepsTheRepeatAndTheOthersGetEveryDate()
         {
+#if NETFRAMEWORK   // Killendar.Engine.Tests runs this on modern .NET too, which has no themes to load.
             System.IO.Packaging.PackUriHelper.Create(new Uri("file:///calendar.html"));   // registers pack: before any theme code
+#endif
             using var fixture = new AppointmentFixture();
             fixture.Store.Add(Daily(3));
             var export = new CalendarExport(fixture.Store);
