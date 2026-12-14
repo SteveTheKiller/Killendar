@@ -100,10 +100,7 @@ namespace Killendar.Shell
             var cancel = _photonCancel = new CancellationTokenSource();
             try
             {
-                string lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-                string url = "https://photon.komoot.io/api/?limit=12&lang=" + Uri.EscapeDataString(lang)
-                           + "&q=" + Uri.EscapeDataString(query);
-                string json = await PhotonRequestAsync(url, cancel.Token);
+                string json = await PhotonRequestAsync(LocationLookupPolicy.Url(query, CultureInfo.CurrentUICulture), cancel.Token);
                 if (cancel.IsCancellationRequested || !ReferenceEquals(_photonCancel, cancel) || !_photonEnabled ||
                     !_sidebarOpen || EditorScroll.Visibility != Visibility.Visible || FieldLocation.Text.Trim() != query) return;
                 ShowPhotonResults(ParsePhoton(json));
@@ -216,5 +213,14 @@ namespace Killendar.Shell
         internal static bool ShouldStart(bool programmatic, bool enabled, bool sidebarOpen,
             bool editorVisible, string text) =>
             !programmatic && enabled && sidebarOpen && editorVisible && text.Trim().Length >= 3;
+
+        /// <summary>The service knows English, German and French and answers any other language with an
+        /// error. "default" gives each place its local name.</summary>
+        internal static string Url(string query, CultureInfo interfaceLanguage)
+        {
+            string language = interfaceLanguage.TwoLetterISOLanguageName;
+            if (language is not ("en" or "de" or "fr")) language = "default";
+            return "https://photon.komoot.io/api/?limit=12&lang=" + language + "&q=" + Uri.EscapeDataString(query);
+        }
     }
 }
