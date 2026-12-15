@@ -46,7 +46,10 @@ try {
     $output = Join-Path $repo 'Android\bin\ForRelease'
     if (Test-Path $output) { Remove-Item $output -Recurse -Force }
     Write-Host 'Building the Android app'
-    dotnet build $project -c Release -p:ForRelease=true -nologo -v:q
+    # Built from the Android folder so its global.json picks .NET 10, the SDK with the Android workload.
+    Push-Location (Split-Path $project)
+    try { dotnet build $project -c Release -p:ForRelease=true -nologo -v:q }
+    finally { Pop-Location }
     if ($LASTEXITCODE -ne 0) { Fail 'the build failed. Its output is above.' }
 } finally {
     if (-not $hadPassword) { Remove-Item Env:KILLER_ANDROID_KEY_PASS -ErrorAction SilentlyContinue }
