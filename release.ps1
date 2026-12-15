@@ -139,6 +139,16 @@ if ($csprojReleaseDate -ne $changelogDate) {
 }
 Write-Host "Release date: $csprojReleaseDate"
 
+# Every release also ships the Linux package and the Android app, so their inputs are checked here,
+# before anything is built. The Linux package reads its version from its own csproj, so a mismatch
+# would quietly ship the wrong number.
+$linuxCsproj = Get-Content -Path 'Linux\Killendar.Linux.csproj' -Raw
+if ($linuxCsproj -notmatch '<Version>([0-9]+\.[0-9]+\.[0-9]+)</Version>') { Fail 'No <Version> in Linux\Killendar.Linux.csproj' }
+if ($Matches[1] -ne $Version) { Fail "Linux\Killendar.Linux.csproj says $($Matches[1]) but Killendar.csproj says $Version" }
+$androidKey = if ($env:KILLER_ANDROID_KEY) { $env:KILLER_ANDROID_KEY } else { [Environment]::GetEnvironmentVariable('KILLER_ANDROID_KEY', 'User') }
+if (-not $androidKey -or -not (Test-Path $androidKey)) { Fail 'KILLER_ANDROID_KEY has to name the Android signing key file.' }
+if (-not (Get-Command wsl -ErrorAction SilentlyContinue)) { Fail 'WSL is needed to build the Linux package.' }
+
 Write-Host 'Preflight OK'
 
 # The Microsoft Store listing installs the versioned installer the Cloudflare Worker serves from
@@ -318,6 +328,21 @@ if (-not (Test-Path $srcZip)) { Fail "Source bundle not produced: $srcZip (is gi
 $srcZipMB = '{0:N2} MB' -f ((Get-Item $srcZip).Length / 1MB)
 Write-Host "Source bundle: $srcZip ($srcZipMB)"
 
+# --- 8b. Linux package and Android app ---
+# Both are built and checked before any release fact is written, because the landing page and
+# SHA256SUMS.txt list them. The names carry no version so the site's download links never go stale.
+Step "Building the Linux package"
+try { & (Join-Path $PSScriptRoot 'build\package-linux.ps1') -Version $Version -OutputDir $publishDir }
+catch { Fail $_.Exception.Message }
+$deb = Join-Path $publishDir 'Killendar-linux-amd64.deb'
+if (-not (Test-Path $deb)) { Fail "Linux package not produced: $deb" }
+
+Step "Building the Android app"
+try { & (Join-Path $PSScriptRoot 'build\package-android.ps1') -Version $Version -OutputDir $publishDir }
+catch { Fail $_.Exception.Message }
+$apk = Join-Path $publishDir 'Killendar.apk'
+if (-not (Test-Path $apk)) { Fail "Android app not produced: $apk" }
+
 # --- 9. Checksums (SHA256SUMS.txt) ---
 # About.cs DoSelfUpdateAsync downloads this asset from the release, next to the exe, and
 # verifies the download against it. WITHOUT it the Update button falls back to just opening
@@ -330,9 +355,15 @@ $exeMB    = '{0:N2} MB' -f ((Get-Item $exe).Length / 1MB)
 Write-Host "Signed Killendar.exe is $exeMB"
 $exeHash  = (Get-FileHash $exe -Algorithm SHA256).Hash
 $srcHash  = (Get-FileHash $srcZip -Algorithm SHA256).Hash
+$debHash  = (Get-FileHash $deb -Algorithm SHA256).Hash
+$apkHash  = (Get-FileHash $apk -Algorithm SHA256).Hash
+$debMB    = '{0:N2} MB' -f ((Get-Item $deb).Length / 1MB)
+$apkMB    = '{0:N2} MB' -f ((Get-Item $apk).Length / 1MB)
 $sumsFile = Join-Path $publishDir 'SHA256SUMS.txt'
 $sumsLines = @(
     ('{0,-26} {1}' -f 'Killendar.exe', $exeHash),
+    ('{0,-26} {1}' -f 'Killendar-linux-amd64.deb', $debHash),
+    ('{0,-26} {1}' -f 'Killendar.apk', $apkHash),
     ('{0,-26} {1}' -f (Split-Path $srcZip -Leaf), $srcHash)
 )
 Set-Content -Path $sumsFile -Value $sumsLines -Encoding ascii
@@ -359,8 +390,21 @@ $indexRaw  = [System.IO.File]::ReadAllText($indexPath)
 $indexNew  = $indexRaw
 $indexNew  = Edit-SiteFact $indexNew '(<span class="k">version</span>&nbsp;<span class="v">)Killendar v[0-9]+\.[0-9]+\.[0-9]+' ('${1}' + "Killendar v$Version") 'the hero version'
 $indexNew  = Edit-SiteFact $indexNew '(<span class="k">released</span>&nbsp;<span class="v">)[0-9]{4}-[0-9]{2}-[0-9]{2}' ('${1}' + $releaseDate) 'the hero released date'
-$indexNew  = Edit-SiteFact $indexNew '(<span class="k">size</span>&nbsp;<span class="v">)[^<]*' ('${1}' + $exeMB + ' exe') 'the hero size row'
-$indexNew  = Edit-SiteFact $indexNew '(<span class="v hash">)[0-9A-Fa-f]{32}<br>[0-9A-Fa-f]{32}' ('${1}' + $hashUpper.Substring(0, 32) + '<br>' + $hashUpper.Substring(32, 32)) 'the hero sha256 block'
+# The checksums dialog lists every download. The block between its two markers is rewritten whole,
+# so a file added or dropped here never leaves a stale row behind. A hash is two lines of 32.
+function Format-SumRow([string]$File, [string]$Meta, [string]$Hash) {
+    $h = $Hash.ToUpper()
+    return '<div class="sum"><span class="sum-file">' + $File + '</span><span class="sum-meta">' + $Meta +
+        '</span><span class="v hash">' + $h.Substring(0, 32) + '<br>' + $h.Substring(32, 32) + '</span></div>'
+}
+$sumRows = @(
+    (Format-SumRow 'Killendar.exe' "Windows 10/11 x64, $exeMB" $exeHash),
+    (Format-SumRow 'Killendar-linux-amd64.deb' "Linux x64, $debMB" $debHash),
+    (Format-SumRow 'Killendar.apk' "Android 10 or newer, $apkMB" $apkHash),
+    (Format-SumRow (Split-Path $srcZip -Leaf) "Source code, $srcZipMB" $srcHash)
+) -join "`n"
+$indexNew  = Edit-SiteFact $indexNew '(?s)(<!-- sums: release\.ps1 writes this list -->\r?\n).*?(\r?\n<!-- /sums -->)' ('${1}' + $sumRows.Replace('$', '$$') + '${2}') 'the checksums list'
+$indexNew  = Edit-SiteFact $indexNew '(<p class="sums-ver">)Killendar v[0-9]+\.[0-9]+\.[0-9]+' ('${1}' + "Killendar v$Version") 'the checksums version'
 
 # README: the GPL3 corresponding-source link must point at THIS release's zip.
 $readmePath = Join-Path (Get-Location).Path 'README.md'
@@ -383,8 +427,7 @@ if ($DryRun) {
     Write-Host "DryRun: would write these release facts and commit them:" -ForegroundColor Yellow
     Write-Host "  version  : Killendar v$Version"
     Write-Host "  released : $releaseDate"
-    Write-Host "  size     : $exeMB exe"
-    Write-Host "  sha256   : $hashUpper"
+    Write-Host "  checksums: Killendar.exe $exeMB, Killendar-linux-amd64.deb $debMB, Killendar.apk $apkMB, source $srcZipMB"
     Write-Host "  verEgg   : v$Version on index, about, technical, howto"
     Write-Host "  README   : source zip link -> $Tag$(if ($readmeNew -eq $readmeRaw) { ' (already current)' })"
     Write-Host "DryRun: working tree left untouched." -ForegroundColor Yellow
@@ -481,6 +524,8 @@ if ($DryRun) {
     Step "DryRun: stopping before tag and release"
     Write-Host "Would create tag $Tag, push it, and publish a release with:"
     Write-Host "  Killendar.exe ($exeMB)"
+    Write-Host "  Killendar-linux-amd64.deb ($debMB)"
+    Write-Host "  Killendar.apk ($apkMB)"
     Write-Host "  $(Split-Path $srcZip -Leaf) ($srcZipMB)"
     Write-Host "  SHA256SUMS.txt"
     exit 0
@@ -500,7 +545,7 @@ if ($LASTEXITCODE -ne 0) { Fail 'Tag push failed' }
 # winget-pkgs; Killendar's first submission was microsoft/winget-pkgs#412769 (v1.0.0, by hand
 # with `komac new`), so the workflow only works for releases after that merged.
 Step "Creating GitHub release"
-gh release create $Tag $exe $srcZip $sumsFile --title "Killendar $Tag" --notes-file $notesFile --verify-tag
+gh release create $Tag $exe $deb $apk $srcZip $sumsFile --title "Killendar $Tag" --notes-file $notesFile --verify-tag
 if ($LASTEXITCODE -ne 0) { Fail 'gh release create failed' }
 
 Step "Refreshing thekiller.net software page"
