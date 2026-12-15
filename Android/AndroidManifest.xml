@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="internalOnly">
   <!-- Calendars stay out of Google's backup and out of a move to another phone. Copies are made by hand.
-       The app has no permission for the internet and sends nothing anywhere. -->
+       The app has no permission for the internet and sends nothing anywhere.
+       Uninstalling asks whether to keep the calendars (hasFragileUserData); updates keep them anyway. -->
   <application android:label="Killendar" android:icon="@mipmap/app_icon" android:supportsRtl="true"
-               android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/no_backup">
+               android:hasFragileUserData="true" android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/no_backup">
     <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.files"
               android:exported="false" android:grantUriPermissions="true">
       <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/shared_files" />
