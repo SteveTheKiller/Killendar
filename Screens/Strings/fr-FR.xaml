@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">Suivre le téléphone</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">Se répètent dans un fuseau horaire défini par le fichier et inconnu de ce téléphone, et gardent les heures de leur première date : {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">. {0} se répètent dans un fuseau inconnu de ce téléphone et gardent les heures de leur première date</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">Dossier de sauvegarde</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">Choisir le dossier de sauvegarde</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">Choisissez d'abord un dossier.</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">Fréquence</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">Une sauvegarde est faite quand vous quittez l'application et que la dernière a cet âge.</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">Copies à conserver</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">Sauvegarder maintenant</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">Sauvegardé dans {0}</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">Aucune sauvegarde de ce calendrier dans le dossier pour l'instant.</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">Une sauvegarde s'ouvre avec le même mot de passe que le calendrier.</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">Ce calendrier n'a pas de mot de passe : toute personne pouvant ouvrir le dossier peut lire ses sauvegardes.</sys:String>
 </ResourceDictionary>

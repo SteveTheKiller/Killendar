@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">跟隨手機</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">依檔案自訂且這支手機上沒有的時區重複，因此保留第一個日期的時間：{0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">。{0} 個依這支手機上沒有的時區重複，保留第一個日期的時間</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">備份資料夾</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">選擇備份資料夾</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">請先選擇一個資料夾。</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">頻率</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">離開應用程式時，如果上次備份已這麼久，就會建立一個備份。</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">保留的副本數</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">立即備份</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">已備份到 {0}</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">資料夾中還沒有此行事曆的備份。</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">備份使用與行事曆相同的密碼開啟。</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">此行事曆沒有密碼，因此任何能開啟該資料夾的人都能讀取它的備份。</sys:String>
 </ResourceDictionary>

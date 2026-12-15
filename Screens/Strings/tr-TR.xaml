@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">Telefona göre</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">Dosyanın tanımladığı ve bu telefonda olmayan bir saat diliminde yinelenir, bu yüzden ilk tarihin saatlerini korur: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">. {0} bu telefonda olmayan bir saat diliminde yinelenir ve ilk tarihin saatlerini korur</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">Yedek klasörü</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">Yedek klasörünü seçin</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">Önce bir klasör seçin.</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">Ne sıklıkla</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">Uygulamadan ayrıldığınızda son yedek bu kadar eskiyse bir yedek alınır.</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">Saklanacak kopya sayısı</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">Şimdi yedekle</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">{0} konumuna yedeklendi</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">Klasörde henüz bu takvimin yedeği yok.</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">Yedek, takvimle aynı parolayla açılır.</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">Bu takvimin parolası yok, bu yüzden klasörü açabilen herkes yedeklerini okuyabilir.</sys:String>
 </ResourceDictionary>

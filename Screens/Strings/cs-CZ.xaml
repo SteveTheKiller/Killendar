@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">Podle telefonu</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">Opakují se v časovém pásmu, které soubor definuje a telefon nezná, takže si ponechají časy prvního termínu: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">. {0} se opakuje v časovém pásmu, které telefon nezná, a ponechá si časy prvního termínu</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">Složka záloh</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">Vyberte složku záloh</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">Nejprve vyberte složku.</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">Jak často</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">Záloha se vytvoří, když aplikaci opustíte a poslední záloha je takto stará.</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">Počet uchovaných kopií</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">Zálohovat nyní</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">Zálohováno do {0}</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">Ve složce zatím nejsou žádné zálohy tohoto kalendáře.</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">Záloha se otevírá stejným heslem jako kalendář.</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">Tento kalendář nemá heslo, takže jeho zálohy může číst každý, kdo otevře složku.</sys:String>
 </ResourceDictionary>

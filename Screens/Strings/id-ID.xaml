@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">Ikuti ponsel</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">Berulang pada zona waktu yang ditentukan berkas tetapi tidak dimiliki ponsel ini, sehingga tetap memakai waktu tanggal pertamanya: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">. {0} berulang pada zona waktu yang tidak dimiliki ponsel ini dan tetap memakai waktu tanggal pertamanya</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">Folder cadangan</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">Pilih folder cadangan</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">Pilih folder terlebih dahulu.</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">Seberapa sering</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">Cadangan dibuat saat Anda meninggalkan aplikasi dan cadangan terakhir sudah selama ini.</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">Salinan yang disimpan</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">Cadangkan sekarang</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">Dicadangkan ke {0}</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">Belum ada cadangan kalender ini di folder.</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">Cadangan dibuka dengan kata sandi yang sama dengan kalender.</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">Kalender ini tidak memiliki kata sandi, jadi siapa pun yang dapat membuka folder dapat membaca cadangannya.</sys:String>
 </ResourceDictionary>

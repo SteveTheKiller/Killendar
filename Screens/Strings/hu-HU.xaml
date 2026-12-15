@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">A telefon beállítása szerint</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">Olyan időzónában ismétlődnek, amelyet a fájl határoz meg, a telefon pedig nem ismer, ezért megtartják az első időpont idejét: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">. {0} olyan időzónában ismétlődik, amelyet a telefon nem ismer, és megtartja az első időpont idejét</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">Mentési mappa</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">Mentési mappa kiválasztása</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">Előbb válasszon egy mappát.</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">Milyen gyakran</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">Biztonsági mentés készül, amikor elhagyja az alkalmazást, és a legutóbbi ilyen régi.</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">Megőrzött példányok</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">Mentés most</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">Mentve ide: {0}</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">A mappában még nincs mentés erről a naptárról.</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">A mentés ugyanazzal a jelszóval nyílik, mint a naptár.</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">Ennek a naptárnak nincs jelszava, így bárki elolvashatja a mentéseit, aki meg tudja nyitni a mappát.</sys:String>
 </ResourceDictionary>

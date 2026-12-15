@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">Segui il telefono</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">Si ripetono in un fuso orario definito dal file che questo telefono non ha, quindi mantengono gli orari della prima data: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">. {0} si ripetono in un fuso orario che questo telefono non ha e mantengono gli orari della prima data</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">Cartella dei backup</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">Scegli la cartella dei backup</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">Scegli prima una cartella.</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">Ogni quanto</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">Un backup viene creato quando esci dall'app e l'ultimo ha questa età.</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">Copie da conservare</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">Esegui backup ora</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">Backup salvato in {0}</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">Nella cartella non ci sono ancora backup di questo calendario.</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">Un backup si apre con la stessa password del calendario.</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">Questo calendario non ha una password, quindi chiunque possa aprire la cartella può leggerne i backup.</sys:String>
 </ResourceDictionary>

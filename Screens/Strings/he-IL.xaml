@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">לפי הטלפון</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">חוזרות באזור זמן שהקובץ מגדיר ואינו קיים בטלפון הזה, ולכן הן שומרות את השעות של התאריך הראשון: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">. {0} חוזרות באזור זמן שאינו קיים בטלפון הזה ושומרות את השעות של התאריך הראשון</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">תיקיית הגיבוי</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">בחירת תיקיית הגיבוי</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">יש לבחור תיקייה קודם.</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">באיזו תדירות</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">גיבוי נוצר כשיוצאים מהאפליקציה והגיבוי האחרון ישן כל כך.</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">מספר העותקים לשמירה</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">גיבוי עכשיו</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">גובה אל {0}</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">עדיין אין בתיקייה גיבויים של לוח השנה הזה.</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">גיבוי נפתח באותה סיסמה של לוח השנה.</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">ללוח השנה הזה אין סיסמה, ולכן כל מי שיכול לפתוח את התיקייה יכול לקרוא את הגיבויים שלו.</sys:String>
 </ResourceDictionary>

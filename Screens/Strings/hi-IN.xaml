@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">फ़ोन के अनुसार</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">फ़ाइल में परिभाषित ऐसे समय क्षेत्र पर दोहराए जाने वाले जो इस फ़ोन में नहीं है, इसलिए वे अपनी पहली तारीख का समय रखते हैं: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">। {0} ऐसे समय क्षेत्र पर दोहराए जाते हैं जो इस फ़ोन में नहीं है और अपनी पहली तारीख का समय रखते हैं</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">बैकअप फ़ोल्डर</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">बैकअप फ़ोल्डर चुनें</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">पहले एक फ़ोल्डर चुनें।</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">कितनी बार</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">ऐप छोड़ने पर, अगर पिछला बैकअप इतना पुराना है, तो एक बैकअप बनता है।</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">रखी जाने वाली कॉपियाँ</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">अभी बैकअप लें</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">{0} में बैकअप लिया गया</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">फ़ोल्डर में अभी इस कैलेंडर का कोई बैकअप नहीं है।</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">बैकअप कैलेंडर वाले पासवर्ड से ही खुलता है।</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">इस कैलेंडर का कोई पासवर्ड नहीं है, इसलिए फ़ोल्डर खोल सकने वाला कोई भी व्यक्ति इसके बैकअप पढ़ सकता है।</sys:String>
 </ResourceDictionary>

@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">ফোন অনুসরণ করুন</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">ফাইলের নিজস্ব এমন সময় অঞ্চলে পুনরাবৃত্ত যা এই ফোনে নেই, তাই প্রথম তারিখের সময় রাখে: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">। {0}টি এমন সময় অঞ্চলে পুনরাবৃত্ত যা এই ফোনে নেই, প্রথম তারিখের সময় রাখে</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">ব্যাকআপ ফোল্ডার</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">ব্যাকআপ ফোল্ডার বেছে নিন</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">আগে একটি ফোল্ডার বেছে নিন।</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">কত ঘন ঘন</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">অ্যাপ ছেড়ে যাওয়ার সময় শেষ ব্যাকআপ এতটা পুরোনো হলে একটি ব্যাকআপ তৈরি হয়।</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">কতগুলো কপি রাখা হবে</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">এখনই ব্যাকআপ নিন</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">{0}-এ ব্যাকআপ নেওয়া হয়েছে</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">ফোল্ডারে এখনও এই ক্যালেন্ডারের কোনো ব্যাকআপ নেই।</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">ব্যাকআপটি ক্যালেন্ডারের একই পাসওয়ার্ড দিয়ে খোলে।</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">এই ক্যালেন্ডারের কোনো পাসওয়ার্ড নেই, তাই ফোল্ডারটি খুলতে পারে এমন যে কেউ এর ব্যাকআপ পড়তে পারে।</sys:String>
 </ResourceDictionary>

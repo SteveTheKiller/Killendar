@@ -397,6 +397,9 @@ namespace Killendar.Screens
             all.Children.Add(Heading(W["TT_DateSettings"]));
             FillDates(all);
 
+            all.Children.Add(Heading(W["Card_ShownBackups"]));
+            all.Children.Add(Line(BackupsPage.Summary(App), null, K.Icon("right", 14, "MutedTextBrush"), () => App.Show(new BackupsPage(App), Fill)));
+
             // A choice fills the page again. What was in sight stays there.
             double at = Scrolled()?.Offset.Y ?? 0;
             Child = Titled(W["Settings_Title"], all);

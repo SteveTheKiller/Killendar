@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">Seguir el teléfono</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">Se repiten en una zona horaria que define el archivo y este teléfono no tiene, así que conservan las horas de la primera fecha: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">. {0} se repiten en una zona horaria que este teléfono no tiene y conservan las horas de la primera fecha</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">Carpeta de copias</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">Elegir la carpeta de copias</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">Elija primero una carpeta.</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">Con qué frecuencia</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">Se hace una copia de seguridad al salir de la aplicación si la última tiene esta antigüedad.</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">Copias que se guardan</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">Hacer copia ahora</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">Copia guardada en {0}</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">Todavía no hay copias de este calendario en la carpeta.</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">Una copia se abre con la misma contraseña que el calendario.</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">Este calendario no tiene contraseña, así que cualquiera que pueda abrir la carpeta puede leer sus copias.</sys:String>
 </ResourceDictionary>

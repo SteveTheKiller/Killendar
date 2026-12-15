@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">Як на телефоні</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">Повторюються в часовому поясі, який задано у файлі й якого немає на цьому телефоні, тому зберігають час першої дати: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">. {0} повторюються в часовому поясі, якого немає на цьому телефоні, і зберігають час першої дати</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">Папка резервних копій</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">Вибрати папку резервних копій</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">Спочатку виберіть папку.</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">Як часто</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">Резервна копія створюється, коли ви виходите з застосунку, а остання вже така стара.</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">Скільки копій зберігати</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">Створити копію зараз</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">Копію збережено в {0}</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">У папці ще немає копій цього календаря.</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">Копія відкривається тим самим паролем, що й календар.</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">Цей календар не має пароля, тож будь-хто, хто може відкрити папку, може прочитати його копії.</sys:String>
 </ResourceDictionary>

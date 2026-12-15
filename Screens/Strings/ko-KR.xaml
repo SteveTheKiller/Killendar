@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">휴대전화 설정 따르기</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">파일에 정의되어 있지만 이 휴대전화에 없는 표준 시간대로 반복되므로 첫 날짜의 시간을 유지합니다: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">. {0}개는 이 휴대전화에 없는 표준 시간대로 반복되므로 첫 날짜의 시간을 유지합니다</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">백업 폴더</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">백업 폴더 선택</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">먼저 폴더를 선택하세요.</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">빈도</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">앱을 떠날 때 마지막 백업이 이만큼 오래되었으면 백업을 만듭니다.</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">보관할 사본 수</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">지금 백업</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">{0}에 백업했습니다</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">폴더에 아직 이 캘린더의 백업이 없습니다.</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">백업은 캘린더와 같은 암호로 열립니다.</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">이 캘린더에는 암호가 없으므로 폴더를 열 수 있는 사람은 누구나 백업을 읽을 수 있습니다.</sys:String>
 </ResourceDictionary>

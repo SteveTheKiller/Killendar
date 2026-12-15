@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">Телефон бойынша</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">Файл өзі анықтаған, бұл телефонда жоқ уақыт белдеуінде қайталанады, сондықтан бірінші күннің уақытын сақтайды: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">. {0} бұл телефонда жоқ уақыт белдеуінде қайталанады және бірінші күннің уақытын сақтайды</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">Сақтық көшірме қалтасы</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">Сақтық көшірме қалтасын таңдау</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">Алдымен қалтаны таңдаңыз.</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">Қаншалықты жиі</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">Қолданбадан шыққанда соңғы сақтық көшірме осынша ескі болса, көшірме жасалады.</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">Сақталатын көшірмелер</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">Қазір көшірме жасау</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">{0} ішіне көшірме жасалды</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">Қалтада бұл күнтізбенің көшірмелері әлі жоқ.</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">Сақтық көшірме күнтізбенің құпиясөзімен ашылады.</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">Бұл күнтізбенің құпиясөзі жоқ, сондықтан қалтаны аша алатын кез келген адам оның көшірмелерін оқи алады.</sys:String>
 </ResourceDictionary>

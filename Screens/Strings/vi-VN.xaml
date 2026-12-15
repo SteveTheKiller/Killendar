@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">Theo điện thoại</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">Lặp lại theo múi giờ do tệp tự định nghĩa mà điện thoại này không có, nên giữ giờ của ngày đầu tiên: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">. {0} lặp lại theo múi giờ điện thoại này không có và giữ giờ của ngày đầu tiên</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">Thư mục sao lưu</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">Chọn thư mục sao lưu</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">Hãy chọn một thư mục trước.</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">Bao lâu một lần</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">Một bản sao lưu được tạo khi bạn rời ứng dụng và bản gần nhất đã cũ như vậy.</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">Số bản giữ lại</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">Sao lưu ngay</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">Đã sao lưu vào {0}</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">Thư mục chưa có bản sao lưu nào của lịch này.</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">Bản sao lưu mở bằng cùng mật khẩu với lịch.</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">Lịch này không có mật khẩu, nên ai mở được thư mục cũng đọc được các bản sao lưu.</sys:String>
 </ResourceDictionary>

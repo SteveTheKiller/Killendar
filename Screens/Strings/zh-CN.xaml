@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">跟随手机</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">按文件自定义且这部手机上没有的时区重复，因此保留第一个日期的时间：{0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">。{0} 个按这部手机上没有的时区重复，保留第一个日期的时间</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">备份文件夹</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">选择备份文件夹</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">请先选择一个文件夹。</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">频率</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">离开应用时，如果上次备份已这么久，就会创建一个备份。</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">保留的副本数</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">立即备份</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">已备份到 {0}</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">文件夹中还没有此日历的备份。</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">备份使用与日历相同的密码打开。</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">此日历没有密码，因此任何能打开该文件夹的人都能读取它的备份。</sys:String>
 </ResourceDictionary>

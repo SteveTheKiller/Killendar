@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">فون کے مطابق</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">فائل میں بیان کردہ ایسے ٹائم زون پر دہرائی جاتی ہیں جو اس فون میں نہیں ہے، اس لیے وہ اپنی پہلی تاریخ کے اوقات رکھتی ہیں: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">۔ {0} ایسے ٹائم زون پر دہرائی جاتی ہیں جو اس فون میں نہیں ہے اور اپنی پہلی تاریخ کے اوقات رکھتی ہیں</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">بیک اپ فولڈر</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">بیک اپ فولڈر منتخب کریں</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">پہلے ایک فولڈر منتخب کریں۔</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">کتنی بار</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">ایپ چھوڑنے پر، اگر پچھلا بیک اپ اتنا پرانا ہو، تو ایک بیک اپ بنتا ہے۔</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">رکھی جانے والی کاپیاں</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">ابھی بیک اپ لیں</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">{0} میں بیک اپ لیا گیا</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">فولڈر میں ابھی اس کیلنڈر کا کوئی بیک اپ نہیں ہے۔</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">بیک اپ کیلنڈر والے پاس ورڈ سے ہی کھلتا ہے۔</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">اس کیلنڈر کا کوئی پاس ورڈ نہیں، اس لیے فولڈر کھول سکنے والا کوئی بھی اس کے بیک اپ پڑھ سکتا ہے۔</sys:String>
 </ResourceDictionary>

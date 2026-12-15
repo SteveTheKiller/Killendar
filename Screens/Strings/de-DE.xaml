@@ -66,4 +66,15 @@
     <sys:String x:Key="Str_Imp_PvZone">Wiederholen sich in einer Zeitzone, die die Datei selbst festlegt und dieses Telefon nicht kennt, und behalten die Uhrzeit des ersten Termins: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">. {0} wiederholen sich in einer Zeitzone, die dieses Telefon nicht kennt, und behalten die Uhrzeit des ersten Termins</sys:String>
     <sys:String x:Key="Str_Lbl_DefaultReminder">Erinnerung für neue Termine</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">Sicherungsordner</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">Sicherungsordner wählen</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">Wählen Sie zuerst einen Ordner.</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">Wie oft</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">Eine Sicherung entsteht, wenn Sie die App verlassen und die letzte so alt ist.</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">Aufbewahrte Kopien</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">Jetzt sichern</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">Gesichert in {0}</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">Im Ordner gibt es noch keine Sicherungen dieses Kalenders.</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">Eine Sicherung öffnet sich mit demselben Kennwort wie der Kalender.</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">Dieser Kalender hat kein Kennwort, daher kann jeder, der den Ordner öffnen kann, seine Sicherungen lesen.</sys:String>
 </ResourceDictionary>

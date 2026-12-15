@@ -436,6 +436,8 @@ namespace Killendar.Screens
         internal void Left()
         {
             IsAway = true;
+            // Before locking: the backup takes its copy of the calendar at once.
+            _ = BackupsPage.IfDue(this);
             if (_locks.Left()) Lock();
         }
 

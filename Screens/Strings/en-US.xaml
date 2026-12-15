@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">Follow the phone</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">Repeat on a time zone the file defines and this phone does not have, so they keep their first date's times: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">. {0} repeat on a time zone this phone does not have and keep their first date's times</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">Backup folder</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">Choose the backup folder</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">Pick a folder first.</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">How often</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">A backup is made when you leave the app and the last one is this old.</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">Copies to keep</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">Back up now</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">Backed up to {0}</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">No backups of this calendar in the folder yet.</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">A backup opens with the same password as the calendar.</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">This calendar has no password, so anyone who can open the folder can read its backups.</sys:String>
 </ResourceDictionary>

@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">Zgodnie z telefonem</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">Powtarzają się w strefie czasowej zdefiniowanej przez plik, której ten telefon nie ma, więc zachowują godziny pierwszego terminu: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">. {0} powtarza się w strefie czasowej, której ten telefon nie ma, i zachowuje godziny pierwszego terminu</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">Folder kopii zapasowych</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">Wybierz folder kopii zapasowych</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">Najpierw wybierz folder.</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">Jak często</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">Kopia zapasowa powstaje po wyjściu z aplikacji, jeśli ostatnia jest tak stara.</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">Liczba zachowanych kopii</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">Utwórz kopię teraz</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">Zapisano kopię w {0}</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">W folderze nie ma jeszcze kopii tego kalendarza.</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">Kopia otwiera się tym samym hasłem co kalendarz.</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">Ten kalendarz nie ma hasła, więc każdy, kto może otworzyć folder, może odczytać jego kopie.</sys:String>
 </ResourceDictionary>

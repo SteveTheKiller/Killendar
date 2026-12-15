@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">اتباع الهاتف</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">تتكرر على منطقة زمنية يعرّفها الملف وليست في هذا الهاتف، لذلك تحتفظ بأوقات أول تاريخ لها: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">. {0} تتكرر على منطقة زمنية ليست في هذا الهاتف وتحتفظ بأوقات أول تاريخ لها</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">مجلد النسخ الاحتياطية</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">اختر مجلد النسخ الاحتياطية</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">اختر مجلدًا أولًا.</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">كم مرة</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">تُنشأ نسخة احتياطية عند مغادرة التطبيق إذا كان عمر آخر نسخة بهذا القدر.</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">عدد النسخ المحفوظة</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">انسخ احتياطيًا الآن</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">نُسخ احتياطيًا إلى {0}</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">لا توجد نسخ احتياطية لهذا التقويم في المجلد بعد.</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">تُفتح النسخة الاحتياطية بكلمة مرور التقويم نفسها.</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">لا توجد كلمة مرور لهذا التقويم، لذا يستطيع أي شخص يفتح المجلد قراءة نسخه الاحتياطية.</sys:String>
 </ResourceDictionary>

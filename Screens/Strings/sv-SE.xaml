@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">Följ telefonen</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">Upprepas i en tidszon som filen definierar men som den här telefonen saknar, så de behåller tiderna från sitt första datum: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">. {0} upprepas i en tidszon som den här telefonen saknar och behåller tiderna från sitt första datum</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">Mapp för säkerhetskopior</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">Välj mapp för säkerhetskopior</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">Välj en mapp först.</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">Hur ofta</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">En säkerhetskopia görs när du lämnar appen och den senaste är så här gammal.</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">Kopior att behålla</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">Säkerhetskopiera nu</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">Säkerhetskopierat till {0}</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">Det finns inga säkerhetskopior av den här kalendern i mappen än.</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">En säkerhetskopia öppnas med samma lösenord som kalendern.</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">Den här kalendern har inget lösenord, så alla som kan öppna mappen kan läsa dess säkerhetskopior.</sys:String>
 </ResourceDictionary>

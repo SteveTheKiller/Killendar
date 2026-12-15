@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">پیروی از گوشی</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">تکرار در منطقه زمانی‌ای که فایل تعریف کرده و این گوشی ندارد، پس زمان‌های تاریخ اولشان را نگه می‌دارند: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">. {0} مورد در منطقه زمانی‌ای که این گوشی ندارد تکرار می‌شود و زمان‌های تاریخ اولش را نگه می‌دارد</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">پوشهٔ پشتیبان</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">پوشهٔ پشتیبان را انتخاب کنید</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">ابتدا یک پوشه انتخاب کنید.</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">هر چند وقت</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">وقتی از برنامه خارج می‌شوید و آخرین پشتیبان به این اندازه قدیمی است، یک پشتیبان ساخته می‌شود.</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">تعداد نسخه‌های نگهداری‌شده</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">اکنون پشتیبان بگیر</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">در {0} پشتیبان گرفته شد</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">هنوز پشتیبانی از این تقویم در پوشه نیست.</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">پشتیبان با همان گذرواژهٔ تقویم باز می‌شود.</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">این تقویم گذرواژه ندارد، پس هر کسی که بتواند پوشه را باز کند می‌تواند پشتیبان‌های آن را بخواند.</sys:String>
 </ResourceDictionary>

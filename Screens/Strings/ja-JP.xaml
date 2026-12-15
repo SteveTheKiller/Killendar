@@ -65,4 +65,15 @@
     <sys:String x:Key="Str_Date_FollowWindows">スマートフォンに合わせる</sys:String>
     <sys:String x:Key="Str_Imp_PvZone">ファイルで定義されていてこのスマートフォンにないタイム ゾーンで繰り返すため、最初の日の時刻のままになります: {0}</sys:String>
     <sys:String x:Key="Str_Status_ImportZone">。{0} 件はこのスマートフォンにないタイム ゾーンで繰り返すため、最初の日の時刻のままです</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">バックアップ フォルダー</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">バックアップ フォルダーを選択</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">先にフォルダーを選んでください。</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">頻度</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">アプリを離れたとき、前回のバックアップがこれだけ古ければバックアップを作成します。</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">保持するコピー数</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">今すぐバックアップ</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">{0} にバックアップしました</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">このフォルダーには、このカレンダーのバックアップがまだありません。</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">バックアップはカレンダーと同じパスワードで開きます。</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">このカレンダーにはパスワードがないため、フォルダーを開ける人なら誰でもバックアップを読めます。</sys:String>
 </ResourceDictionary>
