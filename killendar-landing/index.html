@@ -26,7 +26,7 @@ var bg={dark:'#1c1c1c',light:'#dcdcdc',black:'#000000',blood:'#240c0d',greed:'#0
 <meta name="twitter:description" content="A calendar you can encrypt, with no account, no sync, and no telemetry. Free and open source, GPLv3.">
 <meta name="twitter:image" content="https://killendar.net/og-image.jpg">
 <script defer src="https://koya.thekiller.net/script.js" data-website-id="158a903b-5f16-45b9-98c6-9c8eab4a519f"></script>
-<link rel="stylesheet" href="kd.css?v=31">
+<link rel="stylesheet" href="kd.css?v=32">
 <style>
 /* ---- Page-specific (landing) ---- */
 .content-inner { max-width: 1100px; margin: 0 auto; padding: 0 28px 50px; }
@@ -194,6 +194,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <div class="cta-row">
 <a class="download-btn" href="https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar.exe"><svg viewBox="0 0 24 24"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z"/></svg><span data-i18n="dlwin">Download for Windows</span></a>
 <a href="#android" class="gh-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span data-i18n="and_get">Get it for Android</span></a>
+<a href="https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-amd64.deb" class="gh-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z"/></svg><span data-i18n="lin_get">Get it for Linux</span></a>
 </div>
 <div class="package-commands">
 <img class="terminal-icon" src="brand/killerterminal.png" alt="KillerTerminal" width="56" height="56">
@@ -204,10 +205,8 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <div class="b-facts">
 <div class="row"><span class="k">version</span>&nbsp;<span class="v">Killendar v1.6.0</span></div>
 <div class="row"><span class="k">released</span>&nbsp;<span class="v">2026-12-12</span></div>
-<div class="row"><span class="k">platform</span>&nbsp;<span class="v">Windows 10/11 x64</span></div>
-<div class="row"><span class="k">runtime</span>&nbsp;<span class="v">.NET Framework 4.8</span></div>
-<div class="row"><span class="k">size</span>&nbsp;<span class="v">7.48 MB exe</span></div>
-<div class="row"><span class="k">sha256</span>&nbsp;<span class="v hash">0D04676D633F3A099922BCDE82AE2718<br>1D0DA3299E49CF6ABFB9E2539FF70A3E</span></div>
+<div class="row"><span class="k">platform</span>&nbsp;<span class="v">Windows, Linux, Android</span></div>
+<div class="row"><span class="k">checksums</span>&nbsp;<span class="v"><button class="sums-open" type="button" aria-haspopup="dialog" aria-controls="sums" data-i18n="sums_open">SHA-256 of every file</button></span></div>
 </div>
 </div>
 <div class="hero2-shots">
@@ -248,7 +247,6 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <a href="https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar.apk" class="download-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span data-i18n="and_dl">Download for Android</span></a>
 <span class="android-req" data-i18n="and_req">Android 10 or newer, 64-bit</span>
 </div>
-<div class="b-facts" id="androidHash" hidden><div class="row"><span class="k">sha256</span>&nbsp;<span class="v hash android-hash"><span></span><span></span></span></div></div>
 <p class="android-sync" data-i18n="and_sync">There is no sync with Windows yet. The phone opens a copy of a Killendar from your PC, and changes stay in that copy.</p>
 </div>
 <div class="android-phones">
@@ -351,7 +349,17 @@ shortcuts that stand down while you are typing in a field. The theme menu can tu
 <a class="reddit-community" href="https://www.reddit.com/r/KillerTools/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8c2.648 0 5.028 .826 6.675 2.14a2.5 2.5 0 0 1 2.326 4.36c0 3.59 -4.03 6.5 -9 6.5c-4.875 0 -8.845 -2.8 -9 -6.294l-1 -.206a2.5 2.5 0 0 1 2.326 -4.36c1.646 -1.313 4.026 -2.14 6.674 -2.14l.999 0"/><path d="M12 8l1 -5l6 1"/><path d="M18 4a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M8.5 13a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0"/><path d="M14.5 13a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0"/><path d="M10 17c.667 .333 1.333 .5 2 .5s1.333 -.167 2 -.5"/></svg><span>r/KillerTools</span></a>
 </footer>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded Killendar screenshot" aria-hidden="true" tabindex="-1">
+<dialog class="sums" id="sums" aria-labelledby="sumsTitle">
+<h2 id="sumsTitle" data-i18n="sums_h">SHA-256 checksums</h2>
+<p class="sums-ver">Killendar v1.6.0</p>
+<!-- sums: release.ps1 writes this list -->
+<div class="sum"><span class="sum-file">Killendar.exe</span><span class="sum-meta">Windows 10/11 x64, 7.48 MB</span><span class="v hash">0D04676D633F3A099922BCDE82AE2718<br>1D0DA3299E49CF6ABFB9E2539FF70A3E</span></div>
+<!-- /sums -->
+<p class="sums-note" data-i18n="sums_note">The release on GitHub lists the same numbers in SHA256SUMS.txt.</p>
+<form method="dialog"><button class="sums-close" type="submit" data-i18n="sums_close">Close</button></form>
+</dialog>
+
+<div class="lightbox" id="lightbox"role="dialog" aria-modal="true" aria-label="Expanded Killendar screenshot" aria-hidden="true" tabindex="-1">
   <figure class="lightbox-figure">
     <img id="lightboxImg" src="" alt="">
     <figcaption id="lightboxCaption"></figcaption>
@@ -362,8 +370,9 @@ shortcuts that stand down while you are typing in a field. The theme menu can tu
 <script src="landing-tabs.js?v=6"></script>
 <script src="kd-i18n.js?v=17"></script>
 <script src="kd-i18n-android.js?v=1"></script>
+<script src="kd-i18n-downloads.js?v=1"></script>
 <script src="trash-polka.js?v=1"></script>
-<script src="kd.js?v=23"></script>
+<script src="kd.js?v=24"></script>
 <script src="brand-layout.js?v=1"></script>
 </body>
 </html>
