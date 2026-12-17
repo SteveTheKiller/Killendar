@@ -61,7 +61,7 @@ choco install killendar
 
 ### Linux
 
-64-bit only, for Ubuntu 22.04, Debian 12, Fedora, openSUSE and newer. Add the Killer Tools repository once, and Killendar installs and updates with the rest of your system.
+64-bit only, for Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 and newer. Add the Killer Tools repository once, and Killendar installs and updates with the rest of your system.
 
 On Ubuntu and Debian, with apt:
 
@@ -79,7 +79,7 @@ sudo curl -fsSL -o /etc/yum.repos.d/killertools.repo https://packages.killertool
 sudo dnf install killendar
 ```
 
-On openSUSE, with zypper:
+On openSUSE Leap 16 or Tumbleweed, with zypper:
 
 ```sh
 sudo zypper addrepo https://packages.killertools.net/killertools.repo

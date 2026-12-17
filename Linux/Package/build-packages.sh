@@ -1,7 +1,7 @@
 #!/bin/bash
 # Build Killendar natively and pack the same files three ways:
 #   killendar_<version>_amd64.deb      for Debian and Ubuntu, installs in /opt/Killendar
-#   killendar-<version>-1.x86_64.rpm   for Fedora and openSUSE, installs in /opt/Killendar
+#   killendar-<version>-1.x86_64.rpm   for Fedora and openSUSE Leap 16, installs in /opt/Killendar
 #   killendar-<version>-linux-x86_64.tar.gz   a Killendar folder that runs where it is unpacked
 #   Linux/Package/build-packages.sh <output folder>
 # Run it on 64-bit Linux with the .NET 10 SDK, clang, binutils, python3, dpkg-deb and rpmbuild. The packages ask
@@ -83,7 +83,7 @@ dpkg-deb --root-owner-group -Zxz --build "$root" "$work/$package" > /dev/null
 cp --no-preserve=all "$work/$package" "$output/$package"
 echo "$output/$package"
 
-# The RPM carries the same files. Its libraries are named by soname, which Fedora and openSUSE both provide, and
+# The RPM carries the same files. Its libraries are named by soname, which Fedora and openSUSE Leap 16 both provide, and
 # rpmbuild adds the glibc and libstdc++ versions it reads from the files themselves. Fedora's tzdata package is
 # openSUSE's timezone, so the time zone database is asked for by a file both of them carry.
 rpmtop=$work/rpm

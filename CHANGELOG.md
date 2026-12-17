@@ -30,7 +30,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Added
 
-- Killendar for Linux, as a 64-bit .deb for Ubuntu 22.04, Debian 12 and newer, an .rpm for Fedora and openSUSE, and a .tar.gz that runs from any folder. Both packages install in /opt/Killendar.
+- Killendar for Linux, as a 64-bit .deb for Ubuntu 22.04, Debian 12 and newer, an .rpm for Fedora and openSUSE Leap 16, and a .tar.gz that runs from any folder. Both packages install in /opt/Killendar.
 
 ## [1.6.0] - 2026-12-12
 
