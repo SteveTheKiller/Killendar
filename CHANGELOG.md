@@ -31,6 +31,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Added
 
 - Killendar for Linux, as a 64-bit .deb for Ubuntu 22.04, Debian 12 and newer, an .rpm for Fedora and openSUSE Leap 16, and a .tar.gz that runs from any folder. Both packages install in /opt/Killendar.
+- Killendar for Android 10 and newer on 64-bit phones, as an APK. It has Month, Week, Day, Agenda and Year, the editor with repeats, categories and reminders, password and fingerprint locking, .ics import and sharing, backups to a folder you pick, and the desktop's themes and languages.
 
 ## [1.6.0] - 2026-12-12
 
