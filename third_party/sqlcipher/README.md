@@ -83,8 +83,10 @@ engine on Linux. A `.kcal` written on either system opens on the other.
 | Needs | glibc 2.34 or later |
 | libe_sqlcipher.so sha256 | `d00b0391c8fba7d15fe282b8e8ce412437e06057eac9f99fb808072f7fa6fbcb` |
 
-Extract the SQLCipher and LibTomCrypt tarballs, generate the amalgamation as above, then run
-`build-libe_sqlcipher.sh` from that folder. `glibc-compat.h` is included into every file so the
+The library is not kept in git. `make-libe_sqlcipher.sh` builds it on every Linux package build:
+it downloads the SQLCipher and LibTomCrypt tarballs above, refuses either one whose SHA-256
+differs, checks `PBKDF2_ITER` is still 256000, generates the amalgamation and runs
+`build-libe_sqlcipher.sh`. The sha256 above is what that build gives today. `glibc-compat.h` is included into every file so the
 library still loads on distributions older than the build host.
 
 Nothing extracts this library at run time: the engine project copies it beside the program,

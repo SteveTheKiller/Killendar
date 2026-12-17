@@ -61,6 +61,7 @@
   <!-- The Linux build of the same library. It travels beside a modern .NET host's files, where
        the runtime finds it by name. -->
   <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <!-- Linux/Package/build-packages.sh builds this from verified source with third_party/sqlcipher/make-libe_sqlcipher.sh. -->
     <None Include="..\third_party\sqlcipher\libe_sqlcipher.so" Link="libe_sqlcipher.so"
           Condition="Exists('..\third_party\sqlcipher\libe_sqlcipher.so')" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

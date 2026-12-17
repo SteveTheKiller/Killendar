@@ -13,6 +13,9 @@ output=$(realpath -m "${1:?Give the folder for the package.}")
 source=$(realpath "$(dirname "$0")/../..")
 dotnet=$(command -v dotnet || echo "$HOME/.dotnet/dotnet")
 version=$(grep -oP '(?<=<Version>)\d+\.\d+\.\d+(?=</Version>)' "$source/Linux/Killendar.Linux.csproj")
+# The encrypted calendars need libe_sqlcipher.so. third_party/sqlcipher/make-libe_sqlcipher.sh builds it from verified
+# source into third_party/sqlcipher first, every time, so no Linux binary is kept in git. That needs curl, tclsh and gcc.
+bash "$source/third_party/sqlcipher/make-libe_sqlcipher.sh" "$source/third_party/sqlcipher/libe_sqlcipher.so" > /dev/null
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 umask 022
