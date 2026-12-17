@@ -290,16 +290,23 @@ namespace Killendar.Screens
         }
 
         /// <summary>The app's name as its sign, in the two typefaces and the proportion of the Windows app.</summary>
-        internal Control Wordmark(double size) => new StackPanel
+        // One line of two runs, so both words stand on the same baseline. Two blocks centered on each other
+        // drop the bigger word below the smaller one.
+        internal Control Wordmark(double size)
         {
-            Orientation = Orientation.Horizontal,
-            FlowDirection = FlowDirection.LeftToRight,
-            Children =
+            var mark = new TextBlock
             {
-                new TextBlock { Text = "The ", FontFamily = Punktype, FontSize = size, Foreground = P.Flat("TextBrush"), VerticalAlignment = VerticalAlignment.Center },
-                new TextBlock { Text = "Killendar", FontFamily = Lacquer, FontSize = size * 1.3, Foreground = P.Flat("AccentLogo"), VerticalAlignment = VerticalAlignment.Center },
-            },
-        };
+                FlowDirection = FlowDirection.LeftToRight,
+                VerticalAlignment = VerticalAlignment.Center,
+                TextWrapping = TextWrapping.NoWrap,
+            };
+            mark.Inlines = new Avalonia.Controls.Documents.InlineCollection
+            {
+                new Avalonia.Controls.Documents.Run("The ") { FontFamily = Punktype, FontSize = size, Foreground = P.Flat("TextBrush") },
+                new Avalonia.Controls.Documents.Run("Killendar") { FontFamily = Lacquer, FontSize = size * 1.3, Foreground = P.Flat("AccentLogo") },
+            };
+            return mark;
+        }
 
         /// <summary>The name of the month and the like, in the sign's own typeface.</summary>
         internal TextBlock Painted(string text, double size, string color) => new()
