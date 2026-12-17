@@ -9,20 +9,20 @@ var bg={dark:'#1c1c1c',light:'#dcdcdc',black:'#000000',blood:'#240c0d',greed:'#0
 <link rel="preload" href="brand/KillerSans-Regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Punktype.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Lacquer-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="darkreader-lock">
-<title>Killendar - Free encrypted calendar for Windows, no account and no sync</title>
+<title>Killendar - Free encrypted calendar for Windows and Linux, no account and no sync</title>
 <link rel="canonical" href="https://killendar.net/">
 <meta name="description" content="A calendar you can encrypt, with no account, no sync, and no telemetry. Optional SQLCipher encryption at rest, month, week, day, agenda and year views, color categories, iCalendar import and export. Free and open source, GPLv3.">
 <link rel="icon" type="image/x-icon" href="brand/kd-icon.ico">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://killendar.net/">
-<meta property="og:title" content="Killendar - Free encrypted calendar for Windows, no account and no sync">
+<meta property="og:title" content="Killendar - Free encrypted calendar for Windows and Linux, no account and no sync">
 <meta property="og:description" content="A calendar you can encrypt, with no account, no sync, and no telemetry. Free and open source, GPLv3.">
 <meta property="og:image" content="https://killendar.net/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Killendar - Free encrypted calendar for Windows, no account and no sync">
+<meta name="twitter:title" content="Killendar - Free encrypted calendar for Windows and Linux, no account and no sync">
 <meta name="twitter:description" content="A calendar you can encrypt, with no account, no sync, and no telemetry. Free and open source, GPLv3.">
 <meta name="twitter:image" content="https://killendar.net/og-image.jpg">
 <script defer src="https://koya.thekiller.net/script.js" data-website-id="158a903b-5f16-45b9-98c6-9c8eab4a519f"></script>
@@ -263,6 +263,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <button class="tab on" type="button" role="tab" id="grp-tab-0" aria-controls="grp-0" aria-selected="true" data-tab="0" data-i18n="grp_views">Views &amp; categories</button>
 <button class="tab" type="button" role="tab" id="grp-tab-1" aria-controls="grp-1" aria-selected="false" data-tab="1" data-i18n="grp_files">Encryption &amp; files</button>
 <button class="tab" type="button" role="tab" id="grp-tab-2" aria-controls="grp-2" aria-selected="false" data-tab="2" data-i18n="grp_setup">Install &amp; themes</button>
+<button class="tab" type="button" role="tab" id="grp-tab-3" aria-controls="grp-3" aria-selected="false" data-tab="3" data-i18n="grp_linux">Linux</button>
 </div>
 <div class="feature-stage first-on">
 <div class="tabpanel on" data-panel="0" id="grp-0" role="tabpanel" aria-labelledby="grp-tab-0">
@@ -331,6 +332,15 @@ shortcuts that stand down while you are typing in a field. The theme menu can tu
 
 </div>
 </div>
+<div class="tabpanel" data-panel="3" id="grp-3" role="tabpanel" aria-labelledby="grp-tab-3">
+<div class="fx-list">
+<div class="feature-card"><h3 data-i18n="f_lin_native_t">Native on Linux</h3><p data-i18n="f_lin_native_d">A native 64-bit build for Ubuntu 22.04, Debian 12, Fedora, openSUSE and newer. Install the <a href="https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-amd64.deb">.deb</a> with <code>sudo apt install ./Killendar-linux-amd64.deb</code> or the <a href="https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-x86_64.rpm">.rpm</a> with <code>sudo dnf install ./Killendar-linux-x86_64.rpm</code>; either goes in /opt/Killendar, adds the killendar command and a menu entry, and needs no .NET install. On any other distribution, unpack the <a href="https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-x86_64.tar.gz">.tar.gz</a> and run Killendar from its folder.</p></div>
+<div class="feature-card"><h3 data-i18n="f_lin_same_t">The same calendar</h3><p data-i18n="f_lin_same_d">The same views, themes and languages as on Windows, on Wayland or X11. A .kcal file is the same file on both systems, including one encrypted with a password, so a calendar made on one opens on the other.</p></div>
+<div class="feature-card"><h3 data-i18n="f_lin_desk_t">Part of your desktop</h3><p data-i18n="f_lin_desk_d">The menu entry opens Killendar, and double-clicking a <code>.kcal</code> file opens it there. Killendar can keep running after you close its window, so reminders still arrive, with a tray icon on desktops that have one.</p></div>
+<div class="feature-card"><h3 data-i18n="f_lin_cli_t">Command line</h3><p data-i18n="f_lin_cli_d">The <code>killendar</code> command prints your agenda as JSON. <code>killendar agenda 2026-12-14 7</code> lists seven days from that date for the open Killendar, and <code>killendar --help</code> shows every command.</p></div>
+<div class="feature-card"><h3 data-i18n="f_lin_update_t">Updates</h3><p data-i18n="f_lin_update_d">The Linux build does not check for updates or update itself. Download the newer package and install it over the old one with apt or dnf, or unpack the newer .tar.gz over the old folder. Remove a package with <code>sudo apt remove killendar</code> or <code>sudo dnf remove killendar</code>.</p></div>
+</div>
+</div>
 </div>
 </section>
 
@@ -380,6 +390,7 @@ shortcuts that stand down while you are typing in a field. The theme menu can tu
 <script src="kd-i18n.js?v=17"></script>
 <script src="kd-i18n-android.js?v=1"></script>
 <script src="kd-i18n-downloads.js?v=1"></script>
+<script src="kd-i18n-linux.js?v=1"></script>
 <script src="trash-polka.js?v=1"></script>
 <script src="kd.js?v=24"></script>
 <script src="brand-layout.js?v=1"></script>
