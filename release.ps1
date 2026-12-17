@@ -408,7 +408,7 @@ function Format-SumRow([string]$File, [string]$Meta, [string]$Hash) {
 $sumRows = @(
     (Format-SumRow 'Killendar.exe' "Windows 10/11 x64, $exeMB" $exeHash),
     (Format-SumRow 'Killendar-linux-amd64.deb' "Debian, Ubuntu x64, $debMB" $debHash),
-    (Format-SumRow 'Killendar-linux-x86_64.rpm' "Fedora, openSUSE x64, $rpmMB" $rpmHash),
+    (Format-SumRow 'Killendar-linux-x86_64.rpm' "Fedora, openSUSE Leap 16, Tumbleweed x64, $rpmMB" $rpmHash),
     (Format-SumRow 'Killendar-linux-x86_64.tar.gz' "Any Linux x64, $tgzMB" $tgzHash),
     (Format-SumRow 'Killendar.apk' "Android 10 or newer, $apkMB" $apkHash),
     (Format-SumRow (Split-Path $srcZip -Leaf) "Source code, $srcZipMB" $srcHash)
