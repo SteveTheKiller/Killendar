@@ -110,15 +110,7 @@ namespace KillerFamily.Compat
         });
         extension(Avalonia.Controls.Control e)
         {
-            public EventHook<RoutedEventArgs> LostKeyboardFocus
-            {
-                get => new(e, "keylost", handler =>
-                {
-                    void On(object? s, RoutedEventArgs a) => handler(s!, a);
-                    e.AddHandler(InputElement.LostFocusEvent, On); return () => e.RemoveHandler(InputElement.LostFocusEvent, On);
-                });
-                set { }
-            }
+            // LostKeyboardFocus comes from the kit's Shell.cs.
             public EventHook<RequestBringIntoViewEventArgs> RequestBringIntoView
             {
                 get => new(e, "intoview", handler =>
@@ -151,12 +143,7 @@ namespace KillerFamily.Theming
 }
 namespace Killendar.Controls
 {
-    /// <summary>The frame is the app's own here, so there are no system corners or border to color.</summary>
-    internal static class DwmChrome
-    {
-        internal static bool SetRoundedCorners(Window _, bool rounded) => false;
-        internal static void SetThemeBorder(Window _) { }
-    }
+    // DwmChrome comes from the kit's Later.cs.
     /// <summary>The palette changes at once; the crossfade is not part of this port yet.</summary>
     internal static class ThemeTransition { internal static void CrossFade(Avalonia.Controls.Control surface, Action applyTheme) => applyTheme(); }
 }
