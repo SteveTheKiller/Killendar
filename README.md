@@ -27,7 +27,7 @@ How importing, repeats, reminders, backups, privacy and the command line work is
 - Keyboard driven with single-key shortcuts; full keyboard shortcut overlay on F1 with list and visual keyboard views
 - Runs portable, or self-installs per-user (no UAC) or machine-wide (`/silent` for scripted deployment); uninstalls cleanly and never deletes your appointments
 - Verified code signing shown in the About card, checked with WinVerifyTrust rather than just read off the file
-- Local-only: no account and no telemetry. The only connection it makes on its own is a check for updates at startup, which you can turn off in App Settings (Ctrl+,). Copy diagnostics in About gives a support report with no appointment content, names, addresses or paths, and sends nothing
+- Local-only: no account and no telemetry. On Windows, the only connection it makes on its own is a check for updates at startup, which you can turn off in App Settings (Ctrl+,). Copy diagnostics in About gives a support report with no appointment content, names, addresses or paths, and sends nothing
 
 ## Screenshots
 
@@ -61,21 +61,36 @@ choco install killendar
 
 ### Linux
 
-64-bit only. On Ubuntu 22.04, Debian 12 or newer, download [Killendar-linux-amd64.deb](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-amd64.deb) and install it:
+64-bit only, for Ubuntu 22.04, Debian 12, Fedora, openSUSE and newer. Add the Killer Tools repository once, and Killendar installs and updates with the rest of your system.
 
-```bash
-sudo apt install ./Killendar-linux-amd64.deb
+On Ubuntu and Debian, with apt:
+
+```sh
+curl -fsSL https://packages.killertools.net/killertools.gpg | sudo tee /usr/share/keyrings/killertools.gpg > /dev/null
+curl -fsSL https://packages.killertools.net/killertools.sources | sudo tee /etc/apt/sources.list.d/killertools.sources > /dev/null
+sudo apt update
+sudo apt install killendar
 ```
 
-On Fedora or openSUSE, download [Killendar-linux-x86_64.rpm](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-x86_64.rpm) and install it:
+On Fedora, with dnf:
 
-```bash
-sudo dnf install ./Killendar-linux-x86_64.rpm
+```sh
+sudo curl -fsSL -o /etc/yum.repos.d/killertools.repo https://packages.killertools.net/killertools.repo
+sudo dnf install killendar
 ```
 
-Either package installs in `/opt/Killendar`, adds the `killendar` command and a menu entry, and needs no .NET install. On any other distribution, unpack [Killendar-linux-x86_64.tar.gz](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-x86_64.tar.gz) and run `Killendar` from its folder.
+On openSUSE, with zypper:
 
-Install a newer package the same way, or unpack a newer tarball over the old folder. Remove a package with `sudo apt remove killendar` or `sudo dnf remove killendar`.
+```sh
+sudo zypper addrepo https://packages.killertools.net/killertools.repo
+sudo zypper install killendar
+```
+
+You can also download a package and install it from the folder you saved it in. Use the [.deb](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-amd64.deb) with `sudo apt install ./Killendar-linux-amd64.deb`, or the [.rpm](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-x86_64.rpm) with `sudo dnf install ./Killendar-linux-x86_64.rpm`. On any other distribution, unpack [Killendar-linux-x86_64.tar.gz](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-x86_64.tar.gz) and run `Killendar` from its folder.
+
+Either package installs in `/opt/Killendar`, adds the `killendar` command and a menu entry, and needs no .NET install. Remove one with `sudo apt remove killendar`, `sudo dnf remove killendar` or `sudo zypper remove killendar`.
+
+Installed from the Killer Tools repository, Killendar updates with the rest of the system. A .deb or .rpm installed by hand and the .tar.gz are updated by hand: install a newer package over the old one, or unpack a newer .tar.gz over the old folder. The Linux build never checks GitHub for updates.
 
 ## Build from source
 
