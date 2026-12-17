@@ -28,6 +28,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In the Black theme, panes are lighter than the window behind them and menus are lighter than the panes, so each one stands out.
 - About shows the SHA-256 in two lines of the same length, which makes the card narrower.
 
+### Added
+
+- Killendar for Linux, as a 64-bit .deb for Ubuntu 22.04, Debian 12 and newer, an .rpm for Fedora and openSUSE, and a .tar.gz that runs from any folder. Both packages install in /opt/Killendar.
+
 ## [1.6.0] - 2026-12-12
 
 Killendar 1.6.0 adds eight interface languages, four of them right to left, a hand tool for dragging the calendar, the Trash Polka theme and App Settings. The views are now tabs in the title bar, and right-click menus are tile cards.

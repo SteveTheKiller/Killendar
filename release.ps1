@@ -335,7 +335,9 @@ Step "Building the Linux package"
 try { & (Join-Path $PSScriptRoot 'build\package-linux.ps1') -Version $Version -OutputDir $publishDir }
 catch { Fail $_.Exception.Message }
 $deb = Join-Path $publishDir 'Killendar-linux-amd64.deb'
-if (-not (Test-Path $deb)) { Fail "Linux package not produced: $deb" }
+$rpm = Join-Path $publishDir 'Killendar-linux-x86_64.rpm'
+$tgz = Join-Path $publishDir 'Killendar-linux-x86_64.tar.gz'
+foreach ($f in $deb, $rpm, $tgz) { if (-not (Test-Path $f)) { Fail "Linux package not produced: $f" } }
 
 Step "Building the Android app"
 try { & (Join-Path $PSScriptRoot 'build\package-android.ps1') -Version $Version -OutputDir $publishDir }
@@ -357,14 +359,20 @@ $exeHash  = (Get-FileHash $exe -Algorithm SHA256).Hash
 $srcHash  = (Get-FileHash $srcZip -Algorithm SHA256).Hash
 $debHash  = (Get-FileHash $deb -Algorithm SHA256).Hash
 $apkHash  = (Get-FileHash $apk -Algorithm SHA256).Hash
+$rpmHash  = (Get-FileHash $rpm -Algorithm SHA256).Hash
+$tgzHash  = (Get-FileHash $tgz -Algorithm SHA256).Hash
 $debMB    = '{0:N2} MB' -f ((Get-Item $deb).Length / 1MB)
+$rpmMB    = '{0:N2} MB' -f ((Get-Item $rpm).Length / 1MB)
+$tgzMB    = '{0:N2} MB' -f ((Get-Item $tgz).Length / 1MB)
 $apkMB    = '{0:N2} MB' -f ((Get-Item $apk).Length / 1MB)
 $sumsFile = Join-Path $publishDir 'SHA256SUMS.txt'
 $sumsLines = @(
-    ('{0,-26} {1}' -f 'Killendar.exe', $exeHash),
-    ('{0,-26} {1}' -f 'Killendar-linux-amd64.deb', $debHash),
-    ('{0,-26} {1}' -f 'Killendar.apk', $apkHash),
-    ('{0,-26} {1}' -f (Split-Path $srcZip -Leaf), $srcHash)
+    ('{0,-30} {1}' -f 'Killendar.exe', $exeHash),
+    ('{0,-30} {1}' -f 'Killendar-linux-amd64.deb', $debHash),
+    ('{0,-30} {1}' -f 'Killendar-linux-x86_64.rpm', $rpmHash),
+    ('{0,-30} {1}' -f 'Killendar-linux-x86_64.tar.gz', $tgzHash),
+    ('{0,-30} {1}' -f 'Killendar.apk', $apkHash),
+    ('{0,-30} {1}' -f (Split-Path $srcZip -Leaf), $srcHash)
 )
 Set-Content -Path $sumsFile -Value $sumsLines -Encoding ascii
 Write-Host ($sumsLines -join "`n")
@@ -399,7 +407,9 @@ function Format-SumRow([string]$File, [string]$Meta, [string]$Hash) {
 }
 $sumRows = @(
     (Format-SumRow 'Killendar.exe' "Windows 10/11 x64, $exeMB" $exeHash),
-    (Format-SumRow 'Killendar-linux-amd64.deb' "Linux x64, $debMB" $debHash),
+    (Format-SumRow 'Killendar-linux-amd64.deb' "Debian, Ubuntu x64, $debMB" $debHash),
+    (Format-SumRow 'Killendar-linux-x86_64.rpm' "Fedora, openSUSE x64, $rpmMB" $rpmHash),
+    (Format-SumRow 'Killendar-linux-x86_64.tar.gz' "Any Linux x64, $tgzMB" $tgzHash),
     (Format-SumRow 'Killendar.apk' "Android 10 or newer, $apkMB" $apkHash),
     (Format-SumRow (Split-Path $srcZip -Leaf) "Source code, $srcZipMB" $srcHash)
 ) -join "`n"
@@ -427,7 +437,7 @@ if ($DryRun) {
     Write-Host "DryRun: would write these release facts and commit them:" -ForegroundColor Yellow
     Write-Host "  version  : Killendar v$Version"
     Write-Host "  released : $releaseDate"
-    Write-Host "  checksums: Killendar.exe $exeMB, Killendar-linux-amd64.deb $debMB, Killendar.apk $apkMB, source $srcZipMB"
+    Write-Host "  checksums: Killendar.exe $exeMB, .deb $debMB, .rpm $rpmMB, .tar.gz $tgzMB, Killendar.apk $apkMB, source $srcZipMB"
     Write-Host "  verEgg   : v$Version on index, about, technical, howto"
     Write-Host "  README   : source zip link -> $Tag$(if ($readmeNew -eq $readmeRaw) { ' (already current)' })"
     Write-Host "DryRun: working tree left untouched." -ForegroundColor Yellow
@@ -525,6 +535,8 @@ if ($DryRun) {
     Write-Host "Would create tag $Tag, push it, and publish a release with:"
     Write-Host "  Killendar.exe ($exeMB)"
     Write-Host "  Killendar-linux-amd64.deb ($debMB)"
+    Write-Host "  Killendar-linux-x86_64.rpm ($rpmMB)"
+    Write-Host "  Killendar-linux-x86_64.tar.gz ($tgzMB)"
     Write-Host "  Killendar.apk ($apkMB)"
     Write-Host "  $(Split-Path $srcZip -Leaf) ($srcZipMB)"
     Write-Host "  SHA256SUMS.txt"
@@ -545,8 +557,18 @@ if ($LASTEXITCODE -ne 0) { Fail 'Tag push failed' }
 # winget-pkgs; Killendar's first submission was microsoft/winget-pkgs#412769 (v1.0.0, by hand
 # with `komac new`), so the workflow only works for releases after that merged.
 Step "Creating GitHub release"
-gh release create $Tag $exe $deb $apk $srcZip $sumsFile --title "Killendar $Tag" --notes-file $notesFile --verify-tag
+gh release create $Tag $exe $deb $rpm $tgz $apk $srcZip $sumsFile --title "Killendar $Tag" --notes-file $notesFile --verify-tag
 if ($LASTEXITCODE -ne 0) { Fail 'gh release create failed' }
+
+Step "Publishing the Linux packages to packages.killertools.net"
+# The shared Killer Tools package repository. The release is already public, so a failure here is
+# reported with the retry command instead of failing the release.
+$packageRepo = Join-Path (Split-Path $PSScriptRoot -Parent) 'killertools-apt\Publish-Release.ps1'
+try { & $packageRepo -Repo Killendar -Tag $Tag -Deb $deb -Rpm $rpm }
+catch {
+    Write-Host "WARNING: packages.killertools.net was not updated: $($_.Exception.Message)" -ForegroundColor Yellow
+    Write-Host "Retry only this step with: & '$packageRepo' -Repo Killendar -Tag $Tag -Deb '$deb' -Rpm '$rpm'" -ForegroundColor Yellow
+}
 
 Step "Refreshing thekiller.net software page"
 gh workflow run deploy.yml --repo SteveTheKiller/thekiller-site

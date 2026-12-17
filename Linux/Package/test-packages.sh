@@ -1,8 +1,12 @@
 #!/bin/bash
-# Check a killendar package and run the command line from it, without installing anything.
-#   Linux/Package/test-deb.sh <package> <version>
+# Check the killendar packages and run the command line from each, without installing anything.
+#   Linux/Package/test-packages.sh <folder build-packages.sh wrote to> <version>
 set -euo pipefail
-package=$(realpath "$1") version=$2
+folder=$(realpath "$1") version=$2
+package=$folder/killendar_${version}_amd64.deb
+rpmfile=$folder/killendar-${version}-1.x86_64.rpm
+tarball=$folder/killendar-${version}-linux-x86_64.tar.gz
+for f in "$package" "$rpmfile" "$tarball"; do [ -f "$f" ] || { echo "FAIL: $f was not built" >&2; exit 1; }; done
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 fail() { echo "FAIL: $1" >&2; exit 1; }
@@ -56,4 +60,39 @@ echo 'not a calendar, only text that is long enough to be taken for a file heade
 if run agenda 2026-12-14 7 --database "$work/broken.kcal" > "$work/broken" 2>&1; then fail "a broken calendar was read"; fi
 grep -q "encrypted or unreadable" "$work/broken" || fail "a broken calendar is not explained, so the database library did not load: $(cat "$work/broken")"
 [ -z "${KILLENDAR_FILE:-}" ] || run agenda 2026-12-14 7 --database "$KILLENDAR_FILE" | grep -q '"title"' || fail "$KILLENDAR_FILE has no appointments in that week"
-echo "PASS: the package is complete, belongs to root, runs no scripts, and its command line works."
+echo "PASS: the .deb is complete, belongs to root, runs no scripts, and its command line works."
+
+# The RPM holds the same files as the .deb, runs no scripts, and asks for glibc 2.35 at most and libraries by soname.
+# A Debian or Ubuntu builder has no RPM database, so queries use an empty one of their own.
+mkdir "$work/rpmdb"
+rpm() { command rpm --dbpath "$work/rpmdb" "$@"; }
+[ "$(rpm -qp --qf '%{VERSION}' "$rpmfile")" = "$version" ] || fail "the RPM version is not $version"
+[ -z "$(rpm -qp --scripts "$rpmfile")" ] || fail "the RPM runs scripts: $(rpm -qp --scripts "$rpmfile")"
+rpm -qp --qf '[%{FILEUSERNAME}:%{FILEGROUPNAME} %{FILEMODES:perms} %{FILENAMES}\n]' "$rpmfile" > "$work/rpm-files"
+if grep -v '^root:root ' "$work/rpm-files" | grep -q .; then fail "a file in the RPM does not belong to root"; fi
+if awk '$2 !~ /^l/ && (substr($2, 6, 1) == "w" || substr($2, 9, 1) == "w")' "$work/rpm-files" | grep -q .; then fail "another account can change a file in the RPM"; fi
+(cd "$root" && find opt usr ! -type d | sed 's:^:/:' | sort) > "$work/deb-list"
+awk '{ print $3 }' "$work/rpm-files" | grep -vxE '/opt/Killendar|/usr/share/doc/killendar' | sort > "$work/rpm-list"
+diff "$work/deb-list" "$work/rpm-list" > "$work/list-diff" || fail "the RPM and the .deb hold different files: $(cat "$work/list-diff")"
+rpm -qp --requires "$rpmfile" > "$work/rpm-requires"
+rneeds=$(grep -oP 'GLIBC_\K[0-9.]+' "$work/rpm-requires" | sort -V | tail -1)
+dpkg --compare-versions "${rneeds:-9}" le 2.35 || fail "the RPM needs glibc ${rneeds:-of an unknown version}"
+grep -q 'libicuuc.so.70' "$work/rpm-requires" && grep -q 'libicuuc.so.78' "$work/rpm-requires" || fail "the RPM does not accept ICU 70 to 78"
+if grep -qi 'skiasharp\|harfbuzzsharp\|sqlcipher' "$work/rpm-requires"; then fail "the RPM asks for a library it carries itself"; fi
+mkdir "$work/rpmroot"
+(cd "$work/rpmroot" && rpm2cpio "$rpmfile" | cpio -idm --quiet)
+for f in $(cat "$work/deb-list"); do
+    [ -L "$root$f" ] || cmp -s "$root$f" "$work/rpmroot$f" || fail "$f differs between the RPM and the .deb"
+done
+echo "PASS: the RPM holds the .deb's files, belongs to root, runs no scripts, and its requirements are portable."
+
+# The tarball is one Killendar folder owned by root, and the app runs from wherever it is unpacked.
+tar -tvzf "$tarball" > "$work/tar-list"
+if awk '$2 != "root/root" && $2 != "0/0"' "$work/tar-list" | grep -q .; then fail "a file in the tarball does not belong to root"; fi
+if awk '$1 !~ /^l/ && (substr($1, 6, 1) == "w" || substr($1, 9, 1) == "w")' "$work/tar-list" | grep -q .; then fail "another account can change a file in the tarball"; fi
+if awk '{ print $6 }' "$work/tar-list" | grep -v '^Killendar/' | grep -q .; then fail "the tarball has files outside its Killendar folder"; fi
+mkdir "$work/untar"
+tar -xzf "$tarball" -C "$work/untar"
+for f in Killendar libe_sqlcipher.so Killendar.desktop killendar.xml killendar.png doc/copyright; do [ -e "$work/untar/Killendar/$f" ] || fail "the tarball has no $f"; done
+env -i HOME="$work/home" PATH=/usr/bin:/bin LANG=C.UTF-8 TZ=America/New_York timeout 60 "$work/untar/Killendar/Killendar" --help | grep -q "killendar agenda" || fail "the unpacked app gives no command line help"
+echo "PASS: the tarball is one root-owned Killendar folder and its command line works."

@@ -59,6 +59,24 @@ choco install killendar
 - Prebuilt binary: <https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar.exe>
 - Source (GPL3 corresponding source for this release): <https://github.com/SteveTheKiller/Killendar/releases/download/v1.6.0/Killendar-1.6.0-src.zip>
 
+### Linux
+
+64-bit only. On Ubuntu 22.04, Debian 12 or newer, download [Killendar-linux-amd64.deb](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-amd64.deb) and install it:
+
+```bash
+sudo apt install ./Killendar-linux-amd64.deb
+```
+
+On Fedora or openSUSE, download [Killendar-linux-x86_64.rpm](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-x86_64.rpm) and install it:
+
+```bash
+sudo dnf install ./Killendar-linux-x86_64.rpm
+```
+
+Either package installs in `/opt/Killendar`, adds the `killendar` command and a menu entry, and needs no .NET install. On any other distribution, unpack [Killendar-linux-x86_64.tar.gz](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-x86_64.tar.gz) and run `Killendar` from its folder.
+
+Install a newer package the same way, or unpack a newer tarball over the old folder. Remove a package with `sudo apt remove killendar` or `sudo dnf remove killendar`.
+
 ## Build from source
 
 ```powershell

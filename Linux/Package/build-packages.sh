@@ -1,10 +1,13 @@
 #!/bin/bash
-# Build Killendar natively and pack it as killendar_<version>_amd64.deb, which installs it in /opt/Killendar.
-#   Linux/Package/build-deb.sh <output folder>
-# Run it on 64-bit Linux with the .NET 10 SDK, clang, binutils and python3. The package asks for the newest glibc
-# version the app uses. Building on a newer system can raise that; Linux/OlderGlibc.c keeps it at what Ubuntu 22.04
-# and Debian 12 have, and test-deb.sh refuses a package that needs more.
-# It runs no scripts on install or removal; dpkg's own triggers pick up the menu entry, the file type and the icon.
+# Build Killendar natively and pack the same files three ways:
+#   killendar_<version>_amd64.deb      for Debian and Ubuntu, installs in /opt/Killendar
+#   killendar-<version>-1.x86_64.rpm   for Fedora and openSUSE, installs in /opt/Killendar
+#   killendar-<version>-linux-x86_64.tar.gz   a Killendar folder that runs where it is unpacked
+#   Linux/Package/build-packages.sh <output folder>
+# Run it on 64-bit Linux with the .NET 10 SDK, clang, binutils, python3, dpkg-deb and rpmbuild. The packages ask
+# for the newest glibc version the app uses. Building on a newer system can raise that; Linux/OlderGlibc.c keeps it
+# at what Ubuntu 22.04 and Debian 12 have, and test-packages.sh refuses a package that needs more.
+# Neither package runs scripts on install or removal; dpkg's and rpm's own triggers pick up the menu entry, the file type and the icon.
 set -euo pipefail
 output=$(realpath -m "${1:?Give the folder for the package.}")
 source=$(realpath "$(dirname "$0")/../..")
@@ -76,3 +79,70 @@ package=killendar_${version}_amd64.deb
 dpkg-deb --root-owner-group -Zxz --build "$root" "$work/$package" > /dev/null
 cp --no-preserve=all "$work/$package" "$output/$package"
 echo "$output/$package"
+
+# The RPM carries the same files. Its libraries are named by soname, which Fedora and openSUSE both provide, and
+# rpmbuild adds the glibc and libstdc++ versions it reads from the files themselves. Fedora's tzdata package is
+# openSUSE's timezone, so the time zone database is asked for by a file both of them carry.
+rpmtop=$work/rpm
+mkdir -p "$rpmtop/SPECS" "$rpmtop/RPMS"
+icu=$(for n in 78 77 76 75 74 73 72 71 70; do printf 'libicuuc.so.%s()(64bit) or ' "$n"; done)
+cat > "$rpmtop/SPECS/killendar.spec" <<EOF
+Name: killendar
+Version: $version
+Release: 1
+Summary: Calendar with no account, kept on this computer
+License: GPL-3.0-only
+URL: https://killendar.net
+ExclusiveArch: x86_64
+AutoReqProv: yes
+%global __provides_exclude_from ^/opt/Killendar/.*\$
+%global __requires_exclude ^lib(SkiaSharp|HarfBuzzSharp|e_sqlcipher)\\\\.so.*\$
+%global debug_package %{nil}
+%global __strip /bin/true
+%global __brp_strip /bin/true
+%global __os_install_post %{nil}
+Requires: ca-certificates, /usr/share/zoneinfo/UTC
+Requires: (${icu% or })
+Requires: libssl.so.3()(64bit), libfontconfig.so.1()(64bit), libX11.so.6()(64bit), libICE.so.6()(64bit), libSM.so.6()(64bit)
+Requires: libXcursor.so.1()(64bit), libXext.so.6()(64bit), libXfixes.so.3()(64bit), libXi.so.6()(64bit), libXrandr.so.2()(64bit)
+Requires: libxkbcommon.so.0()(64bit), libwayland-client.so.0()(64bit), libwayland-cursor.so.0()(64bit)
+Recommends: liberation-fonts, google-noto-sans-fonts, google-noto-sans-cjk-fonts, xdg-utils
+
+%description
+Killendar has month, week, day, agenda and year views, repeating
+appointments, color categories, reminders and search. It reads and writes
+iCalendar and CSV files.
+
+Each calendar is one file, which can have a password of its own and is then
+encrypted. The killendar command lists and creates appointments from a
+terminal or a script.
+
+%install
+cp -a "$root/opt" "$root/usr" %{buildroot}/
+
+%files
+%defattr(-,root,root,-)
+/opt/Killendar
+/usr/bin/killendar
+/usr/share/applications/Killendar.desktop
+/usr/share/mime/packages/killendar.xml
+/usr/share/icons/hicolor/128x128/apps/killendar.png
+%doc /usr/share/doc/killendar
+EOF
+rpmbuild --quiet -bb --define "_topdir $rpmtop" --define "_build_id_links none" "$rpmtop/SPECS/killendar.spec" > "$work/rpm.log" 2>&1 \
+    || { cat "$work/rpm.log" >&2; exit 1; }
+rpm=killendar-${version}-1.x86_64.rpm
+cp --no-preserve=all "$rpmtop/RPMS/x86_64/$rpm" "$output/$rpm"
+echo "$output/$rpm"
+
+# The tarball is one Killendar folder: the app, its libraries, the menu entry, the file type, the icon and the notices.
+# It needs no installing; ./Killendar starts it where it was unpacked.
+tree=$work/tar/Killendar
+mkdir -p "$tree"
+cp -a "$app/." "$tree/"
+cp -a "$root/usr/share/applications/Killendar.desktop" "$root/usr/share/mime/packages/killendar.xml" "$root/usr/share/icons/hicolor/128x128/apps/killendar.png" "$tree/"
+cp -a "$doc" "$tree/doc"
+tarball=killendar-${version}-linux-x86_64.tar.gz
+tar --owner=0 --group=0 --numeric-owner --sort=name -C "$work/tar" -czf "$work/$tarball" Killendar
+cp --no-preserve=all "$work/$tarball" "$output/$tarball"
+echo "$output/$tarball"
