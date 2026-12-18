@@ -138,12 +138,13 @@ rpm=killendar-${version}-1.x86_64.rpm
 cp --no-preserve=all "$rpmtop/RPMS/x86_64/$rpm" "$output/$rpm"
 echo "$output/$rpm"
 
-# The tarball is one Killendar folder: the app, its libraries, the menu entry, the file type, the icon and the notices.
-# It needs no installing; ./Killendar starts it where it was unpacked.
+# The tarball is one Killendar folder: the app, its libraries, the file type, the icon and the notices.
+# It needs no installing; ./Killendar starts it where it was unpacked. It has no menu entry, because the
+# packages' entry starts /opt/Killendar/Killendar and the tarball can be unpacked anywhere.
 tree=$work/tar/Killendar
 mkdir -p "$tree"
 cp -a "$app/." "$tree/"
-cp -a "$root/usr/share/applications/Killendar.desktop" "$root/usr/share/mime/packages/killendar.xml" "$root/usr/share/icons/hicolor/128x128/apps/killendar.png" "$tree/"
+cp -a "$root/usr/share/mime/packages/killendar.xml" "$root/usr/share/icons/hicolor/128x128/apps/killendar.png" "$tree/"
 cp -a "$doc" "$tree/doc"
 tarball=killendar-${version}-linux-x86_64.tar.gz
 tar --owner=0 --group=0 --numeric-owner --sort=name -C "$work/tar" -czf "$work/$tarball" Killendar
