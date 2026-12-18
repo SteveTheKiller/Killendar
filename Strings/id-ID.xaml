@@ -709,6 +709,9 @@
     <sys:String x:Key="Str_Btn_WorkWeek">5 Hari</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOn">Tampilan minggu menampilkan minggu kerja (Sen - Jum)</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOff">Tampilan minggu menampilkan satu minggu penuh</sys:String>
+    <sys:String x:Key="Str_TT_WorkHours">Tampilkan jam kerja saja</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOn">Tampilan minggu dan hari hanya menampilkan jam kerja</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOff">Tampilan minggu dan hari menampilkan sehari penuh</sys:String>
     <sys:String x:Key="Str_Cat_Title">Kategori</sys:String>
     <sys:String x:Key="Str_Cat_MakePrimary">Jadikan utama</sys:String>
     <sys:String x:Key="Str_Cat_Hint">Warna untuk Killendar ini. Sebuah janji temu dapat memiliki lebih dari satu; yang pertama memberi warna padanya.</sys:String>

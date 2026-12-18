@@ -710,6 +710,9 @@
     <sys:String x:Key="Str_Btn_WorkWeek">5-Day</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOn">Week view shows the work week (Mon - Fri)</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOff">Week view shows the full week</sys:String>
+    <sys:String x:Key="Str_TT_WorkHours">Show only work hours</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOn">Week and Day show work hours only</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOff">Week and Day show the whole day</sys:String>
     <sys:String x:Key="Str_Cat_Title">Categories</sys:String>
     <sys:String x:Key="Str_Cat_MakePrimary">Make primary</sys:String>
     <sys:String x:Key="Str_Cat_Hint">Colors for this Killendar. An appointment can carry more than one; the first one colors it.</sys:String>

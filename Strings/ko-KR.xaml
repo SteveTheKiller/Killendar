@@ -709,6 +709,9 @@
     <sys:String x:Key="Str_Btn_WorkWeek">5일</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOn">주 보기에 근무 주를 표시합니다 (월 - 금)</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOff">주 보기에 한 주 전체를 표시합니다</sys:String>
+    <sys:String x:Key="Str_TT_WorkHours">근무 시간만 표시</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOn">주 보기와 일 보기에 근무 시간만 표시합니다</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOff">주 보기와 일 보기에 하루 전체를 표시합니다</sys:String>
     <sys:String x:Key="Str_Cat_Title">범주</sys:String>
     <sys:String x:Key="Str_Cat_MakePrimary">기본으로 설정</sys:String>
     <sys:String x:Key="Str_Cat_Hint">이 Killendar의 색입니다. 일정에는 범주를 여러 개 지정할 수 있으며 첫 번째 범주의 색이 적용됩니다.</sys:String>

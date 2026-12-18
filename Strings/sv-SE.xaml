@@ -709,6 +709,9 @@
     <sys:String x:Key="Str_Btn_WorkWeek">5 dagar</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOn">Veckovyn visar arbetsveckan (mån - fre)</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOff">Veckovyn visar hela veckan</sys:String>
+    <sys:String x:Key="Str_TT_WorkHours">Visa bara arbetstiden</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOn">Vecko- och dagsvyn visar bara arbetstiden</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOff">Vecko- och dagsvyn visar hela dagen</sys:String>
     <sys:String x:Key="Str_Cat_Title">Kategorier</sys:String>
     <sys:String x:Key="Str_Cat_MakePrimary">Gör primär</sys:String>
     <sys:String x:Key="Str_Cat_Hint">Färger för den här Killendar-filen. En händelse kan ha fler än en; den första bestämmer färgen.</sys:String>

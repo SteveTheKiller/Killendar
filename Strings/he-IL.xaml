@@ -709,6 +709,9 @@
     <sys:String x:Key="Str_Btn_WorkWeek">5 ימים</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOn">תצוגת השבוע מציגה את שבוע העבודה (א' - ה')</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOff">תצוגת השבוע מציגה את כל השבוע</sys:String>
+    <sys:String x:Key="Str_TT_WorkHours">הצג רק שעות עבודה</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOn">תצוגות השבוע והיום מציגות רק שעות עבודה</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOff">תצוגות השבוע והיום מציגות את כל היום</sys:String>
     <sys:String x:Key="Str_Cat_Title">קטגוריות</sys:String>
     <sys:String x:Key="Str_Cat_MakePrimary">הגדרה כראשית</sys:String>
     <sys:String x:Key="Str_Cat_Hint">צבעים עבור ה-Killendar הזה. לפגישה יכולות להיות כמה קטגוריות; הראשונה צובעת אותה.</sys:String>

@@ -709,6 +709,9 @@
     <sys:String x:Key="Str_Btn_WorkWeek">5 روزه</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOn">نمای هفته، هفته کاری را نشان می‌دهد (دوشنبه - جمعه)</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOff">نمای هفته، هفته کامل را نشان می‌دهد</sys:String>
+    <sys:String x:Key="Str_TT_WorkHours">فقط ساعات کاری نمایش داده شود</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOn">نمای هفته و روز فقط ساعات کاری را نشان می‌دهد</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOff">نمای هفته و روز کل روز را نشان می‌دهد</sys:String>
     <sys:String x:Key="Str_Cat_Title">دسته‌ها</sys:String>
     <sys:String x:Key="Str_Cat_MakePrimary">اصلی کردن</sys:String>
     <sys:String x:Key="Str_Cat_Hint">رنگ‌های این Killendar. یک قرار می‌تواند بیش از یک دسته داشته باشد؛ دسته اول رنگ آن را تعیین می‌کند.</sys:String>

@@ -616,6 +616,9 @@
     <sys:String x:Key="Str_Btn_WorkWeek">5 Tage</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOn">Wochenansicht zeigt die Arbeitswoche (Mo - Fr)</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOff">Wochenansicht zeigt die volle Woche</sys:String>
+    <sys:String x:Key="Str_TT_WorkHours">Nur die Arbeitszeit anzeigen</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOn">Woche und Tag zeigen nur die Arbeitszeit</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOff">Woche und Tag zeigen den ganzen Tag</sys:String>
     <sys:String x:Key="Str_Cat_Title">Kategorien</sys:String>
     <sys:String x:Key="Str_Cat_MakePrimary">Als Hauptkategorie festlegen</sys:String>
     <sys:String x:Key="Str_Cat_Hint">Farben für diesen Killendar. Ein Termin kann mehrere tragen; die erste färbt ihn.</sys:String>

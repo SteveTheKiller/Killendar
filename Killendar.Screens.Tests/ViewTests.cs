@@ -211,6 +211,30 @@ namespace Killendar.Screens.Tests
             Assert.Empty(phone.Host.Problems);
         }, () => { Busy(); Settings.Set("Theme", theme); Settings.Set(Palette.AccentSetting(theme), accent); Settings.Set("Locale", language); });
 
+        // Work hours 9 to 5 trim the hours. The night train, 22:00 on the 18th to 08:00 on the
+        // 19th, stretches its week to the whole day instead of being cut off; the week before
+        // has nothing outside work hours and stays trimmed.
+        [Fact]
+        public Task WorkHoursTrimTheDayAndStretchAroundTheWeek() => Phone.Run(phone =>
+        {
+            double HoursShown()
+            {
+                phone.Settle();
+                var hours = phone.Window.GetVisualDescendants().OfType<ScrollViewer>().First(s => s.Content is Border { ClipToBounds: true });
+                return hours.Extent.Height / TimeGrid.HourHeight;
+            }
+            phone.App.Calendar.Show(ViewKind.Day, new DateTime(2026, 12, 14));
+            Assert.Equal(8, HoursShown(), 1);
+            phone.Picture("workhours-day");
+            phone.App.Calendar.Show(ViewKind.Week, new DateTime(2026, 12, 14));
+            Assert.Equal(24, HoursShown(), 1);
+            phone.Picture("workhours-week-stretched");
+            phone.App.Calendar.Show(ViewKind.Week, new DateTime(2026, 12, 7));
+            Assert.Equal(8, HoursShown(), 1);
+            phone.Picture("workhours-week");
+            Assert.Empty(phone.Host.Problems);
+        }, () => { Busy(); Settings.Set("WorkHoursOnly", "1"); });
+
         [Fact]
         public Task OnItsSideTheWeekStillFits() => Phone.Run(phone =>
         {

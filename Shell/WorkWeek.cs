@@ -26,6 +26,17 @@ namespace Killendar.Shell
             // was on the rail first, a whole window away from the columns it drops), so the view
             // invokes this hook rather than the shell owning a button.
             CalendarChrome.WorkWeekToggle = ToggleWorkWeek;
+            // Week and Day trimmed to the work hours, from the gutter button (TimeGridView).
+            CalendarChrome.WorkHours = Settings.Get("WorkHoursOnly") == "1";
+            CalendarChrome.WorkHoursToggle = ToggleWorkHours;
+        }
+
+        private void ToggleWorkHours()
+        {
+            CalendarChrome.WorkHours = !CalendarChrome.WorkHours;
+            Settings.Set("WorkHoursOnly", CalendarChrome.WorkHours ? "1" : "0");
+            _calendar.Refresh();
+            StatusText.Text = Loc(CalendarChrome.WorkHours ? "Str_St_WorkHoursOn" : "Str_St_WorkHoursOff");
         }
 
         private void ToggleWorkWeek()

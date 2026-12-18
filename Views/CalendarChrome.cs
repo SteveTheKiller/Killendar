@@ -54,6 +54,13 @@ namespace Killendar.Views
         /// controller for a single button.</summary>
         internal static Action? WorkWeekToggle;
 
+        /// <summary>Week and Day show only the work hours from Options, widened around any
+        /// appointment outside them (WorkSchedule.HoursShown). Owned by the shell like WorkWeek.</summary>
+        internal static bool WorkHours;
+
+        /// <summary>Flips the work-hours setting; the shell sets it, the grid's gutter button calls it.</summary>
+        internal static Action? WorkHoursToggle;
+
         /// <summary>Opens the series MASTER in the editor - the chip context menu's "Edit the
         /// series" (2026-07-31, Outlook's reschedule-the-series: a drag or an edit only
         /// ever touches one date, so the whole series needs its own door). Set by the

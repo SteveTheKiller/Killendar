@@ -47,6 +47,47 @@ namespace Killendar.Tests
             finally { WorkSchedule.Load(null, null); }
         }
 
+        [Fact]
+        public void TheFullDayShowsWhenWorkHoursAreOff()
+        {
+            WorkSchedule.Load(null, "8-17");
+            try { Assert.Equal((0, 24), WorkSchedule.HoursShown(false, [])); }
+            finally { WorkSchedule.Load(null, null); }
+        }
+
+        [Fact]
+        public void WorkHoursTrimTheGridToTheWorkingDay()
+        {
+            WorkSchedule.Load(null, "8-17");
+            try { Assert.Equal((8, 17), WorkSchedule.HoursShown(true, [(9.5, 10.5)])); }
+            finally { WorkSchedule.Load(null, null); }
+        }
+
+        [Fact]
+        public void AnAppointmentOutsideWorkHoursWidensTheGridInsteadOfHiding()
+        {
+            WorkSchedule.Load(null, "8-17");
+            try
+            {
+                // 6:30 to 7:15 pulls the top up to 6; 18:20 to 19:00 pushes the bottom to 19.
+                Assert.Equal((6, 19), WorkSchedule.HoursShown(true, [(6.5, 7.25), (18 + 1 / 3.0, 19)]));
+                // An appointment running to midnight keeps the last hour.
+                Assert.Equal((8, 24), WorkSchedule.HoursShown(true, [(22, 24)]));
+            }
+            finally { WorkSchedule.Load(null, null); }
+        }
+
+        [Theory]
+        [InlineData("en-US", "8-17", "8-5")]
+        [InlineData("de-DE", "8-17", "8-17")]
+        [InlineData("en-US", "0-12", "12-12")]
+        public void TheToggleNamesTheWorkHoursOnTheCultureClock(string culture, string hours, string label)
+        {
+            WorkSchedule.Load(null, hours);
+            try { Assert.Equal(label, WorkSchedule.RangeLabel(new System.Globalization.CultureInfo(culture))); }
+            finally { WorkSchedule.Load(null, null); }
+        }
+
         [Theory]
         [InlineData("", "")]
         [InlineData("9,x", "17-9")]

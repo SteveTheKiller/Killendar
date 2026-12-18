@@ -709,6 +709,9 @@
     <sys:String x:Key="Str_Btn_WorkWeek">5-दिन</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOn">सप्ताह दृश्य में कार्य सप्ताह दिखता है (सोम - शुक्र)</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOff">सप्ताह दृश्य में पूरा सप्ताह दिखता है</sys:String>
+    <sys:String x:Key="Str_TT_WorkHours">केवल कार्य समय दिखाएँ</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOn">सप्ताह और दिन दृश्य में केवल कार्य समय दिखता है</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOff">सप्ताह और दिन दृश्य में पूरा दिन दिखता है</sys:String>
     <sys:String x:Key="Str_Cat_Title">श्रेणियाँ</sys:String>
     <sys:String x:Key="Str_Cat_MakePrimary">मुख्य बनाएँ</sys:String>
     <sys:String x:Key="Str_Cat_Hint">इस Killendar के रंग। एक अपॉइंटमेंट में एक से अधिक श्रेणी हो सकती हैं; पहली श्रेणी उसे रंग देती है।</sys:String>

@@ -712,6 +712,9 @@ A Killendar újraindul a telepített helyről.</sys:String>
     <sys:String x:Key="Str_Btn_WorkWeek">5-napos</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOn">A heti nézet a munkahetet mutatja (hétfőtől péntekig)</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOff">A heti nézet a teljes hetet mutatja</sys:String>
+    <sys:String x:Key="Str_TT_WorkHours">Csak a munkaidő megjelenítése</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOn">A heti és a napi nézet csak a munkaidőt mutatja</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOff">A heti és a napi nézet a teljes napot mutatja</sys:String>
     <sys:String x:Key="Str_Cat_Title">Kategóriák</sys:String>
     <sys:String x:Key="Str_Cat_MakePrimary">Beállítás elsődlegesként</sys:String>
     <sys:String x:Key="Str_Cat_Hint">Színek ehhez a Killendarhoz. Egy találkozó egynél többet is tartalmazhat; az első színezi.</sys:String>

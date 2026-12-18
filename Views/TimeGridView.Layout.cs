@@ -89,6 +89,7 @@ namespace Killendar.Views
 
             _headerRow.Children.Add(_headerDays);
 
+            ApplyShownHours(start);
             BuildGutter(start);
             _bodyGrid.Children.Add(_bodyDays);
 
@@ -99,6 +100,42 @@ namespace Killendar.Views
             // The columns are freshly built and their bands are all hidden; re-apply the marker so
             // it survives a rebuild (a navigation step, a store refresh, a language change).
             ApplySelectionBand();
+        }
+
+        /// <summary>
+        /// Picks the hours on screen and clips the grid to them. The grid keeps all 24 hours at
+        /// their usual place; the clip shows the band and the negative top margin lifts its first
+        /// hour to the top. The gutter button names the work hours and is lit while they are on.
+        /// </summary>
+        private void ApplyShownHours(DateTime start)
+        {
+            var timed = new List<(double, double)>();
+            if (CalendarChrome.WorkHours && _store != null)
+            {
+                var end = start.AddDays(Days);
+                var byDay = CalendarLayout.ByDay(ShownCalendars.With(_store.GetInRange(start, end), start, end), start, Days);
+                for (int i = 0; i < Days; i++)
+                {
+                    var day = start.AddDays(i);
+                    if (!byDay.TryGetValue(day, out var onDay)) continue;
+                    foreach (var p in CalendarLayout.PlaceTimedDay(onDay, day))
+                        timed.Add(((p.VisibleStart - day).TotalHours, (p.VisibleEnd - day).TotalHours));
+                }
+            }
+            _shown = WorkSchedule.HoursShown(CalendarChrome.WorkHours, timed);
+
+            double hour = CalendarChrome.HourHeight;
+            _bodyGrid.Height = 24 * hour;
+            _bodyGrid.Margin = new Thickness(0, -_shown.First * hour, 0, 0);
+            _bodyClip.Height = (_shown.Last - _shown.First) * hour;
+
+            // With a second zone the gutter's left half carries that zone's offset at the top.
+            _workHoursBtn.Margin = new Thickness(TimeZones.Second != null ? 49 : 3, 3, 3, 0);
+            _workHoursBtn.Content = WorkSchedule.RangeLabel(CultureInfo.CurrentCulture);
+            _workHoursBtn.ToolTip = LocaleManager.Loc("Str_TT_WorkHours");
+            _workHoursBtn.SetResourceReference(FrameworkElement.StyleProperty,
+                CalendarChrome.WorkHours ? "OutlineButton" : "SurfaceButton");
+            AutomationProperties.SetName(_workHoursBtn, LocaleManager.Loc("Str_TT_WorkHours"));
         }
 
         private void ForgetToday()
@@ -246,14 +283,16 @@ namespace Killendar.Views
             _bodyGrid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(fullHeight) });
 
             var gutter = new Canvas { Height = fullHeight };
-            for (int h = 0; h < 24; h++)
+            for (int h = 0; h < _shown.Last; h++)
             {
                 var lbl = CalendarChrome.Text(CalendarChrome.HourLabel(h), "DimTextBrush", 10, null, "Consolas");
                 Canvas.SetTop(lbl, h * CalendarChrome.HourHeight - 6);
                 Canvas.SetRight(lbl, 4);
                 lbl.Width = 40;
                 lbl.TextAlignment = TextAlignment.Right;
-                if (h > 0) gutter.Children.Add(lbl);
+                // None on the top edge, where half of it would be cut off and the toggle sits;
+                // the loop stops short of the bottom edge for the same reason.
+                if (h > _shown.First) gutter.Children.Add(lbl);
             }
             // A second zone's hours run down the left half, on that zone's clock for the first day
             // shown, under a heading naming its offset.
@@ -263,10 +302,10 @@ namespace Killendar.Views
                 heading.Width = 42;
                 heading.TextAlignment = TextAlignment.Left;
                 heading.ToolTip = second.DisplayName;
-                Canvas.SetTop(heading, 2);
+                Canvas.SetTop(heading, _shown.First * CalendarChrome.HourHeight + 2);
                 Canvas.SetLeft(heading, 3);
                 gutter.Children.Add(heading);
-                for (int h = 1; h < 24; h++)
+                for (int h = _shown.First + 1; h < _shown.Last; h++)
                 {
                     var other = CalendarChrome.Text(TimeZones.HourLabel(TimeZones.ToZone(start.Date.AddHours(h), second)),
                         "DimTextBrush", 10, null, "Consolas");

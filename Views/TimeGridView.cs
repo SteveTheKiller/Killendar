@@ -36,6 +36,10 @@ namespace Killendar.Views
         private Grid _allDayStrip = null!;
         private Border _allDayHost = null!;
         private Grid _bodyGrid = null!;
+        private Border _bodyClip = null!;
+        private Button _workHoursBtn = null!;
+        // First and last hour on screen: 0 to 24, or the work-hours band (ApplyShownHours).
+        private (int First, int Last) _shown = (0, 24);
         private Border _bodySurface = null!;
         private Border _bodyGrain = null!;
         private ScrollViewer _scroller = null!;
@@ -192,8 +196,9 @@ namespace Killendar.Views
             _store = store;
             // Read before Rebuild and before the view is laid out again, either of which can
             // report an interim offset.
-            double target = OpeningTopHour(_topHour) * CalendarChrome.HourHeight;
+            double topHour = OpeningTopHour(_topHour);
             Rebuild();
+            double target = Math.Max(0, topHour - _shown.First) * CalendarChrome.HourHeight;
             Dispatcher.BeginInvoke((Action)(() => _scroller.ScrollToVerticalOffset(target)));
         }
 
@@ -202,7 +207,7 @@ namespace Killendar.Views
         private void RememberTopHour()
         {
             if (!IsLoaded || !IsVisible || _scroller.ExtentHeight <= 0) return;
-            _topHour = _scroller.VerticalOffset / CalendarChrome.HourHeight;
+            _topHour = _scroller.VerticalOffset / CalendarChrome.HourHeight + _shown.First;
         }
 
         public void Refresh() => Rebuild();
@@ -277,15 +282,34 @@ namespace Killendar.Views
             Grid.SetRow(_allDayHost, 1);
             root.Children.Add(_allDayHost);
 
-            _bodyGrid = new Grid();
+            // The full 24 hours are always built; with work hours on, the clip shows only the
+            // band of them (ApplyShownHours), so every click, drag and placement keeps measuring
+            // from midnight.
+            _bodyGrid = new Grid { VerticalAlignment = VerticalAlignment.Top };
+            _bodyClip = new Border { ClipToBounds = true, Child = _bodyGrid, VerticalAlignment = VerticalAlignment.Top };
             _scroller = new ScrollViewer
             {
                 VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
                 HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-                Content = _bodyGrid
+                Content = _bodyClip
             };
             Grid.SetRow(_scroller, 2);
             root.Children.Add(_scroller);
+
+            // The work-hours toggle, pinned over the gutter's top corner where no hour label sits,
+            // so Day has it as well as Week and it stays put while the hours scroll.
+            _workHoursBtn = new Button
+            {
+                FontSize = 10,
+                Padding = new Thickness(2, 1, 2, 1),
+                Margin = new Thickness(3, 3, 3, 0),
+                HorizontalAlignment = HorizontalAlignment.Left,
+                VerticalAlignment = VerticalAlignment.Top,
+                ToolTip = LocaleManager.Loc("Str_TT_WorkHours"),
+            };
+            _workHoursBtn.Click += (_, _) => CalendarChrome.WorkHoursToggle?.Invoke();
+            Grid.SetRow(_workHoursBtn, 2);
+            root.Children.Add(_workHoursBtn);
 
             // The body scrolls vertically and its scrollbar is effectively always visible (24h of
             // rows), which makes the body's star columns narrower than the header's by exactly the

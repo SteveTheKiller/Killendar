@@ -709,6 +709,9 @@
     <sys:String x:Key="Str_Btn_WorkWeek">5 دن</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOn">ہفتہ وار منظر میں کام کا ہفتہ دکھایا جاتا ہے (پیر - جمعہ)</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOff">ہفتہ وار منظر میں پورا ہفتہ دکھایا جاتا ہے</sys:String>
+    <sys:String x:Key="Str_TT_WorkHours">صرف کام کے اوقات دکھائیں</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOn">ہفتہ وار اور روزانہ منظر میں صرف کام کے اوقات دکھائے جاتے ہیں</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOff">ہفتہ وار اور روزانہ منظر میں پورا دن دکھایا جاتا ہے</sys:String>
     <sys:String x:Key="Str_Cat_Title">زمرے</sys:String>
     <sys:String x:Key="Str_Cat_MakePrimary">بنیادی بنائیں</sys:String>
     <sys:String x:Key="Str_Cat_Hint">اس Killendar کے رنگ۔ ایک اپائنٹمنٹ ایک سے زیادہ زمرے رکھ سکتی ہے؛ پہلا زمرہ اس کا رنگ طے کرتا ہے۔</sys:String>

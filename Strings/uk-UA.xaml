@@ -710,6 +710,9 @@
     <sys:String x:Key="Str_Btn_WorkWeek">5 днів</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOn">Перегляд тижня показує робочий тиждень (пн - пт)</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOff">Перегляд тижня показує повний тиждень</sys:String>
+    <sys:String x:Key="Str_TT_WorkHours">Показувати лише робочі години</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOn">Перегляди тижня й дня показують лише робочі години</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOff">Перегляди тижня й дня показують увесь день</sys:String>
     <sys:String x:Key="Str_Cat_Title">Категорії</sys:String>
     <sys:String x:Key="Str_Cat_MakePrimary">Зробити основною</sys:String>
     <sys:String x:Key="Str_Cat_Hint">Кольори для цього Killendar. Зустріч може мати кілька категорій; її колір визначає перша.</sys:String>

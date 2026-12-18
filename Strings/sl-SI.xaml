@@ -636,6 +636,9 @@ Killendar se bo ponovno zagnal z namestitvenega mesta.</sys:String>
     <sys:String x:Key="Str_Btn_WorkWeek">5 dni</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOn">Tedenski pogled prikazuje delovni teden (od ponedeljka do petka)</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOff">Tedenski pogled prikazuje celoten teden</sys:String>
+    <sys:String x:Key="Str_TT_WorkHours">Prikaži samo delovni čas</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOn">Tedenski in dnevni pogled prikazujeta samo delovni čas</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOff">Tedenski in dnevni pogled prikazujeta cel dan</sys:String>
     <sys:String x:Key="Str_Cat_Title">Kategorije</sys:String>
     <sys:String x:Key="Str_Cat_MakePrimary">Nastavi kot glavno</sys:String>
     <sys:String x:Key="Str_Cat_Hint">Barve za ta Killendar. Dogodek ima lahko več kategorij; prva določa njegovo barvo.</sys:String>

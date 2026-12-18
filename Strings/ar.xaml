@@ -709,6 +709,9 @@
     <sys:String x:Key="Str_Btn_WorkWeek">5 أيام</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOn">يعرض عرض الأسبوع أسبوع العمل (الاثنين - الجمعة)</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOff">يعرض عرض الأسبوع الأسبوع كاملًا</sys:String>
+    <sys:String x:Key="Str_TT_WorkHours">عرض ساعات العمل فقط</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOn">يعرض الأسبوع واليوم ساعات العمل فقط</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOff">يعرض الأسبوع واليوم اليوم كاملًا</sys:String>
     <sys:String x:Key="Str_Cat_Title">الفئات</sys:String>
     <sys:String x:Key="Str_Cat_MakePrimary">جعلها أساسية</sys:String>
     <sys:String x:Key="Str_Cat_Hint">ألوان ملف Killendar هذا. يمكن أن يحمل الموعد أكثر من فئة؛ وتحدد الأولى لونه.</sys:String>

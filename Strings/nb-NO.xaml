@@ -710,6 +710,9 @@
     <sys:String x:Key="Str_Btn_WorkWeek">5 dager</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOn">Ukevisningen viser arbeidsuken (man - fre)</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOff">Ukevisningen viser hele uken</sys:String>
+    <sys:String x:Key="Str_TT_WorkHours">Vis bare arbeidstiden</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOn">Uke- og dagsvisningen viser bare arbeidstiden</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOff">Uke- og dagsvisningen viser hele dagen</sys:String>
     <sys:String x:Key="Str_Cat_Title">Kategorier</sys:String>
     <sys:String x:Key="Str_Cat_MakePrimary">Angi som hovedkategori</sys:String>
     <sys:String x:Key="Str_Cat_Hint">Farger for denne Killendar-filen. En avtale kan ha mer enn én; den første gir den farge.</sys:String>

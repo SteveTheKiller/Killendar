@@ -17,32 +17,50 @@ namespace Killendar.Screens
         internal const double HourHeight = 52;
         private const double GutterWidth = 46;
         private const string WorkWeekSetting = "WorkWeek";
+        private const string WorkHoursSetting = "WorkHoursOnly";
 
         private readonly bool _isWeek;
         private readonly Border _head = new(), _allDay = new();
-        private readonly Grid _hours = new() { Height = 24 * HourHeight };
+        // All 24 hours are always built; the clip shows the band of them on screen, so a tap and
+        // every block keep measuring from midnight.
+        private readonly Grid _hours = new() { Height = 24 * HourHeight, VerticalAlignment = VerticalAlignment.Top };
+        private readonly Border _clip;
+        private readonly Button _workHours;
         private readonly ScrollViewer _scroll;
+        private (int First, int Last) _shown = (0, 24);
         private bool _placed;
 
         internal TimeGrid(CalendarPane pane, bool isWeek) : base(pane)
         {
             _isWeek = isWeek;
+            _clip = new Border { ClipToBounds = true, Child = _hours, VerticalAlignment = VerticalAlignment.Top };
             // A day always goes on above and below, so a shadow there would say nothing.
-            _scroll = new ScrollViewer { Content = _hours, VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Hidden };
+            _scroll = new ScrollViewer { Content = _clip, VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Hidden };
+            // Over the gutter's top corner, where no hour label sits: in Day as well as Week, and
+            // still there however far the hours scroll.
+            _workHours = K.Button(new TextBlock(), W["TT_WorkHours"], () =>
+            {
+                Options.Set(WorkHoursSetting, !IsWorkHours);
+                _placed = false;
+                Pane.Refresh();
+            }, 0);
+            (_workHours.Height, _workHours.Width, _workHours.Margin, _workHours.Padding, _workHours.BorderThickness) = (34, GutterWidth - 6, new(3, 3, 0, 0), new(2, 0), new(1));
+            (_workHours.HorizontalAlignment, _workHours.VerticalAlignment) = (HorizontalAlignment.Left, VerticalAlignment.Top);
             DockPanel.SetDock(_head, Dock.Top);
             DockPanel.SetDock(_allDay, Dock.Top);
-            Child = new DockPanel { Children = { _head, _allDay, _scroll } };
+            Child = new DockPanel { Children = { _head, _allDay, new Grid { Children = { _scroll, _workHours } } } };
             // Before it has its size, it cannot be scrolled to where it was.
             _scroll.LayoutUpdated += (_, _) =>
             {
-                if (_placed || _scroll.Viewport.Height <= 0 || _scroll.Extent.Height < _hours.Height) return;
+                if (_placed || _scroll.Viewport.Height <= 0 || _scroll.Extent.Height < _clip.Height) return;
                 _placed = true;
-                _scroll.Offset = new(0, pane.TopHour * HourHeight);
+                _scroll.Offset = new(0, Math.Max(0, pane.TopHour - _shown.First) * HourHeight);
             };
-            _scroll.ScrollChanged += (_, _) => { if (_placed) pane.TopHour = _scroll.Offset.Y / HourHeight; };
+            _scroll.ScrollChanged += (_, _) => { if (_placed) pane.TopHour = _scroll.Offset.Y / HourHeight + _shown.First; };
         }
 
         private static bool IsWorkWeek => Options.Is(WorkWeekSetting);
+        private static bool IsWorkHours => Options.Is(WorkHoursSetting);
 
         private (DateTime First, int Count) Days()
         {
@@ -88,8 +106,24 @@ namespace Killendar.Screens
             _allDay.BorderBrush = K.P.Flat("CardBorderBrush");
             _allDay.BorderThickness = new(0, 0, 0, _isWeek || _allDay.Child != null ? 1 : 0);
 
+            // The band on screen: the whole day, or the work hours widened around any appointment.
+            var timed = new List<(double, double)>();
+            if (IsWorkHours && first < DateTime.MaxValue.Date)
+                for (int i = 0; i < count && first.AddDays(i) < DateTime.MaxValue.Date; i++)
+                    foreach (var p in CalendarLayout.PlaceTimedDay(events, first.AddDays(i)))
+                        timed.Add(((p.VisibleStart - first.AddDays(i)).TotalHours, (p.VisibleEnd - first.AddDays(i)).TotalHours));
+            _shown = WorkSchedule.HoursShown(IsWorkHours, timed);
+            _hours.Margin = new(0, -_shown.First * HourHeight, 0, 0);
+            _clip.Height = (_shown.Last - _shown.First) * HourHeight;
+            ((TextBlock)_workHours.Content!).Text = WorkSchedule.RangeLabel(CultureInfo.CurrentCulture);
+            ((TextBlock)_workHours.Content!).Foreground = K.P[IsWorkHours ? "PrimaryBrush" : "MutedTextBrush"];
+            _workHours.Background = K.P.Flat("PaneBrush");
+            _workHours.BorderBrush = IsWorkHours ? K.P["PrimaryBrush"] : K.P["InputBorderBrush"];
+            AutomationProperties.SetItemStatus(_workHours, IsWorkHours ? W["Kc_FlagActive"] : "");
+
             var gutter = new Canvas();
-            for (int hour = 1; hour < 24; hour++)
+            // None on the top or bottom edge, where half of it would be cut off.
+            for (int hour = _shown.First + 1; hour < _shown.Last; hour++)
             {
                 var label = K.Text(DateFormatManager.HourLabel(hour), 10.5, "DimTextBrush", TextWrapping.NoWrap);
                 (label.Width, label.TextAlignment) = (GutterWidth - 5, TextAlignment.End);

@@ -57,6 +57,31 @@ namespace Killendar.Services
 
         public static bool IsWorkingHour(int hour) => hour >= StartHour && hour < EndHour;
 
+        /// <summary>The work hours as bare hour numbers on the culture's clock, "8-5" or "8-17":
+        /// the label of the toggle that trims Week and Day to them.</summary>
+        public static string RangeLabel(CultureInfo culture)
+        {
+            bool twelve = culture.DateTimeFormat.ShortTimePattern.Contains('h');
+            string Hour(int h) => (twelve ? (h % 12 == 0 ? 12 : h % 12) : h).ToString(culture);
+            return Hour(StartHour) + "-" + Hour(EndHour);
+        }
+
+        /// <summary>The hours Week and Day show, first to last. The whole day, or with work hours on
+        /// the working day, stretched to whole hours around any timed appointment on the days shown
+        /// so nothing outside work hours is hidden. Each appointment is its part of one day, in
+        /// hours from that day's midnight (0 to 24).</summary>
+        public static (int First, int Last) HoursShown(bool workHoursOnly, IEnumerable<(double Start, double End)> timed)
+        {
+            if (!workHoursOnly) return (0, 24);
+            int first = StartHour, last = EndHour;
+            foreach (var (start, end) in timed)
+            {
+                first = Math.Min(first, (int)Math.Floor(Math.Max(0, start)));
+                last = Math.Max(last, (int)Math.Ceiling(Math.Min(24, end)));
+            }
+            return (first, last);
+        }
+
         /// <summary>The work week holding <paramref name="anchor"/>: its first workday and how many
         /// days run to its last one, in the week that starts on <paramref name="weekStart"/>.</summary>
         public static (DateTime First, int Count) WorkWeek(DateTime anchor, DayOfWeek weekStart)

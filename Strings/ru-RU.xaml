@@ -711,6 +711,9 @@
     <sys:String x:Key="Str_Btn_WorkWeek">5 дней</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOn">Вид недели показывает рабочую неделю (пн - пт)</sys:String>
     <sys:String x:Key="Str_St_WorkWeekOff">Вид недели показывает всю неделю</sys:String>
+    <sys:String x:Key="Str_TT_WorkHours">Показывать только рабочие часы</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOn">Виды недели и дня показывают только рабочие часы</sys:String>
+    <sys:String x:Key="Str_St_WorkHoursOff">Виды недели и дня показывают весь день</sys:String>
     <sys:String x:Key="Str_Cat_Title">Категории</sys:String>
     <sys:String x:Key="Str_Cat_MakePrimary">Сделать основной</sys:String>
     <sys:String x:Key="Str_Cat_Hint">Цвета для этого Killendar. У встречи может быть несколько категорий; цвет задаёт первая.</sys:String>
