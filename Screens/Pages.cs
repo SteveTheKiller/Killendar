@@ -65,7 +65,7 @@ namespace Killendar.Screens
                 AttachedToVisualTree += (_, _) => Greet();
             }
             var other = K.Button(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 9, Children = { K.Text(W["Phone_OtherFile"], 16, "MutedTextBrush"), K.Icon("down", 11, "MutedTextBrush") } },
-                W["Phone_OtherFile"], () => app.Show(new FilesPage(app)));
+                W["Phone_OtherFile"], () => app.Show(new FilesPage(app, locked: true)));
             other.Padding = new(14, 0);
             other.HorizontalAlignment = HorizontalAlignment.Center;
             other.Margin = new(0, 0, 0, 6);
@@ -137,7 +137,15 @@ namespace Killendar.Screens
     /// <summary>The Killendars on this phone: open one, make one, bring one in, hand one on.</summary>
     internal sealed class FilesPage : Page
     {
-        internal FilesPage(AppView app) : base(app) => Fill();
+        // Reached from the lock: a Killendar can be opened from here and nothing else, since
+        // deleting, renaming or handing one on would skip the password nobody has given.
+        private readonly bool _locked;
+
+        internal FilesPage(AppView app, bool locked = false) : base(app)
+        {
+            _locked = locked;
+            Fill();
+        }
 
         private void Fill()
         {
@@ -168,7 +176,9 @@ namespace Killendar.Screens
 
         private void Menu(string file)
         {
-            var choices = new List<(string, string?, bool, Action)> { (W["Btn_Open"], "month", false, () => Open(App, file)), (W["Ctx_Rename"], "rename", false, () => _ = Rename(file)) };
+            var choices = new List<(string, string?, bool, Action)> { (W["Btn_Open"], "month", false, () => Open(App, file)) };
+            if (_locked) { Dialogs.List(App, file, choices); return; }
+            choices.Add((W["Ctx_Rename"], "rename", false, () => _ = Rename(file)));
             if (App.Host.Share is { } share) choices.Add((W["Phone_Share"], "share", false, () => Share(file, share)));
             choices.Add((W["Phone_SaveCopy"], "export", false, () => _ = SaveCopy(file)));
             choices.Add((W["Ctx_Delete"], "trash", false, () => _ = Delete(file)));

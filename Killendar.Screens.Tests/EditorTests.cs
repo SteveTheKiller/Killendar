@@ -269,6 +269,20 @@ namespace Killendar.Screens.Tests
             Assert.Equal(["12-13 09:00 Secret meeting"], Saved(phone));
         }, () => Phone.Calendar("Private", "correct horse"));
 
+        // Behind the lock, the list of Killendars opens one and does nothing else: no deleting,
+        // renaming or handing on a calendar whose password nobody has given.
+        [Fact]
+        public Task BehindTheLockTheListOfKillendarsOnlyOpens() => Phone.Run(phone =>
+        {
+            phone.Tap("Use another Killendar");
+            phone.Settle();
+            phone.Tap("Private.kcal, Actions");
+            phone.Settle();
+            Assert.True(phone.Shows("Open"));
+            foreach (string action in new[] { "Delete", "Rename", "Share", "Save a copy" })
+                Assert.False(phone.Shows(action), action);
+        }, () => Phone.Calendar("Private", "correct horse"));
+
         [Fact]
         public Task AFieldBehindTheKeyboardComesIntoSight() => Phone.Run(phone =>
         {

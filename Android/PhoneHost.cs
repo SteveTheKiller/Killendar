@@ -80,7 +80,11 @@ namespace Killendar.Phone
 
         internal override void HideFromSwitcher(bool hide)
         {
-            if (OperatingSystem.IsAndroidVersionAtLeast(33)) activity.SetRecentsScreenshotEnabled(!hide);
+            if (OperatingSystem.IsAndroidVersionAtLeast(33)) { activity.SetRecentsScreenshotEnabled(!hide); return; }
+            // Android 10 to 12 have no switch for the recents picture alone. Secure blanks it, and
+            // screenshots with it, for as long as a calendar with a password is open.
+            if (hide) activity.Window?.AddFlags(Android.Views.WindowManagerFlags.Secure);
+            else activity.Window?.ClearFlags(Android.Views.WindowManagerFlags.Secure);
         }
 
         private void Send(string path, string mime)
