@@ -60,33 +60,48 @@ internal sealed partial class CloseToTray
     private Avalonia.Controls.Window? AskingDialog() => _window.OwnedWindows.LastOrDefault(w => w.IsVisible);
 
     // ---- Notifications ----
-    /// <summary>Shows a notification unless the window is in front. Clicking it brings the window back. A newer one takes the place of the last.</summary>
+    /// <summary>
+    /// Shows a notification, also while the window is in front: Linux has no system sound to play, so the
+    /// notification's own sound is the only one a reminder makes. Clicking it brings the window back. A newer
+    /// one takes the place of the last.
+    /// </summary>
     internal bool Notify(string title, string text)
     {
-        if (_window is { IsVisible: true, IsActive: true }) return false;
         _ = Send(title, text);
         return true;
     }
 
+    // One at a time, so a second reminder replaces the first instead of arriving beside it before the
+    // first one's number is known.
+    private readonly SemaphoreSlim _sending = new(1, 1);
+    private bool _capable;
+
     private async Task Send(string title, string text)
     {
+        await _sending.WaitAsync();
         try
         {
             var bus = DBusConnection.Session;
             await bus.ConnectAsync();
             if (!_listening)
             {
-                _listening = true;
                 await bus.AddMatchAsync(new MatchRule { Type = MessageType.Signal, Interface = Service, Path = Root, Member = "ActionInvoked" },
                     static (m, _) => m.GetBodyReader().ReadUInt32(),
                     (Exception? lost, uint id, object? _, object? _) => { if (lost == null && id == _shown) Avalonia.Threading.Dispatcher.UIThread.Post(ShowWindow); }, null, null, false, ObserverFlags.None);
+                _listening = true;
+            }
+            // Asked again until it answers: a notification service can start after Killendar does.
+            if (!_capable)
+            {
                 _markup = (await bus.CallMethodAsync(Capabilities(bus), static (m, _) => m.GetBodyReader().ReadArrayOfString(), null)).Contains("body-markup");
+                _capable = true;
             }
             // Where the body may hold markup, an appointment's own < and & are text.
             string body = _markup ? text.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;") : text;
             _shown = await bus.CallMethodAsync(Message(bus, title, body), static (m, _) => m.GetBodyReader().ReadUInt32(), null);
         }
         catch { }   // no session bus or nothing showing notifications: the reminders window is still there
+        finally { _sending.Release(); }
 
         static MessageBuffer Capabilities(DBusConnection bus)
         {
