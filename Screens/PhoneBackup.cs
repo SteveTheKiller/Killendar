@@ -70,19 +70,20 @@ namespace Killendar.Screens
         {
             string name = Path.GetFileName(written);
             var names = await folder.Names();
-            // Same second: the newer copy wins, as in the engine's own Backups folder.
-            if (names.Contains(name, StringComparer.OrdinalIgnoreCase)) await folder.Delete(name);
-            try
-            {
-                await using var to = await folder.Create(name);
-                await using var from = new FileStream(written, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
-                await from.CopyToAsync(to);
-            }
-            catch
-            {
-                try { await folder.Delete(name); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FileNotFoundException) { }
-                throw;
-            }
+            // Same second: the backup already here stays. Deleting it first would leave none if the copy then
+            // failed, and the newer one is kept in the engine's own Backups folder all the same.
+            if (!names.Contains(name, StringComparer.OrdinalIgnoreCase))
+                try
+                {
+                    await using var to = await folder.Create(name);
+                    await using var from = new FileStream(written, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+                    await from.CopyToAsync(to);
+                }
+                catch
+                {
+                    try { await folder.Delete(name); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FileNotFoundException) { }
+                    throw;
+                }
             foreach (string old in Of([.. names, name], calendar).Distinct(StringComparer.OrdinalIgnoreCase).Skip(Math.Max(1, keep)))
             {
                 try { await folder.Delete(old); }

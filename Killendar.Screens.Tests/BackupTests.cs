@@ -19,6 +19,28 @@ namespace Killendar.Screens.Tests
             public Task Delete(string name) { File.Delete(Path.Combine(path, name)); return Task.CompletedTask; }
         }
 
+        /// <summary>A folder that can no longer be written to, as when the card it is on fills up.</summary>
+        private sealed class FullFolder(string path) : IBackupFolder
+        {
+            private readonly DiskFolder _disk = new(path);
+            public Task<IReadOnlyList<string>> Names() => _disk.Names();
+            public Task<Stream> Create(string name) => throw new IOException("No space left on device");
+            public Task<Stream> Open(string name) => _disk.Open(name);
+            public Task Delete(string name) => _disk.Delete(name);
+        }
+
+        // Two backups in the same second share a name. The one already in the folder is not given up
+        // for a copy that may not arrive; the newer one is still in the app's own Backups.
+        [Fact]
+        public async Task ABackupFromTheSameSecondIsKeptWhenTheNewCopyCannotBeWritten()
+        {
+            string path = NewFolder(), written = Path.Combine(NewFolder(), "Family 2026-12-14 093005.kcal");
+            File.WriteAllText(written, "new");
+            File.WriteAllText(Path.Combine(path, "Family 2026-12-14 093005.kcal"), "kept");
+            await PhoneBackup.Copy(new FullFolder(path), written, "Family.kcal", 5);
+            Assert.Equal("kept", File.ReadAllText(Path.Combine(path, "Family 2026-12-14 093005.kcal")));
+        }
+
         private static readonly DateTime Monday = new(2026, 12, 14, 9, 30, 5);
 
         private static string NewFolder() =>
