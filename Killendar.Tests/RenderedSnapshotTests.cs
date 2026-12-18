@@ -165,6 +165,16 @@ namespace Killendar.Tests
                 Save(window, prefix + "12-year.png");
                 calendar.SelectView("Day");
                 Save(window, prefix + "13-day.png");
+                // The work-hours button lit: Day and Week cut to the working day, the week stretched
+                // around anything outside it.
+                Killendar.Views.CalendarChrome.WorkHoursToggle!();
+                for (int i = 0; i < 3; i++) Pump();
+                Save(window, prefix + "13b-day-work-hours.png");
+                calendar.SelectView("Week");
+                for (int i = 0; i < 3; i++) Pump();
+                Save(window, prefix + "13c-week-work-hours.png");
+                Killendar.Views.CalendarChrome.WorkHoursToggle!();
+                calendar.SelectView("Day");
                 var shedList = (System.Collections.IList)window.GetType().GetField("_shed", BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(window)!;
                 foreach (var item in shedList) item.GetType().GetField("Shed")!.SetValue(item, true);
                 Call(window, "RebuildOverflowMenu");
