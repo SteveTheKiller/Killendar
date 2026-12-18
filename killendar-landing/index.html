@@ -155,7 +155,7 @@ html[data-yellow-outline] .lin-term .p {
 @media (max-width: 520px) { .lin-copy { bottom: 8px; inset-inline-end: 8px; } .lin-term pre { padding-bottom: 46px; } }
 @media (max-width: 420px) { .lin-dl { grid-template-columns: minmax(0, 1fr); } }
 </style>
-<link rel="stylesheet" href="landing-tabs.css?v=9">
+<link rel="stylesheet" href="landing-tabs.css?v=10">
 <link rel="stylesheet" href="landing-android.css?v=1">
 </head>
 <body class="kp-tabbed" data-tabs="home">
@@ -313,9 +313,9 @@ html[data-yellow-outline] .lin-term .p {
 <h2 class="sec-h" id="features-title" data-i18n="feats">What it does</h2>
 <div class="tabs" role="tablist">
 <button class="tab on" type="button" role="tab" id="grp-tab-0" aria-controls="grp-0" aria-selected="true" data-tab="0" data-i18n="grp_views">Views &amp; categories</button>
+<button class="tab" type="button" role="tab" id="grp-tab-3" aria-controls="grp-3" aria-selected="false" data-tab="3" data-i18n="grp_linux">Linux</button>
 <button class="tab" type="button" role="tab" id="grp-tab-1" aria-controls="grp-1" aria-selected="false" data-tab="1" data-i18n="grp_files">Encryption &amp; files</button>
 <button class="tab" type="button" role="tab" id="grp-tab-2" aria-controls="grp-2" aria-selected="false" data-tab="2" data-i18n="grp_setup">Install &amp; themes</button>
-<button class="tab" type="button" role="tab" id="grp-tab-3" aria-controls="grp-3" aria-selected="false" data-tab="3" data-i18n="grp_linux">Linux</button>
 </div>
 <div class="feature-stage first-on">
 <div class="tabpanel on" data-panel="0" id="grp-0" role="tabpanel" aria-labelledby="grp-tab-0">
@@ -340,6 +340,45 @@ password, or none.<code>.kcal</code> files</p>
 first one colors it in every view. Renaming updates every appointment at once.</p>
 </div>
 
+</div>
+</div>
+<div class="tabpanel" data-panel="3" id="grp-3" role="tabpanel" aria-labelledby="grp-tab-3">
+<div class="lin">
+<div>
+<h3 data-i18n="lin_dl_t">Download</h3>
+<div class="lin-dl">
+<a class="lin-pkg main" href="https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-amd64.deb"><svg viewBox="0 0 24 24"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z"/></svg><b>.deb</b><span>Ubuntu, Debian</span></a>
+<a class="lin-pkg main" href="https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-x86_64.rpm"><svg viewBox="0 0 24 24"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z"/></svg><b>.rpm</b><span>Fedora, openSUSE Leap 16</span></a>
+<a class="lin-pkg" href="https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-x86_64.tar.gz"><svg viewBox="0 0 24 24"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z"/></svg><b>.tar.gz</b><span data-i18n="lin_any">Any distribution</span></a>
+</div>
+<p class="lin-note" data-i18n="lin_dl_note">64-bit, for Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 and newer, with no .NET to install. The .deb and .rpm install in /opt/Killendar with a menu entry and the <code>killendar</code> command; the .tar.gz runs from wherever you put it.</p>
+<p class="lin-note" data-i18n="lin_hand">Files you install by hand are updated by hand: install a newer .deb or .rpm over the old one, or unpack a newer .tar.gz over the old folder. The Linux build never checks GitHub itself. Remove a package with <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> or <code>sudo zypper remove killendar</code>.</p>
+</div>
+<div>
+<h3 data-i18n="lin_repo_t">Install from the repository</h3>
+<p class="lin-lead" data-i18n="lin_repo_d">Add the Killer Tools repository once, and Killendar updates with the rest of your system.</p>
+<div class="lin-os" role="tablist">
+<button type="button" role="tab" aria-selected="true" data-os="0">Ubuntu, Debian</button>
+<button type="button" role="tab" aria-selected="false" data-os="1">Fedora</button>
+<button type="button" role="tab" aria-selected="false" data-os="2">openSUSE</button>
+</div>
+<div class="lin-term">
+<button class="lin-copy" type="button" data-i18n="lin_copy">Copy</button>
+<pre><code><span class="p">$ </span>curl -fsSL https://packages.killertools.net/killertools.gpg | sudo tee /usr/share/keyrings/killertools.gpg &gt; /dev/null
+<span class="p">$ </span>curl -fsSL https://packages.killertools.net/killertools.sources | sudo tee /etc/apt/sources.list.d/killertools.sources &gt; /dev/null
+<span class="p">$ </span>sudo apt update
+<span class="p">$ </span>sudo apt install killendar</code></pre>
+<pre hidden><code><span class="p">$ </span>sudo curl -fsSL -o /etc/yum.repos.d/killertools.repo https://packages.killertools.net/killertools.repo
+<span class="p">$ </span>sudo dnf install killendar</code></pre>
+<pre hidden><code><span class="p">$ </span>sudo zypper addrepo https://packages.killertools.net/killertools.repo
+<span class="p">$ </span>sudo zypper install killendar</code></pre>
+</div>
+</div>
+</div>
+<div class="fx-list lin-more">
+<div class="feature-card"><h3 data-i18n="f_lin_same_t">The same calendar</h3><p data-i18n="f_lin_same_d">The same views, themes and languages as on Windows, on Wayland or X11. A .kcal file is the same file on both systems, including one encrypted with a password, so a calendar made on one opens on the other.</p></div>
+<div class="feature-card"><h3 data-i18n="f_lin_desk_t">Part of your desktop</h3><p data-i18n="f_lin_desk_d">The menu entry opens Killendar, and double-clicking a <code>.kcal</code> file opens it there. Killendar can keep running after you close its window, so reminders still arrive, with a tray icon on desktops that have one.</p></div>
+<div class="feature-card"><h3 data-i18n="f_lin_cli_t">Command line</h3><p data-i18n="f_lin_cli_d">The <code>killendar</code> command prints your agenda as JSON. <code>killendar agenda 2026-12-14 7</code> lists seven days from that date for the open Killendar, and <code>killendar --help</code> shows every command.</p></div>
 </div>
 </div>
 <div class="tabpanel" data-panel="1" id="grp-1" role="tabpanel" aria-labelledby="grp-tab-1">
@@ -382,45 +421,6 @@ Keep the calendar beside the executable for a self-contained copy. A silent inst
 shortcuts that stand down while you are typing in a field. The theme menu can turn Film Grain on or off.</p>
 </div>
 
-</div>
-</div>
-<div class="tabpanel" data-panel="3" id="grp-3" role="tabpanel" aria-labelledby="grp-tab-3">
-<div class="lin">
-<div>
-<h3 data-i18n="lin_dl_t">Download</h3>
-<div class="lin-dl">
-<a class="lin-pkg main" href="https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-amd64.deb"><svg viewBox="0 0 24 24"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z"/></svg><b>.deb</b><span>Ubuntu, Debian</span></a>
-<a class="lin-pkg main" href="https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-x86_64.rpm"><svg viewBox="0 0 24 24"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z"/></svg><b>.rpm</b><span>Fedora, openSUSE Leap 16</span></a>
-<a class="lin-pkg" href="https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-x86_64.tar.gz"><svg viewBox="0 0 24 24"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z"/></svg><b>.tar.gz</b><span data-i18n="lin_any">Any distribution</span></a>
-</div>
-<p class="lin-note" data-i18n="lin_dl_note">64-bit, for Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 and newer, with no .NET to install. The .deb and .rpm install in /opt/Killendar with a menu entry and the <code>killendar</code> command; the .tar.gz runs from wherever you put it.</p>
-<p class="lin-note" data-i18n="lin_hand">Files you install by hand are updated by hand: install a newer .deb or .rpm over the old one, or unpack a newer .tar.gz over the old folder. The Linux build never checks GitHub itself. Remove a package with <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> or <code>sudo zypper remove killendar</code>.</p>
-</div>
-<div>
-<h3 data-i18n="lin_repo_t">Install from the repository</h3>
-<p class="lin-lead" data-i18n="lin_repo_d">Add the Killer Tools repository once, and Killendar updates with the rest of your system.</p>
-<div class="lin-os" role="tablist">
-<button type="button" role="tab" aria-selected="true" data-os="0">Ubuntu, Debian</button>
-<button type="button" role="tab" aria-selected="false" data-os="1">Fedora</button>
-<button type="button" role="tab" aria-selected="false" data-os="2">openSUSE</button>
-</div>
-<div class="lin-term">
-<button class="lin-copy" type="button" data-i18n="lin_copy">Copy</button>
-<pre><code><span class="p">$ </span>curl -fsSL https://packages.killertools.net/killertools.gpg | sudo tee /usr/share/keyrings/killertools.gpg &gt; /dev/null
-<span class="p">$ </span>curl -fsSL https://packages.killertools.net/killertools.sources | sudo tee /etc/apt/sources.list.d/killertools.sources &gt; /dev/null
-<span class="p">$ </span>sudo apt update
-<span class="p">$ </span>sudo apt install killendar</code></pre>
-<pre hidden><code><span class="p">$ </span>sudo curl -fsSL -o /etc/yum.repos.d/killertools.repo https://packages.killertools.net/killertools.repo
-<span class="p">$ </span>sudo dnf install killendar</code></pre>
-<pre hidden><code><span class="p">$ </span>sudo zypper addrepo https://packages.killertools.net/killertools.repo
-<span class="p">$ </span>sudo zypper install killendar</code></pre>
-</div>
-</div>
-</div>
-<div class="fx-list lin-more">
-<div class="feature-card"><h3 data-i18n="f_lin_same_t">The same calendar</h3><p data-i18n="f_lin_same_d">The same views, themes and languages as on Windows, on Wayland or X11. A .kcal file is the same file on both systems, including one encrypted with a password, so a calendar made on one opens on the other.</p></div>
-<div class="feature-card"><h3 data-i18n="f_lin_desk_t">Part of your desktop</h3><p data-i18n="f_lin_desk_d">The menu entry opens Killendar, and double-clicking a <code>.kcal</code> file opens it there. Killendar can keep running after you close its window, so reminders still arrive, with a tray icon on desktops that have one.</p></div>
-<div class="feature-card"><h3 data-i18n="f_lin_cli_t">Command line</h3><p data-i18n="f_lin_cli_d">The <code>killendar</code> command prints your agenda as JSON. <code>killendar agenda 2026-12-14 7</code> lists seven days from that date for the open Killendar, and <code>killendar --help</code> shows every command.</p></div>
 </div>
 </div>
 </div>
