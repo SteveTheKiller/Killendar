@@ -93,6 +93,8 @@ if awk '$1 !~ /^l/ && (substr($1, 6, 1) == "w" || substr($1, 9, 1) == "w")' "$wo
 if awk '{ print $6 }' "$work/tar-list" | grep -v '^Killendar/' | grep -q .; then fail "the tarball has files outside its Killendar folder"; fi
 mkdir "$work/untar"
 tar -xzf "$tarball" -C "$work/untar"
-for f in Killendar libe_sqlcipher.so Killendar.desktop killendar.xml killendar.png doc/copyright; do [ -e "$work/untar/Killendar/$f" ] || fail "the tarball has no $f"; done
+for f in Killendar libe_sqlcipher.so killendar.xml killendar.png doc/copyright; do [ -e "$work/untar/Killendar/$f" ] || fail "the tarball has no $f"; done
+# The packages' menu entry starts /opt/Killendar/Killendar, which the tarball does not unpack to.
+[ ! -e "$work/untar/Killendar/Killendar.desktop" ] || fail "the tarball carries a menu entry that points at /opt/Killendar"
 env -i HOME="$work/home" PATH=/usr/bin:/bin LANG=C.UTF-8 TZ=America/New_York timeout 60 "$work/untar/Killendar/Killendar" --help | grep -q "killendar agenda" || fail "the unpacked app gives no command line help"
 echo "PASS: the tarball is one root-owned Killendar folder and its command line works."
