@@ -2,7 +2,7 @@
   <a href="https://killendar.net"><img src="docs/wordmark.png" height="180" alt="The Killendar - Free Encrypted Calendar"></a>
 </p>
 
-Free and open-source calendar for Windows with no account, no sync, and no telemetry. Month, week, day, agenda and year views, repeating appointments, color categories, iCalendar import and export, and optional AES-256 encryption at rest. Your appointments live in a single `.kcal` file on your own machine - an ordinary SQLite database until you put a password on it. Install or run portable. Single Windows EXE, about 7.5 MB, no runtime install required.
+Free and open-source calendar for Windows, Linux and Android with no account, no sync, and no telemetry. Month, week, day, agenda and year views, repeating appointments, color categories, iCalendar import and export, and optional AES-256 encryption at rest. Your appointments live in a single `.kcal` file on your own machine - an ordinary SQLite database until you put a password on it. On Windows, install or run portable: a single EXE, about 6.7 MB, with no runtime install required.
 
 How importing, repeats, reminders, backups, privacy and the command line work is in the [guide](docs/guide.md). Internals, formats, storage details, and limits live on the [technical page](https://killendar.net/technical.html).
 
@@ -17,6 +17,7 @@ How importing, repeats, reminders, backups, privacy and the command line work is
 - Reminders with snooze and dismiss, shown when they come due and caught up after Killendar was closed, with a tray notification while it sits in the tray
 - Search, undo, a Recently deleted list kept for 30 days, and verified daily backups going back about five weeks that restore as a new Killendar
 - Duplicate an appointment, save templates, set your work days and hours, see when appointments overlap, and move them by keyboard
+- A work-hours button in Week and Day trims the grid to the hours you set, such as 8-5, and still shows anything that falls outside them
 - Optional time zones per appointment, with a second zone's hours beside your own in Week and Day
 - Drag to move appointments across times and days; overlapping appointments sit side by side instead of hiding one behind the other
 - Color categories you define, painting every view; a work week from your own work days, with time off shaded, and a grid density control down to quarter hours
@@ -39,8 +40,9 @@ How importing, repeats, reminders, backups, privacy and the command line work is
 
 ## Requirements
 
-- Windows 10 or 11 (x64)
-- No runtime install. Everything needed is inside the EXE (targets .NET Framework 4.8, which ships with every supported Windows release).
+- Windows 10 or 11 (x64). No runtime install: everything needed is inside the EXE (targets .NET Framework 4.8, which ships with every supported Windows release).
+- Linux: 64-bit Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 and newer. No .NET install needed.
+- Android 10 or newer, on a 64-bit phone.
 
 ## Download
 
@@ -91,6 +93,10 @@ You can also download a package and install it from the folder you saved it in. 
 Either package installs in `/opt/Killendar`, adds the `killendar` command and a menu entry, and needs no .NET install. Remove one with `sudo apt remove killendar`, `sudo dnf remove killendar` or `sudo zypper remove killendar`.
 
 Installed from the Killer Tools repository, Killendar updates with the rest of the system. A .deb or .rpm installed by hand and the .tar.gz are updated by hand: install a newer package over the old one, or unpack a newer .tar.gz over the old folder. The Linux build never checks GitHub for updates.
+
+### Android
+
+Download [Killendar.apk](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar.apk) on the phone and open it. Android asks once to allow installs from the app you downloaded it with. Install a newer .apk over the old one to update; your Killendars stay.
 
 ## Build from source
 
