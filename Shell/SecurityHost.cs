@@ -107,8 +107,11 @@ namespace Killendar.Shell
         {
             if (path == null) return PendingOpenAction.None;
             if (isLocked) return PendingOpenAction.Defer;
-            return string.Equals(System.IO.Path.GetExtension(path), ".ics", System.StringComparison.OrdinalIgnoreCase)
-                ? PendingOpenAction.ImportIcs : PendingOpenAction.AdoptKcal;
+            return IsIcs(path) ? PendingOpenAction.ImportIcs : PendingOpenAction.AdoptKcal;
         }
+
+        /// <summary>Every name a text/calendar file goes by, which the Linux launcher entry is offered for.</summary>
+        internal static bool IsIcs(string path) =>
+            System.IO.Path.GetExtension(path).ToLowerInvariant() is ".ics" or ".ical" or ".icalendar" or ".ifb";
     }
 }

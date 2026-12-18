@@ -15,7 +15,33 @@ internal sealed class OneInstance(string name) : IDisposable
     // Named after the data folder, so a second profile is a second Killendar.
     internal string PipeName => name + "-" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(Folder)))[..16];
     internal bool HandedOver { get; private set; }
-    internal event Action<string>? Forwarded;
+
+    // A second launch can arrive while this one is still starting, before the app listens. What
+    // it brought waits here and goes to the first listener, since that launch has already ended.
+    private readonly object _gate = new();
+    private readonly List<string> _waiting = [];
+    private Action<string>? _forwarded;
+    internal event Action<string>? Forwarded
+    {
+        add
+        {
+            string[] early;
+            lock (_gate) { _forwarded += value; early = [.. _waiting]; _waiting.Clear(); }
+            foreach (string path in early) value?.Invoke(path);
+        }
+        remove { lock (_gate) _forwarded -= value; }
+    }
+
+    private void Deliver(string path)
+    {
+        Action<string>? to;
+        lock (_gate)
+        {
+            to = _forwarded;
+            if (to == null) { _waiting.Add(path); return; }
+        }
+        to(path);
+    }
 
     internal bool Claim(string? path)
     {
@@ -32,8 +58,8 @@ internal sealed class OneInstance(string name) : IDisposable
         {
             using var pipe = new NamedPipeClientStream(".", PipeName, PipeDirection.InOut, PipeOptions.CurrentUserOnly);
             pipe.Connect(2000);
-            using var write = new StreamWriter(pipe, leaveOpen: true) { AutoFlush = true };
-            write.WriteLine(path);
+            // Counted, not a line: a Linux file name can hold a line break.
+            using (var write = new BinaryWriter(pipe, System.Text.Encoding.UTF8, leaveOpen: true)) write.Write(path);
             return pipe.ReadByte() == 6;
         }
         catch (Exception ex) when (ex is IOException or TimeoutException or UnauthorizedAccessException) { return false; }
@@ -47,9 +73,9 @@ internal sealed class OneInstance(string name) : IDisposable
             {
                 using var server = _server = new NamedPipeServerStream(PipeName, PipeDirection.InOut, 1, PipeTransmissionMode.Byte, PipeOptions.CurrentUserOnly);
                 server.WaitForConnection();
-                using var read = new StreamReader(server, leaveOpen: true);
-                string path = read.ReadLine() ?? "";
-                Forwarded?.Invoke(path);
+                using var read = new BinaryReader(server, System.Text.Encoding.UTF8, leaveOpen: true);
+                string path = read.ReadString();
+                Deliver(path);
                 server.WriteByte(6);
             }
             catch (Exception) when (_disposed) { return; }

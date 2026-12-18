@@ -59,6 +59,8 @@
     <Shared Include="ImportDateBoundsRegressionTests;InviteUpdateRegressionTests;ReviewRoundCsvRegressionTests" />
     <Shared Include="CalendarTransferTests" />
     <Compile Include="@(Shared->'..\Killendar.Tests\%(Identity).cs')" />
+    <!-- The Linux app's single-instance handover, which needs nothing but the engine. -->
+    <Compile Include="..\Linux\OneInstance.cs" Link="Linux\OneInstance.cs" />
     <None Include="..\Killendar.Tests\Fixtures\*.kdb" LinkBase="Fixtures" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

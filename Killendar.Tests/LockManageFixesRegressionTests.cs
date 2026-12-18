@@ -109,6 +109,10 @@ namespace Killendar.Tests
         [InlineData(@"C:\in\work.kcal", true, PendingOpenAction.Defer)]
         [InlineData(@"C:\in\invite.ICS", false, PendingOpenAction.ImportIcs)]
         [InlineData(@"C:\in\work.kcal", false, PendingOpenAction.AdoptKcal)]
+        // Every name a text/calendar file goes by, as the Linux launcher entry offers them.
+        [InlineData("/home/me/invite.ical", false, PendingOpenAction.ImportIcs)]
+        [InlineData("/home/me/invite.icalendar", false, PendingOpenAction.ImportIcs)]
+        [InlineData("/home/me/busy.ifb", false, PendingOpenAction.ImportIcs)]
         [InlineData(null, true, PendingOpenAction.None)]
         [InlineData(null, false, PendingOpenAction.None)]
         public void AForwardedFileWaitsForTheUnlock(string? path, bool locked, PendingOpenAction expected)

@@ -17,7 +17,7 @@ public partial class App : Application
     internal static readonly OneInstance Instance = new("Killendar");
 
     internal static string? CalendarPathFrom(string[] args) => args.FirstOrDefault(a => !a.StartsWith('-') && File.Exists(a)
-        && Path.GetExtension(a).ToLowerInvariant() is ".kcal" or ".ics") is { } path ? Path.GetFullPath(path) : null;
+        && (Path.GetExtension(a).Equals(".kcal", StringComparison.OrdinalIgnoreCase) || Shell.PendingOpenPolicy.IsIcs(a))) is { } path ? Path.GetFullPath(path) : null;
 
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
     public override void OnFrameworkInitializationCompleted()
@@ -85,6 +85,22 @@ static class Program
     /// <summary>What the launcher entry's Exit starts the app with. It ends the one that is running, which a desktop without a tray has no icon for.</summary>
     internal const string Exit = "--exit";
 
+    /// <summary>
+    /// Settings, reminders and calendars without a password are plain files, and new files get the
+    /// account's umask, which lets other accounts read them on most systems. The folders Killendar
+    /// keeps them in are closed to everyone but their owner instead, whatever each file's mode.
+    /// </summary>
+    private static void OwnerOnly(params string[] folders)
+    {
+        foreach (string folder in folders)
+            try
+            {
+                Directory.CreateDirectory(folder);
+                File.SetUnixFileMode(folder, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+    }
+
     [STAThread]
     public static int Main(string[] args)
     {
@@ -98,6 +114,7 @@ static class Program
         App.PendingOpenFile = App.CalendarPathFrom(args);
         // Two programs on one calendar file are two writers, so a second launch hands over and leaves.
         if (!App.Instance.Claim(App.PendingOpenFile)) return App.Instance.HandedOver ? 0 : 1;
+        OwnerOnly(Path.Combine(AppPaths.LocalData, "Killendar"), EventStore.DefaultDataDir);
         // WPF lets a button draw outside its own box; Avalonia cuts it off there (theme radios sit 8 px to the left).
         Visual.ClipToBoundsProperty.OverrideDefaultValue<Avalonia.Controls.Button>(false);
         // A WPF list takes the keyboard itself, so a dialog can open with its results ready for the arrows and Enter.
