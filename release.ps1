@@ -148,6 +148,10 @@ if ($Matches[1] -ne $Version) { Fail "Linux\Killendar.Linux.csproj says $($Match
 $androidKey = if ($env:KILLER_ANDROID_KEY) { $env:KILLER_ANDROID_KEY } else { [Environment]::GetEnvironmentVariable('KILLER_ANDROID_KEY', 'User') }
 if (-not $androidKey -or -not (Test-Path $androidKey)) { Fail 'KILLER_ANDROID_KEY has to name the Android signing key file.' }
 if (-not (Get-Command wsl -ErrorAction SilentlyContinue)) { Fail 'WSL is needed to build the Linux package.' }
+# The package repository is published after the release is public, so its login and signing key are
+# checked here, where -DryRun sees them, instead of failing after the tag.
+try { & (Join-Path (Split-Path $PSScriptRoot -Parent) 'killertools-apt\Test-PublishReady.ps1') }
+catch { Fail "packages.killertools.net could not be published: $($_.Exception.Message)" }
 
 Write-Host 'Preflight OK'
 
