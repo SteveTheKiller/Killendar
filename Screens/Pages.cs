@@ -109,11 +109,8 @@ namespace Killendar.Screens
             if (password.Length == 0 || !_unlock.IsEnabled) return;
             _unlock.IsEnabled = false;
             _wrong.IsVisible = false;
-            try
-            {
-                // Making the key from the password takes a phone a noticeable moment.
-                await Task.Run(() => App.Store.Open(EventStore.ActivePath, password));
-            }
+            bool opened;
+            try { opened = await App.Unlock(EventStore.ActivePath, password); }
             catch (SqliteException ex) when (EventStore.IsKeyFailure(ex))
             {
                 if (fromFinger) App.Host.Fingerprint?.Forget(_file);   // changed on another device
@@ -130,7 +127,7 @@ namespace Killendar.Screens
             }
             finally { _unlock.IsEnabled = true; }
             _box.Text = "";
-            App.Opened();
+            if (opened) App.Opened();
         }
     }
 

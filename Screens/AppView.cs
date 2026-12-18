@@ -42,7 +42,8 @@ namespace Killendar.Screens
         {
             Host = host;
             _now = now ?? (() => DateTimeOffset.Now);
-            _locks = new LockRules(() => Store.HasPassword, _now);
+            // A Killendar being unlocked has a password too, though it is not open yet.
+            _locks = new LockRules(() => Store.HasPassword || _unlocking, _now);
             Kit = MakeKit();
             Serve();
             Calendar = new CalendarPane(this);
@@ -421,10 +422,26 @@ namespace Killendar.Screens
 
         // ---- Locking ----
 
+        private bool _unlocking;
+
+        /// <summary>Opens a locked Killendar off the screen's thread, since making the key takes a phone a
+        /// moment. False when the app was locked again meanwhile: the calendar is closed and stays behind
+        /// the password.</summary>
+        internal async Task<bool> Unlock(string path, string password)
+        {
+            _unlocking = true;
+            try { await Task.Run(() => Store.Open(path, password)); }
+            finally { _unlocking = false; }
+            if (!_lockAfterwards) return true;
+            _lockAfterwards = false;
+            PutAway();
+            return false;
+        }
+
         /// <summary>Puts the app behind its password.</summary>
         internal void Lock()
         {
-            if (_working) { _lockAfterwards = true; return; }
+            if (_working || _unlocking) { _lockAfterwards = true; return; }
             if (!Store.HasPassword) return;
             PutAway();
             CloseAll();

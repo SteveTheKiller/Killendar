@@ -269,6 +269,21 @@ namespace Killendar.Screens.Tests
             Assert.Equal(["12-13 09:00 Secret meeting"], Saved(phone));
         }, () => Phone.Calendar("Private", "correct horse"));
 
+        // The screen goes off while the key is still being made from the password: the calendar must
+        // not open behind the lock when the key is done.
+        [Fact]
+        public Task ALockWhileUnlockingWins() => Phone.Run(async phone =>
+        {
+            phone.Type("Password", "correct horse");
+            phone.Tap("Unlock");
+            phone.App.ScreenLocked();
+            await phone.Until(() => !phone.App.IsWorking && phone.App.Front is UnlockPage && !phone.Shows("Working"));
+            await Task.Delay(1500);
+            phone.Settle();
+            Assert.IsType<UnlockPage>(phone.App.Front);
+            Assert.False(phone.App.Store.IsOpen);
+        }, () => Phone.Calendar("Private", "correct horse"));
+
         // Behind the lock, the list of Killendars opens one and does nothing else: no deleting,
         // renaming or handing on a calendar whose password nobody has given.
         [Fact]
