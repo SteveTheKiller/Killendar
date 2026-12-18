@@ -302,7 +302,8 @@ namespace Killendar.Views
                 heading.Width = 42;
                 heading.TextAlignment = TextAlignment.Left;
                 heading.ToolTip = second.DisplayName;
-                Canvas.SetTop(heading, _shown.First * CalendarChrome.HourHeight + 2);
+                // Under the work-hours button, which is pinned over the gutter's top.
+                Canvas.SetTop(heading, _shown.First * CalendarChrome.HourHeight + 26);
                 Canvas.SetLeft(heading, 3);
                 gutter.Children.Add(heading);
                 for (int h = _shown.First + 1; h < _shown.Last; h++)
