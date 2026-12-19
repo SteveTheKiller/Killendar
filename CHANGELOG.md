@@ -6,6 +6,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.0.1] - Unreleased
 
+### Changed
+
+- On Android, the theme menu is only as wide as its names and accent colors, without the empty space between them.
+
 ### Added
 
 - Ctrl+Shift+Plus and Ctrl+Shift+Minus make the whole app bigger or smaller, and Ctrl+Shift+0 puts it back to 100%, like the mouse wheel over the name in the title bar.

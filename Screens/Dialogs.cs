@@ -154,8 +154,11 @@ namespace Killendar.Screens
             card.VerticalAlignment = VerticalAlignment.Center;
             card.MaxWidth = width;
             Children.Add(card);
+            Card = card;
             KeyboardNavigation.SetTabNavigation(this, KeyboardNavigationMode.Cycle);
         }
+
+        internal Border Card { get; }
     }
 
     internal static class Dialogs
@@ -372,6 +375,8 @@ namespace Killendar.Screens
             Grid.SetColumn(grain, 1);
             var line = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 14, Margin = new(8, 0, 4, 0), Children = { k.Text(name), grain } };
             dialog = Custom(app, w["TT_Theme"], all, beside: pills, below: line);
+            // Only as wide as the names and accents need, with no empty middle.
+            dialog.Card.HorizontalAlignment = HorizontalAlignment.Center;
         }
     }
 }
