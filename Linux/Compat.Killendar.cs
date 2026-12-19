@@ -17,7 +17,8 @@ namespace KillerFamily.Compat
     {
         protected virtual Freezable CreateInstanceCore() => throw new NotSupportedException();
         protected void BeginAnimation(AvaloniaProperty property, AnimationTimeline? slide) =>
-            Animator.Run(this, property, slide, GetValue(property) is double now ? now : 0, at => SetValue(property, at));
+            Animator.Run(this, property, slide, GetValue(property) is double now ? now : 0, at => SetValue(property, at),
+                () => GetValue(property), held => SetValue(property, held));
     }
 
     /// <summary>A category chip: Paint sets its colors, hover dims it, and the keyboard draws a ring.</summary>
