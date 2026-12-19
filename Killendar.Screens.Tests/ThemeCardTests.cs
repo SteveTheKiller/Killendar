@@ -33,6 +33,8 @@ namespace Killendar.Screens.Tests
             string grain = w["Theme_FilmGrain"];
             var words = card.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Text == grain);
             double beside = words.Bounds.Width - words.TextLayout.Width;
+            // A little room after the names, inside the row, so that they do not stand against the accents.
+            Assert.All(texts, t => Assert.Equal(28, t.FindAncestorOfType<Tap>()!.Padding.Right));
             Assert.True(Math.Min(free, beside) < 2, $"the card is {place.Width} wide, with {free} empty beside the names and {beside} beside the switch");
         }, () => { Settings.Set("Theme", theme); Settings.Set("Locale", language); }, width, height);
     }
