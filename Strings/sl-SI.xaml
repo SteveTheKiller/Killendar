@@ -379,6 +379,7 @@
     <sys:String x:Key="Str_Ctx_Expand">Razširi</sys:String>
     <sys:String x:Key="Str_MonthMode_Calendar">Koledarski mesec</sys:String>
     <sys:String x:Key="Str_MonthMode_Rolling">Drseči tedni</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">Povečaj celotno aplikacijo (dostopnost)</sys:String>
     <sys:String x:Key="Str_KS_MonthMode">Preklopi mesečni pogled med koledarskim mesecem in drsečimi tedni</sys:String>
     <sys:String x:Key="Str_TT_MonthMode">Način mesečnega pogleda (R)</sys:String>
     <sys:String x:Key="Str_Ctx_Open">Odpri</sys:String>

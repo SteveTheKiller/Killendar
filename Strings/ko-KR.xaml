@@ -433,6 +433,7 @@
     <sys:String x:Key="Str_Ctx_Expand">펼치기</sys:String>
     <sys:String x:Key="Str_MonthMode_Calendar">달력 월</sys:String>
     <sys:String x:Key="Str_MonthMode_Rolling">연속 주</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">앱 전체 확대/축소 (접근성)</sys:String>
     <sys:String x:Key="Str_KS_MonthMode">월 보기를 달력 월과 연속 주 사이에서 전환</sys:String>
     <sys:String x:Key="Str_TT_MonthMode">월 보기 모드 (R)</sys:String>
     <sys:String x:Key="Str_Ctx_Open">열기</sys:String>

@@ -19,7 +19,7 @@
         TextOptions.TextFormattingMode="Display" UseLayoutRounding="True"
         FontFamily="{DynamicResource UiFont}"
         WindowStartupLocation="CenterScreen"
-        PreviewKeyDown="Window_PreviewKeyDown" PreviewMouseDown="Window_PreviewMouseDown">
+        PreviewKeyDown="Window_PreviewKeyDown" PreviewKeyUp="Window_PreviewKeyUp" PreviewMouseDown="Window_PreviewMouseDown">
 
     <shell:WindowChrome.WindowChrome>
         <shell:WindowChrome CaptionHeight="29" ResizeBorderThickness="8" CornerRadius="0"

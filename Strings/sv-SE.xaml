@@ -433,6 +433,7 @@
     <sys:String x:Key="Str_Ctx_Expand">Expandera</sys:String>
     <sys:String x:Key="Str_MonthMode_Calendar">Kalendermånad</sys:String>
     <sys:String x:Key="Str_MonthMode_Rolling">Rullande veckor</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">Zooma hela appen (tillgänglighet)</sys:String>
     <sys:String x:Key="Str_KS_MonthMode">Växla månadsvyn mellan kalendermånad och rullande veckor</sys:String>
     <sys:String x:Key="Str_TT_MonthMode">Månadsvyns läge (R)</sys:String>
     <sys:String x:Key="Str_Ctx_Open">Öppna</sys:String>

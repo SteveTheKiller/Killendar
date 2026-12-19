@@ -289,7 +289,8 @@ ctrl: { N:['appt','New appointment here'], I:['file','Import an .ics file'], E:[
 alt: { A:['appt','Toggle all day while editing'], R:['appt','Open repeat options while editing'],
   Up:['appt','Move the appointment being edited by 15 minutes or a day'], Down:['appt','Move the appointment being edited by 15 minutes or a day'],
   Left:['nav','Back through the views you visited, or move the appointment being edited a day'], Right:['nav','Forward through the views you visited, or move the appointment being edited a day'] },
-ctrlshift: { M:['appt','Shrink or expand the focused appointment in month view'] },
+ctrlshift: { M:['appt','Shrink or expand the focused appointment in month view'],
+  Equals:['view','Zoom the whole app (accessibility)'], Minus:['view','Zoom the whole app (accessibility)'], D0:['view','Zoom the whole app (accessibility)'] },
 altshift: { G:['view','Film Grain'], Left:['view','Move sidebar left / right'], Right:['view','Move sidebar left / right'] } };
 var CATNAME = { file:'FILE', view:'VIEWS', nav:'NAVIGATION', appt:'APPOINTMENTS', help:'HELP' };
 
@@ -302,7 +303,7 @@ var KBK = { 'Year view':'tk_year', 'New appointment from a sentence':'tk_quick',
   'Shrink or expand the focused appointment in month view':'tk_65', 'Import an .ics file':'tk_67',
   'Export to .ics':'tk_68', 'Search appointments':'tk_kd_search', 'Go to a date':'tk_kd_goto',
   'Duplicate the appointment being edited':'tk_kd_dup', 'Move the appointment being edited by 15 minutes or a day':'tk_kd_nudge',
-  'Undo the last change to an appointment':'tk_kd_undo', 'Redo':'tk_kd_redo', 'Lock the Killendar':'tk_kd_lock', 'App Settings':'tk_kd_settings', 'Film Grain':'tk_film_grain', 'Move sidebar left / right':'tk_sidebar_side',
+  'Undo the last change to an appointment':'tk_kd_undo', 'Redo':'tk_kd_redo', 'Lock the Killendar':'tk_kd_lock', 'App Settings':'tk_kd_settings', 'Film Grain':'tk_film_grain', 'Zoom the whole app (accessibility)':'tk_app_size', 'Move sidebar left / right':'tk_sidebar_side',
   'Close the shortcut overlay, About card or appointment panel':'kbm_close', 'This shortcut list':'kbm_list',
   'Reload the open Killendar from disk':'kbm_reload', 'About card':'kbm_about', 'New appointment here':'kbm_new',
   'Back through the views you visited, or move the appointment being edited a day':['tk_history','tk_kd_nudge'],
@@ -422,6 +423,7 @@ if (window.ResizeObserver) {
 <div class="kbd-row"><span class="k">A or 4</span><span class="d" data-i18n="tk_53">Agenda view</span></div>
 <div class="kbd-row"><span class="k">Y or 5</span><span class="d" data-i18n="tk_year">Year view</span></div>
 <div class="kbd-row"><span class="k">R</span><span class="d" data-i18n="tk_118">Switch month view between calendar month and rolling weeks</span></div>
+<div class="kbd-row"><span class="k">Ctrl+Shift+Plus / Minus / 0</span><span class="d" data-i18n="tk_app_size">Zoom the whole app (accessibility)</span></div>
 <div class="kbd-row"><span class="k">Alt+Shift+G</span><span class="d" data-i18n="tk_film_grain">Film Grain</span></div><div class="kbd-row"><span class="k">Alt+Shift+&#8592; / &#8594;</span><span class="d" data-i18n="tk_sidebar_side">Move sidebar left / right</span></div>
 <div class="kbd-row"><span class="k">Alt+drag</span><span class="d" data-i18n="tk_alt_move">Move the window</span></div>
 <div class="kbd-row"><span class="k">Alt+right-drag</span><span class="d" data-i18n="tk_alt_resize">Resize the window from the nearest edge or corner</span></div>
@@ -623,6 +625,7 @@ eight, so the fourteen themes come to 49 looks in all; the other nine carry thei
 <script src="landing-tabs.js?v=6"></script>
 <script src="kd-i18n.js?v=18"></script>
 <script src="kd-i18n-linux.js?v=4"></script>
+<script src="kd-i18n-keys.js?v=1"></script>
 <script src="trash-polka.js?v=1"></script>
 <script src="kd.js?v=24"></script>
 </body>

@@ -14,8 +14,8 @@ namespace Killendar.Tests
     [Collection("Calendar settings")]
     public sealed class ChordRoutingRegressionTests
     {
-        // GF-003: Ctrl+Shift+Z undid and Ctrl+Shift+I imported. Ctrl+Shift+M is the one declared
-        // Ctrl+Shift chord and is checked on its own before the plain Ctrl shortcuts.
+        // GF-003: Ctrl+Shift+Z undid and Ctrl+Shift+I imported. The declared Ctrl+Shift chords
+        // (Ctrl+Shift+M and the app size keys) are checked on their own before the plain Ctrl ones.
         [Fact]
         public void PlainCtrlShortcutsIgnoreCtrlShift()
         {
@@ -23,6 +23,32 @@ namespace Killendar.Tests
             Assert.False(ShortcutKeyPolicy.PlainCtrl(ModifierKeys.Control | ModifierKeys.Shift));
             Assert.False(ShortcutKeyPolicy.PlainCtrl(ModifierKeys.Control | ModifierKeys.Alt));
         }
+
+        // Ctrl+Shift+Plus, Minus and 0 size the whole app, from the main keys and the number pad.
+        [Theory]
+        [InlineData(Key.OemPlus, 1.15)]
+        [InlineData(Key.Add, 1.15)]
+        [InlineData(Key.OemMinus, 1.05)]
+        [InlineData(Key.Subtract, 1.05)]
+        [InlineData(Key.D0, 1.0)]
+        [InlineData(Key.NumPad0, 1.0)]
+        public void CtrlShiftPlusMinusAndZeroSizeTheApp(Key key, double expected)
+        {
+            double? size = ShortcutKeyPolicy.AppSize(key, ModifierKeys.Control | ModifierKeys.Shift, 1.10);
+            Assert.NotNull(size);
+            Assert.Equal(expected, size!.Value, 3);
+        }
+
+        // AltGr arrives as Ctrl+Alt, and the bare digits and Ctrl keys have their own meanings.
+        [Theory]
+        [InlineData(Key.OemPlus, ModifierKeys.Control)]
+        [InlineData(Key.OemPlus, ModifierKeys.Shift)]
+        [InlineData(Key.D0, ModifierKeys.None)]
+        [InlineData(Key.D0, ModifierKeys.Control | ModifierKeys.Alt)]
+        [InlineData(Key.OemPlus, ModifierKeys.Control | ModifierKeys.Shift | ModifierKeys.Alt)]
+        [InlineData(Key.M, ModifierKeys.Control | ModifierKeys.Shift)]
+        public void OtherKeysLeaveTheAppSizeAlone(Key key, ModifierKeys modifiers)
+            => Assert.Null(ShortcutKeyPolicy.AppSize(key, modifiers, 1.10));
 
         // GF-002: Alt+A and Alt+R also fired with Shift or Ctrl held.
         [Theory]

@@ -56,6 +56,7 @@ namespace Killendar.Shell
             new("A or 4",   "Str_KS_Agenda",   KsCat.View, false, "A", "D4"),
             new("Y or 5",   "Str_KS_Year",     KsCat.View, false, "Y", "D5"),
             new("R",        "Str_KS_MonthMode", KsCat.View, false, "R"),
+            new("Ctrl+Shift+Plus / Minus / 0", "Str_KS_AppSize", KsCat.View, true, "Equals", "Minus", "D0"),
             new("Alt+Shift+G", "Str_Theme_FilmGrain", KsCat.View, false, "G"),
             new("Alt+Shift+Left / Right", "Str_KS_SidebarSide", KsCat.View, false, "Left", "Right"),
             // Mouse gestures from Controls/AltDrag.cs, not Shortcuts.cs. No caps: no single key to light.

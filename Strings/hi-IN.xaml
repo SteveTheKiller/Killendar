@@ -433,6 +433,7 @@
     <sys:String x:Key="Str_Ctx_Expand">फैलाएँ</sys:String>
     <sys:String x:Key="Str_MonthMode_Calendar">कैलेंडर माह</sys:String>
     <sys:String x:Key="Str_MonthMode_Rolling">चलते सप्ताह</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">पूरे ऐप को ज़ूम करें (सुलभता)</sys:String>
     <sys:String x:Key="Str_KS_MonthMode">माह दृश्य को कैलेंडर माह और चलते सप्ताह के बीच बदलें</sys:String>
     <sys:String x:Key="Str_TT_MonthMode">माह दृश्य मोड (R)</sys:String>
     <sys:String x:Key="Str_Ctx_Open">खोलें</sys:String>

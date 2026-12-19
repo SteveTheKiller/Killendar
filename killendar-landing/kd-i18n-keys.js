@@ -1,0 +1,32 @@
+// The technical page's app size keys, in the app's own wording (Str_KS_AppSize), in every language.
+// Load after the other kd-i18n files and before kd.js.
+Object.entries({
+ "en": "Zoom the whole app (accessibility)",
+ "ar": "تكبير التطبيق بالكامل (إمكانية الوصول)",
+ "bn": "পুরো অ্যাপ জুম করুন (অ্যাক্সেসযোগ্যতা)",
+ "cs": "Přiblížit celou aplikaci (přístupnost)",
+ "de": "Die ganze App zoomen (Barrierefreiheit)",
+ "es": "Zoom de toda la aplicación (accesibilidad)",
+ "fa": "بزرگ‌نمایی کل برنامه (دسترس‌پذیری)",
+ "fr": "Zoomer toute l'application (accessibilité)",
+ "he": "הגדלת כל היישום (נגישות)",
+ "hi": "पूरे ऐप को ज़ूम करें (सुलभता)",
+ "hu": "Az egész alkalmazás nagyítása (kisegítő lehetőségek)",
+ "id": "Zoom seluruh aplikasi (aksesibilitas)",
+ "it": "Zoom dell'intera app (accessibilità)",
+ "ja": "アプリ全体をズーム (アクセシビリティ)",
+ "kk": "Бүкіл қолданбаны үлкейту (қолжетімділік)",
+ "ko": "앱 전체 확대/축소 (접근성)",
+ "nb": "Zoom hele appen (tilgjengelighet)",
+ "pl": "Powiększ całą aplikację (dostępność)",
+ "pt": "Ampliar todo o aplicativo (acessibilidade)",
+ "ru": "Увеличьте масштаб всего приложения (специальные возможности)",
+ "sl": "Povečaj celotno aplikacijo (dostopnost)",
+ "sv": "Zooma hela appen (tillgänglighet)",
+ "tr": "Tüm uygulamayı yakınlaştır (erişilebilirlik)",
+ "uk": "Масштаб усього застосунку (доступність)",
+ "ur": "پوری ایپ کو زوم کریں (رسائی)",
+ "vi": "Thu phóng toàn bộ ứng dụng (trợ năng)",
+ "zh-CN": "缩放整个应用（无障碍）",
+ "zh-TW": "縮放整個應用程式（無障礙）"
+}).forEach(([lang, text]) => { if (I18N[lang]) I18N[lang].tk_app_size = text; });

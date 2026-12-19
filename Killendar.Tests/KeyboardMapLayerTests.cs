@@ -15,5 +15,13 @@ namespace Killendar.Tests
         [InlineData("Right")]
         public void AltLayerLightsEveryNudgeArrow(string cap)
             => Assert.Contains(cap, MainWindow.ShortcutCaps("Alt+Arrows"));
+
+        [Fact]
+        public void TheAppSizeKeysAreOnTheListAndTheMap()
+        {
+            string? keys = MainWindow.ShortcutKeys("Str_KS_AppSize");
+            Assert.Equal("Ctrl+Shift+Plus / Minus / 0", keys);
+            Assert.Equal(new[] { "Equals", "Minus", "D0" }, MainWindow.ShortcutCaps(keys!));
+        }
     }
 }

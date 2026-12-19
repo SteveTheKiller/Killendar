@@ -433,6 +433,7 @@
     <sys:String x:Key="Str_Ctx_Expand">توسيع</sys:String>
     <sys:String x:Key="Str_MonthMode_Calendar">شهر تقويمي</sys:String>
     <sys:String x:Key="Str_MonthMode_Rolling">أسابيع متتابعة</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">تكبير التطبيق بالكامل (إمكانية الوصول)</sys:String>
     <sys:String x:Key="Str_KS_MonthMode">التبديل في عرض الشهر بين الشهر التقويمي والأسابيع المتتابعة</sys:String>
     <sys:String x:Key="Str_TT_MonthMode">نمط عرض الشهر (R)</sys:String>
     <sys:String x:Key="Str_Ctx_Open">فتح</sys:String>

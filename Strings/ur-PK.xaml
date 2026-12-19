@@ -433,6 +433,7 @@
     <sys:String x:Key="Str_Ctx_Expand">بڑا کریں</sys:String>
     <sys:String x:Key="Str_MonthMode_Calendar">کیلنڈر مہینہ</sys:String>
     <sys:String x:Key="Str_MonthMode_Rolling">متحرک ہفتے</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">پوری ایپ کو زوم کریں (رسائی)</sys:String>
     <sys:String x:Key="Str_KS_MonthMode">ماہانہ منظر کو کیلنڈر مہینے اور متحرک ہفتوں کے درمیان بدلیں</sys:String>
     <sys:String x:Key="Str_TT_MonthMode">ماہانہ منظر کا انداز (R)</sys:String>
     <sys:String x:Key="Str_Ctx_Open">کھولیں</sys:String>

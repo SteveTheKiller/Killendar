@@ -38,6 +38,16 @@ namespace Killendar.Shell
             e.Handled = true;
         }
 
+        /// <summary>Windows keeps Ctrl+Shift+0 for switching the input language and takes its
+        /// key-down, so only the key-up arrives, and the app size resets on that.</summary>
+        private void Window_PreviewKeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.D0 || _security.IsLocked || WhatsNewOwnsKey(e)) return;
+            if (ShortcutKeyPolicy.AppSize(e.Key, Keyboard.Modifiers, _appScale) is not { } appSize) return;
+            if (!_riding) ApplyAppScale(appSize, persist: true);
+            e.Handled = true;
+        }
+
         private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
         {
             // Escape mid-drag only snaps the chip home, and no window shortcut sees that key.
@@ -63,6 +73,16 @@ namespace Killendar.Shell
 
             // The What's new card is modal: Esc closes it and the app's shortcuts wait behind it.
             if (WhatsNewOwnsKey(e)) return;
+
+            // Ctrl+Shift+Plus, Minus and 0 size the whole app, like the wheel over the title bar's
+            // name. They work over a card and while typing, and wait out the sidebar's slide as the
+            // wheel does (AppScale.Extras.cs).
+            if (ShortcutKeyPolicy.AppSize(e.Key, Keyboard.Modifiers, _appScale) is { } appSize)
+            {
+                if (!_riding) ApplyAppScale(appSize, persist: true);
+                e.Handled = true;
+                return;
+            }
 
             if (AboutOverlay.Visibility == Visibility.Visible || ShortcutsOverlay.Visibility == Visibility.Visible)
             {
@@ -333,6 +353,17 @@ namespace Killendar.Shell
         /// overlay list declares.</summary>
         internal static bool PlainCtrl(ModifierKeys modifiers)
             => modifiers == ModifierKeys.Control;
+
+        /// <summary>The app size a Ctrl+Shift chord asks for, or null when the key is not one of
+        /// the app size keys: Plus and Minus step it by 5%, 0 puts it back to 100%.</summary>
+        internal static double? AppSize(Key key, ModifierKeys modifiers, double current)
+            => modifiers != (ModifierKeys.Control | ModifierKeys.Shift) ? null : key switch
+            {
+                Key.OemPlus or Key.Add => current + 0.05,
+                Key.OemMinus or Key.Subtract => current - 0.05,
+                Key.D0 or Key.NumPad0 => 1.0,
+                _ => null,
+            };
 
         /// <summary>The editor's Alt+A and Alt+R chords, with Alt alone held. Alt+R needs the
         /// repeat button to be shown and enabled: it is hidden while one occurrence is edited,

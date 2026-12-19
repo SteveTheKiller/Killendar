@@ -433,6 +433,7 @@
     <sys:String x:Key="Str_Ctx_Expand">Luaskan</sys:String>
     <sys:String x:Key="Str_MonthMode_Calendar">Bulan kalender</sys:String>
     <sys:String x:Key="Str_MonthMode_Rolling">Minggu bergulir</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">Zoom seluruh aplikasi (aksesibilitas)</sys:String>
     <sys:String x:Key="Str_KS_MonthMode">Beralih tampilan bulan antara bulan kalender dan minggu bergulir</sys:String>
     <sys:String x:Key="Str_TT_MonthMode">Mode tampilan bulan (R)</sys:String>
     <sys:String x:Key="Str_Ctx_Open">Buka</sys:String>

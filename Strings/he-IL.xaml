@@ -433,6 +433,7 @@
     <sys:String x:Key="Str_Ctx_Expand">הרחבה</sys:String>
     <sys:String x:Key="Str_MonthMode_Calendar">חודש לוח שנה</sys:String>
     <sys:String x:Key="Str_MonthMode_Rolling">שבועות רציפים</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">הגדלת כל היישום (נגישות)</sys:String>
     <sys:String x:Key="Str_KS_MonthMode">מעבר בתצוגת החודש בין חודש לוח שנה לשבועות רציפים</sys:String>
     <sys:String x:Key="Str_TT_MonthMode">מצב תצוגת חודש (R)</sys:String>
     <sys:String x:Key="Str_Ctx_Open">פתיחה</sys:String>

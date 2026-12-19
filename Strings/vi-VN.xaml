@@ -411,6 +411,7 @@
   <sys:String x:Key="Str_Ctx_Expand">Mở rộng</sys:String>
   <sys:String x:Key="Str_MonthMode_Calendar">Tháng theo lịch</sys:String>
   <sys:String x:Key="Str_MonthMode_Rolling">Các tuần liên tiếp</sys:String>
+  <sys:String x:Key="Str_KS_AppSize">Thu phóng toàn bộ ứng dụng (trợ năng)</sys:String>
   <sys:String x:Key="Str_KS_MonthMode">Chuyển chế độ xem tháng giữa tháng theo lịch và các tuần liên tiếp</sys:String>
   <sys:String x:Key="Str_TT_MonthMode">Kiểu hiển thị tháng (R)</sys:String>
   <sys:String x:Key="Str_Ctx_Open">Mở</sys:String>
