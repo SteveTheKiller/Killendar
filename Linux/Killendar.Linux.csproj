@@ -34,7 +34,8 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="..\CHANGELOG.md" LogicalName="CHANGELOG.md" />
-    <AssemblyMetadata Include="ReleaseDate" Value="2026-12-12" />
+    <!-- The Windows project holds the one release date; About shows it on both. -->
+    <AssemblyMetadata Include="ReleaseDate" Value="$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\Killendar.csproj')), '&lt;ReleaseDate&gt;([0-9-]+)').Groups[1].Value)" />
   </ItemGroup>
   <!-- translate.py turns the WPF XAML into gen before every build; nothing under gen is edited or committed.
        Kit is KillerUI's Linux/Kit, copied: change it there first. -->

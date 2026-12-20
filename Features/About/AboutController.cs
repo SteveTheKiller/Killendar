@@ -63,6 +63,7 @@ namespace Killendar.Features.About
         partial void AfterUpdateHandoff(bool started);
 
         private readonly IAboutHost _host;
+        private readonly IAboutUpdateOperations _updates;
 
         /// <summary>Tag of the newer release found by the check, null when there is nothing to
         /// install.</summary>
@@ -76,7 +77,15 @@ namespace Killendar.Features.About
         private static bool _startupCheckStarted;
         private bool _updating;
 
-        internal AboutController(IAboutHost host) => _host = host;
+        internal AboutController(IAboutHost host, IAboutUpdateOperations? updates = null)
+        {
+            _host = host;
+            _updates = updates ?? SystemAboutUpdateOperations.Instance;
+        }
+
+        /// <summary>Reads the running exe's signature. WinVerifyTrust checks revocation over the network,
+        /// which a firewall that drops that traffic can stall for many seconds. Tests replace it.</summary>
+        internal static Func<(bool valid, string subject, string thumb)> ReadSigner { get; set; } = () => CodeSignature.GetSignerInfo();
 
         internal static bool StartupCheckEnabled => ThemeManager.GetSetting(StartupCheckSetting) != "0";
 
@@ -116,7 +125,7 @@ namespace Killendar.Features.About
             SkipStartupCheck(ref skip);
             if (_startupCheckStarted || skip || !StartupCheckEnabled) return;
             _startupCheckStarted = true;
-            var tag = await UpdateService.CheckAsync(AppInfo.AssemblyVersion);
+            var tag = await _updates.CheckAsync(AppInfo.AssemblyVersion);
             if (tag is null || _updating) return;
 
             _updateTag          = tag;
@@ -135,30 +144,20 @@ namespace Killendar.Features.About
             if (dlg.Confirmed) await InstallAsync(tag);
         }
 
-        /// <summary>Fills the card in and shows it, then finishes the two slow parts in the
-        /// background.</summary>
+        /// <summary>Fills the card in and shows it, then finishes the slow parts (the signature and
+        /// the SHA-256) in the background.</summary>
         internal void Show()
         {
             _host.Version     = $"v{AppInfo.Version}";
             _host.ReleaseDate = AppInfo.ReleaseDate;
 
-            var (sigValid, subject, thumb) = CodeSignature.GetSignerInfo();
-            AdjustSignature(ref sigValid, ref subject, ref thumb);
-            _host.Publisher = sigValid ? subject : _host.Loc("Str_About_Unsigned");
-
-            // Shown only when the exe is signed by the expected publisher AND the signature actually
-            // verifies: reading a certificate out of a file does not prove the file is untampered.
-            bool signedByPublisher = sigValid &&
-                subject.IndexOf(AppInfo.SignerName, StringComparison.OrdinalIgnoreCase) >= 0;
-
             // Only the quoted alias goes here; the prefix and the surrounding hyperlink live in the
             // XAML. 0x201C / 0x201D are the curly quotes, built from codepoints so this line adds no
             // non-ASCII bytes to the source.
             _host.Alias        = (char)0x201C + AppInfo.AkaName + (char)0x201D;
-            _host.AliasVisible = signedByPublisher;
-            string shownThumb  = thumb;
-            ShownValue(ref shownThumb);
-            _host.Thumbprint   = shownThumb;
+            _host.AliasVisible = false;
+            _host.Publisher    = _host.Loc("Str_About_Computing");
+            _host.Thumbprint   = _host.Loc("Str_About_Computing");
             _host.Sha256       = _host.Loc("Str_About_Computing");
             _host.UpdateVisible = false;
             _host.StartupUpdateCheck = StartupCheckEnabled;
@@ -168,6 +167,18 @@ namespace Killendar.Features.About
             OnShow();
 
             _host.ShowCard();
+
+            // The signature check can wait on revocation servers for many seconds, so it lands after
+            // the card is already up and never holds the window.
+            var dispatcher = _host.Window.Dispatcher;
+            var readSigner = ReadSigner;
+            Task.Run(() =>
+            {
+                (bool valid, string subject, string thumb) signer;
+                try { signer = readSigner(); }
+                catch { signer = (false, "(not signed)", "(none)"); }
+                dispatcher.BeginInvoke((Action)(() => ShowSignature(signer.valid, signer.subject, signer.thumb)));
+            });
 
             // SHA-256 is slow on a large exe, so it lands after the card is already up.
             Task.Run(() =>
@@ -184,6 +195,26 @@ namespace Killendar.Features.About
             CheckForUpdate();
         }
 
+        private void ShowSignature(bool sigValid, string subject, string thumb)
+        {
+#if !NET48 && !WINDOWS
+            // A Linux program carries no signature to read the publisher from, so the card names them itself.
+            _host.Publisher = AppInfo.SignerName;
+            _host.AliasVisible = true;
+#else
+            AdjustSignature(ref sigValid, ref subject, ref thumb);
+            _host.Publisher = sigValid ? subject : _host.Loc("Str_About_Unsigned");
+
+            // Shown only when the exe is signed by the expected publisher AND the signature actually
+            // verifies: reading a certificate out of a file does not prove the file is untampered.
+            _host.AliasVisible = sigValid &&
+                subject.IndexOf(AppInfo.SignerName, StringComparison.OrdinalIgnoreCase) >= 0;
+            string shownThumb = thumb;
+            ShownValue(ref shownThumb);
+            _host.Thumbprint = shownThumb;
+#endif
+        }
+
         /// <summary>A SHA-256 as two lines of the same length, which are easier to compare than one
         /// long one. Anything else stays as it is.</summary>
         internal static string InTwoLines(string hash) =>
@@ -195,7 +226,7 @@ namespace Killendar.Features.About
         /// <summary>Shows the update button if a newer release exists. Silent when offline.</summary>
         private async void CheckForUpdate()
         {
-            var tag = await UpdateService.CheckAsync(AppInfo.AssemblyVersion);
+            var tag = await _updates.CheckAsync(AppInfo.AssemblyVersion);
             if (tag is null || _updating) return;
 
             _updateTag          = tag;
@@ -234,7 +265,7 @@ namespace Killendar.Features.About
             string? newExe;
             try
             {
-                newExe = await UpdateService.DownloadAsync(tag!);
+                newExe = await _updates.DownloadAsync(tag!);
             }
             catch
             {
@@ -267,7 +298,7 @@ namespace Killendar.Features.About
             // Off the UI thread: the machine path waits while the elevated helper hashes, stages and
             // verifies the release, which takes seconds.
             string version = tag!.TrimStart('v', 'V');
-            try { await System.Threading.Tasks.Task.Run(() => UpdateService.StartSwap(newExe, version)); }
+            try { await System.Threading.Tasks.Task.Run(() => _updates.StartSwap(newExe, version)); }
             catch
             {
                 AfterUpdateHandoff(false);
