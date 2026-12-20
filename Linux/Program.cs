@@ -101,6 +101,40 @@ static class Program
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
 
+    private static FontManagerOptions Fonts
+    {
+        get
+        {
+            var faces = new Dictionary<string, FontFamily>
+            {
+                ["Segoe MDL2 Assets"] = new("avares://Killendar/Fonts/#Killer Icons"),
+                ["Marlett"] = new("avares://Killendar/Fonts/#Killer Icons"),
+            };
+            // The Windows faces the themes name, as their closest faces here. One that is installed keeps its name: the system also
+            // picks it for scripts the app's own faces lack, and a stand-in without those letters would leave the text blank.
+            var installed = SkiaSharp.SKFontManager.Default.GetFontFamilies().ToHashSet(StringComparer.OrdinalIgnoreCase);
+            foreach (var (name, face) in new[]
+            {
+                ("Segoe UI", "avares://Killendar/Fonts/#Killer Sans UI"),
+                ("Microsoft Sans Serif", "Liberation Sans"), ("Consolas", "Liberation Mono"), ("Courier New", "Liberation Mono"),
+            })
+                if (!installed.Contains(name)) faces[name] = new(face);
+            return new() { DefaultFamilyName = "avares://Killendar/Fonts/#Killer Sans UI", FontFamilyMappings = faces };
+        }
+    }
+
+    [System.Runtime.InteropServices.DllImport("libc.so.6", EntryPoint = "dlopen")]
+    private static extern nint OpenLibrary(string path, int flags);
+
+    /// <summary>Ties the text shaper that ships with the app to its own code. FreeType 2.14 loads the system's HarfBuzz for the whole process
+    /// while fontconfig reads a font that isn't in its cache yet. A shaper still looking for its functions after that finds the system's, and the app crashes.</summary>
+    private static void BindTextShaper()
+    {
+        const int now = 2;
+        try { OpenLibrary(Path.Combine(AppContext.BaseDirectory, "libHarfBuzzSharp.so"), now); }
+        catch (EntryPointNotFoundException) { }   // a C library from before 2.34, older than any FreeType that does this
+    }
+
     [STAThread]
     public static int Main(string[] args)
     {
@@ -114,6 +148,7 @@ static class Program
         App.PendingOpenFile = App.CalendarPathFrom(args);
         // Two programs on one calendar file are two writers, so a second launch hands over and leaves.
         if (!App.Instance.Claim(App.PendingOpenFile)) return App.Instance.HandedOver ? 0 : 1;
+        BindTextShaper();   // before anything looks for a font
         OwnerOnly(Path.Combine(AppPaths.LocalData, "Killendar"), EventStore.DefaultDataDir);
         // WPF lets a button draw outside its own box; Avalonia cuts it off there (theme radios sit 8 px to the left).
         Visual.ClipToBoundsProperty.OverrideDefaultValue<Avalonia.Controls.Button>(false);
@@ -123,18 +158,7 @@ static class Program
         if (!UriParser.IsKnownScheme("pack")) UriParser.Register(new GenericUriParser(GenericUriParserOptions.GenericAuthority), "pack", -1);
         // Card header lines fade and scroll like a tab title, as App.xaml.cs sets them on Windows.
         KillerFamily.Controls.CardBuilder.LineScroll = clip => { TabTitleScroll.SetHoverSource(clip, clip); TabTitleScroll.PlayWhenShown(clip); };
-        var app = AppBuilder.Configure<App>().UsePlatformDetect().With(new FontManagerOptions
-        {
-            DefaultFamilyName = "avares://Killendar/Fonts/#Killer Sans UI",
-            // The Windows faces the themes name, as their closest faces here.
-            FontFamilyMappings = new Dictionary<string, FontFamily>
-            {
-                ["Segoe MDL2 Assets"] = new("avares://Killendar/Fonts/#Killer Icons"),
-                ["Marlett"] = new("avares://Killendar/Fonts/#Killer Icons"),
-                ["Segoe UI"] = new("avares://Killendar/Fonts/#Killer Sans UI"),
-                ["Microsoft Sans Serif"] = new("Liberation Sans"), ["Consolas"] = new("Liberation Mono"), ["Courier New"] = new("Liberation Mono"),
-            },
-        }).LogToTrace(Avalonia.Logging.LogEventLevel.Warning);
+        var app = AppBuilder.Configure<App>().UsePlatformDetect().With(Fonts).LogToTrace(Avalonia.Logging.LogEventLevel.Warning);
         System.Diagnostics.Trace.Listeners.Add(new System.Diagnostics.TextWriterTraceListener(Console.Error));
         if (OperatingSystem.IsLinux())
             app = Environment.GetEnvironmentVariable("WAYLAND_DISPLAY") is { Length: > 0 } && !args.Contains("--x11")

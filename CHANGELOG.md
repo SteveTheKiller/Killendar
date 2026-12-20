@@ -10,6 +10,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Fixed
 
+- On Linux, Killendar no longer crashes the first time it starts after a font is installed, and Urdu no longer has missing letters when Segoe UI is installed.
 - About opens right away instead of waiting for the signature check, and an unreachable revocation server no longer makes a signed Killendar show as unsigned.
 - In the file picker, long names wrap or end in "..." instead of being cut off, letters like g and j show in full, and damaged pictures no longer stay locked while it is open.
 - In right-to-left languages, times in the appointment editor, time zone names, and file sizes and dates in the file picker read in the right order.
