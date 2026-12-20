@@ -17,7 +17,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Week and Day show a second time zone's heading and hours in full, such as UTC+09:00 and 10:30 PM.
 - The tabs for the views you aren't in have a thin divider between them.
 - In the 98SE theme, the names on those tabs can be read under a dark Windows contrast theme, and a line marks the open tab.
-- On Linux, About names the publisher and shows the right release date, clicking a slider's track moves it, and a maximized window goes back to its earlier size.
+- On Linux, Killendar's name sits beside its icon in the title bar, What's new and the dialogs instead of a few pixels above, About names the publisher and shows the right release date, clicking a slider's track moves it, and a maximized window goes back to its earlier size.
 
 ### Changed
 

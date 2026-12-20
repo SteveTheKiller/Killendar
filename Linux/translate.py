@@ -36,6 +36,15 @@ def but(f,*pairs):
         finally: w.write=real
     return go
 w.follow_named()
+LOAD=w.load; LIFTS=[]
+def level(p):
+    # Every Y="-5" lifts a wordmark whose block has margins of -18 and -22. Avalonia won't make the block shorter than those 40, where WPF
+    # makes it 30, so its text already starts 5 higher. Measured against Windows at 100 to 200%. DialogChrome centers its text, so it keeps its -5.
+    e=LOAD(p)
+    for t in e.getElementsByTagName('TranslateTransform'):
+        if t.getAttribute('Y')=='-5': t.setAttribute('Y','-1.1' if p.startswith('Shell/') else '-0.4'); LIFTS.append(p); w.hand['wordmark lift']+=1
+    return e
+w.load=level
 w.run('Controls.xaml (used part)',lambda:w.dictionary('Controls/Controls.xaml',CONTROLS))
 # A style cannot name an element of the template it styles, so the caption finds the chip's face as its nearest Border.
 # Windows contrast themes have no Linux counterpart, so the view tabs' two styles for them go.
@@ -74,4 +83,5 @@ w.run('MonthView.xaml',lambda:(w.write('Views/MonthView.axaml',w.control(w.begin
 w.run('ConfirmDialog.xaml',lambda:w.dialog('Controls/ConfirmDialog'))
 w.run('dialogs',lambda:[w.dialog('Controls/'+d) for d in('PasswordDialog','AppSettingsDialog','CategoriesDialog','KillendarsDialog','QuickAddDialog','SearchDialog','FreeTimeDialog','RemindersWindow','FileDialog')])
 w.run('parts',lambda:(w.write('Controls/DialogTitleBar.axaml',w.control(w.begin('Controls/DialogTitleBar'))),w.hooks('Controls/DialogTitleBar','Killendar.Controls','DialogTitleBar',True)))
+if len(LIFTS)!=5: raise SystemExit('translate: expected 5 wordmark lifts (title bar, What\'s New, two dialogs, the dialog title bar), found %s'%LIFTS)
 w.report()
