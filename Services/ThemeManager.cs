@@ -861,6 +861,9 @@ namespace Killendar.Services
             SetIfAbsent("ScrollArrowSize", 0.0);
             // 12, the width the ScrollBar style already used. 98SE asks for 16, a real Win98 bar.
             SetIfAbsent("ScrollBarThickness", 12.0);
+            // 2: a scroll viewport runs on under its horizontal bar, which floats over the
+            // content as the vertical one does. 98SE states 1, a reserved Win98 bar row.
+            SetIfAbsent("ScrollViewportRowSpan", 2);
             SetIfAbsent("ScrollThumbBrush", Transparent);
             SetIfAbsent("ScrollThumbHoverBrush", Transparent);
             // 4,0 - the inset the thumb already had, which is what makes it read as a slim
@@ -1472,6 +1475,25 @@ namespace Killendar.Services
                     combined["TabHoverLineBrush"] = hover;
                 }
                 else combined["TabHoverLineBrush"] = Brushes.Transparent;
+            }
+
+            // The divider between inactive tabs fades out toward the top, so the tabs read as one
+            // strip that only splits near the card (#528). 98SE keeps its solid frame.
+            if (!combined.Contains("TabDividerFadeBrush"))
+            {
+                bool flatDivider = combined.Contains("UseDialogCaption") && combined["UseDialogCaption"] is bool flatTheme && flatTheme;
+                if (!flatDivider && combined.Contains("PaneEdgeBrush") && combined["PaneEdgeBrush"] is SolidColorBrush divider)
+                {
+                    var c = divider.Color;
+                    var fade = new LinearGradientBrush { StartPoint = GradientPoint.At(0, 0), EndPoint = GradientPoint.At(0, 1) };
+                    fade.GradientStops.Add(new GradientStop(Color.FromArgb(0, c.R, c.G, c.B), 0));
+                    fade.GradientStops.Add(new GradientStop(c, 0.6));
+                    fade.GradientStops.Add(new GradientStop(c, 1));
+                    fade.Freeze();
+                    combined["TabDividerFadeBrush"] = fade;
+                }
+                else if (combined.Contains("PaneEdgeBrush"))
+                    combined["TabDividerFadeBrush"] = combined["PaneEdgeBrush"];
             }
 
             // A flat-theme checkbox keeps its white sunken well when selected, so its mark uses

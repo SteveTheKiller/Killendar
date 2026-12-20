@@ -14,6 +14,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In the file picker, long names wrap or end in "..." instead of being cut off, letters like g and j show in full, and damaged pictures no longer stay locked while it is open.
 - In right-to-left languages, times in the appointment editor, time zone names, and file sizes and dates in the file picker read in the right order.
 - Week and Day show a second time zone's heading and hours in full, such as UTC+09:00 and 10:30 PM.
+- The tabs for the views you aren't in have a thin divider between them again.
 - On Linux, About names the publisher and shows the right release date, clicking a slider's track moves it, and a maximized window goes back to its earlier size.
 
 ### Changed
