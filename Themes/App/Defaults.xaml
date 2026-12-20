@@ -37,6 +37,8 @@
     <FontWeight x:Key="SidebarHeadingWeight">Normal</FontWeight>
     <!-- The family's 29px bar, and the calendar card 4px in from the window, the family gutter. -->
     <GridLength x:Key="TitleBarGridLength">29</GridLength>
+    <!-- The main title bar centers its icon. The family TitleIconMargin pins the dialogs' icon 2 down. -->
+    <Thickness x:Key="MainTitleIconMargin">0,0,7,0</Thickness>
     <Thickness x:Key="ContentPaneMargin">0,0,4,0</Thickness>
     <!-- The accent line along the open view tab's foot; 98SE's tab has its outlines instead. -->
     <Visibility x:Key="ViewTabAccentVisibility">Visible</Visibility>
