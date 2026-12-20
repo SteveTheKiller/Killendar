@@ -88,7 +88,7 @@ sudo zypper addrepo https://packages.killertools.net/killertools.repo
 sudo zypper install killendar
 ```
 
-You can also download a package and install it from the folder you saved it in. Use the [.deb](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-amd64.deb) with `sudo apt install ./Killendar-linux-amd64.deb`, or the [.rpm](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-x86_64.rpm) with `sudo dnf install ./Killendar-linux-x86_64.rpm`. On any other distribution, unpack [Killendar-linux-x86_64.tar.gz](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-x86_64.tar.gz) and run `Killendar` from its folder.
+You can also download a package and install it from the folder you saved it in. Use the [.deb](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-amd64.deb) with `sudo apt install ./Killendar-linux-amd64.deb`, or the [.rpm](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-x86_64.rpm) on Fedora with `sudo dnf install ./Killendar-linux-x86_64.rpm` and on openSUSE with `sudo zypper install --allow-unsigned-rpm ./Killendar-linux-x86_64.rpm`. On any other distribution, unpack [Killendar-linux-x86_64.tar.gz](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-x86_64.tar.gz) and run `Killendar` from its folder.
 
 Either package installs in `/opt/Killendar`, adds the `killendar` command and a menu entry, and needs no .NET install. Remove one with `sudo apt remove killendar`, `sudo dnf remove killendar` or `sudo zypper remove killendar`.
 
