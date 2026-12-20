@@ -32,7 +32,7 @@ namespace Killendar.Controls
                 if (_rootSet) return _root;
                 string app = DialogChrome.AppName;
                 return string.IsNullOrWhiteSpace(app) ? null
-                    : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), app, "Motif");
+                    : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify), app, "Motif");
             }
             set { _root = value; _rootSet = true; }
         }

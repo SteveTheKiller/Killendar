@@ -11,7 +11,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Fixed
 
 - About opens right away instead of waiting for the signature check, and an unreachable revocation server no longer makes a signed Killendar show as unsigned.
-- In the file picker, letters like g and j are no longer cut off at the bottom, and damaged pictures no longer stay locked while it is open.
+- In the file picker, long names wrap or end in "..." instead of being cut off, letters like g and j show in full, and damaged pictures no longer stay locked while it is open.
 - In right-to-left languages, times in the appointment editor, time zone names, and file sizes and dates in the file picker read in the right order.
 - Week and Day show a second time zone's heading and hours in full, such as UTC+09:00 and 10:30 PM.
 - On Linux, About names the publisher and shows the right release date, clicking a slider's track moves it, and a maximized window goes back to its earlier size.

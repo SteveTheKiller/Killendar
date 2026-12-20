@@ -127,21 +127,6 @@ namespace KillerFamily.Compat
     }
 }
 namespace System.Windows.Media.Media3D { }
-namespace KillerFamily.Theming
-{
-    /// <summary>Headings take the logo color; the raised edge it has on Windows needs a pixel shader.</summary>
-    public sealed class HeadingAccent
-    {
-        public static readonly AttachedProperty<bool> EnabledProperty = AvaloniaProperty.RegisterAttached<HeadingAccent, TextBlock, bool>("Enabled");
-        public static bool GetEnabled(TextBlock e) => e.GetValue(EnabledProperty);
-        public static void SetEnabled(TextBlock e, bool value) => e.SetValue(EnabledProperty, value);
-        static HeadingAccent() => EnabledProperty.Changed.AddClassHandler<TextBlock>((text, e) =>
-        {
-            if (e.NewValue is true) KillerFamily.Compat.WpfExtensions.SetResourceReference(text, TextBlock.ForegroundProperty, "AccentLogo");
-            else text.ClearValue(TextBlock.ForegroundProperty);
-        });
-    }
-}
 namespace Killendar.Controls
 {
     // DwmChrome comes from the kit's Later.cs.
