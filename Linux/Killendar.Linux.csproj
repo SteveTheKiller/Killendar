@@ -37,7 +37,7 @@
     <!-- The Windows project holds the one release date; About shows it on both. -->
     <AssemblyMetadata Include="ReleaseDate" Value="$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\Killendar.csproj')), '&lt;ReleaseDate&gt;([0-9-]+)').Groups[1].Value)" />
   </ItemGroup>
-  <!-- translate.py turns the WPF XAML into gen before every build; nothing under gen is edited or committed.
+  <!-- Run translate.py before every build: it turns the WPF XAML into gen, and this project does not run it. Nothing under gen is edited or committed.
        Kit is KillerUI's Linux/Kit, copied: change it there first. -->
   <ItemGroup>
     <AvaloniaXaml Include="App.axaml" />
