@@ -204,7 +204,18 @@ namespace Killendar.Shell
             if (e.Property != FlowDirectionProperty || !IsInitialized) return;
             ((ICalendarHost)this).ShowFineMonthNavigation(PrevWeekBtn.Visibility == Visibility.Visible);
             SidebarToggleBtn.Content = _sidebarOpen ? ChevronClose : ChevronOpen;
+            // A typed time carries no direction mark, so the boxes themselves read the way the clock is written.
+            bool clockReadsRightToLeft = System.Globalization.CultureInfo.CurrentCulture.TextInfo.IsRightToLeft;
+            foreach (var box in new[] { FieldStartTime, FieldEndTime })
+            {
+                box.FlowDirection = TimeBoxDirection(FlowDirection, clockReadsRightToLeft);
+                box.TextAlignment = box.FlowDirection == FlowDirection ? TextAlignment.Left : TextAlignment.Right;
+            }
         }
+
+        /// <summary>An English "8:00 AM" in a right-to-left window reads left to right, or it shows as "AM 8:00".</summary>
+        internal static FlowDirection TimeBoxDirection(FlowDirection window, bool clockReadsRightToLeft) =>
+            clockReadsRightToLeft ? window : FlowDirection.LeftToRight;
 
         void ICalendarHost.ShowFineMonthNavigation(bool visible)
         {

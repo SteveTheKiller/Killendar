@@ -6,6 +6,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.0.1] - Unreleased
 
+2.0.1 is mainly a bug fix release for About, the file picker, right-to-left languages and Linux, plus keyboard shortcuts for the app's size.
+
+### Fixed
+
+- About opens right away instead of waiting for the signature check, and an unreachable revocation server no longer makes a signed Killendar show as unsigned.
+- In the file picker, letters like g and j are no longer cut off at the bottom, and damaged pictures no longer stay locked while it is open.
+- In right-to-left languages, times in the appointment editor, time zone names, and file sizes and dates in the file picker read in the right order.
+- Week and Day show a second time zone's heading and hours in full, such as UTC+09:00 and 10:30 PM.
+- On Linux, About names the publisher and shows the right release date, clicking a slider's track moves it, and a maximized window goes back to its earlier size.
+
 ### Changed
 
 - On Android, the theme menu is only as wide as its names and accent colors, without the empty space between them.

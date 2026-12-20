@@ -69,7 +69,7 @@ namespace Killendar.Shell
                 FieldZone.Items.Clear();
                 var own = new ComboBoxItem
                 {
-                    Content = string.Format(Loc("Str_Zone_ThisComputer"), TimeZoneInfo.Local.DisplayName),
+                    Content = string.Format(Loc("Str_Zone_ThisComputer"), BidiText.Isolate(TimeZoneInfo.Local.DisplayName)),
                     Tag = "",
                 };
                 FieldZone.Items.Add(own);
@@ -77,7 +77,7 @@ namespace Killendar.Shell
                 var chosen = TimeZones.Find(_zoneId);
                 foreach (var zone in TimeZones.Choices(_zoneId))
                 {
-                    var item = new ComboBoxItem { Content = zone.DisplayName, Tag = zone.Id };
+                    var item = new ComboBoxItem { Content = BidiText.Isolate(zone.DisplayName), Tag = zone.Id };
                     FieldZone.Items.Add(item);
                     if (chosen != null && zone.Id == chosen.Id) FieldZone.SelectedItem = item;
                 }

@@ -299,8 +299,7 @@ namespace Killendar.Views
             if (TimeZones.Second is TimeZoneInfo second)
             {
                 var heading = CalendarChrome.Text(TimeZones.Offset(second, start.Date.AddHours(12)), "DimTextBrush", 9, null, "Consolas");
-                heading.Width = 42;
-                heading.TextAlignment = TextAlignment.Left;
+                // No fixed width here or on the hours below: "UTC+09:00" and "10:30 PM" need 44 to 45px.
                 heading.ToolTip = second.DisplayName;
                 // Under the work-hours button, which is pinned over the gutter's top.
                 Canvas.SetTop(heading, _shown.First * CalendarChrome.HourHeight + 26);
@@ -312,8 +311,6 @@ namespace Killendar.Views
                         "DimTextBrush", 10, null, "Consolas");
                     Canvas.SetTop(other, h * CalendarChrome.HourHeight - 6);
                     Canvas.SetLeft(other, 3);
-                    other.Width = 42;
-                    other.TextAlignment = TextAlignment.Left;
                     other.ToolTip = second.DisplayName;
                     gutter.Children.Add(other);
                 }

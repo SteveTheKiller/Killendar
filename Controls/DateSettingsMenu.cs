@@ -341,7 +341,7 @@ namespace Killendar.Controls
             var chosen = TimeZones.Find(current);
             foreach (var zone in TimeZones.Choices(current))
             {
-                var item = new ComboBoxItem { Content = zone.DisplayName, Tag = zone.Id };
+                var item = new ComboBoxItem { Content = BidiText.Isolate(zone.DisplayName), Tag = zone.Id };
                 second.Items.Add(item);
                 if (chosen != null && zone.Id == chosen.Id) second.SelectedItem = item;
             }
