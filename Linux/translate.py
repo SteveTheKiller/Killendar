@@ -38,7 +38,16 @@ def but(f,*pairs):
 w.follow_named()
 w.run('Controls.xaml (used part)',lambda:w.dictionary('Controls/Controls.xaml',CONTROLS))
 # A style cannot name an element of the template it styles, so the caption finds the chip's face as its nearest Border.
-w.run('AppStyles.xaml',but(lambda:w.dictionary('Controls/AppStyles.xaml'),('<Binding Path="Background" ElementName="border"/>','<Binding Path="Background" RelativeSource="{RelativeSource AncestorType=Border}"/>')))
+# Windows contrast themes have no Linux counterpart, so the view tabs' two styles for them go.
+w.run('AppStyles.xaml',but(lambda:w.dictionary('Controls/AppStyles.xaml'),('<Binding Path="Background" ElementName="border"/>','<Binding Path="Background" RelativeSource="{RelativeSource AncestorType=Border}"/>'),
+ ('''    <Style Selector="^[a11y:HighContrastResources.IsActive=True] /template/ controls|TabSurfaceBorder#tabBd">
+      <Setter Property="MenuBackground" Value="{DynamicResource TabInactiveBrush}"/>
+    </Style>
+''',''),
+ ('''    <Style Selector="^[a11y:HighContrastResources.IsActive=True][CommandParameter=selected] /template/ Border#tabAccentLine">
+      <Setter Property="c:Wpf.Visibility" Value="Visible"/>
+    </Style>
+''','')))
 def main_window():
     load=w.load
     def named(p):

@@ -16,6 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In right-to-left languages, times in the appointment editor, time zone names, and file sizes and dates in the file picker read in the right order.
 - Week and Day show a second time zone's heading and hours in full, such as UTC+09:00 and 10:30 PM.
 - The tabs for the views you aren't in have a thin divider between them.
+- In the 98SE theme, the names on those tabs can be read under a dark Windows contrast theme, and a line marks the open tab.
 - On Linux, About names the publisher and shows the right release date, clicking a slider's track moves it, and a maximized window goes back to its earlier size.
 
 ### Changed
