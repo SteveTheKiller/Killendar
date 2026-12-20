@@ -18,6 +18,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Changed
 
+- In the Light theme, the shadow at the top and bottom of a scrolled list is softer.
 - On Android, the theme menu is only as wide as its names and accent colors, without the empty space between them.
 
 ### Added
