@@ -22,7 +22,7 @@
     "Windows 10 / 11, x64, o Linux de 64 bits (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 y posteriores)",
     ".NET Framework 4.8, ya presente en un Windows actual. En Linux no hay nada que instalar.",
     "En Windows: portátil, por usuario o para todos los usuarios, con una vía silenciosa para el despliegue con winget, Chocolatey y RMM. En Linux: el repositorio de Killer Tools para apt, dnf o zypper, un .deb, un .rpm o un .tar.gz.",
-    "Deja tus citas donde están y quita la asociación de archivos que añadió. En Linux, <code>sudo apt remove killendar</code> o <code>sudo dnf remove killendar</code> elimina el paquete.",
+    "Deja tus citas donde están y quita la asociación de archivos que añadió. En Linux, <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> o <code>sudo zypper remove killendar</code> elimina el paquete.",
     "Firma en Windows"
   ],
   "fr": [
@@ -44,7 +44,7 @@
     "Windows 10 / 11, x64, ou Linux 64 bits (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 et versions ultérieures)",
     ".NET Framework 4.8, déjà présent sur un Windows actuel. Sous Linux, il n'y a rien à installer.",
     "Sous Windows : portable, par utilisateur ou pour tous les utilisateurs, avec une voie silencieuse pour le déploiement par winget, Chocolatey et RMM. Sous Linux : le dépôt Killer Tools pour apt, dnf ou zypper, un .deb, un .rpm ou un .tar.gz.",
-    "Laisse vos rendez-vous en place et retire l'association de fichiers qu'elle avait ajoutée. Sous Linux, <code>sudo apt remove killendar</code> ou <code>sudo dnf remove killendar</code> supprime le paquet.",
+    "Laisse vos rendez-vous en place et retire l'association de fichiers qu'elle avait ajoutée. Sous Linux, <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> ou <code>sudo zypper remove killendar</code> supprime le paquet.",
     "Signature sous Windows"
   ],
   "de": [
@@ -66,7 +66,7 @@
     "Windows 10 / 11, x64, oder 64-Bit-Linux (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 und neuer)",
     ".NET Framework 4.8, auf einem aktuellen Windows bereits vorhanden. Unter Linux ist nichts zu installieren.",
     "Unter Windows: portabel, pro Benutzer oder für alle Benutzer, mit einem stillen Weg für die Bereitstellung per winget, Chocolatey und RMM. Unter Linux: das Killer-Tools-Repository für apt, dnf oder zypper, ein .deb, ein .rpm oder ein .tar.gz.",
-    "Lässt Ihre Termine liegen und entfernt die Dateizuordnung, die sie angelegt hat. Unter Linux entfernt <code>sudo apt remove killendar</code> oder <code>sudo dnf remove killendar</code> das Paket.",
+    "Lässt Ihre Termine liegen und entfernt die Dateizuordnung, die sie angelegt hat. Unter Linux entfernt <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> oder <code>sudo zypper remove killendar</code> das Paket.",
     "Signatur unter Windows"
   ],
   "cs": [
@@ -88,7 +88,7 @@
     "Windows 10 / 11, x64, nebo 64bitový Linux (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 a novější)",
     ".NET Framework 4.8, na současných Windows už přítomný. V Linuxu není co instalovat.",
     "Ve Windows: přenosně, pro uživatele nebo pro všechny uživatele, s tichou cestou pro nasazení přes winget, Chocolatey a RMM. V Linuxu: repozitář Killer Tools pro apt, dnf nebo zypper, .deb, .rpm nebo .tar.gz.",
-    "Nechá vaše schůzky na místě a odebere přiřazení souborů, které přidala. V Linuxu balíček odstraní <code>sudo apt remove killendar</code> nebo <code>sudo dnf remove killendar</code>.",
+    "Nechá vaše schůzky na místě a odebere přiřazení souborů, které přidala. V Linuxu balíček odstraní <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> nebo <code>sudo zypper remove killendar</code>.",
     "Podepisování ve Windows"
   ],
   "tr": [
@@ -110,7 +110,7 @@
     "Windows 10 / 11, x64 veya 64 bit Linux (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 ve sonrası)",
     ".NET Framework 4.8, güncel bir Windows'ta zaten var. Linux'ta kurulacak bir şey yoktur.",
     "Windows'ta: taşınabilir, kullanıcı başına veya tüm kullanıcılar için; winget, Chocolatey ve RMM dağıtımı için sessiz bir yol vardır. Linux'ta: apt, dnf veya zypper için Killer Tools deposu, bir .deb, bir .rpm veya bir .tar.gz.",
-    "Randevularınızı yerinde bırakır ve eklediği dosya ilişkilendirmesini kaldırır. Linux'ta paketi <code>sudo apt remove killendar</code> veya <code>sudo dnf remove killendar</code> kaldırır.",
+    "Randevularınızı yerinde bırakır ve eklediği dosya ilişkilendirmesini kaldırır. Linux'ta paketi <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> veya <code>sudo zypper remove killendar</code> kaldırır.",
     "Windows'ta imzalama"
   ],
   "vi": [
@@ -132,7 +132,7 @@
     "Windows 10 / 11, x64, hoặc Linux 64 bit (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 trở lên)",
     ".NET Framework 4.8, đã có sẵn trên các phiên bản Windows hiện hành. Trên Linux không có gì cần cài.",
     "Trên Windows: bản di động, cho từng người dùng hoặc cho mọi người dùng, có cách cài im lặng để triển khai qua winget, Chocolatey và RMM. Trên Linux: kho lưu trữ Killer Tools cho apt, dnf hoặc zypper, một tệp .deb, .rpm hoặc .tar.gz.",
-    "Giữ nguyên các cuộc hẹn của bạn và xóa liên kết tệp\nmà ứng dụng đã thêm. Trên Linux, <code>sudo apt remove killendar</code> hoặc <code>sudo dnf remove killendar</code> gỡ gói.",
+    "Giữ nguyên các cuộc hẹn của bạn và xóa liên kết tệp\nmà ứng dụng đã thêm. Trên Linux, <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> hoặc <code>sudo zypper remove killendar</code> gỡ gói.",
     "Chữ ký trên Windows"
   ],
   "ja": [
@@ -154,7 +154,7 @@
     "Windows 10 / 11 の x64、または 64 ビットの Linux (Ubuntu 22.04、Debian 12、Fedora、openSUSE Leap 16 以降)",
     ".NET Framework 4.8。今の Windows なら既に入っています。Linux ではインストールするものはありません。",
     "Windows では、ポータブル、ユーザーごと、またはすべてのユーザー向けで、winget、Chocolatey、RMM での展開用にサイレントの方法があります。Linux では、apt、dnf、zypper 用の Killer Tools リポジトリ、.deb、.rpm、または .tar.gz です。",
-    "予定はそのまま残し、追加したファイルの関連付けを削除します。Linux では、<code>sudo apt remove killendar</code> または <code>sudo dnf remove killendar</code> でパッケージを削除します。",
+    "予定はそのまま残し、追加したファイルの関連付けを削除します。Linux では、<code>sudo apt remove killendar</code>、<code>sudo dnf remove killendar</code>、または <code>sudo zypper remove killendar</code> でパッケージを削除します。",
     "Windows での署名"
   ],
   "pl": [
@@ -176,7 +176,7 @@
     "Windows 10 / 11, x64, lub 64-bitowy Linux (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 i nowsze)",
     ".NET Framework 4.8, obecny już w aktualnym Windowsie. W Linuksie nie ma nic do instalowania.",
     "W Windows: przenośnie, dla użytkownika lub dla wszystkich użytkowników, z cichą ścieżką do wdrożeń przez winget, Chocolatey i RMM. W Linuksie: repozytorium Killer Tools dla apt, dnf lub zypper, plik .deb, .rpm lub .tar.gz.",
-    "Zostawia twoje spotkania na miejscu i usuwa skojarzenie plików, które dodało. W Linuksie pakiet usuwa <code>sudo apt remove killendar</code> lub <code>sudo dnf remove killendar</code>.",
+    "Zostawia twoje spotkania na miejscu i usuwa skojarzenie plików, które dodało. W Linuksie pakiet usuwa <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> lub <code>sudo zypper remove killendar</code>.",
     "Podpisywanie w Windows"
   ],
   "bn": [
@@ -198,7 +198,7 @@
     "Windows 10 / 11, x64, অথবা ৬৪-বিট Linux (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 ও নতুন সংস্করণ)",
     ".NET Framework 4.8 - বর্তমান Windows-এ আগে থেকেই আছে। Linux-এ ইনস্টল করার মতো কিছু নেই।",
     "Windows-এ: পোর্টেবল, প্রতি ব্যবহারকারী বা সব ব্যবহারকারীর জন্য, winget, Chocolatey ও RMM দিয়ে ডেপ্লয় করার জন্য একটি সাইলেন্ট পথ আছে। Linux-এ: apt, dnf বা zypper-এর জন্য Killer Tools রিপজিটরি, একটি .deb, .rpm বা .tar.gz।",
-    "আপনার অ্যাপয়েন্টমেন্ট যেমন আছে তেমনই রাখে, আর যোগ করা ফাইল অ্যাসোসিয়েশন সরিয়ে দেয়। Linux-এ <code>sudo apt remove killendar</code> বা <code>sudo dnf remove killendar</code> প্যাকেজটি সরায়।",
+    "আপনার অ্যাপয়েন্টমেন্ট যেমন আছে তেমনই রাখে, আর যোগ করা ফাইল অ্যাসোসিয়েশন সরিয়ে দেয়। Linux-এ <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> বা <code>sudo zypper remove killendar</code> প্যাকেজটি সরায়।",
     "Windows-এ সাইনিং"
   ],
   "zh-CN": [
@@ -220,7 +220,7 @@
     "Windows 10 / 11，x64，或 64 位 Linux（Ubuntu 22.04、Debian 12、Fedora、openSUSE Leap 16 及更新版本）",
     ".NET Framework 4.8，当前的 Windows 上已经自带。在 Linux 上无需安装任何东西。",
     "在 Windows 上：便携、按用户或为所有用户安装，并提供用于 winget、Chocolatey 和 RMM 部署的静默方式。在 Linux 上：适用于 apt、dnf 或 zypper 的 Killer Tools 软件源、.deb、.rpm 或 .tar.gz。",
-    "保留你的约会不动，并移除它添加的文件关联。在 Linux 上，用 <code>sudo apt remove killendar</code> 或 <code>sudo dnf remove killendar</code> 删除软件包。",
+    "保留你的约会不动，并移除它添加的文件关联。在 Linux 上，用 <code>sudo apt remove killendar</code>、<code>sudo dnf remove killendar</code> 或 <code>sudo zypper remove killendar</code> 删除软件包。",
     "Windows 上的签名"
   ],
   "zh-TW": [
@@ -242,7 +242,7 @@
     "Windows 10 / 11，x64，或 64 位元 Linux（Ubuntu 22.04、Debian 12、Fedora、openSUSE Leap 16 及更新版本）",
     ".NET Framework 4.8，現行的 Windows 上已經內建。在 Linux 上不需要安裝任何東西。",
     "在 Windows 上：可攜、依使用者或為所有使用者安裝，並提供用於 winget、Chocolatey 和 RMM 部署的靜默方式。在 Linux 上：適用於 apt、dnf 或 zypper 的 Killer Tools 軟體庫、.deb、.rpm 或 .tar.gz。",
-    "保留你的約會不動，並移除它加上的檔案關聯。在 Linux 上，用 <code>sudo apt remove killendar</code> 或 <code>sudo dnf remove killendar</code> 移除套件。",
+    "保留你的約會不動，並移除它加上的檔案關聯。在 Linux 上，用 <code>sudo apt remove killendar</code>、<code>sudo dnf remove killendar</code> 或 <code>sudo zypper remove killendar</code> 移除套件。",
     "Windows 上的簽章"
   ],
   "hu": [
@@ -264,7 +264,7 @@
     "Windows 10 / 11, x64, vagy 64 bites Linux (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 és újabbak)",
     ".NET Framework 4.8, amely egy naprakész Windowson már jelen van. Linuxon nincs mit telepíteni.",
     "Windowson: hordozható, felhasználónkénti vagy minden felhasználóra szóló telepítés, csendes móddal a winget, Chocolatey és RMM általi telepítéshez. Linuxon: a Killer Tools apt, dnf vagy zypper tárolója, .deb, .rpm vagy .tar.gz.",
-    "A találkozóit a helyükön hagyja, és eltávolítja az általa hozzáadott fájltársítást. Linuxon a csomagot a <code>sudo apt remove killendar</code> vagy a <code>sudo dnf remove killendar</code> távolítja el.",
+    "A találkozóit a helyükön hagyja, és eltávolítja az általa hozzáadott fájltársítást. Linuxon a csomagot a <code>sudo apt remove killendar</code>, a <code>sudo dnf remove killendar</code> vagy a <code>sudo zypper remove killendar</code> távolítja el.",
     "Aláírás Windowson"
   ],
   "it": [
@@ -286,7 +286,7 @@
     "Windows 10 / 11, x64, oppure Linux a 64 bit (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 e successivi)",
     ".NET Framework 4.8, già presente su un Windows attuale. Su Linux non c'è nulla da installare.",
     "Su Windows: portatile, per utente o per tutti gli utenti, con un percorso silenzioso per la distribuzione con winget, Chocolatey e RMM. Su Linux: il repository Killer Tools per apt, dnf o zypper, un .deb, un .rpm o un .tar.gz.",
-    "Lascia i tuoi appuntamenti al loro posto e rimuove l'associazione di file\nche aveva aggiunto. Su Linux, <code>sudo apt remove killendar</code> o <code>sudo dnf remove killendar</code> rimuove il pacchetto.",
+    "Lascia i tuoi appuntamenti al loro posto e rimuove l'associazione di file\nche aveva aggiunto. Su Linux, <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> o <code>sudo zypper remove killendar</code> rimuove il pacchetto.",
     "Firma su Windows"
   ],
   "ru": [
@@ -308,7 +308,7 @@
     "Windows 10 / 11, x64, или 64-разрядный Linux (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 и новее)",
     ".NET Framework 4.8, уже присутствует в современной Windows. В Linux ничего устанавливать не нужно.",
     "В Windows: переносимый запуск, установка для пользователя или для всех пользователей, с тихим режимом для развёртывания через winget, Chocolatey и RMM. В Linux: репозиторий Killer Tools для apt, dnf или zypper, файл .deb, .rpm или .tar.gz.",
-    "Оставляет ваши встречи на месте и убирает добавленную им связь с\nтипом файла. В Linux пакет удаляется командой <code>sudo apt remove killendar</code> или <code>sudo dnf remove killendar</code>.",
+    "Оставляет ваши встречи на месте и убирает добавленную им связь с\nтипом файла. В Linux пакет удаляется командой <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> или <code>sudo zypper remove killendar</code>.",
     "Подпись в Windows"
   ],
   "uk": [
@@ -330,7 +330,7 @@
     "Windows 10 / 11, x64, або 64-бітовий Linux (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 і новіші)",
     ".NET Framework 4.8, уже наявний у сучасній Windows. У Linux нічого встановлювати не потрібно.",
     "У Windows: портативно, для користувача або для всіх користувачів, з тихим режимом для розгортання через winget, Chocolatey і RMM. У Linux: репозиторій Killer Tools для apt, dnf або zypper, файл .deb, .rpm або .tar.gz.",
-    "Залишає ваші зустрічі на місці та прибирає додану ним прив'язку до\nтипу файлу. У Linux пакет видаляє команда <code>sudo apt remove killendar</code> або <code>sudo dnf remove killendar</code>.",
+    "Залишає ваші зустрічі на місці та прибирає додану ним прив'язку до\nтипу файлу. У Linux пакет видаляє команда <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> або <code>sudo zypper remove killendar</code>.",
     "Підпис у Windows"
   ],
   "nb": [
@@ -352,7 +352,7 @@
     "Windows 10 / 11, x64, eller 64-bits Linux (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 og nyere)",
     ".NET Framework 4.8, som allerede finnes på en oppdatert Windows. I Linux er det ingenting å installere.",
     "I Windows: bærbar, per bruker eller for alle brukere, med en stille vei for utrulling via winget, Chocolatey og RMM. I Linux: Killer Tools-pakkearkivet for apt, dnf eller zypper, en .deb, en .rpm eller en .tar.gz.",
-    "Lar avtalene dine bli stående og fjerner filtilknytningen den la til. I Linux fjerner <code>sudo apt remove killendar</code> eller <code>sudo dnf remove killendar</code> pakken.",
+    "Lar avtalene dine bli stående og fjerner filtilknytningen den la til. I Linux fjerner <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> eller <code>sudo zypper remove killendar</code> pakken.",
     "Signering i Windows"
   ],
   "pt": [
@@ -374,7 +374,7 @@
     "Windows 10 / 11, x64, ou Linux de 64 bits (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 e mais recentes)",
     ".NET Framework 4.8, já presente em um Windows atual. No Linux não há nada para instalar.",
     "No Windows: portátil, por usuário ou para todos os usuários, com um caminho silencioso para implantação com winget, Chocolatey e RMM. No Linux: o repositório do Killer Tools para apt, dnf ou zypper, um .deb, um .rpm ou um .tar.gz.",
-    "Mantém seus compromissos no lugar e remove a associação de arquivo\nque ele adicionou. No Linux, <code>sudo apt remove killendar</code> ou <code>sudo dnf remove killendar</code> remove o pacote.",
+    "Mantém seus compromissos no lugar e remove a associação de arquivo\nque ele adicionou. No Linux, <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> ou <code>sudo zypper remove killendar</code> remove o pacote.",
     "Assinatura no Windows"
   ],
   "kk": [
@@ -396,7 +396,7 @@
     "Windows 10 / 11, x64, немесе 64 биттік Linux (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 және одан жаңалары)",
     ".NET Framework 4.8, қазіргі Windows жүйесінде бұрыннан бар. Linux жүйесінде орнатылатын ештеңе жоқ.",
     "Windows жүйесінде: портативті, пайдаланушыға арналған немесе барлық пайдаланушыларға арналған, winget, Chocolatey және RMM арқылы орналастыруға арналған үнсіз жолмен. Linux жүйесінде: apt, dnf немесе zypper үшін Killer Tools репозиторийі, .deb, .rpm немесе .tar.gz.",
-    "Кездесулеріңізді орнында қалдырады және өзі қосқан файл байланысын\nалып тастайды. Linux жүйесінде буманы <code>sudo apt remove killendar</code> немесе <code>sudo dnf remove killendar</code> жояды.",
+    "Кездесулеріңізді орнында қалдырады және өзі қосқан файл байланысын\nалып тастайды. Linux жүйесінде буманы <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> немесе <code>sudo zypper remove killendar</code> жояды.",
     "Windows жүйесіндегі қолтаңба"
   ],
   "sl": [
@@ -418,7 +418,7 @@
     "Windows 10 / 11, x64, ali 64-bitni Linux (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 in novejši)",
     ".NET Framework 4.8, že prisoten v sodobnih različicah Windows. V sistemu Linux ni ničesar za namestitev.",
     "V sistemu Windows: prenosno, za uporabnika ali za vse uporabnike, s tihim načinom za uvajanje prek winget, Chocolatey in RMM. V sistemu Linux: repozitorij Killer Tools za apt, dnf ali zypper, .deb, .rpm ali .tar.gz.",
-    "Ohrani dogodke in odstrani povezavo z vrsto datoteke,\nki jo je dodal program. V sistemu Linux paket odstrani <code>sudo apt remove killendar</code> ali <code>sudo dnf remove killendar</code>.",
+    "Ohrani dogodke in odstrani povezavo z vrsto datoteke,\nki jo je dodal program. V sistemu Linux paket odstrani <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> ali <code>sudo zypper remove killendar</code>.",
     "Podpisovanje v sistemu Windows"
   ],
   "sv": [
@@ -440,7 +440,7 @@
     "Windows 10 / 11, x64, eller 64-bitars Linux (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 och senare)",
     ".NET Framework 4.8, finns redan i en aktuell Windows. I Linux finns inget att installera.",
     "I Windows: portabelt, per användare eller för alla användare, med en tyst väg för utrullning med winget, Chocolatey och RMM. I Linux: Killer Tools-förrådet för apt, dnf eller zypper, en .deb, en .rpm eller en .tar.gz.",
-    "Lämnar dina händelser kvar och tar bort den filassociation\nsom lades till. I Linux tar <code>sudo apt remove killendar</code> eller <code>sudo dnf remove killendar</code> bort paketet.",
+    "Lämnar dina händelser kvar och tar bort den filassociation\nsom lades till. I Linux tar <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> eller <code>sudo zypper remove killendar</code> bort paketet.",
     "Signering i Windows"
   ],
   "ko": [
@@ -462,7 +462,7 @@
     "Windows 10 / 11 x64, 또는 64비트 Linux (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 이상)",
     ".NET Framework 4.8. 최신 Windows에는 이미 들어 있습니다. Linux에서는 설치할 것이 없습니다.",
     "Windows에서는 포터블, 사용자별 또는 모든 사용자용이며 winget, Chocolatey, RMM 배포를 위한 사일런트 방식이 있습니다. Linux에서는 apt, dnf, zypper용 Killer Tools 저장소, .deb, .rpm 또는 .tar.gz입니다.",
-    "일정은 그대로 두고, 추가했던 파일 연결만 제거합니다. Linux에서는 <code>sudo apt remove killendar</code> 또는 <code>sudo dnf remove killendar</code>로 패키지를 제거합니다.",
+    "일정은 그대로 두고, 추가했던 파일 연결만 제거합니다. Linux에서는 <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> 또는 <code>sudo zypper remove killendar</code>로 패키지를 제거합니다.",
     "Windows의 서명"
   ],
   "ar": [
@@ -484,7 +484,7 @@
     "Windows 10 / 11 بمعمارية x64، أو Linux بنظام 64 بت (Ubuntu 22.04 وDebian 12 وFedora وopenSUSE Leap 16 وما بعدها)",
     ".NET Framework 4.8، موجود أصلًا في Windows الحديث. لا شيء لتثبيته على Linux.",
     "على Windows: محمول، أو لكل مستخدم، أو لجميع المستخدمين، مع مسار صامت للنشر عبر winget وChocolatey وRMM. على Linux: مستودع Killer Tools لـ apt أو dnf أو zypper، أو ملف .deb أو .rpm أو .tar.gz.",
-    "تبقى مواعيدك في مكانها وتُزال ارتباطات الملفات التي أضافها. على Linux، يزيل الأمر <code>sudo apt remove killendar</code> أو <code>sudo dnf remove killendar</code> الحزمة.",
+    "تبقى مواعيدك في مكانها وتُزال ارتباطات الملفات التي أضافها. على Linux، يزيل الأمر <code>sudo apt remove killendar</code> أو <code>sudo dnf remove killendar</code> أو <code>sudo zypper remove killendar</code> الحزمة.",
     "التوقيع على Windows"
   ],
   "he": [
@@ -506,7 +506,7 @@
     "Windows 10 / 11, x64, או Linux של 64 סיביות (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 ואילך)",
     ".NET Framework 4.8, שכבר קיים ב-Windows עדכני. ב-Linux אין מה להתקין.",
     "ב-Windows: נייד, לכל משתמש או לכל המשתמשים, עם דרך שקטה לפריסה באמצעות winget, Chocolatey ו-RMM. ב-Linux: המאגר של Killer Tools עבור apt, dnf או zypper, קובץ .deb, .rpm או .tar.gz.",
-    "משאירה את הפגישות שלכם במקומן ומסירה את שיוך הקבצים\nשהיא הוסיפה. ב-Linux, הפקודה <code>sudo apt remove killendar</code> או <code>sudo dnf remove killendar</code> מסירה את החבילה.",
+    "משאירה את הפגישות שלכם במקומן ומסירה את שיוך הקבצים\nשהיא הוסיפה. ב-Linux, הפקודה <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> או <code>sudo zypper remove killendar</code> מסירה את החבילה.",
     "חתימה ב-Windows"
   ],
   "fa": [
@@ -528,7 +528,7 @@
     "Windows 10 / 11 با x64، یا Linux ۶۴بیتی (Ubuntu 22.04، Debian 12، Fedora، openSUSE Leap 16 و جدیدتر)",
     ".NET Framework 4.8، که در Windows به‌روز از قبل موجود است. در Linux چیزی برای نصب نیست.",
     "در Windows: قابل‌حمل، برای هر کاربر یا برای همه‌ی کاربران، با راه بی‌صدا برای استقرار با winget، Chocolatey و RMM. در Linux: مخزن Killer Tools برای apt، dnf یا zypper، یک .deb، .rpm یا .tar.gz.",
-    "قرارهای شما را سر جایشان می‌گذارد و پیوند فایلی را که\nافزوده بود برمی‌دارد. در Linux، فرمان <code>sudo apt remove killendar</code> یا <code>sudo dnf remove killendar</code> بسته را حذف می‌کند.",
+    "قرارهای شما را سر جایشان می‌گذارد و پیوند فایلی را که\nافزوده بود برمی‌دارد. در Linux، فرمان <code>sudo apt remove killendar</code>، <code>sudo dnf remove killendar</code> یا <code>sudo zypper remove killendar</code> بسته را حذف می‌کند.",
     "امضا در Windows"
   ],
   "ur": [
@@ -550,7 +550,7 @@
     "Windows 10 / 11, x64، یا 64 بٹ Linux (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 اور اس کے بعد)",
     ".NET Framework 4.8، جو موجودہ Windows میں پہلے سے موجود ہوتا ہے۔ Linux پر انسٹال کرنے کے لیے کچھ نہیں ہے۔",
     "Windows پر: پورٹیبل، ہر صارف کے لیے یا تمام صارفین کے لیے، winget, Chocolatey اور RMM کے ذریعے تعیناتی کے لیے خاموش راستے کے ساتھ۔ Linux پر: apt، dnf یا zypper کے لیے Killer Tools ریپوزٹری، ایک .deb، .rpm یا .tar.gz۔",
-    "آپ کی اپائنٹمنٹس کو جوں کا توں چھوڑتا ہے اور اپنی بنائی ہوئی فائل ایسوسی ایشن ہٹا دیتا ہے۔ Linux پر <code>sudo apt remove killendar</code> یا <code>sudo dnf remove killendar</code> پیکیج کو ہٹا دیتی ہے۔",
+    "آپ کی اپائنٹمنٹس کو جوں کا توں چھوڑتا ہے اور اپنی بنائی ہوئی فائل ایسوسی ایشن ہٹا دیتا ہے۔ Linux پر <code>sudo apt remove killendar</code>، <code>sudo dnf remove killendar</code> یا <code>sudo zypper remove killendar</code> پیکیج کو ہٹا دیتی ہے۔",
     "Windows پر دستخط"
   ],
   "hi": [
@@ -572,7 +572,7 @@
     "Windows 10 / 11, x64, या 64-बिट Linux (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 और नए)",
     ".NET Framework 4.8, जो आज के Windows पर पहले से मौजूद होता है। Linux पर इंस्टॉल करने के लिए कुछ नहीं है।",
     "Windows पर: पोर्टेबल, प्रति उपयोगकर्ता या सभी उपयोगकर्ताओं के लिए, winget, Chocolatey और RMM से तैनाती के लिए साइलेंट रास्ते के साथ। Linux पर: apt, dnf या zypper के लिए Killer Tools रिपॉज़िटरी, एक .deb, .rpm या .tar.gz।",
-    "आपके अपॉइंटमेंट जगह पर छोड़ देता है और जो फ़ाइल संबद्धता\nउसने जोड़ी थी उसे हटा देता है। Linux पर <code>sudo apt remove killendar</code> या <code>sudo dnf remove killendar</code> पैकेज हटाती है।",
+    "आपके अपॉइंटमेंट जगह पर छोड़ देता है और जो फ़ाइल संबद्धता\nउसने जोड़ी थी उसे हटा देता है। Linux पर <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code> या <code>sudo zypper remove killendar</code> पैकेज हटाती है।",
     "Windows पर हस्ताक्षर"
   ],
   "id": [
@@ -594,7 +594,7 @@
     "Windows 10 / 11, x64, atau Linux 64-bit (Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 dan yang lebih baru)",
     ".NET Framework 4.8, sudah ada di Windows terkini. Di Linux tidak ada yang perlu diinstal.",
     "Di Windows: portabel, per pengguna, atau untuk semua pengguna, dengan jalur senyap untuk penerapan lewat winget, Chocolatey, dan RMM. Di Linux: repositori Killer Tools untuk apt, dnf, atau zypper, file .deb, .rpm, atau .tar.gz.",
-    "Membiarkan janji temu Anda tetap ada dan menghapus asosiasi berkas yang ditambahkannya. Di Linux, <code>sudo apt remove killendar</code> atau <code>sudo dnf remove killendar</code> menghapus paketnya.",
+    "Membiarkan janji temu Anda tetap ada dan menghapus asosiasi berkas yang ditambahkannya. Di Linux, <code>sudo apt remove killendar</code>, <code>sudo dnf remove killendar</code>, atau <code>sudo zypper remove killendar</code> menghapus paketnya.",
     "Penandatanganan di Windows"
   ]
   };
