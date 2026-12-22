@@ -1,0 +1,74 @@
+using System.Reflection;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Killendar.Controls;
+using Killendar.Services;
+using Killendar.Shell;
+using Xunit;
+
+namespace Killendar.Linux.Tests
+{
+    /// <summary>What the Linux app takes from its command line and hands to the desktop.</summary>
+    public sealed class ShellTests
+    {
+        [Fact]
+        public Task ATranslationFileIsTakenOutOfTheCommandLine() => RealWindow.Run(_ =>
+        {
+            var before = LocaleManager.ExternalFile;
+            try
+            {
+                Assert.Equal(["work.kcal"], App.TakeLangFile(["--lang-file", "fr.xaml", "work.kcal"]));
+                Assert.Equal(Path.GetFullPath("fr.xaml"), LocaleManager.ExternalFile);
+            }
+            finally { LocaleManager.ExternalFile = before; }
+        });
+
+        [Fact]
+        public Task TheShortcutsCardStartsBelowIts98SECaption() => RealWindow.Run(async real =>
+        {
+            var before = ThemeManager.Current;
+            var card = real.Named<Grid>("ShortcutsOverlay");
+            try
+            {
+                foreach (var theme in new[] { Theme.SE98, Theme.Black })
+                {
+                    ThemeManager.Apply(theme);
+                    Toggle();
+                    await RealWindow.Until(() => card.IsVisible && card.Opacity == 1, "the shortcuts card");
+                    var toggle = real.Named<Button>("KsViewList");
+                    double top = Avalonia.VisualExtensions.TranslatePoint(toggle, default, real.Named<Grid>("ShortcutCardGrid"))!.Value.Y;
+                    real.Shoot("shortcuts-" + theme);
+                    if (theme == Theme.SE98) Assert.True(top >= 30, $"The view buttons start at {top}, under the 20 px caption.");
+                    Toggle();
+                    await RealWindow.Until(() => !card.IsVisible, "the card to go");
+                }
+            }
+            finally { ThemeManager.Apply(before); }
+
+            void Toggle() => typeof(MainWindow).GetMethod("ToggleShortcutsOverlay", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(real.Window, null);
+        });
+
+        [Fact]
+        public void AFolderIsOpenedAndAFileIsSelectedInItsFolder()
+        {
+            string folder = Path.GetFullPath(AppContext.BaseDirectory).TrimEnd(Path.DirectorySeparatorChar);
+            Assert.Equal(("ShowFolders", folder), FolderView.Request(folder));
+            Assert.Equal(("ShowItems", folder), FolderView.Request(Path.Combine(folder, "my calendar.kcal")));
+        }
+
+        [Fact]
+        public Task ANewThemeFadesInOverTheOldOneAndLeavesNothingBehind() => RealWindow.Run(async real =>
+        {
+            var surface = (Control)real.Window.Content!;
+            var layer = AdornerLayer.GetAdornerLayer(surface)!;
+            int before = layer.Children.Count;
+            bool applied = false;
+            ThemeTransition.CrossFade(surface, () => applied = true);
+            Assert.True(applied);
+            Assert.Equal(before + 1, layer.Children.Count);
+            ThemeTransition.CrossFade(surface, () => { });   // a second one takes the first one's place
+            Assert.Equal(before + 1, layer.Children.Count);
+            await RealWindow.Until(() => layer.Children.Count == before, "the fade to end");
+        });
+    }
+}

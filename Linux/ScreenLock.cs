@@ -2,8 +2,8 @@ using Tmds.DBus.Protocol;
 
 namespace Killendar;
 
-/// <summary>Says when the desktop locks its screen. Desktops announce it in one of three ways, so all three are heard:
-/// the two screen savers' ActiveChanged on the user's bus, and the login manager's Lock for this session.</summary>
+/// <summary>Says when the desktop locks its screen. Each desktop announces it in its own way, so all of them are heard:
+/// its screen saver's ActiveChanged on the user's bus, and the login manager's Lock for this session.</summary>
 internal static class ScreenLock
 {
     private static bool _watching;
@@ -26,7 +26,7 @@ internal static class ScreenLock
         {
             var bus = DBusConnection.Session;
             await bus.ConnectAsync();
-            foreach (string saver in new[] { "org.freedesktop.ScreenSaver", "org.gnome.ScreenSaver" })
+            foreach (string saver in new[] { "org.freedesktop.ScreenSaver", "org.gnome.ScreenSaver", "org.cinnamon.ScreenSaver", "org.mate.ScreenSaver", "org.xfce.ScreenSaver" })
                 await bus.AddMatchAsync(new MatchRule { Type = MessageType.Signal, Interface = saver, Member = "ActiveChanged" },
                     static (m, _) => m.GetBodyReader().ReadBool(),
                     (Exception? lost, bool on, object? _, object? _) => { if (lost == null && on) Tell(); }, null, null, false, ObserverFlags.None);

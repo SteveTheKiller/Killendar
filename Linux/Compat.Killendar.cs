@@ -42,22 +42,6 @@ namespace KillerFamily.Compat
             return all;
         } };
     }
-    /// <summary>The color picker's wide eyedropper button: its face takes the hover fill, its icon keeps the accent.</summary>
-    internal static class EyedropperLook
-    {
-        internal static ControlTemplate Template(IBrush hover) => new(typeof(Button)) { Make = owner =>
-        {
-            var shown = new ContentPresenter { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
-            shown.Bind(ContentPresenter.ContentProperty, owner.GetObservable(ContentControl.ContentProperty));
-            var face = new Border { CornerRadius = new(4), Child = shown };
-            face.Bind(Border.BorderBrushProperty, owner.GetObservable(TemplatedControl.BorderBrushProperty));
-            face.Bind(Border.BorderThicknessProperty, owner.GetObservable(TemplatedControl.BorderThicknessProperty));
-            void Paint() => face.Background = owner.IsPointerOver ? hover : owner.Background;
-            owner.PointerEntered += (_, _) => Paint(); owner.PointerExited += (_, _) => Paint();
-            Paint();
-            return face;
-        } };
-    }
     /// <summary>Text in a menu row that takes the row's own highlight color.</summary>
     internal static class RowInk
     {
@@ -127,12 +111,6 @@ namespace KillerFamily.Compat
     }
 }
 namespace System.Windows.Media.Media3D { }
-namespace Killendar.Controls
-{
-    // DwmChrome comes from the kit's Later.cs.
-    /// <summary>The palette changes at once; the crossfade is not part of this port yet.</summary>
-    internal static class ThemeTransition { internal static void CrossFade(Avalonia.Controls.Control surface, Action applyTheme) => applyTheme(); }
-}
 namespace Microsoft.Win32
 {
     public enum SessionSwitchReason { SessionLock, SessionUnlock }
@@ -144,22 +122,6 @@ namespace Microsoft.Win32
         private static SessionSwitchEventHandler? _switch;
         static SystemEvents() => Killendar.ScreenLock.Locked += () => _switch?.Invoke(typeof(SystemEvents), new(SessionSwitchReason.SessionLock));
         public static event SessionSwitchEventHandler? SessionSwitch { add { _switch += value; Killendar.ScreenLock.Watch(); } remove => _switch -= value; }
-    }
-}
-namespace Killendar.Features
-{
-    /// <summary>How long nothing was typed or clicked in Killendar. Linux has no one way to ask about the other windows.</summary>
-    internal static class IdleClock
-    {
-        private static readonly System.Diagnostics.Stopwatch Since = System.Diagnostics.Stopwatch.StartNew();
-        internal static TimeSpan Elapsed => Since.Elapsed;
-        internal static void Watch()
-        {
-            InputElement.KeyDownEvent.AddClassHandler<TopLevel>((_, _) => Since.Restart(), RoutingStrategies.Tunnel, true);
-            InputElement.PointerPressedEvent.AddClassHandler<TopLevel>((_, _) => Since.Restart(), RoutingStrategies.Tunnel, true);
-            InputElement.PointerMovedEvent.AddClassHandler<TopLevel>((_, _) => Since.Restart(), RoutingStrategies.Tunnel, true);
-            InputElement.PointerWheelChangedEvent.AddClassHandler<TopLevel>((_, _) => Since.Restart(), RoutingStrategies.Tunnel, true);
-        }
     }
 }
 namespace Killendar.Views

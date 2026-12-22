@@ -27,10 +27,10 @@ internal sealed partial class CloseToTray
     }
     internal static Avalonia.Controls.Control Brand(Avalonia.Controls.Control icon, string lead, string accent) => icon;
 
-    /// <summary>Puts the window away instead of closing it when the setting is on. Call it first in OnClosing.</summary>
+    /// <summary>Puts the window away instead of closing it when the setting is on.</summary>
     internal bool KeepRunning(System.ComponentModel.CancelEventArgs e)
     {
-        if (_exiting || !_isEnabled() || e is WindowClosingEventArgs { CloseReason: WindowCloseReason.ApplicationShutdown or WindowCloseReason.OSShutdown }) return false;
+        if (_exiting || e.Cancel || !_isEnabled() || e is WindowClosingEventArgs { CloseReason: WindowCloseReason.ApplicationShutdown or WindowCloseReason.OSShutdown }) return false;
         e.Cancel = true;
         if (AskingDialog() is { } dialog) { dialog.Activate(); return true; }
         _window.CloseWhatHangsOnIt();
@@ -39,10 +39,24 @@ internal sealed partial class CloseToTray
         return true;
     }
 
-    internal void ShowWindow()
+    internal void ShowWindow() => ShowWindow(Killendar.App.OnWayland);
+
+    /// <summary>Wayland has no request for an app to bring back its own minimized window, and never tells the app its
+    /// window was minimized: the window still reads Normal and is only no longer active. A window shown afresh comes up,
+    /// so there one that isn't active is put away and shown again. Its state is set first, while it is still shown, so
+    /// a window that started minimized counts it as its first restore.</summary>
+    internal void ShowWindow(bool wayland)
     {
+        bool minimized = _window.IsVisible && (_window.WindowState == WindowState.Minimized || (wayland && !_window.IsActive));
         if (!_window.IsVisible) _window.Show();
         if (_window.WindowState == WindowState.Minimized) _window.WindowState = WindowState.Normal;
+        if (minimized && wayland && AskingDialog() == null)   // a waiting dialog would lose the window it belongs to
+        {
+            var state = _window.WindowState;   // a window shown afresh on Wayland comes up Normal
+            _window.Hide();
+            _window.Show();
+            if (_window.WindowState != state) _window.WindowState = state;
+        }
         (AskingDialog() ?? _window).Activate();
     }
 
@@ -57,7 +71,7 @@ internal sealed partial class CloseToTray
     }
 
     /// <summary>A dialog waiting for an answer. A desktop can close the window behind it, which would put the dialog away unanswered.</summary>
-    private Avalonia.Controls.Window? AskingDialog() => _window.OwnedWindows.LastOrDefault(w => w.IsVisible);
+    internal Avalonia.Controls.Window? AskingDialog() => _window.OwnedWindows.LastOrDefault(w => w.IsVisible);
 
     // ---- Notifications ----
     /// <summary>

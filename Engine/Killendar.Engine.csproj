@@ -74,6 +74,7 @@
     <InternalsVisibleTo Include="Killendar.Screens" />
     <InternalsVisibleTo Include="Killendar.Screens.Tests" />
     <InternalsVisibleTo Include="Killendar.Android" />
+    <InternalsVisibleTo Include="Killendar.Linux.Tests" />
   </ItemGroup>
 
 </Project>

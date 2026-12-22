@@ -438,6 +438,7 @@ namespace Killendar.Controls
         private void RevealMenu_Click(object sender, RoutedEventArgs e)
         {
             if (SelectedFile is not string name) { Explorer_Click(sender, e); return; }
+#if NET48
             try
             {
                 System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(
@@ -445,6 +446,9 @@ namespace Killendar.Controls
                     "/select,\"" + Path.Combine(EventStore.DataDir, name) + "\"") { UseShellExecute = true });
             }
             catch { /* best-effort */ }
+#else
+            FolderView.Show(Path.Combine(EventStore.DataDir, name));
+#endif
         }
 
         private void Explorer_Click(object sender, RoutedEventArgs e)
@@ -452,8 +456,12 @@ namespace Killendar.Controls
             try
             {
                 Directory.CreateDirectory(EventStore.DataDir);
+#if NET48
                 System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(
                     "explorer.exe", EventStore.DataDir) { UseShellExecute = true });
+#else
+                FolderView.Show(EventStore.DataDir);
+#endif
             }
             catch { /* best-effort */ }
         }

@@ -10,6 +10,8 @@ public partial class App : Application
     private const string AppName = "Killendar";
     internal static string[] Args = [];
     internal static string? Option(string name) { int i = Array.IndexOf(Args, "--" + name); return i >= 0 && i + 1 < Args.Length ? Args[i + 1] : null; }
+    /// <summary>Whether the windows are Wayland's own. Set once at startup.</summary>
+    internal static bool OnWayland;
     internal static bool IsPortable() => false;
     internal static bool IsDemo { get; private set; }
     /// <summary>A calendar or .ics named on the command line, waiting for the window to finish opening.</summary>
@@ -18,6 +20,17 @@ public partial class App : Application
 
     internal static string? CalendarPathFrom(string[] args) => args.FirstOrDefault(a => !a.StartsWith('-') && File.Exists(a)
         && (Path.GetExtension(a).Equals(".kcal", StringComparison.OrdinalIgnoreCase) || Shell.PendingOpenPolicy.IsIcs(a))) is { } path ? Path.GetFullPath(path) : null;
+
+    /// <summary>Killendar --lang-file &lt;path&gt; [calendar]: translator test mode (Services/LangFileSwitch.cs). Gives the
+    /// arguments left over, so a calendar named after it still opens.</summary>
+    internal static string[] TakeLangFile(string[] args)
+    {
+        var (path, remaining) = LangFileSwitch.Take(args);
+        if (path != null)
+            try { LocaleManager.ExternalFile = Path.GetFullPath(path); }
+            catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException) { }   // bad path: normal locale
+        return remaining;
+    }
 
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
     public override void OnFrameworkInitializationCompleted()
@@ -83,8 +96,7 @@ public partial class App : Application
         // File window icons are read for the screen's own pixels, as Windows hands them out for its scale.
         window.Opened += (_, _) => IconTheme.Scale = window.RenderScaling;
         window.ScalingChanged += (_, _) => IconTheme.Scale = window.RenderScaling;
-        if (Args.Contains(KillerFamily.Deployment.StartupRegistration.MinimizedArgument))
-            window.Opened += (_, _) => Avalonia.Threading.Dispatcher.UIThread.Post(() => window.WindowState = WindowState.Minimized);   // Wayland has no window to put away before it is shown
+        if (Args.Contains(KillerFamily.Deployment.StartupRegistration.MinimizedArgument)) StartMinimized(window);
         Instance.Forwarded += path => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
         {
             if (path == Program.Exit) { window.ExitForGood(); return; }
@@ -96,6 +108,28 @@ public partial class App : Application
         CalendarCommandPipe.Start(Avalonia.Threading.Dispatcher.UIThread, window.HandleCalendarCommand);
         ((IClassicDesktopStyleApplicationLifetime)ApplicationLifetime!).MainWindow = window;
         base.OnFrameworkInitializationCompleted();
+    }
+
+    /// <summary>Starts the window minimized without showing it first. Wayland has no window to put away before it is
+    /// shown, so there it is asked once more after opening. A window last closed maximized is maximized again at its
+    /// first restore.</summary>
+    internal static void StartMinimized(Avalonia.Controls.Window window)
+    {
+        bool maximized = window.WindowState == WindowState.Maximized, restored = false;
+        window.WindowState = WindowState.Minimized;
+        window.Opened += (_, _) => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        {
+            if (window.WindowState != WindowState.Minimized && !restored) window.WindowState = WindowState.Minimized;
+        });
+        void Changed(object? sender, AvaloniaPropertyChangedEventArgs e)
+        {
+            if (e.Property != Avalonia.Controls.Window.WindowStateProperty || window.WindowState == WindowState.Minimized) return;
+            if (!window.IsVisible) return;   // the desktop's own first show, not a restore
+            restored = true;
+            window.PropertyChanged -= Changed;
+            if (maximized && window.WindowState == WindowState.Normal) window.WindowState = WindowState.Maximized;
+        }
+        window.PropertyChanged += Changed;
     }
 
     private void FollowThemeVariant() =>
@@ -123,7 +157,7 @@ static class Program
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
 
-    private static FontManagerOptions Fonts
+    internal static FontManagerOptions Fonts
     {
         get
         {
@@ -157,6 +191,19 @@ static class Program
         catch (EntryPointNotFoundException) { }   // a C library from before 2.34, older than any FreeType that does this
     }
 
+    /// <summary>What WPF does by itself and the shared files count on. Set once, before the app is built.</summary>
+    internal static void Defaults()
+    {
+        // WPF lets a button draw outside its own box; Avalonia cuts it off there (theme radios sit 8 px to the left).
+        Visual.ClipToBoundsProperty.OverrideDefaultValue<Avalonia.Controls.Button>(false);
+        // A WPF list takes the keyboard itself, so a dialog can open with its results ready for the arrows and Enter.
+        InputElement.FocusableProperty.OverrideDefaultValue<Avalonia.Controls.ListBox>(true);
+        // WPF registers pack: addresses; the shared files name their theme files and fonts with them.
+        if (!UriParser.IsKnownScheme("pack")) UriParser.Register(new GenericUriParser(GenericUriParserOptions.GenericAuthority), "pack", -1);
+        // Card header lines fade and scroll like a tab title, as App.xaml.cs sets them on Windows.
+        KillerFamily.Controls.CardBuilder.LineScroll = clip => { TabTitleScroll.SetHoverSource(clip, clip); TabTitleScroll.PlayWhenShown(clip); };
+    }
+
     [STAThread]
     public static int Main(string[] args)
     {
@@ -166,25 +213,20 @@ static class Program
             if (App.Instance.Claim(Exit)) { App.Instance.Dispose(); return 0; }   // nothing was running
             return App.Instance.HandedOver ? 0 : 1;
         }
+        args = App.TakeLangFile(args);
         App.Args = args;
         App.PendingOpenFile = App.CalendarPathFrom(args);
         // Two programs on one calendar file are two writers, so a second launch hands over and leaves.
         if (!App.Instance.Claim(App.PendingOpenFile)) return App.Instance.HandedOver ? 0 : 1;
         BindTextShaper();   // before anything looks for a font
         OwnerOnly(Path.Combine(AppPaths.LocalData, "Killendar"), EventStore.DefaultDataDir);
-        // WPF lets a button draw outside its own box; Avalonia cuts it off there (theme radios sit 8 px to the left).
-        Visual.ClipToBoundsProperty.OverrideDefaultValue<Avalonia.Controls.Button>(false);
-        // A WPF list takes the keyboard itself, so a dialog can open with its results ready for the arrows and Enter.
-        InputElement.FocusableProperty.OverrideDefaultValue<Avalonia.Controls.ListBox>(true);
-        // WPF registers pack: addresses; the shared files name their theme files and fonts with them.
-        if (!UriParser.IsKnownScheme("pack")) UriParser.Register(new GenericUriParser(GenericUriParserOptions.GenericAuthority), "pack", -1);
-        // Card header lines fade and scroll like a tab title, as App.xaml.cs sets them on Windows.
-        KillerFamily.Controls.CardBuilder.LineScroll = clip => { TabTitleScroll.SetHoverSource(clip, clip); TabTitleScroll.PlayWhenShown(clip); };
+        Defaults();
         var app = AppBuilder.Configure<App>().UsePlatformDetect().With(Fonts).LogToTrace(Avalonia.Logging.LogEventLevel.Warning);
         System.Diagnostics.Trace.Listeners.Add(new System.Diagnostics.TextWriterTraceListener(Console.Error));
+        App.OnWayland = OperatingSystem.IsLinux() && Environment.GetEnvironmentVariable("WAYLAND_DISPLAY") is { Length: > 0 } && !args.Contains("--x11");
         if (OperatingSystem.IsLinux())
-            app = Environment.GetEnvironmentVariable("WAYLAND_DISPLAY") is { Length: > 0 } && !args.Contains("--x11")
-                ? app.With(new WaylandPlatformOptions { GlProfiles = [], ForceDrawnDecorations = true }).UseWayland()
+            app = App.OnWayland
+                ? app.With(new WaylandPlatformOptions { GlProfiles = [], ForceDrawnDecorations = true, AppId = "Killendar" }).UseWayland()
                 : app.With(new X11PlatformOptions { RenderingMode = [X11RenderingMode.Software] });
         int exit = app.StartWithClassicDesktopLifetime(args);
         App.Instance.Dispose();

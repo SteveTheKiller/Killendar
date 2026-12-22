@@ -358,12 +358,12 @@ namespace Killendar.Controls
         {
             eyedrop.Visibility = Visibility.Collapsed;
             Grid.SetColumnSpan(_newSwatch, 3);
-            if (!await ScreenColor.Offered) return;
+            if (!await KillerFamily.Compat.ScreenColor.Offered) return;
             Grid.SetColumnSpan(_newSwatch, 1);
             eyedrop.Visibility = Visibility.Visible;
         }
 
-        private async void RunEyedropper() { if (await ScreenColor.Pick() is { } picked) SetFromColor(picked); }
+        private async void RunEyedropper() { if (await KillerFamily.Compat.ScreenColor.Pick() is { } picked) SetFromColor(picked); }
 #else
         private void RunEyedropper()
         {

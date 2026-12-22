@@ -54,10 +54,10 @@
     <EmbeddedResource Remove="Killendar.Cli\**\*" />
     <None Remove="Killendar.Tests\**\*" />
     <None Remove="Killendar.Cli\**\*" />
-    <Compile Remove="Engine\**;Killendar.Engine.Tests\**;Linux\**" />
-    <EmbeddedResource Remove="Engine\**;Killendar.Engine.Tests\**;Linux\**" />
-    <None Remove="Engine\**;Killendar.Engine.Tests\**;Linux\**" />
-    <Page Remove="Linux\**" />
+    <Compile Remove="Engine\**;Killendar.Engine.Tests\**;Linux\**;Killendar.Linux.Tests\**" />
+    <EmbeddedResource Remove="Engine\**;Killendar.Engine.Tests\**;Linux\**;Killendar.Linux.Tests\**" />
+    <None Remove="Engine\**;Killendar.Engine.Tests\**;Linux\**;Killendar.Linux.Tests\**" />
+    <Page Remove="Linux\**;Killendar.Linux.Tests\**" />
   </ItemGroup>
 
   <!-- The phone app and its screens are projects of their own. None of it is in the Windows app. -->

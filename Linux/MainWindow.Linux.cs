@@ -38,13 +38,27 @@ public partial class MainWindow : Features.About.IAboutDraftGuard
     }
     private void MainWindow_SourceInitialized(object? sender, EventArgs e) { }
     private void InitChromeExtras() { }
-    private void RestoreWindowPlacement() { }
+    private void RestoreWindowPlacement() => WindowPlacement.Restore(this, ThemeManager.GetSetting);
+    protected override void OnClosed(EventArgs e)
+    {
+        WindowPlacement.Save(this, ThemeManager.SetSetting);
+        base.OnClosed(e);
+    }
     private void MinimizeBtn_Click(object? sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
     private void MaximizeBtn_Click(object? sender, RoutedEventArgs e) => WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
     private void CloseBtn_Click(object? sender, RoutedEventArgs e) => Close();
+    // A window minimized from maximized comes back maximized, as Chrome.Extras.cs does it on Windows.
+    private WindowState _stateBeforeMinimize = WindowState.Normal;
+    private bool _restoringFromMinimize;
     protected override void OnStateChanged(EventArgs e)
     {
         base.OnStateChanged(e);   // locking on minimize listens for it
+        if (WindowState == WindowState.Minimized) { _restoringFromMinimize = true; return; }
+        bool maximizeAgain = _restoringFromMinimize && WindowState == WindowState.Normal && _stateBeforeMinimize == WindowState.Maximized;
+        _restoringFromMinimize = false;
+        if (maximizeAgain) { WindowState = WindowState.Maximized; return; }
+        _stateBeforeMinimize = WindowState;
+        if (MaximizeBtn == null) return;   // a saved maximized state arrives while the window is still being made
         MaximizeBtn.Content = WindowState == WindowState.Maximized ? "" : "";
     }
     private void Hyperlink_RequestNavigate(object? sender, System.Windows.Navigation.RequestNavigateEventArgs e)
@@ -65,7 +79,7 @@ public partial class MainWindow : Features.About.IAboutDraftGuard
         e.Handled = true;
         BeginMoveDrag(e.Pressed);
     }
-    private void FadeInContent() => RootGrid.Opacity = 1;
+    private void FadeInContent() => Anim.FadeIn(RootGrid);
     private void ApplyGrainTexture() => GrainTexture.Apply(this, "GrainBrush", "TitleGrainBrush", "ToolbarGrainBrush", "StatusGrainBrush", "FlyoutGrainBrush");
 
     internal void ExitForGood() => _tray.Exit();
@@ -73,10 +87,22 @@ public partial class MainWindow : Features.About.IAboutDraftGuard
     // Closing asks about an open draft, as Chrome.Extras.cs does on Windows.
     internal bool ConfirmDraftBeforeExit() => _security.IsLocked ? ((Features.ISecurityHost)this).ConfirmDiscardDraft() : _appointments.ConfirmReplace();
     bool Features.About.IAboutDraftGuard.ConfirmDraftBeforeExit() => ConfirmDraftBeforeExit();
+    /// <summary>Set once the draft and the tray are settled and only the fade is left. The close that ends the fade then
+    /// goes straight through, so it neither asks again nor turns an Exit into a trip to the tray.</summary>
+    private bool _closeFaded;
     protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
     {
-        if (_tray.KeepRunning(e)) return;   // the window only goes away, so an open draft stays open
-        if (!ConfirmDraftBeforeExit()) { e.Cancel = true; return; }
+        // Signing out and Shutdown end the program whatever is answered, so they ask nothing and wait for no fade.
+        bool ending = e is WindowClosingEventArgs { CloseReason: WindowCloseReason.ApplicationShutdown or WindowCloseReason.OSShutdown };
+        if (!ending && !_closeFaded)
+        {
+            // A desktop can close the window behind a dialog, which then gets its answer first.
+            if (_tray.AskingDialog() is { } dialog) { e.Cancel = true; dialog.Activate(); return; }
+            // Asked before the tray hides the window: a hidden one is ended without a question, so it never holds a draft.
+            if (!ConfirmDraftBeforeExit()) { e.Cancel = true; return; }
+            if (_tray.KeepRunning(e)) return;
+            if (Anim.FadeOutAndClose(this, ref _closeFaded)) { e.Cancel = true; return; }
+        }
         base.OnClosing(e);
     }
 

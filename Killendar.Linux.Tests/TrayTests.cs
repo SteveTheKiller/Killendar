@@ -1,0 +1,126 @@
+using System.ComponentModel;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Threading;
+using KillerFamily.Shell;
+using Xunit;
+using CompatWindow = KillerFamily.Compat.Window;
+
+namespace Killendar.Linux.Tests
+{
+    /// <summary>Starting minimized, going to the tray and coming back.</summary>
+    public sealed class TrayTests
+    {
+        private static CloseToTray Attach(CompatWindow window) => CloseToTray.Attach(window, "Killendar", key => key, () => true);
+        private static int Icons => TrayIcon.GetIcons(Application.Current!)?.Count ?? 0;
+
+        [Fact]
+        public Task OneTrayIconLastsUntilTheWindowIsClosedForGood() => RealWindow.Run(_ =>
+        {
+            Application.Current!.ClearValue(TrayIcon.IconsProperty);   // the main window's, where another test put it away
+            var window = new CompatWindow { Width = 200, Height = 100 };
+            var tray = Attach(window);
+            window.Show();
+            Assert.Equal(0, Icons);
+            for (int i = 0; i < 5; i++)
+            {
+                Assert.True(tray.KeepRunning(new CancelEventArgs()));
+                Assert.Equal(1, Icons);
+                tray.ShowWindow();
+                Assert.Equal(1, Icons);
+            }
+            window.Close();
+            Assert.Equal(0, Icons);
+        });
+
+        // Wayland has no request for an app to bring back its own minimized window. A window shown afresh comes up, so
+        // there it is put away and shown again; elsewhere the desktop restores it in place.
+        [Theory]
+        [InlineData(true, 1)]
+        [InlineData(false, 0)]
+        public Task TheTrayBringsBackAMinimizedWindow(bool wayland, int shownAgain) => RealWindow.Run(_ =>
+        {
+            var window = new CompatWindow { Width = 200, Height = 100 };
+            var tray = Attach(window);
+            window.Show();
+            window.WindowState = WindowState.Minimized;
+            int opened = 0;
+            window.Opened += (_, _) => opened++;
+            tray.ShowWindow(wayland);
+            Assert.Equal(WindowState.Normal, window.WindowState);
+            Assert.True(window.IsVisible);
+            Assert.Equal(shownAgain, opened);
+            window.Close();
+        });
+
+        // Wayland never tells an app its window was minimized: it still reads Normal and is only no longer active.
+        // A window already in front is left where it is, so bringing it back doesn't flicker.
+        [Theory]
+        [InlineData(false, 1)]
+        [InlineData(true, 0)]
+        public Task OnWaylandTheTrayBringsBackAWindowThatIsNotActive(bool active, int shownAgain) => RealWindow.Run(_ =>
+        {
+            var window = new CompatWindow { Width = 200, Height = 100, ShowActivated = active };
+            var tray = Attach(window);
+            window.Show();
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(active, window.IsActive);
+            int opened = 0;
+            window.Opened += (_, _) => opened++;
+            tray.ShowWindow(wayland: true);
+            Assert.Equal(shownAgain, opened);
+            Assert.True(window.IsVisible);
+            window.Close();
+        });
+
+        [Fact]
+        public Task OnWaylandAWindowWithADialogOpenIsNotShownAgain() => RealWindow.Run(_ =>
+        {
+            var window = new CompatWindow { Width = 200, Height = 100, ShowActivated = false };
+            var tray = Attach(window);
+            window.Show();
+            var dialog = new CompatWindow { Width = 100, Height = 50, ShowActivated = false };
+            dialog.Show(window);
+            Dispatcher.UIThread.RunJobs();
+            int opened = 0;
+            window.Opened += (_, _) => opened++;
+            tray.ShowWindow(wayland: true);
+            Assert.Equal(0, opened);
+            Assert.True(dialog.IsVisible);
+            dialog.Close();
+            window.Close();
+        });
+
+        [Fact]
+        public Task ItIsMinimizedBeforeItShowsAndComesBackMaximized() => RealWindow.Run(_ =>
+        {
+            var window = new CompatWindow { Width = 200, Height = 100, WindowState = WindowState.Maximized };
+            App.StartMinimized(window);
+            Assert.Equal(WindowState.Minimized, window.WindowState);
+            window.Show();
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(WindowState.Minimized, window.WindowState);
+            window.WindowState = WindowState.Normal;
+            Assert.Equal(WindowState.Maximized, window.WindowState);
+            window.WindowState = WindowState.Normal;
+            Assert.Equal(WindowState.Normal, window.WindowState);
+            window.Close();
+        });
+
+        [Fact]
+        public Task AWindowStartedMinimizedComesBackMaximizedOnWayland() => RealWindow.Run(_ =>
+        {
+            var window = new CompatWindow { Width = 200, Height = 100, WindowState = WindowState.Maximized };
+            var tray = Attach(window);
+            App.StartMinimized(window);
+            window.Show();
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(WindowState.Minimized, window.WindowState);
+            tray.ShowWindow(wayland: true);
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(WindowState.Maximized, window.WindowState);
+            Assert.True(window.IsVisible);
+            window.Close();
+        });
+    }
+}
