@@ -30,6 +30,8 @@ namespace Killendar.Shell
         void ISecurityHost.ShowLocked(bool locked)
         {
             ScaleHost.Visibility = locked ? Visibility.Hidden : Visibility.Visible;
+            // The status bar stays in view, and its last message can name an appointment.
+            if (locked) StatusText.Text = Loc("Str_Pw_UnlockHead");
             // Other Killendars shown alongside lock with the app; encrypted ones ask again.
             if (locked) { ShownCalendars.CloseAll(); Holidays.Close(); }
             else { ShownCalendars.Reload(EventStore.ActiveFile); Holidays.Load(_store, EventStore.ActiveFile); }
