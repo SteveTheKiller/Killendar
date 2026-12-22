@@ -61,6 +61,17 @@ namespace Killendar.Shell
             return dlg.Confirmed;
         }
 
+        /// <summary>The draft question on the way out while locked. A discarded draft goes with its
+        /// panel, so the tray never hides a window that still holds it. Opening another Killendar
+        /// asks without this, because it keeps the draft when that one can't be opened.</summary>
+        internal bool DiscardLockedDraft()
+        {
+            if (!_appointments.HasUnsavedChanges) return true;
+            if (!((ISecurityHost)this).ConfirmDiscardDraft()) return false;
+            CloseSidebar();
+            return true;
+        }
+
         /// <summary>Routes a shell-opened file after the active Killendar has opened. Internal:
         /// App also calls this for a path forwarded from a blocked second launch.</summary>
         internal void HandlePendingOpenFile()

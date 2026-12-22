@@ -80,7 +80,7 @@ public partial class MainWindow : Features.About.IAboutDraftGuard
     internal void ExitForGood() => _tray.Exit();
 
     // Closing asks about an open draft, as Chrome.Extras.cs does on Windows.
-    internal bool ConfirmDraftBeforeExit() => _security.IsLocked ? ((Features.ISecurityHost)this).ConfirmDiscardDraft() : _appointments.ConfirmReplace();
+    internal bool ConfirmDraftBeforeExit() => _security.IsLocked ? DiscardLockedDraft() : _appointments.ConfirmReplace();
     bool Features.About.IAboutDraftGuard.ConfirmDraftBeforeExit() => ConfirmDraftBeforeExit();
     /// <summary>Set once the draft and the tray are settled and only the fade is left. The close that ends the fade then
     /// goes straight through, so it neither asks again nor turns an Exit into a trip to the tray.</summary>

@@ -125,8 +125,7 @@ namespace Killendar.Shell
         /// <summary>The draft question for an app-initiated exit (Update now, the Install badge),
         /// asked before the shutdown starts because OnClosing stays silent once it has.</summary>
         internal bool ConfirmDraftBeforeExit() =>
-            ConfirmClose(_security.IsLocked, false, _appointments.ConfirmReplace,
-                         ((Features.ISecurityHost)this).ConfirmDiscardDraft);
+            ConfirmClose(_security.IsLocked, false, _appointments.ConfirmReplace, DiscardLockedDraft);
 
         bool Features.About.IAboutDraftGuard.ConfirmDraftBeforeExit() => ConfirmDraftBeforeExit();
 
@@ -137,8 +136,7 @@ namespace Killendar.Shell
             // cannot ask; asking here means a hidden window never holds unsaved input. The
             // fade's second pass through here finds nothing left to ask.
             if (!_closeFaded && !ConfirmClose(_security.IsLocked, ShutdownStarted(),
-                                              _appointments.ConfirmReplace,
-                                              ((Features.ISecurityHost)this).ConfirmDiscardDraft))
+                                              _appointments.ConfirmReplace, DiscardLockedDraft))
             {
                 e.Cancel = true;
                 return;
