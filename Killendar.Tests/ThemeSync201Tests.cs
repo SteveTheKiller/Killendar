@@ -27,6 +27,27 @@ namespace Killendar.Tests
         [InlineData("Light")]
         public void AClosedViewTabHasADividerThatFadesUpward(string theme)
             => ScratchUiProcess.Run(typeof(ThemeSyncFixture), "divider|" + theme + "|");
+
+        /// <summary>Chinese, Japanese and Korean characters fill their box, so titles and headings draw them at 90%
+        /// and menus and buttons, which are small already, at full size.</summary>
+        [Theory]
+        [InlineData("ja-JP", "\u6708\u66DC")]
+        [InlineData("zh-CN", "\u6708\u5386")]
+        [InlineData("zh-TW", "\u6708\u66C6")]
+        [InlineData("ko-KR", "\uC6D4\uC77C")]
+        [InlineData("en-US", "\u6708\u66DC")]
+        public void TitlesDrawCjkAtNinetyPercent(string language, string text)
+            => ScratchUiProcess.Run(typeof(ThemeSyncFixture), "cjk|Dark|" + language + "|" + text);
+
+        /// <summary>98SE names one face with no Chinese, Japanese or Korean in it, so the language's own face follows it.</summary>
+        [Fact]
+        public void NinetyEightFollowsItsFaceWithTheLanguagesOwn()
+            => ScratchUiProcess.Run(typeof(ThemeSyncFixture), "se98|SE98|");
+
+        /// <summary>English and Traditional Chinese share their fonts but not the gap above a toolbar caption.</summary>
+        [Fact]
+        public void ChangingToTraditionalChineseMovesTheToolbarCaptions()
+            => ScratchUiProcess.Run(typeof(ThemeSyncFixture), "gap|Dark|");
     }
 
     public sealed class ThemeSyncFixture
@@ -45,8 +66,45 @@ namespace Killendar.Tests
                 ThemeManager.SetSetting = (_, _) => { };
                 ThemeManager.Apply((Theme)Enum.Parse(typeof(Theme), parts[1]));
                 if (parts[0] == "scroll") Scroll(app, bool.Parse(parts[2]));
-                else Divider(app);
+                else if (parts[0] == "divider") Divider(app);
+                else if (parts[0] == "cjk") Cjk(parts[2], parts[3]);
+                else if (parts[0] == "se98") NinetyEight(app);
+                else CaptionGap(app);
             });
+        }
+
+        private static void Cjk(string language, string text)
+        {
+            ThemeManager.SetUiLanguage(language);
+            double plain = WidthOf(new FontFamily(UiFontStack.Fallbacks(language)), text);
+            Assert.Equal(0.9, WidthOf(ThemeManager.KillerSansTitleStack, text) / plain, 2);
+            Assert.Equal(0.9, WidthOf(ThemeManager.LacquerHeadingStack, text) / plain, 2);
+            Assert.Equal(1.0, WidthOf(ThemeManager.KillerSansUiStack, text) / plain, 2);
+            // The Latin text beside it keeps the app's own face and size.
+            Assert.Equal(WidthOf(ThemeManager.KillerSansFont, "Killendar 2026"), WidthOf(ThemeManager.KillerSansTitleStack, "Killendar 2026"), 2);
+        }
+
+        private static double WidthOf(FontFamily family, string text) =>
+            new FormattedText(text, System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
+                new Typeface(family, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal), 100, Brushes.Black, 1.0).WidthIncludingTrailingWhitespace;
+
+        private static void NinetyEight(Application app)
+        {
+            ThemeManager.SetUiLanguage("ja-JP");
+            foreach (string key in new[] { "ChromeFontFamily", "MenuFontFamily" })
+            {
+                string source = ((FontFamily)app.FindResource(key)).Source;
+                Assert.StartsWith("Microsoft Sans Serif", source);
+                Assert.Contains("Yu Gothic UI", source);
+            }
+        }
+
+        private static void CaptionGap(Application app)
+        {
+            ThemeManager.SetUiLanguage("en-US");
+            double english = ((Thickness)app.FindResource("ToolbarCaptionUnderMargin")).Top;
+            ThemeManager.SetUiLanguage("zh-TW");
+            Assert.Equal(english + 3, ((Thickness)app.FindResource("ToolbarCaptionUnderMargin")).Top);
         }
 
         private static void Scroll(Application app, bool floats)

@@ -144,6 +144,8 @@
     <!-- The brand faces, Punktype and Lacquer for the wordmark and Killer Sans for headings and
          the footer. Build Action must be Resource for the component font URI. -->
     <Resource Include="Fonts\*.ttf" />
+    <!-- Killer Sans with Chinese, Japanese and Korean characters drawn at 90% in the system's own faces. -->
+    <Resource Include="Fonts\*.CompositeFont" />
     <!-- The family grab cursors (Controls\DragCursors.cs): open hand on a draggable surface,
          closed hand while it is carried. -->
     <Resource Include="Resources\open_hand.cur" />
