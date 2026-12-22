@@ -263,6 +263,7 @@
     <sys:String x:Key="Str_About_UpdatePage">Novou verzi stáhněte z její stránky vydání.</sys:String>
     <sys:String x:Key="Str_About_OpenPage">Otevřít stránku</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Staženou aktualizaci nebylo možné ověřit, proto byla zahozena. Nic nebylo nainstalováno.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">Aplikace {0} už byla aktualizována z jiného okna. Zavřete tuto starší kopii a pak {0} znovu otevřete.</sys:String>
     <sys:String x:Key="Str_About_CheckFailed">Aktualizace se nepodařilo zkontrolovat</sys:String>
     <sys:String x:Key="Str_UpdateResult_Failed">Aktualizace na {0} se nezdařila</sys:String>
     <sys:String x:Key="Str_UpdateResult_StillOn">Stále používáte {0}.</sys:String>

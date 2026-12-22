@@ -298,6 +298,7 @@
     <sys:String x:Key="Str_About_UpdatePage">Scarica la nuova versione dalla sua pagina di rilascio.</sys:String>
     <sys:String x:Key="Str_About_OpenPage">Apri pagina</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Non è stato possibile verificare l'aggiornamento scaricato, che è stato scartato. Non è stato installato nulla.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">{0} è già stato aggiornato da un'altra finestra. Chiudi questa copia precedente, poi riapri {0}.</sys:String>
     <sys:String x:Key="Str_About_CheckFailed">Impossibile cercare aggiornamenti</sys:String>
     <sys:String x:Key="Str_UpdateResult_Failed">L'aggiornamento a {0} non è riuscito</sys:String>
     <sys:String x:Key="Str_UpdateResult_StillOn">La versione in uso è ancora {0}.</sys:String>

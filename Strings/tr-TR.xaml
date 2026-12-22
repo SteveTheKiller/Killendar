@@ -263,6 +263,7 @@
     <sys:String x:Key="Str_About_UpdatePage">Yeni sürümü sürüm sayfasından indirin.</sys:String>
     <sys:String x:Key="Str_About_OpenPage">Sayfayı aç</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">İndirilen güncelleme doğrulanamadı ve silindi. Hiçbir şey yüklenmedi.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">{0} başka bir pencereden zaten güncellendi. Bu eski kopyayı kapatın, ardından {0} uygulamasını yeniden açın.</sys:String>
     <sys:String x:Key="Str_About_CheckFailed">Güncellemeler denetlenemedi</sys:String>
     <sys:String x:Key="Str_UpdateResult_Failed">{0} sürümüne güncellenemedi</sys:String>
     <sys:String x:Key="Str_UpdateResult_StillOn">Hâlâ {0} sürümünü kullanıyorsunuz.</sys:String>

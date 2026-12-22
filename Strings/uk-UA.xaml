@@ -319,6 +319,7 @@
     <sys:String x:Key="Str_About_UpdatePage">Завантажте нову версію зі сторінки її випуску.</sys:String>
     <sys:String x:Key="Str_About_OpenPage">Відкрити сторінку</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Не вдалося перевірити завантажене оновлення, тому його відхилено. Нічого не встановлено.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">Застосунок {0} уже оновлено з іншого вікна. Закрийте цю стару копію та знову відкрийте {0}.</sys:String>
     <sys:String x:Key="Str_About_CheckFailed">Не вдалося перевірити оновлення</sys:String>
     <sys:String x:Key="Str_UpdateResult_Failed">Не вдалося оновитися до {0}</sys:String>
     <sys:String x:Key="Str_UpdateResult_StillOn">Ви досі використовуєте {0}.</sys:String>

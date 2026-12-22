@@ -263,6 +263,7 @@
     <sys:String x:Key="Str_About_UpdatePage">新しいバージョンをリリースページからダウンロードしてください。</sys:String>
     <sys:String x:Key="Str_About_OpenPage">ページを開く</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">ダウンロードした更新を検証できなかったため、破棄しました。何もインストールされていません。</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">{0} は別のウィンドウですでに更新されています。この古いウィンドウを閉じてから、{0} をもう一度開いてください。</sys:String>
     <sys:String x:Key="Str_About_CheckFailed">更新を確認できませんでした</sys:String>
     <sys:String x:Key="Str_UpdateResult_Failed">{0} に更新できませんでした</sys:String>
     <sys:String x:Key="Str_UpdateResult_StillOn">現在のバージョンは {0} のままです。</sys:String>

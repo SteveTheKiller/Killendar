@@ -318,6 +318,7 @@
     <sys:String x:Key="Str_About_UpdatePage">نیا ورژن اس کے ریلیز صفحے سے ڈاؤن لوڈ کریں۔</sys:String>
     <sys:String x:Key="Str_About_OpenPage">صفحہ کھولیں</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">ڈاؤن لوڈ کی گئی اپ ڈیٹ کی تصدیق نہیں ہو سکی اور اسے مسترد کر دیا گیا۔ کچھ بھی انسٹال نہیں ہوا۔</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">{0} پہلے ہی کسی دوسری ونڈو سے اپ ڈیٹ ہو چکا ہے۔ یہ پرانی کاپی بند کریں، پھر {0} دوبارہ کھولیں۔</sys:String>
     <sys:String x:Key="Str_About_CheckFailed">اپ ڈیٹس چیک نہیں ہو سکیں</sys:String>
     <sys:String x:Key="Str_UpdateResult_Failed">{0} پر اپ ڈیٹ نہیں ہو سکی</sys:String>
     <sys:String x:Key="Str_UpdateResult_StillOn">آپ اب بھی {0} استعمال کر رہے ہیں۔</sys:String>
