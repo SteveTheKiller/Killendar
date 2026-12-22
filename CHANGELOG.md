@@ -12,7 +12,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 - On Linux, Killendar no longer crashes the first time it starts after a font is installed, and Urdu no longer has missing letters when Segoe UI is installed.
 - About opens right away instead of waiting for the signature check, and an unreachable revocation server no longer makes a signed Killendar show as unsigned.
-- In the file picker, long names wrap or end in "..." instead of being cut off, letters like g and j show in full, and damaged pictures no longer stay locked while it is open. Its small pictures are sharp on a scaled display. On Windows, photos taken with the phone upright are no longer on their side, and a picture that is only in OneDrive or another synced folder isn't downloaded just to show it.
+- In the file picker, long names wrap or end in "..." instead of being cut off, letters like g and j show in full, and damaged pictures no longer stay locked while it is open. Its small pictures are sharp on a scaled display, and photos taken with the phone upright are no longer on their side. On Windows, a picture that is only in OneDrive or another synced folder isn't downloaded just to show it. On Linux, a picture that was overwritten shows its new version.
 - In right-to-left languages, times in the appointment editor, time zone names, and file sizes and dates in the file picker read in the right order.
 - Week and Day show a second time zone's heading and hours in full, such as UTC+09:00 and 10:30 PM.
 - The tabs for the views you aren't in have a thin divider between them.
