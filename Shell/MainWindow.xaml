@@ -1112,7 +1112,7 @@
                             </Grid>
                         </Border>
 
-                        <Grid Margin="24,18,24,18">
+                        <Grid Margin="{DynamicResource ShortcutBodyMargin}">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
@@ -1125,6 +1125,7 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="{DynamicResource Str_KS_Title}" theme:HeadingAccent.Enabled="True"
+                                           Visibility="{DynamicResource ShortcutModernHeaderVisibility}"
                                            FontFamily="{DynamicResource UiFont}" FontSize="14" FontWeight="Bold" VerticalAlignment="Center" TextWrapping="Wrap"/>
                                 <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12,0">
                                     <Button x:Name="KsViewList" Style="{StaticResource KsToggle}" Tag="on"

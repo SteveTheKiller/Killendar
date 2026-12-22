@@ -32,6 +32,7 @@
     <Thickness x:Key="OverlayBevelLightThickness">0,0,0,0</Thickness>
     <SolidColorBrush x:Key="OverlayBevelOuterDarkBrush" Color="#00FFFFFF" po:Freeze="True"/>
     <SolidColorBrush x:Key="OverlayBevelOuterLightBrush" Color="#00FFFFFF" po:Freeze="True"/>
+    <Thickness x:Key="ShortcutBodyMargin">24,18,24,18</Thickness>
     <Visibility x:Key="ShortcutCaptionVisibility">Collapsed</Visibility>
     <Visibility x:Key="ShortcutModernHeaderVisibility">Visible</Visibility>
     <FontWeight x:Key="SidebarHeadingWeight">Normal</FontWeight>

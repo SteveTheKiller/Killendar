@@ -32,6 +32,8 @@
     <Thickness x:Key="OverlayBevelLightThickness">1,1,0,0</Thickness>
     <SolidColorBrush x:Key="OverlayBevelOuterDarkBrush" Color="#FF000000" po:Freeze="True"/>
     <SolidColorBrush x:Key="OverlayBevelOuterLightBrush" Color="#FFDFDFDF" po:Freeze="True"/>
+    <!-- The other themes' margin, below the card's 20px caption. -->
+    <Thickness x:Key="ShortcutBodyMargin">24,34,24,18</Thickness>
     <Visibility x:Key="ShortcutCaptionVisibility">Visible</Visibility>
     <Visibility x:Key="ShortcutModernHeaderVisibility">Collapsed</Visibility>
     <FontWeight x:Key="SidebarHeadingWeight">Bold</FontWeight>
