@@ -292,13 +292,14 @@ namespace Killendar.Screens
         /// <summary>The app's name as its sign, in the two typefaces and the proportion of the Windows app.</summary>
         // One line of two runs, so both words stand on the same baseline. Two blocks centered on each other
         // drop the bigger word below the smaller one.
-        internal Control Wordmark(double size)
+        internal TextBlock Wordmark(double size)
         {
             var mark = new TextBlock
             {
                 FlowDirection = FlowDirection.LeftToRight,
                 VerticalAlignment = VerticalAlignment.Center,
                 TextWrapping = TextWrapping.NoWrap,
+                ClipToBounds = false,   // a letter that hangs out of the line is not cut off
             };
             mark.Inlines = new Avalonia.Controls.Documents.InlineCollection
             {
@@ -306,6 +307,22 @@ namespace Killendar.Screens
                 new Avalonia.Controls.Documents.Run("Killendar") { FontFamily = Lacquer, FontSize = size * 1.3, Foreground = P.Flat("AccentLogo") },
             };
             return mark;
+        }
+
+        /// <summary>The icon with the name beside it, the middle of its letters level with the middle of the icon.
+        /// Both typefaces keep more room above their letters than below, so a centered line looks low.</summary>
+        internal Control Brand(double icon, double size, double gap)
+        {
+            var line = new FormattedText("The Killendar", System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight, new Typeface(Punktype), size, Brushes.Black);   // without a brush there is no outline
+            line.SetFontFamily(Lacquer, 4, 9);
+            line.SetFontSize(size * 1.3, 4, 9);
+            var mark = Wordmark(size);
+            mark.Measure(Size.Infinity);
+            var shown = mark.TextLayout.TextLines[0];
+            double low = line.BuildGeometry(default)!.Bounds.Center.Y - line.Baseline + shown.Baseline - shown.Height / 2;
+            low += icon * 5.5 / 128;   // kd-icon.png is drawn 5.5 of its 128 pixels above its own middle, because of its shadow
+            mark.Margin = new(0, -low, 0, low);
+            return new StackPanel { Orientation = Orientation.Horizontal, Spacing = gap, Children = { AppIcon(icon), mark } };
         }
 
         /// <summary>The name of the month and the like, in the sign's own typeface.</summary>

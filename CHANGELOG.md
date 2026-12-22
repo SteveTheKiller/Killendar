@@ -24,6 +24,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Titles and headings draw Chinese, Japanese and Korean a little smaller, so they match the size of the English text beside them.
 - Empty checkboxes and radio buttons have a darker fill, and the open view tab has rounder corners.
 - In the Light theme, the shadow at the top and bottom of a scrolled list is softer.
+- On Android, the app icon is bigger and on black without a shadow, and the name in the side panel and About is level with the icon beside it.
 - On Android, the theme menu is only as wide as its names and accent colors, without the empty space between them.
 
 ### Added
