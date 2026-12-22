@@ -15,16 +15,20 @@ internal sealed partial class CloseToTray
     private Func<string, string> _loc = null!;
     private Func<bool> _isEnabled = null!;
     private KeptTrayIcon _icon = null!;
-    private bool _exiting, _listening, _markup;
+    private bool _exiting, _listening, _markup, _hasIcon;
     private uint _shown;
 
     internal static CloseToTray Attach(Window window, string appName, Func<string, string> loc, Func<bool> isEnabled, Func<Avalonia.Controls.Control>? brand = null)
     {
         var tray = new CloseToTray { _window = window, _appName = appName, _loc = loc, _isEnabled = isEnabled };
         tray._icon = new(appName, new Uri("avares://Killendar/Resources/kd-icon.png"), tray.ShowWindow, tray.Exit);
-        window.Closed += (_, _) => tray._icon.Remove();
+        // The icon stays while the window is open, so its menu follows a language change there too.
+        void Relabel() { if (tray._hasIcon) tray.ShowIcon(); }
+        Killendar.Services.LocaleManager.LocaleChanged += Relabel;
+        window.Closed += (_, _) => { Killendar.Services.LocaleManager.LocaleChanged -= Relabel; tray._icon.Remove(); };
         return tray;
     }
+    private void ShowIcon() => _hasIcon = _icon.Show(string.Format(_loc("Str_Tray_Open"), _appName), _loc("Str_Tray_Exit"));
     internal static Avalonia.Controls.Control Brand(Avalonia.Controls.Control icon, string lead, string accent) => icon;
 
     /// <summary>Puts the window away instead of closing it when the setting is on.</summary>
@@ -35,7 +39,7 @@ internal sealed partial class CloseToTray
         if (AskingDialog() is { } dialog) { dialog.Activate(); return true; }
         _window.CloseWhatHangsOnIt();
         _window.Hide();
-        _icon.Show(string.Format(_loc("Str_Tray_Open"), _appName), _loc("Str_Tray_Exit"));   // without a tray, opening the app again is the way back
+        ShowIcon();   // without a tray, opening the app again is the way back
         return true;
     }
 

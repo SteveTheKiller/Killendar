@@ -3,6 +3,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Threading;
 using KillerFamily.Shell;
+using Killendar.Services;
 using Xunit;
 using CompatWindow = KillerFamily.Compat.Window;
 
@@ -30,6 +31,25 @@ namespace Killendar.Linux.Tests
                 Assert.Equal(1, Icons);
             }
             window.Close();
+            Assert.Equal(0, Icons);
+        });
+
+        // The icon stays after the window comes back, so the language can change while it is there.
+        [Fact]
+        public Task TheTrayMenuFollowsALanguageChange() => RealWindow.Run(_ =>
+        {
+            Application.Current!.ClearValue(TrayIcon.IconsProperty);
+            var window = new CompatWindow { Width = 200, Height = 100 };
+            string exit = "Exit";
+            var tray = CloseToTray.Attach(window, "Killendar", key => key == "Str_Tray_Exit" ? exit : key, () => true);
+            window.Show();
+            tray.KeepRunning(new CancelEventArgs());
+            tray.ShowWindow();
+            exit = "Beenden";
+            LocaleManager.Apply(LocaleManager.Current);
+            Assert.Equal("Beenden", TrayIcon.GetIcons(Application.Current)![0].Menu!.Items.OfType<NativeMenuItem>().Last().Header);
+            window.Close();
+            LocaleManager.Apply(LocaleManager.Current);
             Assert.Equal(0, Icons);
         });
 
