@@ -187,23 +187,26 @@ namespace Killendar.Tests
         }
 
         [Fact]
-        public void PerUserCleanupStartsAHiddenPowerShellThatRemovesTheOperationAndEmptyInstallFolders()
+        public void AJustMeUninstallTakesItsEmptyFolderAndLeavesOneThatHoldsAnythingElse()
         {
-            ProcessStartInfo? started = null;
-            string operation = @"C:\Users\x y\AppData\Local\Killendar\Uninstall-0123456789abcdef0123456789abcdef";
-            string install = @"C:\Users\x y\AppData\Local\Programs\Kill'endar";
+            using (var empty = new Fixture())
+            {
+                File.Delete(empty.Calendar);
+                Assert.Equal(0, UninstallForJustMe(empty));
+                Assert.False(Directory.Exists(empty.Installation));
+            }
+            using var used = new Fixture();
+            Assert.Equal(0, UninstallForJustMe(used));
+            Assert.Equal("calendar contents", File.ReadAllText(used.Calendar));
+        }
 
-            DeferredUninstall.SchedulePerUserCleanup(operation, install, start => { started = start; return true; });
-
-            Assert.NotNull(started);
-            Assert.True(started!.CreateNoWindow);
-            Assert.False(started.UseShellExecute);
-            Assert.Equal("powershell.exe", Path.GetFileName(started.FileName).ToLowerInvariant());
-            string[] words = started.Arguments.Split(' ');
-            string script = System.Text.Encoding.Unicode.GetString(Convert.FromBase64String(words[words.Length - 1]));
-            Assert.Equal("-EncodedCommand", words[words.Length - 2]);
-            Assert.Contains("[IO.Directory]::Delete('" + operation + "',$true)", script);
-            Assert.Contains(@"[IO.Directory]::Delete('C:\Users\x y\AppData\Local\Programs\Kill''endar')", script);
+        private static int UninstallForJustMe(Fixture fixture)
+        {
+            var processes = new Processes();
+            var workflow = new DeferredUninstall(processes);
+            Assert.Equal(997, workflow.Start(fixture.Image, fixture.Staging, fixture.Installation, new[] { "Killendar.exe" }, false, fixture.OperationId));
+            return workflow.RunWorker(processes.Started!.FileName, fixture.Staging, fixture.Installation,
+                new[] { "Killendar.exe" }, false, fixture.OperationId, () => { }, 1, 1, 0);
         }
 
         [Fact]

@@ -8,7 +8,7 @@ Uninstalling the running executable requires a separate process. The request ret
 
 Each request has a fresh operation ID. The confirmation and diagnostic output identify its directory:
 
-- Per-user: `%LOCALAPPDATA%\Killendar\Uninstall-<operationId>\status.json`
+- Per-user: `%LOCALAPPDATA%\Temp\Uninstall-<operationId>\status.json` (2.0.0 and earlier used `%LOCALAPPDATA%\Killendar` instead of `%LOCALAPPDATA%\Temp`)
 - Machine: `%ProgramFiles%\Killendar\Uninstall-<operationId>\status.json`
 
 Deployment wrappers can supply their own fresh ID as the second argument: `/uninstall-silent <operationId>`. Use a GUID in its 32-character `N` format, without braces or hyphens. The same ID follows an elevated child. Never reuse an existing operation directory.
@@ -25,7 +25,7 @@ A malformed or still-pending receipt at the wrapper's deadline is an unconfirmed
 
 How long the receipt stays depends on the scope and the result:
 
-- Per-user, `Completed`: right after writing the receipt, the helper starts a hidden process that deletes the whole operation directory, receipt included. It retries once a second for up to a minute while the helper copy is still running, so the receipt usually disappears within seconds. A per-user wrapper must poll often enough to read `Completed` before then. A receipt that was seen as `Pending` and then disappeared is not proof of success on its own; confirm that `Killendar.exe` and the per-user uninstall entry are gone.
+- Per-user, `Completed`: the helper removes the installation directory if it is empty and leaves the operation directory, receipt included, in Temp. Windows or the user can clear it from there at any time.
 - Machine, `Completed`: the helper copy, its configuration, the receipt, the operation directory and the installation directory are scheduled for removal at the next restart. Until then the receipt stays readable. The same successful uninstall also deletes earlier operation directories in the installation folder that hold nothing but a `Failed` receipt and its helper files.
 - `Failed`, either scope: the operation directory keeps `Killendar.Uninstall.exe`, its configuration if present, and the receipt as diagnostic evidence.
 

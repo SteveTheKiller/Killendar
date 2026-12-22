@@ -469,8 +469,10 @@ namespace Killendar
                 });
         }
 
+        /// <summary>Where the uninstall's own copy of the app runs from. It can't delete itself, so a just-me one
+        /// stays in Temp. The path isn't taken from %TEMP%, which any program can point somewhere else.</summary>
         private static string UninstallStagingRoot(bool machine) => machine ? MachineInstallDir
-            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), AppName);
+            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Temp");
 
         private static int RunUninstallHelper(string[] args)
         {
@@ -484,11 +486,6 @@ namespace Killendar
                 machine, args[2], () => RemoveUninstallMetadata(machine),
                 removeIntegration: () => RemoveUninstallIntegration(machine),
                 isRunning: () => InstanceRunningUnder(machine ? MachineInstallDir : InstallDir));
-            // A machine uninstall leaves its worker folder to the restart; a per-user one has no
-            // such step, so a hidden process removes the worker folder and the empty install folder.
-            if (result == 0 && !machine)
-                DeferredUninstall.SchedulePerUserCleanup(
-                    DeferredUninstall.OperationDirectory(UninstallStagingRoot(false), args[2]), InstallDir, DeferredUninstall.StartCleanup);
             return result;
         }
 

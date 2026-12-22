@@ -30,6 +30,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Changed
 
 - On Windows, updating from this version on no longer uses PowerShell. The new version puts itself in place, and Killendar closes only once it's running and ready. If the update fails, the old version reopens and tells you.
+- On Windows, uninstalling a copy installed just for you no longer uses PowerShell. Its last temporary file stays in Temp.
 - On Windows and Linux, the encrypted calendar engine is updated to SQLCipher 4.22.0 (SQLite 3.55.0). Existing calendars and passwords open unchanged.
 - Titles and headings draw Chinese, Japanese and Korean a little smaller, so they match the size of the English text beside them.
 - Empty checkboxes and radio buttons have a darker fill, and the open view tab has rounder corners.
