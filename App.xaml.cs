@@ -297,7 +297,9 @@ namespace Killendar
             // What the last update has to tell, if it didn't go through, and the cleanup after it.
             var update = IsDemo ? null : Features.About.UpdateResult.Take(e.Args);
 
-            MainWindow = new MainWindow();
+            var window = new MainWindow();
+            if (update != null) window.AfterStartup = () => Features.About.UpdateResult.Tell(update, window);
+            MainWindow = window;
             ShutdownMode = ShutdownMode.OnLastWindowClose;
             // Started from the Run value: open minimized on the taskbar.
             if (KillerFamily.Deployment.StartupRegistration.HasMinimizedArgument(args))
@@ -306,9 +308,6 @@ namespace Killendar
             // Fills the motif disk cache in the background so a first switch to Trash Polka decodes
             // instead of rendering.
             Controls.ThemeMotif.PrewarmWhenIdle(MainWindow);
-            if (update != null)
-                Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle,
-                    new Action(() => Features.About.UpdateResult.Tell(update, MainWindow)));
         }
 
         protected override void OnExit(ExitEventArgs e)

@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Threading;
 using Killendar.Features;
 using Killendar.Features.About;
 
@@ -17,6 +18,19 @@ namespace Killendar.Shell
 
         /// <summary>A second launch brings the window back, from the notification area too.</summary>
         internal void ShowFromTray() => _tray.ShowWindow();
+
+        /// <summary>What the app has to say once startup is over. Set it before the window is shown.</summary>
+        internal System.Action? AfterStartup { get; set; }
+
+        /// <summary>Runs <paramref name="open"/> once the window has painted, then <paramref name="then"/>. The second is
+        /// queued only after the first is over: the unlock prompt runs its own message loop, and anything already waiting
+        /// would come up over it. It isn't run inline, so a canceled unlock closes the app first.</summary>
+        internal static void QueueStartup(Dispatcher dispatcher,System.Action open, System.Action then) =>
+            dispatcher.BeginInvoke(new System.Action(() =>
+            {
+                open();
+                dispatcher.BeginInvoke(then, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+            }), System.Windows.Threading.DispatcherPriority.Background);
 
         public MainWindow()
         {
@@ -63,9 +77,9 @@ namespace Killendar.Shell
                 // unlock prompt both needs an already-shown Owner and may Close() the window on
                 // cancel - a reentrant Close() during Show() throws. Dispatching lets Show()
                 // finish first, so the prompt appears right after the first paint.
-                Dispatcher.BeginInvoke(new System.Action(() =>
+                QueueStartup(Dispatcher, () =>
                 {
-                    OpenCalendarData();        // opens, unlocks if needed, paints
+                    OpenCalendarData();       // opens, unlocks if needed, paints
                     HandlePendingOpenFile();   // a shell-opened .kcal or .ics, if any
                     StartReminders();          // ReminderAlerts.cs - shows what was missed while closed
                     if (string.Equals(Settings.Get("AppointmentSidebarOpen"), "1",
@@ -77,7 +91,7 @@ namespace Killendar.Shell
                     ShowWhatsNewAfterUpdate();
                     // After the unlock prompt, so an update offer never stacks on it (About.cs).
                     _about.CheckOnStartup();
-                }), System.Windows.Threading.DispatcherPriority.Background);
+                }, () => AfterStartup?.Invoke());
             };
 
             // Rail flyouts open in the content pane beside the rail: inside the window, above the
