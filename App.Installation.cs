@@ -470,9 +470,16 @@ namespace Killendar
         }
 
         /// <summary>Where the uninstall's own copy of the app runs from. It can't delete itself, so a just-me one
-        /// stays in Temp. The path isn't taken from %TEMP%, which any program can point somewhere else.</summary>
+        /// stays where it ran. The path isn't taken from %TEMP%, which any program can point somewhere else.</summary>
         private static string UninstallStagingRoot(bool machine) => machine ? MachineInstallDir
-            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Temp");
+            : UserUninstallStagingRoot(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
+
+        /// <summary>Temp, or the app's own folder when Temp is a link, because the uninstall refuses to run through one.</summary>
+        internal static string UserUninstallStagingRoot(string localAppData)
+        {
+            var temp = new DirectoryInfo(Path.Combine(localAppData, "Temp"));
+            return temp.Exists && temp.Attributes.HasFlag(FileAttributes.ReparsePoint) ? Path.Combine(localAppData, AppName) : temp.FullName;
+        }
 
         private static int RunUninstallHelper(string[] args)
         {
