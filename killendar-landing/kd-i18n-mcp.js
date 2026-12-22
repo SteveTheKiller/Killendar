@@ -143,4 +143,148 @@
     if (!I18N[locale]) return;
     keys.forEach(function (key, i) { I18N[locale][key] = texts[locale][i]; });
   });
+
+  // The shorter agenda card, its prompt, and the merged limit.
+  var cardKeys = ["kdm_card_read_b", "kdm_card_save_x", "kdm_limit_open"];
+  var cards = {
+  "es": [
+      "Ver hasta 31 días de eventos.",
+      "killer guarda la agenda de esta semana en PDF",
+      "Para leer la agenda o crear una cita, Killendar debe estar abierto y desbloqueado."
+  ],
+  "fr": [
+      "Voir jusqu'à 31 jours d'événements.",
+      "killer enregistre l'agenda de cette semaine en PDF",
+      "Lire l'agenda ou créer un rendez-vous nécessite que Killendar soit ouvert et déverrouillé."
+  ],
+  "de": [
+      "Bis zu 31 Tage an Terminen sehen.",
+      "killer speichere die Agenda dieser Woche als PDF",
+      "Zum Lesen der Agenda oder Erstellen eines Termins muss Killendar geöffnet und entsperrt sein."
+  ],
+  "it": [
+      "Vedere fino a 31 giorni di eventi.",
+      "killer salva l'agenda di questa settimana in PDF",
+      "Per leggere l'agenda o creare un appuntamento Killendar deve essere aperto e sbloccato."
+  ],
+  "pt": [
+      "Ver até 31 dias de eventos.",
+      "killer salve a agenda desta semana em PDF",
+      "Para ler a agenda ou criar um compromisso, o Killendar precisa estar aberto e desbloqueado."
+  ],
+  "nb": [
+      "Se opptil 31 dager med hendelser.",
+      "killer lagre agendaen for denne uken som PDF",
+      "For å lese agendaen eller opprette en avtale må Killendar være åpen og ulåst."
+  ],
+  "sv": [
+      "Se händelser upp till 31 dagar fram.",
+      "killer spara veckans agenda som PDF",
+      "För att läsa agendan eller skapa en händelse måste Killendar vara öppen och upplåst."
+  ],
+  "pl": [
+      "Zobacz wydarzenia z maksymalnie 31 dni.",
+      "killer zapisz plan na ten tydzień jako PDF",
+      "Odczyt planu lub utworzenie spotkania wymaga, aby Killendar był otwarty i odblokowany."
+  ],
+  "cs": [
+      "Zobrazení událostí až na 31 dní.",
+      "killer ulož agendu na tento týden jako PDF",
+      "Čtení agendy nebo vytvoření schůzky vyžaduje otevřený a odemčený Killendar."
+  ],
+  "sl": [
+      "Preglej dogodke za največ 31 dni.",
+      "killer shrani dnevni red za ta teden kot PDF",
+      "Za branje dnevnega reda ali ustvarjanje dogodka mora biti Killendar odprt in odklenjen."
+  ],
+  "hu": [
+      "Akár 31 nap eseményeinek megtekintése.",
+      "killer mentsd a heti napirendet PDF-be",
+      "A napirend olvasásához vagy találkozó létrehozásához a Killendarnak nyitva és feloldva kell lennie."
+  ],
+  "tr": [
+      "31 güne kadar etkinliği görün.",
+      "killer bu haftanın ajandasını PDF olarak kaydet",
+      "Ajandayı okumak veya randevu oluşturmak için Killendar'ın açık ve kilitsiz olması gerekir."
+  ],
+  "ru": [
+      "Просматривайте события на срок до 31 дня.",
+      "killer сохрани повестку на эту неделю в PDF",
+      "Для чтения повестки или создания встречи Killendar должен быть открыт и разблокирован."
+  ],
+  "uk": [
+      "Переглядайте події на строк до 31 дня.",
+      "killer збережи розклад на цей тиждень у PDF",
+      "Щоб прочитати розклад або створити зустріч, Killendar має бути відкритий і розблокований."
+  ],
+  "kk": [
+      "31 күнге дейінгі оқиғаларды көру.",
+      "killer осы аптаның күн тәртібін PDF түрінде сақта",
+      "Күн тәртібін оқу немесе кездесу жасау үшін Killendar ашық әрі құлпы ашылған болуы керек."
+  ],
+  "vi": [
+      "Xem sự kiện trong tối đa 31 ngày.",
+      "killer lưu lịch trình tuần này thành PDF",
+      "Để đọc lịch trình hoặc tạo cuộc hẹn, Killendar phải đang mở và đã mở khóa."
+  ],
+  "id": [
+      "Lihat acara hingga 31 hari.",
+      "killer simpan agenda minggu ini sebagai PDF",
+      "Membaca agenda atau membuat janji temu mengharuskan Killendar terbuka dan tidak terkunci."
+  ],
+  "ja": [
+      "最大 31 日分の予定を確認できます。",
+      "killer 今週の予定表を PDF で保存して",
+      "予定表を読み取る場合や予定を作成する場合は、Killendar が開いていてロック解除されている必要があります。"
+  ],
+  "ko": [
+      "최대 31일 분량의 일정을 확인합니다.",
+      "killer 이번 주 일정 목록을 PDF로 저장해 줘",
+      "일정 목록을 읽거나 일정을 만들려면 Killendar가 열려 있고 잠금이 해제되어 있어야 합니다."
+  ],
+  "zh-CN": [
+      "查看最多 31 天的事件。",
+      "killer 把本周日程保存为 PDF",
+      "读取日程或创建约会需要 Killendar 处于打开且已解锁状态。"
+  ],
+  "zh-TW": [
+      "檢視最多 31 天的事件。",
+      "killer 把本週行程儲存為 PDF",
+      "讀取行程或建立約會需要 Killendar 處於開啟且已解鎖狀態。"
+  ],
+  "bn": [
+      "সর্বোচ্চ 31 দিনের ইভেন্ট দেখুন।",
+      "killer এই সপ্তাহের এজেন্ডা PDF হিসেবে সংরক্ষণ করো",
+      "এজেন্ডা পড়া বা অ্যাপয়েন্টমেন্ট তৈরির জন্য Killendar খোলা ও আনলক থাকতে হবে।"
+  ],
+  "hi": [
+      "31 दिन तक के इवेंट देखें।",
+      "killer इस सप्ताह का एजेंडा PDF के रूप में सहेजो",
+      "एजेंडा पढ़ने या अपॉइंटमेंट बनाने के लिए Killendar का खुला और अनलॉक होना ज़रूरी है।"
+  ],
+  "ar": [
+      "اطّلع على أحداث تصل إلى 31 يومًا.",
+      "killer احفظ جدول أعمال هذا الأسبوع بصيغة PDF",
+      "تتطلب قراءة جدول الأعمال أو إنشاء موعد أن يكون Killendar مفتوحًا وغير مقفل."
+  ],
+  "he": [
+      "ראו עד 31 ימים של אירועים.",
+      "killer שמור את יומן הפגישות של השבוע כ-PDF",
+      "קריאת יומן הפגישות או יצירת פגישה דורשות ש-Killendar יהיה פתוח ובלתי נעול."
+  ],
+  "fa": [
+      "تا 31 روز رویداد را ببینید.",
+      "killer دستور کار این هفته را به‌صورت PDF ذخیره کن",
+      "خواندن دستور کار یا ایجاد قرار ملاقات به باز و قفل‌گشوده بودن Killendar نیاز دارد."
+  ],
+  "ur": [
+      "31 دن تک کے واقعات دیکھیں۔",
+      "killer اس ہفتے کا ایجنڈا PDF کے طور پر محفوظ کرو",
+      "ایجنڈا پڑھنے یا اپائنٹمنٹ بنانے کے لیے Killendar کا کھلا اور غیر مقفل ہونا ضروری ہے۔"
+  ]
+  };
+  Object.keys(cards).forEach(function (locale) {
+    if (!I18N[locale]) return;
+    cardKeys.forEach(function (key, i) { I18N[locale][key] = cards[locale][i]; });
+  });
 }());
