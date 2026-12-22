@@ -319,6 +319,12 @@
     <sys:String x:Key="Str_About_UpdatePage">Töltse le az új verziót a kiadási oldaláról.</sys:String>
     <sys:String x:Key="Str_About_OpenPage">Oldal megnyitása</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">A letöltött frissítést nem sikerült ellenőrizni, ezért elvetettük. Semmi sem lett telepítve.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Nem sikerült frissítést keresni</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Nem sikerült a frissítés erre: {0}</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Továbbra is ezt a verziót használja: {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">A(z) {0} telepítve van, de egy utolsó lépés nem fejeződött be</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Jelentés megnyitása</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Letöltési oldal</sys:String>
     <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">A frissítést nem sikerült elindítani.&#10;{0}</sys:String>
     <sys:String x:Key="Str_Kb_Undo">Visszavonás</sys:String>
     <sys:String x:Key="Str_Kb_Redo">Újra</sys:String>

@@ -42,7 +42,7 @@ namespace Killendar.Tests
                 string relative = file.Substring(root.Length).TrimStart(Path.DirectorySeparatorChar);
                 if (SkippedFolders.Any(f => relative.Split(Path.DirectorySeparatorChar).Contains(f))) continue;
                 string text = File.ReadAllText(file);
-                foreach (Match call in Regex.Matches(text, @"\b(?:Loc|TryFindResource|FindResource)\("))
+                foreach (Match call in Regex.Matches(text, @"\b(?:[Ll]oc|TryFindResource|FindResource)\("))
                 {
                     string argument = Argument(text, call.Index + call.Length);
                     foreach (Match literal in Regex.Matches(argument, @"(?<!\+\s*)""(Str_\w+)""(?!\s*\+)"))

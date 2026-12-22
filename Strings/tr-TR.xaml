@@ -263,6 +263,12 @@
     <sys:String x:Key="Str_About_UpdatePage">Yeni sürümü sürüm sayfasından indirin.</sys:String>
     <sys:String x:Key="Str_About_OpenPage">Sayfayı aç</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">İndirilen güncelleme doğrulanamadı ve silindi. Hiçbir şey yüklenmedi.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Güncellemeler denetlenemedi</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">{0} sürümüne güncellenemedi</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Hâlâ {0} sürümünü kullanıyorsunuz.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} yüklendi, ancak son bir adım tamamlanmadı</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Raporu aç</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">İndirme sayfası</sys:String>
     <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">Güncelleme başlatılamadı.&#10;{0}</sys:String>
     <sys:String x:Key="Str_Kb_Undo">Geri al</sys:String>
     <sys:String x:Key="Str_Kb_Redo">Yinele</sys:String>

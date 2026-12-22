@@ -22,7 +22,7 @@ namespace Killendar.Tests
             var platform = new UpdateService.Platform { CanWrite = _ => false, Start = _ => { launches++; return null; } };
             try
             {
-                Assert.Throws<SecurityException>(() => UpdateService.StartSwap(path, "9.0.0", platform));
+                Assert.Throws<SecurityException>(() => TrustedUpdate.Start(path, "9.0.0", platform));
                 Assert.Equal(0, launches);
             }
             finally { if (File.Exists(path + ".recovery.txt")) File.Delete(path + ".recovery.txt"); }

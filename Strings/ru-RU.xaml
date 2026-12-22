@@ -320,6 +320,12 @@
     <sys:String x:Key="Str_About_UpdatePage">Скачайте новую версию со страницы её выпуска.</sys:String>
     <sys:String x:Key="Str_About_OpenPage">Открыть страницу</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Не удалось проверить загруженное обновление, поэтому оно было удалено. Ничего не установлено.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Не удалось проверить обновления</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Не удалось обновиться до {0}</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Вы по-прежнему используете {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">Версия {0} установлена, но последний шаг не завершён</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Открыть отчёт</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Страница загрузки</sys:String>
     <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">Не удалось запустить обновление.&#10;{0}</sys:String>
     <sys:String x:Key="Str_Kb_Undo">Отменить</sys:String>
     <sys:String x:Key="Str_Kb_Redo">Вернуть</sys:String>

@@ -283,6 +283,12 @@
     <sys:String x:Key="Str_About_UpdatePage">Novo različico prenesite z njene strani izdaje.</sys:String>
     <sys:String x:Key="Str_About_OpenPage">Odpri stran</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Prenesene posodobitve ni bilo mogoče preveriti, zato je bila zavržena. Nič ni bilo nameščeno.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Posodobitev ni bilo mogoče preveriti</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Posodobitev na {0} ni uspela</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Še vedno uporabljate {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">Različica {0} je nameščena, vendar zadnji korak ni bil dokončan</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Odpri poročilo</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Stran za prenos</sys:String>
     <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">Posodobitve ni bilo mogoče zagnati.&#10;{0}</sys:String>
     <sys:String x:Key="Str_Kb_Undo">Razveljavi</sys:String>
     <sys:String x:Key="Str_Kb_Redo">Uveljavi</sys:String>

@@ -115,6 +115,12 @@ namespace Killendar
                 Shutdown(TrustedUpdate.Apply(e.Args));
                 return;
             }
+            // This exe can be the new version's copy, started by the old version to put the update in place.
+            if (FinishUpdate.Run(e.Args, new UpdateComputer()) is int updated)
+            {
+                Shutdown(updated);
+                return;
+            }
             if (DeferredUninstall.IsHelperRequest(e.Args, Process.GetCurrentProcess().MainModule?.FileName ?? "",
                 MachineInstallDir, UninstallStagingRoot(false)))
             {
@@ -288,6 +294,9 @@ namespace Killendar
                 }
             }
 
+            // What the last update has to tell, if it didn't go through, and the cleanup after it.
+            var update = IsDemo ? null : Features.About.UpdateResult.Take(e.Args);
+
             MainWindow = new MainWindow();
             ShutdownMode = ShutdownMode.OnLastWindowClose;
             // Started from the Run value: open minimized on the taskbar.
@@ -297,6 +306,9 @@ namespace Killendar
             // Fills the motif disk cache in the background so a first switch to Trash Polka decodes
             // instead of rendering.
             Controls.ThemeMotif.PrewarmWhenIdle(MainWindow);
+            if (update != null)
+                Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle,
+                    new Action(() => Features.About.UpdateResult.Tell(update, MainWindow)));
         }
 
         protected override void OnExit(ExitEventArgs e)

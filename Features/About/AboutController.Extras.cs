@@ -38,6 +38,22 @@ namespace Killendar.Features.About
         internal static bool AllowsShutdown(object host) =>
             host is not IAboutDraftGuard guard || guard.ConfirmDraftBeforeExit();
 
+        /// <summary>Whether the app may close for an update now. The draft question comes first, because it can stay up
+        /// longer than the new version waits, and closing after that would close for nothing. <paramref name="waiting"/>
+        /// answers null when nothing can say.</summary>
+        internal static bool MayCloseForUpdate(object host, Func<bool?> waiting) => AllowsShutdown(host) && waiting() != false;
+
+#if NET48 || WINDOWS
+        // The new version takes seconds to get ready, with the window open for more changes, so a draft is asked about again.
+        partial void ShutdownForUpdate(ref bool handled)
+        {
+            if (MayCloseForUpdate(_host, () => SelfUpdate.Pending?.StillWaiting)) return;
+            handled = true;
+            // Off this thread, because ending the waiting copy can take a moment. The button comes back once it's gone.
+            if (SelfUpdate.Pending is { } waiting) System.Threading.Tasks.Task.Run(waiting.Cancel);
+        }
+#endif
+
         partial void UpdateNotVerified(Exception failure) => Tell(_host.Loc("Str_About_UpdateNotVerified"));
 
         partial void UpdateHandoffFailed(Exception failure)

@@ -319,6 +319,12 @@
     <sys:String x:Key="Str_About_UpdatePage">Завантажте нову версію зі сторінки її випуску.</sys:String>
     <sys:String x:Key="Str_About_OpenPage">Відкрити сторінку</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Не вдалося перевірити завантажене оновлення, тому його відхилено. Нічого не встановлено.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Не вдалося перевірити оновлення</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Не вдалося оновитися до {0}</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Ви досі використовуєте {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">Версію {0} встановлено, але останній крок не завершено</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Відкрити звіт</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Сторінка завантаження</sys:String>
     <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">Не вдалося запустити оновлення.&#10;{0}</sys:String>
     <sys:String x:Key="Str_Kb_Undo">Скасувати</sys:String>
     <sys:String x:Key="Str_Kb_Redo">Повторити</sys:String>

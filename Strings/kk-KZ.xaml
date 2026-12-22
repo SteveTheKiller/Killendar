@@ -319,6 +319,12 @@
     <sys:String x:Key="Str_About_UpdatePage">Жаңа нұсқаны оның шығарылым бетінен жүктеп алыңыз.</sys:String>
     <sys:String x:Key="Str_About_OpenPage">Бетті ашу</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Жүктелген жаңартуды тексеру мүмкін болмады, сондықтан ол жойылды. Ештеңе орнатылған жоқ.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Жаңартуларды тексеру мүмкін болмады</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">{0} нұсқасына жаңарту мүмкін болмады</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Сіз әлі де {0} нұсқасын пайдаланып отырсыз.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} нұсқасы орнатылды, бірақ соңғы қадам аяқталмады</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Есепті ашу</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Жүктеп алу беті</sys:String>
     <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">Жаңартуды бастау мүмкін болмады.&#10;{0}</sys:String>
     <sys:String x:Key="Str_Kb_Undo">Болдырмау</sys:String>
     <sys:String x:Key="Str_Kb_Redo">Қайталау</sys:String>

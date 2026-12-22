@@ -318,6 +318,12 @@
     <sys:String x:Key="Str_About_UpdatePage">نزّل الإصدار الجديد من صفحة الإصدار.</sys:String>
     <sys:String x:Key="Str_About_OpenPage">فتح الصفحة</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">تعذر التحقق من التحديث الذي تم تنزيله وتم تجاهله. لم يتم تثبيت أي شيء.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">تعذر البحث عن تحديثات</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">لم يكتمل التحديث إلى {0}</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">ما زلت تستخدم {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">تم تثبيت {0}، لكن خطوة أخيرة لم تكتمل</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">فتح التقرير</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">صفحة التنزيل</sys:String>
     <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">تعذر بدء التحديث.&#10;{0}</sys:String>
     <sys:String x:Key="Str_Kb_Undo">تراجع</sys:String>
     <sys:String x:Key="Str_Kb_Redo">إعادة</sys:String>

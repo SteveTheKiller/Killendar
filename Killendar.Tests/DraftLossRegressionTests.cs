@@ -114,6 +114,25 @@ namespace Killendar.Tests
             Assert.Equal(1, discard.Asked);
         }
 
+        /// <summary>The window stays usable while the new version gets ready, so a draft started since the first
+        /// question is asked about too, and the app only closes while the new version still waits for it.</summary>
+        [Theory]
+        [InlineData(true, true, true)]
+        [InlineData(false, true, false)]
+        [InlineData(true, false, false)]
+        [InlineData(true, null, true)]   // nothing says it waits, as when Windows couldn't start the copy that reopens the app
+        public void TheUpdateClosesTheAppOnlyWithTheDraftSettledAndTheNewVersionWaiting(bool answer, bool? waiting, bool closes)
+        {
+            var guard = new DraftGuardFake { Answer = answer };
+            int askedBefore = -1;
+
+            Assert.Equal(closes, AboutController.MayCloseForUpdate(guard, () => { askedBefore = guard.Asked; return waiting; }));
+
+            Assert.Equal(1, guard.Asked);
+            // The question can stay up longer than the new version waits, so it comes first.
+            if (answer) Assert.Equal(1, askedBefore);
+        }
+
         [Theory]
         [InlineData(false, false, ClosePrompt.ReplaceDraft)]
         [InlineData(true, false, ClosePrompt.DiscardDraft)]

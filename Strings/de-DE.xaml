@@ -263,6 +263,12 @@
     <sys:String x:Key="Str_About_UpdatePage">Laden Sie die neue Version von ihrer Release-Seite herunter.</sys:String>
     <sys:String x:Key="Str_About_OpenPage">Seite öffnen</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Das heruntergeladene Update konnte nicht überprüft werden und wurde verworfen. Es wurde nichts installiert.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Suche nach Updates fehlgeschlagen</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Das Update auf {0} ist fehlgeschlagen</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Sie verwenden weiterhin {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} ist installiert, aber ein letzter Schritt wurde nicht abgeschlossen</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Bericht öffnen</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Downloadseite</sys:String>
     <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">Das Update konnte nicht gestartet werden.&#10;{0}</sys:String>
     <sys:String x:Key="Str_Kb_Undo">Rückgängig</sys:String>
     <sys:String x:Key="Str_Kb_Redo">Wiederholen</sys:String>

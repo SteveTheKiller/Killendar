@@ -263,6 +263,12 @@
     <sys:String x:Key="Str_About_UpdatePage">Novou verzi stáhněte z její stránky vydání.</sys:String>
     <sys:String x:Key="Str_About_OpenPage">Otevřít stránku</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Staženou aktualizaci nebylo možné ověřit, proto byla zahozena. Nic nebylo nainstalováno.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Aktualizace se nepodařilo zkontrolovat</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Aktualizace na {0} se nezdařila</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Stále používáte {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">Verze {0} je nainstalovaná, ale poslední krok se nedokončil</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Otevřít hlášení</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Stránka ke stažení</sys:String>
     <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">Aktualizaci se nepodařilo spustit.&#10;{0}</sys:String>
     <sys:String x:Key="Str_Kb_Undo">Zpět</sys:String>
     <sys:String x:Key="Str_Kb_Redo">Znovu</sys:String>

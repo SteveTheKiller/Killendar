@@ -169,7 +169,9 @@ namespace Killendar.Tests
             string[] leftovers =
             {
                 "Killendar.exe.old-" + hex, ".update-" + hex + ".exe", ".update-" + hex + ".exe.recovery.txt",
-                "Killendar.exe." + hex + ".bak"
+                "Killendar.exe." + hex + ".bak",
+                // What an update that puts itself in place leaves (UpdateFiles).
+                "Killendar.exe.new-" + hex, ".update-" + hex + ".status", ".update-" + hex + ".txt"
             };
             foreach (string name in leftovers) File.WriteAllText(Path.Combine(fixture.Installation, name), "leftover");
             string kept = Path.Combine(fixture.Installation, "Killendar.exe.old-" + hex.Replace('0', '1'));

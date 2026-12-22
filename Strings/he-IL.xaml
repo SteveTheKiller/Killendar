@@ -318,6 +318,12 @@
     <sys:String x:Key="Str_About_UpdatePage">הורידו את הגרסה החדשה מדף ההפצה שלה.</sys:String>
     <sys:String x:Key="Str_About_OpenPage">פתיחת הדף</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">לא ניתן היה לאמת את העדכון שהורד והוא נמחק. דבר לא הותקן.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">לא ניתן היה לבדוק אם יש עדכונים</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">העדכון לגרסה {0} לא הושלם</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">הגרסה המותקנת היא עדיין {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">הגרסה {0} הותקנה, אך שלב אחרון לא הושלם</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">פתיחת הדוח</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">דף ההורדה</sys:String>
     <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">לא ניתן היה להפעיל את העדכון.&#10;{0}</sys:String>
     <sys:String x:Key="Str_Kb_Undo">ביטול פעולה</sys:String>
     <sys:String x:Key="Str_Kb_Redo">ביצוע חוזר</sys:String>

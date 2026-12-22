@@ -318,6 +318,12 @@
     <sys:String x:Key="Str_About_UpdatePage">새 버전을 릴리스 페이지에서 다운로드하세요.</sys:String>
     <sys:String x:Key="Str_About_OpenPage">페이지 열기</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">다운로드한 업데이트를 확인할 수 없어 삭제했습니다. 아무것도 설치되지 않았습니다.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">업데이트를 확인할 수 없습니다</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">{0} 버전으로 업데이트하지 못했습니다</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">아직 {0} 버전을 사용 중입니다.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} 버전이 설치되었지만 마지막 단계가 완료되지 않았습니다</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">보고서 열기</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">다운로드 페이지</sys:String>
     <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">업데이트를 시작할 수 없습니다.&#10;{0}</sys:String>
     <sys:String x:Key="Str_Kb_Undo">실행 취소</sys:String>
     <sys:String x:Key="Str_Kb_Redo">다시 실행</sys:String>
