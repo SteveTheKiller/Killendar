@@ -28,7 +28,7 @@ How importing, repeats, reminders, backups, privacy and the command line work is
 - Keyboard driven with single-key shortcuts; full keyboard shortcut overlay on F1 with list and visual keyboard views
 - Runs portable, or self-installs per-user (no UAC) or machine-wide (`/silent` for scripted deployment); uninstalls cleanly and never deletes your appointments
 - Verified code signing shown in the About card, checked with WinVerifyTrust rather than just read off the file
-- Local-only: no account and no telemetry. On Windows, the only connection it makes on its own is a check for updates at startup, which you can turn off in App Settings (Ctrl+,). Copy diagnostics in About gives a support report with no appointment content, names, addresses or paths, and sends nothing
+- Local-only: no account and no telemetry. The only connection it makes on its own is a check for updates at startup on Windows and Linux, which you can turn off in App Settings (Ctrl+,). Copy diagnostics in About gives a support report with no appointment content, names, addresses or paths, and sends nothing
 
 ## Screenshots
 
@@ -91,9 +91,11 @@ sudo zypper install killendar
 
 You can also download a package and install it from the folder you saved it in. Use the [.deb](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-amd64.deb) with `sudo apt install ./Killendar-linux-amd64.deb`, or the [.rpm](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-x86_64.rpm) on Fedora with `sudo dnf install ./Killendar-linux-x86_64.rpm` and on openSUSE with `sudo zypper install --allow-unsigned-rpm ./Killendar-linux-x86_64.rpm`. On any other distribution, unpack [Killendar-linux-x86_64.tar.gz](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-linux-x86_64.tar.gz) and run `Killendar` from its folder.
 
+To run it without installing anything, download [Killendar-x86_64.AppImage](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar-x86_64.AppImage), make it executable with `chmod +x Killendar-x86_64.AppImage`, and start it. It's the same app in one file.
+
 Either package installs in `/opt/Killendar`, adds the `killendar` command and a menu entry, and needs no .NET install. Remove one with `sudo apt remove killendar`, `sudo dnf remove killendar` or `sudo zypper remove killendar`.
 
-Installed from the Killer Tools repository, Killendar updates with the rest of the system. A .deb or .rpm installed by hand and the .tar.gz are updated by hand: install a newer package over the old one, or unpack a newer .tar.gz over the old folder. The Linux build never checks GitHub for updates.
+Killendar checks GitHub for a new version as it does on Windows. The AppImage downloads the new one, checks it against the release's signed SHA256SUMS.txt, and swaps itself. A .deb or .rpm shows the one command that upgrades it and adds the repository if it isn't set up yet, after which it updates with the rest of the system. The .tar.gz opens the release page.
 
 ### Android
 

@@ -6,7 +6,8 @@ folder=$(realpath "$1") version=$2
 package=$folder/killendar_${version}_amd64.deb
 rpmfile=$folder/killendar-${version}-1.x86_64.rpm
 tarball=$folder/killendar-${version}-linux-x86_64.tar.gz
-for f in "$package" "$rpmfile" "$tarball"; do [ -f "$f" ] || { echo "FAIL: $f was not built" >&2; exit 1; }; done
+appimage=$folder/killendar-${version}-x86_64.AppImage
+for f in "$package" "$rpmfile" "$tarball" "$appimage"; do [ -f "$f" ] || { echo "FAIL: $f was not built" >&2; exit 1; }; done
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 fail() { echo "FAIL: $1" >&2; exit 1; }
@@ -98,3 +99,17 @@ for f in Killendar libe_sqlcipher.so killendar.xml killendar.png doc/copyright; 
 [ ! -e "$work/untar/Killendar/Killendar.desktop" ] || fail "the tarball carries a menu entry that points at /opt/Killendar"
 env -i HOME="$work/home" PATH=/usr/bin:/bin LANG=C.UTF-8 TZ=America/New_York timeout 60 "$work/untar/Killendar/Killendar" --help | grep -q "killendar agenda" || fail "the unpacked app gives no command line help"
 echo "PASS: the tarball is one root-owned Killendar folder and its command line works."
+
+# The AppImage holds the .deb's app, starts it through AppRun, and its menu entry runs the program wherever the file is.
+[ -x "$appimage" ] || fail "the AppImage is not executable"
+[ "$(head -c 4 "$appimage" | od -An -c | tr -d ' ')" = '177ELF' ] || fail "the AppImage does not start with its starter"
+"$appimage" --appimage-extract > /dev/null || fail "the AppImage did not unpack"
+squash=$work/squashfs-root
+for f in $(ls "$app"); do cmp -s "$app/$f" "$squash/usr/lib/killendar/$f" || fail "$f differs between the AppImage and the .deb"; done
+aentry=$squash/Killendar.desktop
+grep -qx 'Exec=Killendar %f' "$aentry" && grep -qx 'Exec=Killendar --exit' "$aentry" || fail "the AppImage menu entry starts a fixed path"
+grep -qx "X-AppImage-Version=$version" "$aentry" || fail "the AppImage version is not in its menu entry"
+[ -f "$squash/killendar.png" ] && [ -L "$squash/.DirIcon" ] || fail "the AppImage has no icon"
+[ -s "$squash/usr/share/doc/killendar/copyright" ] && [ -s "$squash/usr/share/doc/killendar/appimage-runtime-LICENSE.txt" ] || fail "the AppImage has no licenses"
+env -i HOME="$work/home" PATH=/usr/bin:/bin LANG=C.UTF-8 TZ=America/New_York timeout 60 "$squash/AppRun" --help | grep -q "killendar agenda" || fail "the AppImage gives no command line help"
+echo "PASS: the AppImage holds the .deb's app, its menu entry and icon, its licenses, and its command line works."

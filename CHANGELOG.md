@@ -31,6 +31,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Added
 
 - Ctrl+Shift+Plus and Ctrl+Shift+Minus make the whole app bigger or smaller, and Ctrl+Shift+0 puts it back to 100%, like the mouse wheel over the name in the title bar.
+- A Linux AppImage, Killendar-x86_64.AppImage, that runs without installing and updates itself, taking only releases signed with the Killer Tools package key.
 - On Linux, About and the startup check offer new versions. The .deb and .rpm show the command that installs the update, and the .tar.gz opens the release page.
 - On Linux, Killendar switches to the Black theme while the desktop asks for high contrast, then goes back to your own. Alt+drag moves a window and Alt+right-drag sizes it, as on Windows.
 - Right-clicking a text box shows Undo, Redo and Select All with Cut, Copy and Paste, on Linux too.

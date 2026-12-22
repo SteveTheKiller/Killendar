@@ -5,8 +5,9 @@
 #
 # It packs the committed tree (git archive HEAD) into a folder in the WSL home and builds there, so
 # nothing is written into this checkout and the package is built from exactly what gets tagged.
-# WSL needs the .NET 10 SDK, clang, binutils, python3, dpkg-deb, rpmbuild, rpm2cpio and cpio.
-# The results are Killendar-linux-amd64.deb, Killendar-linux-x86_64.rpm and Killendar-linux-x86_64.tar.gz.
+# WSL needs the .NET 10 SDK, clang, binutils, python3, dpkg-deb, rpmbuild, rpm2cpio, cpio, curl, tclsh, gcc and mksquashfs.
+# The results are Killendar-linux-amd64.deb, Killendar-linux-x86_64.rpm, Killendar-linux-x86_64.tar.gz and
+# Killendar-x86_64.AppImage.
 # The names carry no version, so the landing page can link to releases/latest/download/<name> and never go stale.
 [CmdletBinding()]
 param(
@@ -21,12 +22,14 @@ $assets = [ordered]@{
     "killendar_${Version}_amd64.deb"              = 'Killendar-linux-amd64.deb'
     "killendar-$Version-1.x86_64.rpm"             = 'Killendar-linux-x86_64.rpm'
     "killendar-$Version-linux-x86_64.tar.gz"      = 'Killendar-linux-x86_64.tar.gz'
+    # The app's updater looks for exactly this name in SHA256SUMS.txt (LinuxUpdate.AppImageAsset in Linux/Program.cs).
+    "killendar-$Version-x86_64.AppImage"          = 'Killendar-x86_64.AppImage'
 }
 
 function Fail([string]$Message) { throw "Linux package: $Message" }
 
 if (-not (Get-Command wsl -ErrorAction SilentlyContinue)) { Fail 'WSL is not installed.' }
-$missing = wsl -e bash -lc 'for t in clang objdump python3 dpkg-deb rpmbuild rpm2cpio cpio curl tclsh gcc make; do command -v $t >/dev/null || echo $t; done; [ -x "$(command -v dotnet || echo ~/.dotnet/dotnet)" ] || echo dotnet' 2>$null
+$missing = wsl -e bash -lc 'for t in clang objdump python3 dpkg-deb rpmbuild rpm2cpio cpio curl tclsh gcc make mksquashfs; do command -v $t >/dev/null || echo $t; done; [ -x "$(command -v dotnet || echo ~/.dotnet/dotnet)" ] || echo dotnet' 2>$null
 if ($LASTEXITCODE -ne 0) { Fail 'WSL did not start.' }
 $missing = @($missing | Where-Object { $_ })
 if ($missing.Count) { Fail "WSL is missing $($missing -join ', '). Install them in WSL first." }
