@@ -7,6 +7,13 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+
+# These files never need the tests again. Anything a test reads must stay out of this list.
+$docs = '^(killendar-landing|docs)/|^(README|CONTRIBUTING|TRANSLATING)\.md$'
+. (Join-Path $PSScriptRoot 'build\docs-only-tests.ps1')
+$pass = Start-TestPass $PSScriptRoot $docs -Full:$PSBoundParameters.ContainsKey('ResultsDirectory')
+if ($pass.Kept) { exit 0 }
+
 $previousTestRoot = $env:KILLENDAR_TEST_ROOT
 Push-Location $PSScriptRoot
 try {
@@ -41,6 +48,7 @@ try {
             throw "$project did not complete successfully with executed tests."
         }
     }
+    Save-TestPass $pass
     Write-Host "Tests passed. Results: $ResultsDirectory" -ForegroundColor Green
     exit 0
 }
