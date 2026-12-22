@@ -6,8 +6,10 @@ using Tmds.DBus.Protocol;
 namespace Killendar.Features;
 
 /// <summary>How long the computer has been idle, for the idle lock, as Windows counts it: input anywhere counts. The
-/// desktop is asked every few seconds, by GNOME's idle monitor, the freedesktop screen saver (KDE and others) or X11's
-/// screen saver extension. A desktop that answers none of them leaves the time since input in Killendar.</summary>
+/// desktop is asked every few seconds, by GNOME's idle monitor, the Wayland idle protocol (KDE and others) or X11's
+/// screen saver extension. A desktop that answers none of them leaves the time since input in Killendar.
+/// org.freedesktop.ScreenSaver isn't asked: KDE answers it in milliseconds where the interface says seconds, and not at
+/// all on Wayland.</summary>
 internal static class IdleClock
 {
     private static readonly System.Diagnostics.Stopwatch Since = System.Diagnostics.Stopwatch.StartNew();
@@ -19,12 +21,17 @@ internal static class IdleClock
     private static volatile Answer? _desktop;
     private static bool _asking;
 
+    // These clocks and the desktop's stand still while the computer sleeps, so that time is counted apart.
+    private static readonly SleepClock Sleep = new(() => Clock(7), () => Clock(1));   // CLOCK_BOOTTIME, CLOCK_MONOTONIC
+
+    /// <summary>The first reading after the computer wakes includes the time it slept, so a long sleep locks even when
+    /// the key that woke it has already started the clocks again.</summary>
     internal static TimeSpan Elapsed
     {
         get
         {
             var desktop = _desktop is { } d && d.Age.Elapsed < Every * 3 ? d.Idle + d.Age.Elapsed : (TimeSpan?)null;
-            return Of(Since.Elapsed, desktop);
+            return Of(Since.Elapsed, desktop) + Sleep.Take();
         }
     }
 
@@ -53,6 +60,7 @@ internal static class IdleClock
             await bus.ConnectAsync();
         }
         catch { bus = null; }   // no session bus: X11 alone, or Killendar's own clock
+        string? wayland = WaylandIdle.Socket();
         bool x11 = string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY")) && !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DISPLAY"));
         // The bus is connected once; if it restarts, its sources go quiet and X11 or Killendar's own clock is used.
         var sources = new List<Func<Task<TimeSpan?>>>();
@@ -60,8 +68,12 @@ internal static class IdleClock
         {
             sources.Add(() => Call(bus, "org.gnome.Mutter.IdleMonitor", "/org/gnome/Mutter/IdleMonitor/Core", "GetIdletime",
                 static (m, _) => (TimeSpan?)TimeSpan.FromMilliseconds(m.GetBodyReader().ReadUInt64())));
-            sources.Add(() => Call(bus, "org.freedesktop.ScreenSaver", "/org/freedesktop/ScreenSaver", "GetSessionIdleTime",
-                static (m, _) => (TimeSpan?)TimeSpan.FromSeconds(m.GetBodyReader().ReadUInt32())));
+        }
+        if (wayland != null)
+        {
+            var idle = new WaylandIdle(Every);
+            _ = idle.Listen(wayland);
+            sources.Add(() => Task.FromResult(idle.Idle));
         }
         if (x11) sources.Add(() => Task.FromResult(X11Idle()));
         await Poll(sources, Heard, wait => Task.Delay(wait), CancellationToken.None);
@@ -136,6 +148,11 @@ internal static class IdleClock
         }
     }
 
+    private static TimeSpan Clock(int which) =>
+        OperatingSystem.IsLinux() && clock_gettime(which, out var now) == 0 ? new TimeSpan(now.Seconds * TimeSpan.TicksPerSecond + now.Nanoseconds / 100) : TimeSpan.Zero;
+
+    private struct Timespec { public nint Seconds, Nanoseconds; }
+    [DllImport("libc.so.6")] private static extern int clock_gettime(int clock, out Timespec now);
     [DllImport("libX11.so.6")] private static extern IntPtr XOpenDisplay(IntPtr name);
     [DllImport("libX11.so.6")] private static extern int XCloseDisplay(IntPtr display);
     [DllImport("libX11.so.6")] private static extern IntPtr XDefaultRootWindow(IntPtr display);

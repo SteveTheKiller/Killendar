@@ -49,6 +49,20 @@ namespace Killendar.Linux.Tests
             Assert.Equal(TimeSpan.FromSeconds(10), IdleClock.Of(TimeSpan.FromSeconds(10), TimeSpan.FromMinutes(6)));
 
         [Fact]
+        public void TimeAsleepCountsOnceTheComputerWakes()
+        {
+            // The clock the desktops count by stands still while the computer sleeps.
+            var (ever, awake) = (TimeSpan.FromMinutes(30), TimeSpan.FromMinutes(20));
+            var sleep = new SleepClock(() => ever, () => awake);
+            Assert.Equal(TimeSpan.Zero, sleep.Take());   // slept before Killendar started
+            (ever, awake) = (ever + TimeSpan.FromMinutes(1), awake + TimeSpan.FromMinutes(1));
+            Assert.Equal(TimeSpan.Zero, sleep.Take());
+            ever += TimeSpan.FromHours(2);
+            Assert.Equal(TimeSpan.FromHours(2), sleep.Take());
+            Assert.Equal(TimeSpan.Zero, sleep.Take());   // whoever woke it is there now
+        }
+
+        [Fact]
         public void AnX11ScreenSaverRecordGivesItsIdleTime()
         {
             // XScreenSaverInfo on 64-bit: window, state, kind, til_or_since, then idle in milliseconds at byte 24.
