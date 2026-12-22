@@ -70,5 +70,40 @@ namespace Killendar.Linux.Tests
             Assert.Equal(before + 1, layer.Children.Count);
             await RealWindow.Until(() => layer.Children.Count == before, "the fade to end");
         });
+
+        // The fade's pictures lie over the window, so with the same theme on both sides nothing may move or turn around.
+        [Theory]
+        [InlineData(Avalonia.Media.FlowDirection.LeftToRight)]
+        [InlineData(Avalonia.Media.FlowDirection.RightToLeft)]
+        public Task TheFadeShowsTheWindowTheRightWayRound(Avalonia.Media.FlowDirection direction) => RealWindow.Run(async real =>
+        {
+            var surface = (Control)real.Window.Content!;
+            var layer = AdornerLayer.GetAdornerLayer(surface)!;
+            int before = layer.Children.Count;
+            var was = real.Window.FlowDirection;
+            try
+            {
+                real.Window.FlowDirection = direction;
+                RealWindow.Settle();
+                byte[] shown = Pixels();
+                ThemeTransition.CrossFade(surface, () => { });
+                byte[] during = Pixels();
+                real.Shoot("fade-" + direction);
+                double changed = shown.Zip(during).Count(p => Math.Abs(p.First - p.Second) > 40) / (double)shown.Length;
+                Assert.True(changed < 0.01, $"{changed:P1} of the picture changed.");
+                await RealWindow.Until(() => layer.Children.Count == before, "the fade to end");
+            }
+            finally { real.Window.FlowDirection = was; }
+
+            byte[] Pixels()
+            {
+                RealWindow.Settle();
+                using var frame = Avalonia.Headless.HeadlessWindowExtensions.CaptureRenderedFrame(real.Window)!;
+                using var held = frame.Lock();
+                var bytes = new byte[held.RowBytes * held.Size.Height];
+                System.Runtime.InteropServices.Marshal.Copy(held.Address, bytes, 0, bytes.Length);
+                return bytes;
+            }
+        });
     }
 }

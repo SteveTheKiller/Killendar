@@ -33,6 +33,10 @@ internal static class ThemeTransition
             IsHitTestVisible = false,
             Children = { new Avalonia.Controls.Image { Source = after, Stretch = Avalonia.Media.Stretch.Fill }, old },
         };
+        // The window's right-to-left mirror is outside the surface, so its picture lacks it, and an Image undoes it for
+        // itself. The pair can't carry the flip, because the layer sets that transform to place it.
+        if (surface.FlowDirection == Avalonia.Media.FlowDirection.RightToLeft)
+            foreach (var picture in pair.Children) picture.RenderTransform = new Avalonia.Media.ScaleTransform(-1, 1);
         AdornerLayer.SetAdornedElement(pair, surface);
         layer.Children.Add(pair);
         Active[surface] = pair;
