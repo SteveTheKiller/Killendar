@@ -20,6 +20,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, Killendar's name sits beside its icon in the title bar, What's new and the dialogs instead of a few pixels above, About names the publisher and shows the right release date, clicking a slider's track moves it, and a maximized window goes back to its earlier size.
 - On Linux, Killendar opens at the size, place and maximized state it was closed with, starts minimized without flashing its window first, and comes back from the tray or a notification when it is minimized on Wayland. The tray menu follows a language change.
 - On Linux, the idle lock counts time away from the whole computer instead of only Killendar on GNOME, KDE and X11, including the time it was asleep. Locking with the screen also works on Cinnamon, MATE and Xfce.
+- On Windows, the idle lock counts the time the computer was asleep, even when a key or the mouse wakes it.
 - On Linux, closing Killendar to the tray asks about an open draft first, Show in folder and Open folder open your file manager, and the eyedropper also works on X11 desktops that don't provide one.
 - Discarding an unsaved appointment closes its panel, so the discarded text is no longer there when Killendar comes back from the tray, locked or not.
 - Locking takes the last message off the status bar, which could still show an appointment's title.

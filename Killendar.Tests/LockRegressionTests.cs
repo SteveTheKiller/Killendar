@@ -80,5 +80,25 @@ namespace Killendar.Tests
             Assert.True(AutoLock.IdleDue(TimeSpan.FromMinutes(5), 5));
             Assert.False(AutoLock.IdleDue(TimeSpan.FromHours(3), 0));
         }
+
+        [Fact]
+        public void TheKeyThatWakesTheComputerDoesNotHideTheTimeItSlept()
+        {
+            var (ever, awake) = (TimeSpan.FromMinutes(30), TimeSpan.FromMinutes(30));
+            var sleep = new SleepClock(() => ever, () => awake);
+            ever += TimeSpan.FromHours(2);
+
+            Assert.True(AutoLock.IdleDue(AutoLock.Away(TimeSpan.FromSeconds(2), sleep.Take()), 5));
+            Assert.False(AutoLock.IdleDue(AutoLock.Away(TimeSpan.FromSeconds(17), sleep.Take()), 5));   // whoever woke it is there now
+        }
+
+        [Fact]
+        public void TheIdleTimeIsNeverLongerThanTheComputerHasBeenOn()
+            => Assert.InRange(AutoLock.IdleTime(), TimeSpan.Zero, TimeSpan.FromMilliseconds(unchecked((uint)Environment.TickCount)));
+
+        [Fact]
+        public void TimeAsleepIsNotCountedTwice()
+            // Windows counts the 3 minutes asleep in these 4 already, as nobody has touched the computer since.
+            => Assert.False(AutoLock.IdleDue(AutoLock.Away(TimeSpan.FromMinutes(4), TimeSpan.FromMinutes(3)), 5));
     }
 }
