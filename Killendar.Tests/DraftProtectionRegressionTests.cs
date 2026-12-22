@@ -43,6 +43,25 @@ namespace Killendar.Tests
             Assert.Equal("Other", fixture.View.FieldTitle);
         }
 
+        // Closing to the tray and a sentence box that is canceled replace the panel with nothing. Left open it
+        // would keep the discarded text, never ask about it again, and save an edited appointment as a second one.
+        [Fact]
+        public void DiscardClosesThePanelWhenNothingReplacesIt()
+        {
+            using var fixture = new AppointmentFixture();
+            var visit = new CalendarEvent { Title = "Visit", Start = new DateTime(2026, 10, 24, 9, 0, 0),
+                End = new DateTime(2026, 10, 24, 10, 0, 0) };
+            fixture.Store.Add(visit);
+            fixture.Editor.Load(visit);
+            fixture.View.FieldTitle = "Changed";
+
+            Assert.True(fixture.Editor.ConfirmReplace());
+
+            Assert.True(fixture.View.Closed);
+            Assert.False(fixture.Editor.HasUnsavedChanges);
+            Assert.Equal("Visit", Assert.Single(fixture.Store.Events).Title);
+        }
+
         [Fact]
         public void SaveChoiceSavesTheDraftAndThenMovesOn()
         {

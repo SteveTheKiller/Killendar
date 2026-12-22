@@ -57,6 +57,8 @@ namespace Killendar.Linux.Tests
                 Assert.Equal(1, Close(real.Window, discard: true));
                 Assert.False(real.Window.IsVisible);      // away to the tray, with nothing left to lose
                 Assert.False(editor.HasUnsavedChanges);
+                // The panel goes with the draft. Left open it would come back holding text nothing asks about any more.
+                Assert.False(((ISecurityHost)real.Window).IsSidebarOpen);
             }
             finally
             {

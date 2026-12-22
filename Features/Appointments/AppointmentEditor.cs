@@ -71,7 +71,9 @@ namespace Killendar.Features
                     Save();
                     return !HasUnsavedChanges;
                 case DraftChoice.Discard:
+                    // Closed as after Save, because not everything that asks goes on to refill the panel.
                     Clear();
+                    _view.ClosePanel();
                     return true;
                 default:
                     return false;
