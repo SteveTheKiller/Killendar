@@ -314,6 +314,15 @@
     <sys:String x:Key="Str_About_CloseToTrayHint">When this is on, closing the window keeps the app running in the notification area.</sys:String>
     <sys:String x:Key="Str_Tray_Open">Open {0}</sys:String>
     <sys:String x:Key="Str_Tray_Exit">Exit</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">To update, run this in a terminal:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Copy command</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Download the new version from its release page.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Open page</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">The downloaded update could not be verified and was discarded. Nothing was installed.</sys:String>
+    <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">The update could not start.&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Undo</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Redo</sys:String>
+    <sys:String x:Key="Str_Card_Actions">Actions</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} is available</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateDetail">Would you like to download and install it now? The app will close and reopen automatically.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Update</sys:String>

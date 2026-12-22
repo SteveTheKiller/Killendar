@@ -258,6 +258,15 @@
     <sys:String x:Key="Str_About_CloseToTrayHint">Ist dies an, läuft die App nach dem Schließen des Fensters im Infobereich weiter.</sys:String>
     <sys:String x:Key="Str_Tray_Open">{0} öffnen</sys:String>
     <sys:String x:Key="Str_Tray_Exit">Beenden</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Zum Aktualisieren führen Sie dies in einem Terminal aus:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Befehl kopieren</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Laden Sie die neue Version von ihrer Release-Seite herunter.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Seite öffnen</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">Das heruntergeladene Update konnte nicht überprüft werden und wurde verworfen. Es wurde nichts installiert.</sys:String>
+    <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">Das Update konnte nicht gestartet werden.&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Rückgängig</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Wiederholen</sys:String>
+    <sys:String x:Key="Str_Card_Actions">Aktionen</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} ist verfügbar</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateDetail">Möchten Sie diese Version jetzt herunterladen und installieren? Die App wird geschlossen und automatisch neu geöffnet.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Aktualisieren</sys:String>

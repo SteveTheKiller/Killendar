@@ -258,6 +258,15 @@
     <sys:String x:Key="Str_About_CloseToTrayHint">Když je tato volba zapnutá, zavření okna nechá aplikaci běžet v oznamovací oblasti.</sys:String>
     <sys:String x:Key="Str_Tray_Open">Otevřít {0}</sys:String>
     <sys:String x:Key="Str_Tray_Exit">Ukončit</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Pro aktualizaci spusťte v terminálu:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Kopírovat příkaz</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Novou verzi stáhněte z její stránky vydání.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Otevřít stránku</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">Staženou aktualizaci nebylo možné ověřit, proto byla zahozena. Nic nebylo nainstalováno.</sys:String>
+    <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">Aktualizaci se nepodařilo spustit.&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Zpět</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Znovu</sys:String>
+    <sys:String x:Key="Str_Card_Actions">Akce</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">Je k dispozici {0} {1}</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateDetail">Chcete jej nyní stáhnout a nainstalovat? Aplikace se zavře a automaticky znovu otevře.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Aktualizovat</sys:String>

@@ -313,6 +313,15 @@
     <sys:String x:Key="Str_About_CloseToTrayHint">इसके चालू होने पर, विंडो बंद करने से ऐप सूचना क्षेत्र में चलता रहता है।</sys:String>
     <sys:String x:Key="Str_Tray_Open">{0} खोलें</sys:String>
     <sys:String x:Key="Str_Tray_Exit">बाहर निकलें</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">अपडेट करने के लिए टर्मिनल में यह चलाएं:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">कमांड कॉपी करें</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">नया संस्करण उसके रिलीज़ पेज से डाउनलोड करें।</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">पेज खोलें</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">डाउनलोड किए गए अपडेट की पुष्टि नहीं हो सकी और उसे हटा दिया गया। कुछ भी इंस्टॉल नहीं हुआ।</sys:String>
+    <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">अपडेट शुरू नहीं हो सका।&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">पूर्ववत करें</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">फिर से करें</sys:String>
+    <sys:String x:Key="Str_Card_Actions">क्रियाएँ</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} उपलब्ध है</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateDetail">क्या आप इसे अभी डाउनलोड और इंस्टॉल करना चाहेंगे? ऐप बंद होकर अपने आप फिर से खुल जाएगा।</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">अपडेट करें</sys:String>

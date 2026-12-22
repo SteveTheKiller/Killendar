@@ -293,6 +293,15 @@
     <sys:String x:Key="Str_About_CloseToTrayHint">Se attivo, chiudendo la finestra l'app resta in esecuzione nell'area di notifica.</sys:String>
     <sys:String x:Key="Str_Tray_Open">Apri {0}</sys:String>
     <sys:String x:Key="Str_Tray_Exit">Esci</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Per aggiornare, esegui questo in un terminale:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Copia comando</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Scarica la nuova versione dalla sua pagina di rilascio.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Apri pagina</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">Non è stato possibile verificare l'aggiornamento scaricato, che è stato scartato. Non è stato installato nulla.</sys:String>
+    <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">Impossibile avviare l'aggiornamento.&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Annulla</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Ripeti</sys:String>
+    <sys:String x:Key="Str_Card_Actions">Azioni</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">È disponibile {0} {1}</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateDetail">Vuoi scaricarlo e installarlo ora? L'app si chiuderà e si riaprirà automaticamente.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Aggiorna</sys:String>

@@ -258,6 +258,15 @@
     <sys:String x:Key="Str_About_CloseToTrayHint">開啟後，關閉視窗時應用程式會繼續在通知區域執行。</sys:String>
     <sys:String x:Key="Str_Tray_Open">開啟 {0}</sys:String>
     <sys:String x:Key="Str_Tray_Exit">結束</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">若要更新，請在終端機中執行：</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">複製命令</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">請從發行頁面下載新版本。</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">開啟頁面</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">無法驗證已下載的更新，已將其捨棄。未安裝任何內容。</sys:String>
+    <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">無法啟動更新。&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">復原</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">取消復原</sys:String>
+    <sys:String x:Key="Str_Card_Actions">操作</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} 已推出</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateDetail">要立即下載並安裝嗎？應用程式將關閉並自動重新開啟。</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">更新</sys:String>

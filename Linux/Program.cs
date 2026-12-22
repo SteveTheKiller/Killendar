@@ -34,8 +34,13 @@ public partial class App : Application
             ThemeManager.Apply(theme);
             if (Option("accent") is { } accent) ThemeManager.ApplyAccent(theme, Enum.Parse<Accent>(accent));
         }
-        RequestedThemeVariant = ThemeManager.Current is Theme.SE98 or Theme.Light ? Avalonia.Styling.ThemeVariant.Light : Avalonia.Styling.ThemeVariant.Dark;
+        FollowThemeVariant();
+        ThemeManager.ThemeChanged += FollowThemeVariant;
         KillerFamily.Compat.TreeExtensions.TrackInput();
+        AltDrag.Register();         // Alt+drag moves and sizes any window, as on Windows
+        TextInputMenu.Register();   // family menu on every text box
+        // An AppImage copy updates itself from this release asset; build/package-linux.ps1 gives it that name.
+        LinuxUpdate.AppImageAsset = "Killendar-x86_64.AppImage";
         Features.IdleClock.Watch();
         // A tooltip sits inside a margin that holds its shadow, so it moves back by that margin.
         ToolTip.HorizontalOffsetProperty.OverrideDefaultValue<Control>(-8);
@@ -49,6 +54,17 @@ public partial class App : Application
         Resources.MergedDictionaries.Add((IResourceProvider)AvaloniaXamlLoader.Load(new Uri("avares://Killendar/Controls/AppStyles.xaml")));
         Resources.MergedDictionaries.Add(new System.Windows.ResourceDictionary { Source = new Uri("pack://application:,,,/Strings/en-US.xaml") });
         FilmGrain.Initialize();
+        // Linux desktops give no contrast palette, so while the desktop asks for high contrast the app shows Black with
+        // no grain and saves neither, and goes back to the saved theme the moment it stops asking.
+        KillerFamily.Accessibility.DesktopContrast.Changed += () =>
+        {
+            System.Windows.SystemParameters.Changed(nameof(System.Windows.SystemParameters.HighContrast));
+            ThemeManager.StandIn(KillerFamily.Accessibility.DesktopContrast.High ? Theme.Black : null);
+        };
+        KillerFamily.Accessibility.DesktopContrast.Watch();
+        KillerFamily.Accessibility.DesktopMotion.Watch();
+        IconTheme.Watch();
+        CursorTheme.PlaceTips();
 
         // The region's week start, read before the interface language changes the culture.
         DayOfWeek regionFirstDay = System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.FirstDayOfWeek;
@@ -64,6 +80,9 @@ public partial class App : Application
         if (Args.Contains("--demo")) { IsDemo = true; DemoData.Build(); }
 
         var window = new Shell.MainWindow();
+        // File window icons are read for the screen's own pixels, as Windows hands them out for its scale.
+        window.Opened += (_, _) => IconTheme.Scale = window.RenderScaling;
+        window.ScalingChanged += (_, _) => IconTheme.Scale = window.RenderScaling;
         if (Args.Contains(KillerFamily.Deployment.StartupRegistration.MinimizedArgument))
             window.Opened += (_, _) => Avalonia.Threading.Dispatcher.UIThread.Post(() => window.WindowState = WindowState.Minimized);   // Wayland has no window to put away before it is shown
         Instance.Forwarded += path => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
@@ -78,6 +97,9 @@ public partial class App : Application
         ((IClassicDesktopStyleApplicationLifetime)ApplicationLifetime!).MainWindow = window;
         base.OnFrameworkInitializationCompleted();
     }
+
+    private void FollowThemeVariant() =>
+        RequestedThemeVariant = ThemeManager.Current is Theme.SE98 or Theme.Light ? Avalonia.Styling.ThemeVariant.Light : Avalonia.Styling.ThemeVariant.Dark;
 }
 
 static class Program

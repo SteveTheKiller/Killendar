@@ -16,9 +16,10 @@ namespace Killendar.Tests
         [InlineData(Arabic, FlowDirection.RightToLeft, FlowDirection.RightToLeft)]
         [InlineData("Quarterly report", FlowDirection.RightToLeft, FlowDirection.LeftToRight)]
         [InlineData("Quarterly report", FlowDirection.LeftToRight, FlowDirection.LeftToRight)]
-        // A name that mixes both, or has no letters, keeps the window's direction.
+        // Digits read left to right. A name that mixes both ways and fits, or has nothing to read, keeps the window's direction.
+        [InlineData("2026", FlowDirection.RightToLeft, FlowDirection.LeftToRight)]
         [InlineData(Arabic + ".kcal", FlowDirection.LeftToRight, FlowDirection.LeftToRight)]
-        [InlineData("2026", FlowDirection.RightToLeft, FlowDirection.RightToLeft)]
+        [InlineData("---", FlowDirection.RightToLeft, FlowDirection.RightToLeft)]
         public void ALabelReadsTheWayItsNameDoes(string name, FlowDirection window, FlowDirection expected) => KitTestHost.Sta(() =>
         {
             var label = new TextBlock { HorizontalAlignment = HorizontalAlignment.Left, TextTrimming = TextTrimming.CharacterEllipsis };

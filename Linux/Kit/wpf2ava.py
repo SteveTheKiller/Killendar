@@ -76,7 +76,7 @@ def val(v):
 def attr(tag,k,v):
     """One WPF attribute -> (name, value) or None when dropped."""
     if k.startswith('xmlns'): return None
-    if k.startswith(('kl:','snap:','theme:Bevel')) or k in DROP_ATTR or f'{k}@{tag}' in DROP_ATTR: dropped[k]+=1; return None
+    if k.startswith(('kl:','snap:')) or k in DROP_ATTR or f'{k}@{tag}' in DROP_ATTR: dropped[k]+=1; return None
     # WPF's routed editing commands: the text field card fills its own tiles as it opens.
     if k=='Command' and v.startswith('ApplicationCommands.'): dropped['routed editing command']+=1; return None
     # A slider's or scroll bar's paging commands: Avalonia's range controls page from their track themselves.
@@ -467,7 +467,7 @@ HAND_STYLE={
 ''',
 }
 HAND_EL={
-'Shortcut':'''<TextBlock Name="Shortcut" FontSize="10" Margin="0,2,0,0" HorizontalAlignment="Center" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource DimTextBrush}" Text="{Binding (AutomationProperties.AcceleratorKey), RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static kfc:TileKeysConverter.Instance}}">
+'Shortcut':'''<TextBlock Name="Shortcut" FlowDirection="LeftToRight" FontSize="10" Margin="0,2,0,0" HorizontalAlignment="Center" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource DimTextBrush}" Text="{Binding (AutomationProperties.AcceleratorKey), RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static kfc:TileKeysConverter.Instance}}">
 <TextBlock.IsVisible><MultiBinding Converter="{x:Static BoolConverters.And}"><Binding Path="(AutomationProperties.AcceleratorKey)" RelativeSource="{RelativeSource TemplatedParent}" Converter="{x:Static StringConverters.IsNotNullOrEmpty}"/><Binding Path="Enabled" Source="{x:Static kl:ShortcutHints.Current}"/></MultiBinding></TextBlock.IsVisible></TextBlock>
 ''',
 'PART_ContentHost':'''<ScrollViewer Name="PART_ScrollViewer" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}" VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">

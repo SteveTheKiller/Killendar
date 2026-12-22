@@ -313,6 +313,15 @@
     <sys:String x:Key="Str_About_CloseToTrayHint">عند تشغيل هذا الخيار، يُبقي إغلاق النافذة التطبيق قيد التشغيل في منطقة الإشعارات.</sys:String>
     <sys:String x:Key="Str_Tray_Open">فتح {0}</sys:String>
     <sys:String x:Key="Str_Tray_Exit">إنهاء</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">للتحديث، شغّل هذا الأمر في الطرفية:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">نسخ الأمر</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">نزّل الإصدار الجديد من صفحة الإصدار.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">فتح الصفحة</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">تعذر التحقق من التحديث الذي تم تنزيله وتم تجاهله. لم يتم تثبيت أي شيء.</sys:String>
+    <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">تعذر بدء التحديث.&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">تراجع</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">إعادة</sys:String>
+    <sys:String x:Key="Str_Card_Actions">الإجراءات</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} متاح</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateDetail">هل تريد تنزيله وتثبيته الآن؟ سيُغلق التطبيق ثم يُعاد فتحه تلقائيًا.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">تحديث</sys:String>

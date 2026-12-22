@@ -299,6 +299,15 @@
   <sys:String x:Key="Str_About_CloseToTrayHint">Khi bật, đóng cửa sổ sẽ giữ ứng dụng chạy trong vùng thông báo.</sys:String>
   <sys:String x:Key="Str_Tray_Open">Mở {0}</sys:String>
   <sys:String x:Key="Str_Tray_Exit">Thoát</sys:String>
+  <sys:String x:Key="Str_About_UpdateCommand">Để cập nhật, hãy chạy lệnh này trong terminal:</sys:String>
+  <sys:String x:Key="Str_About_CopyCommand">Sao chép lệnh</sys:String>
+  <sys:String x:Key="Str_About_UpdatePage">Tải phiên bản mới từ trang phát hành của nó.</sys:String>
+  <sys:String x:Key="Str_About_OpenPage">Mở trang</sys:String>
+  <sys:String x:Key="Str_About_UpdateNotVerified">Không thể xác minh bản cập nhật đã tải xuống nên bản cập nhật đã bị loại bỏ. Chưa có gì được cài đặt.</sys:String>
+  <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">Không thể bắt đầu cập nhật.&#10;{0}</sys:String>
+  <sys:String x:Key="Str_Kb_Undo">Hoàn tác</sys:String>
+  <sys:String x:Key="Str_Kb_Redo">Làm lại</sys:String>
+  <sys:String x:Key="Str_Card_Actions">Thao tác</sys:String>
   <sys:String x:Key="Str_About_StartupUpdateHeading">Phiên bản {0} {1} đã có sẵn</sys:String>
   <sys:String x:Key="Str_About_StartupUpdateDetail">Bạn có muốn tải xuống và cài đặt ngay bây giờ không? Ứng dụng sẽ tự động đóng và mở lại.</sys:String>
   <sys:String x:Key="Str_About_UpdateNow">Cập nhật</sys:String>

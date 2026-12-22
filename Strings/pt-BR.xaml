@@ -314,6 +314,15 @@
     <sys:String x:Key="Str_About_CloseToTrayHint">Quando ativado, fechar a janela mantém o aplicativo em execução na área de notificação.</sys:String>
     <sys:String x:Key="Str_Tray_Open">Abrir o {0}</sys:String>
     <sys:String x:Key="Str_Tray_Exit">Sair</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Para atualizar, execute isto em um terminal:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Copiar comando</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Baixe a nova versão na página de lançamento dela.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Abrir página</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">Não foi possível verificar a atualização baixada, e ela foi descartada. Nada foi instalado.</sys:String>
+    <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">Não foi possível iniciar a atualização.&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Desfazer</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Refazer</sys:String>
+    <sys:String x:Key="Str_Card_Actions">Ações</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">O {0} {1} está disponível</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateDetail">Deseja baixá-lo e instalá-lo agora? O aplicativo será fechado e reaberto automaticamente.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Atualizar</sys:String>

@@ -14,6 +14,18 @@ using System.Windows.Threading;
 
 namespace Killendar.Controls
 {
+    /// <summary>When two names in the file dialog are the same folder. docs and Docs are one folder on Windows and two on Linux.</summary>
+    internal static class PathNames
+    {
+#if NET48 || WINDOWS
+        internal const StringComparison Comparison = StringComparison.OrdinalIgnoreCase;
+        internal static readonly StringComparer Comparer = StringComparer.OrdinalIgnoreCase;
+#else
+        internal const StringComparison Comparison = StringComparison.Ordinal;
+        internal static readonly StringComparer Comparer = StringComparer.Ordinal;
+#endif
+    }
+
     // ═══════════════════════════════════════════════════════════
     //  FOLDER TREE  -  the file dialog's left pane, above places
     // ═══════════════════════════════════════════════════════════
@@ -40,7 +52,7 @@ namespace Killendar.Controls
 
         // Drives get their own treatment: always expandable, never disappear mid-session, and
         // their label is "Local Disk (C:)" rather than a bare folder name.
-        public bool IsDrive { get; }
+        public bool IsDrive { get; private init; }
 
         public ObservableCollection<FolderNode> Children { get; } = new();
 
@@ -50,6 +62,9 @@ namespace Killendar.Controls
             Name = name;
             if (mayHaveChildren) Children.Add(Placeholder);
         }
+
+        /// <summary>A disk at the top of the tree, under the name given.</summary>
+        internal static FolderNode Disk(string path, string name) => new(path, name, true) { IsDrive = true };
 
         public FolderNode(DriveInfo d)
         {
@@ -68,12 +83,15 @@ namespace Killendar.Controls
                 // VolumeLabel throws on a drive that is not ready (empty optical, disconnected
                 // share), which is exactly when we still want to show the letter.
                 if (d.IsReady && !string.IsNullOrWhiteSpace(d.VolumeLabel))
-                    return d.VolumeLabel + " (" + letter + ")";
+                    return DriveLabel(letter, d.VolumeLabel);
             }
             catch (IOException) { }
             catch (UnauthorizedAccessException) { }
             return letter;
         }
+
+        // The marks keep the colon after the letter inside a right-to-left name.
+        internal static string DriveLabel(string letter, string volume) => volume + " (" + Services.BidiText.LeftToRight(letter) + ")";
 
         public bool IsLoaded { get; private set; }
 
@@ -160,13 +178,13 @@ namespace Killendar.Controls
                 string path = Path;
                 var fresh = await Task.Run(() => ChildEnumerator(path)).ConfigureAwait(true);
 
-                var byName = new Dictionary<string, FolderNode>(StringComparer.OrdinalIgnoreCase);
+                var byName = new Dictionary<string, FolderNode>(PathNames.Comparer);
                 foreach (var n in fresh) byName[n.Name] = n;
 
                 for (int i = Children.Count - 1; i >= 0; i--)
                     if (!byName.ContainsKey(Children[i].Name)) Children.RemoveAt(i);
 
-                var have = new Dictionary<string, FolderNode>(StringComparer.OrdinalIgnoreCase);
+                var have = new Dictionary<string, FolderNode>(PathNames.Comparer);
                 foreach (var c in Children) have[c.Name] = c;
 
                 for (int i = 0; i < fresh.Count; i++)

@@ -313,6 +313,15 @@
     <sys:String x:Key="Str_About_CloseToTrayHint">כשהאפשרות פעילה, סגירת החלון משאירה את האפליקציה פועלת באזור ההודעות.</sys:String>
     <sys:String x:Key="Str_Tray_Open">פתיחת {0}</sys:String>
     <sys:String x:Key="Str_Tray_Exit">יציאה</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">לעדכון, הריצו את זה במסוף:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">העתקת הפקודה</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">הורידו את הגרסה החדשה מדף ההפצה שלה.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">פתיחת הדף</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">לא ניתן היה לאמת את העדכון שהורד והוא נמחק. דבר לא הותקן.</sys:String>
+    <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">לא ניתן היה להפעיל את העדכון.&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">ביטול פעולה</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">ביצוע חוזר</sys:String>
+    <sys:String x:Key="Str_Card_Actions">פעולות</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} זמין</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateDetail">האם להוריד ולהתקין אותו כעת? היישום ייסגר ויופעל מחדש באופן אוטומטי.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">עדכון</sys:String>

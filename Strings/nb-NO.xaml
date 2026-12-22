@@ -314,6 +314,15 @@
     <sys:String x:Key="Str_About_CloseToTrayHint">Når dette er på, fortsetter appen å kjøre i systemstatusfeltet når du lukker vinduet.</sys:String>
     <sys:String x:Key="Str_Tray_Open">Åpne {0}</sys:String>
     <sys:String x:Key="Str_Tray_Exit">Avslutt</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Kjør dette i en terminal for å oppdatere:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Kopier kommandoen</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Last ned den nye versjonen fra utgivelsessiden.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Åpne siden</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">Den nedlastede oppdateringen kunne ikke bekreftes og ble forkastet. Ingenting ble installert.</sys:String>
+    <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">Oppdateringen kunne ikke starte.&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Angre</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Gjør om</sys:String>
+    <sys:String x:Key="Str_Card_Actions">Handlinger</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} er tilgjengelig</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateDetail">Vil du laste den ned og installere den nå? Appen lukkes og åpnes på nytt automatisk.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Oppdater</sys:String>

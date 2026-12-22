@@ -452,7 +452,13 @@ namespace Killendar.Controls
         public bool? ShowDialog(Window? owner)
         {
             if (owner != null && owner.IsVisible) Owner = owner;
+            Prepare();
+            return ShowDialog();
+        }
 
+        /// <summary>Everything ShowDialog sets up before the window shows. Tests show a prepared window without the modal loop.</summary>
+        internal void Prepare()
+        {
             AcceptButton.Content = Loc(_mode switch
             {
                 FileDialogMode.Save   => "Str_Btn_Save",
@@ -521,8 +527,6 @@ namespace Killendar.Controls
                 FileNameBox.Select(0, dot > 0 ? dot : seedName.Length);
             }
             else FileNameBox.CaretIndex = FileNameBox.Text.Length;
-
-            return ShowDialog();
         }
 
         // ── Filters ──────────────────────────────────────────────────────────────
@@ -689,7 +693,7 @@ namespace Killendar.Controls
             List<(string? Label, string Path, bool Pinned, bool Check)> candidates, Func<string, bool> exists, TimeSpan timeout)
         {
             var checkedPaths = await ExistingFoldersAsync(candidates.Where(c => c.Check).Select(c => c.Path), exists, timeout);
-            var keep = new HashSet<string>(checkedPaths, StringComparer.OrdinalIgnoreCase);
+            var keep = new HashSet<string>(checkedPaths, PathNames.Comparer);
             return candidates.Where(c => !c.Check || keep.Contains(c.Path))
                              .Select(c => (c.Label, c.Path, c.Pinned)).ToList();
         }
@@ -699,7 +703,7 @@ namespace Killendar.Controls
         private static List<(string? Label, string Path, bool Pinned, bool Check)> CollectPlaces(List<string> pinnedPaths, string localDisk)
         {
             var found = new List<(string? Label, string Path, bool Pinned, bool Check)>();
-            var added = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var added = new HashSet<string>(PathNames.Comparer);
 
             foreach (var p in pinnedPaths)
                 if (added.Add(p.TrimEnd('\\'))) found.Add((null, p, true, true));
@@ -708,7 +712,7 @@ namespace Killendar.Controls
                 if (added.Add(place.Path.TrimEnd('\\'))) found.Add((place.Label.Length > 0 ? place.Label : null, place.Path, false, false));
 
 #if !(NET48 || WINDOWS)
-            foreach (var (label, path) in MountedPlaces())
+            foreach (var (label, path) in MountedPlaces(localDisk))
                 if (added.Add(path)) found.Add((label, path, false, true));
             return found;
 #else
@@ -881,7 +885,7 @@ namespace Killendar.Controls
         {
             string p = path.TrimEnd('\\');
             bool Is(string other) => other.Length > 0 &&
-                p.Equals(other.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase);
+                p.Equals(other.TrimEnd('\\'), PathNames.Comparison);
 
             if (Is(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)))  return Loc("Str_QA_Home");
             if (Is(Environment.GetFolderPath(Environment.SpecialFolder.Desktop)))      return Loc("Str_QA_Desktop");
@@ -897,7 +901,7 @@ namespace Killendar.Controls
         private void PinPlace(string path)
         {
             var list = PinnedPaths();
-            if (list.Any(p => p.TrimEnd('\\').Equals(path.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)))
+            if (list.Any(p => p.TrimEnd('\\').Equals(path.TrimEnd('\\'), PathNames.Comparison)))
                 return;
             list.Add(path);
             Services.ThemeManager.SetSetting(PinnedKey, string.Join("|", list));
@@ -918,7 +922,7 @@ namespace Killendar.Controls
         {
             if (_placesMenuPlace is not { Pinned: true } pl) return;
             var list = PinnedPaths()
-                .Where(p => !p.TrimEnd('\\').Equals(pl.Path.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase))
+                .Where(p => !p.TrimEnd('\\').Equals(pl.Path.TrimEnd('\\'), PathNames.Comparison))
                 .ToList();
             Services.ThemeManager.SetSetting(PinnedKey, string.Join("|", list));
             BuildPlaces();
@@ -944,7 +948,7 @@ namespace Killendar.Controls
             bool was = _navigating;
             _navigating = true;
             PlacesList.SelectedItem = _currentDir.Length == 0 ? null : Places.FirstOrDefault(p =>
-                p.Path.TrimEnd('\\').Equals(_currentDir.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase));
+                p.Path.TrimEnd('\\').Equals(_currentDir.TrimEnd('\\'), PathNames.Comparison));
             _navigating = was;
         }
 
@@ -966,7 +970,7 @@ namespace Killendar.Controls
         }
 
         private static string Loc(string key)
-            => Application.Current.TryFindResource(key) as string ?? key;
+            => Application.Current?.TryFindResource(key) as string ?? key;
 
         // ── Navigation ───────────────────────────────────────────────────────────
 
@@ -1037,7 +1041,8 @@ namespace Killendar.Controls
         private async Task FillTreeRootsAsync()
         {
             List<FolderNode> roots;
-            try { roots = await OnStaWorker(ReadyDriveNodes, ProbeTimeout, "drives"); }
+            string localDisk = Loc("Str_QA_LocalDisk");
+            try { roots = await OnStaWorker(() => ReadyDriveNodes(localDisk), ProbeTimeout, "drives"); }
             catch { _treeStarted = false; return; }
             foreach (var root in roots) TreeRoots.Add(root);
             // The first listing may have finished before the roots existed, leaving nothing revealed.
@@ -1045,8 +1050,12 @@ namespace Killendar.Controls
         }
 
         /// <summary>Runs on a worker; FolderNode is plain data, so the nodes can be built there.</summary>
-        private static List<FolderNode> ReadyDriveNodes()
+        private static List<FolderNode> ReadyDriveNodes(string localDisk)
         {
+#if !(NET48 || WINDOWS)
+            // Every kernel mount is a "drive" to DriveInfo here; the tree starts at the disks people use.
+            return MountedRoots(localDisk);
+#else
             var roots = new List<FolderNode>();
             DriveInfo[] drives;
             try { drives = DriveInfo.GetDrives(); }
@@ -1061,6 +1070,7 @@ namespace Killendar.Controls
                 if (ready) roots.Add(new FolderNode(d));
             }
             return roots;
+#endif
         }
 
         /// <summary>Places-list twin of SyncTreeEdgeFades: same ramp, same rules.</summary>
@@ -1292,7 +1302,7 @@ namespace Killendar.Controls
         private static void RecordRecent(string dir)
         {
             var list = LoadRecents();
-            list.RemoveAll(p => p.TrimEnd('\\').Equals(dir.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase));
+            list.RemoveAll(p => p.TrimEnd('\\').Equals(dir.TrimEnd('\\'), PathNames.Comparison));
             list.Insert(0, dir);
             if (list.Count > RecentsMax) list.RemoveRange(RecentsMax, list.Count - RecentsMax);
             Services.ThemeManager.SetSetting(RecentsKey, string.Join("|", list));

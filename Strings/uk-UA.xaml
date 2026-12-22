@@ -314,6 +314,15 @@
     <sys:String x:Key="Str_About_CloseToTrayHint">Якщо ввімкнено, після закриття вікна застосунок продовжує працювати в області сповіщень.</sys:String>
     <sys:String x:Key="Str_Tray_Open">Відкрити {0}</sys:String>
     <sys:String x:Key="Str_Tray_Exit">Вийти</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Щоб оновити, виконайте це в терміналі:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Копіювати команду</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Завантажте нову версію зі сторінки її випуску.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Відкрити сторінку</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">Не вдалося перевірити завантажене оновлення, тому його відхилено. Нічого не встановлено.</sys:String>
+    <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">Не вдалося запустити оновлення.&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Скасувати</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Повторити</sys:String>
+    <sys:String x:Key="Str_Card_Actions">Дії</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">Доступний {0} {1}</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateDetail">Завантажити та встановити зараз? Програма закриється та відкриється знову автоматично.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Оновити</sys:String>

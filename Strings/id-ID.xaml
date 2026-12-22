@@ -313,6 +313,15 @@
     <sys:String x:Key="Str_About_CloseToTrayHint">Jika aktif, menutup jendela membuat aplikasi tetap berjalan di area notifikasi.</sys:String>
     <sys:String x:Key="Str_Tray_Open">Buka {0}</sys:String>
     <sys:String x:Key="Str_Tray_Exit">Keluar</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Untuk memperbarui, jalankan ini di terminal:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Salin perintah</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Unduh versi baru dari halaman rilisnya.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Buka halaman</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">Pembaruan yang diunduh tidak dapat diverifikasi dan dibuang. Tidak ada yang diinstal.</sys:String>
+    <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">Pembaruan tidak dapat dimulai.&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Urungkan</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Ulangi</sys:String>
+    <sys:String x:Key="Str_Card_Actions">Tindakan</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} tersedia</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateDetail">Apakah Anda ingin mengunduh dan memasangnya sekarang? Aplikasi akan menutup dan terbuka kembali secara otomatis.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Perbarui</sys:String>

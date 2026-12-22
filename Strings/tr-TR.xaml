@@ -258,6 +258,15 @@
     <sys:String x:Key="Str_About_CloseToTrayHint">Bu açıkken pencereyi kapatmak uygulamayı bildirim alanında çalışır durumda tutar.</sys:String>
     <sys:String x:Key="Str_Tray_Open">{0} uygulamasını aç</sys:String>
     <sys:String x:Key="Str_Tray_Exit">Çıkış</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Güncellemek için bunu bir terminalde çalıştırın:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Komutu kopyala</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Yeni sürümü sürüm sayfasından indirin.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Sayfayı aç</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">İndirilen güncelleme doğrulanamadı ve silindi. Hiçbir şey yüklenmedi.</sys:String>
+    <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">Güncelleme başlatılamadı.&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Geri al</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Yinele</sys:String>
+    <sys:String x:Key="Str_Card_Actions">Eylemler</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} kullanılabilir</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateDetail">Şimdi indirip yüklemek ister misiniz? Uygulama kapanacak ve otomatik olarak yeniden açılacak.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Güncelle</sys:String>

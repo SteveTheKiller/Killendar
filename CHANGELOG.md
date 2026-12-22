@@ -18,6 +18,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The tabs for the views you aren't in have a thin divider between them.
 - In the 98SE theme, the names on those tabs can be read under a dark Windows contrast theme, and a line marks the open tab.
 - On Linux, Killendar's name sits beside its icon in the title bar, What's new and the dialogs instead of a few pixels above, About names the publisher and shows the right release date, clicking a slider's track moves it, and a maximized window goes back to its earlier size.
+- Update now says so when a downloaded update can't be verified or the update can't start, instead of only opening the releases page or doing nothing.
 
 ### Changed
 
@@ -30,6 +31,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Added
 
 - Ctrl+Shift+Plus and Ctrl+Shift+Minus make the whole app bigger or smaller, and Ctrl+Shift+0 puts it back to 100%, like the mouse wheel over the name in the title bar.
+- On Linux, About and the startup check offer new versions. The .deb and .rpm show the command that installs the update, and the .tar.gz opens the release page.
+- On Linux, Killendar switches to the Black theme while the desktop asks for high contrast, then goes back to your own. Alt+drag moves a window and Alt+right-drag sizes it, as on Windows.
+- Right-clicking a text box shows Undo, Redo and Select All with Cut, Copy and Paste, on Linux too.
 
 ## [2.0.0] - 2026-12-18
 

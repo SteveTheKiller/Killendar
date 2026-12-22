@@ -258,6 +258,15 @@
     <sys:String x:Key="Str_About_CloseToTrayHint">এটি চালু থাকলে, উইন্ডো বন্ধ করলেও অ্যাপটি নোটিফিকেশন এরিয়াতে চলতে থাকে।</sys:String>
     <sys:String x:Key="Str_Tray_Open">{0} খুলুন</sys:String>
     <sys:String x:Key="Str_Tray_Exit">প্রস্থান</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">আপডেট করতে টার্মিনালে এটি চালান:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">কমান্ড কপি করুন</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">নতুন সংস্করণটি তার রিলিজ পাতা থেকে ডাউনলোড করুন।</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">পাতা খুলুন</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">ডাউনলোড করা আপডেটটি যাচাই করা যায়নি এবং এটি বাতিল করা হয়েছে। কিছুই ইনস্টল করা হয়নি।</sys:String>
+    <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">আপডেট শুরু করা যায়নি।&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">আনডু</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">রিডু</sys:String>
+    <sys:String x:Key="Str_Card_Actions">অ্যাকশন</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} উপলব্ধ</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateDetail">এখনই এটি ডাউনলোড করে ইনস্টল করবেন? অ্যাপটি বন্ধ হয়ে স্বয়ংক্রিয়ভাবে আবার খুলবে।</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">আপডেট</sys:String>

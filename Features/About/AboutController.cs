@@ -134,6 +134,9 @@ namespace Killendar.Features.About
 
             // Never stack the prompt on a dialog the user already has open.
             if (!_host.Window.IsVisible || _host.Window.OwnedWindows.Count > 0) return;
+#if !NET48 && !WINDOWS
+            if (OtherWay(tag, startup: true)) return;   // Linux/Kit/LinuxUpdate.cs
+#endif
             var dlg = new ConfirmDialog(
                 string.Format(_host.Loc("Str_About_StartupUpdateHeading"), AppInfo.DisplayName, tag),
                 _host.Loc("Str_About_StartupUpdateDetail"),
@@ -153,8 +156,8 @@ namespace Killendar.Features.About
 
             // Only the quoted alias goes here; the prefix and the surrounding hyperlink live in the
             // XAML. 0x201C / 0x201D are the curly quotes, built from codepoints so this line adds no
-            // non-ASCII bytes to the source.
-            _host.Alias        = (char)0x201C + AppInfo.AkaName + (char)0x201D;
+            // non-ASCII bytes to the source. Marked, so a right-to-left window keeps a quote at each end.
+            _host.Alias        = BidiText.LeftToRight((char)0x201C + AppInfo.AkaName + (char)0x201D)!;
             _host.AliasVisible = false;
             _host.Publisher    = _host.Loc("Str_About_Computing");
             _host.Thumbprint   = _host.Loc("Str_About_Computing");
@@ -241,6 +244,9 @@ namespace Killendar.Features.About
         {
             var tag = _updateTag;
             if (string.IsNullOrEmpty(tag) || _updating) return;
+#if !NET48 && !WINDOWS
+            if (OtherWay(tag!, startup: false)) return;   // Linux/Kit/LinuxUpdate.cs
+#endif
 
             var dlg = new ConfirmDialog(
                 string.Format(_host.Loc("Str_About_UpdateHeading"), AppInfo.DisplayName, tag),
@@ -266,6 +272,15 @@ namespace Killendar.Features.About
             try
             {
                 newExe = await _updates.DownloadAsync(tag!);
+            }
+            catch (UpdateVerificationException ex)
+            {
+                // The download arrived but was refused, so the releases page is no remedy: say so.
+                _updating           = false;
+                _host.UpdateEnabled = true;
+                _host.UpdateText    = string.Format(_host.Loc("Str_About_UpdateAvailable"), tag);
+                UpdateNotVerified(ex);
+                return;
             }
             catch
             {
@@ -299,7 +314,7 @@ namespace Killendar.Features.About
             // verifies the release, which takes seconds.
             string version = tag!.TrimStart('v', 'V');
             try { await System.Threading.Tasks.Task.Run(() => _updates.StartSwap(newExe, version)); }
-            catch
+            catch (Exception ex)
             {
                 AfterUpdateHandoff(false);
                 UpdateShutdownCanceled();
@@ -307,6 +322,7 @@ namespace Killendar.Features.About
                 _updating           = false;
                 _host.UpdateEnabled = true;
                 _host.UpdateText    = string.Format(_host.Loc("Str_About_UpdateAvailable"), tag);
+                UpdateHandoffFailed(ex);
                 return;
             }
             // From here the helper is waiting for this process to exit and will replace its exe,
@@ -321,5 +337,13 @@ namespace Killendar.Features.About
             }
             catch { /* The helper finishes once the app does close. */ }
         }
+
+        /// <summary>Tells the user a downloaded update was refused by its checksum or signature. Each app
+        /// implements it in its own AboutController.Extras.cs; an app that does not still compiles.</summary>
+        partial void UpdateNotVerified(Exception failure);
+
+        /// <summary>Tells the user the update could not start, which a declined UAC prompt also lands on.
+        /// Each app implements it in its own AboutController.Extras.cs; an app that does not still compiles.</summary>
+        partial void UpdateHandoffFailed(Exception failure);
     }
 }

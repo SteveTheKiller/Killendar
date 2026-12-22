@@ -1,3 +1,8 @@
+using System;
+using System.ComponentModel;
+using Killendar.Controls;
+using Killendar.Services;
+
 namespace Killendar.Features.About
 {
     /// <summary>What Update now asks the window before the app shuts down: a pending appointment
@@ -32,5 +37,21 @@ namespace Killendar.Features.About
         /// <summary>False when the host holds a draft the user chose to keep editing.</summary>
         internal static bool AllowsShutdown(object host) =>
             host is not IAboutDraftGuard guard || guard.ConfirmDraftBeforeExit();
+
+        partial void UpdateNotVerified(Exception failure) => Tell(_host.Loc("Str_About_UpdateNotVerified"));
+
+        partial void UpdateHandoffFailed(Exception failure)
+        {
+            if (HandoffFailureText(failure, _host.Loc) is string text) Tell(text);
+        }
+
+        private void Tell(string text) =>
+            new ConfirmDialog(AppInfo.DisplayName, text, _host.Loc("Str_Btn_OK"), notice: true) { Owner = _host.Window }.ShowDialog();
+
+        private const int UacDeclined = 1223;
+
+        /// <summary>What to tell the user, or null when the user said no to the UAC prompt.</summary>
+        internal static string? HandoffFailureText(Exception failure, Func<string, string> loc) =>
+            failure is Win32Exception { NativeErrorCode: UacDeclined } ? null : string.Format(loc("Str_About_UpdateFailed"), failure.Message);
     }
 }

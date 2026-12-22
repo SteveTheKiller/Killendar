@@ -314,6 +314,15 @@
     <sys:String x:Key="Str_About_CloseToTrayHint">Қосулы болса, терезені жапқанда қолданба хабарландыру аймағында жұмысын жалғастырады.</sys:String>
     <sys:String x:Key="Str_Tray_Open">{0} ашу</sys:String>
     <sys:String x:Key="Str_Tray_Exit">Шығу</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Жаңарту үшін терминалда мынаны орындаңыз:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Команданы көшіру</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Жаңа нұсқаны оның шығарылым бетінен жүктеп алыңыз.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Бетті ашу</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">Жүктелген жаңартуды тексеру мүмкін болмады, сондықтан ол жойылды. Ештеңе орнатылған жоқ.</sys:String>
+    <sys:String x:Key="Str_About_UpdateFailed" xml:space="preserve">Жаңартуды бастау мүмкін болмады.&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Болдырмау</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Қайталау</sys:String>
+    <sys:String x:Key="Str_Card_Actions">Әрекеттер</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} қолжетімді</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateDetail">Оны қазір жүктеп, орнатқыңыз келе ме? Қолданба автоматты түрде жабылып, қайта ашылады.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Жаңарту</sys:String>
