@@ -319,7 +319,7 @@
     <sys:String x:Key="Str_About_UpdatePage">Töltse le az új verziót a kiadási oldaláról.</sys:String>
     <sys:String x:Key="Str_About_OpenPage">Oldal megnyitása</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">A letöltött frissítést nem sikerült ellenőrizni, ezért elvetettük. Semmi sem lett telepítve.</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">A(z) {0} frissítése egy másik ablakból már megtörtént. Zárd be ezt a régebbi példányt, majd nyisd meg újra a(z) {0} alkalmazást.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">A(z) {0} frissült, miközben ez az ablak nyitva volt. Zárd be ezt az ablakot, és ha a(z) {0} az értesítési területen marad, kattints jobb gombbal az ikonjára, és válaszd a(z) {1} parancsot. Ezután nyisd meg újra a(z) {0} alkalmazást.</sys:String>
     <sys:String x:Key="Str_About_CheckFailed">Nem sikerült frissítést keresni</sys:String>
     <sys:String x:Key="Str_UpdateResult_Failed">Nem sikerült a frissítés erre: {0}</sys:String>
     <sys:String x:Key="Str_UpdateResult_StillOn">Továbbra is ezt a verziót használja: {0}.</sys:String>
