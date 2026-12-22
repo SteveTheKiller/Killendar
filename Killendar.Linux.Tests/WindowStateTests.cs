@@ -24,6 +24,19 @@ namespace Killendar.Linux.Tests
         });
 
         [Fact]
+        public Task TheWindowComesBackWhereItWasClosed() => RealWindow.Run(async _ =>
+        {
+            Settings.Set("WindowPlacement", "10,20,1010,710,0");
+            var window = new MainWindow();
+            window.Show();
+            RealWindow.Settle();
+            window.Position = new(130, 70);
+            RealWindow.Settle();
+            await CloseForGood(window);
+            Assert.Equal("130,70,1010,710,0", Settings.Get("WindowPlacement"));
+        });
+
+        [Fact]
         public Task AWindowClosedMaximizedOpensMaximized() => RealWindow.Run(async _ =>
         {
             Settings.Set("WindowPlacement", "10,20,1010,710,1");

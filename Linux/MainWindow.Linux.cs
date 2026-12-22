@@ -39,11 +39,6 @@ public partial class MainWindow : Features.About.IAboutDraftGuard
     private void MainWindow_SourceInitialized(object? sender, EventArgs e) { }
     private void InitChromeExtras() { }
     private void RestoreWindowPlacement() => WindowPlacement.Restore(this, ThemeManager.GetSetting);
-    protected override void OnClosed(EventArgs e)
-    {
-        WindowPlacement.Save(this, ThemeManager.SetSetting);
-        base.OnClosed(e);
-    }
     private void MinimizeBtn_Click(object? sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
     private void MaximizeBtn_Click(object? sender, RoutedEventArgs e) => WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
     private void CloseBtn_Click(object? sender, RoutedEventArgs e) => Close();
@@ -104,6 +99,8 @@ public partial class MainWindow : Features.About.IAboutDraftGuard
             if (Anim.FadeOutAndClose(this, ref _closeFaded)) { e.Cancel = true; return; }
         }
         base.OnClosing(e);
+        // Saved here, because a closed window no longer knows where it was.
+        if (!e.Cancel) WindowPlacement.Save(this, ThemeManager.SetSetting);
     }
 
     // ---- Start options for the render checks ----
