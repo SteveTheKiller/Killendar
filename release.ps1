@@ -7,7 +7,7 @@
 #   .\test.ps1                 # run first; release does not repeat the tests
 #   .\release.ps1              # full release for the version in the csproj
 #   .\release.ps1 -DryRun      # everything except the site push, tag push and gh release
-#   .\release.ps1 -SkipSign    # local test build only - never release unsigned
+#   .\release.ps1 -SkipSign -DryRun # local test build only - never release unsigned
 #   .\release.ps1 -Choco       # also pack/push the Chocolatey package after the release
 #
 # winget is NOT submitted from here. Like KillerScan, this repo has
@@ -38,6 +38,8 @@ function Fail([string]$Message) {
     Write-Host "ERROR: $Message" -ForegroundColor Red
     exit 1
 }
+
+if ($SkipSign -and -not $DryRun) { Fail '-SkipSign is only allowed with -DryRun. Unsigned builds cannot be published.' }
 
 function Step([string]$Message) {
     Write-Host ""
