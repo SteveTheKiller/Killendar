@@ -343,7 +343,8 @@ catch { Fail $_.Exception.Message }
 $deb = Join-Path $publishDir 'Killendar-linux-amd64.deb'
 $rpm = Join-Path $publishDir 'Killendar-linux-x86_64.rpm'
 $tgz = Join-Path $publishDir 'Killendar-linux-x86_64.tar.gz'
-foreach ($f in $deb, $rpm, $tgz) { if (-not (Test-Path $f)) { Fail "Linux package not produced: $f" } }
+$appImage = Join-Path $publishDir 'Killendar-x86_64.AppImage'
+foreach ($f in $deb, $rpm, $tgz, $appImage) { if (-not (Test-Path $f)) { Fail "Linux package not produced: $f" } }
 
 Step "Building the Android app"
 try { & (Join-Path $PSScriptRoot 'build\package-android.ps1') -Version $Version -OutputDir $publishDir }
@@ -367,9 +368,11 @@ $debHash  = (Get-FileHash $deb -Algorithm SHA256).Hash
 $apkHash  = (Get-FileHash $apk -Algorithm SHA256).Hash
 $rpmHash  = (Get-FileHash $rpm -Algorithm SHA256).Hash
 $tgzHash  = (Get-FileHash $tgz -Algorithm SHA256).Hash
+$appImageHash = (Get-FileHash $appImage -Algorithm SHA256).Hash
 $debMB    = '{0:N2} MB' -f ((Get-Item $deb).Length / 1MB)
 $rpmMB    = '{0:N2} MB' -f ((Get-Item $rpm).Length / 1MB)
 $tgzMB    = '{0:N2} MB' -f ((Get-Item $tgz).Length / 1MB)
+$appImageMB = '{0:N2} MB' -f ((Get-Item $appImage).Length / 1MB)
 $apkMB    = '{0:N2} MB' -f ((Get-Item $apk).Length / 1MB)
 $sumsFile = Join-Path $publishDir 'SHA256SUMS.txt'
 # A Linux AppImage update takes only a signed list that names the release it is offered, so an older signed list can't
@@ -380,6 +383,7 @@ $sumsLines = @(
     ('{0,-30} {1}' -f 'Killendar-linux-amd64.deb', $debHash),
     ('{0,-30} {1}' -f 'Killendar-linux-x86_64.rpm', $rpmHash),
     ('{0,-30} {1}' -f 'Killendar-linux-x86_64.tar.gz', $tgzHash),
+    ('{0,-30} {1}' -f 'Killendar-x86_64.AppImage', $appImageHash),
     ('{0,-30} {1}' -f 'Killendar.apk', $apkHash),
     ('{0,-30} {1}' -f (Split-Path $srcZip -Leaf), $srcHash)
 )
@@ -485,6 +489,7 @@ $sumRows = @(
     (Format-SumRow 'Killendar-linux-amd64.deb' "Debian, Ubuntu x64, $debMB" $debHash),
     (Format-SumRow 'Killendar-linux-x86_64.rpm' "Fedora, openSUSE Leap 16, Tumbleweed x64, $rpmMB" $rpmHash),
     (Format-SumRow 'Killendar-linux-x86_64.tar.gz' "Any Linux x64, $tgzMB" $tgzHash),
+    (Format-SumRow 'Killendar-x86_64.AppImage' "Any Linux x64, no install, $appImageMB" $appImageHash),
     (Format-SumRow 'Killendar.apk' "Android 10 or newer, $apkMB" $apkHash),
     (Format-SumRow (Split-Path $srcZip -Leaf) "Source code, $srcZipMB" $srcHash)
 ) -join "`n"
@@ -512,7 +517,7 @@ if ($DryRun) {
     Write-Host "DryRun: would write these release facts and commit them:" -ForegroundColor Yellow
     Write-Host "  version  : Killendar v$Version"
     Write-Host "  released : $releaseDate"
-    Write-Host "  checksums: Killendar.exe $exeMB, .deb $debMB, .rpm $rpmMB, .tar.gz $tgzMB, Killendar.apk $apkMB, source $srcZipMB"
+    Write-Host "  checksums: Killendar.exe $exeMB, .deb $debMB, .rpm $rpmMB, .tar.gz $tgzMB, AppImage $appImageMB, Killendar.apk $apkMB, source $srcZipMB"
     Write-Host "  verEgg   : v$Version on index, about, technical, howto"
     Write-Host "  README   : source zip link -> $Tag$(if ($readmeNew -eq $readmeRaw) { ' (already current)' })"
     Write-Host "DryRun: working tree left untouched." -ForegroundColor Yellow
@@ -612,6 +617,7 @@ if ($DryRun) {
     Write-Host "  Killendar-linux-amd64.deb ($debMB)"
     Write-Host "  Killendar-linux-x86_64.rpm ($rpmMB)"
     Write-Host "  Killendar-linux-x86_64.tar.gz ($tgzMB)"
+    Write-Host "  Killendar-x86_64.AppImage ($appImageMB)"
     Write-Host "  Killendar.apk ($apkMB)"
     Write-Host "  $(Split-Path $srcZip -Leaf) ($srcZipMB)"
     Write-Host "  SHA256SUMS.txt"
@@ -633,7 +639,7 @@ if ($LASTEXITCODE -ne 0) { Fail 'Tag push failed' }
 # winget-pkgs; Killendar's first submission was microsoft/winget-pkgs#412769 (v1.0.0, by hand
 # with `komac new`), so the workflow only works for releases after that merged.
 Step "Creating GitHub release"
-gh release create $Tag $exe $deb $rpm $tgz $apk $srcZip $sumsFiles --title "Killendar $Tag" --notes-file $notesFile --verify-tag
+gh release create $Tag $exe $deb $rpm $tgz $appImage $apk $srcZip $sumsFiles --title "Killendar $Tag" --notes-file $notesFile --verify-tag
 if ($LASTEXITCODE -ne 0) { Fail 'gh release create failed' }
 
 Step "Publishing the Linux packages to packages.killertools.net"
