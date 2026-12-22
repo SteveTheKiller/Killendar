@@ -296,7 +296,7 @@ namespace Killendar.Screens
             if (overlaps.Count > 0)
             {
                 string first = App.Calendar.TitleOf(overlaps[0]);
-                said += (said[^1] == '.' ? " " : ". ") + (overlaps.Count == 1 ? W.Of("Status_Overlaps", first) : W.Of("Status_OverlapsMore", first, overlaps.Count - 1));
+                said = UiText.ThenSentence(said, overlaps.Count == 1 ? W.Of("Status_Overlaps", first) : W.Of("Status_OverlapsMore", first, overlaps.Count - 1));
             }
             App.Close(this);
             App.Calendar.Show(App.Calendar.Kind, saved.Start.Date);

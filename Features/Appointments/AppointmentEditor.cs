@@ -703,7 +703,7 @@ namespace Killendar.Features
             var overlaps = _store.Overlapping(saved);
             if (overlaps.Count == 0) return status;
             string first = string.IsNullOrWhiteSpace(overlaps[0].Title) ? _view.Loc("Str_Cal_NoTitle") : overlaps[0].Title;
-            return status + " " + (overlaps.Count == 1
+            return UiText.ThenSentence(status, overlaps.Count == 1
                 ? string.Format(_view.Loc("Str_Status_Overlaps"), first)
                 : string.Format(_view.Loc("Str_Status_OverlapsMore"), first, overlaps.Count - 1));
         }

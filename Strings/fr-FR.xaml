@@ -577,7 +577,7 @@
     <sys:String x:Key="Str_Status_TplUndo">Annuler</sys:String>
     <sys:String x:Key="Str_Tpl_NeedsTitle">Donnez un titre au rendez-vous pour nommer le modèle.</sys:String>
     <sys:String x:Key="Str_Status_Overlaps">Il chevauche {0}.</sys:String>
-    <sys:String x:Key="Str_Status_OverlapsMore">Il chevauche {0} et {1} autres.</sys:String>
+    <sys:String x:Key="Str_Status_OverlapsMore">Il chevauche {0} et {1} de plus.</sys:String>
     <sys:String x:Key="Str_KS_Duplicate">Dupliquer le rendez-vous en cours de modification</sys:String>
     <sys:String x:Key="Str_KS_Nudge">Déplacer le rendez-vous en cours de 15 minutes ou d’un jour</sys:String>
     <sys:String x:Key="Str_Fld_Meeting">RÉUNION</sys:String>

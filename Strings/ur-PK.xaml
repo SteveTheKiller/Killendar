@@ -669,7 +669,7 @@
     <sys:String x:Key="Str_Status_TplUndo">کالعدم کریں</sys:String>
     <sys:String x:Key="Str_Tpl_NeedsTitle">ٹیمپلیٹ کا نام رکھنے کے لیے اپائنٹمنٹ کو عنوان دیں۔</sys:String>
     <sys:String x:Key="Str_Status_Overlaps">یہ {0} سے ٹکراتی ہے۔</sys:String>
-    <sys:String x:Key="Str_Status_OverlapsMore">یہ {0} اور {1} مزید سے ٹکراتی ہے۔</sys:String>
+    <sys:String x:Key="Str_Status_OverlapsMore">یہ {0} اور مزید {1} سے ٹکراتی ہے۔</sys:String>
     <sys:String x:Key="Str_KS_Duplicate">زیر ترمیم اپائنٹمنٹ کی نقل بنائیں</sys:String>
     <sys:String x:Key="Str_KS_Nudge">زیر ترمیم اپائنٹمنٹ کو 15 منٹ یا ایک دن آگے پیچھے کریں</sys:String>
     <sys:String x:Key="Str_Fld_Meeting">میٹنگ</sys:String>

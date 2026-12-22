@@ -577,7 +577,7 @@
     <sys:String x:Key="Str_Status_TplUndo">Geri al</sys:String>
     <sys:String x:Key="Str_Tpl_NeedsTitle">Şablona ad vermek için randevuya bir başlık verin.</sys:String>
     <sys:String x:Key="Str_Status_Overlaps">{0} ile çakışıyor.</sys:String>
-    <sys:String x:Key="Str_Status_OverlapsMore">{0} ve {1} randevu daha ile çakışıyor.</sys:String>
+    <sys:String x:Key="Str_Status_OverlapsMore">{0} ve {1} randevu ile daha çakışıyor.</sys:String>
     <sys:String x:Key="Str_KS_Duplicate">Düzenlenen randevuyu çoğalt</sys:String>
     <sys:String x:Key="Str_KS_Nudge">Düzenlenen randevuyu 15 dakika veya bir gün taşı</sys:String>
     <sys:String x:Key="Str_Fld_Meeting">TOPLANTI</sys:String>

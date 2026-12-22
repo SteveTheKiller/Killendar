@@ -599,7 +599,7 @@
     <sys:String x:Key="Str_Status_TplUndo">Cofnij</sys:String>
     <sys:String x:Key="Str_Tpl_NeedsTitle">Nadaj spotkaniu tytuł, aby nazwać szablon.</sys:String>
     <sys:String x:Key="Str_Status_Overlaps">Nakłada się na {0}.</sys:String>
-    <sys:String x:Key="Str_Status_OverlapsMore">Nakłada się na {0} i {1} innych.</sys:String>
+    <sys:String x:Key="Str_Status_OverlapsMore">Nakłada się na {0} i jeszcze {1}.</sys:String>
     <sys:String x:Key="Str_KS_Duplicate">Duplikuj edytowane spotkanie</sys:String>
     <sys:String x:Key="Str_KS_Nudge">Przesuń edytowane spotkanie o 15 minut lub dzień</sys:String>
     <sys:String x:Key="Str_Fld_Meeting">SPOTKANIE</sys:String>

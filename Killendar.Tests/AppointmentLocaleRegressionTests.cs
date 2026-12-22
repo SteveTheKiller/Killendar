@@ -162,7 +162,9 @@ namespace Killendar.Tests
         public Window Window => null!;
         public string? Error { get; private set; }
         public bool Closed { get; private set; }
-        public string Loc(string key) => key;
+        /// <summary>A language's own text, for a test about the words. Without it, Loc answers with the key.</summary>
+        internal System.Collections.Generic.Dictionary<string, string>? Words;
+        public string Loc(string key) => Words != null && Words.TryGetValue(key, out var text) ? text : key;
         internal string LastStatus = "";
         public void SetStatus(string text) => LastStatus = text;
         internal bool DiscardAnswer = true;

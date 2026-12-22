@@ -577,7 +577,7 @@
     <sys:String x:Key="Str_Status_TplUndo">পূর্বাবস্থায় ফেরান</sys:String>
     <sys:String x:Key="Str_Tpl_NeedsTitle">টেমপ্লেটের নাম দিতে অ্যাপয়েন্টমেন্টের একটি শিরোনাম দিন।</sys:String>
     <sys:String x:Key="Str_Status_Overlaps">এটির সময় {0}-এর সাথে ওভারল্যাপ করে।</sys:String>
-    <sys:String x:Key="Str_Status_OverlapsMore">এটি {0} ও আরও {1}টির সাথে মিলে যায়।</sys:String>
+    <sys:String x:Key="Str_Status_OverlapsMore">এটির সময় {0} ও আরও {1}টির সাথে ওভারল্যাপ করে।</sys:String>
     <sys:String x:Key="Str_KS_Duplicate">সম্পাদনাধীন অ্যাপয়েন্টমেন্টের অনুলিপি করুন</sys:String>
     <sys:String x:Key="Str_KS_Nudge">সম্পাদনাধীন অ্যাপয়েন্টমেন্ট ১৫ মিনিট বা এক দিন সরান</sys:String>
     <sys:String x:Key="Str_Fld_Meeting">সভা</sys:String>

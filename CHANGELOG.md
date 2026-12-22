@@ -24,6 +24,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, closing Killendar to the tray asks about an open draft first, Show in folder and Open folder open your file manager, and the eyedropper also works on X11 desktops that don't provide one.
 - Discarding an unsaved appointment closes its panel, so the discarded text is no longer there when Killendar comes back from the tray, locked or not.
 - Locking takes the last message off the status bar, which could still show an appointment's title.
+- When a saved appointment overlaps another one, the message about it reads as two sentences instead of running together, with the right punctuation and wording in every language.
 - Update now says so when a downloaded update can't be verified or the update can't start, instead of only opening the releases page or doing nothing.
 - About says "Couldn't check for updates" when the check fails, instead of showing nothing. When your network has used up GitHub's hourly limit, the check still finds the new version.
 

@@ -577,7 +577,7 @@
     <sys:String x:Key="Str_Status_TplUndo">Zpět</sys:String>
     <sys:String x:Key="Str_Tpl_NeedsTitle">Pro pojmenování šablony zadejte název schůzky.</sys:String>
     <sys:String x:Key="Str_Status_Overlaps">Překrývá se se schůzkou {0}.</sys:String>
-    <sys:String x:Key="Str_Status_OverlapsMore">Překrývá se se schůzkou {0} a {1} dalšími.</sys:String>
+    <sys:String x:Key="Str_Status_OverlapsMore">Překrývá se se schůzkou {0} a dalšími ({1}).</sys:String>
     <sys:String x:Key="Str_KS_Duplicate">Duplikovat upravovanou schůzku</sys:String>
     <sys:String x:Key="Str_KS_Nudge">Posunout upravovanou schůzku o 15 minut nebo o den</sys:String>
     <sys:String x:Key="Str_Fld_Meeting">SCHŮZKA</sys:String>
