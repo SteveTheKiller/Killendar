@@ -76,4 +76,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">لا توجد نسخ احتياطية لهذا التقويم في المجلد بعد.</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">تُفتح النسخة الاحتياطية بكلمة مرور التقويم نفسها.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">لا توجد كلمة مرور لهذا التقويم، لذا يستطيع أي شخص يفتح المجلد قراءة نسخه الاحتياطية.</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">سياسة الخصوصية</sys:String>
 </ResourceDictionary>

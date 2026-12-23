@@ -76,4 +76,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">Klasörde henüz bu takvimin yedeği yok.</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">Yedek, takvimle aynı parolayla açılır.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">Bu takvimin parolası yok, bu yüzden klasörü açabilen herkes yedeklerini okuyabilir.</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">Gizlilik politikası</sys:String>
 </ResourceDictionary>

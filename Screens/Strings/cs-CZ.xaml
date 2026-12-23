@@ -76,4 +76,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">Ve složce zatím nejsou žádné zálohy tohoto kalendáře.</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">Záloha se otevírá stejným heslem jako kalendář.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">Tento kalendář nemá heslo, takže jeho zálohy může číst každý, kdo otevře složku.</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">Zásady ochrany soukromí</sys:String>
 </ResourceDictionary>

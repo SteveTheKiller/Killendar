@@ -76,4 +76,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">هنوز پشتیبانی از این تقویم در پوشه نیست.</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">پشتیبان با همان گذرواژهٔ تقویم باز می‌شود.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">این تقویم گذرواژه ندارد، پس هر کسی که بتواند پوشه را باز کند می‌تواند پشتیبان‌های آن را بخواند.</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">سیاست حریم خصوصی</sys:String>
 </ResourceDictionary>

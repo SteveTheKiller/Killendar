@@ -76,4 +76,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">У папці ще немає копій цього календаря.</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">Копія відкривається тим самим паролем, що й календар.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">Цей календар не має пароля, тож будь-хто, хто може відкрити папку, може прочитати його копії.</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">Політика конфіденційності</sys:String>
 </ResourceDictionary>

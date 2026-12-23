@@ -76,4 +76,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">Belum ada cadangan kalender ini di folder.</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">Cadangan dibuka dengan kata sandi yang sama dengan kalender.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">Kalender ini tidak memiliki kata sandi, jadi siapa pun yang dapat membuka folder dapat membaca cadangannya.</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">Kebijakan privasi</sys:String>
 </ResourceDictionary>

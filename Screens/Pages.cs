@@ -528,7 +528,7 @@ namespace Killendar.Screens
                 {
                     brand,
                     Description(),
-                    new StackPanel { Children = { Link("killendar.net"), Link("killendar.net/privacy"), Link("github.com/SteveTheKiller/Killendar") } },
+                    new StackPanel { Children = { Link("killendar.net"), Link("github.com/SteveTheKiller/Killendar"), Link("killendar.net/privacy", W["Phone_PrivacyPolicy"]) } },
                     new Border
                     {
                         Child = facts, Padding = new(14, 12), Background = K.P["InputFieldBrush"],
@@ -567,9 +567,9 @@ namespace Killendar.Screens
         // A SHA-256 is too long for one line, and two halves are easier to compare than a line and a rest.
         private static string Halves(string text) => text.Length == 64 ? text[..32] + "\n" + text[32..] : text;
 
-        private Tap Link(string address)
+        private Tap Link(string address, string? words = null)
         {
-            var link = K.TextButton(address, () => App.Browse(address));
+            var link = K.TextButton(words ?? address, () => App.Browse(address));
             link.HorizontalAlignment = HorizontalAlignment.Left;
             link.Padding = default;
             link.MinHeight = 40;

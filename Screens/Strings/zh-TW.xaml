@@ -76,4 +76,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">資料夾中還沒有此行事曆的備份。</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">備份使用與行事曆相同的密碼開啟。</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">此行事曆沒有密碼，因此任何能開啟該資料夾的人都能讀取它的備份。</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">隱私權政策</sys:String>
 </ResourceDictionary>

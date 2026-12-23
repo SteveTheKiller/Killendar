@@ -76,4 +76,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">No backups of this calendar in the folder yet.</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">A backup opens with the same password as the calendar.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">This calendar has no password, so anyone who can open the folder can read its backups.</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">Privacy policy</sys:String>
 </ResourceDictionary>

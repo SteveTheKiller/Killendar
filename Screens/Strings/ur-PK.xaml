@@ -76,4 +76,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">فولڈر میں ابھی اس کیلنڈر کا کوئی بیک اپ نہیں ہے۔</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">بیک اپ کیلنڈر والے پاس ورڈ سے ہی کھلتا ہے۔</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">اس کیلنڈر کا کوئی پاس ورڈ نہیں، اس لیے فولڈر کھول سکنے والا کوئی بھی اس کے بیک اپ پڑھ سکتا ہے۔</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">رازداری کی پالیسی</sys:String>
 </ResourceDictionary>

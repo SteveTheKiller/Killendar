@@ -76,4 +76,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">Қалтада бұл күнтізбенің көшірмелері әлі жоқ.</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">Сақтық көшірме күнтізбенің құпиясөзімен ашылады.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">Бұл күнтізбенің құпиясөзі жоқ, сондықтан қалтаны аша алатын кез келген адам оның көшірмелерін оқи алады.</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">Құпиялық саясаты</sys:String>
 </ResourceDictionary>

@@ -76,4 +76,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">עדיין אין בתיקייה גיבויים של לוח השנה הזה.</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">גיבוי נפתח באותה סיסמה של לוח השנה.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">ללוח השנה הזה אין סיסמה, ולכן כל מי שיכול לפתוח את התיקייה יכול לקרוא את הגיבויים שלו.</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">מדיניות פרטיות</sys:String>
 </ResourceDictionary>

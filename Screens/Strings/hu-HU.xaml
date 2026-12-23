@@ -76,4 +76,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">A mappában még nincs mentés erről a naptárról.</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">A mentés ugyanazzal a jelszóval nyílik, mint a naptár.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">Ennek a naptárnak nincs jelszava, így bárki elolvashatja a mentéseit, aki meg tudja nyitni a mappát.</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">Adatvédelmi szabályzat</sys:String>
 </ResourceDictionary>

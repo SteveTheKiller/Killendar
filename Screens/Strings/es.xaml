@@ -76,4 +76,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">Todavía no hay copias de este calendario en la carpeta.</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">Una copia se abre con la misma contraseña que el calendario.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">Este calendario no tiene contraseña, así que cualquiera que pueda abrir la carpeta puede leer sus copias.</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">Política de privacidad</sys:String>
 </ResourceDictionary>

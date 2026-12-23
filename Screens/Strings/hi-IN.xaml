@@ -76,4 +76,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">फ़ोल्डर में अभी इस कैलेंडर का कोई बैकअप नहीं है।</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">बैकअप कैलेंडर वाले पासवर्ड से ही खुलता है।</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">इस कैलेंडर का कोई पासवर्ड नहीं है, इसलिए फ़ोल्डर खोल सकने वाला कोई भी व्यक्ति इसके बैकअप पढ़ सकता है।</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">गोपनीयता नीति</sys:String>
 </ResourceDictionary>

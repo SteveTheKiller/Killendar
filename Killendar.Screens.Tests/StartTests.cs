@@ -175,7 +175,7 @@ namespace Killendar.Screens.Tests
             phone.OpenPanel();
             phone.Tap("About Killendar");
             foreach (string link in new[] { "Killer Tools", "killendar.net", "github.com/SteveTheKiller/Killendar" }) phone.Find(link);
-            phone.Find("killendar.net/privacy");   // Google Play takes no app without a link to its privacy policy inside it
+            phone.Find("Privacy policy");   // Google Play takes no app without a link to its privacy policy inside it
             string sum = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Phone.Bytes()));
             await phone.Until(() => phone.Shows(sum[..32] + "\n" + sum[32..]));   // two lines of the same length
             foreach (string fact in new[] { "2.0.0", "CN=Test", certificate + "\n" + end, "APK SHA-256" }) Assert.True(phone.Shows(fact), fact);

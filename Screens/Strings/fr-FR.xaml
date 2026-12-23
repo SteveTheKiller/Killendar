@@ -76,4 +76,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">Aucune sauvegarde de ce calendrier dans le dossier pour l'instant.</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">Une sauvegarde s'ouvre avec le même mot de passe que le calendrier.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">Ce calendrier n'a pas de mot de passe : toute personne pouvant ouvrir le dossier peut lire ses sauvegardes.</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">Politique de confidentialité</sys:String>
 </ResourceDictionary>

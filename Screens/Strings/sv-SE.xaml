@@ -76,4 +76,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">Det finns inga säkerhetskopior av den här kalendern i mappen än.</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">En säkerhetskopia öppnas med samma lösenord som kalendern.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">Den här kalendern har inget lösenord, så alla som kan öppna mappen kan läsa dess säkerhetskopior.</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">Integritetspolicy</sys:String>
 </ResourceDictionary>

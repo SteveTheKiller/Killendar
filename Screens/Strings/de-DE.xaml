@@ -77,4 +77,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">Im Ordner gibt es noch keine Sicherungen dieses Kalenders.</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">Eine Sicherung öffnet sich mit demselben Kennwort wie der Kalender.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">Dieser Kalender hat kein Kennwort, daher kann jeder, der den Ordner öffnen kann, seine Sicherungen lesen.</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">Datenschutzerklärung</sys:String>
 </ResourceDictionary>

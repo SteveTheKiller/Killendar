@@ -76,4 +76,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">W folderze nie ma jeszcze kopii tego kalendarza.</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">Kopia otwiera się tym samym hasłem co kalendarz.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">Ten kalendarz nie ma hasła, więc każdy, kto może otworzyć folder, może odczytać jego kopie.</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">Polityka prywatności</sys:String>
 </ResourceDictionary>

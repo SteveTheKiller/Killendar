@@ -76,4 +76,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">V mapi še ni varnostnih kopij tega koledarja.</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">Varnostna kopija se odpre z istim geslom kot koledar.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">Ta koledar nima gesla, zato lahko njegove kopije prebere vsak, ki lahko odpre mapo.</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">Pravilnik o zasebnosti</sys:String>
 </ResourceDictionary>

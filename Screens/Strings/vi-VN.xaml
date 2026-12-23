@@ -76,4 +76,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">Thư mục chưa có bản sao lưu nào của lịch này.</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">Bản sao lưu mở bằng cùng mật khẩu với lịch.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">Lịch này không có mật khẩu, nên ai mở được thư mục cũng đọc được các bản sao lưu.</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">Chính sách quyền riêng tư</sys:String>
 </ResourceDictionary>

@@ -76,4 +76,5 @@
     <sys:String x:Key="Str_Phone_BkEmpty">このフォルダーには、このカレンダーのバックアップがまだありません。</sys:String>
     <sys:String x:Key="Str_Phone_BkLocked">バックアップはカレンダーと同じパスワードで開きます。</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">このカレンダーにはパスワードがないため、フォルダーを開ける人なら誰でもバックアップを読めます。</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">プライバシーポリシー</sys:String>
 </ResourceDictionary>
