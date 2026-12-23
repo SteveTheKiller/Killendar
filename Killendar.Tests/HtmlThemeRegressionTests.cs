@@ -23,6 +23,22 @@ namespace Killendar.Tests
                 Assert.Contains("['" + theme.ToString().ToLowerInvariant() + "','", html);
         }
 
+        // The names are the buttons' tooltips and what a screen reader says.
+        [Fact]
+        public void ThemesAndAccentsHaveTheAppsNamesInItsLanguage()
+        {
+            var before = UiText.Lookup;
+            UiText.Lookup = key => key == "Str_Theme_TrashPolka" ? "Polka d'ordures" : key == "Str_Color_Yellow" ? "Jaune" : null;
+            try
+            {
+                string html = BuildCalendar();
+                Assert.Contains("['trashpolka','Polka d\\'ordures','#121212']", html);
+                Assert.Contains("['#EAD900','Jaune']", html);
+                Assert.Contains("['blood','Blood',", html);
+            }
+            finally { UiText.Lookup = before; }
+        }
+
         [Fact]
         public void BuildExposesAllEightAccentChoicesAndAccessibleSelectionButtons()
         {

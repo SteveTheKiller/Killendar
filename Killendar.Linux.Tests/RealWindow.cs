@@ -74,11 +74,12 @@ namespace Killendar.Linux.Tests
         }
 
         /// <summary>Saves what the window shows, to look at, when KILLENDAR_LINUX_SHOTS names a folder.</summary>
-        internal void Shoot(string name)
+        internal void Shoot(string name) => Shoot(Window, name);
+        internal static void Shoot(TopLevel shown, string name)
         {
             Settle();
             if (Environment.GetEnvironmentVariable("KILLENDAR_LINUX_SHOTS") is { Length: > 0 } folder)
-                Window.CaptureRenderedFrame()?.Save(Path.Combine(folder, name + ".png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+                shown.CaptureRenderedFrame()?.Save(Path.Combine(folder, name + ".png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
         }
     }
 }

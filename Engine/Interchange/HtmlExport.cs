@@ -379,13 +379,22 @@ namespace Killendar.Services
         {
             var b = new StringBuilder();
             b.Append("var DEFAULT_THEME='").Append(current).AppendLine("';");
-            b.AppendLine("var THEMES=[['dark','Dark','#3a3a3a'],['light','Light','#e8e8e8'],['black','Black','#000000'],['se98','98SE','#c0c0c0'],['trashpolka','Trash Polka','#121212'],['blood','Blood','#4a1f20'],['greed','Greed','#0a5234'],['cyanotic','Cyanotic','#0a4a6e'],['ectoplasm','Ectoplasm','#314548'],['decay','Decay','#514e48'],['malaise','Malaise','#3f4947'],['sepulchre','Sepulchre','#454039'],['delirium','Delirium','#3e3c50'],['mourning','Mourning','#34373e']];");
+            // The buttons' tooltips: the app's own names in its language, or the English ones where the host has none.
+            static string Name(string key, string english) => (UiText.Lookup(key) ?? english).Replace("\\", "\\\\").Replace("'", "\\'").Replace("<", "\\x3C");
+            string Theme(string id, string english, string color) => $"['{id}','{Name("Str_Theme_" + english.Replace(" ", ""), english)}','{color}']";
+            string Accent(string color, string english) => $"['{color}','{Name("Str_Color_" + english, english)}']";
+            b.Append("var THEMES=[").Append(string.Join(",", Theme("dark", "Dark", "#3a3a3a"), Theme("light", "Light", "#e8e8e8"),
+                Theme("black", "Black", "#000000"), Theme("se98", "98SE", "#c0c0c0"), Theme("trashpolka", "Trash Polka", "#121212"),
+                Theme("blood", "Blood", "#4a1f20"), Theme("greed", "Greed", "#0a5234"), Theme("cyanotic", "Cyanotic", "#0a4a6e"),
+                Theme("ectoplasm", "Ectoplasm", "#314548"), Theme("decay", "Decay", "#514e48"), Theme("malaise", "Malaise", "#3f4947"),
+                Theme("sepulchre", "Sepulchre", "#454039"), Theme("delirium", "Delirium", "#3e3c50"), Theme("mourning", "Mourning", "#34373e"))).AppendLine("];");
             b.AppendLine("var sw=document.getElementById('themesw');");
             b.AppendLine("function setTheme(t){if(!THEMES.some(function(a){return a[0]===t}))t=DEFAULT_THEME;document.documentElement.className='theme-'+t;try{localStorage.setItem('kdTheme',t)}catch(e){}var k=sw.children;for(var i=0;i<k.length;i++){var active=k[i].getAttribute('data-t')===t;k[i].className=active?'active':'';k[i].setAttribute('aria-pressed',String(active));}}");
             b.AppendLine("THEMES.forEach(function(a){var x=document.createElement('button');x.type='button';x.title=a[1];x.setAttribute('aria-label',a[1]);x.setAttribute('aria-pressed','false');x.setAttribute('data-t',a[0]);x.style.background=a[2];x.onclick=function(){setTheme(a[0])};sw.appendChild(x);});");
             b.AppendLine("var saved=null;try{saved=localStorage.getItem('kdTheme')}catch(e){}");
             b.AppendLine("setTheme(saved);");
-            b.AppendLine("var ACCENTS=[['#DD504B','Red'],['#E8962C','Orange'],['#EAD900','Yellow'],['#1ea54c','Green'],['#1FB8A8','Teal'],['#50AEE8','Blue'],['#B982E3','Purple'],['#FF6CD1','Magenta']];");
+            b.Append("var ACCENTS=[").Append(string.Join(",", Accent("#DD504B", "Red"), Accent("#E8962C", "Orange"), Accent("#EAD900", "Yellow"),
+                Accent("#1ea54c", "Green"), Accent("#1FB8A8", "Teal"), Accent("#50AEE8", "Blue"), Accent("#B982E3", "Purple"), Accent("#FF6CD1", "Magenta"))).AppendLine("];");
             b.AppendLine("var asw=document.getElementById('accentsw');");
             b.AppendLine("function setAccent(c){if(!ACCENTS.some(function(a){return a[0]===c}))c=null;if(c){document.documentElement.style.setProperty('--accent',c);try{localStorage.setItem('kdAccent',c)}catch(e){}}else{document.documentElement.style.removeProperty('--accent');try{localStorage.removeItem('kdAccent')}catch(e){}}var k=asw.children;for(var i=0;i<k.length;i++){var active=k[i].getAttribute('data-c')===c;k[i].className=active?'active':'';k[i].setAttribute('aria-pressed',String(active));}}");
             b.AppendLine("ACCENTS.forEach(function(a){var x=document.createElement('button');x.type='button';x.title=a[1];x.setAttribute('aria-label',a[1]);x.setAttribute('aria-pressed','false');x.setAttribute('data-c',a[0]);x.style.background=a[0];x.onclick=function(){setAccent(a[0])};asw.appendChild(x);});");

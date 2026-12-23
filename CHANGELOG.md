@@ -15,6 +15,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux with a scaled display under X11, the window no longer jumps left when the side panel opens, and reminders appear in the bottom right corner.
 - On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray until Killendar restarts.
 - On GNOME, a dialog that opens during the first start of a copy run from a folder or an AppImage no longer keeps a gear for an icon in the dock.
+- The Trash Polka theme has a name in every language, and so do the other themes in Hindi, Indonesian and Persian. An exported web page names its themes and accent colors in your language too.
 - The Windows setup message has its three lines in Hungarian, Slovenian and Vietnamese too, and Polish has the missing space before "Killer Tools" in About.
 
 ### Added

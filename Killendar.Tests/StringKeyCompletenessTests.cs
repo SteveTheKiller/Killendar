@@ -53,6 +53,17 @@ namespace Killendar.Tests
             Assert.Empty(sentences.Where(t => !t.Text.Value.EndsWith(" ") || !IsKept(t.Text)).Select(t => t.File));
         }
 
+        // Some names are the same word in another language (Delirium, Malaise), but no language takes all of them from English.
+        [Fact]
+        public void ThemeNamesAreInTheLanguageOfTheFile()
+        {
+            string[] themes = ["Dark", "Light", "Black", "Blood", "Greed", "Decay", "Mourning", "TrashPolka"];
+            var names = Texts("Strings").Where(t => themes.Any(theme => Key(t.Text) == "Str_Theme_" + theme)).ToArray();
+            Assert.Equal(28 * themes.Length, names.Length);
+            var english = names.Where(t => t.File == "en-US.xaml").ToDictionary(t => Key(t.Text)!, t => t.Text.Value);
+            Assert.Empty(names.Where(t => t.File != "en-US.xaml" && t.Text.Value == english[Key(t.Text)!]).Select(t => $"{t.File}: {t.Text.Value}"));
+        }
+
         private static IEnumerable<(string File, XElement Text)> Texts(params string[] folder) =>
             Directory.GetFiles(Path.Combine(Root(), Path.Combine(folder)), "*.xaml")
                 .SelectMany(file => XDocument.Load(file, LoadOptions.PreserveWhitespace).Root!.Elements().Select(text => (Path.GetFileName(file), text)));

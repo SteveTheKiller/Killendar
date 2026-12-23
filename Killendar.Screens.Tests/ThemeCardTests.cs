@@ -53,7 +53,11 @@ namespace Killendar.Screens.Tests
             Assert.Equal(themes, Palette.Themes.Select(t => t == "98SE" ? "se98" : t.ToLowerInvariant()));
             Assert.Equal(accents, Palette.Accents);
 
-            string page = HtmlExport.Build([], new DateTime(2026, 12, 1), new DateTime(2027, 1, 1));
+            var words = UiText.Lookup;
+            UiText.Lookup = _ => null;   // the English names, whatever language the app was last in
+            string page;
+            try { page = HtmlExport.Build([], new DateTime(2026, 12, 1), new DateTime(2027, 1, 1)); }
+            finally { UiText.Lookup = words; }
             string Row(string name) => Regex.Match(page, $@"var {name}=\[(.*?)\];").Groups[1].Value;
             Assert.Equal(themes, Regex.Matches(Row("THEMES"), @"\['(\w+)'").Select(m => m.Groups[1].Value));
             Assert.Equal(accents, Regex.Matches(Row("ACCENTS"), @"'(\w+)'\]").Select(m => m.Groups[1].Value));

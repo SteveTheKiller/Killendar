@@ -48,6 +48,41 @@ namespace Killendar.Linux.Tests
             void Toggle() => typeof(MainWindow).GetMethod("ToggleShortcutsOverlay", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(real.Window, null);
         });
 
+        /// <summary>The menu is as wide as its longest name, so no language cuts one off.</summary>
+        [Fact]
+        public Task EveryThemeNameFitsTheMenuInEveryLanguage() => RealWindow.Run(async real =>
+        {
+            var before = (LocaleManager.Current, ThemeManager.Current);
+            var menu = (ContextMenu)typeof(MainWindow).GetField("ThemeMenu", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)!.GetValue(real.Window)!;
+            var widest = (Width: 0.0, Language: Locale.EnUS);
+            try
+            {
+                ThemeManager.Apply(Theme.TrashPolka);
+                foreach (var language in Enum.GetValues<Locale>())
+                {
+                    await Open(language);
+                    foreach (var row in Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(menu).OfType<RadioButton>().Where(r => r.Tag is Theme))
+                    {
+                        var name = Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(row).OfType<TextBlock>().First(t => t.Text == (string?)row.Content);
+                        Assert.True(name.TextLayout.WidthIncludingTrailingWhitespace <= name.Bounds.Width + 0.5, $"{language}: {name.Text}");
+                    }
+                    if (menu.Bounds.Width > widest.Width) widest = (menu.Bounds.Width, language);
+                    menu.Close();
+                }
+                await Open(widest.Language);
+                RealWindow.Shoot(TopLevel.GetTopLevel(menu)!, "theme-menu-" + widest.Language);
+                menu.Close();
+            }
+            finally { LocaleManager.Apply(before.Item1); ThemeManager.Apply(before.Item2); }
+
+            async Task Open(Locale language)
+            {
+                LocaleManager.Apply(language);
+                typeof(MainWindow).GetMethod("ThemeButton_Click", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(real.Window, [real.Window, null]);
+                await RealWindow.Until(() => menu.IsOpen && menu.Bounds.Width > 0 && menu.Opacity == 1, "the theme menu");
+            }
+        });
+
         [Fact]
         public void AFolderIsOpenedAndAFileIsSelectedInItsFolder()
         {
