@@ -36,7 +36,7 @@ namespace Killendar.Controls
 
         internal static ContextMenu Create(TextBox target, UIElement anchor)
         {
-            DateTime selected = DateFormatManager.TryParse(target.Text, out var parsed)
+            DateTime selected = DateFormatManager.TryParse(target.Text ?? "",out var parsed)
                 ? parsed.Date : DateTime.Today;
             var menu = new ContextMenu
             {

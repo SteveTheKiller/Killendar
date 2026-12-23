@@ -11,17 +11,17 @@ namespace Killendar.Shell
     {
         private AppointmentEditor _appointments = null!;
 
-        string IAppointmentView.FieldTitle       { get => FieldTitle.Text;       set => FieldTitle.Text = value; }
-        string IAppointmentView.FieldLocation    { get => FieldLocation.Text;    set => FillLocation(value); }
-        string IAppointmentView.FieldDescription { get => FieldDescription.Text; set => FieldDescription.Text = value; }
-        string IAppointmentView.FieldAttendees   { get => FieldAttendees.Text;   set => FieldAttendees.Text = value; }
+        string IAppointmentView.FieldTitle       { get => FieldTitle.Text ?? "";       set => FieldTitle.Text = value; }
+        string IAppointmentView.FieldLocation    { get => FieldLocation.Text ?? "";    set => FillLocation(value); }
+        string IAppointmentView.FieldDescription { get => FieldDescription.Text ?? ""; set => FieldDescription.Text = value; }
+        string IAppointmentView.FieldAttendees   { get => FieldAttendees.Text ?? "";   set => FieldAttendees.Text = value; }
 
         // Backed by the chip row rather than a box - see BuildCategoryChips below.
-        string IAppointmentView.FieldCategories  { get => ReadCategoryChips();   set => BuildCategoryChips(value); }
-        string IAppointmentView.FieldStartDate   { get => FieldStartDate.Text;   set => FieldStartDate.Text = value; }
-        string IAppointmentView.FieldStartTime   { get => FieldStartTime.Text;   set => FieldStartTime.Text = value; }
-        string IAppointmentView.FieldEndDate     { get => FieldEndDate.Text;     set => FieldEndDate.Text = value; }
-        string IAppointmentView.FieldEndTime     { get => FieldEndTime.Text;     set => FieldEndTime.Text = value; }
+        string IAppointmentView.FieldCategories  { get => ReadCategoryChips();         set => BuildCategoryChips(value); }
+        string IAppointmentView.FieldStartDate   { get => FieldStartDate.Text ?? "";   set => FieldStartDate.Text = value; }
+        string IAppointmentView.FieldStartTime   { get => FieldStartTime.Text ?? "";   set => FieldStartTime.Text = value; }
+        string IAppointmentView.FieldEndDate     { get => FieldEndDate.Text ?? "";     set => FieldEndDate.Text = value; }
+        string IAppointmentView.FieldEndTime     { get => FieldEndTime.Text ?? "";     set => FieldEndTime.Text = value; }
 
         string IAppointmentView.Heading { set => SidebarTitle.Text = value; }
 
@@ -117,7 +117,7 @@ namespace Killendar.Shell
         /// Typing in either start box moves the calendar's marker. TextChanged, not LostFocus: the
         /// point is to see where you are landing WHILE you type.
         /// </summary>
-        private void FieldStart_TextChanged(object? sender,TextChangedEventArgs e)
+        private void FieldStart_TextChanged(object? sender, TextChangedEventArgs e)
         {
             _appointments?.StartEdited();
             // "The second Tuesday" is read from the start, so its choices follow the date as typed.

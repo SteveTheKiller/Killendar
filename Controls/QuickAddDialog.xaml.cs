@@ -28,10 +28,10 @@ namespace Killendar.Controls
             };
         }
 
-        private void LineBox_TextChanged(object? sender,TextChangedEventArgs e)
+        private void LineBox_TextChanged(object? sender, TextChangedEventArgs e)
         {
             if (PreviewText == null) return;   // TextChanged can fire during InitializeComponent
-            PreviewText.Text = LineBox.Text.Trim().Length == 0
+            PreviewText.Text = string.IsNullOrWhiteSpace(LineBox.Text)
                 ? ""
                 : Describe(Shell.MainWindow.ReadQuickAdd(LineBox.Text));
         }
@@ -59,7 +59,7 @@ namespace Killendar.Controls
             switch (e.Key)
             {
                 case Key.Enter:
-                    if (LineBox.Text.Trim().Length > 0)
+                    if (!string.IsNullOrWhiteSpace(LineBox.Text))
                     {
                         Result = Shell.MainWindow.ReadQuickAdd(LineBox.Text);
                         Close();

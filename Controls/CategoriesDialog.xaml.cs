@@ -182,7 +182,7 @@ namespace Killendar.Controls
         {
             // Commas separate the names inside an appointment's assignment string, so a name
             // may not contain one.
-            string name = NewNameBox.Text.Replace(",", "").Trim();
+            string name = (NewNameBox.Text ?? "").Replace(",", "").Trim();
             if (name.Length == 0) { DlgStatus.Text = Loc("Str_Cat_NeedName"); return; }
             if (Exists(name)) { DlgStatus.Text = Loc("Str_Cat_Exists"); return; }
 

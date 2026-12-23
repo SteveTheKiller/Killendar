@@ -31,7 +31,7 @@ namespace Killendar.Shell
 
         private void LocationMap_Click(object sender, RoutedEventArgs e)
         {
-            var query = FieldLocation.Text.Trim();
+            var query = (FieldLocation.Text ?? "").Trim();
             if (query.Length == 0) return;   // nothing typed, nothing to look up
 
             try

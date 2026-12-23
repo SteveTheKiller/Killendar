@@ -47,7 +47,7 @@ namespace Killendar.Shell
             _photonDelay.Tick += async (_, _) =>
             {
                 _photonDelay.Stop();
-                await QueryPhotonAsync(FieldLocation.Text.Trim());
+                await QueryPhotonAsync((FieldLocation.Text ?? "").Trim());
             };
             Closed += (_, _) => CancelLocationLookup();
         }
@@ -70,12 +70,12 @@ namespace Killendar.Shell
             CancelLocationLookup();
         }
 
-        private void FieldLocation_TextChanged(object? sender,TextChangedEventArgs e)
+        private void FieldLocation_TextChanged(object? sender, TextChangedEventArgs e)
         {
             if (_settingPhotonText) return;
             CancelLocationLookup();
             if (!LocationLookupPolicy.ShouldStart(false, _photonEnabled, _sidebarOpen,
-                    EditorScroll.Visibility == Visibility.Visible, FieldLocation.Text)) return;
+                    EditorScroll.Visibility == Visibility.Visible, FieldLocation.Text ?? "")) return;
             _photonDelay.Start();
         }
 
@@ -102,7 +102,7 @@ namespace Killendar.Shell
             {
                 string json = await PhotonRequestAsync(LocationLookupPolicy.Url(query, CultureInfo.CurrentUICulture), cancel.Token);
                 if (cancel.IsCancellationRequested || !ReferenceEquals(_photonCancel, cancel) || !_photonEnabled ||
-                    !_sidebarOpen || EditorScroll.Visibility != Visibility.Visible || FieldLocation.Text.Trim() != query) return;
+                    !_sidebarOpen || EditorScroll.Visibility != Visibility.Visible || FieldLocation.Text?.Trim() != query) return;
                 ShowPhotonResults(ParsePhoton(json));
             }
             catch (OperationCanceledException) { }

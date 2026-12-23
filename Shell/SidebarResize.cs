@@ -30,7 +30,7 @@ namespace Killendar.Shell
             SidebarCol.BeginAnimation(ColumnDefinition.WidthProperty, null);
         }
 
-        private void SidebarGrip_DragDelta(object? sender,DragDeltaEventArgs e)
+        private void SidebarGrip_DragDelta(object? sender, DragDeltaEventArgs e)
         {
             if (!_sidebarOpen || _riding) return;
 
@@ -42,7 +42,7 @@ namespace Killendar.Shell
             SidebarCol.Width = new GridLength(width);
         }
 
-        private void SidebarGrip_DragCompleted(object? sender,DragCompletedEventArgs e)
+        private void SidebarGrip_DragCompleted(object? sender, DragCompletedEventArgs e)
         {
             if (!_sidebarOpen) return;
             _sidebarWidth = ClampSidebarWidth(SidebarCol.ActualWidth);

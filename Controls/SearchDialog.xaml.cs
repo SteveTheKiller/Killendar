@@ -51,13 +51,13 @@ namespace Killendar.Controls
             Refresh();
         }
 
-        private void QueryBox_TextChanged(object? sender,TextChangedEventArgs e) => Refresh();
+        private void QueryBox_TextChanged(object? sender, TextChangedEventArgs e) => Refresh();
 
         private void Refresh()
         {
             if (Results == null || EmptyText == null) return;   // TextChanged can fire during InitializeComponent
             Results.Items.Clear();
-            string text = QueryBox.Text.Trim();
+            string text = (QueryBox.Text ?? "").Trim();
             if (text.Length > 0 && DateFormatManager.TryParse(text, out var date))
                 Results.Items.Add(new ListBoxItem
                 {

@@ -317,7 +317,7 @@ namespace Killendar.Features
             RunExport(DateTime.Today, DateTime.Today.AddDays(1), whole: true);
         }
 
-        private void RangeBox_KeyDown(object? sender,KeyEventArgs e)
+        private void RangeBox_KeyDown(object? sender, KeyEventArgs e)
         {
             if (e.Key != Key.Enter) return;
             e.Handled = true;
@@ -326,8 +326,8 @@ namespace Killendar.Features
 
         private void ConfirmRange()
         {
-            if (!DateFormatManager.TryParse(_fromBox.Text.Trim(), out var f) ||
-                !DateFormatManager.TryParse(_toBox.Text.Trim(),   out var t) ||
+            if (!DateFormatManager.TryParse((_fromBox.Text ?? "").Trim(), out var f) ||
+                !DateFormatManager.TryParse((_toBox.Text ?? "").Trim(),   out var t) ||
                 t.Date < f.Date)
             {
                 _rangeHint.Visibility = Visibility.Visible;

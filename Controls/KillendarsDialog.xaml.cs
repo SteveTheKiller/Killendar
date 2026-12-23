@@ -398,7 +398,7 @@ namespace Killendar.Controls
 
         /// <summary>A backup comes back as a calendar of its own beside the original, never over
         /// it: what changed since is still in the original, and the user picks what to keep.</summary>
-        private void RestoreBackup_Click(object? sender,RoutedEventArgs e)
+        private void RestoreBackup_Click(object? sender, RoutedEventArgs e)
         {
             if ((sender as MenuItem)?.Tag is not string path) return;
             try

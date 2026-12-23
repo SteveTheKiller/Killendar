@@ -29,7 +29,7 @@ namespace Killendar.Shell
 
         /// <summary>The day the editor is on, for a template applied from inside it.</summary>
         private DateTime EditorDay() =>
-            Features.AppointmentEditor.TryParseDate(FieldStartDate.Text, out var day) ? day.Date : _calendar.Anchor.Date;
+            Features.AppointmentEditor.TryParseDate(FieldStartDate.Text ?? "",out var day) ? day.Date : _calendar.Anchor.Date;
 
         /// <summary>Two flyout tiles: New from template, with one row per template, and Delete
         /// template, with the same rows. With no templates both stay in place, dimmed, and say so.</summary>

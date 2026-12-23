@@ -64,8 +64,8 @@ public partial class App : Application
         KillerFamily.Theming.AccentShadow.Initialize();
         ThemeManager.ThemeChanged += KillerFamily.Theming.AccentShadow.Refresh;
         KillerFamily.Layout.ShortcutHints.Initialize(Settings.Get, Settings.Set);
-        Resources.MergedDictionaries.Add((IResourceProvider)AvaloniaXamlLoader.Load(new Uri("avares://Killendar/Controls/Controls.xaml")));
-        Resources.MergedDictionaries.Add((IResourceProvider)AvaloniaXamlLoader.Load(new Uri("avares://Killendar/Controls/AppStyles.xaml")));
+        Resources.MergedDictionaries.Add(System.Windows.ResourceDictionary.Load("Controls/Controls.xaml"));
+        Resources.MergedDictionaries.Add(System.Windows.ResourceDictionary.Load("Controls/AppStyles.xaml"));
         Resources.MergedDictionaries.Add(new System.Windows.ResourceDictionary { Source = new Uri("pack://application:,,,/Strings/en-US.xaml") });
         FilmGrain.Initialize();
         // Linux desktops give no contrast palette, so while the desktop asks for high contrast the app shows Black with

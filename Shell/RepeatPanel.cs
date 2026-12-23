@@ -59,7 +59,7 @@ namespace Killendar.Shell
 
         int IAppointmentView.FieldRepeatEveryN
         {
-            get => int.TryParse(FieldRepeatInterval.Text.Trim(), out int n) && n > 0 ? n : 0;
+            get => int.TryParse(FieldRepeatInterval.Text?.Trim(),out int n) && n > 0 ? n : 0;
             set => FieldRepeatInterval.Text = value.ToString(CultureInfo.CurrentCulture);
         }
 
@@ -96,7 +96,7 @@ namespace Killendar.Shell
         {
             void Add()
             {
-                if (!AppointmentEditor.TryParseDate(FieldRepeatExtra.Text, out var day))
+                if (!AppointmentEditor.TryParseDate(FieldRepeatExtra.Text ?? "",out var day))
                 {
                     FieldRepeatExtra.ToolTip = Loc("Str_Hint_Date");
                     return;
@@ -134,7 +134,7 @@ namespace Killendar.Shell
         int IAppointmentView.FieldRepeatCount
         {
             get => _repeatEnd == RepeatEndMode.After &&
-                   int.TryParse(FieldRepeatEnd.Text.Trim(), out int n) && n > 0 ? n : 0;
+                   int.TryParse(FieldRepeatEnd.Text?.Trim(),out int n) && n > 0 ? n : 0;
             set
             {
                 if (value <= 0) return;
@@ -147,7 +147,7 @@ namespace Killendar.Shell
         DateTime? IAppointmentView.FieldRepeatUntil
         {
             get => _repeatEnd == RepeatEndMode.On &&
-                   AppointmentEditor.TryParseDate(FieldRepeatEnd.Text, out var d) ? d.Date : (DateTime?)null;
+                   AppointmentEditor.TryParseDate(FieldRepeatEnd.Text ?? "",out var d) ? d.Date : (DateTime?)null;
             set
             {
                 if (value == null) return;
@@ -370,7 +370,7 @@ namespace Killendar.Shell
         private void BuildMonthlyChoice()
         {
             RepeatDaysRow.Children.Clear();
-            if (!AppointmentEditor.TryParseDate(FieldStartDate.Text, out var start)) return;
+            if (!AppointmentEditor.TryParseDate(FieldStartDate.Text ?? "",out var start)) return;
             int week = Recurrence.WeekOfMonth(start);
             string weekday = CultureInfo.CurrentCulture.DateTimeFormat.GetDayName(start.DayOfWeek);
             var choices = new List<(int Week, string Caption)> { (0, string.Format(Loc("Str_Rep_OnDay"), start.Day)) };
@@ -427,9 +427,9 @@ namespace Killendar.Shell
             {
                 if (_repeatFreq == RepeatFreq.None) return false;
                 if (_repeatEnd == RepeatEndMode.After)
-                    return !(int.TryParse(FieldRepeatEnd.Text.Trim(), out int n) && n > 0);
+                    return !(int.TryParse(FieldRepeatEnd.Text?.Trim(),out int n) && n > 0);
                 if (_repeatEnd == RepeatEndMode.On)
-                    return !AppointmentEditor.TryParseDate(FieldRepeatEnd.Text, out _);
+                    return !AppointmentEditor.TryParseDate(FieldRepeatEnd.Text ?? "",out _);
                 return false;
             }
         }
