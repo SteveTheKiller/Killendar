@@ -542,6 +542,7 @@
     if (l !== 'en') {
       if (/^about/.test(page) && dict.navAbout) title = plain(dict.navAbout) + ' - Killendar';
       else if (/^technical/.test(page) && dict.navTech) title = plain(dict.navTech) + ' - Killendar';
+      else if (/^privacy/.test(page) && dict.pp_h) title = plain(dict.pp_h) + ' - Killendar';
       else if (!/^mcp/.test(page) && dict.tag) title = 'Killendar - ' + plain(dict.tag);
     }
     document.title = title;
