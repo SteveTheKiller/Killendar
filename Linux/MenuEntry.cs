@@ -22,15 +22,17 @@ internal static class MenuEntry
             if ((LinuxUpdate.AppImage() ?? Environment.ProcessPath) is not { } program || Path.GetFileName(program) == "dotnet") return;
             string home = Environment.GetEnvironmentVariable("XDG_DATA_HOME") is { Length: > 0 } set ? set
                 : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "share");
-            var shared = (Environment.GetEnvironmentVariable("XDG_DATA_DIRS") is { Length: > 0 } dirs ? dirs : "/usr/local/share:/usr/share")
-                .Split(':', StringSplitOptions.RemoveEmptyEntries)
-                // Some desktops search the person's own folder here too, and the file in it is no package's.
-                .Where(dir => Path.TrimEndingDirectorySeparator(dir) != Path.TrimEndingDirectorySeparator(home));
             var (packaged, icon) = Carried();
-            Keep(home, shared, packaged, Quote(program), icon);
+            Keep(home, Shared(Environment.GetEnvironmentVariable("XDG_DATA_DIRS"), home), packaged, Quote(program), icon);
         }
         catch (Exception error) { System.Diagnostics.Trace.WriteLine("Killendar: the menu entry wasn't written. " + error.Message); }
     }
+
+    /// <summary>The folders a package can have its entry in. Some terminals leave the system's own out of XDG_DATA_DIRS.</summary>
+    internal static IEnumerable<string> Shared(string? dirs, string home) =>
+        $"{dirs}:/usr/local/share:/usr/share".Split(':', StringSplitOptions.RemoveEmptyEntries)
+            // Some desktops search the person's own folder here too, and the file in it is no package's.
+            .Where(dir => Path.TrimEndingDirectorySeparator(dir) != Path.TrimEndingDirectorySeparator(home));
 
     /// <summary>The packages' entry and the icon it names, which the app has in it.</summary>
     internal static (string Packaged, byte[] Icon) Carried()

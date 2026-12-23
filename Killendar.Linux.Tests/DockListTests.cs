@@ -204,6 +204,13 @@ namespace Killendar.Linux.Tests
             Assert.False(File.Exists(folders.Picture));
         }
 
+        /// <summary>Some terminals name only their own folders in XDG_DATA_DIRS, and an installed copy then wrote a hidden entry over its own.</summary>
+        [Theory]
+        [InlineData(null, "/usr/local/share|/usr/share")]
+        [InlineData("/snap/share:/home/me/.local/share/", "/snap/share|/usr/local/share|/usr/share")]
+        public void AnInstalledCopyIsFoundWhateverTheEnvironmentNames(string? dirs, string found) =>
+            Assert.Equal(found, string.Join("|", MenuEntry.Shared(dirs, "/home/me/.local/share")));
+
         [Fact]
         public void AnIconThatCantBeReplacedIsReplacedAtALaterStart()
         {
