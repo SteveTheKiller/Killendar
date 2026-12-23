@@ -429,7 +429,7 @@
     <sys:String x:Key="Str_About_UpdateNow">Aktualizuj</sys:String>
     <sys:String x:Key="Str_About_NotNow">Nie teraz</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Zawsze sprawdzaj aktualizacje przy uruchamianiu</sys:String>
-    <sys:String x:Key="Str_About_DescA">Kalendarz bez konta, synchronizacji i połączeń telemetrycznych. Spotkania znajdują się w jednym pliku na Twoim komputerze i mogą być szyfrowane. Narzędzie GPLv3</sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Kalendarz bez konta, synchronizacji i połączeń telemetrycznych. Spotkania znajdują się w jednym pliku na Twoim komputerze i mogą być szyfrowane. Narzędzie GPLv3 </sys:String>
     <sys:String x:Key="Str_About_DescB">.</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">Pobrać i zainstalować {0} {1}?</sys:String>
     <sys:String x:Key="Str_About_UpdateDetail">Aplikacja zamknie się i uruchomi ponownie automatycznie.</sys:String>

@@ -523,9 +523,7 @@
   <sys:String x:Key="Str_Portable">DI ĐỘNG</sys:String>
   <sys:String x:Key="Str_Btn_Install">Cài đặt Killendar</sys:String>
   <sys:String x:Key="Str_Dlg_InstallMsg">Cài đặt Killendar trên máy tính này?</sys:String>
-  <sys:String x:Key="Str_Dlg_InstallBullets">Killendar sẽ được sao chép vào thư mục chương trình và một mục sẽ được thêm vào menu Bắt đầu.
-Các tệp Killendar của bạn sẽ không bị thay đổi và bản sao tệp exe này vẫn được giữ nguyên tại vị trí hiện tại.
-Killendar sẽ khởi động lại từ vị trí đã cài đặt.</sys:String>
+  <sys:String x:Key="Str_Dlg_InstallBullets" xml:space="preserve">Killendar sẽ được sao chép vào thư mục chương trình và một mục sẽ được thêm vào menu Bắt đầu.&#x0a;Các tệp Killendar của bạn sẽ không bị thay đổi và bản sao tệp exe này vẫn được giữ nguyên tại vị trí hiện tại.&#x0a;Killendar sẽ khởi động lại từ vị trí đã cài đặt.</sys:String>
   <sys:String x:Key="Str_Btn_DoInstall">Cài đặt</sys:String>
   <sys:String x:Key="Str_Chk_Desktop">Thêm lối tắt trên màn hình nền</sys:String>
   <sys:String x:Key="Str_Chk_AllUsers">Cài đặt cho mọi người dùng trên máy tính này (cần quyền quản trị viên)</sys:String>

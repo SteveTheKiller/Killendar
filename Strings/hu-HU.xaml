@@ -553,9 +553,7 @@
     <sys:String x:Key="Str_Portable">HORDOZHATÓ</sys:String>
     <sys:String x:Key="Str_Btn_Install">Telepítse a Killendart</sys:String>
     <sys:String x:Key="Str_Dlg_InstallMsg">Telepíti a Killendart erre a számítógépre?</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallBullets">A Killendar a program mappájába másolódik, és hozzáadódik a Start menü bejegyzése.
-A Killendarjaidat nem érintik meg, és az exe másolatát ott hagyják, ahol van.
-A Killendar újraindul a telepített helyről.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallBullets" xml:space="preserve">A Killendar a program mappájába másolódik, és hozzáadódik a Start menü bejegyzése.&#x0a;A Killendarjaidat nem érintik meg, és az exe másolatát ott hagyják, ahol van.&#x0a;A Killendar újraindul a telepített helyről.</sys:String>
     <sys:String x:Key="Str_Btn_DoInstall">Telepítés</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">Adjon hozzá egy asztali parancsikont</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">Telepítés mindenki számára ezen a számítógépen (rendszergazda szükséges)</sys:String>

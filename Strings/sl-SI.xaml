@@ -484,9 +484,7 @@
     <sys:String x:Key="Str_Portable">PRENOSNO</sys:String>
     <sys:String x:Key="Str_Btn_Install">Namesti Killendar</sys:String>
     <sys:String x:Key="Str_Dlg_InstallMsg">Namestim Killendar v ta računalnik?</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallBullets">Killendar bo kopiran v mapo s programi in dodan v meni Start.
-Tvoji koledarji Killendar ostanejo nedotaknjeni, ta kopija datoteke exe pa ostane na svojem mestu.
-Killendar se bo ponovno zagnal z namestitvenega mesta.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallBullets" xml:space="preserve">Killendar bo kopiran v mapo s programi in dodan v meni Start.&#x0a;Tvoji koledarji Killendar ostanejo nedotaknjeni, ta kopija datoteke exe pa ostane na svojem mestu.&#x0a;Killendar se bo ponovno zagnal z namestitvenega mesta.</sys:String>
     <sys:String x:Key="Str_Btn_DoInstall">Namesti</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">Dodaj bližnjico na namizje</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">Namesti za vse uporabnike tega računalnika (zahteva skrbniške pravice)</sys:String>

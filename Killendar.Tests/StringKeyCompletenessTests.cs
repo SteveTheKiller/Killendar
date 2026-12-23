@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
 using Xunit;
 
 namespace Killendar.Tests
@@ -32,6 +33,33 @@ namespace Killendar.Tests
             }
             Assert.True(missing.Count == 0, string.Join(Environment.NewLine, missing));
         }
+
+        // XAML turns a line break into a space, &#10; too, unless the text says xml:space="preserve".
+        [Fact]
+        public void EveryTextWithALineBreakKeepsIt()
+        {
+            string[] lost = Texts("Strings").Concat(Texts("Screens", "Strings"))
+                .Where(t => t.Text.Value.Trim().Contains("\n") && !IsKept(t.Text))
+                .Select(t => $"{t.File}: {Key(t.Text)}").ToArray();
+            Assert.True(lost.Length == 0, $"{lost.Length} texts lose their line breaks:\n" + string.Join("\n", lost));
+        }
+
+        // About puts the Killer Tools link right after this text, so the space between them is in the text.
+        [Fact]
+        public void TheAboutSentenceHasASpaceBeforeItsLink()
+        {
+            var sentences = Texts("Strings").Where(t => Key(t.Text) == "Str_About_DescA").ToArray();
+            Assert.Equal(28, sentences.Length);
+            Assert.Empty(sentences.Where(t => !t.Text.Value.EndsWith(" ") || !IsKept(t.Text)).Select(t => t.File));
+        }
+
+        private static IEnumerable<(string File, XElement Text)> Texts(params string[] folder) =>
+            Directory.GetFiles(Path.Combine(Root(), Path.Combine(folder)), "*.xaml")
+                .SelectMany(file => XDocument.Load(file, LoadOptions.PreserveWhitespace).Root!.Elements().Select(text => (Path.GetFileName(file), text)));
+
+        private static string? Key(XElement text) => (string?)text.Attribute(XName.Get("Key", "http://schemas.microsoft.com/winfx/2006/xaml"));
+
+        private static bool IsKept(XElement text) => (string?)text.Attribute(XNamespace.Xml + "space") == "preserve";
 
         // Key to the first file that asks for it.
         private static Dictionary<string, string> LocKeys(string root)
