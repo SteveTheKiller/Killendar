@@ -64,7 +64,7 @@ namespace Killendar.Services
             cmd.Parameters.AddWithValue("$at", DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture));
             cmd.Parameters.AddWithValue("$ti", head.Title ?? "");
             cmd.Parameters.AddWithValue("$st", head.Start.ToUniversalTime().ToString("o", CultureInfo.InvariantCulture));
-            cmd.Parameters.AddWithValue("$rows", JsonSerializer.Serialize(rows, DeletedJson));
+            cmd.Parameters.AddWithValue("$rows", JsonSerializer.Serialize(rows, DeletedJson.For<List<CalendarEvent>>()));
             cmd.ExecuteNonQuery();
         }
 
@@ -137,7 +137,7 @@ namespace Killendar.Services
 
         private static List<CalendarEvent> Rows(string json)
         {
-            try { return JsonSerializer.Deserialize<List<CalendarEvent>>(json, DeletedJson) ?? []; }
+            try { return JsonSerializer.Deserialize(json, DeletedJson.For<List<CalendarEvent>>()) ?? []; }
             catch (JsonException) { return []; }
         }
     }

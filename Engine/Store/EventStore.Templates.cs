@@ -35,7 +35,7 @@ namespace Killendar.Services
                 cmd.CommandText = "INSERT INTO templates(name, json, updated_utc) VALUES($n, $j, $u) " +
                                   "ON CONFLICT(name) DO UPDATE SET json=$j, updated_utc=$u";
                 cmd.Parameters.AddWithValue("$n", template.Title);
-                cmd.Parameters.AddWithValue("$j", JsonSerializer.Serialize(template, DeletedJson));
+                cmd.Parameters.AddWithValue("$j", JsonSerializer.Serialize(template, DeletedJson.For<CalendarEvent>()));
                 cmd.Parameters.AddWithValue("$u", DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture));
                 try { cmd.ExecuteNonQuery(); }
                 catch (SqliteException ex) { return ex.Message; }
@@ -53,7 +53,7 @@ namespace Killendar.Services
             using var r = cmd.ExecuteReader();
             while (r.Read())
             {
-                try { if (JsonSerializer.Deserialize<CalendarEvent>(r.GetString(0), DeletedJson) is CalendarEvent t) list.Add(t); }
+                try { if (JsonSerializer.Deserialize(r.GetString(0), DeletedJson.For<CalendarEvent>()) is CalendarEvent t) list.Add(t); }
                 catch (JsonException) { /* an unreadable template is skipped, not fatal */ }
             }
             return list;

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using Killendar.Models;
 
 namespace Killendar.Services
@@ -55,6 +56,10 @@ namespace Killendar.Services
         /// <summary>Deleted appointments and templates: only what can be read back.</summary>
         internal static readonly JsonSerializerOptions Stored = new() { TypeInfoResolver = EngineTypes.Default, IgnoreReadOnlyProperties = true };
 
-        internal static string Error(string message) => JsonSerializer.Serialize(new ErrorAnswer(message), Plain);
+        /// <summary>One of the types above, with these settings. A native build can follow a call that is given
+        /// this, where one given only the settings could need any type.</summary>
+        internal static JsonTypeInfo<T> For<T>(this JsonSerializerOptions settings) => (JsonTypeInfo<T>)settings.GetTypeInfo(typeof(T));
+
+        internal static string Error(string message) => JsonSerializer.Serialize(new ErrorAnswer(message), Plain.For<ErrorAnswer>());
     }
 }

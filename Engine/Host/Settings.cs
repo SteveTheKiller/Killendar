@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using System.Text.Json;
+using Killendar.Services;
 
 namespace Killendar
 {
@@ -31,7 +32,7 @@ namespace Killendar
                 try
                 {
                     if (!File.Exists(path)) continue;
-                    var values = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(path), Services.EngineJson.Plain);
+                    var values = JsonSerializer.Deserialize(File.ReadAllText(path), EngineJson.Plain.For<Dictionary<string, string>>());
                     if (values != null) return _cache = values;
                 }
                 catch { /* Try the next complete recovery copy. */ }
@@ -63,7 +64,7 @@ namespace Killendar
                 {
                     Directory.CreateDirectory(Dir);
                     var tmp = FilePath + ".tmp";
-                    byte[] bytes = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(d, Services.EngineJson.Indented));
+                    byte[] bytes = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(d, EngineJson.Indented.For<Dictionary<string, string>>()));
                     using (var stream = new FileStream(tmp, FileMode.Create, FileAccess.Write, FileShare.None))
                     {
                         stream.Write(bytes, 0, bytes.Length);

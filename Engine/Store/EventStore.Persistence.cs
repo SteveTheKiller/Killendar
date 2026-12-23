@@ -287,7 +287,7 @@ namespace Killendar.Services
                 using var sha = System.Security.Cryptography.SHA256.Create();
                 string fingerprint = Convert.ToBase64String(sha.ComputeHash(
                     System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(new RequestFingerprint(
-                        ev.Title, ev.Start, ev.End, ev.AllDay, ev.Location, ev.Description, ev.Categories), EngineJson.Plain)));
+                        ev.Title, ev.Start, ev.End, ev.AllDay, ev.Location, ev.Description, ev.Categories), EngineJson.Plain.For<RequestFingerprint>())));
                 ev.Created = ev.Modified = DateTime.UtcNow;
                 FitMonthWeek(ev);
                 bool saved = Commit(() =>
