@@ -46,7 +46,7 @@ iCalendar আসা-যাওয়া
 সম্পর্কে কার্ডে প্রকাশক, সার্টিফিকেটের থাম্বপ্রিন্ট ও চলন্ত exe-এর SHA-256 দেখায়, শুধু ফাইল থেকে পড়ে নয়, WinVerifyTrust দিয়ে যাচাই করে।
 
 চোদ্দটি থিম, ২৮টি ভাষা
-প্রতিটি থিম চলন্ত অবস্থায় বদলানো যায়, পাঁচটিতে (Dark, Light, Black, 98SE ও Trash Polka) আটটি অ্যাকসেন্ট রঙ। এক-কী শর্টকাট, যা ফিল্ডে টাইপ করার সময় সরে দাঁড়ায়। থিম মেনু থেকে ফিল্ম গ্রেইন চালু বা বন্ধ করা যায়।","Kalendář s volitelným šifrováním, bez účtu a synchronizace.
+প্রতিটি থিম চলন্ত অবস্থায় বদলানো যায়, পাঁচটিতে (গাঢ়, হালকা, কালো, 98SE ও আবর্জনা পোলকা) আটটি অ্যাকসেন্ট রঙ। এক-কী শর্টকাট, যা ফিল্ডে টাইপ করার সময় সরে দাঁড়ায়। থিম মেনু থেকে ফিল্ম গ্রেইন চালু বা বন্ধ করা যায়।","Kalendář s volitelným šifrováním, bez účtu a synchronizace.
 
 Nainstalujte, nebo používejte přenosně. Zdarma, open source, GPLv3. Bez účtu, bez předplatného, bez synchronizační služby. Žádná telemetrie, žádné reklamy... nikdy.
 
@@ -69,7 +69,7 @@ Podepsaný a ověřitelný
 Karta O aplikaci ukazuje vydavatele, otisk certifikátu a SHA-256 běžícího exe, ověřené přes WinVerifyTrust, ne jen přečtené ze souboru.
 
 Čtrnáct motivů, 28 jazyků
-Každý motiv lze přepnout za běhu. Dark, Light, Black, 98SE a Trash Polka mají po osmi akcentových barvách, celkem 49 vzhledů. Jednoklávesové zkratky, které se odmlčí, když píšete do pole. Nabídka motivů umožňuje zapnout nebo vypnout filmové zrno.","Ein Kalender mit optionaler Verschlüsselung, ohne Konto und Synchronisierung.
+Každý motiv lze přepnout za běhu. Tmavý, Světlý, Černý, 98SE a Odpadková polka mají po osmi akcentových barvách, celkem 49 vzhledů. Jednoklávesové zkratky, které se odmlčí, když píšete do pole. Nabídka motivů umožňuje zapnout nebo vypnout filmové zrno.","Ein Kalender mit optionaler Verschlüsselung, ohne Konto und Synchronisierung.
 
 Installieren oder portabel nutzen. Kostenlos, Open Source, GPLv3. Kein Konto, kein Abo, kein Sync-Dienst. Keine Telemetrie und keine Werbung... niemals.
 
@@ -92,7 +92,7 @@ Signiert und nachprüfbar
 Die Info-Karte zeigt Herausgeber, Zertifikat-Fingerabdruck und den SHA-256 der laufenden Exe, validiert mit WinVerifyTrust statt nur aus der Datei gelesen.
 
 Vierzehn Designs, 28 Sprachen
-Jedes Design zur Laufzeit wechselbar. Dark, Light, Black, 98SE und Trash Polka tragen je acht Akzentfarben, also 49 Looks insgesamt. Einzeltasten-Kürzel, die pausieren, während Sie in ein Feld tippen. Im Themenmenü lässt sich Filmkorn ein- oder ausschalten.","Un calendario con cifrado opcional, sin cuenta ni sincronización.
+Jedes Design zur Laufzeit wechselbar. Dunkel, Hell, Schwarz, 98SE und Müllpolka tragen je acht Akzentfarben, also 49 Looks insgesamt. Einzeltasten-Kürzel, die pausieren, während Sie in ein Feld tippen. Im Themenmenü lässt sich Filmkorn ein- oder ausschalten.","Un calendario con cifrado opcional, sin cuenta ni sincronización.
 
 Instálalo o úsalo portátil. Gratis, código abierto, GPLv3. Sin cuenta, sin suscripción, sin servicio de sincronización. No se envía telemetría y no hay anuncios... nunca.
 
@@ -115,7 +115,7 @@ Firmado y comprobable
 La tarjeta Acerca de muestra el editor, la huella del certificado y el SHA-256 del exe en ejecución, validado con WinVerifyTrust en lugar de solo leerlo del archivo.
 
 Catorce temas, 28 idiomas
-Cada tema se cambia en marcha. Dark, Light, Black, 98SE y Trash Polka admiten ocho acentos cada uno, 49 aspectos en total. Atajos de una tecla que se apartan mientras escribes en un campo. El menú de temas permite activar o desactivar Grano de película.","Un calendrier avec chiffrement facultatif, sans compte ni synchronisation.
+Cada tema se cambia en marcha. Oscuro, Claro, Negro, 98SE y Polca basura admiten ocho acentos cada uno, 49 aspectos en total. Atajos de una tecla que se apartan mientras escribes en un campo. El menú de temas permite activar o desactivar Grano de película.","Un calendrier avec chiffrement facultatif, sans compte ni synchronisation.
 
 Installez-le ou utilisez-le portable. Gratuit, open source, GPLv3. Sans compte, sans abonnement, sans service de synchronisation. Aucune télémétrie envoyée et aucune pub... jamais.
 
@@ -138,7 +138,7 @@ Signé, et vérifiable
 La carte À propos montre l'éditeur, l'empreinte du certificat et le SHA-256 de l'exe en cours, validé avec WinVerifyTrust plutôt que simplement lu dans le fichier.
 
 Quatorze thèmes, 28 langues
-Chaque thème se change en cours d'exécution. Dark, Light, Black, 98SE et Trash Polka prennent chacun huit accents, soit 49 apparences en tout. Des raccourcis à une touche qui s'effacent pendant que vous tapez dans un champ. Le menu des thèmes permet d'activer ou de désactiver le grain de film.","Naptár választható titkosítással, fiók és szinkronizálás nélkül.
+Chaque thème se change en cours d'exécution. Sombre, Clair, Noir, 98SE et Polka poubelle prennent chacun huit accents, soit 49 apparences en tout. Des raccourcis à une touche qui s'effacent pendant que vous tapez dans un champ. Le menu des thèmes permet d'activer ou de désactiver le grain de film.","Naptár választható titkosítással, fiók és szinkronizálás nélkül.
 
 Telepítse vagy futtassa a hordozható eszközt. Ingyenes, nyílt forráskódú, GPLv3. Nincs fiók, nincs előfizetés, nincs szinkronizálási szolgáltatás. Nem küldenek telemetriát és nincsenek hirdetések... soha.
 
@@ -161,7 +161,7 @@ Aláírva, ellenőrizhető
 A Névjegy kártya a kiadót, a tanúsítvány ujjlenyomatát és a futó exe-ket mutatja SHA-256, a WinVerifyTrust segítségével érvényesítve, nem csak a fájlt olvasva.
 
 Tizennégy téma, 28 nyelv
-Minden téma váltható futás közben. A Sötét, Világos, Fekete, a 98SE és a Trash Polka mindegyik nyolc hangsúlyos árnyalattal rendelkezik, így összesen 49 megjelenés érhető el. Egygombos parancsikonok, amelyek leállnak a mezőbe való beírás közben. A témamenüben be- és kikapcsolható a filmszemcsézettség.","Un calendario con cifratura facoltativa, senza account né sincronizzazione.
+Minden téma váltható futás közben. A Sötét, Világos, Fekete, a 98SE és a Szemétpolka mindegyik nyolc hangsúlyos árnyalattal rendelkezik, így összesen 49 megjelenés érhető el. Egygombos parancsikonok, amelyek leállnak a mezőbe való beírás közben. A témamenüben be- és kikapcsolható a filmszemcsézettség.","Un calendario con cifratura facoltativa, senza account né sincronizzazione.
 
 Installalo o usalo portatile. Gratuito, open source, GPLv3. Nessun account, nessun abbonamento, nessun servizio di sincronizzazione. Nessuna telemetria inviata e nessuna pubblicità... mai.
 
@@ -184,7 +184,7 @@ Firmato, e verificabile
 La scheda Informazioni mostra l'editore, l'impronta del certificato e lo SHA-256 dell'exe in esecuzione, convalidati con WinVerifyTrust invece che semplicemente letti dal file.
 
 Quattordici temi, 28 lingue
-Ogni tema si cambia mentre l'app è in esecuzione. Scuro, Chiaro, Nero, 98SE e Trash Polka prendono ciascuno otto tinte di accento, quindi 49 aspetti in tutto. Scorciatoie a tasto singolo che si fermano mentre scrivi in un campo. Il menu dei temi permette di attivare o disattivare la grana della pellicola.","暗号化を選べるカレンダー。アカウントや同期は不要です。
+Ogni tema si cambia mentre l'app è in esecuzione. Scuro, Chiaro, Nero, 98SE e Polka spazzatura prendono ciascuno otto tinte di accento, quindi 49 aspetti in tutto. Scorciatoie a tasto singolo che si fermano mentre scrivi in un campo. Il menu dei temi permette di attivare o disattivare la grana della pellicola.","暗号化を選べるカレンダー。アカウントや同期は不要です。
 
 インストールしてもポータブルでも。無料、オープンソース、GPLv3。アカウントなし、サブスクなし、同期サービスなし。テレメトリは送信せず、広告も... 永遠になし。
 
@@ -207,7 +207,7 @@ iCalendar の出入り
 バージョン情報カードは発行元、証明書の拇印、実行中の exe の SHA-256 を表示し、ファイルから読むだけでなく WinVerifyTrust で検証します。
 
 テーマ十四種、28 か国語
-どのテーマも実行中に切り替え可能。Dark、Light、Black、98SE、Trash Polka はそれぞれ八色のアクセントを持ち、合計 49 通り。入力中は遠慮するワンキーショートカット。 テーマメニューでフィルムグレインをオンまたはオフにできます。","Қосымша шифрлауы бар, тіркелгісіз және синхрондаусыз күнтізбе.
+どのテーマも実行中に切り替え可能。ダーク、ライト、ブラック、98SE、トラッシュポルカはそれぞれ八色のアクセントを持ち、合計 49 通り。入力中は遠慮するワンキーショートカット。 テーマメニューでフィルムグレインをオンまたはオフにできます。","Қосымша шифрлауы бар, тіркелгісіз және синхрондаусыз күнтізбе.
 
 Орнатыңыз немесе портативті түрде іске қосыңыз. Тегін, ашық бастапқы код, GPLv3. Тіркелгісіз, жазылымсыз, синхрондау қызметінсіз. Ешқандай телеметрия жіберілмейді және жарнама жоқ... ешқашан.
 
@@ -230,7 +230,7 @@ iCalendar кіріс пен шығыс
 Бағдарлама туралы карточкасы жариялаушыны, сертификат саусақ ізін және іске қосылған exe файлының SHA-256 мәнін көрсетеді, олар файлдан жай оқылмай, WinVerifyTrust арқылы тексеріледі.
 
 Он төрт тақырып, 28 тіл
-Әр тақырыпты жұмыс кезінде ауыстыруға болады. Қараңғы, Ашық, Қара, 98SE және Trash Polka сегіз акцент реңкінен алады, сондықтан барлығы 49 түр шығады. Өрісте теріп отырғанда әрекет етпейтін жалғыз пернелік тіркесімдер. Тақырыптар мәзірінде пленка түйіршігін қосуға немесе өшіруге болады.","En kalender med valgfri kryptering, uten konto eller synkronisering.
+Әр тақырыпты жұмыс кезінде ауыстыруға болады. Қараңғы, Ашық, Қара, 98SE және Треш-полька сегіз акцент реңкінен алады, сондықтан барлығы 49 түр шығады. Өрісте теріп отырғанда әрекет етпейтін жалғыз пернелік тіркесімдер. Тақырыптар мәзірінде пленка түйіршігін қосуға немесе өшіруге болады.","En kalender med valgfri kryptering, uten konto eller synkronisering.
 
 Installer eller kjør bærbart. Gratis, åpen kildekode, GPLv3. Ingen konto, intet abonnement, ingen synkroniseringstjeneste. Ingen telemetri sendes og ingen reklame... aldri.
 
@@ -253,7 +253,7 @@ Signert, og kan sjekkes
 Om-kortet viser utgiveren, sertifikatets avtrykk og SHA-256 for exe-filen som kjører, validert med WinVerifyTrust i stedet for bare lest fra filen.
 
 Fjorten temaer, 28 språk
-Hvert tema kan byttes mens appen kjører. Mørk, Lys, Svart, 98SE og Trash Polka tar hver åtte aksentfarger, så det blir 49 utseender til sammen. Hurtigtaster med én tast som holder seg unna mens du skriver i et felt. Temamenyen kan slå filmkorn av eller på.","Kalendarz z opcjonalnym szyfrowaniem, bez konta i synchronizacji.
+Hvert tema kan byttes mens appen kjører. Mørk, Lys, Svart, 98SE og Søppelpolka tar hver åtte aksentfarger, så det blir 49 utseender til sammen. Hurtigtaster med én tast som holder seg unna mens du skriver i et felt. Temamenyen kan slå filmkorn av eller på.","Kalendarz z opcjonalnym szyfrowaniem, bez konta i synchronizacji.
 
 Zainstaluj lub uruchom przenośnie. Za darmo, open source, GPLv3. Bez konta, bez subskrypcji, bez usługi synchronizacji. Żadna telemetria nie jest wysyłana i żadnych reklam... nigdy.
 
@@ -276,7 +276,7 @@ Podpisany i sprawdzalny
 Karta O aplikacji pokazuje wydawcę, odcisk certyfikatu i SHA-256 działającego exe, zweryfikowane przez WinVerifyTrust, a nie tylko odczytane z pliku.
 
 Czternaście motywów, 28 języków
-Każdy motyw przełączysz w trakcie działania. Dark, Light, Black, 98SE i Trash Polka mają po osiem kolorów akcentu, łącznie 49 wyglądów. Skróty jednym klawiszem, które ustępują, gdy piszesz w polu. Menu motywów pozwala włączyć lub wyłączyć ziarno filmowe.","Um calendário com criptografia opcional, sem conta nem sincronização.
+Każdy motyw przełączysz w trakcie działania. Ciemny, Jasny, Czarny, 98SE i Śmieciowa polka mają po osiem kolorów akcentu, łącznie 49 wyglądów. Skróty jednym klawiszem, które ustępują, gdy piszesz w polu. Menu motywów pozwala włączyć lub wyłączyć ziarno filmowe.","Um calendário com criptografia opcional, sem conta nem sincronização.
 
 Instale ou execute em modo portátil. Gratuito, código aberto, GPLv3. Sem conta, sem assinatura, sem serviço de sincronização. Nenhuma telemetria é enviada e nunca há anúncios.
 
@@ -299,7 +299,7 @@ Assinado e verificável
 O cartão Sobre mostra o editor, a impressão digital do certificado e o SHA-256 do exe em execução, validados com WinVerifyTrust em vez de apenas lidos do arquivo.
 
 Catorze temas, 28 idiomas
-Todos os temas podem ser trocados com o aplicativo em uso. Escuro, Claro, Preto, 98SE e Trash Polka aceitam oito tons de destaque cada, somando 49 visuais. Atalhos de tecla única que se desativam enquanto você digita em um campo. O menu de temas permite ativar ou desativar o grão de filme.","Календарь с необязательным шифрованием, без аккаунта и синхронизации.
+Todos os temas podem ser trocados com o aplicativo em uso. Escuro, Claro, Preto, 98SE e Polca lixo aceitam oito tons de destaque cada, somando 49 visuais. Atalhos de tecla única que se desativam enquanto você digita em um campo. O menu de temas permite ativar ou desativar o grão de filme.","Календарь с необязательным шифрованием, без аккаунта и синхронизации.
 
 Установите или запустите портативно. Бесплатно, открытый исходный код, GPLv3. Без учётной записи, без подписки, без службы синхронизации. Никакой телеметрии и никакой рекламы... никогда.
 
@@ -322,7 +322,7 @@ iCalendar на входе и на выходе
 Карточка о программе показывает издателя, отпечаток сертификата и SHA-256 запущенного exe, проверенный через WinVerifyTrust, а не просто считанный из файла.
 
 Четырнадцать тем, 28 языков
-Любую тему можно сменить на ходу. Тёмная, Светлая, Чёрная, 98SE и Trash Polka берут по восемь оттенков акцента, так что всего получается 49 видов. Сочетания из одной клавиши, которые отступают, пока вы печатаете в поле. В меню тем можно включить или выключить зернистость плёнки.","İsteğe bağlı şifrelemeli, hesap ve eşitleme gerektirmeyen bir takvim.
+Любую тему можно сменить на ходу. Тёмная, Светлая, Чёрная, 98SE и Треш-полька берут по восемь оттенков акцента, так что всего получается 49 видов. Сочетания из одной клавиши, которые отступают, пока вы печатаете в поле. В меню тем можно включить или выключить зернистость плёнки.","İsteğe bağlı şifrelemeli, hesap ve eşitleme gerektirmeyen bir takvim.
 
 Kurun ya da taşınabilir çalıştırın. Ücretsiz, açık kaynak, GPLv3. Hesap yok, abonelik yok, senkronizasyon servisi yok. Telemetri gönderilmez ve reklam yok... asla.
 
@@ -345,7 +345,7 @@ iCalendar girer ve çıkar
 Hakkında kartı yayımcıyı, sertifika parmak izini ve çalışan exe'nin SHA-256'sını gösterir; dosyadan okunmak yerine WinVerifyTrust ile doğrulanır.
 
 On dört tema, 28 dil
-Her tema çalışırken değiştirilebilir; Dark, Light, Black, 98SE ve Trash Polka sekizer vurgu rengi taşır, toplam 49 görünüm. Bir alana yazarken kenara çekilen tek tuşlu kısayollar. Tema menüsünden Film Tanesi açılıp kapatılabilir.","Календар із необов'язковим шифруванням, без облікового запису й синхронізації.
+Her tema çalışırken değiştirilebilir; Koyu, Açık, Siyah, 98SE ve Çöp Polka sekizer vurgu rengi taşır, toplam 49 görünüm. Bir alana yazarken kenara çekilen tek tuşlu kısayollar. Tema menüsünden Film Tanesi açılıp kapatılabilir.","Календар із необов'язковим шифруванням, без облікового запису й синхронізації.
 
 Установіть або запустіть портативно. Безкоштовно, відкритий вихідний код, GPLv3. Без облікового запису, без підписки, без служби синхронізації. Жодної телеметрії і жодної реклами... ніколи.
 
@@ -368,7 +368,7 @@ iCalendar на вході й на виході
 Картка про програму показує видавця, відбиток сертифіката та SHA-256 запущеного exe, перевірений через WinVerifyTrust, а не просто зчитаний із файлу.
 
 Чотирнадцять тем, 28 мов
-Будь-яку тему можна змінити на ходу. Темна, Світла, Чорна, 98SE та Trash Polka беруть по вісім відтінків акценту, тож загалом виходить 49 виглядів. Комбінації з однієї клавіші, які відступають, поки ви друкуєте в полі. У меню тем можна ввімкнути або вимкнути зернистість плівки.","Lịch có mã hóa tùy chọn, không cần tài khoản hay đồng bộ hóa.
+Будь-яку тему можна змінити на ходу. Темна, Світла, Чорна, 98SE та Треш-полька беруть по вісім відтінків акценту, тож загалом виходить 49 виглядів. Комбінації з однієї клавіші, які відступають, поки ви друкуєте в полі. У меню тем можна ввімкнути або вимкнути зернистість плівки.","Lịch có mã hóa tùy chọn, không cần tài khoản hay đồng bộ hóa.
 
 Cài đặt hoặc chạy bản di động. Miễn phí, mã nguồn mở, GPLv3. Không cần tài khoản, không thuê bao, không dịch vụ đồng bộ. Không gửi dữ liệu đo từ xa và không có quảng cáo... mãi mãi.
 
@@ -391,7 +391,7 @@ Tính năng nhập và xuất được xây dựng theo RFC 5545. Các danh mụ
 Thẻ Giới thiệu hiển thị nhà phát hành, dấu vân tay chứng chỉ và SHA-256 của tệp exe đang chạy, được xác thực bằng WinVerifyTrust thay vì chỉ đọc thông tin từ tệp.
 
 Mười bốn giao diện, hai mươi tám ngôn ngữ
-Có thể chuyển đổi mọi giao diện ngay khi ứng dụng đang chạy. Dark, Light, Black, 98SE và Trash Polka đều có tám màu nhấn, tạo nên tổng cộng 49 diện mạo. Các phím tắt một phím sẽ tự vô hiệu hóa khi bạn đang nhập vào một trường. Menu chủ đề cho phép bật hoặc tắt hạt phim.","可选择加密的日历，不需要账户或同步。
+Có thể chuyển đổi mọi giao diện ngay khi ứng dụng đang chạy. Tối, Sáng, Đen, 98SE và Polka rác đều có tám màu nhấn, tạo nên tổng cộng 49 diện mạo. Các phím tắt một phím sẽ tự vô hiệu hóa khi bạn đang nhập vào một trường. Menu chủ đề cho phép bật hoặc tắt hạt phim.","可选择加密的日历，不需要账户或同步。
 
 安装或便携运行。免费、开源、GPLv3。无账户、无订阅、无同步服务。不发送遥测，没有广告... 永远。
 
@@ -414,7 +414,7 @@ iCalendar 进出自如
 关于卡片显示发布者、证书指纹和运行中 exe 的 SHA-256，用 WinVerifyTrust 验证而不是只从文件里读。
 
 十四套主题，28 种语言
-每套主题运行中即可切换。Dark、Light、Black、98SE 和 Trash Polka 各有八种强调色，共 49 种外观。单键快捷键在你输入时自动避让。 主题菜单可开启或关闭胶片颗粒。","可選擇加密的行事曆，不需要帳戶或同步。
+每套主题运行中即可切换。深色、浅色、黑色、98SE 和垃圾波尔卡各有八种强调色，共 49 种外观。单键快捷键在你输入时自动避让。 主题菜单可开启或关闭胶片颗粒。","可選擇加密的行事曆，不需要帳戶或同步。
 
 安裝或隨身執行。免費、開源、GPLv3。無帳戶、無訂閱、無同步服務。不傳送遙測，沒有廣告... 永遠。
 
@@ -437,7 +437,7 @@ iCalendar 進出自如
 關於卡片顯示發行者、憑證指紋和執行中 exe 的 SHA-256，用 WinVerifyTrust 驗證而不是只從檔案裡讀。
 
 十四套主題，28 種語言
-每套主題執行中即可切換。Dark、Light、Black、98SE 和 Trash Polka 各有八種強調色，共 49 種外觀。單鍵快速鍵在你輸入時自動讓開。 主題選單可開啟或關閉膠片顆粒。","Koledar z izbirnim šifriranjem, brez računa in sinhronizacije.
+每套主題執行中即可切換。深色、淺色、黑色、98SE 和垃圾波爾卡各有八種強調色，共 49 種外觀。單鍵快速鍵在你輸入時自動讓開。 主題選單可開啟或關閉膠片顆粒。","Koledar z izbirnim šifriranjem, brez računa in sinhronizacije.
 
 Namesti ali zaženi v prenosnem načinu. Brezplačno, odprtokodno, GPLv3. Brez računa, naročnine in storitve za sinhronizacijo. Brez pošiljanja telemetrije in brez oglasov. Za vedno.
 
@@ -460,7 +460,7 @@ Podpisan in preverljiv
 Kartica o programu prikaže izdajatelja, prstni odtis potrdila in SHA-256 zagnane datoteke exe. Podpis preveri z WinVerifyTrust, ne le prebere iz datoteke.
 
 Štirinajst tem, osemindvajset jezikov
-Vse teme lahko zamenjaš med delovanjem. Temna, Svetla, Črna, 98SE in Trash Polka ponujajo po osem poudarjenih barv, skupaj torej 49 videzov. Bližnjice z eno tipko med vnosom besedila ne delujejo. V meniju tem lahko vklopiš ali izklopiš filmsko zrno.","En kalender med valfri kryptering, utan konto och utan synkronisering.
+Vse teme lahko zamenjaš med delovanjem. Temna, Svetla, Črna, 98SE in Smetna polka ponujajo po osem poudarjenih barv, skupaj torej 49 videzov. Bližnjice z eno tipko med vnosom besedila ne delujejo. V meniju tem lahko vklopiš ali izklopiš filmsko zrno.","En kalender med valfri kryptering, utan konto och utan synkronisering.
 
 Installera eller kör portabelt. Gratis, öppen källkod, GPLv3. Inget konto, ingen prenumeration, ingen synkroniseringstjänst. Ingen telemetri skickas och inga annonser... någonsin.
 
@@ -483,7 +483,7 @@ Signerad och kontrollerbar
 Om-kortet visar utgivaren, certifikatets tumavtryck och SHA-256 för den körande exe-filen, validerat med WinVerifyTrust i stället för att bara läsas från filen.
 
 Fjorton teman, tjugoåtta språk
-Varje tema kan bytas medan programmet körs. Mörkt, Ljust, Svart, 98SE och Trash Polka har åtta accentfärger vardera, så det blir 49 utseenden totalt. Enkla kortkommandon med en tangent som viker sig medan du skriver i ett fält. Temamenyn kan slå på eller av Filmkorn.","암호화를 선택할 수 있고, 계정과 동기화가 필요 없는 캘린더입니다.
+Varje tema kan bytas medan programmet körs. Mörkt, Ljust, Svart, 98SE och Skräppolka har åtta accentfärger vardera, så det blir 49 utseenden totalt. Enkla kortkommandon med en tangent som viker sig medan du skriver i ett fält. Temamenyn kan slå på eller av Filmkorn.","암호화를 선택할 수 있고, 계정과 동기화가 필요 없는 캘린더입니다.
 
 설치해서 사용하거나 포터블로 실행하세요. 무료, 오픈 소스, GPLv3. 계정 없음, 구독 없음, 동기화 서비스 없음. 텔레메트리는 전송되지 않으며 광고도... 영원히 없습니다.
 
@@ -506,7 +506,7 @@ iCalendar 가져오기와 내보내기
 정보 카드에는 게시자, 인증서 지문, 실행 중인 exe의 SHA-256이 표시되며, 파일에서 읽기만 하는 것이 아니라 WinVerifyTrust로 검증합니다.
 
 14가지 테마, 28개 언어
-모든 테마는 실행 중에 전환할 수 있습니다. Dark, Light, Black, 98SE, Trash Polka는 각각 8가지 강조 색상을 지원하므로 모두 49가지 스타일이 있습니다. 필드에 입력하는 동안에는 작동을 멈추는 한 키 단축키를 지원합니다. 테마 메뉴에서 필름 그레인을 켜거나 끌 수 있습니다.","تقويم مع تشفير اختياري، بلا حساب وبلا مزامنة.
+모든 테마는 실행 중에 전환할 수 있습니다. 어둡게, 밝게, 블랙, 98SE, 트래시 폴카는 각각 8가지 강조 색상을 지원하므로 모두 49가지 스타일이 있습니다. 필드에 입력하는 동안에는 작동을 멈추는 한 키 단축키를 지원합니다. 테마 메뉴에서 필름 그레인을 켜거나 끌 수 있습니다.","تقويم مع تشفير اختياري، بلا حساب وبلا مزامنة.
 
 ثبّته أو شغّله كنسخة محمولة. مجاني ومفتوح المصدر بترخيص GPLv3. بلا حساب، بلا اشتراك، بلا خدمة مزامنة. لا تُرسل أي بيانات قياس ولا توجد إعلانات... أبدًا.
 
@@ -529,7 +529,7 @@ iCalendar استيرادًا وتصديرًا
 تعرض بطاقة حول الناشر وبصمة الشهادة وقيمة SHA-256 للملف التنفيذي قيد التشغيل، ويجري التحقق منها عبر WinVerifyTrust لا بمجرد قراءتها من الملف.
 
 أربعة عشر سمة وثماني وعشرون لغة
-يمكن تبديل كل سمة أثناء التشغيل. تتيح السمات Dark وLight وBlack و98SE وTrash Polka ثماني درجات تمييز لكل منها، فيبلغ مجموع المظاهر 49 مظهرًا. اختصارات بمفتاح واحد تتوقف عن العمل أثناء الكتابة في أي حقل. ويمكن من قائمة السمات تشغيل Film Grain أو إيقافه.","לוח שנה עם הצפנה אופציונלית, בלי חשבון ובלי סנכרון.
+يمكن تبديل كل سمة أثناء التشغيل. تتيح السمات داكن وفاتح وأسود و98SE وبولكا القمامة ثماني درجات تمييز لكل منها، فيبلغ مجموع المظاهر 49 مظهرًا. اختصارات بمفتاح واحد تتوقف عن العمل أثناء الكتابة في أي حقل. ويمكن من قائمة السمات تشغيل Film Grain أو إيقافه.","לוח שנה עם הצפנה אופציונלית, בלי חשבון ובלי סנכרון.
 
 מתקינים או מריצים בגרסה ניידת. חינמי, קוד פתוח, GPLv3. בלי חשבון, בלי מנוי, בלי שירות סנכרון. לא נשלחת טלמטריה ואין פרסומות... לעולם.
 
@@ -552,7 +552,7 @@ iCalendar פנימה והחוצה
 כרטיס אודות מציג את המפרסם, את טביעת האצבע של האישור ואת SHA-256 של קובץ ההרצה הפועל, כשהכול מאומת באמצעות WinVerifyTrust ולא רק נקרא מהקובץ.
 
 ארבע עשרה ערכות נושא, עשרים ושמונה שפות
-אפשר להחליף כל ערכת נושא תוך כדי עבודה. Dark, Light, Black, 98SE ו-Trash Polka מקבלות כל אחת שמונה גווני הדגשה, כך שיש 49 מראות בסך הכול. קיצורי מקש בודד שנסוגים כשאתם מקלידים בשדה. בתפריט ערכות הנושא אפשר להפעיל או לכבות את Film Grain.","تقویمی با رمزگذاری اختیاری، بدون حساب کاربری و بدون همگام‌سازی.
+אפשר להחליף כל ערכת נושא תוך כדי עבודה. כהה, בהיר, שחור, 98SE ופולקת אשפה מקבלות כל אחת שמונה גווני הדגשה, כך שיש 49 מראות בסך הכול. קיצורי מקש בודד שנסוגים כשאתם מקלידים בשדה. בתפריט ערכות הנושא אפשר להפעיל או לכבות את Film Grain.","تقویمی با رمزگذاری اختیاری، بدون حساب کاربری و بدون همگام‌سازی.
 
 نصب کنید یا به‌صورت قابل‌حمل اجرا کنید. رایگان، متن‌باز، GPLv3. بدون حساب کاربری، بدون اشتراک، بدون سرویس همگام‌سازی. هیچ داده‌ی تله‌متری ارسال نمی‌شود و هیچ تبلیغی در کار نیست... هرگز.
 
@@ -575,7 +575,7 @@ iCalendar، ورودی و خروجی
 کارت درباره، ناشر، اثر انگشت گواهی و SHA-256 فایل اجرایی در حال اجرا را نشان می‌دهد و با WinVerifyTrust اعتبارسنجی می‌شود، نه اینکه فقط از روی فایل خوانده شود.
 
 چهارده پوسته، بیست‌وهشت زبان
-هر پوسته در حین اجرا قابل تعویض است. پوسته‌های Dark، Light، Black، 98SE و Trash Polka هرکدام هشت رنگ تأکیدی دارند، پس در مجموع ۴۹ ظاهر وجود دارد. میان‌برهای تک‌کلیدی که هنگام تایپ در یک فیلد کنار می‌کشند. منوی پوسته می‌تواند Film Grain را روشن یا خاموش کند.","ایک کیلنڈر جس میں اختیاری خفیہ کاری ہے، کوئی اکاؤنٹ نہیں اور کوئی ہم وقت سازی نہیں۔
+هر پوسته در حین اجرا قابل تعویض است. پوسته‌های تیره، روشن، سیاه، 98SE و پولکای زباله هرکدام هشت رنگ تأکیدی دارند، پس در مجموع ۴۹ ظاهر وجود دارد. میان‌برهای تک‌کلیدی که هنگام تایپ در یک فیلد کنار می‌کشند. منوی پوسته می‌تواند Film Grain را روشن یا خاموش کند.","ایک کیلنڈر جس میں اختیاری خفیہ کاری ہے، کوئی اکاؤنٹ نہیں اور کوئی ہم وقت سازی نہیں۔
 
 انسٹال کریں یا پورٹیبل چلائیں۔ مفت، اوپن سورس، GPLv3۔ کوئی اکاؤنٹ نہیں، کوئی سبسکرپشن نہیں، ہم وقت سازی کی کوئی سروس نہیں۔ کوئی ٹیلیمیٹری نہیں بھیجی جاتی اور کوئی اشتہار نہیں... کبھی نہیں۔
 
@@ -598,7 +598,7 @@ iCalendar اندر اور باہر
 About کارڈ ناشر، سرٹیفکیٹ کا تھمب پرنٹ اور چلتی ہوئی exe کا SHA-256 دکھاتا ہے، جس کی توثیق صرف فائل سے پڑھنے کے بجائے WinVerifyTrust سے کی جاتی ہے۔
 
 چودہ تھیمز، اٹھائیس زبانیں
-ہر تھیم چلتے چلتے بدلی جا سکتی ہے۔ Dark، Light، Black، 98SE اور Trash Polka میں سے ہر ایک آٹھ نمایاں رنگتیں لیتی ہے، یوں کل 49 انداز بنتے ہیں۔ ایک کلید والے شارٹ کٹ جو کسی خانے میں ٹائپ کرتے وقت خود رک جاتے ہیں۔ تھیم مینو سے Film Grain کو آن یا آف کیا جا سکتا ہے۔","वैकल्पिक एन्क्रिप्शन वाला कैलेंडर, बिना अकाउंट और बिना सिंक्रनाइज़ेशन के।
+ہر تھیم چلتے چلتے بدلی جا سکتی ہے۔ گہرا، ہلکا، سیاہ، 98SE اور کچرا پولکا میں سے ہر ایک آٹھ نمایاں رنگتیں لیتی ہے، یوں کل 49 انداز بنتے ہیں۔ ایک کلید والے شارٹ کٹ جو کسی خانے میں ٹائپ کرتے وقت خود رک جاتے ہیں۔ تھیم مینو سے Film Grain کو آن یا آف کیا جا سکتا ہے۔","वैकल्पिक एन्क्रिप्शन वाला कैलेंडर, बिना अकाउंट और बिना सिंक्रनाइज़ेशन के।
 
 इंस्टॉल करें या पोर्टेबल चलाएँ। मुफ़्त, ओपन सोर्स, GPLv3। कोई अकाउंट नहीं, कोई सदस्यता नहीं, कोई सिंक सेवा नहीं। कोई टेलीमेट्री नहीं भेजी जाती और कोई विज्ञापन नहीं... कभी नहीं।
 
@@ -621,7 +621,7 @@ RFC 5545 के अनुसार लिखा गया आयात और �
 परिचय कार्ड प्रकाशक, प्रमाणपत्र का थंबप्रिंट और चल रही exe का SHA-256 दिखाता है, जिसे केवल फ़ाइल से पढ़ने के बजाय WinVerifyTrust से सत्यापित किया जाता है।
 
 चौदह थीम, 28 भाषाएँ
-हर थीम चलते समय बदली जा सकती है। Dark, Light, Black, 98SE और Trash Polka में से हर एक आठ एक्सेंट रंग लेती है, इसलिए कुल 49 रूप हैं। एकल कुंजी शॉर्टकट जो किसी फ़ील्ड में टाइप करते समय काम करना रोक देते हैं। थीम मेनू से Film Grain को चालू या बंद किया जा सकता है।","Kalender dengan enkripsi opsional, tanpa akun, dan tanpa sinkronisasi.
+हर थीम चलते समय बदली जा सकती है। गहरा, हल्का, काला, 98SE और कचरा पोल्का में से हर एक आठ एक्सेंट रंग लेती है, इसलिए कुल 49 रूप हैं। एकल कुंजी शॉर्टकट जो किसी फ़ील्ड में टाइप करते समय काम करना रोक देते हैं। थीम मेनू से Film Grain को चालू या बंद किया जा सकता है।","Kalender dengan enkripsi opsional, tanpa akun, dan tanpa sinkronisasi.
 
 Pasang atau jalankan secara portabel. Gratis, sumber terbuka, GPLv3. Tanpa akun, tanpa langganan, tanpa layanan sinkronisasi. Tidak ada telemetri yang dikirim dan tidak ada iklan... selamanya.
 
@@ -644,7 +644,7 @@ Tertandatangani, dan dapat diperiksa
 Kartu Tentang menampilkan penerbit, thumbprint sertifikat, dan SHA-256 dari exe yang berjalan, divalidasi dengan WinVerifyTrust, bukan sekadar dibaca dari berkas.
 
 Empat belas tema, 28 bahasa
-Setiap tema dapat diganti saat aplikasi berjalan. Dark, Light, Black, 98SE, dan Trash Polka masing-masing memiliki delapan rona aksen, sehingga totalnya ada 49 tampilan. Pintasan satu tombol yang tidak aktif saat Anda mengetik di sebuah kolom. Menu tema dapat menyalakan atau mematikan Film Grain."
+Setiap tema dapat diganti saat aplikasi berjalan. Gelap, Terang, Hitam, 98SE, dan Polka Sampah masing-masing memiliki delapan rona aksen, sehingga totalnya ada 49 tampilan. Pintasan satu tombol yang tidak aktif saat Anda mengetik di sebuah kolom. Menu tema dapat menyalakan atau mematikan Film Grain."
 WhatsNew,Text,"Killendar 1.6.0 adds the Trash Polka theme, App Settings, a hand tool for dragging the calendar and eight interface languages, four of them read from right to left. The views are now tabs in the title bar, and right-click menus are tile cards. A Killendar file from someone else is checked before it opens.","Killendar 1.6.0-এ যোগ হয়েছে Trash Polka থিম, অ্যাপ সেটিংস, ক্যালেন্ডার টেনে সরানোর হ্যান্ড টুল এবং আটটি ইন্টারফেস ভাষা, যার চারটি ডান থেকে বামে পড়া হয়। ভিউগুলো এখন টাইটেল বারে ট্যাব হিসেবে থাকে, আর রাইট-ক্লিক মেনুগুলো টাইল কার্ড। অন্যের পাঠানো Killendar ফাইল খোলার আগে যাচাই করা হয়।","Killendar 1.6.0 přidává motiv Trash Polka, Nastavení aplikace, nástroj ruka pro posouvání kalendáře tažením a osm jazyků rozhraní, z toho čtyři psané zprava doleva. Zobrazení jsou nyní karty v záhlaví okna a nabídky pravého tlačítka mají podobu karet s dlaždicemi. Soubor Killendar od někoho jiného se před otevřením zkontroluje.","Killendar 1.6.0 bringt das Design Trash Polka, die App-Einstellungen, ein Handwerkzeug zum Ziehen des Kalenders und acht Oberflächensprachen, vier davon von rechts nach links. Die Ansichten sind jetzt Tabs in der Titelleiste, und Rechtsklickmenüs sind Karten mit Kacheln. Eine Killendar-Datei von jemand anderem wird vor dem Öffnen geprüft.","Killendar 1.6.0 añade el tema Trash Polka, la configuración de la aplicación, una herramienta de mano para arrastrar el calendario y ocho idiomas de interfaz, cuatro de ellos de derecha a izquierda. Las vistas ahora son pestañas en la barra de título, y los menús del botón derecho son tarjetas con mosaicos. Un archivo Killendar de otra persona se comprueba antes de abrirse.","Killendar 1.6.0 ajoute le thème Trash Polka, les paramètres de l'application, un outil main pour faire glisser le calendrier et huit langues d'interface, dont quatre se lisent de droite à gauche. Les vues sont désormais des onglets dans la barre de titre, et les menus du clic droit sont des cartes à tuiles. Un fichier Killendar provenant de quelqu'un d'autre est vérifié avant son ouverture.","A Killendar 1.6.0 új elemei a Trash Polka téma, az Alkalmazásbeállítások, a naptár húzására szolgáló kéz eszköz és nyolc felületi nyelv, amelyek közül négy jobbról balra olvasandó. A nézetek mostantól lapok a címsorban, a jobb gombos menük pedig csempés kártyák. A mástól kapott Killendar-fájlt az alkalmazás megnyitás előtt ellenőrzi.","Killendar 1.6.0 aggiunge il tema Trash Polka, le impostazioni dell'app, uno strumento mano per trascinare il calendario e otto lingue dell'interfaccia, quattro delle quali si leggono da destra a sinistra. Le viste ora sono schede nella barra del titolo, e i menu del clic destro sono schede a riquadri. Un file Killendar ricevuto da altri viene controllato prima dell'apertura.",Killendar 1.6.0 では、Trash Polka テーマ、アプリの設定、カレンダーをドラッグして動かす手のひらツール、8 つの表示言語 (うち 4 つは右から左に読む言語) を追加しました。表示の切り替えはタイトルバーのタブになり、右クリックメニューはタイル式のカードになりました。ほかの人から受け取った Killendar ファイルは、開く前に検査されます。,"Killendar 1.6.0 Trash Polka тақырыбын, қолданба параметрлерін, күнтізбені сүйреуге арналған қол құралын және сегіз интерфейс тілін қосады, олардың төртеуі оңнан солға қарай оқылады. Көріністер енді тақырып жолағындағы қойындылар, ал тінтуірдің оң жақ түймесінің мәзірлері плиткалы карталар түрінде ашылады. Басқа біреуден келген Killendar файлы ашылмас бұрын тексеріледі.","Killendar 1.6.0 legger til temaet Trash Polka, appinnstillinger, et håndverktøy for å dra kalenderen og åtte grensesnittspråk, fire av dem leses fra høyre til venstre. Visningene er nå faner i tittellinjen, og høyreklikkmenyene er kort med fliser. En Killendar-fil fra noen andre kontrolleres før den åpnes.","Killendar 1.6.0 dodaje motyw Trash Polka, ustawienia aplikacji, narzędzie dłoni do przeciągania kalendarza i osiem języków interfejsu, w tym cztery czytane od prawej do lewej. Widoki są teraz kartami na pasku tytułu, a menu prawego przycisku mają postać kafelków. Plik Killendar otrzymany od kogoś innego jest sprawdzany przed otwarciem.","O Killendar 1.6.0 traz o tema Trash Polka, as configurações do aplicativo, uma ferramenta de mão para arrastar o calendário e oito idiomas de interface, quatro deles lidos da direita para a esquerda. As visões agora são abas na barra de título, e os menus do botão direito são cartões com blocos. Um arquivo do Killendar recebido de outra pessoa é verificado antes de abrir.","В Killendar 1.6.0 появились тема Trash Polka, параметры приложения, инструмент «рука» для перетаскивания календаря и восемь языков интерфейса, четыре из которых читаются справа налево. Виды теперь переключаются вкладками в заголовке окна, а меню правой кнопки стали карточками с плитками. Файл Killendar, полученный от другого человека, проверяется перед открытием.","Killendar 1.6.0; Trash Polka temasını, uygulama ayarlarını, takvimi sürüklemek için bir el aracını ve dördü sağdan sola okunan sekiz arayüz dilini ekler. Görünümler artık başlık çubuğunda sekme olarak durur, sağ tık menüleri ise döşemeli kartlardır. Başkasından gelen bir Killendar dosyası açılmadan önce denetlenir.","У Killendar 1.6.0 з'явилися тема Trash Polka, параметри застосунку, інструмент «рука» для перетягування календаря та вісім мов інтерфейсу, чотири з яких читаються справа наліво. Подання тепер перемикаються вкладками в заголовку вікна, а меню правої кнопки стали картками з плитками. Файл Killendar, отриманий від іншої людини, перевіряється перед відкриттям.","Killendar 1.6.0 thêm chủ đề Trash Polka, phần Cài đặt ứng dụng, công cụ bàn tay để kéo lịch và tám ngôn ngữ giao diện, trong đó bốn ngôn ngữ đọc từ phải sang trái. Các chế độ xem nay là thẻ trên thanh tiêu đề, còn menu chuột phải là bảng gồm các ô. Tệp Killendar nhận từ người khác được kiểm tra trước khi mở.",Killendar 1.6.0 新增 Trash Polka 主题、应用设置、用于拖动日历的手形工具，以及八种界面语言，其中四种从右向左阅读。各视图现在是标题栏中的标签页，右键菜单改为磁贴卡片。来自他人的 Killendar 文件会在打开前接受检查。,Killendar 1.6.0 新增 Trash Polka 主題、應用程式設定、用於拖曳行事曆的手形工具，以及八種介面語言，其中四種由右向左閱讀。各檢視現在是標題列中的分頁，右鍵選單改為磚塊卡片。來自他人的 Killendar 檔案會在開啟前接受檢查。,"Killendar 1.6.0 prinaša temo Trash Polka, nastavitve aplikacije, orodje roka za vlečenje koledarja in osem jezikov vmesnika, od katerih se štirje berejo od desne proti levi. Pogledi so zdaj zavihki v naslovni vrstici, meniji desnega klika pa so kartice s ploščicami. Datoteka Killendar, ki jo dobiš od nekoga drugega, se pred odpiranjem preveri.","Killendar 1.6.0 lägger till temat Trash Polka, appinställningar, ett handverktyg för att dra kalendern och åtta gränssnittsspråk, varav fyra läses från höger till vänster. Vyerna är nu flikar i namnlisten, och högerklicksmenyerna är kort med rutor. En Killendar-fil från någon annan kontrolleras innan den öppnas.","Killendar 1.6.0에는 Trash Polka 테마, 앱 설정, 캘린더를 끌어서 움직이는 손 도구, 8개의 인터페이스 언어가 추가되었으며, 그중 4개는 오른쪽에서 왼쪽으로 읽습니다. 보기는 이제 제목 표시줄의 탭이고, 오른쪽 클릭 메뉴는 타일 카드입니다. 다른 사람에게서 받은 Killendar 파일은 열기 전에 검사합니다.",يضيف Killendar 1.6.0 سمة Trash Polka وإعدادات التطبيق وأداة اليد لسحب التقويم وثماني لغات للواجهة، أربع منها تُقرأ من اليمين إلى اليسار. وصارت طرق العرض علامات تبويب في شريط العنوان، وقوائم النقر بالزر الأيمن بطاقات من المربعات. ويُفحص ملف Killendar القادم من شخص آخر قبل فتحه.,"Killendar 1.6.0 מוסיפה את ערכת הנושא Trash Polka, את הגדרות היישום, כלי יד לגרירת לוח השנה ושמונה שפות ממשק, ארבע מהן נקראות מימין לשמאל. התצוגות הן עכשיו כרטיסיות בשורת הכותרת, ותפריטי הלחיצה הימנית הם כרטיסי אריחים. קובץ Killendar שהגיע ממישהו אחר נבדק לפני שהוא נפתח.",Killendar 1.6.0 پوسته‌ی Trash Polka، تنظیمات برنامه، ابزار دست برای کشیدن تقویم و هشت زبان رابط کاربری را اضافه می‌کند که چهار تای آن‌ها از راست به چپ خوانده می‌شوند. نماها اکنون زبانه‌هایی در نوار عنوان هستند و منوهای کلیک راست به شکل کارت‌های کاشی درآمده‌اند. فایل Killendar که از شخص دیگری رسیده باشد، پیش از باز شدن بررسی می‌شود.,Killendar 1.6.0 میں Trash Polka تھیم، ایپ کی ترتیبات، کیلنڈر کو گھسیٹنے کے لیے ہاتھ کا ٹول اور انٹرفیس کی آٹھ زبانیں شامل کی گئی ہیں، جن میں سے چار دائیں سے بائیں پڑھی جاتی ہیں۔ مناظر اب ٹائٹل بار میں ٹیبز ہیں، اور دائیں کلک کے مینو ٹائلوں والے کارڈ ہیں۔ کسی اور سے ملنے والی Killendar فائل کھلنے سے پہلے جانچی جاتی ہے۔,"Killendar 1.6.0 में Trash Polka थीम, ऐप सेटिंग, कैलेंडर को खींचने के लिए हैंड टूल और आठ इंटरफ़ेस भाषाएँ जोड़ी गई हैं, जिनमें से चार दाएँ से बाएँ पढ़ी जाती हैं। दृश्य अब शीर्षक पट्टी में टैब हैं, और राइट-क्लिक मेनू टाइल वाले कार्ड हैं। किसी और से मिली Killendar फ़ाइल खुलने से पहले जाँची जाती है।","Killendar 1.6.0 menambahkan tema Trash Polka, Pengaturan Aplikasi, alat tangan untuk menyeret kalender, dan delapan bahasa antarmuka, empat di antaranya dibaca dari kanan ke kiri. Tampilan kini berupa tab di bilah judul, dan menu klik kanan berupa kartu petak. Berkas Killendar dari orang lain diperiksa sebelum dibuka."
 ProductFeatures1,Text,"Month, week, day, agenda and year, sharing one prev / next / today.","মাস, সপ্তাহ, দিন, সূচি ও বছর - একই আগের / পরের / আজ ভাগ করে নেয়।","Měsíc, týden, den, agenda a rok se společným předchozí / další / dnes.","Monat, Woche, Tag, Agenda und Jahr mit einem gemeinsamen Zurück / Weiter / Heute.","Mes, semana, día, agenda y año, compartiendo un solo anterior / siguiente / hoy.","Mois, semaine, jour, agenda et année, partageant un seul précédent / suivant / aujourd'hui.","Hónap, hét, nap, napirend és év, közös előző / következő / ma gombokkal.","Mese, settimana, giorno, agenda e anno, con un unico precedente / successivo / oggi.",月・週・日・予定一覧・年が、前へ / 次へ / 今日を共有します。,"Ай, апта, күн, күн тәртібі және жыл, ортақ артқа / алға / бүгін батырмаларымен.","Måned, uke, dag, agenda og år, med felles forrige / neste / i dag.","Miesiąc, tydzień, dzień, agenda i rok ze wspólnym poprzedni / następny / dziś.","Mês, semana, dia, pauta e ano, compartilhando o mesmo anterior / próximo / hoje.","Месяц, неделя, день, расписание и год с общими кнопками назад / вперёд / сегодня.","Ay, hafta, gün, ajanda ve yıl; tek bir önceki / sonraki / bugün paylaşır.","Місяць, тиждень, день, розклад і рік зі спільними кнопками назад / вперед / сьогодні.","Tháng, tuần, ngày, lịch biểu và năm, cùng dùng các nút trước / tiếp / hôm nay.",月、周、日、日程、年，共用一组上一个 / 下一个 / 今天。,月、週、日、行程、年，共用一組上一個 / 下一個 / 今天。,"Mesec, teden, dan, dnevni red in leto s skupnimi gumbi za prejšnje obdobje, naslednje obdobje in danes.","Månad, vecka, dag, agenda och år, med gemensam föregående / nästa / idag.","월, 주, 일, 일정 목록, 연 보기가 하나의 이전 / 다음 / 오늘을 공유합니다.",شهر وأسبوع ويوم وجدول أعمال وسنة، بأزرار مشتركة للسابق والتالي واليوم.,"חודש, שבוע, יום, סדר יום ושנה, עם אותם קדימה / אחורה / היום.",ماه، هفته، روز، برنامه و سال، با یک قبلی / بعدی / امروز مشترک.,مہینہ، ہفتہ، دن، ایجنڈا اور سال، سب کے لیے ایک ہی پچھلا / اگلا / آج۔,"माह, सप्ताह, दिन, एजेंडा और वर्ष, एक साझा पिछला / अगला / आज के साथ।","Bulan, minggu, hari, agenda, dan tahun, dengan satu tombol sebelumnya / berikutnya / hari ini."
 ProductFeatures2,Text,"Overlapping appointments lay out side by side, never hidden.","ওভারল্যাপ অ্যাপয়েন্টমেন্ট পাশাপাশি বসে, কখনও লুকায় না।","Překrývající se schůzky leží vedle sebe, nikdy skryté.","Überlappende Termine stehen nebeneinander, nie versteckt.","Las citas solapadas se colocan lado a lado, nunca ocultas.","Les rendez-vous qui se chevauchent s'affichent côte à côte, jamais cachés.","Az egymást átfedő találkozók egymás mellett helyezkednek el, soha nem rejtve.","Gli appuntamenti sovrapposti si dispongono fianco a fianco, mai nascosti.",重なる予定は横に並び、隠れません。,"Қабаттасқан кездесулер қатар орналасады, ешқашан жасырылмайды.","Overlappende avtaler legges side om side, aldri skjult.","Nakładające się spotkania stają obok siebie, nigdy nie są ukryte.","Compromissos sobrepostos ficam lado a lado, nunca escondidos.",Пересекающиеся встречи раскладываются рядом и никогда не прячутся.,"Çakışan randevular yan yana dizilir, asla gizlenmez.","Зустрічі, що перетинаються, розкладаються поруч і ніколи не ховаються.",Các cuộc hẹn trùng giờ được xếp cạnh nhau và không bao giờ bị che khuất.,重叠的约会并排显示，从不遮挡。,重疊的約會並排顯示，從不遮擋。,Prekrivajoči se dogodki so prikazani drug ob drugem in nikoli skriti.,"Överlappande händelser läggs sida vid sida, aldrig dolda.",겹치는 일정은 나란히 배치되어 가려지지 않습니다.,تُعرض المواعيد المتداخلة جنبًا إلى جنب ولا يختفي أي منها.,"פגישות חופפות מסודרות זו לצד זו, ואף אחת לא מוסתרת.",قرارهای هم‌پوشان کنار هم چیده می‌شوند و هیچ‌کدام پنهان نمی‌ماند.,ایک دوسرے پر چڑھنے والی ملاقاتیں ساتھ ساتھ دکھائی جاتی ہیں، کبھی چھپتی نہیں۔,"टकराने वाले अपॉइंटमेंट अगल-बगल दिखते हैं, कभी छिपते नहीं।","Janji temu yang tumpang tindih ditata berdampingan, tidak pernah tersembunyi."
