@@ -6,50 +6,42 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.0.1] - 2026-12-22
 
-2.0.1 is mainly a bug fix release for About, the file picker, right-to-left languages and Linux, plus keyboard shortcuts for the app's size.
+2.0.1 adds a Linux AppImage and keyboard shortcuts for the app's size, fixes a Linux crash after a font is installed, and makes the idle lock count time asleep.
 
 ### Fixed
 
-- On Linux, Killendar no longer crashes the first time it starts after a font is installed, and Urdu no longer has missing letters when Segoe UI is installed.
-- On Windows with monitors of different sizes, a maximized window fits the one it is on. On a monitor bigger than the main one it ran past the right edge, with the minimize, maximize and close buttons out of sight, and moving it with Win+Shift+an arrow key kept the other monitor's size.
-- About opens right away instead of waiting for the signature check, and an unreachable revocation server no longer makes a signed Killendar show as unsigned.
-- In the file picker, long names wrap or end in "..." instead of being cut off, letters like g and j show in full, and damaged pictures no longer stay locked while it is open. Its small pictures are sharp on a scaled display, and photos taken with the phone upright are no longer on their side. On Windows, a picture that is only in OneDrive or another synced folder isn't downloaded just to show it. On Linux, a picture too thin or too large to shrink no longer closes Killendar, and one that was overwritten shows its new version.
-- In right-to-left languages, times in the appointment editor, time zone names, and file sizes and dates in the file picker read in the right order.
-- Week and Day show a second time zone's heading and hours in full, such as UTC+09:00 and 10:30 PM.
-- The tabs for the views you aren't in have a thin divider between them.
-- In the 98SE theme, the names on those tabs can be read under a dark Windows contrast theme, a line marks the open tab, and the keyboard shortcuts card's buttons no longer sit under its title bar.
-- On Linux, Killendar's name sits beside its icon in the title bar, What's new and the dialogs instead of a few pixels above, About names the publisher and shows the right release date, clicking a slider's track moves it, and a maximized window goes back to its earlier size.
-- On Linux, Killendar opens at the size, place and maximized state it was closed with, starts minimized without flashing its window first, and comes back from the tray or a notification when it is minimized on Wayland. A calendar with a password asks for it there once the window is in front, also when it starts minimized or locks while minimized. Under X11, a window that was closed on a screen you've since unplugged opens on one that's connected. The tray menu follows a language change.
-- On Linux, the idle lock counts time away from the whole computer instead of only Killendar on GNOME, KDE and X11, including the time it was asleep. Locking with the screen also works on Cinnamon, MATE and Xfce.
-- On Windows, the idle lock counts the time the computer was asleep, even when a key or the mouse wakes it.
-- On Linux, closing Killendar to the tray asks about an open draft first, Show in folder and Open folder open your file manager, and the eyedropper also works on X11 desktops that don't provide one.
-- Discarding an unsaved appointment closes its panel, so the discarded text is no longer there when Killendar comes back from the tray, locked or not.
+- On Linux, Killendar no longer crashes the first time it starts after a font is installed, and a picture too thin or too large to shrink no longer closes it in the file picker. Urdu no longer has missing letters when Segoe UI is installed.
 - A file you open while Killendar is asking for its password at startup is no longer lost. It opens once you've entered the password.
-- Locking takes the last message off the status bar, which could still show an appointment's title.
-- When a saved appointment overlaps another one, the message about it reads as two sentences instead of running together, with the right punctuation and wording in every language.
-- Update now says so when a downloaded update can't be verified or the update can't start, instead of only opening the releases page or doing nothing.
-- About says "Couldn't check for updates" when the check fails, instead of showing nothing. When your network has used up GitHub's hourly limit, the check still finds the new version.
+- The idle lock counts the time the computer was asleep, even when a key or the mouse wakes it. On Linux it counts time away from the whole computer on GNOME, KDE and X11, and locking with the screen also works on Cinnamon, MATE and Xfce.
+- Locking takes the last message off the status bar, which could still show an appointment's title. Discarding an unsaved appointment closes its panel, so its text is gone when Killendar comes back from the tray.
+- On Windows with monitors of different sizes, a maximized window fits the one it is on. On a monitor bigger than the main one it ran past the right edge and hid the minimize, maximize and close buttons.
+- Killendar says so when an update can't be verified or can't start, and when it couldn't check for one. When your network has used up GitHub's hourly limit, the check still finds the new version.
+- About opens right away instead of waiting for the signature check, and an unreachable revocation server no longer makes a signed Killendar show as unsigned.
+- In the file picker, long names are no longer cut off, pictures are sharp on scaled displays and phone photos are upright. Damaged pictures no longer stay locked, and on Windows a picture that is only in OneDrive isn't downloaded just to show it.
+- On Linux, closing Killendar to the tray asks about an open draft first, and Show in folder and Open folder open your file manager. The eyedropper also works on X11 desktops that don't provide one.
+- On Linux, Killendar opens at the size, place and maximized state it was closed with, and under X11 it no longer opens on a screen you've since unplugged. On Wayland it comes back from the tray or a notification when it is minimized, and asks for a calendar's password once the window is in front.
+- Week and Day show a second time zone's heading and hours in full, such as UTC+09:00 and 10:30 PM.
+- In right-to-left languages, times in the appointment editor, time zone names, and file sizes and dates in the file picker read in the right order.
+- On Linux, a maximized window goes back to its earlier size, clicking a slider's track moves it, and the tray menu follows a language change. About names the publisher and shows the right release date.
+- When a saved appointment overlaps another one, the message about it reads as two sentences, with the right punctuation and wording in every language.
+- In the 98SE theme, the view tabs' names can be read under a dark Windows contrast theme, and the shortcuts card's buttons no longer sit under its title bar. In every theme, a thin divider separates the tabs you aren't in.
 
 ### Changed
 
-- On Windows, updating from this version on no longer uses PowerShell. The new version puts itself in place, and Killendar closes only once it's running and ready. If the update fails, the old version reopens and tells you.
-- On Windows, uninstalling a copy installed just for you no longer uses PowerShell. Its last temporary file stays in Temp.
+- On Windows, updating from this version on no longer uses PowerShell, and neither does uninstalling a copy installed just for you. If an update fails, the old version reopens and tells you.
 - On Windows and Linux, the encrypted calendar engine is updated to SQLCipher 4.22.0 (SQLite 3.55.0). Existing calendars and passwords open unchanged.
+- On Android, the app icon is bigger and on black without a shadow, and the theme menu is only as wide as its names and accent colors.
 - Titles and headings draw Chinese, Japanese and Korean a little smaller, so they match the size of the English text beside them.
-- Empty checkboxes and radio buttons have a darker fill, and the open view tab has rounder corners.
-- In the Light theme, the shadow at the top and bottom of a scrolled list is softer.
-- On Android, the app icon is bigger and on black without a shadow, and the name in the side panel and About is level with the icon beside it.
-- On Android, the theme menu is only as wide as its names and accent colors, without the empty space between them.
+- Empty checkboxes and radio buttons have a darker fill, the open view tab has rounder corners, and the shadow in a scrolled list is softer in Light.
 
 ### Added
 
-- Ctrl+Shift+Plus and Ctrl+Shift+Minus make the whole app bigger or smaller, and Ctrl+Shift+0 puts it back to 100%, like the mouse wheel over the name in the title bar.
-- A Linux AppImage, Killendar-x86_64.AppImage, that runs without installing and updates itself, taking only releases signed with the Killer Tools package key.
+- A Linux AppImage, Killendar-x86_64.AppImage, that runs without installing. It updates itself, taking only releases signed with the Killer Tools package key.
+- Ctrl+Shift+Plus and Ctrl+Shift+Minus make the whole app bigger or smaller, and Ctrl+Shift+0 puts it back to 100%.
 - On Linux, About and the startup check offer new versions. The .deb and .rpm show the command that installs the update, and the .tar.gz opens the release page.
-- On Linux, Killendar switches to the Black theme while the desktop asks for high contrast, then goes back to your own. Alt+drag moves a window and Alt+right-drag sizes it, the window and a new theme fade in, and `--lang-file` opens a translation to test, all as on Windows.
-- On Linux, the tray menu's rows have the icons they have on Windows, in a color that suits the desktop's light or dark setting.
-- On Linux, right-clicking Killendar's icon in the dock or taskbar offers New appointment, Jump to today, Search appointments and Exit, also for the AppImage and the .tar.gz. On a locked calendar, everything but Exit asks for the password first.
+- On Linux, right-clicking Killendar's icon in the dock or taskbar offers New appointment, Jump to today, Search appointments and Exit. On a locked calendar, everything but Exit asks for the password first.
 - Right-clicking a text box shows Undo, Redo and Select All with Cut, Copy and Paste, on Linux too.
+- On Linux, Killendar switches to the Black theme while the desktop asks for high contrast, then goes back to your own. Alt+drag moves a window, Alt+right-drag sizes it and `--lang-file` opens a translation to test, as on Windows.
 
 ## [2.0.0] - 2026-12-18
 
