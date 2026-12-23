@@ -975,6 +975,16 @@ html[dir="rtl"] .hero-blurbs, html[dir="rtl"] .hero-grid, html[dir="rtl"] .featu
 /* The toggles sit at the left end of the mirrored top bar, so their popups open rightward. */
 html[dir="rtl"] .lang-menu, html[dir="rtl"] .acc-pop { right: auto; left: 0; }
 html[dir="rtl"] .topbar .tgrp { right: auto; left: 12px; }
+html[dir="rtl"] .lang-item { text-align: right; }
+html[dir="rtl"] .lang-code { padding-left: 0; padding-right: 12px; }
+html[dir="rtl"] .acc-pop .acc-pop-label { margin-right: 0; margin-left: 1px; }
+@media (max-height: 731px), (max-height: 860px) and (max-width: 765px) {
+  html[dir="rtl"] #langMenu .lang-code { padding-left: 0; padding-right: 8px; }
+  html[dir="rtl"] #langMenu .lang-item:nth-child(odd)::after { right: auto; left: -9px; }
+}
+@media (max-height: 860px) and (max-width: 420px) {
+  html[dir="rtl"] #langMenu { left: auto; right: 0; }
+}
 
 /* Checksums: the hero opens a dialog with the SHA-256 of every download. release.ps1 writes its list.
    It copies the app's own dialogs: a title bar with the icon, wordmark, title and close X, a heading
