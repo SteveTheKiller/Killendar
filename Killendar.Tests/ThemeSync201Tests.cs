@@ -55,15 +55,8 @@ namespace Killendar.Tests
         public void Run(string scenario)
         {
             var parts = scenario.Split('|');
-            KitTestHost.Sta(() =>
+            KitTestHost.Themed(app =>
             {
-                System.IO.Packaging.PackUriHelper.Create(new Uri("file:///theme.html"));   // registers pack: before any theme code
-                var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
-                foreach (string resource in new[] { "Themes/Dark.xaml", "Controls/Controls.xaml", "Controls/AppStyles.xaml", "Strings/en-US.xaml" })
-                    app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/Killendar;component/" + resource, UriKind.Relative) });
-                AppTheme.Configure();
-                ThemeManager.GetSetting = _ => null!;
-                ThemeManager.SetSetting = (_, _) => { };
                 ThemeManager.Apply((Theme)Enum.Parse(typeof(Theme), parts[1]));
                 if (parts[0] == "scroll") Scroll(app, bool.Parse(parts[2]));
                 else if (parts[0] == "divider") Divider(app);

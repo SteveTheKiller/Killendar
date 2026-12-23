@@ -50,15 +50,8 @@ namespace Killendar.Tests
         {
             var parts = scenario.Split('|');
             string theme = parts[1], name = parts[2], root = parts[4];
-            KitTestHost.Sta(() =>
+            KitTestHost.Themed(app =>
             {
-                System.IO.Packaging.PackUriHelper.Create(new Uri("file:///title.html"));   // registers pack: before any theme code
-                var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
-                foreach (string resource in new[] { "Themes/Dark.xaml", "Controls/Controls.xaml", "Controls/AppStyles.xaml", "Strings/en-US.xaml" })
-                    app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/Killendar;component/" + resource, UriKind.Relative) });
-                AppTheme.Configure();
-                ThemeManager.GetSetting = _ => null!;
-                ThemeManager.SetSetting = (_, _) => { };
                 ThemeManager.Apply((Theme)Enum.Parse(typeof(Theme), theme));
 
                 if (parts[0] == "icon")

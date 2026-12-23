@@ -29,16 +29,8 @@ namespace Killendar.Tests
     {
         private static readonly Color Nothing = Color.FromRgb(255, 0, 255);   // shows through where the theme paints nothing
 
-        public void Run(string contrast) => KitTestHost.Sta(() =>
+        public void Run(string contrast) => KitTestHost.Themed(app =>
         {
-            System.IO.Packaging.PackUriHelper.Create(new Uri("file:///tabs.html"));   // registers pack: before any theme code
-            var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
-            foreach (string resource in new[] { "Themes/Dark.xaml", "Controls/Controls.xaml", "Controls/AppStyles.xaml", "Strings/en-US.xaml" })
-                app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/Killendar;component/" + resource, UriKind.Relative) });
-            AppTheme.Configure();
-            ThemeManager.GetSetting = _ => null!;
-            ThemeManager.SetSetting = (_, _) => { };
-
             bool black = contrast == "black";
             Brush window = black ? Brushes.Black : Brushes.White, text = black ? Brushes.White : Brushes.Black;
             Brush highlight = black ? Brushes.Cyan : Brushes.Purple;

@@ -12,69 +12,63 @@ namespace Killendar.Tests
     [Collection("Calendar settings")]
     public sealed class ThemeStandInTests
     {
-        private static void WithSettings(Dictionary<string, string> saved, Action body)
-        {
-            _ = System.IO.Packaging.PackUriHelper.UriSchemePack;   // the theme's font stacks are pack URIs
-            var get = ThemeManager.GetSetting;
-            var set = ThemeManager.SetSetting;
-            ThemeManager.GetSetting = key => saved.TryGetValue(key, out string? value) ? value : null;
-            ThemeManager.SetSetting = (key, value) => saved[key] = value;
-            try
-            {
-                ThemeManager.Initialize();
-                body();
-            }
-            finally
-            {
-                ThemeManager.StandIn(null);
-                ThemeManager.GetSetting = get;
-                ThemeManager.SetSetting = set;
-                ThemeManager.Initialize();
-            }
-        }
-
         [Fact]
         public void AStandInShowsWithoutSavingAndTheSavedThemeComesBack()
-        {
-            var saved = new Dictionary<string, string> { ["Theme"] = "Light" };
-            WithSettings(saved, () =>
-            {
-                ThemeManager.StandIn(Theme.Black);
-                Assert.Equal(Theme.Black, ThemeManager.Current);
-                Assert.Equal(Theme.Light, ThemeManager.Saved);
-                Assert.Equal("Light", saved["Theme"]);
-
-                ThemeManager.StandIn(null);
-                Assert.Equal(Theme.Light, ThemeManager.Current);
-            });
-        }
+            => ScratchUiProcess.Run(typeof(ThemeStandInFixture), "comes back|Light");
 
         [Fact]
         public void PickingAThemeDuringAStandInSavesItAndEndsTheStandIn()
-        {
-            var saved = new Dictionary<string, string> { ["Theme"] = "Dark" };
-            WithSettings(saved, () =>
-            {
-                ThemeManager.StandIn(Theme.Black);
-                ThemeManager.Apply(Theme.Light);
-                Assert.Equal(Theme.Light, ThemeManager.Current);
-                Assert.Equal("Light", saved["Theme"]);
-            });
-        }
+            => ScratchUiProcess.Run(typeof(ThemeStandInFixture), "picked|Dark");
 
         [Fact]
         public void TurningFilmGrainOnOrOffKeepsTheSavedThemeUnderAStandIn()
+            => ScratchUiProcess.Run(typeof(ThemeStandInFixture), "grain|Dark");
+    }
+
+    /// <summary>Each case has a process of its own, because a theme change shows in the whole Application.</summary>
+    public sealed class ThemeStandInFixture
+    {
+        public void Run(string scenario)
         {
-            var saved = new Dictionary<string, string> { ["Theme"] = "Dark" };
-            WithSettings(saved, () =>
+            var parts = scenario.Split('|');
+            KitTestHost.Themed(_ =>
             {
-                bool grain = FilmGrain.Enabled;
+                var saved = new Dictionary<string, string> { ["Theme"] = parts[1] };
+                ThemeManager.GetSetting = key => saved.TryGetValue(key, out string? value) ? value : null;
+                ThemeManager.SetSetting = (key, value) => saved[key] = value;
+                ThemeManager.Initialize();
                 ThemeManager.StandIn(Theme.Black);
-                FilmGrain.Set(!grain);
-                FilmGrain.Set(grain);
-                Assert.Equal(Theme.Black, ThemeManager.Current);
-                Assert.Equal("Dark", saved["Theme"]);
+
+                if (parts[0] == "comes back") ComesBack(saved);
+                else if (parts[0] == "picked") Picked(saved);
+                else Grain(saved);
             });
+        }
+
+        private static void ComesBack(Dictionary<string, string> saved)
+        {
+            Assert.Equal(Theme.Black, ThemeManager.Current);
+            Assert.Equal(Theme.Light, ThemeManager.Saved);
+            Assert.Equal("Light", saved["Theme"]);
+
+            ThemeManager.StandIn(null);
+            Assert.Equal(Theme.Light, ThemeManager.Current);
+        }
+
+        private static void Picked(Dictionary<string, string> saved)
+        {
+            ThemeManager.Apply(Theme.Light);
+            Assert.Equal(Theme.Light, ThemeManager.Current);
+            Assert.Equal("Light", saved["Theme"]);
+        }
+
+        private static void Grain(Dictionary<string, string> saved)
+        {
+            bool grain = FilmGrain.Enabled;
+            FilmGrain.Set(!grain);
+            FilmGrain.Set(grain);
+            Assert.Equal(Theme.Black, ThemeManager.Current);
+            Assert.Equal("Dark", saved["Theme"]);
         }
     }
 

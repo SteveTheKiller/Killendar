@@ -1,8 +1,10 @@
 using System;
 using System.IO;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows;
+using Killendar.Services;
 using Xunit;
 
 namespace Killendar.Tests
@@ -30,6 +32,30 @@ namespace Killendar.Tests
             thread.Start();
             Assert.True(thread.Join(TimeSpan.FromSeconds(30)), "The kit test hung.");
             if (failure != null) throw new InvalidOperationException(failure.ToString());
+        }
+
+        /// <summary>Runs a body under an Application with Killendar's theme engine and styles, saving nothing. A process
+        /// can do this once, so it is for the fixtures that ScratchUiProcess starts.</summary>
+        public static void Themed(Action<Application> body) => Sta(() =>
+        {
+            // Creating the Application makes pack: addresses readable, and ThemeManager's static fields need that. A
+            // Release build can fill those fields as soon as a method that uses ThemeManager starts, before the
+            // method's first line, so this method never names ThemeManager and calls the ones that do afterward.
+            var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+            // Asked of the app's own type, which loads Killendar.exe: the resources are looked up by its name.
+            string killendar = typeof(App).Assembly.GetName().Name!;
+            foreach (string resource in new[] { "Themes/Dark.xaml", "Controls/Controls.xaml", "Controls/AppStyles.xaml", "Strings/en-US.xaml" })
+                app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/" + killendar + ";component/" + resource, UriKind.Relative) });
+            ConfigureTheme();
+            body(app);
+        });
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private static void ConfigureTheme()
+        {
+            AppTheme.Configure();
+            ThemeManager.GetSetting = _ => null!;
+            ThemeManager.SetSetting = (_, _) => { };
         }
 
         public static string Root()
