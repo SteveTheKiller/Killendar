@@ -50,7 +50,8 @@ public partial class App : Application
         FollowThemeVariant();
         ThemeManager.ThemeChanged += FollowThemeVariant;
         KillerFamily.Compat.TreeExtensions.TrackInput();
-        AltDrag.Register();         // Alt+drag moves and sizes any window, as on Windows
+        if (OnWayland) KillerFamily.Accessibility.ScreenReader.StartOnWayland();
+        AltDrag.Register();        // Alt+drag moves and sizes any window, as on Windows
         TextInputMenu.Register();   // family menu on every text box
         // An AppImage copy updates itself from this release asset; build/package-linux.ps1 gives it that name.
         LinuxUpdate.AppImageAsset = "Killendar-x86_64.AppImage";

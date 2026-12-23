@@ -19,6 +19,7 @@ namespace Killendar.Controls
         public QuickAddDialog()
         {
             InitializeComponent();
+            KillerFamily.Accessibility.LiveText.Announce(PreviewText);
             TaskbarIdentity.Track(this);
             Loaded += (_, _) =>
             {
