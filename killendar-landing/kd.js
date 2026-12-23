@@ -450,6 +450,22 @@
   var I18N = (typeof window !== 'undefined' && window.I18N) ? window.I18N : {};
   if (!I18N.en) I18N.en = {};
 
+  // The themes in the order of THEMES. Every language has the app's own names for them (ui_theme_names in kd-i18n.js),
+  // which take the place of the English ones in the feature text, the word list and the screenshot captions.
+  I18N.en.ui_theme_names = ['Dark', 'Light', 'Black', 'Blood', 'Greed', 'Cyanotic', 'Ectoplasm', 'Decay', 'Malaise', 'Sepulchre', 'Delirium', 'Mourning', 'Trash Polka'];
+  LANGS.forEach(function (l) {
+    var dict = I18N[l], names = dict && dict.ui_theme_names;
+    if (!names || l === 'en') return;
+    // Hebrew joins its "and" to a Latin word with a hyphen, and to a Hebrew one directly.
+    var english = new RegExp('(ו-)?\\b(' + I18N.en.ui_theme_names.join('|') + ')\\b', 'g');
+    Object.keys(dict).forEach(function (key) {
+      if (!/^(f6p|tk_115|kd_shot_\d+)$/.test(key)) return;
+      var text = dict[key].replace(english, function (_, and, name) { return (and ? 'ו' : '') + names[I18N.en.ui_theme_names.indexOf(name)]; });
+      // Chinese and Japanese have a space around a Latin word only.
+      if (text !== dict[key]) dict[key] = text.replace(/([\u3040-\u30ff\u3400-\u9fff]) (?=[\u3040-\u30ff\u3400-\u9fff])/g, '$1');
+    });
+  });
+
   var i18nBooted = false;
 
   function applyLang(l) {
@@ -518,6 +534,9 @@
     });
     all('.acc-pop-label').forEach(function (el) { el.textContent = chromeText(l, 'accent_label'); });
     var dict = I18N[l] || {};
+    all('.swatch[data-theme]').forEach(function (el) {
+      el.title = (dict.ui_theme_names || I18N.en.ui_theme_names)[THEMES.indexOf(el.getAttribute('data-theme'))];
+    });
     all('.hero-info .row .k, .b-facts .row .k').forEach(function (el) {
       if (!el.hasAttribute('data-en-label')) el.setAttribute('data-en-label', el.textContent.trim());
       var english = el.getAttribute('data-en-label');

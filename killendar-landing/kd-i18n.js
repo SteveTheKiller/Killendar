@@ -8642,3 +8642,35 @@ Object.entries({
     if (I18N[lang]) keys.forEach((key, i) => { I18N[lang][key] = texts[i]; });
   });
 })();
+
+// The themes' names as the app's own menu has them (Strings/*.xaml), in the order of THEMES in kd.js. 98SE is 98SE everywhere.
+// Some texts above and in kd-i18n-android.js name themes in English, and kd.js puts these names in.
+Object.entries({
+  "vi": "Tối|Sáng|Đen|Máu|Tham lam|Tím tái|Ngoại chất|Mục rữa|Uể oải|Hầm mộ|Mê sảng|Tang tóc|Polka rác",
+  "hu": "Sötét|Világos|Fekete|Vér|Kapzsiság|Cianotikus|Ektoplazma|Bomlás|Rosszullét|Sír|Delírium|Gyász|Szemétpolka",
+  "es": "Oscuro|Claro|Negro|Sangre|Codicia|Cianótico|Ectoplasma|Descomposición|Malestar|Sepulcro|Delirio|Luto|Polca basura",
+  "fr": "Sombre|Clair|Noir|Sang|Avarice|Cyanotique|Ectoplasme|Décomposition|Malaise|Sépulcre|Délire|Deuil|Polka poubelle",
+  "de": "Dunkel|Hell|Schwarz|Blut|Gier|Zyanotisch|Ektoplasma|Verfall|Unwohlsein|Grabmal|Delirium|Trauer|Müllpolka",
+  "cs": "Tmavý|Světlý|Černý|Krvavý|Chamtivost|Cyanotický|Ektoplazma|Rozklad|Malátnost|Hrobka|Delirium|Smutek|Odpadková polka",
+  "tr": "Koyu|Açık|Siyah|Kan|Hırs|Siyanotik|Ektoplazma|Çürüme|Halsizlik|Kabir|Hezeyan|Yas|Çöp Polka",
+  "ja": "ダーク|ライト|ブラック|ブラッド|グリード|シアノティック|エクトプラズム|ディケイ|マレーズ|セパルカー|デリリウム|モーニング|トラッシュポルカ",
+  "pl": "Ciemny|Jasny|Czarny|Krew|Chciwość|Sinica|Ektoplazma|Rozkład|Marazm|Grobowiec|Delirium|Żałoba|Śmieciowa polka",
+  "bn": "গাঢ়|হালকা|কালো|রক্ত|লোভ|নীলাভ|এক্টোপ্লাজম|ক্ষয়|অস্বস্তি|সমাধি|প্রলাপ|শোক|আবর্জনা পোলকা",
+  "zh-CN": "深色|浅色|黑色|血色|贪婪|发绀|灵质|腐朽|倦怠|陵墓|谵妄|哀悼|垃圾波尔卡",
+  "zh-TW": "深色|淺色|黑色|血紅|貪婪綠|藍紫|靈質|腐朽|倦怠|陵墓|譫妄|哀悼|垃圾波爾卡",
+  "it": "Scuro|Chiaro|Nero|Sangue|Avidità|Cianotico|Ectoplasma|Decadenza|Malessere|Sepolcro|Delirio|Lutto|Polka spazzatura",
+  "ru": "Тёмная|Светлая|Чёрная|Кровь|Алчность|Цианоз|Эктоплазма|Распад|Недомогание|Склеп|Бред|Траур|Треш-полька",
+  "kk": "Қараңғы|Ашық|Қара|Қан|Ашкөздік|Цианоз|Эктоплазма|Ыдырау|Науқастық|Кесене|Сандырақ|Аза|Треш-полька",
+  "uk": "Темна|Світла|Чорна|Кров|Жадоба|Ціаноз|Ектоплазма|Тлін|Нездужання|Гробниця|Марення|Жалоба|Треш-полька",
+  "nb": "Mørk|Lys|Svart|Blod|Grådighet|Cyanotisk|Ektoplasma|Forfall|Ubehag|Gravkammer|Delirium|Sorg|Søppelpolka",
+  "pt": "Escuro|Claro|Preto|Sangue|Ganância|Cianótico|Ectoplasma|Decadência|Mal-estar|Sepulcro|Delírio|Luto|Polca lixo",
+  "sl": "Temna|Svetla|Črna|Kri|Pohlep|Modrikasta|Ektoplazma|Razkroj|Nelagodje|Grobnica|Blodnja|Žalovanje|Smetna polka",
+  "sv": "Mörkt|Ljust|Svart|Blod|Girighet|Cyanotisk|Ektoplasma|Förfall|Olust|Gravkammare|Delirium|Sorg|Skräppolka",
+  "ko": "어둡게|밝게|블랙|블러드|탐욕|청색증|엑토플라즘|부패|권태|무덤|섬망|애도|트래시 폴카",
+  "ar": "داكن|فاتح|أسود|الدم|الجشع|الزرقة|الإكتوبلازم|التعفن|الوعكة|الضريح|الهذيان|الحداد|بولكا القمامة",
+  "he": "כהה|בהיר|שחור|דם|חמדנות|כחלון|אקטופלזמה|ריקבון|חוסר נוחות|קבר|הזיה|אבל|פולקת אשפה",
+  "fa": "تیره|روشن|سیاه|خون|طمع|کبودی|اکتوپلاسم|پوسیدگی|کسالت|آرامگاه|هذیان|سوگواری|پولکای زباله",
+  "ur": "گہرا|ہلکا|سیاہ|خون|لالچ|نیلگوں|ایکٹوپلازم|زوال|بے چینی|مقبرہ|ہذیان|سوگ|کچرا پولکا",
+  "hi": "गहरा|हल्का|काला|रक्त|लालच|नीलाभ|एक्टोप्लाज़्म|क्षय|बेचैनी|समाधि|प्रलाप|शोक|कचरा पोल्का",
+  "id": "Gelap|Terang|Hitam|Darah|Keserakahan|Sianotik|Ektoplasma|Pembusukan|Malaise|Makam|Delirium|Berkabung|Polka Sampah"
+}).forEach(([lang, names]) => { if (I18N[lang]) I18N[lang].ui_theme_names = names.split("|"); });
