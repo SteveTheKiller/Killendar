@@ -1,6 +1,8 @@
+using System.Text.RegularExpressions;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.VisualTree;
+using Killendar.Services;
 using Xunit;
 
 namespace Killendar.Screens.Tests
@@ -37,5 +39,24 @@ namespace Killendar.Screens.Tests
             Assert.All(texts, t => Assert.Equal(28, t.FindAncestorOfType<Tap>()!.Padding.Right));
             Assert.True(Math.Min(free, beside) < 2, $"the card is {place.Width} wide, with {free} empty beside the names and {beside} beside the switch");
         }, () => { Settings.Set("Theme", theme); Settings.Set("Locale", language); }, width, height);
+
+        /// <summary>The desktop's own list is Controls/ThemePicker.cs, which the phone app doesn't have.</summary>
+        [Fact]
+        public void ThePhoneAndTheExportedPageListThemesAndAccentsAsTheDesktopDoes()
+        {
+            string picker = File.ReadAllText(Path.Combine(PlayTests.Repo(), "Controls", "ThemePicker.cs"));
+            var themes = Regex.Matches(Regex.Match(picker, @"Theme\[\] Themes =\s*\[(.*?)\];", RegexOptions.Singleline).Groups[1].Value, @"Theme\.(\w+)")
+                .Select(m => m.Groups[1].Value.ToLowerInvariant()).ToList();
+            var accents = Regex.Matches(picker, @"\(Accent\.(\w+), ").Select(m => m.Groups[1].Value).Take(8).ToList();
+            Assert.Equal((14, 8), (themes.Count, accents.Distinct().Count()));
+
+            Assert.Equal(themes, Palette.Themes.Select(t => t == "98SE" ? "se98" : t.ToLowerInvariant()));
+            Assert.Equal(accents, Palette.Accents);
+
+            string page = HtmlExport.Build([], new DateTime(2026, 12, 1), new DateTime(2027, 1, 1));
+            string Row(string name) => Regex.Match(page, $@"var {name}=\[(.*?)\];").Groups[1].Value;
+            Assert.Equal(themes, Regex.Matches(Row("THEMES"), @"\['(\w+)'").Select(m => m.Groups[1].Value));
+            Assert.Equal(accents, Regex.Matches(Row("ACCENTS"), @"'(\w+)'\]").Select(m => m.Groups[1].Value));
+        }
     }
 }

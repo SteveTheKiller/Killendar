@@ -31,6 +31,6 @@ namespace Killendar.Screens.Tests
             Assert.Empty(assembly.GetReferencedAssemblies().Select(a => a.Name!).Intersect(network));
         }
 
-        private static string Repo([CallerFilePath] string here = "") => Path.GetDirectoryName(Path.GetDirectoryName(here))!;
+        internal static string Repo([CallerFilePath] string here = "") => Path.GetDirectoryName(Path.GetDirectoryName(here))!;
     }
 }
