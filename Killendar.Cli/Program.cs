@@ -75,7 +75,7 @@ namespace Killendar.Cli
                     return 0;
                 }
                 var events = Agenda(database, from, days, limit);
-                Console.WriteLine(JsonSerializer.Serialize(events, EngineJson.Plain));
+                Console.WriteLine(JsonSerializer.Serialize(events, EngineJson.Plain.For<object[]>()));
                 return 0;
             }
             catch (SqliteException ex) when (ex.SqliteErrorCode == 26 || ex.SqliteExtendedErrorCode == 26)
