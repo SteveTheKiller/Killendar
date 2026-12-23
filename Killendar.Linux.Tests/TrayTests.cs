@@ -169,6 +169,20 @@ namespace Killendar.Linux.Tests
             window.Close();
         });
 
+        /// <summary>A desktop can open the window in front although it was asked for minimized.</summary>
+        [Fact]
+        public Task WhatNeedsTheWindowSeenGoesOnInOneThatIsInFrontAlready() => RealWindow.Run(async _ =>
+        {
+            var window = new CompatWindow { Width = 200, Height = 100 };
+            window.Show();
+            RealWindow.Settle();
+            Assert.True(window.IsActive);
+            int asked = 0;
+            App.OnceSeen(window, () => asked++);
+            try { await RealWindow.Until(() => asked > 0, "the window to be seen"); }
+            finally { window.Close(); }
+        });
+
         [Fact]
         public Task AWindowStartedMinimizedComesBackMaximizedOnWayland() => RealWindow.Run(_ =>
         {

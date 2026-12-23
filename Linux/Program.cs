@@ -148,6 +148,7 @@ public partial class App : Application
             window.Activated -= Came;
             then();
         };
+        if (window.IsActive) wait.Start();   // the desktop opened it in front although it was asked for minimized
     }
 
     private void FollowThemeVariant() =>
