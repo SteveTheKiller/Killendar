@@ -32,6 +32,9 @@ namespace Killendar.Shell
                 dispatcher.BeginInvoke(then, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
             }), System.Windows.Threading.DispatcherPriority.Background);
 
+        /// <summary>Linux can put off opening the calendar until its password prompt would be seen (Linux/DockList.cs).</summary>
+        partial void HoldStartup(ref System.Action start);
+
         public MainWindow()
         {
             InitializeComponent();
@@ -77,7 +80,7 @@ namespace Killendar.Shell
                 // unlock prompt both needs an already-shown Owner and may Close() the window on
                 // cancel - a reentrant Close() during Show() throws. Dispatching lets Show()
                 // finish first, so the prompt appears right after the first paint.
-                QueueStartup(Dispatcher, () =>
+                System.Action start = () => QueueStartup(Dispatcher, () =>
                 {
                     OpenCalendarData();       // opens, unlocks if needed, paints
                     HandlePendingOpenFile();   // a shell-opened .kcal or .ics, if any
@@ -92,6 +95,8 @@ namespace Killendar.Shell
                     // After the unlock prompt, so an update offer never stacks on it (About.cs).
                     _about.CheckOnStartup();
                 }, () => AfterStartup?.Invoke());
+                HoldStartup(ref start);
+                start();
             };
 
             // Rail flyouts open in the content pane beside the rail: inside the window, above the

@@ -28,6 +28,15 @@ namespace Killendar.Shell
             _tray.ExitPicked = ExitForGood;
         }
 
+        // Wayland can't bring back a minimized window that has a dialog open, so a start that is minimized asks for the password
+        // once the window is up. Without one the calendar opens at once, and its reminders arrive.
+        partial void HoldStartup(ref System.Action start)
+        {
+            if (!App.OnWayland || !App.Args.Contains(KillerFamily.Deployment.StartupRegistration.MinimizedArgument) || !Services.EventStore.ActiveIsEncrypted()) return;
+            var open = start;
+            start = () => App.OnceSeen(this, open);
+        }
+
         // The action would close the card before anyone read it, so the card keeps for the next start.
         partial void HoldWhatsNew(ref bool skip) => skip |= _dockAction != null;
 

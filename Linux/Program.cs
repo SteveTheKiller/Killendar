@@ -133,6 +133,23 @@ public partial class App : Application
         window.PropertyChanged += Changed;
     }
 
+    /// <summary>Does something once, when the window has been in front for half a second. A window that starts minimized on
+    /// Wayland can be active for a moment before it is put away.</summary>
+    internal static void OnceSeen(Avalonia.Controls.Window window, Action then)
+    {
+        var wait = new Avalonia.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(0.5) };
+        void Came(object? sender, EventArgs e) { wait.Stop(); wait.Start(); }
+        window.Activated += Came;
+        window.Closed += (_, _) => wait.Stop();
+        wait.Tick += (_, _) =>
+        {
+            wait.Stop();
+            if (!window.IsVisible || !window.IsActive) return;   // put away again, so the next time
+            window.Activated -= Came;
+            then();
+        };
+    }
+
     private void FollowThemeVariant() =>
         RequestedThemeVariant = ThemeManager.Current is Theme.SE98 or Theme.Light ? Avalonia.Styling.ThemeVariant.Light : Avalonia.Styling.ThemeVariant.Dark;
 }

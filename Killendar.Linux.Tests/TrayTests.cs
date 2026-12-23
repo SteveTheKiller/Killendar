@@ -146,6 +146,29 @@ namespace Killendar.Linux.Tests
             window.Close();
         });
 
+        /// <summary>On Wayland a password prompt opened over a minimized window can't be brought back, so it waits until the
+        /// window is seen. A window that starts minimized can be active for a moment first, which doesn't count.</summary>
+        [Fact]
+        public Task WhatNeedsTheWindowSeenWaitsForIt() => RealWindow.Run(async _ =>
+        {
+            var window = new CompatWindow { Width = 200, Height = 100 };
+            int asked = 0;
+            App.OnceSeen(window, () => asked++);
+            window.Show();
+            window.Hide();
+            await Task.Delay(700);
+            RealWindow.Settle();
+            Assert.Equal(0, asked);
+            window.Show();
+            await RealWindow.Until(() => asked > 0, "the window to be seen");
+            window.Hide();
+            window.Show();
+            await Task.Delay(700);
+            RealWindow.Settle();
+            Assert.Equal(1, asked);
+            window.Close();
+        });
+
         [Fact]
         public Task AWindowStartedMinimizedComesBackMaximizedOnWayland() => RealWindow.Run(_ =>
         {
