@@ -86,7 +86,7 @@ namespace Killendar.Screens.Tests
         {
             Open(phone);
             phone.Tap("Work ends");
-            Assert.False(phone.Texts().Contains("8:00 AM"));
+            Assert.DoesNotContain("8:00 AM", phone.Texts());
             phone.Tap("End of day");
             phone.Tap("Work starts");
             phone.Tap("10:00 AM");
