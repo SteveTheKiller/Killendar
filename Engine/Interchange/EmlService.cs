@@ -183,7 +183,7 @@ namespace Killendar.Services
         private static Encoding CharsetFor(string charset)
         {
             if (string.IsNullOrWhiteSpace(charset)) return Encoding.UTF8;
-            try { return Encoding.GetEncoding(charset); }
+            try { return CodePages.Get(charset); }
             catch (ArgumentException) { return Encoding.UTF8; }
         }
 

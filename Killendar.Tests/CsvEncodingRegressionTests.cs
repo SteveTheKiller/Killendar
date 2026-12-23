@@ -23,7 +23,7 @@ namespace Killendar.Tests
         [Fact]
         public void AnsiBytesDecodeThroughTheAnsiCodePage()
         {
-            string text = CsvService.DecodeText(Windows1252, Encoding.GetEncoding(1252));
+            string text = CsvService.DecodeText(Windows1252, CodePages.Get(1252));
 
             Assert.Equal(Expected, Assert.Single(CsvService.ParseText(text).Events).Title);
         }
@@ -31,7 +31,7 @@ namespace Killendar.Tests
         [Fact]
         public void UTF8IsNeverReadAsAnsi()
         {
-            string text = CsvService.DecodeText(new UTF8Encoding(false).GetBytes(Csv), Encoding.GetEncoding(1252));
+            string text = CsvService.DecodeText(new UTF8Encoding(false).GetBytes(Csv), CodePages.Get(1252));
 
             Assert.Equal(Expected, Assert.Single(CsvService.ParseText(text).Events).Title);
         }

@@ -64,7 +64,8 @@ namespace Killendar.Tests
         private static void AssertInvite(string charset, string transfer, bool nested = false, bool raw = false)
         {
             const string calendar = "BEGIN:VCALENDAR\nBEGIN:VEVENT\nSUMMARY:Caf\u00e9\nLOCATION:Montr\u00e9al\nDESCRIPTION:R\u00e9union\nEND:VEVENT\nEND:VCALENDAR\n";
-            byte[] payload = Encoding.GetEncoding(charset).GetBytes(calendar.Replace("\n", "\r\n"));
+            // These accents are the same bytes in both single-byte charsets, and every .NET knows iso-8859-1 by itself.
+            byte[] payload = Encoding.GetEncoding(charset == "utf-8" ? charset : "iso-8859-1").GetBytes(calendar.Replace("\n", "\r\n"));
             if (transfer == "base64")
                 payload = Encoding.ASCII.GetBytes(Convert.ToBase64String(payload));
             else if (transfer == "quoted-printable")

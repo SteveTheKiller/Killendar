@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Runtime.CompilerServices;
 using Killendar.Services;
 
 namespace Killendar.Tests
@@ -18,14 +17,5 @@ namespace Killendar.Tests
         }
 
         public void Dispose() { Store.Close(); Directory.Delete(_root, true); }
-    }
-
-    internal static class EngineStart
-    {
-        /// <summary>A test may ask .NET for a Windows code page before it calls the engine, whose
-        /// own start registers them.</summary>
-        [ModuleInitializer]
-        internal static void Run() =>
-            RuntimeHelpers.RunModuleConstructor(typeof(EventStore).Module.ModuleHandle);
     }
 }

@@ -194,8 +194,8 @@ namespace Killendar.Services
         {
             if (Encoding.Default.CodePage != Encoding.UTF8.CodePage) return Encoding.Default;
             int page = CultureInfo.CurrentCulture.TextInfo.ANSICodePage;
-            try { return page is 0 or 65001 ? Encoding.GetEncoding(1252) : Encoding.GetEncoding(page); }
-            catch (Exception ex) when (ex is ArgumentException || ex is NotSupportedException) { return Encoding.GetEncoding(1252); }
+            try { return CodePages.Get(page is 0 or 65001 ? 1252 : page); }
+            catch (Exception ex) when (ex is ArgumentException || ex is NotSupportedException) { return CodePages.Get(1252); }
         }
 
         public static CsvParseResult ParseText(string text) => ParseText(text, CancellationToken.None);
