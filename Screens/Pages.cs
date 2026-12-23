@@ -528,7 +528,7 @@ namespace Killendar.Screens
                 {
                     brand,
                     Description(),
-                    new StackPanel { Children = { Link("killendar.net"), Link("github.com/SteveTheKiller/Killendar") } },
+                    new StackPanel { Children = { Link("killendar.net"), Link("killendar.net/privacy"), Link("github.com/SteveTheKiller/Killendar") } },
                     new Border
                     {
                         Child = facts, Padding = new(14, 12), Background = K.P["InputFieldBrush"],

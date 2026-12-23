@@ -14,6 +14,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray until Killendar restarts.
 - On GNOME, a dialog that opens during the first start of a copy run from a folder or an AppImage no longer keeps a gear for an icon in the dock.
 
+### Added
+
+- On Android, About links to the privacy policy.
+
 ## [2.0.1] - 2026-12-22
 
 2.0.1 adds a Linux AppImage and keyboard shortcuts for the app's size, fixes a Linux crash after a font is installed, and makes the idle lock count time asleep.
