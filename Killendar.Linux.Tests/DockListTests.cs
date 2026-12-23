@@ -181,6 +181,29 @@ namespace Killendar.Linux.Tests
             Assert.False(File.Exists(folders.Picture));
         }
 
+        /// <summary>GNOME reads its icons again only once the date of the hicolor folder itself changes, which a file further down leaves alone.
+        /// It showed a gear for a new icon, and nothing at all for one that was gone.</summary>
+        [Fact]
+        public void TheDesktopIsToldWhenTheIconComesChangesOrGoes()
+        {
+            using var folders = new Folders();
+            string theme = Path.Combine(folders.Home, "icons", "hicolor");
+            Directory.CreateDirectory(Path.GetDirectoryName(folders.Picture)!);
+            var old = new DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            bool Told(Action start)
+            {
+                Directory.SetLastWriteTimeUtc(theme, old);
+                start();
+                return Directory.GetLastWriteTimeUtc(theme) != old;
+            }
+            Assert.True(Told(() => folders.Keep()), "new");
+            Assert.False(Told(() => folders.Keep("/moved/Killendar")), "the same");
+            Assert.True(Told(() => folders.Keep(icon: Newer)), "changed");
+            folders.Install();
+            Assert.True(Told(() => folders.Keep("/opt/Killendar/Killendar", Newer)), "gone");
+            Assert.False(File.Exists(folders.Picture));
+        }
+
         [Fact]
         public void AnIconThatCantBeReplacedIsReplacedAtALaterStart()
         {

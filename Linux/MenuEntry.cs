@@ -76,8 +76,10 @@ internal static class MenuEntry
             if (shared.Any(dir => File.Exists(Path.Combine(dir, "applications", Name))))
             {
                 if (written == null) return;
+                // The icon goes first, so the desktop finds the package's when it sees the entry go.
+                try { if (Wrote(picture, written, icon)) { File.Delete(picture); Tell(home); } }
+                catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
                 File.Delete(own);
-                if (Wrote(picture, written, icon)) File.Delete(picture);
                 return;
             }
             // The icon goes first, so it's there when the desktop reads the entry.
@@ -88,11 +90,13 @@ internal static class MenuEntry
                 {
                     Directory.CreateDirectory(pictures);
                     Put(picture, icon);
+                    Tell(home);
                 }
                 else if (Wrote(picture, written, icon) && !(there = File.ReadAllBytes(picture)).AsSpan().SequenceEqual(icon))
                 {
                     Put(picture, icon);
                     there = icon;
+                    Tell(home);
                 }
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException) { /* The list works without it. */ }
@@ -103,6 +107,9 @@ internal static class MenuEntry
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
     }
+
+    // GNOME reads its icons again only once the date of this folder changes, and a file further down leaves it alone.
+    private static void Tell(string home) => Directory.SetLastWriteTimeUtc(Path.Combine(home, "icons", "hicolor"), DateTime.UtcNow);
 
     // A disk that fills up leaves no half-written file, which a later start would take for the person's own.
     private static void Put(string file, byte[] content)
