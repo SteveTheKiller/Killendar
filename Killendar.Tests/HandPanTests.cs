@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows;
@@ -52,7 +53,8 @@ namespace Killendar.Tests
         public void ATenthOfTheWayIsEnough(double at, int rest) => Assert.Equal(rest, PanHand.Rest(at));
     }
 
-    public sealed class HandPanFixture
+    /// <summary>The app's real window with a calendar in it. WheelScrollTests.cs turns the mouse wheel in it.</summary>
+    public sealed partial class HandPanFixture
     {
         private const BindingFlags Hidden = BindingFlags.NonPublic | BindingFlags.Instance;
 
@@ -97,8 +99,12 @@ namespace Killendar.Tests
             for (int i = 0; i < 40; i++)
                 store.Add(new CalendarEvent { Title = "Daily " + i, Start = new DateTime(2026, 12, 14, 9, 0, 0).AddDays(i), End = new DateTime(2026, 12, 14, 12, 0, 0).AddDays(i) });
             store.Add(new CalendarEvent { Title = "Trip", Start = new DateTime(2026, 12, 24), End = new DateTime(2026, 12, 27), AllDay = true });
+            bool wheel = mode.StartsWith("Wheel", StringComparison.Ordinal);
+            for (int i = 0; wheel && i < 14; i++)   // one day with more than its cell in Month can show
+                store.Add(new CalendarEvent { Title = "Busy " + i, Start = new DateTime(2026, 12, 17, 8, 0, 0).AddMinutes(30 * i), End = new DateTime(2026, 12, 17, 8, 30, 0).AddMinutes(30 * i) });
             store.Close();
 
+            RuntimeHelpers.RunClassConstructor(typeof(App).TypeHandle);   // what App sets up before anything else
             var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
             foreach (string resource in new[] { "Themes/Dark.xaml", "Controls/Controls.xaml", "Controls/AppStyles.xaml", "Strings/en-US.xaml" })
                 app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/Killendar;component/" + resource, UriKind.Relative) });
@@ -112,7 +118,7 @@ namespace Killendar.Tests
             var window = new MainWindow
             {
                 ShowInTaskbar = false, ShowActivated = false, WindowStartupLocation = WindowStartupLocation.Manual,
-                Left = -30000, Top = -30000, Width = 1000, Height = mode == "ShortYear" ? 560 : 900,
+                Left = -30000, Top = -30000, Width = 1000, Height = wheel || mode == "ShortYear" ? 560 : 900,
             };
             try
             {
@@ -132,6 +138,7 @@ namespace Killendar.Tests
                     case "SpaceLetGoInAMenu": SpaceLetGoInAMenu(window, calendar); break;
                     case "OneMovePerFrame": OneMovePerFrame(window, calendar); break;
                     case "NoIdleShadow": NoIdleShadow(window, calendar); break;
+                    case var _ when wheel: Wheel(window, calendar, mode); break;
                     default: ArrowsPointOutward(window, calendar); Pointer(window, calendar, label); break;
                 }
             }
@@ -661,7 +668,7 @@ namespace Killendar.Tests
 
         /// <summary>One report from the mouse, as WPF's window hook makes it from a mouse message. A message itself is
         /// no use here: WPF drops one that comes while the window is not under the real pointer.</summary>
-        internal static void Send(Window window, string actions, Point screen)
+        internal static void Send(Window window, string actions, Point screen, int wheel = 0)
         {
             var source = (HwndSource)PresentationSource.FromVisual(window);
             var at = new POINT { X = (int)Math.Round(screen.X), Y = (int)Math.Round(screen.Y) };
@@ -678,7 +685,7 @@ namespace Killendar.Tests
             var kind = core.GetType("System.Windows.Input.RawMouseActions")!;
             var report = core.GetType("System.Windows.Input.RawMouseInputReport")!.GetConstructors(BindingFlags.Public | Hidden).Single()
                 .Invoke(new object[] { System.Windows.Input.InputMode.Foreground, Environment.TickCount, source,
-                    Enum.Parse(kind, actions), at.X, at.Y, 0, IntPtr.Zero });
+                    Enum.Parse(kind, actions), at.X, at.Y, wheel, IntPtr.Zero });
             var args = (System.Windows.Input.InputEventArgs)core.GetType("System.Windows.Input.InputReportEventArgs")!
                 .GetConstructors(BindingFlags.Public | Hidden).Single().Invoke(new object[] { System.Windows.Input.Mouse.PrimaryDevice, report });
             args.RoutedEvent = (RoutedEvent)typeof(System.Windows.Input.InputManager)
@@ -687,7 +694,10 @@ namespace Killendar.Tests
         }
 
         /// <summary>One report from the keyboard, as <see cref="Send"/> makes the mouse's.</summary>
-        internal static void SendKey(Window window, System.Windows.Input.Key key, bool down)
+        internal static void SendKey(Window window, System.Windows.Input.Key key, bool down) =>
+            SendKey(window, down ? "KeyDown" : "KeyUp", key);
+
+        internal static void SendKey(Window window, string actions, System.Windows.Input.Key key)
         {
             var source = (HwndSource)PresentationSource.FromVisual(window);
             var core = typeof(System.Windows.Input.InputManager).Assembly;
@@ -695,7 +705,7 @@ namespace Killendar.Tests
             var keyboard = System.Windows.Input.InputManager.Current.PrimaryKeyboardDevice;
             var report = core.GetType("System.Windows.Input.RawKeyboardInputReport")!.GetConstructors(BindingFlags.Public | Hidden).Single()
                 .Invoke(new object[] { source, System.Windows.Input.InputMode.Foreground, Environment.TickCount,
-                    Enum.Parse(kind, down ? "KeyDown" : "KeyUp"), 0x39, false, false,
+                    Enum.Parse(kind, actions), 0x39, false, false,
                     System.Windows.Input.KeyInterop.VirtualKeyFromKey(key), IntPtr.Zero });
             var args = (System.Windows.Input.InputEventArgs)core.GetType("System.Windows.Input.InputReportEventArgs")!
                 .GetConstructors(BindingFlags.Public | Hidden).Single().Invoke(new object[] { keyboard, report });

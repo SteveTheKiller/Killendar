@@ -12,6 +12,18 @@ namespace Killendar.Views
     /// </summary>
     internal sealed class DayScrollViewer : ScrollViewer
     {
+        // WPF's own step. The family's 120 (Controls/WheelScroll.cs) is more than a cell shows in all but
+        // a very tall window, so a turn of the wheel would jump past appointments.
+        private const double Notch = 48;
+
         protected override void OnMouseLeftButtonDown(MouseButtonEventArgs e) => Focus();
+
+        // The preview, because the family's handler for every ScrollViewer comes before OnMouseWheel.
+        protected override void OnPreviewMouseWheel(MouseWheelEventArgs e)
+        {
+            if (ScrollableHeight <= 0 || Keyboard.Modifiers != ModifierKeys.None) return;
+            KillerFamily.Controls.WheelScroll.By(this, -Notch * e.Delta / Mouse.MouseWheelDeltaForOneLine);
+            e.Handled = true;
+        }
     }
 }

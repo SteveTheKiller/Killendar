@@ -30,6 +30,7 @@ namespace Killendar
                 Controls.TabTitleScroll.SetHoverSource(clip, clip);
                 Controls.TabTitleScroll.PlayWhenShown(clip);
             };
+            KillerFamily.Controls.WheelScroll.Register();   // Controls/WheelScroll.cs - the family wheel step
         }
 
         private const string RegKey = @"Software\Killendar";
