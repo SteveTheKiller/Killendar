@@ -17,7 +17,9 @@ namespace Killendar.Phone
     {
         internal override string CacheFolder { get; } = activity.CacheDir!.AbsolutePath;
         internal override string Version { get; } = activity.PackageManager!.GetPackageInfo(activity.PackageName!, 0)!.VersionName ?? "";
+#if !FOR_PLAY
         internal override string? AppFile => activity.ApplicationInfo?.SourceDir;
+#endif
 
         // Asked of Android each time. The app sets .NET's own to the language that is chosen in it.
         internal override CultureInfo Region

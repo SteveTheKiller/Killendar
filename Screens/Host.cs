@@ -23,7 +23,8 @@ namespace Killendar.Screens
         /// signature before it installed the app. Null when there is none.</summary>
         internal virtual (string Publisher, string Thumbprint)? Signature => null;
 
-        /// <summary>The file the app was installed from.</summary>
+        /// <summary>The file the app was installed from, whose SHA-256 is on About. Null where there is nothing to
+        /// compare it with, as in the copy from Google Play. About then leaves the line out.</summary>
         internal virtual string? AppFile => null;
 
         /// <summary>Hands a file to the system's share menu. Null where there is none.</summary>

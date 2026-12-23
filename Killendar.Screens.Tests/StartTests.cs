@@ -1,3 +1,6 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.VisualTree;
 using Killendar.Services;
 using Xunit;
 
@@ -166,20 +169,29 @@ namespace Killendar.Screens.Tests
             Assert.True(phone.Shows("Family reunion"));
         }, () => Phone.Calendar("Family", null, Phone.At(13, 9, "Family reunion")));
 
-        [Fact]
-        public Task AboutHasTheSentenceTheLinksAndTheFactsOfTheApk() => Phone.Run(async phone =>
+        // Google Play makes the files that it installs, so its copy names none and About has no sum to show.
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public Task AboutHasTheSentenceTheLinksAndTheFactsOfTheApk(bool fromPlay) => Phone.Run(async phone =>
         {
             string certificate = string.Concat(Enumerable.Repeat("AABBCCDD", 4)), end = string.Concat(Enumerable.Repeat("11223344", 4));
             phone.Host.Signed = ("CN=Test", certificate + end);
-            phone.Host.App = EventStore.ActivePath;
+            phone.Host.App = fromPlay ? null : EventStore.ActivePath;
             phone.OpenPanel();
             phone.Tap("About Killendar");
             foreach (string link in new[] { "Killer Tools", "killendar.net", "github.com/SteveTheKiller/Killendar" }) phone.Find(link);
             phone.Find("Privacy policy");   // Google Play takes no app without a link to its privacy policy inside it
             string sum = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Phone.Bytes()));
-            await phone.Until(() => phone.Shows(sum[..32] + "\n" + sum[32..]));   // two lines of the same length
-            foreach (string fact in new[] { "2.0.0", "CN=Test", certificate + "\n" + end, "APK SHA-256" }) Assert.True(phone.Shows(fact), fact);
-            phone.Picture("about");
+            if (!fromPlay) await phone.Until(() => phone.Shows(sum[..32] + "\n" + sum[32..]));   // two lines of the same length
+            foreach (string fact in new[] { "2.0.0", "CN=Test", certificate + "\n" + end }) Assert.True(phone.Shows(fact), fact);
+            Assert.Equal(!fromPlay, phone.Shows("SHA-256"));
+            // Under the last line comes the edge of the card, whichever line that is.
+            string last = fromPlay ? end : sum[32..];
+            var line = phone.App.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Text?.EndsWith(last, StringComparison.Ordinal) == true);
+            var card = line.GetVisualAncestors().OfType<Border>().First(b => b.BorderThickness.Bottom > 0);
+            Assert.InRange(card.Bounds.Height - line.TranslatePoint(new(0, line.Bounds.Height), card)!.Value.Y, 12, 14);
+            phone.Picture(fromPlay ? "about-play" : "about");
         }, () => Phone.Calendar("Family", null));
     }
 }

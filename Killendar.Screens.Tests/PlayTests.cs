@@ -40,17 +40,30 @@ namespace Killendar.Screens.Tests
         [InlineData("2.0.2", "-p:ForPlay=true -p:PlayUpload=99", "2000299")]
         [InlineData("2.0.3", "-p:ForRelease=true", "2000300")]
         [InlineData("2.10.0", "-p:ForRelease=true", "2100000")]
-        public void TheApkAndThePlayCopyCanUpdateEachOther(string version, string build, string code)
+        public void TheApkAndThePlayCopyCanUpdateEachOther(string version, string build, string code) =>
+            Assert.Equal(code, OfTheBuild("ApplicationVersion", $"-p:AppVersion={version} {build}"));
+
+        /// <summary>The number on About is for comparing with the one on GitHub. Google Play makes the files that it
+        /// installs, so theirs is on no list. With FOR_PLAY the app names no file, and About leaves the line out.</summary>
+        [Theory]
+        [InlineData("-p:ForPlay=true -p:PlayUpload=1", true)]
+        [InlineData("-p:ForRelease=true", false)]
+        [InlineData("", false)]
+        public void OnlyThePlayCopyHasNoSumOnAbout(string build, bool leftOut) =>
+            Assert.Equal(leftOut, OfTheBuild("DefineConstants", build).Split(';').Contains("FOR_PLAY"));
+
+        // Reading it needs no Android tools, and outside the project's folder no particular SDK.
+        private static string OfTheBuild(string property, string build)
         {
             string project = Path.Combine(Repo(), "Android", "Killendar.Android.csproj");
-            // Reading the number needs no Android tools, and outside the project's folder no particular SDK.
             var start = new System.Diagnostics.ProcessStartInfo(Environment.GetEnvironmentVariable("DOTNET_HOST_PATH") ?? "dotnet",
-                $"msbuild \"{project}\" -getProperty:ApplicationVersion -p:Configuration=Release -p:AppVersion={version} {build}")
+                $"msbuild \"{project}\" -getProperty:{property} -p:Configuration=Release {build}")
             { RedirectStandardOutput = true, CreateNoWindow = true, WorkingDirectory = Path.GetTempPath() };
             using var run = System.Diagnostics.Process.Start(start)!;
             string found = run.StandardOutput.ReadToEnd().Trim();
             run.WaitForExit();
-            Assert.Equal(code, found);
+            Assert.Equal(0, run.ExitCode);
+            return found;
         }
 
         internal static string Repo([CallerFilePath] string here = "") => Path.GetDirectoryName(Path.GetDirectoryName(here))!;
