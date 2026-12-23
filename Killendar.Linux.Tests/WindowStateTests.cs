@@ -142,6 +142,36 @@ namespace Killendar.Linux.Tests
             }
         });
 
+        /// <summary>A reminder can be looked at and left open, and then close by itself while something is being typed in the main window.</summary>
+        [Fact]
+        public Task AReminderThatClosesLeavesTheKeyboardWithTheText() => RealWindow.Run(async real =>
+        {
+            var editor = (AppointmentEditor)typeof(MainWindow).GetField("_appointments", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(real.Window)!;
+            try
+            {
+                Assert.True(editor.NewAt(DateTime.Today.AddHours(9)));
+                ((IAppointmentView)real.Window).FieldTitle = "Dentist";
+                RealWindow.Settle();
+                var title = Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(real.Window).OfType<TextBox>().First(box => box.Text == "Dentist");
+                var reminder = new Killendar.Controls.RemindersWindow();
+                bool closed = false;
+                reminder.Closed += (_, _) => closed = true;
+                reminder.ShowLockedCount(2);
+                reminder.Show();
+                reminder.Activate();
+                RealWindow.Settle();
+                real.Window.Activate();
+                RealWindow.Settle();
+                title.Focus();
+                title.SelectAll();
+                Assert.True(title.IsFocused);
+                reminder.Close();
+                await RealWindow.Until(() => closed, "the reminder to close");
+                Assert.Equal((true, "Dentist"), (title.IsFocused, title.SelectedText));
+            }
+            finally { editor.Clear(); ((ISecurityHost)real.Window).CloseSidebar(); RealWindow.Settle(); }
+        });
+
         /// <summary>Closes a window and waits out its fade. The app ends there, so the window leaves its calendar open. Here
         /// that would keep the file from the tests that put a password on it.</summary>
         private static async Task CloseForGood(MainWindow window)
