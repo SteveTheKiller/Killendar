@@ -1,0 +1,130 @@
+using System.Security.Cryptography;
+using System.Text;
+using Killendar.Services;
+
+namespace Killendar;
+
+/// <summary>
+/// The menu entry a copy run from a folder or an AppImage keeps in the person's applications folder. The desktop knows a program
+/// by such an entry, and the right-click list on the dock or taskbar icon is in it. The entry is hidden from the menu and starts
+/// this copy. The list is the one in the packages' own entry, Linux/Package/Killendar.desktop.
+/// </summary>
+internal static class MenuEntry
+{
+    private const string Name = "Killendar.desktop", Packaged = "/opt/Killendar/Killendar", Check = "X-Killendar-Check=", Icon = "X-Killendar-Icon=";
+
+    /// <summary>Brings this copy's entry up to date. A packaged copy only takes away one that an earlier folder copy left.</summary>
+    internal static void Keep()
+    {
+        try
+        {
+            // An AppImage runs from a folder that is gone when it ends, so the command is the AppImage file.
+            if ((LinuxUpdate.AppImage() ?? Environment.ProcessPath) is not { } program || Path.GetFileName(program) == "dotnet") return;
+            string home = Environment.GetEnvironmentVariable("XDG_DATA_HOME") is { Length: > 0 } set ? set
+                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "share");
+            var shared = (Environment.GetEnvironmentVariable("XDG_DATA_DIRS") is { Length: > 0 } dirs ? dirs : "/usr/local/share:/usr/share")
+                .Split(':', StringSplitOptions.RemoveEmptyEntries)
+                // Some desktops search the person's own folder here too, and the file in it is no package's.
+                .Where(dir => Path.TrimEndingDirectorySeparator(dir) != Path.TrimEndingDirectorySeparator(home));
+            var (packaged, icon) = Carried();
+            Keep(home, shared, packaged, Quote(program), icon);
+        }
+        catch (Exception error) { System.Diagnostics.Trace.WriteLine("Killendar: the menu entry wasn't written. " + error.Message); }
+    }
+
+    /// <summary>The packages' entry and the icon it names, which the app has in it.</summary>
+    internal static (string Packaged, byte[] Icon) Carried()
+    {
+        using var entry = new StreamReader(typeof(MenuEntry).Assembly.GetManifestResourceStream(Name)!);
+        using var picture = typeof(MenuEntry).Assembly.GetManifestResourceStream("killendar.png")!;
+        using var icon = new MemoryStream();
+        picture.CopyTo(icon);
+        return (entry.ReadToEnd(), icon.ToArray());
+    }
+
+    /// <summary>A path of plain characters needs no quotes. Inside quotes these four still mean something.</summary>
+    internal static string Quote(string path) => path.All(c => char.IsLetterOrDigit(c) || "/._-+,:@%".Contains(c)) ? path
+        : "\"" + string.Concat(path.Select(c => c is '\\' or '"' or '`' or '$' ? "\\" + c : c.ToString())) + "\"";
+
+    private static string Text(string packaged, string command, byte[] icon)
+    {
+        // The file format reads each backslash twice, and % starts a field.
+        string exec = command.Replace("\\", "\\\\").Replace("%", "%%");
+        packaged = packaged.Replace("\r\n", "\n");
+        string actions = packaged.Split('\n').First(line => line.StartsWith("Actions=", StringComparison.Ordinal));
+        string list = packaged[packaged.IndexOf("\n[Desktop Action ", StringComparison.Ordinal)..].Replace("Exec=" + Packaged, "Exec=" + exec);
+        string text = "[Desktop Entry]\nType=Application\nName=Killendar\nComment=A calendar with no account, kept on this computer\n" +
+            $"Exec={exec} %f\nIcon=killendar\nCategories=Office;Calendar;\nStartupWMClass=Killendar\nNoDisplay=true\n{actions}\n{Icon}{Sum(icon)}\n";
+        return $"{text}{Check}{Sum(text + list)}\n{list}";
+    }
+
+    /// <summary>Writes this copy's entry and its icon, or brings them up to date after the copy moved or was updated. The entry goes once
+    /// a package has its own, whose place in the menu it would take. One the person changed is left alone.</summary>
+    /// <param name="home">The person's data folder.</param>
+    /// <param name="shared">The system's data folders.</param>
+    /// <param name="packaged">The packages' entry.</param>
+    /// <param name="command">What starts this copy, as a shell reads it.</param>
+    /// <param name="icon">The picture the entry names. Only a package puts it among the system's icons.</param>
+    internal static void Keep(string home, IEnumerable<string> shared, string packaged, string command, byte[] icon)
+    {
+        string folder = Path.Combine(home, "applications"), own = Path.Combine(folder, Name);
+        string pictures = Path.Combine(home, "icons", "hicolor", "128x128", "apps"), picture = Path.Combine(pictures, "killendar.png");
+        try
+        {
+            string? written = File.Exists(own) ? File.ReadAllText(own) : null;
+            if (written != null && !Ours(written)) return;
+            if (shared.Any(dir => File.Exists(Path.Combine(dir, "applications", Name))))
+            {
+                if (written == null) return;
+                File.Delete(own);
+                if (Wrote(picture, written, icon)) File.Delete(picture);
+                return;
+            }
+            // The icon goes first, so it's there when the desktop reads the entry.
+            byte[] there = icon;   // the entry names an older icon that can't be replaced, so a later start still knows it
+            try
+            {
+                if (!File.Exists(picture))
+                {
+                    Directory.CreateDirectory(pictures);
+                    Put(picture, icon);
+                }
+                else if (Wrote(picture, written, icon) && !(there = File.ReadAllBytes(picture)).AsSpan().SequenceEqual(icon))
+                {
+                    Put(picture, icon);
+                    there = icon;
+                }
+            }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException) { /* The list works without it. */ }
+            string entry = Text(packaged, command, there);
+            if (written == entry) return;
+            Directory.CreateDirectory(folder);
+            Put(own, Encoding.UTF8.GetBytes(entry));
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
+    }
+
+    // A disk that fills up leaves no half-written file, which a later start would take for the person's own.
+    private static void Put(string file, byte[] content)
+    {
+        string part = file + ".part";
+        try
+        {
+            File.WriteAllBytes(part, content);
+            File.Move(part, file, overwrite: true);
+        }
+        catch { File.Delete(part); throw; }
+    }
+
+    // Whether the icon is one Killendar put there: this version's, or the one the entry was written with.
+    private static bool Wrote(string picture, string? written, byte[] icon) => File.Exists(picture) && Sum(File.ReadAllBytes(picture)) is var sum
+        && (sum == Sum(icon) || written?.Contains($"\n{Icon}{sum}\n") == true);
+
+    // An entry carries the sum of its own text, so one the person changed, or wrote, doesn't match.
+    private static bool Ours(string written) =>
+        written.Split('\n').FirstOrDefault(line => line.StartsWith(Check, StringComparison.Ordinal)) is { } check
+            && check == Check + Sum(written.Replace(check + "\n", ""));
+
+    private static string Sum(string text) => Sum(Encoding.UTF8.GetBytes(text));
+    private static string Sum(byte[] bytes) => Convert.ToHexStringLower(SHA256.HashData(bytes))[..16];
+}

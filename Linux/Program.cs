@@ -100,6 +100,7 @@ public partial class App : Application
         Instance.Forwarded += path => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
         {
             if (path == Program.Exit) { window.ExitForGood(); return; }
+            if (DockList.From([path]) is { } action) { window.RunDockAction(action); return; }
             window.ShowFromTray();
             if (CalendarPathFrom([path]) is not { } file) return;
             PendingOpenFile = file;
@@ -217,7 +218,8 @@ static class Program
         App.Args = args;
         App.PendingOpenFile = App.CalendarPathFrom(args);
         // Two programs on one calendar file are two writers, so a second launch hands over and leaves.
-        if (!App.Instance.Claim(App.PendingOpenFile)) return App.Instance.HandedOver ? 0 : 1;
+        if (!App.Instance.Claim(DockList.From(args) ?? App.PendingOpenFile)) return App.Instance.HandedOver ? 0 : 1;
+        if (OperatingSystem.IsLinux()) MenuEntry.Keep();   // before the window, so the desktop knows its icon and list
         BindTextShaper();   // before anything looks for a font
         OwnerOnly(Path.Combine(AppPaths.LocalData, "Killendar"), EventStore.DefaultDataDir);
         Defaults();

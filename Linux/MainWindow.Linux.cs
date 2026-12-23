@@ -28,6 +28,7 @@ public partial class MainWindow : Features.About.IAboutDraftGuard
             else BeginMoveDrag(e);
         };
         InitializeSystemMenu();
+        InitializeDockList();
         Loaded += (_, _) => StartOptions();
     }
     private static bool InChrome(Visual? at)

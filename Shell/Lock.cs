@@ -109,7 +109,11 @@ namespace Killendar.Shell
             finally { _unlockAsking = false; }
             if (!_security.IsLocked) { CheckReminders(); HandlePendingOpenFile(); }
             else StatusText.Text = Loc("Str_Pw_UnlockHead");
+            AfterUnlockPrompt();
         }
+
+        /// <summary>The password was given, or the prompt was canceled. The dock's list on Linux waits for it (Linux/DockList.cs).</summary>
+        partial void AfterUnlockPrompt();
 
         /// <summary>The padlock or a key press while locked: asks again after a canceled prompt.</summary>
         private void AskToUnlock()

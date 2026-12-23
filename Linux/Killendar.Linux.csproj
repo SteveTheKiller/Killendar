@@ -37,6 +37,9 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="..\CHANGELOG.md" LogicalName="CHANGELOG.md" />
+    <!-- A copy run from a folder or an AppImage keeps an entry of its own (MenuEntry.cs). -->
+    <EmbeddedResource Include="Package\Killendar.desktop" LogicalName="Killendar.desktop" />
+    <EmbeddedResource Include="..\Resources\kd-icon.png" LogicalName="killendar.png" />
     <!-- The Windows project holds the one release date; About shows it on both. -->
     <AssemblyMetadata Include="ReleaseDate" Value="$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\Killendar.csproj')), '&lt;ReleaseDate&gt;([0-9-]+)').Groups[1].Value)" />
   </ItemGroup>

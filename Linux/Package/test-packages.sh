@@ -33,11 +33,14 @@ doc=$root/usr/share/doc/killendar
 entry=$root/usr/share/applications/Killendar.desktop
 programs=$(sed -n 's/^Exec=\([^ ]*\).*/\1/p' "$entry")
 [ -n "$programs" ] || fail "the menu entry starts nothing"
-for program in $programs; do   # Open, and Exit for a desktop without a tray
+for program in $programs; do   # Open, and the list on the dock icon
     [ -x "$root$program" ] || fail "the menu entry starts $program, which is not in the package"
 done
-grep -qx 'Exec=/opt/Killendar/Killendar --exit' "$entry" || fail "the menu entry has no Exit"
-[ -f "$root/usr/share/icons/hicolor/128x128/apps/$(sed -n 's/^Icon=//p' "$entry").png" ] || fail "the menu entry's icon is missing"
+actions="--new-appointment --today --search --exit"
+for action in $actions; do grep -qx -e "Exec=/opt/Killendar/Killendar $action" "$entry" || fail "the menu entry has no $action"; done
+[ "$(grep -c '^\[Desktop Action ' "$entry")" = "$(wc -w <<< "$actions")" ] || fail "the menu entry has another action"
+# The list's own icons are the desktop's, so only the entry's comes with the package.
+[ -f "$root/usr/share/icons/hicolor/128x128/apps/$(sed -n '/^\[Desktop Action /q; s/^Icon=//p' "$entry").png" ] || fail "the menu entry's icon is missing"
 grep -q 'pattern="\*\.kcal"' "$root/usr/share/mime/packages/killendar.xml" || fail "calendar files have no type"
 [ -f "$app/libe_sqlcipher.so" ] || fail "the encrypted database library is missing"
 [ -s "$doc/copyright" ] || fail "the license is missing"
@@ -107,7 +110,8 @@ echo "PASS: the tarball is one root-owned Killendar folder and its command line 
 squash=$work/squashfs-root
 for f in $(ls "$app"); do cmp -s "$app/$f" "$squash/usr/lib/killendar/$f" || fail "$f differs between the AppImage and the .deb"; done
 aentry=$squash/Killendar.desktop
-grep -qx 'Exec=Killendar %f' "$aentry" && grep -qx 'Exec=Killendar --exit' "$aentry" || fail "the AppImage menu entry starts a fixed path"
+grep -qx 'Exec=Killendar %f' "$aentry" || fail "the AppImage menu entry starts a fixed path"
+for action in $actions; do grep -qx -e "Exec=Killendar $action" "$aentry" || fail "the AppImage menu entry has no $action"; done
 grep -qx "X-AppImage-Version=$version" "$aentry" || fail "the AppImage version is not in its menu entry"
 [ -f "$squash/killendar.png" ] && [ -L "$squash/.DirIcon" ] || fail "the AppImage has no icon"
 [ -s "$squash/usr/share/doc/killendar/copyright" ] && [ -s "$squash/usr/share/doc/killendar/appimage-runtime-LICENSE.txt" ] || fail "the AppImage has no licenses"

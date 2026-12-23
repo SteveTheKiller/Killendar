@@ -46,6 +46,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, About and the startup check offer new versions. The .deb and .rpm show the command that installs the update, and the .tar.gz opens the release page.
 - On Linux, Killendar switches to the Black theme while the desktop asks for high contrast, then goes back to your own. Alt+drag moves a window and Alt+right-drag sizes it, the window and a new theme fade in, and `--lang-file` opens a translation to test, all as on Windows.
 - On Linux, the tray menu's rows have the icons they have on Windows, in a color that suits the desktop's light or dark setting.
+- On Linux, right-clicking Killendar's icon in the dock or taskbar offers New appointment, Jump to today, Search appointments and Exit, also for the AppImage and the .tar.gz. A locked calendar asks for its password first.
 - Right-clicking a text box shows Undo, Redo and Select All with Cut, Copy and Paste, on Linux too.
 
 ## [2.0.0] - 2026-12-18

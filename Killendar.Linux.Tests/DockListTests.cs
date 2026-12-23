@@ -1,0 +1,223 @@
+using System.Runtime.CompilerServices;
+using System.Xml.Linq;
+using Xunit;
+
+namespace Killendar.Linux.Tests
+{
+    /// <summary>The right-click list on the dock or taskbar icon, as the packages' menu entry has it.</summary>
+    public sealed class DockListTests
+    {
+        internal static readonly string Packaged = File.ReadAllText(Path.Combine(Repository(), "Linux", "Package", "Killendar.desktop"));
+        private static string Repository([CallerFilePath] string here = "") => Path.GetDirectoryName(Path.GetDirectoryName(here))!;
+
+        /// <summary>Each action, the app's own words for it, and what it starts Killendar with.</summary>
+        internal static readonly (string Id, string Text, string Argument)[] Actions =
+        [
+            ("new", "Str_Side_New", "--new-appointment"),
+            ("today", "Str_KS_Today", "--today"),
+            ("search", "Str_KS_Search", "--search"),
+            ("exit", "Str_Tray_Exit", "--exit"),
+        ];
+
+        internal static Dictionary<string, Dictionary<string, string>> Groups(string text)
+        {
+            var groups = new Dictionary<string, Dictionary<string, string>>();
+            Dictionary<string, string>? group = null;
+            foreach (string line in text.Split('\n').Where(l => l.Length > 0))
+                if (line[0] == '[') groups.Add(line[1..^1], group = []);
+                else group!.Add(line[..line.IndexOf('=')], line[(line.IndexOf('=') + 1)..]);   // Add throws on a key written twice
+            return groups;
+        }
+
+        // The language a desktop asks for. Killendar has one Portuguese and one Norwegian, and two kinds of Chinese.
+        private static string NameKey(string file) => Path.GetFileNameWithoutExtension(file) switch
+        {
+            "en-US" => "Name",
+            "zh-CN" => "Name[zh_CN]",
+            "zh-TW" => "Name[zh_TW]",
+            var tag => $"Name[{tag.Split('-')[0]}]",
+        };
+
+        private static string Words(string file, string key) =>
+            XDocument.Load(file).Root!.Elements().Single(e => e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == key)).Value;
+
+        [Fact]
+        public void EveryActionHasItsCommandItsIconAndTheAppsOwnWords()
+        {
+            var groups = Groups(Packaged);
+            Assert.Equal("new;today;search;exit;", groups["Desktop Entry"]["Actions"]);
+            Assert.Equal(Actions.Length + 1, groups.Count);
+            string[] languages = Directory.GetFiles(Path.Combine(Repository(), "Strings"), "*.xaml");
+            Assert.Equal(28, languages.Length);
+            foreach (var (id, text, argument) in Actions)
+            {
+                var group = groups["Desktop Action " + id];
+                Assert.Equal("/opt/Killendar/Killendar " + argument, group["Exec"]);
+                Assert.NotEmpty(group["Icon"]);
+                foreach (string file in languages) Assert.Equal((NameKey(file), Words(file, text)), (NameKey(file), group.GetValueOrDefault(NameKey(file))));
+                Assert.Equal(languages.Length + 2, group.Count);
+                if (argument != Program.Exit) Assert.Equal(argument, DockList.From([argument]));
+            }
+            Assert.Null(DockList.From(["work.kcal"]));
+        }
+
+        // ---- The entry a copy run from a folder or an AppImage keeps for itself (Linux/MenuEntry.cs) ----
+
+        private static readonly byte[] Icon = [1, 2, 3], Newer = [6, 7, 8], Chosen = [4, 5];
+
+        /// <summary>A person's data folder and the system's, both empty.</summary>
+        private sealed class Folders : IDisposable
+        {
+            private readonly string _work = Path.Combine(Path.GetTempPath(), "Killendar-dock-" + Guid.NewGuid().ToString("N"));
+            private string System => Path.Combine(_work, "system");
+            internal string Home => Path.Combine(_work, "home");
+            internal string Entry => Path.Combine(Home, "applications", "Killendar.desktop");
+            internal string Picture => Path.Combine(Home, "icons", "hicolor", "128x128", "apps", "killendar.png");
+            internal string Text => File.ReadAllText(Entry);
+            internal void Keep(string command = "/new/Killendar", byte[]? icon = null, string? packaged = null) => MenuEntry.Keep(Home, [System], packaged ?? Packaged, command, icon ?? Icon);
+            internal void Install()
+            {
+                Directory.CreateDirectory(Path.Combine(System, "applications"));
+                File.WriteAllText(Path.Combine(System, "applications", "Killendar.desktop"), Packaged);
+            }
+            internal bool Has(byte[] icon) => File.Exists(Picture) && File.ReadAllBytes(Picture).SequenceEqual(icon);
+            public void Dispose() { if (Directory.Exists(_work)) Directory.Delete(_work, true); }
+        }
+
+        [Fact]
+        public void AFolderCopysEntryStartsThatCopyAndStaysOutOfTheMenu()
+        {
+            using var folders = new Folders();
+            folders.Keep("/home/me/Killendar/Killendar");
+            var packaged = Groups(Packaged);
+            var own = Groups(folders.Text);
+            var entry = own["Desktop Entry"];
+            Assert.Equal("true", entry["NoDisplay"]);
+            Assert.False(entry.ContainsKey("MimeType"));
+            Assert.Equal("/home/me/Killendar/Killendar %f", entry["Exec"]);
+            Assert.Equal(packaged["Desktop Entry"]["StartupWMClass"], entry["StartupWMClass"]);
+            Assert.Equal(packaged["Desktop Entry"]["Actions"], entry["Actions"]);
+            Assert.DoesNotContain("/opt/", folders.Text);
+            foreach (var (id, _, argument) in Actions)
+            {
+                Assert.Equal("/home/me/Killendar/Killendar " + argument, own["Desktop Action " + id]["Exec"]);
+                Assert.Equal(packaged["Desktop Action " + id]["Name[de]"], own["Desktop Action " + id]["Name[de]"]);
+            }
+            // The entry names its icon, and only a package puts that among the desktop's own.
+            Assert.Equal(Path.GetFileNameWithoutExtension(folders.Picture), entry["Icon"]);
+            Assert.True(folders.Has(Icon));
+            Assert.Single(Directory.GetFileSystemEntries(Path.GetDirectoryName(folders.Picture)!));
+        }
+
+        [Theory]
+        [InlineData("/home/me/Killendar-x86_64.AppImage", "/home/me/Killendar-x86_64.AppImage")]
+        [InlineData("/home/me/My apps/Killendar", "\"/home/me/My apps/Killendar\"")]
+        [InlineData("/a\\b/100%/$k/Killendar", "\"/a\\\\\\\\b/100%%/\\\\$k/Killendar\"")]
+        public void APathIsWrittenAsTheFormatReadsIt(string path, string exec)
+        {
+            using var folders = new Folders();
+            folders.Keep(MenuEntry.Quote(path));
+            Assert.Equal(exec + " --today", Groups(folders.Text)["Desktop Action today"]["Exec"]);
+        }
+
+        [Fact]
+        public void ItFollowsAMovedCopyAndAnotherVersion()
+        {
+            using var folders = new Folders();
+            folders.Keep();
+            folders.Keep("/moved/Killendar");
+            Assert.Equal("/moved/Killendar %f", Groups(folders.Text)["Desktop Entry"]["Exec"]);
+            folders.Keep(icon: Newer, packaged: Packaged.Replace("Name[de]=Neuer Termin", "Name[de]=Anders"));
+            Assert.Equal("Anders", Groups(folders.Text)["Desktop Action new"]["Name[de]"]);
+            Assert.True(folders.Has(Newer));
+            File.Delete(folders.Picture);
+            folders.Keep();
+            Assert.True(folders.Has(Icon));
+        }
+
+        [Theory]
+        [InlineData("NoDisplay=true", "NoDisplay=false")]
+        [InlineData("Killendar %f", "Killendar --x11 %f")]
+        [InlineData("--today", "--search")]
+        public void AnEntryThePersonChangedIsLeftAlone(string from, string to)
+        {
+            using var folders = new Folders();
+            folders.Keep();
+            string changed = folders.Text.Replace(from, to);
+            Assert.NotEqual(changed, folders.Text);
+            File.WriteAllText(folders.Entry, changed);
+            folders.Keep("/other/Killendar");
+            Assert.Equal(changed, folders.Text);
+            folders.Install();
+            folders.Keep("/opt/Killendar/Killendar");
+            Assert.Equal(changed, folders.Text);
+        }
+
+        [Fact]
+        public void AnIconThePersonChoseIsLeftAlone()
+        {
+            using var folders = new Folders();
+            folders.Keep();
+            File.WriteAllBytes(folders.Picture, Chosen);
+            folders.Keep(icon: Newer);
+            Assert.True(folders.Has(Chosen));
+            folders.Install();
+            folders.Keep();
+            Assert.False(File.Exists(folders.Entry));
+            Assert.True(folders.Has(Chosen));
+        }
+
+        [Fact]
+        public void ItGoesWithItsIconOnceAPackageHasItsOwn()
+        {
+            using var folders = new Folders();
+            folders.Keep();
+            folders.Install();
+            folders.Keep("/opt/Killendar/Killendar", Newer);   // the package can be another version
+            Assert.False(File.Exists(folders.Entry));
+            Assert.False(File.Exists(folders.Picture));
+            folders.Keep("/opt/Killendar/Killendar");
+            Assert.False(File.Exists(folders.Entry));
+            Assert.False(File.Exists(folders.Picture));
+        }
+
+        [Fact]
+        public void AnIconThatCantBeReplacedIsReplacedAtALaterStart()
+        {
+            using var folders = new Folders();
+            folders.Keep();
+            void Locked(bool locked)
+            {
+                if (OperatingSystem.IsWindows()) File.SetAttributes(folders.Picture, locked ? FileAttributes.ReadOnly : FileAttributes.Normal);
+                else File.SetUnixFileMode(Path.GetDirectoryName(folders.Picture)!, UnixFileMode.UserRead | UnixFileMode.UserExecute | (locked ? 0 : UnixFileMode.UserWrite));
+            }
+            Locked(true);
+            folders.Keep("/moved/Killendar", Newer);
+            bool kept = folders.Has(Icon);
+            Locked(false);
+            Assert.True(kept);
+            Assert.Equal("/moved/Killendar %f", Groups(folders.Text)["Desktop Entry"]["Exec"]);
+            folders.Keep("/moved/Killendar", Newer);
+            Assert.True(folders.Has(Newer));
+        }
+
+        [Fact]
+        public void AnIconThatCantBeWrittenDoesntCostTheEntry()
+        {
+            using var folders = new Folders();
+            Directory.CreateDirectory(folders.Home);
+            File.WriteAllText(Path.Combine(folders.Home, "icons"), "");   // a file where the folder would go
+            folders.Keep();
+            Assert.True(File.Exists(folders.Entry));
+        }
+
+        /// <summary>The app carries the packages' entry and icon, which is what a folder copy writes its own from.</summary>
+        [Fact]
+        public void TheAppCarriesThePackagesEntryAndIcon()
+        {
+            var (packaged, icon) = MenuEntry.Carried();
+            Assert.Equal(Packaged.Replace("\r\n", "\n"), packaged.Replace("\r\n", "\n"));
+            Assert.Equal(File.ReadAllBytes(Path.Combine(Repository(), "Resources", "kd-icon.png")), icon);
+        }
+    }
+}
