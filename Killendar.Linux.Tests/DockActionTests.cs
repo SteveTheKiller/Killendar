@@ -22,6 +22,25 @@ namespace Killendar.Linux.Tests
         private static bool Composing(MainWindow window) => ((ISecurityHost)window).IsSidebarOpen && Field<AppointmentEditor>(window, "_appointments") is var editor
             && typeof(AppointmentEditor).GetField("_baseline", Inside)!.GetValue(editor) != null;
 
+        /// <summary>Picks an action, and waits until it ran or was forgotten: a window without the keyboard gets a moment to have it first.</summary>
+        private static void Pick(MainWindow window, string action)
+        {
+            window.RunDockAction(action);
+            bool Waits() => Field<string?>(window, "_dockAction") != null;
+            if (Waits())
+            {
+                // Timers fire only while the dispatcher runs, as it does under a dialog.
+                var frame = new DispatcherFrame();
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(20) };
+                timer.Tick += (_, _) => { if (!Waits() || clock.Elapsed > TimeSpan.FromSeconds(10)) { timer.Stop(); frame.Continue = false; } };
+                timer.Start();
+                Dispatcher.UIThread.PushFrame(frame);
+                Assert.False(Waits(), action + " never ran");
+            }
+            RealWindow.Settle();
+        }
+
         /// <summary>Does something that waits on dialogs, and answers each one as it comes up. Gives the dialogs it saw.</summary>
         private static List<Avalonia.Controls.Window> Answering(MainWindow window, Action does, Action<Avalonia.Controls.Window, int> answer)
         {
@@ -88,8 +107,7 @@ namespace Killendar.Linux.Tests
             {
                 if (hidden) real.Window.Hide();
                 Assert.False(Composing(real.Window));
-                real.Window.RunDockAction(New);
-                RealWindow.Settle();
+                Pick(real.Window, New);
                 Assert.True(real.Window.IsVisible);
                 Assert.True(Composing(real.Window));
                 Tidy(real.Window);
@@ -104,14 +122,14 @@ namespace Killendar.Linux.Tests
             string today = label.Text!;
             calendar.GoTo(DateTime.Today.AddYears(2));
             Assert.NotEqual(today, label.Text);
-            real.Window.RunDockAction(Today);
+            Pick(real.Window, Today);
             Assert.Equal(today, label.Text);
         });
 
         [Fact]
         public Task SearchOpensItsWindow() => RealWindow.Run(real =>
         {
-            var seen = Answering(real.Window, () => real.Window.RunDockAction(Search), (d, _) => d.Close());
+            var seen = Answering(real.Window, () => Pick(real.Window, Search), (d, _) => d.Close());
             Assert.IsType<SearchDialog>(Assert.Single(seen));
         });
 
@@ -161,7 +179,7 @@ namespace Killendar.Linux.Tests
         public Task ALockedCalendarAsksForItsPasswordFirst() => Locked((window, security) =>
         {
             bool early = false;
-            var seen = Answering(window, () => window.RunDockAction(New), (d, _) => { early = Composing(window); Unlock(d, Password); });
+            var seen = Answering(window, () => Pick(window, New), (d, _) => { early = Composing(window); Unlock(d, Password); });
             Assert.IsType<PasswordDialog>(Assert.Single(seen));
             Assert.False(early);
             Assert.False(security.IsLocked);
@@ -172,7 +190,7 @@ namespace Killendar.Linux.Tests
         public Task ALockedCalendarInTheTrayAsksToo() => Locked((window, security) =>
         {
             window.Hide();
-            Assert.IsType<PasswordDialog>(Assert.Single(Answering(window, () => window.RunDockAction(New), (d, _) => Unlock(d, Password))));
+            Assert.IsType<PasswordDialog>(Assert.Single(Answering(window, () => Pick(window, New), (d, _) => Unlock(d, Password))));
             Assert.False(security.IsLocked);
             Assert.True(Composing(window));
         });
@@ -183,7 +201,7 @@ namespace Killendar.Linux.Tests
         {
             Assert.Single(Answering(window, () => Call(window, "AskToUnlock"), (d, _) => d.Close()));
             Assert.True(security.IsLocked);
-            Assert.IsType<PasswordDialog>(Assert.Single(Answering(window, () => window.RunDockAction(New), (d, _) => d.Close())));
+            Assert.IsType<PasswordDialog>(Assert.Single(Answering(window, () => Pick(window, New), (d, _) => d.Close())));
             Assert.True(security.IsLocked);
             Answering(window, () => Call(window, "AskToUnlock"), (d, _) => Unlock(d, Password));
             Assert.False(security.IsLocked);
@@ -203,7 +221,7 @@ namespace Killendar.Linux.Tests
         public Task AnotherDialogIsAnsweredFirstAndTheActionIsForgotten() => RealWindow.Run(real =>
         {
             bool under = true;
-            var seen = Answering(real.Window, () => real.Window.RunDockAction(Search), (d, _) => { real.Window.RunDockAction(New); under = Composing(real.Window); d.Close(); });
+            var seen = Answering(real.Window, () => Pick(real.Window, Search), (d, _) => { real.Window.RunDockAction(New); under = Composing(real.Window); d.Close(); });
             Assert.Single(seen);
             Assert.False(under);
             Assert.False(Composing(real.Window));
@@ -217,7 +235,7 @@ namespace Killendar.Linux.Tests
                 var card = real.Named<Grid>(name);
                 Call(real.Window, "FadeOverlayIn", card);
                 await RealWindow.Until(() => card.IsVisible && card.Opacity == 1, name);
-                real.Window.RunDockAction(New);
+                Pick(real.Window, New);
                 await RealWindow.Until(() => !card.IsVisible, name + " to go");
                 Assert.True(Composing(real.Window));
                 RealWindow.Settle();
@@ -292,10 +310,10 @@ namespace Killendar.Linux.Tests
         public Task ADraftIsAskedAbout() => RealWindow.Run(real =>
         {
             var editor = Field<AppointmentEditor>(real.Window, "_appointments");
-            real.Window.RunDockAction(New);
+            Pick(real.Window, New);
             ((IAppointmentView)real.Window).FieldTitle = "Not saved yet";
             Assert.True(editor.HasUnsavedChanges);
-            Assert.IsType<ConfirmDialog>(Assert.Single(Answering(real.Window, () => real.Window.RunDockAction(New), (d, _) => d.Close())));
+            Assert.IsType<ConfirmDialog>(Assert.Single(Answering(real.Window, () => Pick(real.Window, New), (d, _) => d.Close())));
             Assert.Equal("Not saved yet", ((IAppointmentView)real.Window).FieldTitle);
             Tidy(real.Window);
         });
