@@ -62,7 +62,7 @@ namespace Killendar.Services
             if (text.ActualWidth > 0) FollowAfterLayout(text);
         }
 
-        private static void OnSizeChanged(object? sender,SizeChangedEventArgs e) { if (sender is TextBlock text) FollowAfterLayout(text); }
+        private static void OnSizeChanged(object? sender, SizeChangedEventArgs e) { if (sender is TextBlock text) FollowAfterLayout(text); }
 
 #if NET48 || WINDOWS
         [ThreadStatic] private static System.Collections.Generic.List<TextBlock>? _waiting;

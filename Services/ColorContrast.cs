@@ -32,7 +32,7 @@ namespace Killendar.Services
             if (theme.Contains("UseDialogCaption") && theme["UseDialogCaption"] is true
                 || theme["MenuTextBrush"] is not SolidColorBrush text
                 || theme["MenuHoverBrush"] is not SolidColorBrush fill)
-                return theme["ComboHighlightTextBrush"] as Brush ?? System.Windows.SystemColors.HighlightTextBrush;
+                return theme["ComboHighlightTextBrush"] as Brush ?? Brushes.White;
             var brush = new SolidColorBrush(ReadableOn(text.Color, fill.Color, 4.5));
             brush.Freeze();
             return brush;
