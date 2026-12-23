@@ -19,7 +19,7 @@
     "Android 10 o posterior, 64 bits",
     "Todavía no hay sincronización con Windows. El teléfono abre una copia de un calendario del PC y los cambios se quedan en esa copia.",
     "Vista mensual en el teléfono, tema Black con acento azul: las citas del día rellenas con los colores de su categoría",
-    "Vista semanal en el teléfono, tema Trash Polka: un turno de guardia arriba y la jornada laboral con los colores de las categorías",
+    "La barra lateral en el teléfono, tema Trash Polka: todas las vistas, además de importar, exportar, categorías, idioma, tema y ajustes",
     "Edición de una cita en el teléfono, tema Cyanotic: fecha, hora, lugar y categorías"
   ],
   "fr": [
@@ -38,7 +38,7 @@
     "Android 10 ou plus récent, 64 bits",
     "Il n'y a pas encore de synchronisation avec Windows. Le téléphone ouvre une copie d'un calendrier du PC, et les modifications restent dans cette copie.",
     "Vue mensuelle sur le téléphone, thème Black avec accent bleu : les rendez-vous du jour remplis aux couleurs de leur catégorie",
-    "Vue semaine sur le téléphone, thème Trash Polka : une astreinte en rotation en haut et la journée de travail aux couleurs des catégories",
+    "La barre latérale sur le téléphone, thème Trash Polka : toutes les vues, plus l'importation, l'exportation, les catégories, la langue, le thème et les réglages",
     "Modification d'un rendez-vous sur le téléphone, thème Cyanotic : date, heure, lieu et catégories"
   ],
   "de": [
@@ -57,7 +57,7 @@
     "Android 10 oder neuer, 64 Bit",
     "Einen Abgleich mit Windows gibt es noch nicht. Das Handy öffnet eine Kopie eines Kalenders vom PC, und Änderungen bleiben in dieser Kopie.",
     "Monatsansicht auf dem Handy, Design Black mit blauem Akzent: die Termine des Tages in den Farben ihrer Kategorien gefüllt",
-    "Wochenansicht auf dem Handy, Design Trash Polka: oben ein Bereitschaftsdienst im Wechsel und darunter der Arbeitstag in Kategoriefarben",
+    "Die Seitenleiste auf dem Handy, Design Trash Polka: alle Ansichten, dazu Import, Export, Kategorien, Sprache, Design und Einstellungen",
     "Einen Termin auf dem Handy bearbeiten, Design Cyanotic: Datum, Uhrzeit, Ort und Kategorien"
   ],
   "cs": [
@@ -76,7 +76,7 @@
     "Android 10 nebo novější, 64bitový",
     "Synchronizace s Windows zatím není. Telefon otevře kopii kalendáře z počítače a změny zůstanou v této kopii.",
     "Měsíční zobrazení v telefonu, motiv Black s modrým akcentem: schůzky dne vyplněné barvami svých kategorií",
-    "Týdenní zobrazení v telefonu, motiv Trash Polka: nahoře pohotovostní služba na střídačku a pracovní den v barvách kategorií",
+    "Postranní panel v telefonu, motiv Trash Polka: všechna zobrazení a k tomu import, export, kategorie, jazyk, motiv a nastavení",
     "Úprava schůzky v telefonu, motiv Cyanotic: datum, čas, místo a kategorie"
   ],
   "tr": [
@@ -95,7 +95,7 @@
     "Android 10 veya üzeri, 64 bit",
     "Windows ile eşitleme henüz yok. Telefon, bilgisayarınızdaki bir takvimin kopyasını açar ve değişiklikler o kopyada kalır.",
     "Telefonda ay görünümü, mavi vurgulu Black teması: günün randevuları kategorilerinin renkleriyle doldurulmuş",
-    "Telefonda hafta görünümü, Trash Polka teması: üstte nöbet rotasyonu, altta çalışma günü kategori renklerinde",
+    "Telefonda kenar çubuğu, Trash Polka teması: tüm görünümler, ayrıca içe aktarma, dışa aktarma, kategoriler, dil, tema ve ayarlar",
     "Telefonda bir randevuyu düzenleme, Cyanotic teması: tarih, saat, yer ve kategoriler"
   ],
   "vi": [
@@ -114,7 +114,7 @@
     "Android 10 trở lên, 64 bit",
     "Chưa có đồng bộ với Windows. Điện thoại mở một bản sao của lịch trên máy tính, và các thay đổi chỉ nằm trong bản sao đó.",
     "Chế độ xem tháng trên điện thoại, giao diện Black với màu nhấn xanh dương: các cuộc hẹn trong ngày được tô bằng màu danh mục của chúng",
-    "Chế độ xem tuần trên điện thoại, giao diện Trash Polka: lịch trực luân phiên ở trên cùng và ngày làm việc theo màu danh mục",
+    "Thanh bên trên điện thoại, giao diện Trash Polka: mọi chế độ xem, cùng với nhập, xuất, danh mục, ngôn ngữ, giao diện và cài đặt",
     "Chỉnh sửa một cuộc hẹn trên điện thoại, giao diện Cyanotic: ngày, giờ, địa điểm và danh mục"
   ],
   "ja": [
@@ -133,7 +133,7 @@
     "Android 10 以降、64 ビット",
     "Windows との同期にはまだ対応していません。スマートフォンは PC のカレンダーのコピーを開き、変更はそのコピーにのみ保存されます。",
     "スマートフォンの月表示、青アクセントの Black テーマ：その日の予定がカテゴリの色で塗られる",
-    "スマートフォンの週表示、Trash Polka テーマ：上部に当番のローテーション、その下に勤務日をカテゴリの色で表示",
+    "スマートフォンのサイドバー、Trash Polka テーマ：すべての表示に加えて、インポート、エクスポート、カテゴリ、言語、テーマ、設定",
     "スマートフォンでの予定の編集、Cyanotic テーマ：日付、時刻、場所、カテゴリ"
   ],
   "pl": [
@@ -152,7 +152,7 @@
     "Android 10 lub nowszy, 64-bitowy",
     "Synchronizacji z Windows jeszcze nie ma. Telefon otwiera kopię kalendarza z komputera, a zmiany pozostają w tej kopii.",
     "Widok miesiąca w telefonie, motyw Black z niebieskim akcentem: spotkania dnia wypełnione kolorami swoich kategorii",
-    "Widok tygodnia w telefonie, motyw Trash Polka: u góry dyżur w rotacji, a niżej dzień pracy w kolorach kategorii",
+    "Pasek boczny w telefonie, motyw Trash Polka: wszystkie widoki, a do tego import, eksport, kategorie, język, motyw i ustawienia",
     "Edycja spotkania w telefonie, motyw Cyanotic: data, godzina, miejsce i kategorie"
   ],
   "bn": [
@@ -171,7 +171,7 @@
     "Android 10 বা নতুনতর, ৬৪-বিট",
     "Windows-এর সঙ্গে এখনও সিঙ্ক নেই। ফোনটি আপনার পিসির একটি ক্যালেন্ডারের কপি খোলে, আর পরিবর্তনগুলো সেই কপিতেই থাকে।",
     "ফোনে মাস ভিউ, নীল অ্যাকসেন্টসহ Black থিম: দিনের অ্যাপয়েন্টমেন্টগুলো তাদের বিভাগের রঙে ভরা",
-    "ফোনে সপ্তাহ ভিউ, Trash Polka থিম: উপরে অন-কল রোটেশন আর কাজের দিন বিভাগের রঙে",
+    "ফোনে সাইডবার, Trash Polka থিম: সব ভিউ, সঙ্গে ইমপোর্ট, এক্সপোর্ট, বিভাগ, ভাষা, থিম ও সেটিংস",
     "ফোনে একটি অ্যাপয়েন্টমেন্ট সম্পাদনা, Cyanotic থিম: তারিখ, সময়, জায়গা ও বিভাগ"
   ],
   "zh-CN": [
@@ -190,7 +190,7 @@
     "Android 10 或更高版本，64 位",
     "目前还不能与 Windows 同步。手机会打开电脑上日历的副本，更改只保留在该副本中。",
     "手机上的月视图，带蓝色强调色的 Black 主题：当天的约会以各自类别的颜色填充",
-    "手机上的周视图，Trash Polka 主题：顶部是轮值待命，下方是以类别颜色显示的工作日",
+    "手机上的侧边栏，Trash Polka 主题：所有视图，以及导入、导出、类别、语言、主题和设置",
     "在手机上编辑约会，Cyanotic 主题：日期、时间、地点和类别"
   ],
   "zh-TW": [
@@ -209,7 +209,7 @@
     "Android 10 或更新版本，64 位元",
     "目前還不能與 Windows 同步。手機會開啟電腦上行事曆的副本，變更只保留在該副本中。",
     "手機上的月檢視，搭配藍色強調色的 Black 主題：當天的約會以各自類別的顏色填滿",
-    "手機上的週檢視，Trash Polka 主題：頂部是輪值待命，下方是以類別顏色顯示的工作日",
+    "手機上的側邊欄，Trash Polka 主題：所有檢視，以及匯入、匯出、類別、語言、主題和設定",
     "在手機上編輯約會，Cyanotic 主題：日期、時間、地點和類別"
   ],
   "hu": [
@@ -228,7 +228,7 @@
     "Android 10 vagy újabb, 64 bites",
     "Szinkronizálás a Windowszal még nincs. A telefon a számítógépen lévő naptár másolatát nyitja meg, és a módosítások abban a másolatban maradnak.",
     "Havi nézet a telefonon, Black téma kék kiemeléssel: a nap találkozói a kategóriájuk színével kitöltve",
-    "Heti nézet a telefonon, Trash Polka téma: felül egy ügyeleti rotáció, alatta a munkanap kategóriaszínekben",
+    "Az oldalsáv a telefonon, Trash Polka téma: minden nézet, továbbá importálás, exportálás, kategóriák, nyelv, téma és beállítások",
     "Találkozó szerkesztése a telefonon, Cyanotic téma: dátum, idő, hely és kategóriák"
   ],
   "it": [
@@ -247,7 +247,7 @@
     "Android 10 o successivo, 64 bit",
     "La sincronizzazione con Windows non c'è ancora. Il telefono apre una copia di un calendario del PC e le modifiche restano in quella copia.",
     "Vista mensile sul telefono, tema Black con accento blu: gli appuntamenti del giorno riempiti con i colori delle loro categorie",
-    "Vista settimana sul telefono, tema Trash Polka: un turno di reperibilità in alto e la giornata di lavoro nei colori delle categorie",
+    "La barra laterale sul telefono, tema Trash Polka: tutte le viste, più importazione, esportazione, categorie, lingua, tema e impostazioni",
     "Modifica di un appuntamento sul telefono, tema Cyanotic: data, ora, luogo e categorie"
   ],
   "ru": [
@@ -266,7 +266,7 @@
     "Android 10 или новее, 64-разрядный",
     "Синхронизации с Windows пока нет. Телефон открывает копию календаря с компьютера, и изменения остаются в этой копии.",
     "Вид месяца на телефоне, тема Black с синим акцентом: встречи дня, залитые цветами своих категорий",
-    "Вид недели на телефоне, тема Trash Polka: сверху график дежурств по ротации, ниже рабочий день в цветах категорий",
+    "Боковая панель на телефоне, тема Trash Polka: все виды, а также импорт, экспорт, категории, язык, тема и настройки",
     "Редактирование встречи на телефоне, тема Cyanotic: дата, время, место и категории"
   ],
   "uk": [
@@ -285,7 +285,7 @@
     "Android 10 або новіший, 64-розрядний",
     "Синхронізації з Windows поки немає. Телефон відкриває копію календаря з комп'ютера, і зміни залишаються в цій копії.",
     "Вигляд місяця в телефоні, тема Black із синім акцентом: зустрічі дня, залиті кольорами своїх категорій",
-    "Вигляд тижня в телефоні, тема Trash Polka: угорі ротація чергувань, нижче робочий день у кольорах категорій",
+    "Бічна панель у телефоні, тема Trash Polka: усі вигляди, а також імпорт, експорт, категорії, мова, тема й налаштування",
     "Редагування зустрічі в телефоні, тема Cyanotic: дата, час, місце та категорії"
   ],
   "nb": [
@@ -304,7 +304,7 @@
     "Android 10 eller nyere, 64-biters",
     "Det finnes ingen synkronisering med Windows ennå. Telefonen åpner en kopi av en kalender fra PC-en, og endringene blir i den kopien.",
     "Månedsvisning på telefonen, Black-tema med blå aksent: dagens avtaler fylt med fargene til kategoriene sine",
-    "Ukesvisning på telefonen, Trash Polka-tema: en vaktrotasjon øverst og arbeidsdagen i kategorifarger",
+    "Sidepanelet på telefonen, Trash Polka-tema: alle visningene, pluss import, eksport, kategorier, språk, tema og innstillinger",
     "Redigering av en avtale på telefonen, Cyanotic-tema: dato, tid, sted og kategorier"
   ],
   "pt": [
@@ -323,7 +323,7 @@
     "Android 10 ou mais recente, 64 bits",
     "Ainda não há sincronização com o Windows. O celular abre uma cópia de um calendário do PC, e as alterações ficam nessa cópia.",
     "Visualização mensal no celular, tema Black com destaque azul: os compromissos do dia preenchidos com as cores de suas categorias",
-    "Visualização semanal no celular, tema Trash Polka: um plantão em rodízio no topo e o dia de trabalho nas cores das categorias",
+    "A barra lateral no celular, tema Trash Polka: todas as visualizações, além de importar, exportar, categorias, idioma, tema e configurações",
     "Edição de um compromisso no celular, tema Cyanotic: data, hora, local e categorias"
   ],
   "kk": [
@@ -342,7 +342,7 @@
     "Android 10 немесе одан жаңа, 64 биттік",
     "Windows жүйесімен синхрондау әзірге жоқ. Телефон компьютердегі күнтізбенің көшірмесін ашады, өзгерістер сол көшірмеде қалады.",
     "Телефондағы ай көрінісі, көк екпінді Black тақырыбы: күннің кездесулері өз санаттарының түстерімен боялған",
-    "Телефондағы апта көрінісі, Trash Polka тақырыбы: жоғарыда кезекшілік кезегі және санат түстерімен жұмыс күні",
+    "Телефондағы бүйірлік тақта, Trash Polka тақырыбы: барлық көрініс, сондай-ақ импорт, экспорт, санаттар, тіл, тақырып және параметрлер",
     "Телефонда кездесуді өңдеу, Cyanotic тақырыбы: күні, уақыты, орны және санаттары"
   ],
   "sl": [
@@ -361,7 +361,7 @@
     "Android 10 ali novejši, 64-bitni",
     "Sinhronizacije s sistemom Windows še ni. Telefon odpre kopijo koledarja z računalnika, spremembe pa ostanejo v tej kopiji.",
     "Mesečni pogled na telefonu, tema Black z modrim poudarkom: dogodki dneva, zapolnjeni z barvami svojih kategorij",
-    "Tedenski pogled na telefonu, tema Trash Polka: zgoraj rotacija dežurstev, spodaj delovni dan v barvah kategorij",
+    "Stranska vrstica na telefonu, tema Trash Polka: vsi pogledi, poleg tega pa uvoz, izvoz, kategorije, jezik, tema in nastavitve",
     "Urejanje dogodka na telefonu, tema Cyanotic: datum, ura, kraj in kategorije"
   ],
   "sv": [
@@ -380,7 +380,7 @@
     "Android 10 eller senare, 64-bitars",
     "Det finns ingen synkronisering med Windows ännu. Mobilen öppnar en kopia av en kalender från datorn, och ändringarna stannar i den kopian.",
     "Månadsvy i mobilen, temat Black med blå accent: dagens händelser fyllda med sina kategorifärger",
-    "Veckovy i mobilen, temat Trash Polka: en jourrotation överst och arbetsdagen i kategorifärger",
+    "Sidofältet i mobilen, temat Trash Polka: alla vyer, plus import, export, kategorier, språk, tema och inställningar",
     "Redigering av en händelse i mobilen, temat Cyanotic: datum, tid, plats och kategorier"
   ],
   "ko": [
@@ -399,7 +399,7 @@
     "Android 10 이상, 64비트",
     "Windows와의 동기화는 아직 없습니다. 휴대폰은 PC에 있는 캘린더의 사본을 열며, 변경 내용은 그 사본에만 남습니다.",
     "휴대폰의 월 보기, 파랑 강조색의 블랙 테마: 그날의 일정이 범주 색으로 채워져 있습니다",
-    "휴대폰의 주 보기, Trash Polka 테마: 맨 위에 당직 순번, 근무일은 범주 색으로 표시됩니다",
+    "휴대폰의 사이드바, Trash Polka 테마: 모든 보기와 함께 가져오기, 내보내기, 범주, 언어, 테마, 설정",
     "휴대폰에서 일정 편집, 청색증 테마: 날짜, 시간, 장소, 범주"
   ],
   "ar": [
@@ -418,7 +418,7 @@
     "‏Android 10 أو أحدث، 64 بت",
     "لا توجد مزامنة مع Windows بعد. يفتح الهاتف نسخة من تقويم على حاسوبك، وتبقى التغييرات في تلك النسخة.",
     "عرض الشهر على الهاتف بسمة Black ولون مميز أزرق: مواعيد اليوم معبأة بألوان فئاتها",
-    "عرض الأسبوع على الهاتف بسمة Trash Polka: مناوبة دورية في الأعلى ويوم العمل بألوان الفئات",
+    "الشريط الجانبي على الهاتف بسمة Trash Polka: كل طرق العرض، مع الاستيراد والتصدير والفئات واللغة والسمة والإعدادات",
     "تحرير موعد على الهاتف بسمة الزرقة: التاريخ والوقت والمكان والفئات"
   ],
   "he": [
@@ -437,7 +437,7 @@
     "‏Android 10 ומעלה, 64 סיביות",
     "עדיין אין סנכרון עם Windows. הטלפון פותח עותק של לוח שנה מהמחשב, והשינויים נשארים באותו עותק.",
     "תצוגת חודש בטלפון, ערכת נושא שחורה עם הדגשה כחולה: פגישות היום ממולאות בצבעי הקטגוריות שלהן",
-    "תצוגת שבוע בטלפון, ערכת נושא Trash Polka: רוטציית כוננות בראש ויום העבודה בצבעי הקטגוריות",
+    "סרגל הצד בטלפון, ערכת נושא Trash Polka: כל התצוגות, וגם ייבוא, ייצוא, קטגוריות, שפה, ערכת נושא והגדרות",
     "עריכת פגישה בטלפון, ערכת נושא כחלון: תאריך, שעה, מקום וקטגוריות"
   ],
   "fa": [
@@ -456,7 +456,7 @@
     "‏Android 10 یا جدیدتر، ۶۴ بیتی",
     "هنوز همگام‌سازی با Windows وجود ندارد. گوشی نسخه‌ای کپی از تقویم رایانهٔ شما را باز می‌کند و تغییرات در همان کپی می‌مانند.",
     "نمای ماه روی گوشی، طرح سیاه با رنگ تاکیدی آبی: قرارهای روز با رنگ دسته‌هایشان پر شده‌اند",
-    "نمای هفته روی گوشی، طرح زمینه Trash Polka: نوبت‌کاری آنکال در بالا و روز کاری با رنگ دسته‌ها",
+    "نوار کناری روی گوشی، طرح زمینه Trash Polka: همهٔ نماها، به‌همراه وارد کردن، صدور، دسته‌ها، زبان، طرح زمینه و تنظیمات",
     "ویرایش یک قرار روی گوشی، طرح زمینه Cyanotic: تاریخ، ساعت، مکان و دسته‌ها"
   ],
   "ur": [
@@ -475,7 +475,7 @@
     "‏Android 10 یا اس سے نیا، 64 بٹ",
     "‏Windows کے ساتھ ابھی ہم آہنگی نہیں ہے۔ فون آپ کے پی سی کے کیلنڈر کی نقل کھولتا ہے، اور تبدیلیاں اسی نقل میں رہتی ہیں۔",
     "فون پر ماہانہ منظر، سیاہ تھیم نیلے نمایاں رنگ کے ساتھ: دن کی اپائنٹمنٹس اپنے زمروں کے رنگوں سے بھری ہوئی",
-    "فون پر ہفتہ وار منظر، Trash Polka تھیم: اوپر آن کال باری اور کام کا دن زمروں کے رنگوں میں",
+    "فون پر سائیڈبار، Trash Polka تھیم: تمام مناظر، ساتھ ہی درآمد، برآمد، زمرے، زبان، تھیم اور ترتیبات",
     "فون پر اپائنٹمنٹ میں ترمیم، نیلگوں تھیم: تاریخ، وقت، جگہ اور زمرے"
   ],
   "hi": [
@@ -494,7 +494,7 @@
     "Android 10 या नया, 64-बिट",
     "Windows के साथ अभी सिंक नहीं है। फ़ोन आपके पीसी के कैलेंडर की एक प्रति खोलता है, और बदलाव उसी प्रति में रहते हैं।",
     "फ़ोन पर माह दृश्य, नीले एक्सेंट वाली Black थीम: दिन के अपॉइंटमेंट अपनी श्रेणियों के रंगों से भरे हुए",
-    "फ़ोन पर सप्ताह दृश्य, Trash Polka थीम: ऊपर ऑन-कॉल रोटेशन और कार्यदिवस श्रेणियों के रंगों में",
+    "फ़ोन पर साइडबार, Trash Polka थीम: सभी दृश्य, साथ में आयात, निर्यात, श्रेणियाँ, भाषा, थीम और सेटिंग्स",
     "फ़ोन पर अपॉइंटमेंट संपादित करना, Cyanotic थीम: तारीख़, समय, जगह और श्रेणियाँ"
   ],
   "id": [
@@ -513,7 +513,7 @@
     "Android 10 atau lebih baru, 64-bit",
     "Belum ada sinkronisasi dengan Windows. Ponsel membuka salinan kalender dari PC Anda, dan perubahan tetap berada di salinan itu.",
     "Tampilan bulan di ponsel, tema Black dengan aksen biru: janji temu hari itu terisi warna kategorinya",
-    "Tampilan minggu di ponsel, tema Trash Polka: rotasi jaga di bagian atas dan hari kerja dengan warna kategori",
+    "Bilah samping di ponsel, tema Trash Polka: semua tampilan, ditambah impor, ekspor, kategori, bahasa, tema, dan pengaturan",
     "Mengedit janji temu di ponsel, tema Cyanotic: tanggal, waktu, tempat, dan kategori"
   ]
   };
