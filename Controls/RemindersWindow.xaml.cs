@@ -38,8 +38,16 @@ namespace Killendar.Controls
         private void PlaceInCorner()
         {
             var area = SystemParameters.WorkArea;
-            Left = area.Right - ActualWidth - 8;
-            Top = area.Bottom - ActualHeight - 8;
+            double left = area.Right - ActualWidth - 8, top = area.Bottom - ActualHeight - 8;
+#if NET48
+            Left = left;
+            Top = top;
+#else
+            // Linux places windows in screen pixels. The work area is that of the main window's screen, so its scale
+            // counts, and not that of a screen this window may be on now.
+            double scale = (Application.Current.MainWindow ?? this).DesktopScaling;
+            Position = new((int)Math.Round(left * scale), (int)Math.Round(top * scale));
+#endif
         }
 
         public void ShowReminders(IReadOnlyList<DueReminder> due, Func<DueReminder, string> describe)

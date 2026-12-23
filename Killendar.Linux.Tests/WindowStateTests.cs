@@ -1,5 +1,7 @@
 using System.Reflection;
 using Avalonia.Controls;
+using Killendar.Controls;
+using Killendar.Features;
 using Killendar.Services;
 using Killendar.Shell;
 using KillerFamily.Windowing;
@@ -80,6 +82,64 @@ namespace Killendar.Linux.Tests
             Assert.Equal(WindowState.Maximized, window.WindowState);
             window.WindowState = WindowState.Normal;
             Assert.Equal(WindowState.Normal, window.WindowState);
+        });
+
+        /// <summary>A screen at 200% has two pixels to each of the app's units, and the desktop places windows in pixels.</summary>
+        [Theory]
+        [InlineData(1000, 1000)]   // room to grow, so it stays
+        [InlineData(2400, null)]   // too far right, so it moves just enough to end at the screen's edge
+        public Task OpeningTheSidePanelAt200PercentKeepsTheWindowInPlace(int x, int? stays) => RealWindow.Run(async real =>
+        {
+            var window = real.Window;
+            var editor = (AppointmentEditor)typeof(MainWindow).GetField("_appointments", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(window)!;
+            var (size, place) = ((window.Width, window.Height), window.Position);
+            Avalonia.Headless.HeadlessWindowExtensions.SetRenderScaling(window, 2);
+            try
+            {
+                window.Width = 600;
+                window.Position = new(x, 100);
+                RealWindow.Settle();
+                Assert.True(editor.NewAt(DateTime.Today.AddHours(9)));
+                await RealWindow.Until(() => window.MinWidth > 700, "the panel to slide out");
+                double edge = System.Windows.SystemParameters.WorkArea.Right;
+                Assert.Equal(stays ?? (int)Math.Round((edge - window.Width) * 2), window.Position.X);
+
+                editor.Clear();
+                ((ISecurityHost)window).CloseSidebar();
+                await RealWindow.Until(() => window.Width == 600, "the panel to slide back");
+                Assert.Equal(x, window.Position.X);
+            }
+            finally
+            {
+                editor.Clear();
+                ((ISecurityHost)window).CloseSidebar();
+                Avalonia.Headless.HeadlessWindowExtensions.SetRenderScaling(window, 1);
+                ((window.Width, window.Height), window.Position) = (size, place);
+                RealWindow.Settle();
+            }
+        });
+
+        [Fact]
+        public Task AReminderAt200PercentIsInTheCorner() => RealWindow.Run(real =>
+        {
+            Avalonia.Headless.HeadlessWindowExtensions.SetRenderScaling(real.Window, 2);
+            var reminder = new Killendar.Controls.RemindersWindow();
+            Avalonia.Headless.HeadlessWindowExtensions.SetRenderScaling(reminder, 2);
+            try
+            {
+                reminder.ShowLockedCount(2);
+                reminder.Show();
+                RealWindow.Settle();
+                var area = System.Windows.SystemParameters.WorkArea;
+                Assert.InRange(reminder.Position.X / 2.0 + reminder.Bounds.Width, area.Right - 9, area.Right - 7);
+                Assert.InRange(reminder.Position.Y / 2.0 + reminder.Bounds.Height, area.Bottom - 9, area.Bottom - 7);
+            }
+            finally
+            {
+                reminder.Close();
+                Avalonia.Headless.HeadlessWindowExtensions.SetRenderScaling(real.Window, 1);
+                RealWindow.Settle();
+            }
         });
 
         /// <summary>Closes a window and waits out its fade. The app ends there, so the window leaves its calendar open. Here

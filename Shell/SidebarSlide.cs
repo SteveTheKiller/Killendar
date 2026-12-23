@@ -154,7 +154,7 @@ namespace Killendar.Shell
             if (ActualWidth >= OpenMinWidth) return;      // already room; the calendar can just shrink
             if (InSnapSlot()) return;                     // a snapped window reports Normal too
 
-            var (grow, moved) = SidebarGrowFit(CurrentWorkArea(), Left, ActualWidth,
+            var (grow, moved) = SidebarGrowFit(CurrentWorkArea(), LeftEdge, ActualWidth,
                                                _sidebarWidth * _appScale);
             if (grow <= 0) return;
 
@@ -162,12 +162,24 @@ namespace Killendar.Shell
             _rideGrow = grow;
             StartWidthRide();
 
-            if (Math.Abs(moved - Left) > 0.01)
+            if (Math.Abs(moved - LeftEdge) > 0.01)
             {
-                _rideLeftShift = Left - moved;   // remembered so closing puts the window back
-                Left = moved;
+                _rideLeftShift = LeftEdge - moved;   // remembered so closing puts the window back
+                LeftEdge = moved;
             }
         }
+
+        /// <summary>The window's left edge in the app's units, as the work area and the widths are. Linux places
+        /// windows in screen pixels, and at 200% there are two to a unit.</summary>
+#if NET48
+        private double LeftEdge { get => Left; set => Left = value; }
+#else
+        private double LeftEdge
+        {
+            get => Position.X / DesktopScaling;
+            set => Position = new((int)Math.Round(value * DesktopScaling), Position.Y);
+        }
+#endif
 
         /// <summary>True when Windows has the window in a snap slot. Any failure reads as not
         /// snapped, which keeps the old behavior.</summary>
@@ -333,7 +345,7 @@ namespace Killendar.Shell
                 // Without this it walks left a little on every open/close.
                 if (!_sidebarOpen && _rideLeftShift != 0)
                 {
-                    Left += _rideLeftShift;
+                    LeftEdge += _rideLeftShift;
                     _rideLeftShift = 0;
                 }
             }
