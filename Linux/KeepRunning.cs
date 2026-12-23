@@ -49,15 +49,18 @@ internal sealed partial class CloseToTray
 
     internal void ShowWindow() => ShowWindow(Killendar.App.OnWayland);
 
-    /// <summary>Wayland has no request for an app to bring back its own minimized window, and never tells the app its
+    /// <summary>X11 desktops restore a minimized window themselves when it is activated, with the size it had. Told
+    /// "normal" first, they give a tiled window its old size back.
+    /// Wayland has no request for an app to bring back its own minimized window, and never tells the app its
     /// window was minimized: the window still reads Normal and is only no longer active. A window shown afresh comes up,
     /// so there one that isn't active is put away and shown again. Its state is set first, while it is still shown, so
     /// a window that started minimized counts it as its first restore.</summary>
     internal void ShowWindow(bool wayland)
     {
-        bool minimized = _window.IsVisible && (_window.WindowState == WindowState.Minimized || (wayland && !_window.IsActive));
-        if (!_window.IsVisible) _window.Show();
-        if (_window.WindowState == WindowState.Minimized) _window.WindowState = WindowState.Normal;
+        bool away = !_window.IsVisible;
+        bool minimized = !away && (_window.WindowState == WindowState.Minimized || (wayland && !_window.IsActive));
+        if (away) _window.Show();
+        if (_window.WindowState == WindowState.Minimized && (wayland || away)) _window.WindowState = WindowState.Normal;
         if (minimized && wayland && AskingDialog() == null)   // a waiting dialog would lose the window it belongs to
         {
             var state = _window.WindowState;   // a window shown afresh on Wayland comes up Normal
@@ -66,6 +69,8 @@ internal sealed partial class CloseToTray
             if (_window.WindowState != state) _window.WindowState = state;
         }
         (AskingDialog() ?? _window).Activate();
+        if (_window.WindowState == WindowState.Minimized)   // a desktop can refuse, and then the app does it after all
+            Avalonia.Threading.DispatcherTimer.RunOnce(() => { if (_window.IsVisible && _window.WindowState == WindowState.Minimized) _window.WindowState = WindowState.Normal; }, TimeSpan.FromSeconds(0.5));
     }
 
     /// <summary>Exit on the icon, or on the app's launcher entry: the window comes back and closes the normal way, so it can still ask about a draft.</summary>

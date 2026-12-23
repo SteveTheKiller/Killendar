@@ -11,6 +11,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Windows, a fast spin of the mouse wheel scrolls the calendar, lists and dialogs the whole way, instead of losing turns while Killendar is busy. Each turn also moves the agenda, week, day and year views further.
 - On Linux with Wayland, the Orca screen reader finds Killendar, and on every desktop it speaks Killendar's messages. On Windows too, the date and time that quick add reads from your text are announced when you stop typing.
 - On Linux, a reminder that closes while you type in the main window no longer takes the keyboard and your selection away.
+- On Linux under X11, a minimized window that was tiled, or as tall as the screen, comes back that way from the tray, the dock's list or a notification.
 - On Linux with a scaled display under X11, the window no longer jumps left when the side panel opens, and reminders appear in the bottom right corner.
 - On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray until Killendar restarts.
 - On GNOME, a dialog that opens during the first start of a copy run from a folder or an AppImage no longer keeps a gear for an icon in the dock.

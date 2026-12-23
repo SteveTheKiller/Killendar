@@ -73,11 +73,9 @@ namespace Killendar.Linux.Tests
         });
 
         // Wayland has no request for an app to bring back its own minimized window. A window shown afresh comes up, so
-        // there it is put away and shown again; elsewhere the desktop restores it in place.
-        [Theory]
-        [InlineData(true, 1)]
-        [InlineData(false, 0)]
-        public Task TheTrayBringsBackAMinimizedWindow(bool wayland, int shownAgain) => RealWindow.Run(_ =>
+        // there it is put away and shown again.
+        [Fact]
+        public Task TheTrayBringsBackAMinimizedWindow() => RealWindow.Run(_ =>
         {
             var window = new CompatWindow { Width = 200, Height = 100 };
             var tray = Attach(window);
@@ -85,10 +83,30 @@ namespace Killendar.Linux.Tests
             window.WindowState = WindowState.Minimized;
             int opened = 0;
             window.Opened += (_, _) => opened++;
-            tray.ShowWindow(wayland);
+            tray.ShowWindow(wayland: true);
             Assert.Equal(WindowState.Normal, window.WindowState);
             Assert.True(window.IsVisible);
-            Assert.Equal(shownAgain, opened);
+            Assert.Equal(1, opened);
+            window.Close();
+        });
+
+        // On X11 the desktop restores it, with the size it had. Told "normal" first, it would give a window that is tiled, or
+        // maximized in height only, its old size back. The desktop here never restores one, so the app does it after a moment.
+        [Fact]
+        public Task OnX11TheDesktopRestoresAMinimizedWindow() => RealWindow.Run(async _ =>
+        {
+            var window = new CompatWindow { Width = 200, Height = 100 };
+            var tray = Attach(window);
+            window.Show();
+            window.WindowState = WindowState.Minimized;
+            RealWindow.Settle();
+            int opened = 0, activated = 0;
+            window.Opened += (_, _) => opened++;
+            window.Activated += (_, _) => activated++;
+            tray.ShowWindow(wayland: false);
+            Assert.Equal(WindowState.Minimized, window.WindowState);
+            await RealWindow.Until(() => window.WindowState == WindowState.Normal, "the app to restore it after all");
+            Assert.Equal((0, 1, true), (opened, activated, window.IsVisible));
             window.Close();
         });
 

@@ -59,7 +59,8 @@ namespace Killendar.Linux.Tests
             try
             {
                 does();
-                WhileSo(() => Field<DispatcherTimer?>(window, "_unlockSoon") is { IsEnabled: true });   // the password prompt comes a moment later
+                // A minimized window takes a moment to come back, and the password prompt a moment more.
+                WhileSo(() => window.WindowState == WindowState.Minimized || Field<DispatcherTimer?>(window, "_unlockSoon") is { IsEnabled: true });
                 RealWindow.Settle();
             }
             finally { timer.Stop(); }
