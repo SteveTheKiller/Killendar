@@ -373,7 +373,10 @@ namespace Killendar.Tests
                 window.Top = -30000;
                 Settle();
                 // Windows caps a window at the size of the screen. SWP_NOSENDCHANGING goes past that, so every
-                // picture has its own size on a small screen too.
+                // picture has its own size on a small screen too. WPF keeps the cap from when the window was made
+                // and lays nothing out past it, so that goes first.
+                foreach (string side in new[] { "_trackMaxWidthDeviceUnits", "_trackMaxHeightDeviceUnits" })
+                    typeof(Window).GetField(side, BindingFlags.NonPublic | BindingFlags.Instance)!.SetValue(window, 10000d);
                 double dpi = VisualTreeHelper.GetDpi(window).DpiScaleX;
                 SetWindowPos(new System.Windows.Interop.WindowInteropHelper(window).Handle, IntPtr.Zero, -30000, -30000,
                     (int)(shot.Width * dpi), (int)(shot.Height * dpi), NoZOrder | NoActivate | NoSendChanging);
@@ -386,6 +389,7 @@ namespace Killendar.Tests
                 };
                 shot.Stage(scene);
                 Settle();
+                Assert.Equal((shot.Width, shot.Height), (Math.Round(scene.Width), Math.Round(scene.Height)));
                 Save(scene, Path.Combine(folder, shot.Id + "-" + shot.Name + ".png"));
                 if (shot.Id == "01")
                 {
