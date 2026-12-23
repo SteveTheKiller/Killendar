@@ -54,9 +54,33 @@ namespace Killendar.Shell
             // A dialog gets its answer first, and the action isn't kept for later. The password prompt is the one it waits for.
             if (_started && !_unlockAsking && _tray.AskingDialog() != null) { ShowFromTray(); return; }
             _dockAction = action;
-            ShowFromTray();   // a locked calendar can ask for its password in here, and run the action
-            if (_dockAction != null && _started && _security.IsLocked && !_unlockAsking) AskToUnlock();
-            HandleDockAction();
+            ShowWithKeyboard(() =>   // a locked calendar can ask for its password on the way, and run the action
+            {
+                if (!IsVisible) { _dockAction = null; return; }   // put away again while it waited
+                if (_dockAction != null && _started && _security.IsLocked && !_unlockAsking) AskToUnlock();
+                HandleDockAction();
+            });
+        }
+
+        /// <summary>Brings the window back, then goes on once it has the keyboard. Wayland gives it a moment later, and a dialog
+        /// opened before that loses it to the window behind it. A desktop can refuse it too, so the wait is short.</summary>
+        private void ShowWithKeyboard(System.Action then)
+        {
+            bool has = IsVisible && IsActive, gone = false;
+            var wait = new Avalonia.Threading.DispatcherTimer { Interval = System.TimeSpan.FromSeconds(1) };
+            void GoOn()
+            {
+                wait.Stop();
+                Activated -= Came;
+                if (gone) return;
+                gone = true;
+                then();
+            }
+            void Came(object? sender, System.EventArgs e) { has = true; if (wait.IsEnabled) GoOn(); }
+            Activated += Came;
+            wait.Tick += (_, _) => GoOn();
+            ShowFromTray();
+            if (has) GoOn(); else wait.Start();
         }
 
         partial void AfterUnlockPrompt()

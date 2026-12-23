@@ -115,6 +115,35 @@ namespace Killendar.Linux.Tests
             Assert.IsType<SearchDialog>(Assert.Single(seen));
         });
 
+        /// <summary>On Wayland a window that comes back gets the keyboard a moment later. A dialog opened before that lost it to the window
+        /// behind it, and typing went nowhere.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public Task ADialogWaitsForTheWindowToHaveTheKeyboard(bool arrives) => RealWindow.Run(async real =>
+        {
+            var impl = typeof(TopLevel).GetProperty("PlatformImpl", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)!.GetValue(real.Window)!;
+            var activated = impl.GetType().GetProperty("Activated")!;
+            var tell = (Action)activated.GetValue(impl)!;
+            var seen = new List<Avalonia.Controls.Window>();
+            var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(20) };
+            timer.Tick += (_, _) => { foreach (var d in real.Window.OwnedWindows.Where(d => d.IsVisible).ToList()) { seen.Add(d); d.Close(); } };
+            real.Window.Hide();
+            activated.SetValue(impl, null);
+            timer.Start();
+            try
+            {
+                real.Window.RunDockAction(Search);
+                RealWindow.Settle();
+                Assert.True(real.Window.IsVisible);
+                Assert.Empty(seen);
+                if (arrives) tell();
+                await RealWindow.Until(() => seen.Count > 0, "Search");   // a desktop can also refuse the keyboard, and then it still opens
+                Assert.IsType<SearchDialog>(Assert.Single(seen));
+            }
+            finally { timer.Stop(); activated.SetValue(impl, tell); Tidy(real.Window); }
+        });
+
         [Fact]
         public Task OneFromAStartWaitsForTheCalendar() => RealWindow.Run(real =>
         {
