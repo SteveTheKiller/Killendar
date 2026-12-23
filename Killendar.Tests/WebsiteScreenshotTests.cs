@@ -88,17 +88,17 @@ namespace Killendar.Tests
 
         internal static readonly Shot[] Shots =
         [
-            new("01", "month-dark-red", Theme.Dark, Accent.Red, 1440, 900, s =>
+            new("01", "month-dark-red", Theme.Dark, Accent.Red, 1120, 810, s =>
             {
                 s.Calendar.SelectView("Month");
                 s.Calendar.GoTo(Today);
             }),
-            new("02", "week-decay-time-zones", Theme.Decay, null, 1440, 900, s =>
+            new("02", "week-decay-time-zones", Theme.Decay, null, 1080, 700, s =>
             {
                 s.Calendar.SelectView("Week");
                 s.Calendar.GoTo(Thanksgiving);
             }, TimeZones: true),
-            new("03", "day-98se-repeat-editor", Theme.SE98, Accent.Green, 1366, 860, s =>
+            new("03", "day-98se-repeat-editor", Theme.SE98, Accent.Green, 1100, 860, s =>
             {
                 s.Calendar.SelectView("Day");
                 s.Calendar.GoTo(SecondTuesday(Today.Year, Today.Month + 1));
@@ -144,7 +144,7 @@ namespace Killendar.Tests
                 Call(s.Window, "DeletedBtn_Click", s.Window, new RoutedEventArgs());
                 AddMenu(s, Field<ContextMenu>(s.Window, "_deletedMenu"));
             }),
-            new("09", "killendars-backups-sepulchre", Theme.Sepulchre, null, 1366, 860, s =>
+            new("09", "killendars-backups-sepulchre", Theme.Sepulchre, null, 1100, 800, s =>
             {
                 s.Calendar.SelectView("Month");
                 s.Calendar.GoTo(Today);
@@ -166,19 +166,19 @@ namespace Killendar.Tests
                 menu.Open();
                 AddMenu(s, Field<ContextMenu>(menu, "_menu"));
             }, Scale: 0.9, TimeZones: true),
-            new("11", "theme-picker-black-teal", Theme.Black, Accent.Teal, 1366, 860, s =>
+            new("11", "theme-picker-black-teal", Theme.Black, Accent.Teal, 1080, 800, s =>
             {
                 s.Calendar.SelectView("Month");
                 s.Calendar.GoTo(Today);
                 Call(Field<object>(s.Window, "_themePicker"), "Toggle");
                 AddMenu(s, (ContextMenu)s.Window.FindName("ThemeMenu"));
             }, Labels: "None"),
-            new("13", "year-trash-polka", Theme.TrashPolka, Accent.Red, 1480, 920, s =>
+            new("13", "year-trash-polka", Theme.TrashPolka, Accent.Red, 1100, 780, s =>
             {
                 s.Calendar.SelectView("Year");
                 s.Calendar.GoTo(Today);
             }),
-            new("14", "app-settings-delirium", Theme.Delirium, null, 1280, 820, s =>
+            new("14", "app-settings-delirium", Theme.Delirium, null, 1080, 830, s =>
             {
                 s.Calendar.SelectView("Month");
                 s.Calendar.GoTo(Today);
@@ -191,14 +191,14 @@ namespace Killendar.Tests
                 SetField(s.Window, "_appSettings", null);
                 s.Overlays.Add((ShowAside(dialog), size => Centered(s, size)));
             }, Labels: "Under", SidebarRight: true),
-            new("15", "appointment-card-ectoplasm", Theme.Ectoplasm, null, 1240, 800, s =>
+            new("15", "appointment-card-ectoplasm", Theme.Ectoplasm, null, 1060, 800, s =>
             {
                 s.Calendar.SelectView("Month");
                 s.Calendar.GoTo(Today);
                 Settle();
                 OpenAppointmentCard(s);
             }, Icons: "Small"),
-            new("16", "week-arabic-trash-polka", Theme.TrashPolka, Accent.Blue, 1366, 840, s =>
+            new("16", "week-arabic-trash-polka", Theme.TrashPolka, Accent.Blue, 1100, 720, s =>
             {
                 s.Calendar.SelectView("Week");
                 s.Calendar.GoTo(Today);
@@ -252,8 +252,7 @@ namespace Killendar.Tests
         {
             var root = (FrameworkElement)s.Window.Content;
             var chip = Descendants(root).OfType<FrameworkElement>()
-                .Where(e => e.ContextMenu != null && e.IsVisible && e.Tag is CalendarEvent ev &&
-                            ev.Title.StartsWith("Northgate", StringComparison.Ordinal))
+                .Where(e => e.ContextMenu != null && e.IsVisible && e.Tag is CalendarEvent ev && ev.Title == BoardReview)
                 .OrderBy(e => Math.Abs(e.TranslatePoint(new Point(), root).X - s.Width * 0.35) +
                               Math.Abs(e.TranslatePoint(new Point(), root).Y - s.Height * 0.35))
                 .First();
@@ -328,6 +327,11 @@ namespace Killendar.Tests
             if (failure != null) throw new InvalidOperationException(failure.ToString());
         }
 
+        private const uint NoZOrder = 0x0004, NoActivate = 0x0010, NoSendChanging = 0x0400;
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, uint flags);
+
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
         private static void Draw(Shot shot, string folder)
         {
@@ -344,8 +348,10 @@ namespace Killendar.Tests
             ThemeManager.GetSetting = Settings.Get;
             ThemeManager.SetSetting = Settings.Set;
             ThemeManager.Initialize();
-            // The app's own start: how selected text is drawn, and card headers that scroll.
+            // The app's own start: how selected text is drawn, and card headers that fade at the edge. They
+            // don't scroll by themselves here, or a long line is drawn halfway along.
             System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(App).TypeHandle);
+            KillerFamily.Controls.CardBuilder.LineScroll = clip => TabTitleScroll.SetHoverSource(clip, clip);
             // As App.OnStartup does, or a right-to-left language is translated but never mirrored.
             LayoutDirection.Install();
             if (shot.Language != Locale.EnUS) LocaleManager.Apply(shot.Language);
@@ -365,6 +371,12 @@ namespace Killendar.Tests
                 window.Show();
                 window.Left = -30000;
                 window.Top = -30000;
+                Settle();
+                // Windows caps a window at the size of the screen. SWP_NOSENDCHANGING goes past that, so every
+                // picture has its own size on a small screen too.
+                double dpi = VisualTreeHelper.GetDpi(window).DpiScaleX;
+                SetWindowPos(new System.Windows.Interop.WindowInteropHelper(window).Handle, IntPtr.Zero, -30000, -30000,
+                    (int)(shot.Width * dpi), (int)(shot.Height * dpi), NoZOrder | NoActivate | NoSendChanging);
                 Settle();
                 var scene = new Scene
                 {
