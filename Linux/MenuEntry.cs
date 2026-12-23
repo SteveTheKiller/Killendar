@@ -23,9 +23,23 @@ internal static class MenuEntry
             string home = Environment.GetEnvironmentVariable("XDG_DATA_HOME") is { Length: > 0 } set ? set
                 : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "share");
             var (packaged, icon) = Carried();
-            Keep(home, Shared(Environment.GetEnvironmentVariable("XDG_DATA_DIRS"), home), packaged, Quote(program), icon);
+            if (Keep(home, Shared(Environment.GetEnvironmentVariable("XDG_DATA_DIRS"), home), packaged, Quote(program), icon))
+                _ = Task.Delay(GnomeKnows).ContinueWith(_ => Again(home), TaskScheduler.Default);
         }
         catch (Exception error) { System.Diagnostics.Trace.WriteLine("Killendar: the menu entry wasn't written. " + error.Message); }
+    }
+
+    // GNOME reads a new entry five seconds after it is written.
+    private static readonly TimeSpan GnomeKnows = TimeSpan.FromSeconds(12);
+
+    /// <summary>Writes the entry once more as it is, after GNOME has read it. GNOME then goes over the windows that opened before
+    /// it knew the program, the newest first. A dialog takes the icon of the window it belongs to, which is still a gear at that
+    /// moment, and would keep it until it closes. The second time, the window has its own.</summary>
+    internal static void Again(string home)
+    {
+        string own = Path.Combine(home, "applications", Name);
+        try { if (File.ReadAllText(own) is var written && Ours(written)) Put(own, Encoding.UTF8.GetBytes(written)); }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
     }
 
     /// <summary>The folders a package can have its entry in. Some terminals leave the system's own out of XDG_DATA_DIRS.</summary>
@@ -67,22 +81,23 @@ internal static class MenuEntry
     /// <param name="packaged">The packages' entry.</param>
     /// <param name="command">What starts this copy, as a shell reads it.</param>
     /// <param name="icon">The picture the entry names. Only a package puts it among the system's icons.</param>
-    internal static void Keep(string home, IEnumerable<string> shared, string packaged, string command, byte[] icon)
+    /// <returns>Whether the desktop had no entry for this program until now.</returns>
+    internal static bool Keep(string home, IEnumerable<string> shared, string packaged, string command, byte[] icon)
     {
         string folder = Path.Combine(home, "applications"), own = Path.Combine(folder, Name);
         string pictures = Path.Combine(home, "icons", "hicolor", "128x128", "apps"), picture = Path.Combine(pictures, "killendar.png");
         try
         {
             string? written = File.Exists(own) ? File.ReadAllText(own) : null;
-            if (written != null && !Ours(written)) return;
+            if (written != null && !Ours(written)) return false;
             if (shared.Any(dir => File.Exists(Path.Combine(dir, "applications", Name))))
             {
-                if (written == null) return;
+                if (written == null) return false;
                 // The icon goes first, so the desktop finds the package's when it sees the entry go.
                 try { if (Wrote(picture, written, icon)) { File.Delete(picture); Tell(home); } }
                 catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
                 File.Delete(own);
-                return;
+                return false;
             }
             // The icon goes first, so it's there when the desktop reads the entry.
             byte[] there = icon;   // the entry names an older icon that can't be replaced, so a later start still knows it
@@ -103,11 +118,12 @@ internal static class MenuEntry
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException) { /* The list works without it. */ }
             string entry = Text(packaged, command, there);
-            if (written == entry) return;
+            if (written == entry) return false;
             Directory.CreateDirectory(folder);
             Put(own, Encoding.UTF8.GetBytes(entry));
+            return written == null;
         }
-        catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException) { return false; }
     }
 
     // GNOME reads its icons again only once the date of this folder changes, and a file further down leaves it alone.

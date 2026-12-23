@@ -74,7 +74,7 @@ namespace Killendar.Linux.Tests
             internal string Entry => Path.Combine(Home, "applications", "Killendar.desktop");
             internal string Picture => Path.Combine(Home, "icons", "hicolor", "128x128", "apps", "killendar.png");
             internal string Text => File.ReadAllText(Entry);
-            internal void Keep(string command = "/new/Killendar", byte[]? icon = null, string? packaged = null) => MenuEntry.Keep(Home, [System], packaged ?? Packaged, command, icon ?? Icon);
+            internal bool Keep(string command = "/new/Killendar", byte[]? icon = null, string? packaged = null) => MenuEntry.Keep(Home, [System], packaged ?? Packaged, command, icon ?? Icon);
             internal void Install()
             {
                 Directory.CreateDirectory(Path.Combine(System, "applications"));
@@ -118,6 +118,32 @@ namespace Killendar.Linux.Tests
             using var folders = new Folders();
             folders.Keep(MenuEntry.Quote(path));
             Assert.Equal(exec + " --today", Groups(folders.Text)["Desktop Action today"]["Exec"]);
+        }
+
+        /// <summary>GNOME puts a dialog that is open while it reads a new entry with the right program only when it reads once more.</summary>
+        [Fact]
+        public void OnlyANewEntryIsWrittenAgainForGnome()
+        {
+            using var folders = new Folders();
+            Assert.True(folders.Keep());
+            Assert.False(folders.Keep());
+            Assert.False(folders.Keep("/moved/Killendar"));
+
+            string text = folders.Text;
+            var before = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            File.SetLastWriteTimeUtc(folders.Entry, before);
+            MenuEntry.Again(folders.Home);
+            Assert.True(File.GetLastWriteTimeUtc(folders.Entry) > before);
+            Assert.Equal(text, folders.Text);
+
+            // One the person changed meanwhile, or took away, stays that way.
+            File.WriteAllText(folders.Entry, text + "X-Mine=1\n");
+            File.SetLastWriteTimeUtc(folders.Entry, before);
+            MenuEntry.Again(folders.Home);
+            Assert.Equal(before, File.GetLastWriteTimeUtc(folders.Entry));
+            File.Delete(folders.Entry);
+            MenuEntry.Again(folders.Home);
+            Assert.False(File.Exists(folders.Entry));
         }
 
         [Fact]
