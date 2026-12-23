@@ -36,7 +36,7 @@ namespace Killendar.Shell
         {
             var chosen = TimeZones.Find(_zoneId);
             if (FieldZone.Items.Count == 0 ||
-                (chosen != null && !FieldZone.Items.OfType<ComboBoxItem>().Any(i => (string)i.Tag == chosen.Id)))
+                (chosen != null && !FieldZone.Items.OfType<ComboBoxItem>().Any(i => Equals(i.Tag, chosen.Id))))
             {
                 BuildZoneChoices();
                 return;
@@ -44,8 +44,8 @@ namespace Killendar.Shell
             _buildingZone = true;
             try
             {
-                FieldZone.SelectedItem = FieldZone.Items.OfType<ComboBoxItem>()
-                    .FirstOrDefault(i => chosen == null ? (string)i.Tag == "" : (string)i.Tag == chosen.Id);
+                string id = chosen?.Id ?? "";
+                FieldZone.SelectedItem = FieldZone.Items.OfType<ComboBoxItem>().FirstOrDefault(i => Equals(i.Tag, id));
                 if (chosen == null) _zoneId = "";
             }
             finally { _buildingZone = false; }

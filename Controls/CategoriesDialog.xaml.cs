@@ -39,6 +39,9 @@ namespace Killendar.Controls
             CategoriesChanged?.Invoke();
         }
 
+        /// <summary>The dialog without a calendar, which has no categories.</summary>
+        public CategoriesDialog() : this(new EventStore()) { }
+
         public CategoriesDialog(EventStore store)
         {
             _store = store;
@@ -54,8 +57,8 @@ namespace Killendar.Controls
             foreach (var def in _store.ListCategories())
                 CategoryList.Items.Add(BuildRow(def.Name, def.Color));
             if (select != null)
-                foreach (ListBoxItem item in CategoryList.Items)
-                    if ((string)item.Tag == select) { item.IsSelected = true; break; }
+                foreach (var item in CategoryList.Items.OfType<ListBoxItem>())
+                    if (Equals(item.Tag, select)) { item.IsSelected = true; break; }
         }
 
         // swatch + directly editable name + [recolor] [delete], all carrying the category name.
@@ -232,9 +235,9 @@ namespace Killendar.Controls
         /// preview - which deliberately never reaches the database - has to be painted directly.</summary>
         private void PreviewRowSwatch(string name, Color color)
         {
-            foreach (ListBoxItem item in CategoryList.Items)
+            foreach (var item in CategoryList.Items.OfType<ListBoxItem>())
             {
-                if ((string)item.Tag != name) continue;
+                if (!Equals(item.Tag, name)) continue;
                 if (item.Content is Grid g && g.Children.Count > 0 && g.Children[0] is Border swatch)
                     swatch.Background = new SolidColorBrush(color);
                 break;

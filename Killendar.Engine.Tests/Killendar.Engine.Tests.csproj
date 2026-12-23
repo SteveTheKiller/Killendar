@@ -11,8 +11,6 @@
     <RootNamespace>Killendar.Tests</RootNamespace>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
-    <!-- CA1416 warns about macOS for a byte-range lock that only a Windows test takes. -->
-    <NoWarn>$(NoWarn);CA1416</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

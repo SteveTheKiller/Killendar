@@ -22,13 +22,12 @@ namespace Killendar.Controls
                 return;
             }
 
-            MouseButtonEventHandler? up = null;
-            up = (_, _) =>
+            void Up(object? sender, MouseButtonEventArgs e)
             {
-                owner.PreviewMouseLeftButtonUp -= up;
+                owner.PreviewMouseLeftButtonUp -= Up;
                 owner.Dispatcher.BeginInvoke(DispatcherPriority.Background, work);
-            };
-            owner.PreviewMouseLeftButtonUp += up;
+            }
+            owner.PreviewMouseLeftButtonUp += Up;
         }
     }
 }

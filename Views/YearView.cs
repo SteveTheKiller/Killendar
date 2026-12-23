@@ -290,7 +290,7 @@ namespace Killendar.Views
                 protected override string GetClassNameCore() => "YearDay";
                 protected override bool IsControlElementCore() => true;
                 protected override bool IsContentElementCore() => true;
-                public override object GetPattern(PatternInterface patternInterface) =>
+                public override object? GetPattern(PatternInterface patternInterface) =>
                     patternInterface == PatternInterface.Invoke ? this : base.GetPattern(patternInterface);
 
                 void IInvokeProvider.Invoke()

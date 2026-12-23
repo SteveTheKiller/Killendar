@@ -269,10 +269,10 @@ namespace Killendar.Views
                 string time = showEndTime
                     ? Services.DateFormatManager.CompactTime(ev.Start) + "-" + Services.DateFormatManager.CompactTime(ev.End)
                     : Services.DateFormatManager.CompactTime(ev.Start);
-                line.Inlines.Add(new Run(time + "  "));
+                line.Inlines?.Add(new Run(time + "  "));
             }
 
-            line.Inlines.Add(new Run(string.IsNullOrWhiteSpace(ev.Title) ? Services.LocaleManager.Loc("Str_Cal_NoTitle") : ev.Title));
+            line.Inlines?.Add(new Run(string.IsNullOrWhiteSpace(ev.Title) ? Services.LocaleManager.Loc("Str_Cal_NoTitle") : ev.Title));
             chip.Child = line;
             return chip;
         }
@@ -466,7 +466,7 @@ namespace Killendar.Views
                 protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Button;
                 protected override string GetClassNameCore() => nameof(ChipBorder);
 
-                public override object GetPattern(PatternInterface patternInterface) =>
+                public override object? GetPattern(PatternInterface patternInterface) =>
                     patternInterface == PatternInterface.Invoke ? this : base.GetPattern(patternInterface);
 
                 void IInvokeProvider.Invoke()

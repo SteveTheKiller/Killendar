@@ -58,7 +58,8 @@ namespace Killendar.Shell
             // Both lines take the highlighted row's own text color, so they stay readable on 98SE's solid highlight.
             foreach (var (line, brush) in lines.Children.Cast<FrameworkElement>().Zip(new[] { "TextBrush", "DimTextBrush" }, (l, b) => (l, b)))
             {
-                var text = line as TextBlock ?? ((Panel)((Border)line).Child).Children.OfType<TextBlock>().First();
+                var text = line as TextBlock ?? (line is Border { Child: Panel inside } ? inside.Children.OfType<TextBlock>().FirstOrDefault() : null);
+                if (text == null) continue;
 #if NET48
                 var look = new Style(typeof(TextBlock));
                 look.Setters.Add(new Setter(TextBlock.ForegroundProperty, new DynamicResourceExtension(brush)));

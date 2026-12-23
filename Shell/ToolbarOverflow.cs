@@ -68,7 +68,7 @@ namespace Killendar.Shell
             if (text.Length == 0) return 0;
             var formatted = new System.Windows.Media.FormattedText(text, System.Globalization.CultureInfo.CurrentUICulture,
                 PeriodLabel.FlowDirection, new System.Windows.Media.Typeface(PeriodLabel.FontFamily, PeriodLabel.FontStyle,
-                    PeriodLabel.FontWeight, PeriodLabel.FontStretch), PeriodLabel.FontSize, PeriodLabel.Foreground,
+                    PeriodLabel.FontWeight, PeriodLabel.FontStretch), PeriodLabel.FontSize, PeriodLabel.Foreground ?? System.Windows.Media.Brushes.Black,
                 System.Windows.Media.VisualTreeHelper.GetDpi(PeriodLabel).PixelsPerDip);
             // + the label's 12/6 margins and a few pixels for the bevel.
             return formatted.WidthIncludingTrailingWhitespace + 18 + 4;

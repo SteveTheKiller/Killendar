@@ -70,7 +70,7 @@ namespace Killendar.Shell
             CancelLocationLookup();
         }
 
-        private void FieldLocation_TextChanged(object sender, TextChangedEventArgs e)
+        private void FieldLocation_TextChanged(object? sender,TextChangedEventArgs e)
         {
             if (_settingPhotonText) return;
             CancelLocationLookup();
@@ -186,7 +186,7 @@ namespace Killendar.Shell
                 int count = LocationSuggestionsList.Items.Count;
                 LocationSuggestionsList.SelectedIndex = e.Key == Key.Down
                     ? Math.Min(count - 1, current + 1) : current < 0 ? count - 1 : Math.Max(0, current - 1);
-                LocationSuggestionsList.ScrollIntoView(LocationSuggestionsList.SelectedItem);
+                if (LocationSuggestionsList.SelectedItem is { } suggestion) LocationSuggestionsList.ScrollIntoView(suggestion);
                 LocationSuggestionsList.Focus();
             }
             else if ((e.Key == Key.Enter || (e.Key == Key.Space && inList)) &&

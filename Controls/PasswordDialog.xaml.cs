@@ -13,13 +13,17 @@ namespace Killendar.Controls
         public string Password { get; private set; } = "";
         public string PasswordConfirm { get; private set; } = "";
 
-        public PasswordDialog(string heading, string detail, string confirmText,
-                              bool showConfirm = false, string? extraText = null,
-                              bool showHint = false)
+        /// <summary>The bare prompt, one password box without a heading.</summary>
+        public PasswordDialog()
         {
             InitializeComponent();
             Loaded += (_, _) => { Anim.FadeIn(RootBorder); PwBox.Focus(); };
+        }
 
+        public PasswordDialog(string heading, string detail, string confirmText,
+                              bool showConfirm = false, string? extraText = null,
+                              bool showHint = false) : this()
+        {
             HeadingText.Text = heading;
             DetailText.Text = detail;
             DetailText.Visibility = string.IsNullOrEmpty(detail) ? Visibility.Collapsed : Visibility.Visible;

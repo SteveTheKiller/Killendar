@@ -211,8 +211,7 @@ namespace Killendar.Controls
 
         private static void FocusDay(ContextMenu menu, DateTime date)
         {
-            var root = (StackPanel)((MenuItem)menu.Items[0]).Header;
-            var grid = (Grid)root.Children[1];
+            if (menu.Items[0] is not MenuItem { Header: StackPanel root } || root.Children[1] is not Grid grid) return;
             foreach (UIElement child in grid.Children)
                 if (child is ToggleButton button && Equals(button.Tag, date))
                 {

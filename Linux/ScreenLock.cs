@@ -28,8 +28,9 @@ internal static class ScreenLock
             await bus.ConnectAsync();
             foreach (string saver in new[] { "org.freedesktop.ScreenSaver", "org.gnome.ScreenSaver", "org.cinnamon.ScreenSaver", "org.mate.ScreenSaver", "org.xfce.ScreenSaver" })
                 await bus.AddMatchAsync(new MatchRule { Type = MessageType.Signal, Interface = saver, Member = "ActiveChanged" },
-                    static (m, _) => m.GetBodyReader().ReadBool(),
-                    (Exception? lost, bool on, object? _, object? _) => { if (lost == null && on) Tell(); }, null, null, false, ObserverFlags.None);
+                    static (Message message, object? _) => message.GetBodyReader().ReadBool(),
+                    static (Notification<bool> on) => { if (on.HasValue && on.Value) Tell(); },
+                    emitOnCapturedContext: false);
         }
         catch { }   // no session bus: only the idle time locks
     }
@@ -43,7 +44,9 @@ internal static class ScreenLock
             await bus.ConnectAsync();
             string path = await bus.CallMethodAsync(Find(bus, id), static (m, _) => m.GetBodyReader().ReadObjectPathAsString(), null);
             await bus.AddMatchAsync(new MatchRule { Type = MessageType.Signal, Sender = Login, Path = path, Interface = Login + ".Session", Member = "Lock" },
-                static (_, _) => true, (Exception? lost, bool _, object? _, object? _) => { if (lost == null) Tell(); }, null, null, false, ObserverFlags.None);
+                static (Message _, object? _) => true,
+                static (Notification<bool> locked) => { if (locked.HasValue) Tell(); },
+                emitOnCapturedContext: false);
         }
         catch { }   // no login manager
 

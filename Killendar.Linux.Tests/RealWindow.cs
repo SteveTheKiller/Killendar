@@ -33,7 +33,8 @@ namespace Killendar.Linux.Tests
         private static readonly HeadlessUnitTestSession Session = HeadlessUnitTestSession.StartNew(typeof(RealApp), AvaloniaTestIsolationLevel.PerAssembly);
         private static RealWindow? _shared;
 
-        internal MainWindow Window { get; } = (MainWindow)((IClassicDesktopStyleApplicationLifetime)Application.Current!.ApplicationLifetime!).MainWindow!;
+        internal MainWindow Window { get; } = Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime { MainWindow: MainWindow window }
+            ? window : throw new InvalidOperationException("The app started without its main window.");
 
         internal static Task Run(Action<RealWindow> test) => Run(real => { test(real); return Task.CompletedTask; });
 
@@ -77,7 +78,7 @@ namespace Killendar.Linux.Tests
         {
             Settle();
             if (Environment.GetEnvironmentVariable("KILLENDAR_LINUX_SHOTS") is { Length: > 0 } folder)
-                Window.CaptureRenderedFrame()?.Save(Path.Combine(folder, name + ".png"));
+                Window.CaptureRenderedFrame()?.Save(Path.Combine(folder, name + ".png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
         }
     }
 }

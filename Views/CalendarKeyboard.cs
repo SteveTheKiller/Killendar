@@ -101,7 +101,7 @@ namespace Killendar.Views
                 protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Button;
                 protected override string GetClassNameCore() => nameof(DayBorder);
 
-                public override object GetPattern(PatternInterface patternInterface) =>
+                public override object? GetPattern(PatternInterface patternInterface) =>
                     patternInterface == PatternInterface.Invoke ? this : base.GetPattern(patternInterface);
 
                 void IInvokeProvider.Invoke()
@@ -140,7 +140,7 @@ namespace Killendar.Views
                 protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Button;
                 protected override string GetClassNameCore() => nameof(SlotCanvas);
 
-                public override object GetPattern(PatternInterface patternInterface) =>
+                public override object? GetPattern(PatternInterface patternInterface) =>
                     patternInterface == PatternInterface.Invoke ? this : base.GetPattern(patternInterface);
 
                 void IInvokeProvider.Invoke()

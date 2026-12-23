@@ -56,7 +56,7 @@ namespace Killendar.Controls
             protected override string GetClassNameCore() => nameof(PressablePanel);
             protected override bool IsControlElementCore() => true;
 
-            public override object GetPattern(PatternInterface patternInterface) =>
+            public override object? GetPattern(PatternInterface patternInterface) =>
                 patternInterface == PatternInterface.Invoke ? this : base.GetPattern(patternInterface);
 
             public void Invoke()

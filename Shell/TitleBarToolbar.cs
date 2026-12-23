@@ -204,9 +204,8 @@ namespace Killendar.Shell
             Button? open = null;
             foreach (var child in ViewTabs.Children)
                 if (child is Button b && Equals(b.CommandParameter, "selected")) open = b;
-            if (open != null && open.IsLoaded && ContentPane.IsLoaded && ContentPane.ActualWidth > 0)
+            if (open != null && open.IsLoaded && ContentPane.IsLoaded && ContentPane.ActualWidth > 0 && Content is UIElement root)
             {
-                var root = (UIElement)Content;
                 double cardLeft = ContentPane.TranslatePoint(new Point(0, 0), root).X;
                 double cardRight = ContentPane.TranslatePoint(new Point(ContentPane.ActualWidth, 0), root).X;
                 double tabLeft = open.TranslatePoint(new Point(0, 0), root).X;

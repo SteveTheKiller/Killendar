@@ -28,7 +28,7 @@ namespace Killendar.Controls
             };
         }
 
-        private void LineBox_TextChanged(object sender, TextChangedEventArgs e)
+        private void LineBox_TextChanged(object? sender,TextChangedEventArgs e)
         {
             if (PreviewText == null) return;   // TextChanged can fire during InitializeComponent
             PreviewText.Text = LineBox.Text.Trim().Length == 0

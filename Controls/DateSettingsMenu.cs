@@ -233,16 +233,16 @@ namespace Killendar.Controls
             bool reverting = false;
             void Changed(ComboBox changed)
             {
-                if (reverting || from.SelectedItem is not ComboBoxItem f || to.SelectedItem is not ComboBoxItem t) return;
-                if ((int)f.Tag < (int)t.Tag)
+                if (reverting || from.SelectedItem is not ComboBoxItem { Tag: int start } || to.SelectedItem is not ComboBoxItem { Tag: int end }) return;
+                if (start < end)
                 {
-                    SaveWork(null, WorkSchedule.FormatHours((int)f.Tag, (int)t.Tag));
+                    SaveWork(null, WorkSchedule.FormatHours(start, end));
                     return;
                 }
                 // A day that ends before it starts is not saved; the list goes back to what is.
                 reverting = true;
                 int saved = changed == from ? WorkSchedule.StartHour : WorkSchedule.EndHour;
-                changed.SelectedItem = changed.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (int)i.Tag == saved);
+                changed.SelectedItem = changed.Items.OfType<ComboBoxItem>().FirstOrDefault(i => Equals(i.Tag, saved));
                 reverting = false;
             }
             from.SelectionChanged += (_, _) => Changed(from);

@@ -108,8 +108,9 @@ internal sealed partial class CloseToTray
             if (!_listening)
             {
                 await bus.AddMatchAsync(new MatchRule { Type = MessageType.Signal, Interface = Service, Path = Root, Member = "ActionInvoked" },
-                    static (m, _) => m.GetBodyReader().ReadUInt32(),
-                    (Exception? lost, uint id, object? _, object? _) => { if (lost == null && id == _shown) Avalonia.Threading.Dispatcher.UIThread.Post(ShowWindow); }, null, null, false, ObserverFlags.None);
+                    static (Message message, object? _) => message.GetBodyReader().ReadUInt32(),
+                    (Notification<uint> clicked) => { if (clicked.HasValue && clicked.Value == _shown) Avalonia.Threading.Dispatcher.UIThread.Post(ShowWindow); },
+                    emitOnCapturedContext: false);
                 _listening = true;
             }
             // Asked again until it answers: a notification service can start after Killendar does.

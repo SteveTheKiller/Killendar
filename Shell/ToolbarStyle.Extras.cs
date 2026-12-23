@@ -64,7 +64,7 @@ namespace Killendar.Shell
         }
 
         /// <summary>The overlay label key whose shortcut a toolbar button carries (ShortcutsOverlay.cs).</summary>
-        private string ToolbarShortcutKey(Button btn) => ToolbarShortcutKey(btn.Name);
+        private string ToolbarShortcutKey(Button btn) => ToolbarShortcutKey(btn.Name ?? "");
 
         /// <summary>The same, by the button's x:Name. The keys themselves come from the one binding
         /// table (KsAll), so a tooltip can never name a key the overlay does not.</summary>

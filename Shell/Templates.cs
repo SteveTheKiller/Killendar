@@ -75,7 +75,7 @@ namespace Killendar.Shell
         private void OfferTemplateUndo(CalendarEvent deleted)
         {
             _undoTemplate = deleted;
-            _undoTemplateStatus = StatusText.Text;
+            _undoTemplateStatus = StatusText.Text ?? "";
             StatusUndoBtn.Visibility = Visibility.Visible;
             if (_undoTemplateTimer == null)
             {
@@ -85,7 +85,7 @@ namespace Killendar.Shell
                     .FromProperty(TextBlock.TextProperty, typeof(TextBlock))
                     .AddValueChanged(StatusText, (_, _) =>
                     {
-                        if (_undoTemplate != null && StatusText.Text != _undoTemplateStatus) HideTemplateUndo();
+                        if (_undoTemplate != null && (StatusText.Text ?? "") != _undoTemplateStatus) HideTemplateUndo();
                     });
             }
             _undoTemplateTimer.Stop();

@@ -24,6 +24,9 @@ namespace Killendar.Controls
         private static string Loc(string key) =>
             Application.Current.TryFindResource(key) as string ?? key;
 
+        /// <summary>The dialog without a calendar, which finds nothing.</summary>
+        public SearchDialog() : this(new EventStore()) { }
+
         public SearchDialog(EventStore store)
         {
             _store = store;
@@ -48,7 +51,7 @@ namespace Killendar.Controls
             Refresh();
         }
 
-        private void QueryBox_TextChanged(object sender, TextChangedEventArgs e) => Refresh();
+        private void QueryBox_TextChanged(object? sender,TextChangedEventArgs e) => Refresh();
 
         private void Refresh()
         {

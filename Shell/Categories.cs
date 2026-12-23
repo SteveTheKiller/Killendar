@@ -101,7 +101,7 @@ namespace Killendar.Shell
         private void RefreshCategoryChips()
         {
             foreach (ToggleButton chip in FieldCategories.Children.OfType<ToggleButton>())
-                PaintCategoryChip(chip, (string)chip.Tag);
+                if (chip.Tag is string name) PaintCategoryChip(chip, name);
         }
 
         private void PaintCategoryChip(ToggleButton chip, string name) =>

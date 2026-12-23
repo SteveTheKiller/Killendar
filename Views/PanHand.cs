@@ -251,12 +251,12 @@ namespace Killendar.Views
 
         private static readonly DependencyProperty PositionProperty = DependencyProperty.Register(
             nameof(Position), typeof(double), typeof(PanHand),
-            new PropertyMetadata(0.0, (d, e) => ((PanHand)d).Moved((double)e.NewValue)));
+            new PropertyMetadata(0.0, (d, e) => { if (e.NewValue is double at) ((PanHand)d).Moved(at); }));
 
         /// <summary>How far the view has been moved, in the view's own unit; later dates are positive.</summary>
         internal double Position
         {
-            get => (double)GetValue(PositionProperty);
+            get => GetValue(PositionProperty) is double at ? at : 0;
             set => SetValue(PositionProperty, value);
         }
 

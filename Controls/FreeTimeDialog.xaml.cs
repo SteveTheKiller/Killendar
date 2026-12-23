@@ -23,6 +23,9 @@ namespace Killendar.Controls
         private static string Loc(string key) =>
             Application.Current.TryFindResource(key) as string ?? key;
 
+        /// <summary>The dialog without a calendar, where all time is free.</summary>
+        public FreeTimeDialog() : this((_, _) => []) { }
+
         internal FreeTimeDialog(Func<DateTime, DateTime, List<CalendarEvent>> events)
         {
             _events = events;

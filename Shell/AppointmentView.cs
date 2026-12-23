@@ -117,7 +117,7 @@ namespace Killendar.Shell
         /// Typing in either start box moves the calendar's marker. TextChanged, not LostFocus: the
         /// point is to see where you are landing WHILE you type.
         /// </summary>
-        private void FieldStart_TextChanged(object sender, TextChangedEventArgs e)
+        private void FieldStart_TextChanged(object? sender,TextChangedEventArgs e)
         {
             _appointments?.StartEdited();
             // "The second Tuesday" is read from the start, so its choices follow the date as typed.

@@ -59,7 +59,7 @@ namespace Killendar.Controls
             var scroll = parts.Scroll;
             var viewport = parts.Viewport;
             if (scroll == null || viewport == null) return;
-            double strength = Math.Max(0, Math.Min(1, (double)host.GetValue(StrengthProperty)));
+            double strength = host.GetValue(StrengthProperty) is double asked ? Math.Max(0, Math.Min(1, asked)) : 0;
             bool top = scroll.VerticalOffset > 0.5;
             bool bottom = scroll.ScrollableHeight - scroll.VerticalOffset > 0.5;
             double height = viewport.ActualHeight;

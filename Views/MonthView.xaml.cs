@@ -82,7 +82,7 @@ namespace Killendar.Views
         private static readonly DependencyProperty CardCornersProperty = DependencyProperty.Register(
             nameof(CardCorners), typeof(CornerRadius), typeof(MonthView),
             new PropertyMetadata(new CornerRadius(0), (d, _) => ((MonthView)d).UpdateMonthSilhouette()));
-        private CornerRadius CardCorners => (CornerRadius)GetValue(CardCornersProperty);
+        private CornerRadius CardCorners => GetValue(CardCornersProperty) is CornerRadius corners ? corners : default;
 
         public MonthView()
         {

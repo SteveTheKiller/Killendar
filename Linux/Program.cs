@@ -108,7 +108,7 @@ public partial class App : Application
             window.HandlePendingOpenFile();
         });
         CalendarCommandPipe.Start(Avalonia.Threading.Dispatcher.UIThread, window.HandleCalendarCommand);
-        ((IClassicDesktopStyleApplicationLifetime)ApplicationLifetime!).MainWindow = window;
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop) desktop.MainWindow = window;
         base.OnFrameworkInitializationCompleted();
     }
 

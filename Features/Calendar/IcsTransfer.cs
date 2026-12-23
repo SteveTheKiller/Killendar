@@ -317,7 +317,7 @@ namespace Killendar.Features
             RunExport(DateTime.Today, DateTime.Today.AddDays(1), whole: true);
         }
 
-        private void RangeBox_KeyDown(object sender, KeyEventArgs e)
+        private void RangeBox_KeyDown(object? sender,KeyEventArgs e)
         {
             if (e.Key != Key.Enter) return;
             e.Handled = true;

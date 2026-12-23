@@ -94,7 +94,7 @@ namespace Killendar.Shell
                 _scaleReadoutHide.Tick += (_, _) =>
                 {
                     _scaleReadoutHide.Stop();
-                    string? restore = AppScaleReadout.Restore(StatusText.Text, _scaleReadout, _statusBeforeScale, Loc("Str_Status_Ready"));
+                    string? restore = AppScaleReadout.Restore(StatusText.Text ?? "",_scaleReadout, _statusBeforeScale, Loc("Str_Status_Ready"));
                     if (restore != null) StatusText.Text = restore;
                     _statusBeforeScale = null;
                 };

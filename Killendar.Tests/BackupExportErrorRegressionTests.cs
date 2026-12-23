@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Runtime.InteropServices;
 using Killendar.Models;
 using Killendar.Services;
 using Microsoft.Data.Sqlite;
@@ -15,6 +16,7 @@ namespace Killendar.Tests
         [WindowsLockFact]
         public void ExportThatFailsWritingReportsTheWriteFailure()
         {
+            if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) return;   // the lock below holds only there
             using var fixture = new AppointmentFixture();
             fixture.Store.Add(new CalendarEvent { Title = "Kept",
                 Start = new DateTime(2026, 10, 20, 9, 0, 0), End = new DateTime(2026, 10, 20, 10, 0, 0) });
