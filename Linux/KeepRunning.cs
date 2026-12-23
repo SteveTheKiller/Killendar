@@ -21,7 +21,9 @@ internal sealed partial class CloseToTray
     internal static CloseToTray Attach(Window window, string appName, Func<string, string> loc, Func<bool> isEnabled, Func<Avalonia.Controls.Control>? brand = null)
     {
         var tray = new CloseToTray { _window = window, _appName = appName, _loc = loc, _isEnabled = isEnabled };
-        tray._icon = new(appName, new Uri("avares://Killendar/Resources/kd-icon.png"), tray.ShowWindow, tray.Exit);
+        // The pictures of the Windows tray card's Open and Exit tiles.
+        tray._icon = new(appName, new Uri("avares://Killendar/Resources/kd-icon.png"), tray.ShowWindow, tray.Exit,
+            openGlyph: char.ConvertFromUtf32(0xE8A7), exitGlyph: char.ConvertFromUtf32(0xE7E8));
         // The icon stays while the window is open, so its menu follows a language change there too.
         void Relabel() { if (tray._hasIcon) tray.ShowIcon(); }
         Killendar.Services.LocaleManager.LocaleChanged += Relabel;

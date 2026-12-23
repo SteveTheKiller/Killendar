@@ -53,6 +53,25 @@ namespace Killendar.Linux.Tests
             Assert.Equal(0, Icons);
         });
 
+        // The pictures are those of the Windows tray card's tiles, and each row keeps its own through a language change.
+        [Fact]
+        public Task EveryTrayMenuRowHasItsPicture() => RealWindow.Run(_ =>
+        {
+            Application.Current!.ClearValue(TrayIcon.IconsProperty);
+            var window = new CompatWindow { Width = 200, Height = 100 };
+            var tray = Attach(window);
+            window.Show();
+            tray.KeepRunning(new CancelEventArgs());
+            NativeMenuItem[] Rows() => [.. TrayIcon.GetIcons(Application.Current!)![0].Menu!.Items.OfType<NativeMenuItem>()];
+            var pictures = Rows().Select(row => row.Icon).ToArray();
+            Assert.DoesNotContain(null, pictures);
+            Assert.Equal([TrayPictures.Get(char.ConvertFromUtf32(0xE8A7), true), TrayPictures.Get(char.ConvertFromUtf32(0xE7E8), true)], pictures);
+            LocaleManager.Apply(LocaleManager.Current);
+            Assert.Equal(pictures, Rows().Select(row => row.Icon));
+            tray.ShowWindow();
+            window.Close();
+        });
+
         // Wayland has no request for an app to bring back its own minimized window. A window shown afresh comes up, so
         // there it is put away and shown again; elsewhere the desktop restores it in place.
         [Theory]
