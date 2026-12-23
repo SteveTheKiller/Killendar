@@ -72,24 +72,22 @@ namespace Killendar.Shell
         }
 
         /// <summary>Brings the window back, then goes on once it has the keyboard. Wayland gives it a moment later, and a dialog
-        /// opened before that loses it to the window behind it. A desktop can refuse it too, so the wait is short.</summary>
+        /// opened before that loses it to the window behind it. A desktop can refuse it too, so the wait is short. X11 tells the window
+        /// its place just after that, and a dialog opened in between is centered as if it were in the corner of the screen.</summary>
         private void ShowWithKeyboard(System.Action then)
         {
-            bool has = IsVisible && IsActive, gone = false;
+            if (IsVisible && IsActive) { ShowFromTray(); then(); return; }
             var wait = new Avalonia.Threading.DispatcherTimer { Interval = System.TimeSpan.FromSeconds(1) };
-            void GoOn()
+            void Came(object? sender, System.EventArgs e) => wait.Interval = System.TimeSpan.FromSeconds(0.2);
+            Activated += Came;
+            wait.Tick += (_, _) =>
             {
                 wait.Stop();
                 Activated -= Came;
-                if (gone) return;
-                gone = true;
                 then();
-            }
-            void Came(object? sender, System.EventArgs e) { has = true; if (wait.IsEnabled) GoOn(); }
-            Activated += Came;
-            wait.Tick += (_, _) => GoOn();
+            };
             ShowFromTray();
-            if (has) GoOn(); else wait.Start();
+            wait.Start();
         }
 
         partial void AfterUnlockPrompt()

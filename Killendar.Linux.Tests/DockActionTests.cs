@@ -138,6 +138,8 @@ namespace Killendar.Linux.Tests
                 Assert.True(real.Window.IsVisible);
                 Assert.Empty(seen);
                 if (arrives) tell();
+                // On X11 the window's place comes just after the keyboard, and a dialog opened before that is centered on the wrong one.
+                Assert.Empty(seen);
                 await RealWindow.Until(() => seen.Count > 0, "Search");   // a desktop can also refuse the keyboard, and then it still opens
                 Assert.IsType<SearchDialog>(Assert.Single(seen));
             }
