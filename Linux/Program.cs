@@ -172,7 +172,7 @@ static class Program
             try
             {
                 Directory.CreateDirectory(folder);
-                File.SetUnixFileMode(folder, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+                if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(folder, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
