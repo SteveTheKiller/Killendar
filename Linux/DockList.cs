@@ -37,6 +37,30 @@ namespace Killendar.Shell
             start = () => App.OnceSeen(this, open);
         }
 
+        private Avalonia.Threading.DispatcherTimer? _unlockSoon;
+        private bool _unlockNow;
+
+        // A window on its way back isn't ready for the prompt. X11 tells it its place a moment later, and the prompt would be centered on the
+        // wrong one. On Wayland a minimized window is only no longer active, so there the prompt waits until the window is in front.
+        partial void HoldUnlockPrompt(ref bool hold)
+        {
+            if (_unlockNow) return;
+            hold = true;
+            if (_unlockSoon == null)
+            {
+                _unlockSoon = new() { Interval = System.TimeSpan.FromSeconds(0.2) };
+                _unlockSoon.Tick += (_, _) =>
+                {
+                    _unlockSoon.Stop();
+                    if (App.OnWayland && !IsActive) return;   // coming to the front asks again
+                    _unlockNow = true;
+                    try { AskToUnlockWhenSeen(); }
+                    finally { _unlockNow = false; }
+                };
+            }
+            _unlockSoon.Start();   // one that runs already goes on, so typing doesn't keep putting it off
+        }
+
         // The action would close the card before anyone read it, so the card keeps for the next start.
         partial void HoldWhatsNew(ref bool skip) => skip |= _dockAction != null;
 
@@ -50,11 +74,13 @@ namespace Killendar.Shell
                 return;
             }
             _exitAsked = false;
-            bool locked = _security.IsLocked;
+            bool locked = _security.IsLocked, asking = _unlockAsking;
             if (locked) _unlockAsking = true;   // bringing the window back would ask for the password
             _tray.Exit();
             if (!locked || _closeFaded) return;   // on its way out, and still not asking
-            _unlockAsking = _unlockDeclined = false;
+            _unlockAsking = asking;
+            if (_tray.AskingDialog() != null) return;   // it gets its answer first
+            _unlockDeclined = false;
             AskToUnlockWhenSeen();   // the draft was kept, so its calendar has to open
         }
 

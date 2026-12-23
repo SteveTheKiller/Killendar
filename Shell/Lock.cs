@@ -104,6 +104,9 @@ namespace Killendar.Shell
         private void AskToUnlockWhenSeen()
         {
             if (!_security.IsLocked || _unlockDeclined || _unlockAsking || !IsVisible || WindowState == WindowState.Minimized) return;
+            bool hold = false;
+            HoldUnlockPrompt(ref hold);
+            if (hold) return;
             _unlockAsking = true;
             try { _unlockDeclined = !_security.Unlock(); }
             finally { _unlockAsking = false; }
@@ -111,6 +114,9 @@ namespace Killendar.Shell
             else StatusText.Text = Loc("Str_Pw_UnlockHead");
             AfterUnlockPrompt();
         }
+
+        /// <summary>Puts the prompt off while the window isn't ready for it. Linux asks again itself (Linux/DockList.cs).</summary>
+        partial void HoldUnlockPrompt(ref bool hold);
 
         /// <summary>The password was given, or the prompt was canceled. The dock's list on Linux waits for it (Linux/DockList.cs).</summary>
         partial void AfterUnlockPrompt();

@@ -27,18 +27,21 @@ namespace Killendar.Linux.Tests
         {
             window.RunDockAction(action);
             bool Waits() => Field<string?>(window, "_dockAction") != null;
-            if (Waits())
-            {
-                // Timers fire only while the dispatcher runs, as it does under a dialog.
-                var frame = new DispatcherFrame();
-                var clock = System.Diagnostics.Stopwatch.StartNew();
-                var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(20) };
-                timer.Tick += (_, _) => { if (!Waits() || clock.Elapsed > TimeSpan.FromSeconds(10)) { timer.Stop(); frame.Continue = false; } };
-                timer.Start();
-                Dispatcher.UIThread.PushFrame(frame);
-                Assert.False(Waits(), action + " never ran");
-            }
+            WhileSo(Waits);
+            Assert.False(Waits(), action + " never ran");
             RealWindow.Settle();
+        }
+
+        /// <summary>Lets the window work while something is so. Timers fire only while the dispatcher runs, as it does under a dialog.</summary>
+        private static void WhileSo(Func<bool> so)
+        {
+            if (!so()) return;
+            var frame = new DispatcherFrame();
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(20) };
+            timer.Tick += (_, _) => { if (!so() || clock.Elapsed > TimeSpan.FromSeconds(10)) { timer.Stop(); frame.Continue = false; } };
+            timer.Start();
+            Dispatcher.UIThread.PushFrame(frame);
         }
 
         /// <summary>Does something that waits on dialogs, and answers each one as it comes up. Gives the dialogs it saw.</summary>
@@ -53,7 +56,12 @@ namespace Killendar.Linux.Tests
                 answer(dialog, seen.Count);
             };
             timer.Start();
-            try { does(); RealWindow.Settle(); }
+            try
+            {
+                does();
+                WhileSo(() => Field<DispatcherTimer?>(window, "_unlockSoon") is { IsEnabled: true });   // the password prompt comes a moment later
+                RealWindow.Settle();
+            }
             finally { timer.Stop(); }
             return seen;
         }
@@ -74,7 +82,10 @@ namespace Killendar.Linux.Tests
         }
 
         /// <summary>Runs a test on a calendar with a password, locked.</summary>
-        private static Task Locked(Action<MainWindow, SecurityController> test, bool draft = false) => RealWindow.Run(real =>
+        private static Task Locked(Action<MainWindow, SecurityController> test, bool draft = false) =>
+            Locked((window, security) => { test(window, security); return Task.CompletedTask; }, draft);
+
+        private static Task Locked(Func<MainWindow, SecurityController, Task> test, bool draft = false) => RealWindow.Run(async real =>
         {
             var store = Field<EventStore>(real.Window, "_store");
             var security = Field<SecurityController>(real.Window, "_security");
@@ -89,7 +100,7 @@ namespace Killendar.Linux.Tests
                 }
                 Assert.True(security.Lock());
                 if (!draft) Field<AppointmentEditor>(real.Window, "_appointments").Clear();
-                test(real.Window, security);
+                await test(real.Window, security);
             }
             finally
             {
@@ -98,6 +109,24 @@ namespace Killendar.Linux.Tests
                 security.ForgetPassword();
                 Tidy(real.Window);
             }
+        });
+
+        /// <summary>A file opened while the first password is still asked for has no calendar to go to yet. It was dropped.</summary>
+        [Theory]
+        [InlineData(".ics")]
+        [InlineData(".kcal")]
+        public Task AFileOpenedBeforeTheCalendarWaitsForIt(string kind) => RealWindow.Run(real =>
+        {
+            var store = Field<EventStore>(real.Window, "_store");
+            string calendar = store.FilePath, file = Path.ChangeExtension(calendar, kind);
+            store.Close();
+            try
+            {
+                App.PendingOpenFile = file;
+                real.Window.HandlePendingOpenFile();
+                Assert.Equal(file, App.PendingOpenFile);
+            }
+            finally { App.PendingOpenFile = null; store.Open(calendar); }
         });
 
         [Fact]
@@ -193,6 +222,68 @@ namespace Killendar.Linux.Tests
             Assert.IsType<PasswordDialog>(Assert.Single(Answering(window, () => Pick(window, New), (d, _) => Unlock(d, Password))));
             Assert.False(security.IsLocked);
             Assert.True(Composing(window));
+        });
+
+        /// <summary>Closes the prompts that come up on their own while something runs, and counts them.</summary>
+        private static async Task<int> Prompts(MainWindow window, Func<Func<int>, Task> does)
+        {
+            int prompts = 0;
+            var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(20) };
+            timer.Tick += (_, _) => { foreach (var d in window.OwnedWindows.Where(d => d.IsVisible).OfType<PasswordDialog>().ToList()) { prompts++; d.Close(); } };
+            timer.Start();
+            try { await does(() => prompts); }
+            finally
+            {
+                await RealWindow.Until(() => !Field<bool>(window, "_unlockAsking"), "the prompt to be gone");
+                timer.Stop();
+            }
+            return prompts;
+        }
+
+        /// <summary>What the desktop tells the window: that it has the keyboard, or that it lost it.</summary>
+        private static void Tell(MainWindow window, string what)
+        {
+            var impl = typeof(TopLevel).GetProperty("PlatformImpl", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)!.GetValue(window)!;
+            ((Action)impl.GetType().GetProperty(what)!.GetValue(impl)!)();
+        }
+
+        /// <summary>X11 tells a window its place a moment after it comes back. A prompt opened before that was centered on the wrong one.</summary>
+        [Fact]
+        public Task APromptWaitsForAWindowThatComesBackFromTheTray() => Locked(async (window, security) =>
+        {
+            window.Hide();
+            RealWindow.Settle();
+            Assert.Equal(1, await Prompts(window, async prompts =>
+            {
+                window.ShowFromTray();
+                RealWindow.Settle();
+                Assert.Equal(0, prompts());
+                await RealWindow.Until(() => prompts() > 0, "the password prompt");
+            }));
+        });
+
+        /// <summary>Wayland doesn't tell a window that it was minimized: it is only no longer active. Nothing brings it back once a prompt
+        /// is open over it, so a lock that comes then asks when the window is back.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public Task APromptWaitsForAMinimizedWindowOnWayland(bool wayland) => Locked(async (window, security) =>
+        {
+            Tell(window, "Deactivated");
+            Assert.False(window.IsActive);
+            App.OnWayland = wayland;
+            try
+            {
+                Assert.Equal(1, await Prompts(window, async prompts =>
+                {
+                    Call(window, "AskToUnlockWhenSeen");
+                    for (int i = 0; i < 40; i++) { RealWindow.Settle(); await Task.Delay(20); }
+                    Assert.Equal(wayland ? 0 : 1, prompts());   // elsewhere the window knows it is in view
+                    if (wayland) Tell(window, "Activated");
+                    await RealWindow.Until(() => prompts() > 0, "the password prompt");
+                }));
+            }
+            finally { App.OnWayland = false; }
         });
 
         /// <summary>The window is open on a canceled prompt. Picking an action asks again, and canceling that one forgets the action.</summary>
@@ -305,6 +396,25 @@ namespace Killendar.Linux.Tests
             Assert.False(security.IsLocked);
             Assert.Equal("Not saved yet", ((IAppointmentView)window).FieldTitle);
         }, draft: true);
+
+        /// <summary>Manage Killendars can be open after a canceled prompt. Exit brings it up for its answer, with no prompt over it.</summary>
+        [Fact]
+        public Task ExitPutsNoPromptOverAnotherDialog() => Locked(async (window, security) =>
+        {
+            Assert.Single(Answering(window, () => Call(window, "AskToUnlock"), (d, _) => d.Close()));
+            var other = new Avalonia.Controls.Window { Width = 100, Height = 50 };
+            other.Show(window);
+            try
+            {
+                Assert.Equal(0, await Prompts(window, async _ =>
+                {
+                    window.ExitForGood();
+                    for (int i = 0; i < 30; i++) { RealWindow.Settle(); await Task.Delay(20); }
+                }));
+                Assert.True(other.IsVisible);
+            }
+            finally { other.Close(); }
+        });
 
         [Fact]
         public Task ADraftIsAskedAbout() => RealWindow.Run(real =>

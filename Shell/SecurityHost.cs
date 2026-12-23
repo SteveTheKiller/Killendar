@@ -77,9 +77,9 @@ namespace Killendar.Shell
         internal void HandlePendingOpenFile()
         {
             string? path = App.PendingOpenFile;
-            // While locked nothing is open to receive the file: it stays pending, and the unlock
-            // (Lock.cs, Killendars button) calls this again.
-            switch (PendingOpenPolicy.Decide(path, _security.IsLocked))
+            // While locked, or before the calendar opens at startup, nothing is open to receive the file: it
+            // stays pending, and the unlock (Lock.cs, Killendars button) or the end of startup calls this again.
+            switch (PendingOpenPolicy.Decide(path, _security.IsLocked || !_store.IsOpen))
             {
                 case PendingOpenAction.ImportIcs:
                     App.PendingOpenFile = null;
