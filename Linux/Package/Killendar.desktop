@@ -73,7 +73,7 @@ Name[ur]=آج پر جائیں
 Name[vi]=Chuyển đến hôm nay
 Name[zh_CN]=跳到今天
 Name[zh_TW]=跳到今天
-Icon=go-jump-today
+Icon=x-office-calendar
 Exec=/opt/Killendar/Killendar --today
 
 [Desktop Action search]

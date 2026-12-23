@@ -78,8 +78,6 @@ public partial class MainWindow : Features.About.IAboutDraftGuard
     private void FadeInContent() => Anim.FadeIn(RootGrid);
     private void ApplyGrainTexture() => GrainTexture.Apply(this, "GrainBrush", "TitleGrainBrush", "ToolbarGrainBrush", "StatusGrainBrush", "FlyoutGrainBrush");
 
-    internal void ExitForGood() => _tray.Exit();
-
     // Closing asks about an open draft, as Chrome.Extras.cs does on Windows.
     internal bool ConfirmDraftBeforeExit() => _security.IsLocked ? DiscardLockedDraft() : _appointments.ConfirmReplace();
     bool Features.About.IAboutDraftGuard.ConfirmDraftBeforeExit() => ConfirmDraftBeforeExit();

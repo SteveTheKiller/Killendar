@@ -55,7 +55,7 @@ namespace Killendar.Linux.Tests
         }
 
         /// <summary>Runs a test on a calendar with a password, locked.</summary>
-        private static Task Locked(Action<MainWindow, SecurityController> test) => RealWindow.Run(real =>
+        private static Task Locked(Action<MainWindow, SecurityController> test, bool draft = false) => RealWindow.Run(real =>
         {
             var store = Field<EventStore>(real.Window, "_store");
             var security = Field<SecurityController>(real.Window, "_security");
@@ -63,8 +63,13 @@ namespace Killendar.Linux.Tests
             try
             {
                 Assert.True(store.HasPassword);
+                if (draft)
+                {
+                    Assert.True(Field<AppointmentEditor>(real.Window, "_appointments").NewAt(DateTime.Today.AddHours(9)));
+                    ((IAppointmentView)real.Window).FieldTitle = "Not saved yet";
+                }
                 Assert.True(security.Lock());
-                Field<AppointmentEditor>(real.Window, "_appointments").Clear();
+                if (!draft) Field<AppointmentEditor>(real.Window, "_appointments").Clear();
                 test(real.Window, security);
             }
             finally
@@ -184,9 +189,73 @@ namespace Killendar.Linux.Tests
                 real.Window.RunDockAction(New);
                 await RealWindow.Until(() => !card.IsVisible, name + " to go");
                 Assert.True(Composing(real.Window));
+                RealWindow.Settle();
+                Assert.True(real.Named<TextBox>("FieldTitle").IsKeyboardFocusWithin, name + " kept the keyboard");   // typing goes in the title
                 Tidy(real.Window);
             }
         });
+
+        /// <summary>The action would close the card before anyone read it, so the card keeps for the next start.</summary>
+        [Fact]
+        public Task WhatsNewWaitsForAStartWithoutAnAction() => RealWindow.Run(real =>
+        {
+            var demo = typeof(App).GetProperty("IsDemo", BindingFlags.Static | BindingFlags.NonPublic)!;
+            var action = typeof(MainWindow).GetField("_dockAction", Inside)!;
+            var asked = typeof(MainWindow).GetField("_whatsNewChecked", Inside)!;
+            var card = real.Named<Grid>("WhatsNewOverlay");
+            object? was = demo.GetValue(null), askedWas = asked.GetValue(real.Window);
+            string? seen = Settings.Get("WhatsNewSeen");
+            demo.SetValue(null, false);
+            asked.SetValue(real.Window, false);
+            Settings.Set("WhatsNewSeen", "1.0.0");
+            try
+            {
+                action.SetValue(real.Window, New);
+                Call(real.Window, "ShowWhatsNewAfterUpdate");
+                Assert.False(card.IsVisible);
+                Assert.Equal("1.0.0", Settings.Get("WhatsNewSeen"));
+                action.SetValue(real.Window, null);
+                Call(real.Window, "ShowWhatsNewAfterUpdate");
+                Assert.True(card.IsVisible);
+            }
+            finally
+            {
+                demo.SetValue(null, was);
+                asked.SetValue(real.Window, askedWas);
+                action.SetValue(real.Window, null);
+                Settings.Set("WhatsNewSeen", seen ?? "");
+                card.IsVisible = false;
+                Tidy(real.Window);
+            }
+        });
+
+        /// <summary>Exit ends a locked calendar without its password. Only the draft behind the lock is asked about, and
+        /// keeping it leaves the window open on the password prompt.</summary>
+        [Theory]
+        [InlineData("open")]
+        [InlineData("tray")]
+        [InlineData("minimized")]
+        [InlineData("asking")]
+        public Task ExitAsksForNoPassword(string state) => Locked((window, security) =>
+        {
+            if (state == "tray") window.Hide();
+            if (state == "minimized") window.WindowState = WindowState.Minimized;
+            var seen = Answering(window, state == "asking" ? () => Call(window, "AskToUnlock") : window.ExitForGood, (d, n) =>
+            {
+                if (state == "asking" && n == 1)
+                {
+                    window.ExitForGood();
+                    if (d.IsVisible) d.Close();   // left waiting, it would hold the test forever
+                }
+                else if (d is PasswordDialog) Unlock(d, Password);
+                else d.Close();   // keep editing
+            });
+            var after = seen.Skip(state == "asking" ? 1 : 0).Select(d => d.GetType().Name);
+            Assert.Equal([nameof(ConfirmDialog), nameof(PasswordDialog)], after);
+            Assert.True(window.IsVisible);
+            Assert.False(security.IsLocked);
+            Assert.Equal("Not saved yet", ((IAppointmentView)window).FieldTitle);
+        }, draft: true);
 
         [Fact]
         public Task ADraftIsAskedAbout() => RealWindow.Run(real =>

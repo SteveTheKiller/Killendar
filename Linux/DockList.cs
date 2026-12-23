@@ -19,7 +19,35 @@ namespace Killendar.Shell
         private string? _dockAction = DockList.From(App.Args);
         private bool _started;
 
-        private void InitializeDockList() => AfterStartup = () => { _started = true; HandleDockAction(); };
+        /// <summary>Exit was picked while a password was being asked for. It goes on once that prompt is closed.</summary>
+        private bool _exitAsked;
+
+        private void InitializeDockList()
+        {
+            AfterStartup = () => { _started = true; if (_exitAsked) ExitForGood(); else HandleDockAction(); };
+            _tray.ExitPicked = ExitForGood;
+        }
+
+        // The action would close the card before anyone read it, so the card keeps for the next start.
+        partial void HoldWhatsNew(ref bool skip) => skip |= _dockAction != null;
+
+        /// <summary>Exit in the tray's menu or the dock's list. It asks for no password: only a draft is asked about.</summary>
+        internal void ExitForGood()
+        {
+            if (_tray.AskingDialog() is Controls.PasswordDialog prompt && (_unlockAsking || !_started))
+            {
+                _exitAsked = true;
+                prompt.Close();
+                return;
+            }
+            _exitAsked = false;
+            bool locked = _security.IsLocked;
+            if (locked) _unlockAsking = true;   // bringing the window back would ask for the password
+            _tray.Exit();
+            if (!locked || _closeFaded) return;   // on its way out, and still not asking
+            _unlockAsking = _unlockDeclined = false;
+            AskToUnlockWhenSeen();   // the draft was kept, so its calendar has to open
+        }
 
         internal void RunDockAction(string action)
         {
@@ -33,6 +61,7 @@ namespace Killendar.Shell
 
         partial void AfterUnlockPrompt()
         {
+            if (_exitAsked) { _dockAction = null; ExitForGood(); return; }
             HandleDockAction();
             _dockAction = null;   // canceled, so a later unlock doesn't bring it up
         }
@@ -44,8 +73,13 @@ namespace Killendar.Shell
             if (!_store.IsOpen) return;   // it couldn't be opened, and the status bar says why
             if (_tray.AskingDialog() is { } dialog) { dialog.Activate(); return; }
             // One card at a time, as App Settings does it.
+            // Closed at once: a card still fading out keeps the keyboard, and typing has to reach the new appointment's title.
             foreach (var card in new[] { AboutOverlay, ShortcutsOverlay, WhatsNewOverlay })
-                if (card.IsVisible) FadeOverlayOut(card);
+            {
+                if (!card.IsVisible) continue;
+                card.Visibility = System.Windows.Visibility.Collapsed;
+                OnOverlayHidden(card);
+            }
             switch (action)
             {
                 case DockList.New: _calendar.NewAtAnchor(); break;

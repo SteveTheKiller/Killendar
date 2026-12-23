@@ -17,12 +17,14 @@ internal sealed partial class CloseToTray
     private KeptTrayIcon _icon = null!;
     private bool _exiting, _listening, _markup, _hasIcon;
     private uint _shown;
+    /// <summary>What the icon's Exit does, for a window with something to settle before <see cref="Exit"/>.</summary>
+    internal Action? ExitPicked { get; set; }
 
     internal static CloseToTray Attach(Window window, string appName, Func<string, string> loc, Func<bool> isEnabled, Func<Avalonia.Controls.Control>? brand = null)
     {
         var tray = new CloseToTray { _window = window, _appName = appName, _loc = loc, _isEnabled = isEnabled };
         // The pictures of the Windows tray card's Open and Exit tiles.
-        tray._icon = new(appName, new Uri("avares://Killendar/Resources/kd-icon.png"), tray.ShowWindow, tray.Exit,
+        tray._icon = new(appName, new Uri("avares://Killendar/Resources/kd-icon.png"), tray.ShowWindow, () => (tray.ExitPicked ?? tray.Exit)(),
             openGlyph: char.ConvertFromUtf32(0xE8A7), exitGlyph: char.ConvertFromUtf32(0xE7E8));
         // The icon stays while the window is open, so its menu follows a language change there too.
         void Relabel() { if (tray._hasIcon) tray.ShowIcon(); }

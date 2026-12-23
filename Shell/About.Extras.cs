@@ -41,7 +41,13 @@ namespace Killendar.Shell
         // The What's new card (Shell/WhatsNew.cs) waits for an open calendar. A canceled unlock
         // prompt shuts the app down but returns into the startup code, and a skipped run records
         // nothing, so the card still shows on the next start. Demo screenshots stay clean.
-        partial void SkipWhatsNew(ref bool skip) => skip |= App.IsDemo || !_store.IsOpen;
+        partial void SkipWhatsNew(ref bool skip)
+        {
+            skip |= App.IsDemo || !_store.IsOpen;
+            HoldWhatsNew(ref skip);
+        }
+        /// <summary>The dock's list on Linux (Linux/DockList.cs) started the app to do something else.</summary>
+        partial void HoldWhatsNew(ref bool skip);
 
         // One overlay at a time: the shortcuts and About cards step aside for What's new. They
         // collapse at once, as the footer version does it, so a fade landing later never brightens
