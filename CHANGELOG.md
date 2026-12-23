@@ -6,6 +6,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.0.2] - Unreleased
 
+### Fixed
+
+- On Windows, a fast spin of the mouse wheel scrolls lists and dialogs the whole way, instead of losing turns while Killendar is busy.
+
 ## [2.0.1] - 2026-12-22
 
 2.0.1 adds a Linux AppImage and keyboard shortcuts for the app's size, fixes a Linux crash after a font is installed, and makes the idle lock count time asleep.
