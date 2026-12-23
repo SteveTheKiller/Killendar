@@ -18,6 +18,9 @@ publish/
 Thumbs.db
 .DS_Store
 
+# Cloudflare CLI cache (killendar-landing deploys)
+.wrangler/
+
 # The pre-rewrite app, parked for reference during the rewrite. Not built (the csproj excludes
 # it) and not worth versioning - the history it matters to is the old repo, not this one.
 /_old_pre_rewrite/
