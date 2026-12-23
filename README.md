@@ -59,7 +59,7 @@ choco install killendar
 ```
 
 - Prebuilt binary: <https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar.exe>
-- Source (GPL3 corresponding source for this release): <https://github.com/SteveTheKiller/Killendar/releases/download/v2.0.0/Killendar-2.0.0-src.zip>
+- Source (GPL3 corresponding source for this release): <https://github.com/SteveTheKiller/Killendar/releases/download/v2.0.1/Killendar-2.0.1-src.zip>
 
 ### Linux
 
