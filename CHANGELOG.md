@@ -11,6 +11,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Fixed
 
 - On Linux, Killendar no longer crashes the first time it starts after a font is installed, and Urdu no longer has missing letters when Segoe UI is installed.
+- On Windows with monitors of different sizes, a maximized window fits the one it is on. On a monitor bigger than the main one it ran past the right edge, with the minimize, maximize and close buttons out of sight, and moving it with Win+Shift+an arrow key kept the other monitor's size.
 - About opens right away instead of waiting for the signature check, and an unreachable revocation server no longer makes a signed Killendar show as unsigned.
 - In the file picker, long names wrap or end in "..." instead of being cut off, letters like g and j show in full, and damaged pictures no longer stay locked while it is open. Its small pictures are sharp on a scaled display, and photos taken with the phone upright are no longer on their side. On Windows, a picture that is only in OneDrive or another synced folder isn't downloaded just to show it. On Linux, a picture too thin or too large to shrink no longer closes Killendar, and one that was overwritten shows its new version.
 - In right-to-left languages, times in the appointment editor, time zone names, and file sizes and dates in the file picker read in the right order.
