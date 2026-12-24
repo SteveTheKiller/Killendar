@@ -882,7 +882,7 @@
     <sys:String x:Key="Str_Sync_RemoveDevice">हटाएँ</sys:String>
     <sys:String x:Key="Str_Sync_AddDevice">डिवाइस जोड़ें</sys:String>
     <sys:String x:Key="Str_Sync_NewCode">नया रिकवरी कोड</sys:String>
-    <sys:String x:Key="Str_Sync_TurnOff">बंद करें</sys:String>
+    <sys:String x:Key="Str_Sync_TurnOff">सिंक बंद करें</sys:String>
     <sys:String x:Key="Str_Sync_ActDecide">फ़ैसला करें</sys:String>
     <sys:String x:Key="Str_Sync_ActPutBack">वापस रखें</sys:String>
     <sys:String x:Key="Str_Sync_ActKeep">इसे रहने दें</sys:String>

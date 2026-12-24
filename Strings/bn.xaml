@@ -857,7 +857,7 @@
     <sys:String x:Key="Str_Sync_RemoveDevice">সরান</sys:String>
     <sys:String x:Key="Str_Sync_AddDevice">ডিভাইস যোগ করুন</sys:String>
     <sys:String x:Key="Str_Sync_NewCode">নতুন রিকভারি কোড</sys:String>
-    <sys:String x:Key="Str_Sync_TurnOff">বন্ধ করুন</sys:String>
+    <sys:String x:Key="Str_Sync_TurnOff">সিঙ্ক বন্ধ করুন</sys:String>
     <sys:String x:Key="Str_Sync_ActDecide">সিদ্ধান্ত নিন</sys:String>
     <sys:String x:Key="Str_Sync_ActPutBack">ফিরিয়ে রাখুন</sys:String>
     <sys:String x:Key="Str_Sync_ActKeep">রেখে দিন</sys:String>

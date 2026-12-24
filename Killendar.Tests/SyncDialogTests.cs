@@ -49,6 +49,11 @@ namespace Killendar.Tests
                     if (!texts.TryGetValue(key, out string text)) wrong.Add($"{language}: {key} is missing");
                     else if (Enumerable.Range(0, 4).Any(i => text.Contains("{" + i + "}") != i < with)) wrong.Add($"{language}: {key}: {text}");
             }
+            // "Turn off" and "Close" are the same word in some languages, and both are on the status page.
+            string[] buttons = ["Str_Sys_Close", "Str_Ctx_RestoreBackup", .. new[] { "TurnOff", "AddDevice", "NewCode", "RemoveDevice", "EnterCode", "ActDecide", "ActPutBack", "ActKeep", "ActShow", "ActStop", "ActAgain" }.Select(b => "Str_Sync_" + b)];
+            foreach (string file in files)
+                foreach (var same in XDocument.Load(file).Root!.Elements().Where(e => buttons.Contains(e.Attributes().FirstOrDefault(a => a.Name.LocalName == "Key")?.Value)).GroupBy(e => e.Value.Trim()).Where(g => g.Count() > 1))
+                    wrong.Add($"{Path.GetFileNameWithoutExtension(file)}: more than one button says \"{same.Key}\"");
             Assert.True(wrong.Count == 0, string.Join("\n", wrong));
         }
     }
@@ -75,7 +80,7 @@ namespace Killendar.Tests
         private sealed class Pc : IDisposable
         {
             internal readonly EventStore Store = new(); internal readonly CalendarSync Sync; internal readonly string File; private readonly string _name; private readonly DispatcherTimer _tick = new() { Interval = TimeSpan.FromMilliseconds(100) };
-            internal SyncDialog Window = null!; internal SyncDesk Desk = null!; internal bool IsClosed; internal string Opened = ""; internal (string, string, Action)? Bare;
+            internal SyncDialog Window = null!; internal SyncDesk Desk = null!; internal bool IsClosed; internal string Opened = ""; internal Action? Bare;
             internal Pc(string root, string name, string[] titles)
             {
                 _name = name; File = Path.Combine(root, name, "Work.kcal"); string shared = Path.Combine(root, "shared"); var window = Dispatcher.CurrentDispatcher;
@@ -88,7 +93,7 @@ namespace Killendar.Tests
             internal void Sit()
             {
                 Desk = Sync.Desk(_name); IsClosed = false; var app = new SyncDialogApp("Work", new SyncWriter(LocaleManager.Loc, (d, time) => time ? DateFormatManager.Format(d) + " " + DateFormatManager.Time(d) : DateFormatManager.Format(d), size => size / 1024 / 1024 + " MB"))
-                { Unprotected = () => Bare, Places = [(LocaleManager.Loc("Str_Ctx_RestoreBackup"), () => Opened = "backups")], Update = () => Opened = "update" };
+                { Unprotected = () => Bare == null ? null : (T("Str_Sync_NoPassword"), T("Str_Btn_Encrypt"), Bare), Places = [(LocaleManager.Loc("Str_Ctx_RestoreBackup"), () => Opened = "backups")], Update = () => Opened = "update" };
                 Window = new SyncDialog(null, Sync.Host, Desk, app); Window.Closed += (_, _) => IsClosed = true;
             }
             internal void Write(string title) { var at = DateTime.Today.AddDays(1).AddHours(9); Store.Add(new CalendarEvent { Title = title, Start = at, End = at.AddHours(1) }); }
@@ -147,7 +152,7 @@ namespace Killendar.Tests
         {
             var pc = Add("Steve-PC", "one", "two"); var laptop = Add("Laptop"); On(pc, SyncPage.Off); Draw(pc, "setup-1-off");
             Type(pc, "Str_Sync_DeviceName", " "); Press(pc, "Str_Sync_TurnOn"); Sees(pc, "Str_Sync_NeedsName"); On(pc, SyncPage.Off); Draw(pc, "setup-2-no-name"); Type(pc, "Str_Sync_DeviceName", "Steve-PC");
-            laptop.Bare = (LocaleManager.Loc("Str_Tip_LockOff"), LocaleManager.Loc("Str_Btn_Encrypt"), () => { laptop.Bare = null; laptop.Opened = "password"; });
+            laptop.Bare = () => { laptop.Bare = null; laptop.Opened = "password"; };
             Press(pc, "Str_Sync_TurnOn"); Assert.False(((FrameworkElement)Find(pc, T("Str_Sync_TurnOn"))!).IsEnabled, "only once"); Pair(pc, laptop, "setup"); On(pc, SyncPage.Code); Sees(pc, "Str_Sync_Added", "Laptop");
             string code = pc.Desk.Code!.ToString(); Assert.Contains(code, Read(pc)); Draw(pc, "setup-6-code"); Press(pc, "Str_Sync_NotNow"); On(pc, SyncPage.Status); Sees(pc, "Str_Sync_CodeNotSaved"); On(laptop, SyncPage.Status);
             Until(() => laptop.Titles == "one two", () => laptop.Says); Press(pc, "Str_Sync_ActShow"); On(pc, SyncPage.Code); Assert.Contains(code, Read(pc)); Press(pc, "Str_Sync_CodeSaved"); On(pc, SyncPage.Status); Sees(pc, "Str_Sync_UpToDate"); Assert.DoesNotContain(T("Str_Sync_CodeNotSaved"), Read(pc));
@@ -169,7 +174,7 @@ namespace Killendar.Tests
 
         private void Both()
         {
-            var pc = Add("Steve-PC", "one", "two"); var laptop = Add("Laptop", "mine"); laptop.Bare = (T("Str_Pw_SetBody"), T("Str_Btn_Encrypt"), () => { laptop.Bare = null; laptop.Opened = "password"; });
+            var pc = Add("Steve-PC", "one", "two"); var laptop = Add("Laptop", "mine"); laptop.Bare = () => { laptop.Bare = null; laptop.Opened = "password"; };
             Press(pc, "Str_Sync_TurnOn"); On(pc, SyncPage.Invite); string code = pc.Desk.LinkOf(pc.Desk.Invitation!.Code); Press(laptop, "Str_Sync_EnterCode"); Type(laptop, "Str_Sync_CodeLabel", code); Press(laptop, "Str_Sync_Next"); On(laptop, SyncPage.Card);
             Draw(laptop, "both-1-card"); Press(laptop, "Str_Btn_Encrypt"); Assert.Equal("password", laptop.Opened); Assert.Null(Find(laptop, T("Str_Btn_Encrypt"))); Press(laptop, "Str_Sync_Join"); On(pc, SyncPage.Guest); Press(pc, "Str_Btn_Add"); On(pc, SyncPage.Code); Press(pc, "Str_Sync_CodeSaved");
             On(laptop, SyncPage.Decide); Sees(laptop, "Str_Sync_OnlyHere", 1); Sees(laptop, "Str_Sync_OnlyThere", 2); Draw(laptop, "both-2-join"); Press(laptop, "Str_Sync_Back"); On(laptop, SyncPage.Status); Sees(laptop, "Str_Sync_Joining"); Draw(laptop, "both-3-later");
