@@ -51,6 +51,7 @@ namespace Killendar.Screens
 
         private static async Task Alone(Host host, Func<DateTimeOffset> now, CancellationToken stop)
         {
+            Erasing.Finish(host);
             string file = EventStore.ActiveFile, path = EventStore.ActivePath;
             if (host.SyncMeans is not { } means || !CheckBook.IsWanted || !File.Exists(path) || EventStore.IsEncryptedFile(path)) return;
             var words = new Words(Settings.Get("Locale") ?? Words.For(host.Region));
@@ -68,14 +69,16 @@ namespace Killendar.Screens
                 ReminderBook.TakeAnswers(store, now().UtcDateTime);   // so that the others hear of them now
                 try { if (!await sync.Host.Look(stop)) CheckBook.Set(file, false, now().UtcDateTime); }
                 catch (OperationCanceledException) when (stop.IsCancellationRequested) { }
+                if (Erasing.IsDue(sync.Host)) await Erasing.Begin(store, sync.Host, host);
             }
             finally
             {
                 sync.Dispose();
                 await sync.Host.Ended;
             }
-            try { ReminderBook.Plan(store, words, now().DateTime); }
+            try { if (Erasing.Now is not { IsGone: false }) ReminderBook.Plan(store, words, now().DateTime); }
             finally { store.Close(); }
+            Erasing.Finish(host);
         }
     }
 }

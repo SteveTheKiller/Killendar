@@ -20,18 +20,19 @@ namespace Killendar.Phone
     /// hardware. The hardware uses the key once for each fingerprint it has checked itself, and throws
     /// it away when another finger is registered on the phone.
     /// </summary>
-    internal sealed class Fingerprint(Activity activity) : IFingerprint
+    /// <param name="app">The window, for as long as somebody is asked for the finger.</param>
+    internal sealed class Fingerprint(Context app) : IFingerprint
     {
         private const string Store = "AndroidKeyStore", Way = "AES/GCM/NoPadding";
         private const int TagBits = 128;
 
-        private readonly string _folder = Path.Combine(activity.NoBackupFilesDir!.AbsolutePath, "fingerprint");
+        private readonly string _folder = Path.Combine(app.NoBackupFilesDir!.AbsolutePath, "fingerprint");
 
         public bool IsReady
         {
             get
             {
-                var manager = (BiometricManager?)activity.GetSystemService(Context.BiometricService);
+                var manager = (BiometricManager?)app.GetSystemService(Context.BiometricService);
                 return (OperatingSystem.IsAndroidVersionAtLeast(30) ? manager?.CanAuthenticate((int)BiometricManagerAuthenticators.BiometricStrong) : manager?.CanAuthenticate()) == BiometricCode.Success;
             }
         }
@@ -124,10 +125,10 @@ namespace Killendar.Phone
         private Task<Cipher?> Ask(Cipher cipher, string title, string cancel)
         {
             var done = new TaskCompletionSource<Cipher?>(TaskCreationOptions.RunContinuationsAsynchronously);
-            var ask = new BiometricPrompt.Builder(activity).SetTitle(title).SetNegativeButton(cancel, activity.MainExecutor!, new Pressed(() => done.TrySetResult(null)));
+            var ask = new BiometricPrompt.Builder(app).SetTitle(title).SetNegativeButton(cancel, app.MainExecutor!, new Pressed(() => done.TrySetResult(null)));
             ask.SetConfirmationRequired(false);
             if (OperatingSystem.IsAndroidVersionAtLeast(30)) ask.SetAllowedAuthenticators((int)BiometricManagerAuthenticators.BiometricStrong);
-            ask.Build().Authenticate(new BiometricPrompt.CryptoObject(cipher), new CancellationSignal(), activity.MainExecutor!, new Answer(done));
+            ask.Build().Authenticate(new BiometricPrompt.CryptoObject(cipher), new CancellationSignal(), app.MainExecutor!, new Answer(done));
             return done.Task;
         }
 

@@ -77,9 +77,11 @@ namespace Killendar.Screens
 
         /// <summary>Where a file for another app is made. The other app reads it after this one is out of
         /// sight, so it stays until the next one.</summary>
+        internal static string SharedFolder(Host host) => Path.Combine(host.CacheFolder, "shared");
+
         internal static string ToShare(AppView app, string name)
         {
-            string folder = Path.Combine(app.Host.CacheFolder, "shared");
+            string folder = SharedFolder(app.Host);
             if (Directory.Exists(folder)) Directory.Delete(folder, true);
             return Path.Combine(Directory.CreateDirectory(folder).FullName, name);
         }

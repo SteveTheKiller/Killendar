@@ -437,6 +437,7 @@ namespace Killendar.Screens.Tests
             await See(phone, "Up to date.");
             phone.Tap("Remove, " + Pc);
             await See(phone, "Lock out " + Pc + "?");
+            phone.Picture("sync-lock-out");
             phone.Tap("Lock out");
             await phone.Until(() => second.Status is { State: SyncState.Removed } && !phone.Shows(Pc));
             Assert.Equal(["Dentist"], second.Titles);
@@ -507,6 +508,8 @@ namespace Killendar.Screens.Tests
             await Look("CodeText", "code");
             phone.Tap(W("CodeSaved"));
             await Look("UpToDate", "status");
+            phone.Tap(Starting(phone, W("RemoveDevice")));
+            await Look("RemoveText", "remove");
         }, () => { Family(); Settings.Set("Locale", language); Settings.Set("Theme", theme); }, width, height);
 
         // ---- The phone's camera reads the code and opens the app with it ----

@@ -29,14 +29,15 @@ namespace Killendar.Phone
         }
 
         internal override bool? Uses24Hours => DateFormat.Is24HourFormat(app);
+        internal override string CacheFolder { get; } = app.CacheDir!.AbsolutePath;
         internal override SyncMeans? SyncMeans => PhoneSync.Means;
+        internal override IFingerprint? Fingerprint => new Fingerprint(app);   // enough to forget, while asking needs the window
         internal override void Log(Exception problem) => Android.Util.Log.Error("Killendar", problem.ToString());
     }
 
     /// <summary>What the screens ask of Android.</summary>
     internal sealed class PhoneHost(Activity activity) : QuietHost(activity.ApplicationContext!)
     {
-        internal override string CacheFolder { get; } = activity.CacheDir!.AbsolutePath;
         internal override string Version { get; } = activity.PackageManager!.GetPackageInfo(activity.PackageName!, 0)!.VersionName ?? "";
 #if !FOR_PLAY
         internal override string? AppFile => activity.ApplicationInfo?.SourceDir;

@@ -886,7 +886,7 @@
     <sys:String x:Key="Str_Sync_DeleteToo">Supprimer ici aussi</sys:String>
     <sys:String x:Key="Str_Sync_BringBack">Les rétablir partout</sys:String>
     <sys:String x:Key="Str_Sync_RemoveHead">Bloquer {0} ?</sys:String>
-    <sys:String x:Key="Str_Sync_RemoveText">Cet appareil ne reçoit plus rien de nouveau à partir de maintenant. Ce qui s'y trouve déjà ne peut pas être repris d'ici.</sys:String>
+    <sys:String x:Key="Str_Sync_RemoveText">Cet appareil ne reçoit plus rien de nouveau à partir de maintenant. Un téléphone supprime sa copie à la prochaine synchronisation. Ce qui se trouve déjà sur un ordinateur ne peut pas être repris d'ici.</sys:String>
     <sys:String x:Key="Str_Sync_LockOut">Bloquer</sys:String>
     <sys:String x:Key="Str_Sync_NewCodeText">Avec l'ancien code, le nouveau est valable tout de suite. Sans lui, le nouveau est valable après 7 jours, et n'importe lequel de vos appareils peut l'arrêter d'ici là.</sys:String>
     <sys:String x:Key="Str_Sync_HaveCode">Code de récupération, si vous l'avez</sys:String>

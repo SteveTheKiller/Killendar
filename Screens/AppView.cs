@@ -168,7 +168,10 @@ namespace Killendar.Screens
             Dispatcher.UIThread.Post(async () =>
             {
                 await _mayOpen;
-                if (!_ended) OpenCalendar();
+                if (_ended) return;
+                try { Erasing.Finish(Host); }
+                catch (Exception ex) when (ex is not OutOfMemoryException) { Host.Log(ex); }
+                OpenCalendar();
             }, DispatcherPriority.Background);
         }
 
@@ -261,10 +264,10 @@ namespace Killendar.Screens
                 // Opening a file that is gone would make an empty one under its name.
                 if (!File.Exists(EventStore.ActivePath))
                 {
-                    if (EventStore.ListKillendars() is not [var first, ..]) { ForgetReminders(); Show(new WelcomePage(this), canBack: false); LinkLater(); return; }
+                    if (EventStore.ListKillendars() is not [var first, ..]) { ForgetReminders(); Show(new WelcomePage(this), canBack: false); TellRemoved(); LinkLater(); return; }
                     EventStore.SetActive(first);
                 }
-                if (EventStore.ActiveIsEncrypted()) { Show(new UnlockPage(this), canBack: false); return; }
+                if (EventStore.ActiveIsEncrypted()) { Show(new UnlockPage(this), canBack: false); TellRemoved(); return; }
                 Store.Open(EventStore.ActivePath);
                 Opened();
             }
@@ -286,6 +289,7 @@ namespace Killendar.Screens
             if (_unfinished.Remove(EventStore.ActiveFile, out var draft)) Show(new EditorPage(this, draft));
             _ = Backup();
             ShowReminder();
+            TellRemoved();
             // After the work that opened it, if there was any, is over.
             Dispatcher.UIThread.Post(() => _ = Transfer.TakeWaiting(this), DispatcherPriority.Background);
         }
@@ -415,6 +419,7 @@ namespace Killendar.Screens
             {
                 Dispatcher.UIThread.Post(() => _ = Transfer.TakeWaiting(this), DispatcherPriority.Background);
                 LinkLater();
+                EraseIfRemoved();
                 return;
             }
             _lockAfterwards = false;

@@ -30,6 +30,7 @@ namespace Killendar.Screens
             SyncChanged += Side.ShowSync;
             SyncChanged += TakeLink;
             SyncChanged += PlanChecks;
+            SyncChanged += EraseIfRemoved;
             Store.Changed += ShowArrived;
             AddHandler(PointerPressedEvent, (_, e) => _finger = e.Pointer, RoutingStrategies.Tunnel, true);
         }
@@ -97,8 +98,42 @@ namespace Killendar.Screens
             {
                 await host.Look(stop.Token);
                 await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background, stop.Token);   // behind the new plan for the reminders
+                await _erase.WaitAsync(stop.Token);
             }
             catch (OperationCanceledException) { }
+        }
+
+        // ---- After another device has taken this one out ----
+
+        private Task _erase = Task.CompletedTask;
+
+        /// <summary>Not in the middle of something slow with the file. That asks for this again when it's done.</summary>
+        private void EraseIfRemoved()
+        {
+            if (!_working && _erase.IsCompleted && Sync?.Host is { } host && Erasing.IsDue(host)) Watch(_erase = Erase(host));
+        }
+
+        private async Task Erase(SyncHost host)
+        {
+            string file = EventStore.ActiveFile;
+            await Erasing.Begin(Store, host, Host);
+            while (_working || _unlocking) await Task.Delay(50);
+            PutAway();
+            _unfinished.Remove(file);
+            CloseAll();
+            ClosePanel(atOnce: true);
+            await Work(() => { host.Ended.Wait(); Erasing.Finish(Host); }, OpenIfWanted, ex => { OpenIfWanted(); Toast(ex.Message); });
+            Host.Remind();   // takes back what is still shown
+
+            void OpenIfWanted() { if (!_ended) OpenCalendar(); }
+        }
+
+        /// <summary>Until somebody has read it, after every start and with every Killendar that is opened.</summary>
+        private void TellRemoved()
+        {
+            if (Erasing.Now is not { IsGone: true } one) return;
+            string on = SyncWriter.Date(one.On.ToLocalTime(), false);
+            Dialogs.Choose(this, one.Title, one.By == null ? Kit.W.Of("Sync_Removed", on) : Kit.W.Of("Sync_RemovedBy", one.By, on), ("tick", Kit.W["Btn_OK"], "PrimaryBrush", Erasing.Forget));
         }
 
         // ---- The code from another device's screen ----
