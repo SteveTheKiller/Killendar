@@ -18,7 +18,7 @@ namespace Killendar.Screens.Tests
             XNamespace android = "http://schemas.android.com/apk/res/android";
             var asked = XDocument.Load(Path.Combine(Repo(), "Android", "AndroidManifest.xml")).Root!.Elements()
                 .Where(e => e.Name.LocalName.StartsWith("uses-permission", StringComparison.Ordinal)).Select(e => (string)e.Attribute(android + "name")!);
-            Assert.Equal(new[] { "POST_NOTIFICATIONS", "RECEIVE_BOOT_COMPLETED", "SCHEDULE_EXACT_ALARM", "USE_BIOMETRIC", "USE_EXACT_ALARM" },
+            Assert.Equal(new[] { "ACCESS_NETWORK_STATE", "INTERNET", "POST_NOTIFICATIONS", "RECEIVE_BOOT_COMPLETED", "SCHEDULE_EXACT_ALARM", "USE_BIOMETRIC", "USE_EXACT_ALARM" },
                 asked.Select(a => a.Replace("android.permission.", "", StringComparison.Ordinal)).Order(StringComparer.Ordinal));
         }
 
@@ -28,11 +28,10 @@ namespace Killendar.Screens.Tests
         public void TheAppHasNoUpdater(Type part) =>
             Assert.Empty(part.Assembly.GetTypes().Where(t => t.Name.Contains("Update", StringComparison.Ordinal)).Select(t => t.FullName));
 
-        /// <summary>The engine carries the sync core, and nothing else in it can reach the internet. The phone's screens know
-        /// sync, but no way to anywhere: the app around them names those, and Android's names none yet. When it does, this
-        /// changes together with the privacy page.</summary>
+        /// <summary>The sync core is the only part that can reach the internet, and it's asked for a way there in one place. The
+        /// screens know sync, but no way to anywhere. SyncPageTests watches that nobody asks before somebody turns sync on.</summary>
         [Fact]
-        public void NothingInTheAppReachesTheInternet()
+        public void OnlySyncReachesTheInternet()
         {
             string[] network = ["System.Net.Http", "System.Net.Requests", "System.Net.Sockets", "System.Net.WebClient", "System.Net.WebSockets.Client"];
             Assert.Empty(typeof(AppView).Assembly.GetReferencedAssemblies().Select(a => a.Name!).Intersect(network));
@@ -45,7 +44,8 @@ namespace Killendar.Screens.Tests
             using var file = new PEReader(File.OpenRead(typeof(AppView).Assembly.Location)); var uses = file.GetMetadataReader();
             string[] ways = ["SyncServer", "SyncFolder", "SyncDisk", "SyncVault"];
             Assert.Empty(uses.TypeReferences.Select(uses.GetTypeReference).Where(t => uses.GetString(t.Namespace) == "KillerFamily.Sync").Select(t => uses.GetString(t.Name)).Intersect(ways));
-            Assert.DoesNotContain(code, f => !f.Contains($"{slash}Engine{slash}", StringComparison.Ordinal) && (ways.Append("CalendarSync.Means").Append("new SyncMeans").Any(File.ReadAllText(f).Contains)));
+            var asks = code.Where(f => !f.Contains($"{slash}Engine{slash}", StringComparison.Ordinal) && ways.Append("CalendarSync.Means").Append("new SyncMeans").Any(File.ReadAllText(f).Contains));
+            Assert.Equal("PhoneSync.cs", Path.GetFileName(Assert.Single(asks)));
         }
 
         /// <summary>Android and Google Play replace the app only with a version code at least as high. The .apk has

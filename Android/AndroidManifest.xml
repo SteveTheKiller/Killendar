@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="internalOnly">
   <!-- Calendars stay out of Google's backup and out of a move to another phone. Copies are made by hand.
-       The app has no permission for the internet and sends nothing anywhere.
+       The internet is for sync alone. As long as nobody turns that on, the app connects to nothing.
        Uninstalling asks whether to keep the calendars (hasFragileUserData); updates keep them anyway. -->
   <application android:label="Killendar" android:icon="@mipmap/app_icon" android:supportsRtl="true"
                android:hasFragileUserData="true" android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/no_backup">
@@ -11,6 +11,9 @@
     </provider>
   </application>
   <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+  <!-- For sync. The second one only says whether the phone has a network. Nobody is asked about either. -->
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
   <!-- Reminders. The phone asks about notifications when the first reminder is set. Alarms at the minute
        are part of what a calendar is, so from Android 13 on nobody is asked about those. -->
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />

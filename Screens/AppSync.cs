@@ -11,7 +11,8 @@ namespace Killendar.Screens
     internal sealed partial class AppView
     {
         private IPointer? _finger;
-        private bool _syncWaits;
+        private IDisposable? _network;
+        private bool _syncWaits, _online = true;
 
         /// <summary>Null where the system has nothing for it.</summary>
         internal CalendarSync? Sync { get; private set; }
@@ -24,6 +25,8 @@ namespace Killendar.Screens
             if (Host.SyncMeans is not { } means) return;
             Sync = new CalendarSync(Store, means, WhenNobodyTouches) { IsBeingEdited = IsBeingEdited };
             Sync.Host.Changed += SyncSays;
+            _network = Host.WatchNetwork(NetworkSays);
+            if (_network != null) Sync.Host.IsOnline = () => Volatile.Read(ref _online);
             SyncChanged += Side.ShowSync;
             Store.Changed += ShowArrived;
             AddHandler(PointerPressedEvent, (_, e) => _finger = e.Pointer, RoutingStrategies.Tunnel, true);
@@ -34,10 +37,20 @@ namespace Killendar.Screens
         private void EndSync()
         {
             if (Sync is not { } sync) return;
+            _network?.Dispose();
+            _network = null;
             sync.Host.Changed -= SyncSays;
             Store.Changed -= ShowArrived;
             sync.Dispose();
             Sync = null;
+        }
+
+        /// <summary>From any thread. What waited for a network goes out as soon as there is one again.</summary>
+        private void NetworkSays(bool isThere)
+        {
+            bool was = Interlocked.Exchange(ref _online, isThere);
+            if (isThere && !was) Sync?.Host.Hurry();
+            SyncSays();
         }
 
         /// <summary>From any thread, and often many times in a row.</summary>

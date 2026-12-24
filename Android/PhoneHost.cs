@@ -7,7 +7,9 @@ using Android.Content;
 using Android.Content.PM;
 using Android.Text.Format;
 using AndroidX.Core.Content;
+using Avalonia.Input.Platform;
 using Killendar.Screens;
+using KillerFamily.Sync;
 using SystemSettings = Android.Provider.Settings;
 
 namespace Killendar.Phone
@@ -43,6 +45,31 @@ namespace Killendar.Phone
                 using var certificate = X509CertificateLoader.LoadCertificate(bytes);
                 return (certificate.GetNameInfo(X509NameType.SimpleName, forIssuer: false), Convert.ToHexString(SHA256.HashData(bytes)));
             }
+        }
+
+        // ---- Sync ----
+
+        internal override SyncMeans? SyncMeans => PhoneSync.Means;
+        internal override IDisposable WatchNetwork(Action<bool> now) => new NetworkWatch(activity.ApplicationContext!, now);
+
+        internal override string DeviceName =>
+            SystemSettings.Global.GetString(activity.ContentResolver, SystemSettings.Global.DeviceName) is { Length: > 0 } name ? name : Android.OS.Build.Model ?? "Android";
+
+        internal override void StayAwake(bool on)
+        {
+            if (on) activity.Window?.AddFlags(Android.Views.WindowManagerFlags.KeepScreenOn);
+            else activity.Window?.ClearFlags(Android.Views.WindowManagerFlags.KeepScreenOn);
+        }
+
+        // From Android 13 on, a corner of the screen shows what was copied, and dots for something like this.
+        internal override Task CopySecret(IClipboard clipboard, string text)
+        {
+            if (activity.GetSystemService(Context.ClipboardService) is not ClipboardManager board || ClipData.NewPlainText("", text) is not { Description: { } about } clip) return base.CopySecret(clipboard, text);
+            var secret = new Android.OS.PersistableBundle();
+            secret.PutBoolean("android.content.extra.IS_SENSITIVE", true);
+            about.Extras = secret;
+            board.PrimaryClip = clip;
+            return Task.CompletedTask;
         }
 
         internal override IFingerprint? Fingerprint { get; } = new Fingerprint(activity);

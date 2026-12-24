@@ -61,6 +61,10 @@ namespace Killendar.Screens.Tests
         internal SyncMeans? Means { get; init; }
         internal override SyncMeans? SyncMeans => Means;
         internal override string DeviceName => "Pixel 8a";
+        /// <summary>Tells the app whether there is a network. Null when it doesn't want to know.</summary>
+        internal Action<bool>? Network { get; private set; }
+        internal override IDisposable WatchNetwork(Action<bool> now) { (Network = now)(true); return new End(() => Network = null); }
+        private sealed class End(Action end) : IDisposable { public void Dispose() => end(); }
         internal bool IsAwake { get; private set; }
         internal override void StayAwake(bool on) => IsAwake = on;
         internal List<string> Copied { get; } = [];
@@ -112,6 +116,8 @@ namespace Killendar.Screens.Tests
         internal void Again()
         {
             App.Ended();
+            Assert.Null(App.Sync);
+            Assert.Null(Host.Network);
             Window.Close();
             Start(Window.Width, Window.Height);
         }

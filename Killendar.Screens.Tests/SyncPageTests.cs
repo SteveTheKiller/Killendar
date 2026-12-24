@@ -509,6 +509,28 @@ namespace Killendar.Screens.Tests
             await Look("UpToDate", "status");
         }, () => { Family(); Settings.Set("Locale", language); Settings.Set("Theme", theme); }, width, height);
 
+        /// <summary>.NET always says yes on Android, so the phone itself is asked. What waits goes out as soon as it has a network again.</summary>
+        [Fact]
+        public Task ItKnowsWhetherThereIsANetwork() => Run(async (phone, second) =>
+        {
+            await Together(phone, second);
+            var sync = phone.App.Sync!.Host;
+            Assert.True(sync.IsOnline());
+            second.Pull(isOut: true);
+            phone.Host.Network!(false);
+            Assert.False(sync.IsOnline());
+            phone.App.Store.Add(Phone.At(15, 9, "From the phone"));
+            await phone.Until(() => phone.App.SyncSign()?.Text.StartsWith("The sync folder can't be reached.", StringComparison.Ordinal) == true);
+            bool waits = false;
+            sync.Loop!.Pause = (_, stop) => { waits = true; return Task.Delay(Timeout.Infinite, stop); };   // only somebody who's in a hurry ends this one
+            await phone.Until(() => waits);
+            second.Pull(isOut: false);
+            await Task.Delay(300);
+            Assert.DoesNotContain("From the phone", second.Titles);
+            phone.Host.Network!(true);
+            await phone.Until(() => second.Titles.Contains("From the phone"));
+        });
+
         /// <summary>One window goes and the next one opens in the same process, as when a phone changes its language.</summary>
         [Fact]
         public Task TheNextWindowGoesOnWithIt() => Run(async (phone, second) =>

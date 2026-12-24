@@ -39,6 +39,10 @@ namespace Killendar.Screens
         /// runs, because nothing may sync twice at once. Null where there is none, and then the app has no sync.</summary>
         internal virtual SyncMeans? SyncMeans => null;
 
+        /// <summary>Tells right away whether the device has a network, and again whenever that changes, from any thread. What it
+        /// returns ends that. Null where the system says it by itself.</summary>
+        internal virtual IDisposable? WatchNetwork(Action<bool> now) => null;
+
         /// <summary>What its owner calls this device, for the list of those that sync.</summary>
         internal virtual string DeviceName => "";
 

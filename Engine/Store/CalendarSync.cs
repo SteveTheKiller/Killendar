@@ -34,9 +34,12 @@ namespace Killendar.Services
             if (store.IsOpen) Start();
         }
 
-        /// <summary>Our server, and nothing else so far. What it needs to know is kept on this computer, outside of the calendar.</summary>
+        /// <summary>Where this device's keys are, outside of the calendar.</summary>
+        internal static string Folder => Path.Combine(AppPaths.LocalData, "Killendar", "sync");
+
+        /// <summary>Our server, and nothing else so far.</summary>
         internal static SyncMeans Means(ISyncSeal seal) =>
-            new(new SyncVault(Path.Combine(AppPaths.LocalData, "Killendar", "sync"), seal), door => [new SyncServer(door.Copy, door.Token)], _ => SyncServer.ForBoxes());
+            new(new SyncVault(Folder, seal), door => [new SyncServer(door.Copy, door.Token)], _ => SyncServer.ForBoxes());
 
         internal SyncHost Host { get; }
 
