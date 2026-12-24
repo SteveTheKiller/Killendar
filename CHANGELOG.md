@@ -24,7 +24,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Changed
 
-- The app icon is redrawn, a little larger and with thicker red drips.
+- The app icon is redrawn, a little larger and with thicker red drips, and calendar files have an icon of their own.
 
 ### Added
 

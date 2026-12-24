@@ -82,6 +82,64 @@ namespace Killendar.Tests
         }
 
         [Fact]
+        public void ACalendarFileShowsItsOwnPictureFromAFileThatIsWrittenOnlyWhenItChanged()
+        {
+            System.IO.Packaging.PackUriHelper.Create(new Uri("file:///calendar.html"));   // registers pack:
+            string folder = Path.Combine(TestScratch.Root, "file-icon-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                WithScratchRoot(root =>
+                {
+                    FileAssociations.Register(root, @"C:\Apps\Killendar.exe", folder);
+                    string icon = Path.Combine(folder, "kd-calendar.ico");
+                    Assert.Equal(icon + ",0", IconOf(root, FileAssociations.ProgId));
+                    Assert.Equal(icon + ",0", IconOf(root, FileAssociations.IcsProgId));
+                    byte[] picture = File.ReadAllBytes(Path.Combine(KitTestHost.Root(), "Resources", "kd-calendar.ico"));
+                    Assert.Equal(picture, File.ReadAllBytes(icon));
+
+                    var before = new DateTime(2026, 1, 1, 12, 0, 0, DateTimeKind.Utc);
+                    File.SetLastWriteTimeUtc(icon, before);
+                    FileAssociations.Register(root, @"C:\Apps\Killendar.exe", folder);
+                    Assert.Equal(before, File.GetLastWriteTimeUtc(icon));
+
+                    File.WriteAllText(icon, "an older picture");
+                    FileAssociations.Register(root, @"C:\Apps\Killendar.exe", folder);
+                    Assert.Equal(picture, File.ReadAllBytes(icon));
+                });
+            }
+            finally { if (Directory.Exists(folder)) Directory.Delete(folder, recursive: true); }
+        }
+
+        [Fact]
+        public void TheProgramsIconStandsInWhenThePictureCannotBeWritten()
+        {
+            System.IO.Packaging.PackUriHelper.Create(new Uri("file:///calendar.html"));
+            string file = Path.Combine(TestScratch.Root, "not-a-folder-" + Guid.NewGuid().ToString("N"));
+            File.WriteAllText(file, "a file where the folder should be");
+            try
+            {
+                WithScratchRoot(root =>
+                {
+                    FileAssociations.Register(root, @"C:\Apps\Killendar.exe", file);
+                    Assert.Equal(@"C:\Apps\Killendar.exe,0", IconOf(root, FileAssociations.ProgId));
+                    Assert.Equal(@"C:\Apps\Killendar.exe,0", IconOf(root, FileAssociations.IcsProgId));
+                    using var command = root.OpenSubKey(@"Software\Classes\" + FileAssociations.ProgId + @"\shell\open\command")!;
+                    Assert.Equal("\"C:\\Apps\\Killendar.exe\" \"%1\"", command.GetValue(""));
+                });
+            }
+            finally { File.Delete(file); }
+        }
+
+        [Fact]
+        public void AnUninstallTakesThePictureAlong() => Assert.Contains("kd-calendar.ico", InstalledCopyRemoval.Files);
+
+        private static string? IconOf(RegistryKey root, string type)
+        {
+            using var key = root.OpenSubKey(@"Software\Classes\" + type + @"\DefaultIcon");
+            return key?.GetValue("") as string;
+        }
+
+        [Fact]
         public void UnregisterDeletesTheEmptyExtensionKeyItBlanked()
         {
             WithScratchRoot(root =>

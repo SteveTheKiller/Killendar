@@ -36,6 +36,7 @@ ln -s /opt/Killendar/Killendar "$root/usr/bin/killendar"
 install -D -m 644 "$source/Linux/Package/Killendar.desktop" "$root/usr/share/applications/Killendar.desktop"
 install -D -m 644 "$source/Linux/Package/killendar-mime.xml" "$root/usr/share/mime/packages/killendar.xml"
 install -D -m 644 "$source/Resources/kd-icon.png" "$root/usr/share/icons/hicolor/128x128/apps/killendar.png"
+install -D -m 644 "$source/Linux/Package/application-x-killendar.png" "$root/usr/share/icons/hicolor/256x256/mimetypes/application-x-killendar.png"
 
 install -m 644 "$source/LICENSE" "$doc/copyright"
 install -m 644 "$source"/Fonts/*OFL.txt "$source"/Fonts/*LICENSE.txt "$source"/third_party/sqlcipher/LICENSE-*.txt "$doc/"
@@ -131,6 +132,7 @@ cp -a "$root/opt" "$root/usr" %{buildroot}/
 /usr/share/applications/Killendar.desktop
 /usr/share/mime/packages/killendar.xml
 /usr/share/icons/hicolor/128x128/apps/killendar.png
+/usr/share/icons/hicolor/256x256/mimetypes/application-x-killendar.png
 %doc /usr/share/doc/killendar
 EOF
 rpmbuild --quiet -bb --define "_topdir $rpmtop" --define "_build_id_links none" "$rpmtop/SPECS/killendar.spec" > "$work/rpm.log" 2>&1 \
@@ -139,13 +141,14 @@ rpm=killendar-${version}-1.x86_64.rpm
 cp --no-preserve=all "$rpmtop/RPMS/x86_64/$rpm" "$output/$rpm"
 echo "$output/$rpm"
 
-# The tarball is one Killendar folder: the app, its libraries, the file type, the icon and the notices.
+# The tarball is one Killendar folder: the app, its libraries, the file type, both icons and the notices.
 # It needs no installing; ./Killendar starts it where it was unpacked. It has no menu entry, because the
 # packages' entry starts /opt/Killendar/Killendar and the tarball can be unpacked anywhere.
 tree=$work/tar/Killendar
 mkdir -p "$tree"
 cp -a "$app/." "$tree/"
-cp -a "$root/usr/share/mime/packages/killendar.xml" "$root/usr/share/icons/hicolor/128x128/apps/killendar.png" "$tree/"
+cp -a "$root/usr/share/mime/packages/killendar.xml" "$root/usr/share/icons/hicolor/128x128/apps/killendar.png" \
+    "$root/usr/share/icons/hicolor/256x256/mimetypes/application-x-killendar.png" "$tree/"
 cp -a "$doc" "$tree/doc"
 tarball=killendar-${version}-linux-x86_64.tar.gz
 tar --owner=0 --group=0 --numeric-owner --sort=name -C "$work/tar" -czf "$work/$tarball" Killendar

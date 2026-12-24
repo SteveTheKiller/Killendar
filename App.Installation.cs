@@ -64,6 +64,9 @@ namespace Killendar
     /// still uninstallable instead of orphaned.</summary>
     internal static class InstalledCopyRemoval
     {
+        /// <summary>What an install puts into its folder. One that's missing here keeps the folder after an uninstall.</summary>
+        internal static readonly string[] Files = ["Killendar.exe", FileAssociations.IconFile];
+
         internal static bool Remove(string directory, string[] files, Action removeRegistration)
         {
             KillerFamily.Deployment.InstalledFileCleanup.Remove(directory, files);
@@ -76,7 +79,7 @@ namespace Killendar
 
     public partial class App
     {
-        private static readonly string[] InstalledFiles = { "Killendar.exe" };
+        private static readonly string[] InstalledFiles = InstalledCopyRemoval.Files;
         // ============================================================
         // Install state
         // ============================================================
@@ -316,8 +319,8 @@ namespace Killendar
                 Directory.CreateDirectory(startMenuDir);
                 CreateShortcut(startMenuLnk, installExe);
                 WriteInstallKeys(hive, installDir, installExe);
-                if (machine) FileAssociations.RegisterMachine(Registry.LocalMachine, Registry.CurrentUser, installExe);
-                else FileAssociations.Register(hive, installExe);
+                if (machine) FileAssociations.RegisterMachine(Registry.LocalMachine, Registry.CurrentUser, installExe, installDir);
+                else FileAssociations.Register(hive, installExe, installDir);
                 Services.CommandLinePath.Register(installDir, machine);
                 return KillerFamily.Deployment.InstallerExitCodes.Success;
             }
@@ -362,7 +365,7 @@ namespace Killendar
                         CreateShortcut(StartMenuLnk, InstallExe);
                         if (wantDesktop) CreateShortcut(DesktopLnk, InstallExe);
                         WriteInstallKeys(Registry.CurrentUser, InstallDir, InstallExe);
-                        FileAssociations.Register(Registry.CurrentUser, InstallExe);
+                        FileAssociations.Register(Registry.CurrentUser, InstallExe, InstallDir);
                         Services.CommandLinePath.Register(InstallDir, machine: false);
                     }, verifySource: held => VerifyInstallSource(held, InstallExe));
                 }

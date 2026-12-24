@@ -51,7 +51,8 @@
     <AvaloniaXaml Include="gen\**\*.axaml" Link="%(RecursiveDir)%(Filename).xaml" />
     <AvaloniaResource Include="..\Fonts\*.ttf" Link="Fonts\%(Filename)%(Extension)" />
     <AvaloniaResource Include="Kit\KillerIcons.ttf" Link="Fonts\KillerIcons.ttf" />
-    <AvaloniaResource Include="..\Resources\*.ico;..\Resources\*.png;..\Resources\*.cur" Link="Resources\%(Filename)%(Extension)" />
+    <!-- The calendar file's icon is only for Explorer. Linux has it in the package (Package\application-x-killendar.png). -->
+    <AvaloniaResource Include="..\Resources\*.ico;..\Resources\*.png;..\Resources\*.cur" Exclude="..\Resources\kd-calendar.ico" Link="Resources\%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup Condition="'$(PublishAot)' == 'true'">
     <TrimmerRootAssembly Include="Killendar" /><TrimmerRootAssembly Include="Killendar.Engine" />

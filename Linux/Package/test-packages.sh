@@ -42,6 +42,7 @@ for action in $actions; do grep -qx -e "Exec=/opt/Killendar/Killendar $action" "
 # The list's own icons are the desktop's, so only the entry's comes with the package.
 [ -f "$root/usr/share/icons/hicolor/128x128/apps/$(sed -n '/^\[Desktop Action /q; s/^Icon=//p' "$entry").png" ] || fail "the menu entry's icon is missing"
 grep -q 'pattern="\*\.kcal"' "$root/usr/share/mime/packages/killendar.xml" || fail "calendar files have no type"
+[ -s "$root/usr/share/icons/hicolor/256x256/mimetypes/$(sed -n 's/.*<icon name="\([^"]*\)".*/\1/p' "$root/usr/share/mime/packages/killendar.xml").png" ] || fail "calendar files have no icon"
 [ -f "$app/libe_sqlcipher.so" ] || fail "the encrypted database library is missing"
 [ -s "$doc/copyright" ] || fail "the license is missing"
 for part in skiasharp harfbuzzsharp ilcompiler; do
@@ -97,7 +98,7 @@ if awk '$1 !~ /^l/ && (substr($1, 6, 1) == "w" || substr($1, 9, 1) == "w")' "$wo
 if awk '{ print $6 }' "$work/tar-list" | grep -v '^Killendar/' | grep -q .; then fail "the tarball has files outside its Killendar folder"; fi
 mkdir "$work/untar"
 tar -xzf "$tarball" -C "$work/untar"
-for f in Killendar libe_sqlcipher.so killendar.xml killendar.png doc/copyright; do [ -e "$work/untar/Killendar/$f" ] || fail "the tarball has no $f"; done
+for f in Killendar libe_sqlcipher.so killendar.xml killendar.png application-x-killendar.png doc/copyright; do [ -e "$work/untar/Killendar/$f" ] || fail "the tarball has no $f"; done
 # The packages' menu entry starts /opt/Killendar/Killendar, which the tarball does not unpack to.
 [ ! -e "$work/untar/Killendar/Killendar.desktop" ] || fail "the tarball carries a menu entry that points at /opt/Killendar"
 env -i HOME="$work/home" PATH=/usr/bin:/bin LANG=C.UTF-8 TZ=America/New_York timeout 60 "$work/untar/Killendar/Killendar" --help | grep -q "killendar agenda" || fail "the unpacked app gives no command line help"

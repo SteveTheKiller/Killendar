@@ -138,6 +138,8 @@
 
   <ItemGroup>
     <Resource Include="Resources\kd-icon.ico" />
+    <!-- What .kcal and .ics files look like in Explorer (Services\FileAssociations.cs). -->
+    <Resource Include="Resources\kd-calendar.ico" />
     <!-- The color picker's own caption icon, KillerPDF's color wheel (ColorPicker). -->
     <Resource Include="Resources\color-icon.ico" />
     <Resource Include="Resources\app-icon-master.png" />

@@ -29,9 +29,37 @@ namespace Killendar.Services
 
         /// <summary>Registers the extension under HKCU. Best-effort: a failure costs the double-click
         /// convenience, never the ability to open a Killendar from inside the app.</summary>
-        internal static void Register() => Register(Registry.CurrentUser, ExePath);
+        internal static void Register() => Register(Registry.CurrentUser, ExePath,
+            App.IsPortable() ? Path.Combine(AppPaths.LocalData, DisplayName) : Path.GetDirectoryName(ExePath));
 
-        internal static void Register(RegistryKey root, string exe)
+        /// <summary>The page with the calendar on it, for .kcal and .ics.</summary>
+        internal const string IconFile = "kd-calendar.ico";
+
+        /// <summary>What DefaultIcon says. Explorer needs a file, so the picture is written out: beside an installed copy,
+        /// where the uninstall takes it along, and among the user's own app data for a portable one.</summary>
+        private static string IconFor(string exe, string? folder)
+        {
+            try
+            {
+                if (folder == null) return exe + ",0";
+                using var picture = System.Windows.Application.GetResourceStream(
+                    new Uri("pack://application:,,,/Killendar;component/Resources/" + IconFile)).Stream;
+                using var bytes = new MemoryStream();
+                picture.CopyTo(bytes);
+                string path = Path.Combine(folder, IconFile);
+                // Explorer may be reading it, and this runs at every start.
+                if (!File.Exists(path) || !File.ReadAllBytes(path).AsSpan().SequenceEqual(bytes.ToArray()))
+                {
+                    Directory.CreateDirectory(folder);
+                    File.WriteAllBytes(path, bytes.ToArray());
+                }
+                return path + ",0";
+            }
+            catch { return exe + ",0"; }   // the program's own icon, as before
+        }
+
+        /// <param name="iconFolder">Where the calendar files' icon is kept. The program's own stands in without one.</param>
+        internal static void Register(RegistryKey root, string exe, string? iconFolder = null)
         {
             try
             {
@@ -42,11 +70,9 @@ namespace Killendar.Services
                     k.SetValue("", DisplayName);
                     k.SetValue("FriendlyTypeName", DisplayName);
                 }
-                // The exe's own icon rather than a dedicated icon: Explorer's DefaultIcon needs a
-                // real file path, and extracting a second .ico buys nothing until there is artwork
-                // that actually differs from the app icon.
+                string icon = IconFor(exe, iconFolder);
                 using (var k = root.CreateSubKey(@"Software\Classes\" + ProgId + @"\DefaultIcon"))
-                    k.SetValue("", exe + ",0");
+                    k.SetValue("", icon);
                 using (var k = root.CreateSubKey(@"Software\Classes\" + ProgId + @"\shell\open"))
                     k.SetValue("FriendlyAppName", DisplayName);
                 using (var k = root.CreateSubKey(@"Software\Classes\" + ProgId + @"\shell\open\command"))
@@ -60,7 +86,7 @@ namespace Killendar.Services
                     k.SetValue("FriendlyTypeName", "iCalendar File");
                 }
                 using (var k = root.CreateSubKey(@"Software\Classes\" + IcsProgId + @"\DefaultIcon"))
-                    k.SetValue("", exe + ",0");
+                    k.SetValue("", icon);
                 using (var k = root.CreateSubKey(@"Software\Classes\" + IcsProgId + @"\shell\open"))
                     k.SetValue("FriendlyAppName", DisplayName);
                 using (var k = root.CreateSubKey(@"Software\Classes\" + IcsProgId + @"\shell\open\command"))
@@ -85,9 +111,9 @@ namespace Killendar.Services
         /// <summary>A machine-wide install's registration. HKCU Classes win over HKLM, so a per-user
         /// registration a portable launch wrote would keep sending double-clicks to that copy; it is
         /// cleared, leaving any other app's settings alone.</summary>
-        internal static void RegisterMachine(RegistryKey machineRoot, RegistryKey userRoot, string exe)
+        internal static void RegisterMachine(RegistryKey machineRoot, RegistryKey userRoot, string exe, string? iconFolder = null)
         {
-            Register(machineRoot, exe);
+            Register(machineRoot, exe, iconFolder);
             ClearUserShadow(userRoot);
         }
 
