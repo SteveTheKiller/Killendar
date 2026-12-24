@@ -320,7 +320,7 @@ namespace Killendar.Screens
             mark.Measure(Size.Infinity);
             var shown = mark.TextLayout.TextLines[0];
             double low = line.BuildGeometry(default)!.Bounds.Center.Y - line.Baseline + shown.Baseline - shown.Height / 2;
-            low += icon * 5.5 / 128;   // kd-icon.png is drawn 5.5 of its 128 pixels above its own middle, because of its shadow
+            low += icon * 1.75 / 128;   // kd-icon.png is drawn 1.75 of its 128 pixels above its own middle, because of its shadow
             mark.Margin = new(0, -low, 0, low);
             return new StackPanel { Orientation = Orientation.Horizontal, Spacing = gap, Children = { AppIcon(icon), mark } };
         }
