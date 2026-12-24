@@ -71,11 +71,11 @@ var I18N = {
       contact_h: "Contact &amp; links",
       contact_p: "Find me, file a bug, or just say hi:",
       also_h: "Also try...",
-      also_kp: "Open-source PDF editor for Windows, Linux and Android",
+      also_kp: "Open-source PDF editor for Windows, Linux, and Android",
       also_ks: "Open-source network scanner for Windows and Linux",
       also_kb: "Open-source diagnosis and repair workbench for Windows",
       also_kst: "Open-source encrypted screenshot album for Windows and Linux",
-      also_kn: "Open-source note taker for Windows, Linux and Android",
+      also_kn: "Open-source note taker for Windows, Linux, and Android",
       also_ksh: "File browser, terminal and editor in one exe",
 
       // ---- technical.html ----
