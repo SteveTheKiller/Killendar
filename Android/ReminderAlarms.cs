@@ -125,7 +125,8 @@ namespace Killendar.Phone
         }
     }
 
-    /// <summary>Android has forgotten the alarm, or the clock is another one.</summary>
+    /// <summary>Android has forgotten the alarm, or the clock is another one. A restart and an update of the app also take away what
+    /// was shown, and nobody has answered that.</summary>
     [BroadcastReceiver(Name = "net.killendar.RemindersAgain", Exported = true)]
     [IntentFilter([Intent.ActionBootCompleted, Intent.ActionMyPackageReplaced, Intent.ActionTimeChanged, Intent.ActionTimezoneChanged, AlarmManager.ActionScheduleExactAlarmPermissionStateChanged])]
     public sealed class RemindersAgain : BroadcastReceiver
@@ -134,7 +135,7 @@ namespace Killendar.Phone
         {
             // .NET goes on with the time zone it started in.
             TimeZoneInfo.ClearCachedData();
-            if (intent?.Action == Intent.ActionBootCompleted) ReminderBook.ForgetShown();
+            if (intent?.Action is Intent.ActionBootCompleted or Intent.ActionMyPackageReplaced) ReminderBook.ForgetShown();
             ReminderAlarms.Update(context!);
         }
     }
