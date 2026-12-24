@@ -43,7 +43,7 @@ namespace Killendar.Services
 
         private string BackupDir => BackupDirFor(_file);
 
-        private static string BackupDirFor(string calendarPath) =>
+        internal static string BackupDirFor(string calendarPath) =>
             Path.Combine(Path.GetDirectoryName(calendarPath) ?? DataDir, "Backups");
 
         /// <summary>This calendar's backups, newest first.</summary>
@@ -84,9 +84,13 @@ namespace Killendar.Services
             BackupIfDueWithErrorAsync(now).ContinueWith(t => t.Result.Path, TaskScheduler.Default);
 
         /// <summary>The daily backup with its own outcome: the path written, or the error.</summary>
-        public Task<(string? Path, string? Error)> BackupIfDueWithErrorAsync(DateTime now)
+        public Task<(string? Path, string? Error)> BackupIfDueWithErrorAsync(DateTime now) =>
+            _db == null || ListBackups().Any(b => b.Taken.Date == now.Date) ? Task.FromResult<(string?, string?)>((null, null)) : BackupWithErrorAsync(now);
+
+        /// <summary>One more backup, however many there are from today. The window goes on meanwhile.</summary>
+        internal Task<(string? Path, string? Error)> BackupWithErrorAsync(DateTime now)
         {
-            if (_db == null || ListBackups().Any(b => b.Taken.Date == now.Date)) return Task.FromResult<(string?, string?)>((null, null));
+            if (_db == null) return Task.FromResult<(string?, string?)>((null, null));
             if (LoadError != null)
             {
                 LastBackupError = LoadError;
@@ -94,11 +98,13 @@ namespace Killendar.Services
             }
             string file = _file;
             string? password = _password;
+            var before = _backgroundBackup;   // two at once could write one file
             var work = Task.Run<(string?, string?)>(() =>
             {
                 try
                 {
-                    var cs = new SqliteConnectionStringBuilder
+                    before?.Wait();
+                    var cs =new SqliteConnectionStringBuilder
                         { DataSource = file, Mode = SqliteOpenMode.ReadWriteCreate, Pooling = false };
                     // ReadWriteCreate: ATTACH creates the backup file under the same flags.
                     if (!string.IsNullOrEmpty(password)) cs.Password = password;

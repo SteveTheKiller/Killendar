@@ -57,7 +57,7 @@
     <Shared Include="ImportDateBoundsRegressionTests;InviteUpdateRegressionTests;ReviewRoundCsvRegressionTests" />
     <Shared Include="CalendarTransferTests" />
     <!-- Sync -->
-    <Shared Include="SyncedCalendars;SyncedCalendarTests;SyncedCalendarRandomTests" />
+    <Shared Include="SyncedCalendars;SyncedCalendarTests;SyncedCalendarRandomTests;CalendarSyncTests" />
     <Compile Include="@(Shared->'..\Killendar.Tests\%(Identity).cs')" />
     <!-- The Linux app's single-instance handover, which needs nothing but the engine. -->
     <Compile Include="..\Linux\OneInstance.cs" Link="Linux\OneInstance.cs" />

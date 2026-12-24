@@ -1,0 +1,67 @@
+using System;
+using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
+using KillerFamily.Sync;
+
+namespace Killendar.Services
+{
+    /// <summary>
+    /// Keeps the open calendar in sync for as long as it's open. An app makes one for the calendar in its window, and the rest goes
+    /// by itself: opening, locking, switching and a new password are all heard from the calendar, and so is everything that's
+    /// written into it. A calendar that nobody has turned sync on for stays as it is, and nothing connects.
+    ///
+    /// It belongs to the window's thread, like the calendar. What people see comes from <see cref="Host"/> and <see cref="Desk"/>.
+    /// </summary>
+    internal sealed class CalendarSync : IDisposable
+    {
+        /// <summary>How much one calendar may take up elsewhere. The server can't tell a calendar from a notepad, so nobody else counts it.</summary>
+        internal const long Allowed = 50L * 1024 * 1024;
+        /// <summary>What a phone's camera opens. The code stands behind it after a #, and a browser never sends that part.</summary>
+        internal const string Link = "https://killendar.net/join";
+
+        private readonly EventStore _store;
+        private readonly Func<Action, CancellationToken, Task> _window;
+        private EventStore.Syncing? _open;
+
+        /// <param name="window">Runs something on the window's thread as soon as that has time for it.</param>
+        internal CalendarSync(EventStore store, SyncMeans means, Func<Action, CancellationToken, Task> window)
+        {
+            _store = store; _window = window;
+            Host = new SyncHost(means) { Allowed = Allowed };
+            store.Opened += Start; store.Closed += End;
+            if (store.IsOpen) Start();
+        }
+
+        /// <summary>Our server, and nothing else so far. What it needs to know is kept on this computer, outside of the calendar.</summary>
+        internal static SyncMeans Means(ISyncSeal seal) =>
+            new(new SyncVault(Path.Combine(AppPaths.LocalData, "Killendar", "sync"), seal), door => [new SyncServer(door.Copy, door.Token)], _ => SyncServer.ForBoxes());
+
+        internal SyncHost Host { get; }
+
+        /// <summary>Whether somebody is typing into this appointment, or answers a question about it. What arrives for it waits until
+        /// something is saved, or until <see cref="EditEnded"/>.</summary>
+        internal Func<Guid, bool>? IsBeingEdited { get; set; }
+        internal void EditEnded() => Host.Saved();
+
+        /// <summary>True while the calendar says that it has changed, and the change came from another device.</summary>
+        internal bool IsArriving => _open?.Arriving == true;
+
+        /// <summary>For the sync window.</summary>
+        /// <param name="device">What the other devices call this one.</param>
+        internal SyncDesk Desk(string device) => new(Host, device, Link, async () => (await _store.BackupWithErrorAsync(DateTime.Now)).Error);
+
+        private void Start()
+        {
+            var open = _open = _store.Sync(_window);
+            open.IsBeingEdited = id => IsBeingEdited?.Invoke(id) == true;
+            open.WhenWritten(Host.Saved);
+            Host.Open(new SyncOpened(open, _store.FilePath, _store.DisplayName));
+        }
+
+        private void End(bool locked) { _open = null; Host.Close(locked); }
+
+        /// <summary>The window is gone. What's still running ends on its own.</summary>
+        public void Dispose() { _store.Opened -= Start; _store.Closed -= End; End(false); }
+    }
+}

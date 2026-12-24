@@ -104,7 +104,7 @@ CREATE TABLE IF NOT EXISTS reminder_state (
                     typeof(EventStore).Assembly.GetName().Version?.ToString() ?? "0");
         }
 
-        private bool TableExists(string name)
+        internal bool TableExists(string name)
         {
             using var cmd = _db!.CreateCommand();
             cmd.CommandText = "SELECT count(*) FROM sqlite_master WHERE type='table' AND name = $n";

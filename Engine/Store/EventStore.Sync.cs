@@ -57,9 +57,20 @@ namespace Killendar.Services
             /// <summary>True while the calendar says that it has changed, and the change came from another device.</summary>
             internal bool Arriving { get; private set; }
 
+            /// <summary>Says so when anything is written into this calendar, but not what sync writes itself. SQLite calls it in the
+            /// middle of the statement, on whichever thread that is, so nothing can be asked of the calendar there. This way
+            /// a reminder or a template is noticed too, which the calendar's own <see cref="Changed"/> doesn't mention.</summary>
+            internal void WhenWritten(Action written)
+            {
+                if (_db == null) return;
+                // A backup writes its rows into another file through the same connection.
+                SQLitePCL.raw.sqlite3_update_hook(_db.Handle, (_, _, file, _, _) => { if (!_writes && file.utf8_to_string() == "main") written(); }, null);
+            }
+
             // ---- one transaction ----
 
             private bool _inside;
+            private volatile bool _writes;
 
             public ISyncStore Store => this;
 
@@ -93,6 +104,7 @@ namespace Killendar.Services
                     var before = _store._events;
                     try
                     {
+                        _writes = true;
                         if (again)
                         {
                             Forget();
@@ -113,7 +125,7 @@ namespace Killendar.Services
                         Forget();
                         throw;
                     }
-                    finally { _inside = false; }
+                    finally { _inside = _writes = false; }
                     if (_namesChanged) { _store.ForgetHistory(); CategoryDefinitions.Refresh(_store); }
                     else if (_touched.Count > 0) _store.ForgetSteps(_touched);
                 }

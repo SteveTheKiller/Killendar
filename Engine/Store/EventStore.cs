@@ -103,6 +103,13 @@ namespace Killendar.Services
         /// <summary>Raised after any add, update, delete or import.</summary>
         public event Action? Changed;
 
+        /// <summary>A calendar can be used from now on, also the same one again after a new password.
+        /// Not for one that's only read.</summary>
+        internal event Action? Opened;
+
+        /// <summary>The open calendar isn't open anymore. True if it needs a password to open again.</summary>
+        internal event Action<bool>? Closed;
+
         public IReadOnlyList<CalendarEvent> Events => _events;
 
         /// <summary>Set when the last open or load failed; the UI surfaces it in the status bar.</summary>
@@ -220,6 +227,7 @@ namespace Killendar.Services
                 SqliteConnection.ClearAllPools();
                 throw;
             }
+            Opened?.Invoke();
         }
 
         /// <summary>Loads an existing calendar for scriptable queries without creating files,
@@ -302,6 +310,7 @@ namespace Killendar.Services
         public void Close()
         {
             WaitForBackgroundBackup();
+            bool wasOpen = _db != null, locked = _password != null;
             _db?.Dispose();
             _db = null;
             _password = null;
@@ -312,6 +321,7 @@ namespace Killendar.Services
             // Dispose does NOT release the file handle - the pool keeps it. Anything that swaps
             // the file underneath (password change, switching Killendars) needs this.
             SqliteConnection.ClearAllPools();
+            if (wasOpen) Closed?.Invoke(locked);
         }
 
         /// <summary>
