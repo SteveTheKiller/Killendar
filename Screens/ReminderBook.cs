@@ -90,10 +90,13 @@ namespace Killendar.Screens
             }
         }
 
-        internal static DateTime? Next(DateTime nowUtc)
+        /// <summary>When something has to be shown from now on, in order.</summary>
+        internal static List<DateTime> Coming(DateTime nowUtc)
         {
-            lock (Gate) return Read().Planned.Select(p => p.FireUtc).Where(t => t > nowUtc).Select(t => (DateTime?)t).Min();
+            lock (Gate) return [.. Read().Planned.Select(p => p.FireUtc).Where(t => t > nowUtc).Distinct().Order()];
         }
+
+        internal static DateTime? Next(DateTime nowUtc) => Coming(nowUtc) is [var first, ..] ? first : null;
 
         // After a journey the clock shows another time than when the plan was made.
         private static string TextOf(PlannedReminder one, ReminderWords words)

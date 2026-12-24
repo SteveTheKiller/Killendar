@@ -34,7 +34,8 @@ namespace Killendar.Screens
         private readonly LockRules _locks;
         private Border? _toast;
         private DispatcherTimer? _toastEnds;
-        private bool _panelOpen, _started;
+        private readonly Task _mayOpen;
+        private bool _panelOpen, _started, _ended;
 
         private sealed record Layer(Control View, Action? Closed, bool CanBack);
 
@@ -45,7 +46,9 @@ namespace Killendar.Screens
             // A Killendar being unlocked has a password too, though it is not open yet.
             _locks = new LockRules(() => Store.HasPassword || _unlocking, _now);
             Kit = MakeKit();
-            Serve();
+            _mayOpen = Checks.Open(this);
+            Serving.Start(() => Kit.W, host);
+            HtmlExport.ThemeKey = () => Kit.P.Theme == "98SE" ? "se98" : Kit.P.Theme.ToLowerInvariant();
             Calendar = new CalendarPane(this);
             Side = new SidePanel(this);
             Store.Changed += PlanReminders;
@@ -91,47 +94,12 @@ namespace Killendar.Screens
             return new Kit(palette, new Words(Settings.Get("Locale") ?? Words.For(Host.Region)), _ink);
         }
 
-        // What the engine asks of the app it is in. The Windows app does the same when it starts.
-        private void Serve()
-        {
-            UiText.Lookup = name => Kit.W.Find(name);
-            SetCulture();
-            DateFormatManager.GetSetting = Settings.Get;
-            DateFormatManager.SetSetting = Settings.Set;
-            DateFormatManager.InterfaceIsRightToLeft = () => Kit.W.IsRightToLeft;
-            DateFormatManager.Initialize();
-            HtmlExport.ThemeKey = () => Kit.P.Theme == "98SE" ? "se98" : Kit.P.Theme.ToLowerInvariant();
-            WeekStartManager.GetSetting = Settings.Get;
-            WeekStartManager.SetSetting = Settings.Set;
-            WorkSchedule.Load(Settings.Get(WorkSchedule.DaysSetting), Settings.Get(WorkSchedule.HoursSetting));
-        }
-
         /// <summary>The phone's own settings may have changed while the app was out of sight.</summary>
         internal void FollowPhone()
         {
-            SetCulture();
+            Serving.SetCulture(Kit.W, Host);
             if (Store.IsOpen) Calendar.Refresh();
             PlanReminders();
-        }
-
-        /// <summary>Months and weekdays are written in the language of the app. The phone's own region
-        /// counts as long as it speaks that language.</summary>
-        private void SetCulture()
-        {
-            var own = CultureInfo.GetCultureInfo(Kit.W.Tag);
-            var culture = (CultureInfo)(Host.Region.TwoLetterISOLanguageName == own.TwoLetterISOLanguageName ? Host.Region : own).Clone();
-            // The calendar that is drawn is the Gregorian one, so its names have to be too.
-            if (culture.DateTimeFormat.Calendar is not GregorianCalendar && culture.OptionalCalendars.OfType<GregorianCalendar>().FirstOrDefault() is { } gregorian)
-            {
-                culture.DateTimeFormat.Calendar = gregorian;
-                // With it .NET takes patterns that put the year first. These languages write the day first.
-                (culture.DateTimeFormat.LongDatePattern, culture.DateTimeFormat.YearMonthPattern) = ("dddd d MMMM yyyy", "MMMM yyyy");
-            }
-            if (Host.Uses24Hours is { } whole) culture.DateTimeFormat.ShortTimePattern = whole ? "HH:mm" : "h:mm tt";
-            if (string.IsNullOrWhiteSpace(culture.DateTimeFormat.AMDesignator)) (culture.DateTimeFormat.AMDesignator, culture.DateTimeFormat.PMDesignator) = ("AM", "PM");
-            CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = culture;
-            CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = culture;
-            WeekStartManager.Initialize(culture.DateTimeFormat.FirstDayOfWeek);
         }
 
         private Ink? _ink;
@@ -145,7 +113,7 @@ namespace Killendar.Screens
         internal void Restyle()
         {
             Kit = MakeKit();
-            SetCulture();
+            Serving.SetCulture(Kit.W, Host);
             Build();
             PlanReminders();
         }
@@ -197,7 +165,11 @@ namespace Killendar.Screens
             if (_started) return;
             _started = true;
             // After the first picture, so the app shows up before it asks for a password.
-            Dispatcher.UIThread.Post(OpenCalendar, DispatcherPriority.Background);
+            Dispatcher.UIThread.Post(async () =>
+            {
+                await _mayOpen;
+                if (!_ended) OpenCalendar();
+            }, DispatcherPriority.Background);
         }
 
         private double _keyboard;
@@ -490,9 +462,11 @@ namespace Killendar.Screens
         /// <summary>The window is going away for good. Another one may follow in the same process.</summary>
         internal void Ended()
         {
+            _ended = true;
             ReminderBook.Answered -= PlanReminders;
             PutAway();
             EndSync();
+            Checks.Close(this);
         }
 
         /// <summary>Nobody is looking at the app, so it asks for nothing.</summary>

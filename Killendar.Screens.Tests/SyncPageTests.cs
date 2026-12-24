@@ -22,13 +22,13 @@ namespace Killendar.Screens.Tests
 
         private static CalendarEvent Dentist() => Phone.At(13, 15, "Dentist");
         private static void Family() => Phone.Calendar("Family", null, Dentist());
-        private static void Locked() => Phone.Calendar("Family", "kitchen sink", Dentist());
+        internal static void Locked() => Phone.Calendar("Family", "kitchen sink", Dentist());
 
         private static string[] Titles(Phone phone) => [.. phone.App.Store.Events.OrderBy(e => e.Start).Select(e => e.Title)];
         private static CalendarEvent One(Phone phone, string title) => phone.App.Store.Events.Single(e => e.Title == title);
 
         /// <summary>The phone's calendar doesn't sync yet, and there is a way to sync it.</summary>
-        private static Task Run(Func<Phone, SecondDevice, Task> test, Action? prepare = null, double width = 360, double height = 720)
+        internal static Task Run(Func<Phone, SecondDevice, Task> test, Action? prepare = null, double width = 360, double height = 720)
         {
             SecondDevice? second = null;
             SyncingPage.Beat = TimeSpan.FromSeconds(0.2);
@@ -37,11 +37,11 @@ namespace Killendar.Screens.Tests
                 using var pc = second!;
                 await test(phone, pc);
                 Assert.Empty(phone.Host.Problems);
-                Assert.Null(phone.App.Sync!.Host.Problem);
+                Assert.Null(phone.App.Sync?.Host.Problem);
             }, () => { (prepare ?? Family)(); second = new SecondDevice(); }, width, height, sync: () => second!.Here);
         }
 
-        private static async Task Unlock(Phone phone)
+        internal static async Task Unlock(Phone phone)
         {
             phone.Type("Password", "kitchen sink");
             phone.Tap("Unlock");
@@ -126,7 +126,7 @@ namespace Killendar.Screens.Tests
         });
 
         /// <summary>The phone turns it on, the PC comes in, and the phone's calendar is in front again.</summary>
-        private static async Task Together(Phone phone, SecondDevice second)
+        internal static async Task Together(Phone phone, SecondDevice second)
         {
             await TurnOn(phone);
             await LetIn(phone, second);

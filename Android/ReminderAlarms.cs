@@ -6,8 +6,9 @@ using Killendar.Screens;
 namespace Killendar.Phone
 {
     /// <summary>
-    /// Shows the reminders of <see cref="ReminderBook"/> and has the phone wake the app for the next one.
-    /// Only one alarm is ever set. Whatever happens calls Update, which puts everything right again.
+    /// Shows the reminders of <see cref="ReminderBook"/> and has the phone wake the app for the next one, or to look for what
+    /// other devices have changed (<see cref="CheckTimes"/>). Only one alarm is ever set. Whatever happens calls Update, which
+    /// puts everything right again.
     /// </summary>
     internal static class ReminderAlarms
     {
@@ -21,9 +22,22 @@ namespace Killendar.Phone
             {
                 var now = DateTime.UtcNow;
                 Show(context, ReminderBook.Due(now));
-                Wake(context, ReminderBook.Next(now));
+                Wake(context, CheckBook.Next(now));
             }
             catch (Exception ex) when (ex is not OutOfMemoryException) { Android.Util.Log.Error("Killendar", ex.ToString()); }
+        }
+
+        /// <summary>Asks the other devices what is new, then puts the reminders right again. Android keeps the phone awake until
+        /// the end of this, but lets an app that it has just woken use the internet for no more than about ten seconds.</summary>
+        internal static async void Look(Context context, BroadcastReceiver.PendingResult? awake, int seconds)
+        {
+            try
+            {
+                await Checks.Run(new QuietHost(context.ApplicationContext!), TimeSpan.FromSeconds(seconds));
+                Update(context);
+            }
+            catch (Exception ex) when (ex is not OutOfMemoryException) { Android.Util.Log.Error("Killendar", ex.ToString()); }
+            finally { awake?.Finish(); }
         }
 
         private static NotificationManager Manager(Context context) => (NotificationManager)context.GetSystemService(Context.NotificationService)!;
@@ -81,11 +95,18 @@ namespace Killendar.Phone
         }
     }
 
-    /// <summary>The time of the next reminder has come.</summary>
+    /// <summary>The time of the next reminder has come, or the time to look for changes. The reminders go first.</summary>
     [BroadcastReceiver(Name = "net.killendar.ReminderDue", Exported = false)]
     public sealed class ReminderDue : BroadcastReceiver
     {
-        public override void OnReceive(Context? context, Intent? intent) => ReminderAlarms.Update(context!);
+        public override void OnReceive(Context? context, Intent? intent)
+        {
+            bool look = false;
+            try { look = CheckBook.Rang(DateTime.UtcNow); }
+            catch (Exception ex) when (ex is not OutOfMemoryException) { Android.Util.Log.Error("Killendar", ex.ToString()); }
+            ReminderAlarms.Update(context!);
+            if (look) ReminderAlarms.Look(context!, GoAsync(), 8);
+        }
     }
 
     /// <summary>A button on a notification, or the swipe that takes one away.</summary>
@@ -99,6 +120,8 @@ namespace Killendar.Phone
             try { if (minutes > 0) ReminderBook.Snooze(key, minutes, DateTime.UtcNow); else ReminderBook.Dismiss(key); }
             catch (Exception ex) when (ex is not OutOfMemoryException) { Android.Util.Log.Error("Killendar", ex.ToString()); }
             ReminderAlarms.Update(context!);
+            // The other devices show the same reminder right now. Android calls an app hung that takes ten seconds for a button.
+            if (CheckBook.IsWanted) ReminderAlarms.Look(context!, GoAsync(), 6);
         }
     }
 

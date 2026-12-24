@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Reflection;
 using Avalonia.Threading;
 using KillerFamily.Sync;
 using Killendar.Models;
@@ -25,7 +26,7 @@ namespace Killendar.Screens.Tests
         internal SecondDevice()
         {
             Directory.CreateDirectory(Shared);
-            Here = Means(() => Interlocked.Increment(ref _asked));
+            Here = Means(() => Interlocked.Increment(ref _asked), Refusing.Around(() => Refuses));
             _sync = new CalendarSync(Store, Means(() => { }), (work, stop) => Dispatcher.UIThread.InvokeAsync(work, DispatcherPriority.Background, stop).GetTask());
             Fast(_sync);
             Store.Open(Path.Combine(_folder, Title + EventStore.Extension));
@@ -43,6 +44,8 @@ namespace Killendar.Screens.Tests
         internal EventStore Store { get; } = new();
         internal SyncDesk Desk { get; }
         internal SyncStatus? Status => _sync.Host.Loop?.Status;
+        /// <summary>When everything that's in it now has been sent.</summary>
+        internal Task Sends() => _sync.Host.Look(CancellationToken.None);
 
         /// <summary>What is in its calendar, by time.</summary>
         internal List<string> Titles => Store.IsOpen ? [.. Store.Events.OrderBy(e => e.Start).Select(e => e.Title)] : [];
@@ -59,9 +62,28 @@ namespace Killendar.Screens.Tests
         private string Shared => Path.Combine(_folder, "shared");
 
         // Each has its own way there, as two devices have.
-        private SyncMeans Means(Action asked) => new(new Secrets(),
-            door => { asked(); return [new SyncFolder(new SyncDisk(Shared), door.Copy, door.Device) { Pause = TimeSpan.FromSeconds(0.1) }]; },
+        private SyncMeans Means(Action asked, Func<ISyncPlace, ISyncPlace>? around = null) => new(new Secrets(),
+            door => { asked(); var way = new SyncFolder(new SyncDisk(Shared), door.Copy, door.Device) { Pause = TimeSpan.FromSeconds(0.1) }; return [around?.Invoke(way) ?? way]; },
             _ => { asked(); return SyncFolder.ForBoxes(new SyncDisk(Shared)); });
+
+        /// <summary>What the phone gets for an answer to everything, as if the way itself said so. Null when it works.</summary>
+        internal SyncProblem? Refuses { get; set; }
+
+        public class Refusing : DispatchProxy
+        {
+            private ISyncPlace _place = null!;
+            private Func<SyncProblem?> _why = null!;
+
+            internal static Func<ISyncPlace, ISyncPlace> Around(Func<SyncProblem?> why) => place =>
+            {
+                var one = Create<ISyncPlace, Refusing>();
+                (((Refusing)one)._place, ((Refusing)one)._why) = (place, why);
+                return one;
+            };
+
+            protected override object? Invoke(MethodInfo? call, object?[]? with) =>
+                call!.ReturnType.IsAssignableTo(typeof(Task)) && _why() is { } problem ? throw new SyncPlaceException(problem) : call.Invoke(_place, with);
+        }
 
         private sealed class Secrets : ISyncSecrets
         {

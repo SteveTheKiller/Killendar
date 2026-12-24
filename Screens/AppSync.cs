@@ -29,6 +29,7 @@ namespace Killendar.Screens
             if (_network != null) Sync.Host.IsOnline = () => Volatile.Read(ref _online);
             SyncChanged += Side.ShowSync;
             SyncChanged += TakeLink;
+            SyncChanged += PlanChecks;
             Store.Changed += ShowArrived;
             AddHandler(PointerPressedEvent, (_, e) => _finger = e.Pointer, RoutingStrategies.Tunnel, true);
         }
@@ -75,6 +76,29 @@ namespace Killendar.Screens
                 }, DispatcherPriority.Background, stop);
                 if (!done) await Task.Delay(50, stop);
             }
+        }
+
+        // ---- While nobody looks ----
+
+        /// <summary>The phone wakes the app now and then as long as this calendar syncs. Not one with a password: without
+        /// somebody who types that, nothing could be read.</summary>
+        private void PlanChecks()
+        {
+            if (Sync?.Host is not { IsOpen: true, Problem: null } host || host is { Loop: null, IsJoining: false, IsOff: false }) return;
+            if (CheckBook.Set(EventStore.ActiveFile, !Store.HasPassword && !host.IsOff && host.Loop?.Removed != true, _now().UtcDateTime)) Host.Remind();
+        }
+
+        /// <summary>The phone has woken the app, and this window may be long out of sight.</summary>
+        internal async Task Look(TimeSpan most)
+        {
+            if (Sync?.Host is not { } host) return;
+            using var stop = new CancellationTokenSource(most);
+            try
+            {
+                await host.Look(stop.Token);
+                await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background, stop.Token);   // behind the new plan for the reminders
+            }
+            catch (OperationCanceledException) { }
         }
 
         // ---- The code from another device's screen ----

@@ -14,27 +14,33 @@ using SystemSettings = Android.Provider.Settings;
 
 namespace Killendar.Phone
 {
+    /// <summary>What the app asks of Android while there is no window.</summary>
+    internal class QuietHost(Context app) : Host
+    {
+        // Asked of Android each time. The app sets .NET's own to the language that is chosen in it.
+        internal override CultureInfo Region
+        {
+            get
+            {
+                string? tag = app.Resources?.Configuration?.Locales?.Get(0)?.ToLanguageTag();
+                try { return tag == null ? base.Region : CultureInfo.GetCultureInfo(tag); }
+                catch (CultureNotFoundException) { return base.Region; }
+            }
+        }
+
+        internal override bool? Uses24Hours => DateFormat.Is24HourFormat(app);
+        internal override SyncMeans? SyncMeans => PhoneSync.Means;
+        internal override void Log(Exception problem) => Android.Util.Log.Error("Killendar", problem.ToString());
+    }
+
     /// <summary>What the screens ask of Android.</summary>
-    internal sealed class PhoneHost(Activity activity) : Host
+    internal sealed class PhoneHost(Activity activity) : QuietHost(activity.ApplicationContext!)
     {
         internal override string CacheFolder { get; } = activity.CacheDir!.AbsolutePath;
         internal override string Version { get; } = activity.PackageManager!.GetPackageInfo(activity.PackageName!, 0)!.VersionName ?? "";
 #if !FOR_PLAY
         internal override string? AppFile => activity.ApplicationInfo?.SourceDir;
 #endif
-
-        // Asked of Android each time. The app sets .NET's own to the language that is chosen in it.
-        internal override CultureInfo Region
-        {
-            get
-            {
-                string? tag = activity.Resources?.Configuration?.Locales?.Get(0)?.ToLanguageTag();
-                try { return tag == null ? base.Region : CultureInfo.GetCultureInfo(tag); }
-                catch (CultureNotFoundException) { return base.Region; }
-            }
-        }
-
-        internal override bool? Uses24Hours => DateFormat.Is24HourFormat(activity);
 
         internal override (string Publisher, string Thumbprint)? Signature
         {
@@ -49,7 +55,6 @@ namespace Killendar.Phone
 
         // ---- Sync ----
 
-        internal override SyncMeans? SyncMeans => PhoneSync.Means;
         internal override IDisposable WatchNetwork(Action<bool> now) => new NetworkWatch(activity.ApplicationContext!, now);
 
         internal override string DeviceName =>
@@ -151,7 +156,5 @@ namespace Killendar.Phone
             // Before Android 13 notifications are on until they are turned off, so there is nothing to ask at first.
             activity.StartActivity(new Intent(SystemSettings.ActionAppNotificationSettings).PutExtra(SystemSettings.ExtraAppPackage, activity.PackageName));
         }
-
-        internal override void Log(Exception problem) => Android.Util.Log.Error("Killendar", problem.ToString());
     }
 }

@@ -113,14 +113,17 @@ namespace Killendar.Screens.Tests
         }
 
         /// <summary>The window goes for good, and the next one opens in the same process.</summary>
-        internal void Again()
+        internal void Again() { Gone(); Back(); }
+
+        internal void Gone()
         {
             App.Ended();
             Assert.Null(App.Sync);
             Assert.Null(Host.Network);
             Window.Close();
-            Start(Window.Width, Window.Height);
         }
+
+        internal void Back() => Start(Window.Width, Window.Height);
 
         internal static Task Run(Func<Phone, Task> test, Action? prepare = null, double width = 360, double height = 720, TestFinger? finger = null, Func<SyncMeans>? sync = null) =>
             Session.Dispatch(async () =>
