@@ -1,3 +1,5 @@
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
 using System.Runtime.CompilerServices;
 using System.Xml.Linq;
 using Killendar.Services;
@@ -23,12 +25,25 @@ namespace Killendar.Screens.Tests
         [Theory]
         [InlineData(typeof(AppView))]
         [InlineData(typeof(EventStore))]
-        public void TheAppHasNoUpdaterAndNothingThatReachesTheInternet(Type part)
+        public void TheAppHasNoUpdater(Type part) =>
+            Assert.Empty(part.Assembly.GetTypes().Where(t => t.Name.Contains("Update", StringComparison.Ordinal)).Select(t => t.FullName));
+
+        /// <summary>The engine carries the sync core, for the desktop apps, and nothing else in it can reach the internet. The
+        /// phone app uses none of that core. When it gets sync, this changes together with the privacy page.</summary>
+        [Fact]
+        public void NothingInTheAppReachesTheInternet()
         {
-            var assembly = part.Assembly;
-            Assert.Empty(assembly.GetTypes().Where(t => t.Name.Contains("Update", StringComparison.Ordinal)).Select(t => t.FullName));
             string[] network = ["System.Net.Http", "System.Net.Requests", "System.Net.Sockets", "System.Net.WebClient", "System.Net.WebSockets.Client"];
-            Assert.Empty(assembly.GetReferencedAssemblies().Select(a => a.Name!).Intersect(network));
+            Assert.Empty(typeof(AppView).Assembly.GetReferencedAssemblies().Select(a => a.Name!).Intersect(network));
+
+            string[] words = ["System.Net.Http", "HttpClient", "WebRequest", "WebClient", "TcpClient", "UdpClient", "Socket"]; char slash = Path.DirectorySeparatorChar;
+            var code = new[] { "Engine", "Screens", "Android" }.SelectMany(f => Directory.GetFiles(Path.Combine(Repo(), f), "*.cs", SearchOption.AllDirectories))
+                .Where(f => !f.Contains($"{slash}obj{slash}", StringComparison.Ordinal) && !f.Contains($"{slash}bin{slash}", StringComparison.Ordinal)).ToArray(); Assert.True(code.Length > 50, $"{code.Length} files");
+            Assert.DoesNotContain(code, f => words.Any(File.ReadAllText(f).Contains));
+
+            using var file = new PEReader(File.OpenRead(typeof(AppView).Assembly.Location)); var uses = file.GetMetadataReader();
+            Assert.DoesNotContain(uses.TypeReferences.Select(uses.GetTypeReference).Select(t => uses.GetString(t.Namespace) + "." + uses.GetString(t.Name)),
+                name => name.StartsWith("KillerFamily.Sync.", StringComparison.Ordinal) || name.EndsWith(".CalendarSync", StringComparison.Ordinal));
         }
 
         /// <summary>Android and Google Play replace the app only with a version code at least as high. The .apk has
