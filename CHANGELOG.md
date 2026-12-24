@@ -8,6 +8,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Fixed
 
+- Repeating appointments keep their weekdays, skipped dates and changed dates when your computer or phone is in another time zone. Changing such a series there no longer loses them, and Killendar shows the right times without a restart.
 - On Windows, a fast spin of the mouse wheel scrolls the calendar, lists and dialogs the whole way, instead of losing turns while Killendar is busy. Each turn also moves the agenda, week, day and year views further.
 - On Linux with Wayland, the Orca screen reader finds Killendar, and on every desktop it speaks Killendar's messages. On Windows too, the date and time that quick add reads from your text are announced when you stop typing.
 - On Linux, a reminder that closes while you type in the main window no longer takes the keyboard and your selection away.
@@ -21,6 +22,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Added
 
+- "This and following" also works for a repeating appointment that is kept in another time zone.
 - On Android, About links to the privacy policy.
 
 ## [2.0.1] - 2026-12-22

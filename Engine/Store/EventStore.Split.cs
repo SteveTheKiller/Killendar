@@ -16,30 +16,43 @@ namespace Killendar.Services
         // imported UID), the way a series split is sent out. One undo step either way.
         // ============================================================
 
-        /// <summary>True for one date of a series that can be split there. A series kept on another
-        /// time zone's clock (imported with one) only offers "the whole series".</summary>
+        /// <summary>True for one date of a series that can be split there.</summary>
         public bool CanSplit(CalendarEvent occurrence) =>
-            GetSeriesMaster(occurrence) is CalendarEvent master && !Recurrence.UsesTimeBasis(master) &&
+            GetSeriesMaster(occurrence) is CalendarEvent master &&
             PatternGives(master, Recurrence.CanonicalOccurrenceStart(master, occurrence));
 
         /// <summary>True when the pattern itself gives <paramref name="nominal"/>, not an extra date:
-        /// a split there starts the later half on a date the pattern can carry on from.</summary>
+        /// a split there starts the later half on a date the pattern can carry on from. Like every
+        /// nominal time here, it's on the series' own clock, which can be another place's.</summary>
         private static bool PatternGives(CalendarEvent master, DateTime nominal)
+        {
+            var pattern = Pattern(master);
+            var day = ShownHere(master, nominal).Date;
+            var end = day == DateTime.MaxValue.Date ? DateTime.MaxValue : day.AddDays(1);
+            return Recurrence.Expand(pattern, day, end).Any(o => o.OccurrenceAnchor == nominal);
+        }
+
+        /// <summary>The dates of the pattern alone, as "ends after N times" counts them: no extra
+        /// dates, none left out, and each where the pattern puts it, not where a day off moved it.</summary>
+        private static CalendarEvent Pattern(CalendarEvent master)
         {
             var pattern = master.Clone();
             pattern.ExtraDates = [];
             pattern.RepeatShift = 0;
             pattern.SkipDates = [];
             pattern.SkipOccurrences = [];
-            var end = nominal.Date == DateTime.MaxValue.Date ? DateTime.MaxValue : nominal.Date.AddDays(1);
-            return Recurrence.Expand(pattern, nominal.Date, end).Any(o => o.Start == nominal);
+            return pattern;
         }
+
+        /// <summary>A time on the series' own clock, on this computer's.</summary>
+        private static DateTime ShownHere(CalendarEvent master, DateTime nominal) =>
+            Recurrence.UsesTimeBasis(master) ? Recurrence.FromTimeBasis(master, nominal).ToLocalTime() : nominal;
 
         /// <summary>Applies an edit to the chosen date and every later one.</summary>
         public void UpdateFollowing(CalendarEvent edited) => Recorded(() =>
         {
             var master = GetSeriesMaster(edited);
-            if (master == null || Recurrence.UsesTimeBasis(master)) { UpdateSeriesRows(edited); return; }
+            if (master == null) { UpdateSeriesRows(edited); return; }
             var nominal = Recurrence.CanonicalOccurrenceStart(master, edited);
             // An extra date is not a place the pattern can be cut; that edit is to its one date.
             if (!PatternGives(master, nominal)) { SaveOccurrenceRows(edited); return; }
@@ -118,22 +131,22 @@ namespace Killendar.Services
         /// </summary>
         private Split? SplitAt(CalendarEvent master, DateTime nominal)
         {
-            // Counted on the pattern alone, as "ends after N times" counts: no extra dates, and
-            // each date where the pattern puts it, not where a day off moved it.
-            var pattern = master.Clone();
-            pattern.SkipDates.Clear();
-            pattern.SkipOccurrences.Clear();
-            pattern.ExtraDates = [];
-            pattern.RepeatShift = 0;
-            int before = Recurrence.Expand(pattern, master.Start, nominal).Count(o => o.Start < nominal);
+            var here = ShownHere(master, nominal);
+            bool elsewhere = Recurrence.UsesTimeBasis(master);
+            int before = Recurrence.Expand(Pattern(master), master.Start, here).Count(o => o.OccurrenceAnchor < nominal);
             if (before == 0) return null;
 
             var head = master.Clone();
             var tail = master.Clone();
             tail.Id = Guid.NewGuid();
             tail.ExternalUid = "";
-            tail.Start = nominal;
-            tail.End = nominal + (master.End - master.Start);
+            tail.Start = here;
+            if (elsewhere)
+            {
+                tail.RepeatAnchor = nominal;
+                tail.End = (here.ToUniversalTime() + (master.End.ToUniversalTime() - master.Start.ToUniversalTime())).ToLocalTime();
+            }
+            else tail.End = nominal + (master.End - master.Start);
             if (NominalDuration.HasValue(tail)) tail.End = NominalDuration.EndAfterStartChange(tail, tail.Start);
             tail.Created = tail.Modified = head.Modified = DateTime.UtcNow;
 
@@ -144,13 +157,14 @@ namespace Killendar.Services
             }
             else
             {
-                head.RepeatUntil = nominal.Date.AddDays(-1);
-                head.RepeatUntilExact = null;
+                // The day before, on the series' own clock.
+                head.RepeatUntilExact = elsewhere ? Recurrence.FromTimeBasis(master, nominal.Date).AddSeconds(-1) : null;
+                head.RepeatUntil = head.RepeatUntilExact?.ToLocalTime().Date ?? nominal.Date.AddDays(-1);
             }
             head.ExtraDates = master.ExtraDates.Where(d => d.Date < nominal.Date).ToList();
             tail.ExtraDates = master.ExtraDates.Where(d => d.Date >= nominal.Date).ToList();
-            head.SkipDates = master.SkipDates.Where(d => d.Date < nominal.Date).ToList();
-            tail.SkipDates = master.SkipDates.Where(d => d.Date >= nominal.Date).ToList();
+            head.SkipDates = master.SkipDates.Where(d => d.Date < here.Date).ToList();
+            tail.SkipDates = master.SkipDates.Where(d => d.Date >= here.Date).ToList();
             head.SkipOccurrences = master.SkipOccurrences.Where(d => d < nominal).ToList();
             tail.SkipOccurrences = master.SkipOccurrences.Where(d => d >= nominal).ToList();
 

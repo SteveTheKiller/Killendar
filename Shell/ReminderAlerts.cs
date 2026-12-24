@@ -55,6 +55,7 @@ namespace Killendar.Shell
                 return;
             }
             if (!_store.IsOpen) return;
+            _store.FollowClock();   // a laptop can be somewhere else by now
             var due = _store.DueReminders(DateTime.Now);
             if (due.Count == 0)
             {

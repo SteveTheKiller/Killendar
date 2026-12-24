@@ -473,6 +473,7 @@ namespace Killendar.Screens
             IsAway = false;
             if (_locks.Returned()) Lock();
             else (Front as UnlockPage)?.Greet();
+            Store.FollowClock();   // the phone can be in another time zone by now
             Calendar.NewDay();
         }
 

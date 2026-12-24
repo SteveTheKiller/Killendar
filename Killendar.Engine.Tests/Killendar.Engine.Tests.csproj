@@ -43,7 +43,7 @@
     <Shared Include="GeneratedRecurrenceGapRegressionTests;QuickAddParserTests;RecurrenceBoundsRegressionTests" />
     <Shared Include="RecurrenceCountRegressionTests;RecurrenceExpansionBoundsTests;RecurrenceOverlapRegressionTests" />
     <Shared Include="RecurrenceTests;ReviewRoundZoneRegressionTests;SeriesExceptionRebaseRegressionTests" />
-    <Shared Include="WorkScheduleRegressionTests" />
+    <Shared Include="WorkScheduleRegressionTests;SeriesClockTests" />
     <!-- .ics, .csv, .eml and web page -->
     <Shared Include="CsvEncodingRegressionTests;CsvIdentityRegressionTests;CsvReminderRegressionTests" />
     <Shared Include="CsvSpreadsheetRegressionTests;CustomTimeZoneImportTests;DottedStampRegressionTests" />

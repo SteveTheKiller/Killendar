@@ -61,7 +61,8 @@ namespace Killendar.Services
             tx.Commit();
         }
 
-        private void LoadIntoMemory()
+        /// <summary>Returns the rows that are on another clock than the file has them (EventStore.Clock.cs).</summary>
+        private List<CalendarEvent> LoadIntoMemory()
         {
             var list = new List<CalendarEvent>();
             var available = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -139,8 +140,11 @@ namespace Killendar.Services
                     });
                 }
             }
+            var moved = KeepClocks(list);
             _events = list;
+            _readIn = TimeZoneInfo.Local.Id;
             ForgetHistory();   // every row is a new object now; recorded steps no longer match
+            return moved;
         }
 
         /// <summary>Re-reads the open database. Public because the unlock and switch paths call

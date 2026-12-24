@@ -199,10 +199,11 @@ namespace Killendar.Services
                 var candidate = new EventStore { _db = db };
                 candidate.EnsureSchema();
                 candidate.RepairUnreadableIds();
-                candidate.LoadIntoMemory();
+                candidate.SaveClocks(candidate.LoadIntoMemory());
                 CategoryDefinitions.Refresh(candidate);
                 _db = db;
                 _events = candidate._events;
+                _readIn = candidate._readIn;
                 _password = string.IsNullOrEmpty(password) ? null : password;
                 _file = path;
             }
