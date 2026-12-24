@@ -25,28 +25,11 @@ namespace Killendar.Screens
             FilesPage.AddNew(app, all);
             if (app.Sync != null)
             {
-                var code = K.Act("sync", W["Phone_SyncWith"], Join, words: true);
+                var code = K.Act("sync", W["Phone_SyncWith"], () => app.JoinNew(), words: true);
                 code.HorizontalAlignment = HorizontalAlignment.Center;
                 all.Children.Insert(all.Children.Count - 2, code);   // the other way and its note belong together
             }
             Child = new DockPanel { Children = { Copyright(), new ScrollViewer { Content = all } } };
-        }
-
-        /// <summary>Everything is on another device. It comes into a new Killendar, with the code from there or the one from paper.</summary>
-        private void Join()
-        {
-            string? file = null;
-            _ = App.Work(() =>
-            {
-                file = EventStore.CreateKillendar("Killendar");
-                EventStore.SetActive(file);
-                App.Store.Open(EventStore.ActivePath);
-            }, () => { App.Opened(); SyncingPage.Show(App, enter: true); }, ex =>
-            {
-                App.Store.Close();
-                if (file != null) EventStore.DeleteKillendar(file);
-                App.Toast(W.Of("Kc_CreateFailed", ex.Message));
-            });
         }
     }
 

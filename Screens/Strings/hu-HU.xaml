@@ -78,6 +78,7 @@
     <sys:String x:Key="Str_Phone_BkPlain">Ennek a naptárnak nincs jelszava, így bárki elolvashatja a mentéseit, aki meg tudja nyitni a mappát.</sys:String>
     <sys:String x:Key="Str_Phone_PrivacyPolicy">Adatvédelmi szabályzat</sys:String>
     <sys:String x:Key="Str_Phone_SyncWith">Szinkronizálás másik eszközzel</sys:String>
+    <sys:String x:Key="Str_Phone_SyncAnother">Ez a Killendar már szinkronizálódik. Ami a másik eszközön van, egy újba kerül.</sys:String>
     <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
     <sys:String x:Key="Str_Sync_NoPassword">Ennek a Killendarnak itt nincs jelszava. Bárki megnyithatja, aki ezt a telefont használja.</sys:String>
     <sys:String x:Key="Str_Sync_Removed">Ezt az eszközt eltávolították a szinkronizálásból (dátum: {0}). Ez a Killendar itt törölve lett.</sys:String>

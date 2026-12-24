@@ -289,7 +289,7 @@ namespace Killendar.Screens
                 // Opening a file that is gone would make an empty one under its name.
                 if (!File.Exists(EventStore.ActivePath))
                 {
-                    if (EventStore.ListKillendars() is not [var first, ..]) { ForgetReminders(); Show(new WelcomePage(this), canBack: false); return; }
+                    if (EventStore.ListKillendars() is not [var first, ..]) { ForgetReminders(); Show(new WelcomePage(this), canBack: false); LinkLater(); return; }
                     EventStore.SetActive(first);
                 }
                 if (EventStore.ActiveIsEncrypted()) { Show(new UnlockPage(this), canBack: false); return; }
@@ -439,7 +439,12 @@ namespace Killendar.Screens
             try { if (problem == null) done(); else failed(problem); }
             // Nobody waits for this task, so nobody else would hear of it.
             catch (Exception ex) when (ex is not OutOfMemoryException) { Host.Log(ex); Toast(ex.Message); }
-            if (!_lockAfterwards) { Dispatcher.UIThread.Post(() => _ = Transfer.TakeWaiting(this), DispatcherPriority.Background); return; }
+            if (!_lockAfterwards)
+            {
+                Dispatcher.UIThread.Post(() => _ = Transfer.TakeWaiting(this), DispatcherPriority.Background);
+                LinkLater();
+                return;
+            }
             _lockAfterwards = false;
             Lock();
         }

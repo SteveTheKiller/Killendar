@@ -78,6 +78,7 @@
     <sys:String x:Key="Str_Phone_BkPlain">Den här kalendern har inget lösenord, så alla som kan öppna mappen kan läsa dess säkerhetskopior.</sys:String>
     <sys:String x:Key="Str_Phone_PrivacyPolicy">Integritetspolicy</sys:String>
     <sys:String x:Key="Str_Phone_SyncWith">Synkronisera med en annan enhet</sys:String>
+    <sys:String x:Key="Str_Phone_SyncAnother">Den här Killendar-filen synkroniseras redan. Det som finns på den andra enheten hamnar i en ny.</sys:String>
     <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
     <sys:String x:Key="Str_Sync_NoPassword">Den här Killendar-filen har inget lösenord här. Alla som använder den här telefonen kan öppna den.</sys:String>
     <sys:String x:Key="Str_Sync_Removed">Den här enheten togs bort från synkroniseringen den {0}. Den här Killendar-filen har tagits bort här.</sys:String>

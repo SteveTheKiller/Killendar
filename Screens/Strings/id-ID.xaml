@@ -78,6 +78,7 @@
     <sys:String x:Key="Str_Phone_BkPlain">Kalender ini tidak memiliki kata sandi, jadi siapa pun yang dapat membuka folder dapat membaca cadangannya.</sys:String>
     <sys:String x:Key="Str_Phone_PrivacyPolicy">Kebijakan privasi</sys:String>
     <sys:String x:Key="Str_Phone_SyncWith">Sinkronkan dengan perangkat lain</sys:String>
+    <sys:String x:Key="Str_Phone_SyncAnother">Killendar ini sudah disinkronkan. Isi perangkat lain akan masuk ke Killendar baru.</sys:String>
     <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
     <sys:String x:Key="Str_Sync_NoPassword">Killendar ini belum memiliki kata sandi di sini. Siapa pun yang memakai ponsel ini dapat membukanya.</sys:String>
     <sys:String x:Key="Str_Sync_Removed">Perangkat ini dikeluarkan dari sinkronisasi pada tanggal {0}. Killendar ini telah dihapus di sini.</sys:String>

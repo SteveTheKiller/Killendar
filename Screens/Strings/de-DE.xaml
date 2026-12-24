@@ -79,6 +79,7 @@
     <sys:String x:Key="Str_Phone_BkPlain">Dieser Kalender hat kein Kennwort, daher kann jeder, der den Ordner öffnen kann, seine Sicherungen lesen.</sys:String>
     <sys:String x:Key="Str_Phone_PrivacyPolicy">Datenschutzerklärung</sys:String>
     <sys:String x:Key="Str_Phone_SyncWith">Mit einem anderen Gerät synchronisieren</sys:String>
+    <sys:String x:Key="Str_Phone_SyncAnother">Dieser Killendar wird schon synchronisiert. Was auf dem anderen Gerät ist, kommt in einen neuen.</sys:String>
     <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
     <sys:String x:Key="Str_Sync_NoPassword">Dieser Killendar hat hier kein Kennwort. Jeder, der dieses Telefon benutzt, kann ihn öffnen.</sys:String>
     <sys:String x:Key="Str_Sync_Removed">Dieses Gerät wurde am {0} aus der Synchronisierung entfernt. Dieser Killendar wurde hier gelöscht.</sys:String>

@@ -78,6 +78,7 @@
     <sys:String x:Key="Str_Phone_BkPlain">Bu takvimin parolası yok, bu yüzden klasörü açabilen herkes yedeklerini okuyabilir.</sys:String>
     <sys:String x:Key="Str_Phone_PrivacyPolicy">Gizlilik politikası</sys:String>
     <sys:String x:Key="Str_Phone_SyncWith">Başka bir cihazla senkronize et</sys:String>
+    <sys:String x:Key="Str_Phone_SyncAnother">Bu Killendar zaten senkronize ediliyor. Diğer cihazdakiler yeni bir Killendar'a gelir.</sys:String>
     <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
     <sys:String x:Key="Str_Sync_NoPassword">Bu Killendar'ın burada parolası yok. Bu telefonu kullanan herkes onu açabilir.</sys:String>
     <sys:String x:Key="Str_Sync_Removed">Bu cihaz {0} tarihinde senkronizasyondan çıkarıldı. Bu Killendar buradan silindi.</sys:String>

@@ -78,6 +78,7 @@
     <sys:String x:Key="Str_Phone_BkPlain">此行事曆沒有密碼，因此任何能開啟該資料夾的人都能讀取它的備份。</sys:String>
     <sys:String x:Key="Str_Phone_PrivacyPolicy">隱私權政策</sys:String>
     <sys:String x:Key="Str_Phone_SyncWith">與另一部裝置同步</sys:String>
+    <sys:String x:Key="Str_Phone_SyncAnother">此 Killendar 已在同步。另一部裝置上的內容會放進新的 Killendar。</sys:String>
     <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
     <sys:String x:Key="Str_Sync_NoPassword">此 Killendar 在這裡沒有設定密碼。任何使用這支手機的人都能開啟它。</sys:String>
     <sys:String x:Key="Str_Sync_Removed">這部裝置已在 {0} 從同步中移除。此 Killendar 已在這裡刪除。</sys:String>

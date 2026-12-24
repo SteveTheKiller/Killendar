@@ -28,6 +28,7 @@ namespace Killendar.Screens
             _network = Host.WatchNetwork(NetworkSays);
             if (_network != null) Sync.Host.IsOnline = () => Volatile.Read(ref _online);
             SyncChanged += Side.ShowSync;
+            SyncChanged += TakeLink;
             Store.Changed += ShowArrived;
             AddHandler(PointerPressedEvent, (_, e) => _finger = e.Pointer, RoutingStrategies.Tunnel, true);
         }
@@ -74,6 +75,67 @@ namespace Killendar.Screens
                 }, DispatcherPriority.Background, stop);
                 if (!done) await Task.Delay(50, stop);
             }
+        }
+
+        // ---- The code from another device's screen ----
+
+        private static readonly TimeSpan LinkLasts = TimeSpan.FromMinutes(10);
+        private (string Text, DateTimeOffset Since)? _link;
+
+        /// <summary>The phone's camera has read what another device shows, and opened the app with it. It waits for the password,
+        /// and nothing is joined before somebody has seen with whom.</summary>
+        internal void OpenLink(string link)
+        {
+            if (Sync == null) return;
+            _link = (link, _now());
+            LinkLater();
+        }
+
+        // Behind whatever else happens when the app comes to the front, such as locking.
+        private void LinkLater() { if (_link != null) Dispatcher.UIThread.Post(TakeLink, DispatcherPriority.Background); }
+
+        private void TakeLink()
+        {
+            if (_link is not { } link || Sync?.Host is not { } host || _working) return;
+            if (_now() - link.Since >= LinkLasts) { _link = null; return; }
+            // Any website can make such a link. Another device's code only leads to a question, and a recovery code would not.
+            string code = SyncDesk.Read(link.Text) is { Kind: SyncCodeKind.Pairing } read ? read.ToString() : "";
+            if (Front is WelcomePage) { _link = null; JoinNew(code); return; }
+            if (!host.IsOpen || host is { Loop: null, Problem: null, IsJoining: false, IsOff: false }) return;   // it comes back here when that is known
+            var open = _layers.Select(l => l.View).OfType<SyncingPage>().ToArray();
+            if (open.Any(p => p.IsBusy)) return;
+            _link = null;
+            if (host.Loop != null) { Watch(JoinAnother(code)); return; }
+            foreach (var page in open) Close(page);
+            SyncingPage.Show(this, code: host.IsOff ? code : null);
+        }
+
+        private async Task JoinAnother(string code)
+        {
+            if (await Dialogs.Ask(this, Kit.W["Phone_SyncWith"], Kit.W["Phone_SyncAnother"], "sync", Kit.W["Phone_Continue"])) JoinNew(code);
+        }
+
+        /// <summary>Everything is on another device. It comes into a new Killendar, with the code from there or the one from paper.</summary>
+        /// <param name="code">What the camera has read. Null for somebody who types it.</param>
+        internal void JoinNew(string? code = null)
+        {
+            string before = EventStore.ActiveFile;
+            string? file = null;
+            PutAway();
+            _ = Work(() =>
+            {
+                file = EventStore.CreateKillendar("Killendar");
+                EventStore.SetActive(file);
+                Store.Open(EventStore.ActivePath);
+            }, () => { Opened(); SyncingPage.Show(this, enter: true, code: code); }, ex =>
+            {
+                Store.Close();
+                if (file != null) EventStore.DeleteKillendar(file);
+                EventStore.SetActive(before);
+                CloseAll();
+                OpenCalendar();
+                Toast(Kit.W.Of("Kc_CreateFailed", ex.Message));
+            });
         }
 
         // ---- What arrives ----

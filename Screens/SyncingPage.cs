@@ -38,6 +38,7 @@ namespace Killendar.Screens
         private (string Text, SyncTone Tone)? _own;
         private IPointer? _finger;
         private SyncLine? _said;
+        private string? _code;
         private bool _ended, _late;
 
         /// <summary>Whether there is anything to sync the open calendar with.</summary>
@@ -46,13 +47,18 @@ namespace Killendar.Screens
         /// <param name="app">The app it is in.</param>
         /// <param name="closed">What follows when it is closed.</param>
         /// <param name="enter">Whether somebody has a code already.</param>
-        internal static void Show(AppView app, Action? closed = null, bool enter = false)
+        /// <param name="code">That code, if the camera has read it. Then its card comes at once.</param>
+        internal static void Show(AppView app, Action? closed = null, bool enter = false, string? code = null)
         {
             if (!IsThere(app)) return;
-            var page = new SyncingPage(app);
+            var page = new SyncingPage(app) { _code = code };
             app.Show(page, closed);
-            if (enter) page._desk.Open(SyncPage.Enter);
+            if (enter || code != null) page._desk.Open(SyncPage.Enter);
+            if (code != null) app.Watch(page._desk.Enter(code));
         }
+
+        /// <summary>Something is being done that must not be cut off.</summary>
+        internal bool IsBusy => _desk.IsBusy;
 
         private SyncingPage(AppView app) : base(app)
         {
@@ -320,6 +326,7 @@ namespace Killendar.Screens
             Head(Text("EnterCode"));
             Add(Words(Text("EnterText")));
             var (field, box) = Code(Text("CodeLabel"));
+            box.Text = _code;
             Add(Caption(Text("CodeLabel")));
             Add(field);
             Add(Caption(Text("DeviceName")));
@@ -327,7 +334,8 @@ namespace Killendar.Screens
             void Go() => App.Watch(_desk.Enter(box.Text ?? ""));
             Enters(box, Go);
             Add(Main("right", Text("Next"), Go));
-            Kit.Focus(box);
+            if (string.IsNullOrEmpty(_code)) Kit.Focus(box);   // or the keyboard comes out for a page that's gone in a moment
+            _code = null;
         }
 
         private void CardPage()

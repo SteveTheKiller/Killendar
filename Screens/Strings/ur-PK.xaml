@@ -78,6 +78,7 @@
     <sys:String x:Key="Str_Phone_BkPlain">اس کیلنڈر کا کوئی پاس ورڈ نہیں، اس لیے فولڈر کھول سکنے والا کوئی بھی اس کے بیک اپ پڑھ سکتا ہے۔</sys:String>
     <sys:String x:Key="Str_Phone_PrivacyPolicy">رازداری کی پالیسی</sys:String>
     <sys:String x:Key="Str_Phone_SyncWith">دوسری ڈیوائس کے ساتھ مطابقت پذیر کریں</sys:String>
+    <sys:String x:Key="Str_Phone_SyncAnother">یہ Killendar پہلے سے مطابقت پذیر ہے۔ دوسری ڈیوائس پر جو کچھ ہے، وہ ایک نئے Killendar میں آئے گا۔</sys:String>
     <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
     <sys:String x:Key="Str_Sync_NoPassword">اس Killendar کا یہاں کوئی پاس ورڈ نہیں ہے۔ اس فون کو استعمال کرنے والا کوئی بھی شخص اسے کھول سکتا ہے۔</sys:String>
     <sys:String x:Key="Str_Sync_Removed">یہ ڈیوائس {0} کی تاریخ کو مطابقت پذیری سے ہٹا دی گئی۔ یہ Killendar یہاں سے حذف کر دیا گیا۔</sys:String>

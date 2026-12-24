@@ -78,6 +78,7 @@
     <sys:String x:Key="Str_Phone_BkPlain">Tento kalendář nemá heslo, takže jeho zálohy může číst každý, kdo otevře složku.</sys:String>
     <sys:String x:Key="Str_Phone_PrivacyPolicy">Zásady ochrany soukromí</sys:String>
     <sys:String x:Key="Str_Phone_SyncWith">Synchronizovat s jiným zařízením</sys:String>
+    <sys:String x:Key="Str_Phone_SyncAnother">Tento Killendar se už synchronizuje. Co je v druhém zařízení, přijde do nového.</sys:String>
     <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
     <sys:String x:Key="Str_Sync_NoPassword">Tento Killendar tu nemá heslo. Otevřít ho může kdokoli, kdo používá tento telefon.</sys:String>
     <sys:String x:Key="Str_Sync_Removed">Toto zařízení bylo dne {0} odebráno ze synchronizace. Tento Killendar tu byl odstraněn.</sys:String>

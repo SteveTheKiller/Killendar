@@ -78,6 +78,7 @@
     <sys:String x:Key="Str_Phone_BkPlain">У этого календаря нет пароля, поэтому любой, кто может открыть папку, может прочитать его копии.</sys:String>
     <sys:String x:Key="Str_Phone_PrivacyPolicy">Политика конфиденциальности</sys:String>
     <sys:String x:Key="Str_Phone_SyncWith">Синхронизировать с другим устройством</sys:String>
+    <sys:String x:Key="Str_Phone_SyncAnother">Этот Killendar уже синхронизируется. То, что есть на другом устройстве, попадёт в новый.</sys:String>
     <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
     <sys:String x:Key="Str_Sync_NoPassword">У этого Killendar здесь нет пароля. Открыть его может любой, кто пользуется этим телефоном.</sys:String>
     <sys:String x:Key="Str_Sync_Removed">{0} это устройство было удалено из синхронизации. Этот Killendar здесь удалён.</sys:String>

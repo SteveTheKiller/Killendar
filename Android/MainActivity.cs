@@ -35,6 +35,8 @@ namespace Killendar.Phone
             | ConfigChanges.Keyboard | ConfigChanges.KeyboardHidden | ConfigChanges.Navigation | ConfigChanges.Density | ConfigChanges.FontScale | ConfigChanges.Locale | ConfigChanges.LayoutDirection)]
     // A Killendar has no type of its own, so other apps hand it on as plain bytes.
     [IntentFilter([Intent.ActionView, Intent.ActionSend], Categories = [Intent.CategoryDefault], DataMimeTypes = ["text/calendar", "text/x-vcalendar", "application/ics", "application/octet-stream"])]
+    // The code that another device shows for sync. Android only gives this app the website's links if the site names its signing key.
+    [IntentFilter([Intent.ActionView], Categories = [Intent.CategoryDefault, Intent.CategoryBrowsable], DataScheme = "https", DataHost = "killendar.net", DataPath = "/join", AutoVerify = true)]
     public sealed class MainActivity : AvaloniaMainActivity
     {
         private AppView? _app;
@@ -62,13 +64,14 @@ namespace Killendar.Phone
             if (intent != null) Take(intent);
         }
 
-        // A tapped reminder, or a file from another app.
+        // A tapped reminder, the code from another device's screen, or a file from another app.
         private async void Take(Intent intent)
         {
             if (_app is not { } app) return;
             try
             {
                 if (intent.GetStringExtra(ReminderAlarms.Key) is { } reminder) { app.OpenReminder(reminder); return; }
+                if (intent is { Action: Intent.ActionView, Data: { Scheme: "https" } link }) { app.OpenLink(link.ToString() ?? ""); return; }
                 var file = intent.Action switch
                 {
                     Intent.ActionView => intent.Data,

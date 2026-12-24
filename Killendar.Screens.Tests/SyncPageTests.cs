@@ -509,6 +509,113 @@ namespace Killendar.Screens.Tests
             await Look("UpToDate", "status");
         }, () => { Family(); Settings.Set("Locale", language); Settings.Set("Theme", theme); }, width, height);
 
+        // ---- The phone's camera reads the code and opens the app with it ----
+
+        private static async Task<string> Link(Phone phone, SecondDevice second)
+        {
+            await second.Desk.TurnOn();
+            await phone.Until(() => second.Desk.Invitation != null);
+            return second.Desk.LinkOf(second.Desk.Invitation!.Code);
+        }
+
+        [Fact]
+        public Task TheCameraShowsTheCardAndJoinsNothing() => Run(async (phone, second) =>
+        {
+            string link = await Link(phone, second);
+            Assert.StartsWith("https://killendar.net/join#", link, StringComparison.Ordinal);
+            await phone.Until(() => phone.App.Sync!.Host.IsOff);
+            phone.App.OpenLink(link);
+            await See(phone, "Join " + Pc + "?");
+            await Task.Delay(300);
+            phone.Settle();
+            Assert.Equal(SyncPage.Invite, second.Desk.Page);
+            phone.Tap("Join");
+            await SaysYes(phone, second);
+            await See(phone, "Join them?");
+            phone.Tap("Join them");
+            await See(phone, "Up to date.");
+        });
+
+        [Fact]
+        public Task ANewPhoneNeedsOnlyTheCamera() => Run(async (phone, second) =>
+        {
+            second.Store.Add(Phone.At(13, 15, "Dentist"));
+            phone.App.OpenLink(await Link(phone, second));
+            await See(phone, "Work, appointments: 1");
+            phone.Tap("Join");
+            await SaysYes(phone, second);
+            await phone.Until(() => Titles(phone).SequenceEqual(["Dentist"]));
+        }, () => { });
+
+        [Fact]
+        public Task TheLinkWaitsForThePasswordAndForItsTime() => Run(async (phone, second) =>
+        {
+            string link = await Link(phone, second);
+            phone.App.OpenLink(link);
+            phone.Settle();
+            await Task.Delay(300);
+            Assert.Null(Page(phone));
+            await Unlocked(phone);
+            await See(phone, "Join " + Pc + "?");
+
+            // Nobody remembers a code from an hour ago, and it doesn't work anymore.
+            phone.App.Lock();
+            phone.App.OpenLink(link);
+            phone.Settle();
+            phone.Now += TimeSpan.FromHours(1);
+            await Unlocked(phone);
+            await phone.Until(() => phone.App.Sync!.Host.IsOff);
+            await Task.Delay(300);
+            phone.Settle();
+            Assert.Null(Page(phone));
+        }, Locked);
+
+        private static Task Unlocked(Phone phone)
+        {
+            phone.Type("Password", "kitchen sink");
+            phone.Tap("Unlock");
+            return phone.Until(() => phone.App.Store.IsOpen && phone.App.Front is not UnlockPage);
+        }
+
+        /// <summary>One Killendar can't be in sync with two different ones, so the other one gets its own.</summary>
+        [Fact]
+        public Task WhatSyncsAlreadyStaysAsItIs() => Run(async (phone, second) =>
+        {
+            await Together(phone, second);
+            await second.Desk.Invite();
+            await phone.Until(() => second.Desk.Invitation != null);
+            string link = second.Desk.LinkOf(second.Desk.Invitation!.Code);
+            phone.App.OpenLink(link);
+            await phone.Until(() => phone.Shows("This Killendar syncs already."));
+            phone.Picture("sync-second");
+            phone.Tap("Cancel");
+            Assert.Single(EventStore.ListKillendars());
+            Assert.NotNull(phone.App.Sync!.Host.Loop);
+
+            phone.App.OpenLink(link);
+            await phone.Until(() => phone.Shows("This Killendar syncs already."));
+            phone.Tap("Continue");
+            await See(phone, "Join " + Pc + "?");
+            Assert.Equal(2, EventStore.ListKillendars().Count);
+            Assert.Empty(Titles(phone));
+            Assert.Equal("Killendar.kcal", EventStore.ActiveFile);
+        });
+
+        /// <summary>Any website can make a link. One with a recovery code in it must not bring in somebody else's appointments without a question.</summary>
+        [Theory]
+        [InlineData("https://killendar.net/join")]
+        [InlineData("https://killendar.net/join#")]
+        [InlineData("https://killendar.net/join#ABCD-EFGH")]
+        [InlineData(null)]
+        public Task OnlyAnotherDevicesCodeCounts(string? link) => Run(async (phone, second) =>
+        {
+            await phone.Until(() => phone.App.Sync!.Host.IsOff);
+            phone.App.OpenLink(link ?? "https://killendar.net/join#" + SyncCode.Make(SyncCodeKind.Recovery));
+            await See(phone, "That isn't a complete code.");
+            Assert.Equal("", Field(phone, "Code"));
+            Assert.Equal(0, second.Asked);
+        });
+
         /// <summary>.NET always says yes on Android, so the phone itself is asked. What waits goes out as soon as it has a network again.</summary>
         [Fact]
         public Task ItKnowsWhetherThereIsANetwork() => Run(async (phone, second) =>

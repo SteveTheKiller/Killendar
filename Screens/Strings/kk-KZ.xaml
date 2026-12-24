@@ -78,6 +78,7 @@
     <sys:String x:Key="Str_Phone_BkPlain">Бұл күнтізбенің құпиясөзі жоқ, сондықтан қалтаны аша алатын кез келген адам оның көшірмелерін оқи алады.</sys:String>
     <sys:String x:Key="Str_Phone_PrivacyPolicy">Құпиялық саясаты</sys:String>
     <sys:String x:Key="Str_Phone_SyncWith">Басқа құрылғымен синхрондау</sys:String>
+    <sys:String x:Key="Str_Phone_SyncAnother">Бұл Killendar синхрондалып тұр. Басқа құрылғыдағы деректер жаңа Killendar ішіне түседі.</sys:String>
     <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
     <sys:String x:Key="Str_Sync_NoPassword">Бұл Killendar үшін мұнда құпия сөз жоқ. Осы телефонды пайдаланатын кез келген адам оны аша алады.</sys:String>
     <sys:String x:Key="Str_Sync_Removed">Бұл құрылғы {0} күні синхрондаудан шығарылды. Бұл Killendar осы жерден жойылды.</sys:String>
