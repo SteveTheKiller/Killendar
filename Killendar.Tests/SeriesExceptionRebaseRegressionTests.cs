@@ -12,6 +12,25 @@ namespace Killendar.Tests
     public sealed class SeriesExceptionRebaseRegressionTests
     {
         [Fact]
+        public void WhatNoLongerRepeatsLeavesNoChangedDateBehind()
+        {
+            using var fixture = new CalendarFixture();
+            var store = fixture.Store;
+            var start = new DateTime(2026, 1, 5, 9, 0, 0);
+            store.Add(new CalendarEvent { Title = "Standup", Start = start, End = start.AddHours(1), Repeat = RepeatFreq.Weekly, RepeatDays = [DayOfWeek.Monday], RepeatCount = 3, ExtraDates = [new DateTime(2026, 1, 8)] });
+            var extra = store.GetOnDay(new DateTime(2026, 1, 8)).Single().Clone(); extra.Title = "Changed"; store.SaveOccurrence(extra);
+            Assert.Null(store.LoadError);
+
+            var once = store.GetOnDay(start).Single().Clone(); once.Repeat = RepeatFreq.None;
+            store.UpdateSeries(once);
+
+            // Nobody could have edited the other one anymore, because its series is gone.
+            Assert.Null(store.LoadError);
+            Assert.Equal("Standup", Assert.Single(store.Events).Title);
+            Assert.Empty(store.Events.Single().ExtraDates);
+        }
+
+        [Fact]
         public void MovingMondaySeriesToTuesdayMovesItsEditedOccurrence()
         {
             using var fixture = new CalendarFixture();

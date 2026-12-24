@@ -147,7 +147,7 @@ namespace Killendar.Services
                 tail.End = (here.ToUniversalTime() + (master.End.ToUniversalTime() - master.Start.ToUniversalTime())).ToLocalTime();
             }
             else tail.End = nominal + (master.End - master.Start);
-            if (NominalDuration.HasValue(tail)) tail.End = NominalDuration.EndAfterStartChange(tail, tail.Start);
+            if (NominalDuration.SaysEnd(tail)) tail.End = NominalDuration.EndAfterStartChange(tail, tail.Start);
             tail.Created = tail.Modified = head.Modified = DateTime.UtcNow;
 
             if (master.RepeatCount > 0)
@@ -186,12 +186,29 @@ namespace Killendar.Services
                 Upsert(head);
                 Upsert(tail);
                 foreach (var row in moved) Upsert(row);
+                SayTogether(head.Id, tail.Id);
                 tx.Commit();
+                _cut = (head.Id, tail.Id);
                 _events[_events.FindIndex(e => e.Id == master.Id)] = head;
                 _events.Add(tail);
                 foreach (var row in moved) _events[_events.FindIndex(e => e.Id == row.Id)] = row;
             });
             return new Split { Failed = LoadError != null, Master = master, Tail = tail, MovedFrom = movedFrom };
+        }
+
+        /// <summary>The two halves of the change that's being recorded, for its undo step.</summary>
+        private (Guid Head, Guid Tail)? _cut;
+
+        /// <summary>For sync: these two make sense only together, and nothing in their rows says so.
+        /// It stays until they were reported.</summary>
+        private void SayTogether(Guid head, Guid tail)
+        {
+            if (!TableExists("sync_with")) return;
+            using var cmd = _db!.CreateCommand();
+            cmd.CommandText = "INSERT INTO sync_with(row, other) VALUES ($row, $other)";
+            cmd.Parameters.AddWithValue("$row", tail.ToString());
+            cmd.Parameters.AddWithValue("$other", head.ToString());
+            cmd.ExecuteNonQuery();
         }
     }
 }

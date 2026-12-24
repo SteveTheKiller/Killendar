@@ -47,11 +47,12 @@ namespace Killendar.Services
             var taken = new HashSet<DateTime>();
             foreach (var occurrence in ExpandUnshifted(master, wideFrom, wideTo))
             {
-                var nominalDay = occurrence.Start.Date;
+                var nominalDay = DayThere(master, occurrence.Start);
                 var moved = Shifted(occurrence, master);
-                if (moved.Start.Date != nominalDay && (taken.Contains(moved.Start.Date) || FallsOn(master, moved.Start.Date)))
+                var day = DayThere(master, moved.Start);
+                if (day != nominalDay && (taken.Contains(day) || FallsOn(master, day)))
                     continue;
-                taken.Add(moved.Start.Date);
+                taken.Add(day);
                 if (moved.Start < to && moved.End > from) yield return moved;
             }
         }
@@ -60,11 +61,19 @@ namespace Killendar.Services
         private static bool FallsOn(CalendarEvent master, DateTime day)
         {
             if (WorkSchedule.IsDayOff(day)) return false;
-            var end = day == DateTime.MaxValue.Date ? DateTime.MaxValue : day.AddDays(1);
-            foreach (var occurrence in ExpandUnshifted(master, day, end))
-                if (occurrence.Start.Date == day) return true;
+            // A day there lies across two or three of the days here.
+            int around = UsesTimeBasis(master) && !master.AllDay ? 1 : 0;
+            var from = day <= DateTime.MinValue.Date.AddDays(around) ? DateTime.MinValue : day.AddDays(-around);
+            var end = day >= DateTime.MaxValue.Date.AddDays(-around) ? DateTime.MaxValue : day.AddDays(1 + around);
+            foreach (var occurrence in ExpandUnshifted(master, from, end))
+                if (DayThere(master, occurrence.Start) == day) return true;
             return false;
         }
+
+        /// <summary>The date of a start on the series' own clock. Saturday evening here can be Sunday
+        /// there, and it's their weekend that the series keeps off.</summary>
+        private static DateTime DayThere(CalendarEvent master, DateTime start) =>
+            UsesTimeBasis(master) && !master.AllDay ? ToTimeBasis(master, start).Date : start.Date;
 
         /// <summary>Where a date of the series is shown: <paramref name="nominal"/> (the local
         /// start the pattern gives), moved off a day off when the series says so.</summary>
@@ -83,22 +92,24 @@ namespace Killendar.Services
         internal static CalendarEvent Shifted(CalendarEvent occurrence, CalendarEvent master)
         {
             int direction = master.RepeatShift;
-            var day = occurrence.Start.Date;
+            var nominalDay = DayThere(master, occurrence.Start);
+            var day = nominalDay;
             for (int step = 0; step < ShiftReach && WorkSchedule.IsDayOff(day); step++)
             {
                 if ((direction > 0 && day >= DateTime.MaxValue.Date) || (direction < 0 && day <= DateTime.MinValue.Date)) return occurrence;
                 day = day.AddDays(Math.Sign(direction));
             }
-            if (WorkSchedule.IsDayOff(day) || day == occurrence.Start.Date) return occurrence;
-            var delta = day - occurrence.Start.Date;
+            if (WorkSchedule.IsDayOff(day) || day == nominalDay) return occurrence;
+            var delta = day - nominalDay;
             try
             {
                 if (UsesTimeBasis(master) && !master.AllDay)
                 {
                     var length = occurrence.End.ToUniversalTime() - occurrence.Start.ToUniversalTime();
-                    var start = FromTimeBasis(master, ToTimeBasis(master, occurrence.Start) + delta).ToLocalTime();
-                    occurrence.Start = start;
-                    occurrence.End = (start.ToUniversalTime() + length).ToLocalTime();
+                    var there = ToTimeBasis(master, occurrence.Start) + delta;
+                    var start = FromTimeBasis(master, there).ToLocalTime();
+                    var end = NominalDuration.FollowsClock(master) ? NominalDuration.EndLocal(master, there) : (start.ToUniversalTime() + length).ToLocalTime();
+                    (occurrence.Start, occurrence.End) = (start, end);
                 }
                 else
                 {
@@ -151,7 +162,7 @@ namespace Killendar.Services
                     {
                         var utc = FromTimeBasis(master, nominal);
                         start = utc.ToLocalTime();
-                        end = NominalDuration.HasValue(master) ? NominalDuration.EndLocal(master, nominal) : (utc + duration).ToLocalTime();
+                        end = NominalDuration.SaysEnd(master) ? NominalDuration.EndLocal(master, nominal) : (utc + duration).ToLocalTime();
                     }
                     else
                     {
@@ -345,6 +356,10 @@ namespace Killendar.Services
             return DateTime.SpecifyKind(anchor, DateTimeKind.Local).ToUniversalTime();
         }
 
+        /// <summary>What comes out of here when a date can't be worked out: the series doesn't fall there, or this computer
+        /// doesn't know the time zone.</summary>
+        internal static bool CantTell(Exception ex) => ex is InvalidOperationException or ArgumentException or TimeZoneNotFoundException or InvalidTimeZoneException;
+
         internal static long OccurrenceKey(CalendarEvent master, CalendarEvent row) => master.AllDay
             ? (row.OccurrenceAnchor.HasValue && row.OccurrenceBasis == OccurrenceTimeBasis.Date
                 ? row.OccurrenceAnchor.Value.Date : (row.OccurrenceStart ?? row.Start).Date).Ticks
@@ -424,6 +439,13 @@ namespace Killendar.Services
                 catch (ArgumentOutOfRangeException) { continue; }
                 if (utc == expectedUtc) return candidate.Start;
             }
+            // The extra dates aren't in the pattern. They have its time of day.
+            var clock = SeriesClockStart(master).TimeOfDay;
+            foreach (var day in master.ExtraDates)
+            {
+                var start = day.Date + clock;
+                if (start >= from && start <= to && FromTimeBasis(master, start) == expectedUtc) return start;
+            }
             throw new InvalidOperationException("The original recurrence occurrence could not be located in its source time basis.");
         }
 
@@ -452,7 +474,7 @@ namespace Killendar.Services
                 try
                 {
                     utc = FromTimeBasis(master, candidate.Start);
-                    endUtc = NominalDuration.HasValue(master)
+                    endUtc = NominalDuration.SaysEnd(master)
                         ? NominalDuration.EndLocal(master, candidate.Start).ToUniversalTime() : utc + duration;
                 }
                 catch (ArgumentOutOfRangeException) { continue; }

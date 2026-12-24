@@ -53,10 +53,18 @@ namespace Killendar.Services
             using var r = cmd.ExecuteReader();
             while (r.Read())
             {
-                try { if (JsonSerializer.Deserialize(r.GetString(0), DeletedJson.For<CalendarEvent>()) is CalendarEvent t) list.Add(t); }
-                catch (JsonException) { /* an unreadable template is skipped, not fatal */ }
+                if (ReadTemplate(r.GetString(0)) is CalendarEvent t) list.Add(t);   // an unreadable template is skipped, not fatal
             }
             return list;
+        }
+
+        /// <summary>A template holds times of day. They're read without the offset that some were saved with, or
+        /// a computer in another time zone would have another hour.</summary>
+        private static CalendarEvent? ReadTemplate(string json)
+        {
+            json = System.Text.RegularExpressions.Regex.Replace(json, "(\"(?:Start|End)\":\"[^\"]*?)(?:Z|[+-]\\d\\d:\\d\\d)\"", "$1\"");
+            try { return JsonSerializer.Deserialize(json, DeletedJson.For<CalendarEvent>()); }
+            catch (JsonException) { return null; }
         }
 
         public string? DeleteTemplate(string name)

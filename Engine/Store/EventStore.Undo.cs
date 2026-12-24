@@ -23,6 +23,8 @@ namespace Killendar.Services
         private sealed class UndoStep
         {
             internal readonly List<(Guid Id, CalendarEvent? Before, CalendarEvent? After)> Rows = [];
+            /// <summary>The two halves, if it cut a series.</summary>
+            internal (Guid Head, Guid Tail)? Cut;
         }
 
         private readonly LinkedList<UndoStep> _undo = new();
@@ -37,6 +39,27 @@ namespace Killendar.Services
             _redo.Clear();
         }
 
+        /// <summary>
+        /// Somebody else has changed these rows, so a step that touches one of them would put back what
+        /// was there before that. It goes, and so does every older step that shares a row with it, because
+        /// the steps no longer follow each other. What only touches other rows can still be undone.
+        /// </summary>
+        private void ForgetSteps(HashSet<Guid> changed)
+        {
+            foreach (bool undone in new[] { false, true })
+            {
+                var rows = new HashSet<Guid>(changed);
+                var kept = new List<UndoStep>();
+                // The next one to go through comes first, in both directions.
+                foreach (var step in undone ? _redo : _undo.Reverse())
+                    if (step.Rows.Any(r => rows.Contains(r.Id))) rows.UnionWith(step.Rows.Select(r => r.Id));
+                    else kept.Add(step);
+                kept.Reverse();
+                if (undone) { _redo.Clear(); foreach (var step in kept) _redo.Push(step); }
+                else { _undo.Clear(); foreach (var step in kept) _undo.AddLast(step); }
+            }
+        }
+
         private void Recorded(Action change) => Recorded(() => { change(); return 0; });
 
         /// <summary>Runs one user change and records the rows it replaced, added or removed.</summary>
@@ -44,10 +67,11 @@ namespace Killendar.Services
         {
             var before = new Dictionary<Guid, CalendarEvent>(_events.Count);
             foreach (var ev in _events) before[ev.Id] = ev;
+            _cut = null;
             T result = change();
             if (LoadError != null) return result;   // the write failed and the mirror was reloaded
 
-            var step = new UndoStep();
+            var step = new UndoStep { Cut = _cut };
             var after = new Dictionary<Guid, CalendarEvent>(_events.Count);
             foreach (var ev in _events) after[ev.Id] = ev;
             foreach (var pair in before)
@@ -109,6 +133,7 @@ namespace Killendar.Services
                             cmd.ExecuteNonQuery();
                         }
                     }
+                    if (step.Cut is { } cut) SayTogether(cut.Head, cut.Tail);
                     tx.Commit();
                 }
                 // The mirror follows only once the database has the step.

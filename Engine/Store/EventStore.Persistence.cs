@@ -64,6 +64,8 @@ namespace Killendar.Services
         /// <summary>Returns the rows that are on another clock than the file has them (EventStore.Clock.cs).</summary>
         private List<CalendarEvent> LoadIntoMemory()
         {
+            _unread = true;
+            long version = FileVersion();   // first, so a change that comes in meanwhile is noticed the next time
             var list = new List<CalendarEvent>();
             var available = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             using (var schema = _db!.CreateCommand())
@@ -143,8 +145,22 @@ namespace Killendar.Services
             var moved = KeepClocks(list);
             _events = list;
             _readIn = TimeZoneInfo.Local.Id;
+            _fileVersion = version;
+            _unread = _unpublished = false;
             ForgetHistory();   // every row is a new object now; recorded steps no longer match
             return moved;
+        }
+
+        /// <summary>True when the appointments in memory aren't the file's, because reading it failed.
+        /// They must not be taken for what somebody left in the calendar.</summary>
+        private bool _unread;
+        /// <summary>SQLite's own number, which changes when another program has written to the file.</summary>
+        private long _fileVersion;
+        private long FileVersion()
+        {
+            using var cmd = _db!.CreateCommand();
+            cmd.CommandText = "PRAGMA data_version";
+            return (long)cmd.ExecuteScalar()!;
         }
 
         /// <summary>Re-reads the open database. Public because the unlock and switch paths call
@@ -278,7 +294,7 @@ namespace Killendar.Services
         public void Add(CalendarEvent ev) => Recorded(() =>
         {
             ev.Created = ev.Modified = DateTime.UtcNow;
-            FitMonthWeek(ev);
+            FitRule(ev);
             _events.Add(ev);
             Commit(() => Upsert(ev));
         });
@@ -293,7 +309,7 @@ namespace Killendar.Services
                     System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(new RequestFingerprint(
                         ev.Title, ev.Start, ev.End, ev.AllDay, ev.Location, ev.Description, ev.Categories), EngineJson.Plain.For<RequestFingerprint>())));
                 ev.Created = ev.Modified = DateTime.UtcNow;
-                FitMonthWeek(ev);
+                FitRule(ev);
                 bool saved = Commit(() =>
                 {
                     using var transaction = _db!.BeginTransaction();
@@ -345,7 +361,7 @@ namespace Killendar.Services
             if (!_events[idx].IsSeries && !ev.IsOverride && Recurrence.UsesTimeBasis(ev) &&
                 Recurrence.FromTimeBasis(ev, ev.RepeatAnchor!.Value) != ev.Start.ToUniversalTime())
                 ev.RepeatAnchor = Recurrence.ToTimeBasis(ev, ev.Start);
-            FitMonthWeek(ev);
+            FitRule(ev);
             ev.Modified = DateTime.UtcNow;
             _events[idx] = ev;
             Commit(() => Upsert(ev));
@@ -430,6 +446,8 @@ namespace Killendar.Services
                     var physicalDuration = edited.End.ToUniversalTime() - edited.Start.ToUniversalTime();
                     if (physicalDuration <= TimeSpan.Zero) physicalDuration = TimeSpan.FromHours(1);
                     updated.End = (updated.Start.ToUniversalTime() + physicalDuration).ToLocalTime();
+                    if (NominalDuration.FollowsClock(master) && updated.DurationDays == 0)
+                        updated.DurationTimeTicks = NominalDuration.OnItsClock(master, edited.Start, edited.End);
                     delta = updated.Start - master.Start;
                 }
                 else if (updated.AllDay)
@@ -439,17 +457,17 @@ namespace Killendar.Services
                     updated.RepeatZoneId = "";
                 }
                 updated.Repeat         = edited.Repeat;
-                if (NominalDuration.HasValue(updated))
+                if (NominalDuration.SaysEnd(updated))
                     updated.End = NominalDuration.EndAfterStartChange(updated, updated.Start);
                 updated.RepeatInterval = edited.RepeatInterval > 0 ? edited.RepeatInterval : 1;
                 updated.RepeatDays     = [.. edited.RepeatDays ?? []];
                 updated.RepeatMonthWeek = edited.RepeatMonthWeek;
-                updated.ExtraDates      = [.. (edited.ExtraDates ?? []).Select(d => d.Date).Distinct()];
+                updated.ExtraDates      = updated.IsSeries ? [.. (edited.ExtraDates ?? []).Select(d => d.Date).Distinct()] : [];
                 updated.RepeatShift     = Math.Sign(edited.RepeatShift);
-                FitMonthWeek(updated);   // the series may have moved to another week of the month
                 updated.RepeatUntil    = edited.RepeatUntil;
                 updated.RepeatUntilExact = edited.AllDay == master.AllDay &&
                     edited.RepeatUntil?.Date == master.RepeatUntil?.Date ? master.RepeatUntilExact : null;
+                FitRule(updated);   // the series may have moved to another week of the month
                 updated.RepeatCount    = edited.RepeatCount;
                 updated.Modified       = DateTime.UtcNow;
 
@@ -481,7 +499,8 @@ namespace Killendar.Services
                 var removed = new HashSet<Guid>();
                 foreach (var exception in _events.Where(e => e.SeriesId == master.Id))
                 {
-                    if (!exception.OccurrenceStart.HasValue)
+                    // Without a series, nobody could edit a changed date anymore.
+                    if (!exception.OccurrenceStart.HasValue || !updated.IsSeries)
                     {
                         removed.Add(exception.Id);
                         continue;
@@ -563,6 +582,7 @@ namespace Killendar.Services
                 row.RepeatCount = 0;
                 row.SkipDates = [];
                 row.SkipOccurrences = [];
+                if (row.DurationDays == 0) row.DurationTimeTicks = 0;   // the series' own, and this date says when it ends
                 Upsert(row);
                 if (existing == null) _events.Add(row);
                 else _events[_events.FindIndex(e => e.Id == existing.Id)] = row;
@@ -634,9 +654,16 @@ namespace Killendar.Services
         }
 
         /// <summary>A monthly weekday repeat names the weekday and week of its own start, on the
-        /// series' clock, so a moved start (or a stale panel choice) cannot save a rule that skips it.</summary>
-        private static void FitMonthWeek(CalendarEvent ev) =>
+        /// series' clock, so a moved start (or a stale panel choice) cannot save a rule that skips it.
+        /// And a last day that was chosen here is one here, whatever clock the series is on.</summary>
+        private static void FitRule(CalendarEvent ev)
+        {
             ev.RepeatMonthWeek = ev.Repeat == RepeatFreq.Monthly
                 ? Recurrence.FitMonthWeek(Recurrence.SeriesClockStart(ev), ev.RepeatMonthWeek) : 0;
+            SayLastMoment(ev);
+            // A length on the series' clock follows from its start and end, and only a series on another clock has one.
+            if (ev.DurationDays == 0 && ev.DurationTimeTicks > 0)
+                ev.DurationTimeTicks = ev.IsSeries && Recurrence.UsesTimeBasis(ev) ? NominalDuration.OnItsClock(ev, ev.Start, ev.End) : 0;
+        }
     }
 }

@@ -8,6 +8,19 @@ namespace Killendar.Services
     {
         internal static bool HasValue(CalendarEvent ev) => ev.DurationDays > 0;
 
+        /// <summary>True when the length is a time on the series' own clock: a night shift that ends at six
+        /// does so in the night of a clock change too. That's how a series on this computer's clock works, and
+        /// one that was made on another computer's keeps it. It has no whole days, only the time.</summary>
+        internal static bool FollowsClock(CalendarEvent ev) =>
+            ev.DurationDays == 0 && ev.DurationTimeTicks > 0 && Recurrence.UsesTimeBasis(ev);
+
+        /// <summary>True when <see cref="EndLocal"/> says when a date ends, and not the length of the first one.</summary>
+        internal static bool SaysEnd(CalendarEvent ev) => HasValue(ev) || FollowsClock(ev);
+
+        /// <summary>From one time to another on the series' own clock, or 0.</summary>
+        internal static long OnItsClock(CalendarEvent master, DateTime start, DateTime end) =>
+            Math.Max(0, (Recurrence.ToTimeBasis(master, end) - Recurrence.ToTimeBasis(master, start)).Ticks);
+
         internal static DateTime SourceStart(CalendarEvent ev, DateTime localStart)
         {
             if (!Recurrence.UsesTimeBasis(ev)) return DateTime.SpecifyKind(localStart, DateTimeKind.Unspecified);
@@ -21,6 +34,7 @@ namespace Killendar.Services
 
         internal static DateTime EndLocal(CalendarEvent ev, DateTime nominalStart)
         {
+            if (FollowsClock(ev)) return Recurrence.FromTimeBasis(ev, nominalStart.AddTicks(ev.DurationTimeTicks)).ToLocalTime();
             var boundary = nominalStart.AddDays(ev.DurationDays);
             var utc = Recurrence.UsesTimeBasis(ev) ? Recurrence.FromTimeBasis(ev, boundary)
                 : DateTime.SpecifyKind(boundary, DateTimeKind.Local).ToUniversalTime();

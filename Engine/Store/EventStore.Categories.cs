@@ -136,6 +136,10 @@ namespace Killendar.Services
                 cmd.Parameters.AddWithValue("$new", newName);
                 cmd.Parameters.AddWithValue("$old", oldName);
                 cmd.ExecuteNonQuery();
+                // For sync, or it would look like one that was deleted and another one that's new.
+                if (!TableExists("sync_names")) return;
+                cmd.CommandText = "UPDATE OR REPLACE sync_names SET name = $new WHERE name = $old";
+                cmd.ExecuteNonQuery();
             });
         }
 
@@ -337,6 +341,9 @@ namespace Killendar.Services
         public bool IsImporting => _importing || System.Threading.Volatile.Read(ref _importsPending) > 0;
         private volatile bool _importing;
         private int _importsPending;   // raised before waiting on the gate, so a lock cannot slip in between
+        /// <summary>An import is in the file and not in memory yet. Until PublishImport, whoever compares the two would find
+        /// that everything in it had been deleted.</summary>
+        private volatile bool _unpublished;
         private readonly object _writeGate = new();
         internal object WriteGate => _writeGate;
 
@@ -356,7 +363,7 @@ namespace Killendar.Services
                 {
                     _importing = true;
                     plan.BackupError = BackupNowWithError(DateTime.Now).Error;   // best effort, reported through the plan
-                    try { WriteRows(plan, cancel, afterRow); }
+                    try { WriteRows(plan, cancel, afterRow); _unpublished = true; }
                     finally { _importing = false; }
                 }
             }
@@ -395,6 +402,7 @@ namespace Killendar.Services
         public int PublishImport(ImportPlan plan) => Recorded(() =>
         {
             Show(plan);
+            _unpublished = false;
             LoadError = null;
             Changed?.Invoke();
             return plan.Fresh.Count;

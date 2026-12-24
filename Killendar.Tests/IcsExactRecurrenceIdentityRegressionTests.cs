@@ -12,7 +12,7 @@ namespace Killendar.Tests
     public class IcsExactRecurrenceIdentityRegressionTests
     {
         [Fact]
-        public void ExactUntilPersistsAcrossUnchangedSeriesEditAndDateChangeClearsIt()
+        public void ExactUntilPersistsAcrossUnchangedSeriesEditAndDateChangeReplacesIt()
         {
             WithStore((store, path) =>
             {
@@ -30,7 +30,8 @@ namespace Killendar.Tests
                 edit = Assert.Single(store.Events).Clone();
                 edit.RepeatUntil = new DateTime(2026, 11, 3);
                 store.UpdateSeries(edit);
-                Assert.Null(Assert.Single(store.Events).RepeatUntilExact);
+                // The series is on UTC's clock, and the day was chosen on this computer's.
+                Assert.Equal(new DateTime(2026, 11, 3, 23, 59, 59, DateTimeKind.Local).ToUniversalTime(), Assert.Single(store.Events).RepeatUntilExact);
             });
         }
 

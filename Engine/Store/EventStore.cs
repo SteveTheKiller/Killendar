@@ -204,6 +204,8 @@ namespace Killendar.Services
                 _db = db;
                 _events = candidate._events;
                 _readIn = candidate._readIn;
+                _fileVersion = candidate._fileVersion;
+                _unread = false;
                 _password = string.IsNullOrEmpty(password) ? null : password;
                 _file = path;
             }
@@ -305,6 +307,7 @@ namespace Killendar.Services
             _password = null;
             _file = "";
             _events = [];   // a closed (or locked) calendar keeps nothing readable in memory
+            _unpublished = false;
             ForgetHistory();
             // Dispose does NOT release the file handle - the pool keeps it. Anything that swaps
             // the file underneath (password change, switching Killendars) needs this.
