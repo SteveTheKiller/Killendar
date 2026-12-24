@@ -31,7 +31,15 @@
     <PackageReference Include="SQLitePCLRaw.provider.e_sqlcipher" Version="2.1.11" />
   </ItemGroup>
 
+  <!-- What Killendar and KillerNotes share to keep devices the same: the format, encryption, merging
+       and the ways to send it. It comes from KillerUI. Killendar's own part is Store\EventStore.Sync*.cs. -->
+  <ItemGroup>
+    <Compile Include="..\Sync\*.cs" LinkBase="Sync" />
+  </ItemGroup>
+
   <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <!-- The framework's own, for the way over our server. -->
+    <Reference Include="System.Net.Http" />
     <PackageReference Include="System.Text.Json" Version="10.0.16" />
     <!-- The same inventory pins as the app: patched versions, nothing compiled or shipped. -->
     <PackageReference Include="System.Net.Http" Version="4.3.4" ExcludeAssets="all" />

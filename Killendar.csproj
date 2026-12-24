@@ -58,6 +58,9 @@
     <EmbeddedResource Remove="Engine\**;Killendar.Engine.Tests\**;Linux\**;Killendar.Linux.Tests\**" />
     <None Remove="Engine\**;Killendar.Engine.Tests\**;Linux\**;Killendar.Linux.Tests\**" />
     <Page Remove="Linux\**;Killendar.Linux.Tests\**" />
+    <!-- Compiled into Killendar.Engine. -->
+    <Compile Remove="Sync\**" />
+    <None Remove="Sync\**" />
   </ItemGroup>
 
   <!-- The phone app and its screens are projects of their own. None of it is in the Windows app. -->
