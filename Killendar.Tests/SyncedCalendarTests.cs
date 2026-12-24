@@ -823,7 +823,8 @@ namespace Killendar.Tests
         public void ACategoryThatBothHadBeforeSyncCanBeRenamedToo()
         {
             using var them = new SyncedCalendars();
-            var pc = them.Add(s => { Define(s); s.Add(In("Work")); });
+            // Without the colors a calendar starts with, nothing comes to the laptop that it doesn't have.
+            var pc = them.Add(s => { foreach (var (name, _) in s.ListCategories()) s.DeleteCategory(name); Define(s); s.Add(In("Work")); });
             var laptop = them.Add(s => { Define(s); s.Add(In("Work", "Hairdresser")); });
             them.Sync();
 

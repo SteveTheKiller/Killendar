@@ -499,8 +499,7 @@ namespace Killendar.Services
                 var removed = new HashSet<Guid>();
                 foreach (var exception in _events.Where(e => e.SeriesId == master.Id))
                 {
-                    // Without a series, nobody could edit a changed date anymore.
-                    if (!exception.OccurrenceStart.HasValue || !updated.IsSeries)
+                    if (!exception.OccurrenceStart.HasValue)
                     {
                         removed.Add(exception.Id);
                         continue;

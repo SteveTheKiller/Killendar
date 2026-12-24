@@ -31,6 +31,24 @@ namespace Killendar.Tests
         }
 
         [Fact]
+        public void ASeriesThatBecomesItsFirstDateDoesNotKeepAChangedOneBesideIt()
+        {
+            using var fixture = new CalendarFixture();
+            var store = fixture.Store;
+            var start = new DateTime(2026, 1, 5, 9, 0, 0);
+            store.Add(new CalendarEvent { Title = "Standup", Start = start, End = start.AddHours(1), Repeat = RepeatFreq.Weekly, RepeatDays = [DayOfWeek.Monday], RepeatCount = 3 });
+            var first = store.GetOnDay(start).Single().Clone(); first.Title = "Changed"; store.SaveOccurrence(first);
+            Assert.Null(store.LoadError);
+
+            var once = store.Events.Single(e => e.IsSeries).Clone(); once.Repeat = RepeatFreq.None;
+            store.UpdateSeries(once);
+
+            Assert.Null(store.LoadError);
+            Assert.Equal("Standup", Assert.Single(store.GetOnDay(start)).Title);
+            Assert.Single(store.Events);
+        }
+
+        [Fact]
         public void MovingMondaySeriesToTuesdayMovesItsEditedOccurrence()
         {
             using var fixture = new CalendarFixture();
