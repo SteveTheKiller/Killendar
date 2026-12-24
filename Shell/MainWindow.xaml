@@ -378,7 +378,7 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
-                        <Border x:Name="ContentPaneGrain" Grid.RowSpan="2" IsHitTestVisible="False" Opacity="0.20" Visibility="{DynamicResource FilmGrainVisibility}" Panel.ZIndex="-1" CornerRadius="{DynamicResource CalendarCardCornerRadius}">
+                        <Border x:Name="ContentPaneGrain" Grid.RowSpan="2" IsHitTestVisible="False" Opacity="{DynamicResource PageGrainOpacity}" Visibility="{DynamicResource FilmGrainVisibility}" Panel.ZIndex="-1" CornerRadius="{DynamicResource CalendarCardCornerRadius}">
                             <Border.Background>
                                 <ImageBrush x:Name="GrainBrush" TileMode="Tile" ViewportUnits="Absolute"
                                             Viewport="0,0,256,256" Stretch="None"/>

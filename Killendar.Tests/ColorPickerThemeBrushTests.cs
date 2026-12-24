@@ -17,7 +17,7 @@ namespace Killendar.Tests
         private static readonly string[] Keys =
         {
             "SurfaceBrush", "AppBorderBrush", "InputBorderBrush", "PrimaryBrush", "BackgroundBrush",
-            "MutedTextBrush", "RowSelectedBrush", "PaneBrush", "TextBrush",
+            "MutedTextBrush", "RowSelectedBrush", "KeyCapBrush", "TextBrush",
         };
 
         [Fact]

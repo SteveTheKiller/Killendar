@@ -20,9 +20,11 @@
 
          CHECKED IS A FILL, not an outline. The accent OUTLINE is the confirm button's identity
          (OutlineButton); a chip wearing it would read as the primary action rather than as a
-         setting that is currently on. -->
+         setting that is currently on.
+
+         KeyCapBrush is the pane's color without the film grain that 98SE puts on its white panes. -->
     <Style x:Key="ChipToggle" TargetType="ToggleButton">
-        <Setter Property="Background" Value="{DynamicResource PaneBrush}"/>
+        <Setter Property="Background" Value="{DynamicResource KeyCapBrush}"/>
         <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>

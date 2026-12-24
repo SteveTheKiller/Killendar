@@ -180,7 +180,7 @@ namespace Killendar.Shell
                 // The theme's own base border, 0 on every theme: ContentPaneOutline draws the card's 1px edge, and
                 // a 1px border here drew a second one beside it.
                 ContentPane.SetResourceReference(Border.BorderThicknessProperty, "ContentPaneBaseBorderThickness");
-                ContentPaneGrain.Visibility = Visibility.Visible;
+                ContentPaneGrain.SetResourceReference(VisibilityProperty, "FilmGrainVisibility");   // the switch still hides it
             }
 
             // Taken off, not faded out: at no opacity it still has WPF measure and draw the whole calendar

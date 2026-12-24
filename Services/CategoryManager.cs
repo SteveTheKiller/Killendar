@@ -49,9 +49,8 @@ namespace Killendar.Services
         private static Color GuardAgainstPane(Color color)
         {
             if (ThemeManager.Current != Theme.SE98) return color;
-            if (Application.Current.TryFindResource("PaneBrush") is not SolidColorBrush pane)
+            if (Controls.GrainTexture.PlainColor(Application.Current.TryFindResource("PaneBrush")) is not Color bg)
                 return color;
-            Color bg = pane.Color;
             int distance = Math.Abs(color.R - bg.R) + Math.Abs(color.G - bg.G) + Math.Abs(color.B - bg.B);
             if (distance >= 54) return color;
             if (Application.Current.TryFindResource("PrimaryBrush") is not SolidColorBrush accent)

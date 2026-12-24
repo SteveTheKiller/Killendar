@@ -52,6 +52,8 @@
     <!-- A view tab's name a pixel higher than the padding leaves it, so in the 27px tab it has 6 over it and 5
          under, as KillerScan's does. The accent and hover lines keep their rows over the card's edge. -->
     <Thickness x:Key="ViewTabContentMargin">8,-2,6,0</Thickness>
+    <!-- The grain over the calendar's card (MainWindow.xaml, ContentPaneGrain). -->
+    <sys:Double x:Key="PageGrainOpacity">0.20</sys:Double>
     <SolidColorBrush x:Key="FooterBevelDarkBrush" Color="#00FFFFFF" po:Freeze="True"/>
     <SolidColorBrush x:Key="FooterBevelLightBrush" Color="#00FFFFFF" po:Freeze="True"/>
 </ResourceDictionary>

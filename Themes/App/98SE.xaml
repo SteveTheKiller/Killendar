@@ -56,5 +56,7 @@
     <!-- The calendar is a white client area on 98SE, as Windows 98 drew a document window. The family
          98SE pane is the gray face; Killendar keeps its calendar and dialogs on white. -->
     <SolidColorBrush x:Key="PaneBrush" Color="#FFFFFFFF" po:Freeze="True"/>
+    <!-- The card's own grain layer is off: here the grain is in the white brush itself (FieldGrainOpacity in Themes/98SE.xaml). -->
+    <sys:Double x:Key="PageGrainOpacity">0</sys:Double>
     <SolidColorBrush x:Key="FilenameBrush" Color="#FFE8E8E8" po:Freeze="True"/>
 </ResourceDictionary>
