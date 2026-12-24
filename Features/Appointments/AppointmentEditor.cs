@@ -46,7 +46,58 @@ namespace Killendar.Features
 
         /// <summary>Forgets the loaded appointment. Called when the panel closes, which is how
         /// Cancel, Esc and the panel chevron discard on purpose.</summary>
-        internal void Clear() { _editing = null; _nominalEnd = null; _baseline = null; }
+        internal void Clear() { _nominalEnd = null; _baseline = null; Edit(null); }
+
+        // ---- while something arrives from another device ----
+
+        /// <summary>Something waited because of <see cref="IsBusyWith"/>, and doesn't have to anymore.</summary>
+        internal Action? EditEnded { get; set; }
+        private bool _madeWait, _asking;
+
+        private void Edit(CalendarEvent? ev) { _editing = ev; LetIn(); }
+        private void LetIn() { if (!_madeWait) return; _madeWait = false; EditEnded?.Invoke(); }
+
+        /// <summary>Asked before a change from another device is shown: whether somebody has typed something into this
+        /// appointment, or is being asked about it. Then the change waits, and what they save doesn't write over it.</summary>
+        internal bool IsBusyWith(Guid row)
+        {
+            if (_editing == null || (_editing.Id != row && _editing.SeriesKey != row)) return false;
+            return (_asking || HasUnsavedChanges) && (_madeWait = true);
+        }
+
+        /// <summary>The calendar has changed, and it came from another device. A panel that nobody has typed into shows what's true
+        /// now, or closes if the appointment is gone. Saving it as it was would undo the change.</summary>
+        internal void Arrived()
+        {
+            if (_editing is not { } shown || _asking || HasUnsavedChanges) return;
+            if (Current(shown) is not { } now)
+            {
+                Clear();
+                _view.ClosePanel();
+                if (_store.GetById(shown.SeriesKey) == null) _view.SetStatus(string.Format(_view.Loc("Str_Status_Deleted"), shown.Title));
+                return;
+            }
+            // Something else has changed. Filling the boxes again would move the caret.
+            if (now.Id == shown.Id && now.Modified == shown.Modified && now.Categories == shown.Categories) return;
+            Fill(now);
+            Show();
+        }
+
+        /// <summary>The appointment as it is in the calendar now. One date of a series is known by its original date, because it gets
+        /// a row of its own, or loses it, when somebody changes only that date.</summary>
+        private CalendarEvent? Current(CalendarEvent shown)
+        {
+            // A date without a row has its series' number.
+            if (shown.Id != shown.SeriesId && _store.GetById(shown.Id) is { } row) return row;
+            if (shown.OccurrenceStart is not { } original) return null;
+            var date = original.Date;
+            bool IsIt(CalendarEvent e) => e.SeriesKey == shown.SeriesKey && (e.OccurrenceStart ?? e.Start).Date == date;
+            // A date can be shown some days from where the pattern puts it.
+            var week = TimeSpan.FromDays(7);
+            var from = date - DateTime.MinValue > week ? date - week : DateTime.MinValue;
+            var to = DateTime.MaxValue - date > week ? date + week : DateTime.MaxValue;
+            return _store.Events.FirstOrDefault(e => e.IsOverride && IsIt(e)) ?? _store.GetInRange(from, to, e => e.SeriesKey == shown.SeriesKey).FirstOrDefault(IsIt);
+        }
 
         /// <summary>The panel's contents as they were right after it opened. Null while the panel
         /// is not composing or editing anything.</summary>
@@ -109,7 +160,7 @@ namespace Killendar.Features
             }
             _loading = true;
             _timeCulture = CultureInfo.CurrentCulture;
-            _editing = null;
+            Edit(null);
             _nominalEnd = null;
             _allDay = false;
 
@@ -156,10 +207,19 @@ namespace Killendar.Features
                 return false;
             }
             if (!ConfirmReplace()) return false;
+            Fill(ev);
+            Show();
+            _view.Focus(AppointmentField.Title, selectAll: true);
+            return true;
+        }
+
+        /// <summary>Everything the panel shows of <paramref name="ev"/>. <see cref="Show"/> has to come after it.</summary>
+        private void Fill(CalendarEvent ev)
+        {
             // Edit a copy: canceling must not leave half-typed changes on the stored object.
             _loading = true;
             _timeCulture = CultureInfo.CurrentCulture;
-            _editing = ev.Clone();
+            Edit(ev.Clone());
             _nominalEnd = !ev.AllDay && NominalDuration.HasValue(ev) ? ev.End : (DateTime?)null;
             _allDay = ev.AllDay;
 
@@ -199,10 +259,6 @@ namespace Killendar.Features
             _view.FieldZoneId = _loadedZone;
             _view.ShowZone(TimeZones.Show, !oneDateOfASeries && !ev.IsSeries);
             ShowTimes(ev);
-
-            Show();
-            _view.Focus(AppointmentField.Title, selectAll: true);
-            return true;
         }
 
         /// <summary>
@@ -720,7 +776,7 @@ namespace Killendar.Features
             // is a single appointment on that date, so the pattern is cleared unless the whole
             // series was chosen.
             bool oneDate = _editing.IsOccurrence && !_view.EditWholeSeries && _store.GetSeriesMaster(_editing) != null;
-            _editing = null;
+            Edit(null);
             _nominalEnd = null;
             if (oneDate)
             {
@@ -860,8 +916,14 @@ namespace Killendar.Features
                 string.Format(_view.Loc("Str_Dlg_DeleteMsg"), _editing.Title),
                 detail,
                 _view.Loc("Str_Btn_Delete")) { Owner = _view.Window };
-            dlg.ShowDialog();
-            if (!dlg.Confirmed) return;
+            _asking = true;
+            try { dlg.ShowDialog(); }
+            finally { _asking = false; }
+            if (!dlg.Confirmed)
+            {
+                if (!HasUnsavedChanges) LetIn();
+                return;
+            }
 
             var title = _editing.Title;
 
