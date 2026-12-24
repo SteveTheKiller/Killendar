@@ -1215,13 +1215,19 @@ namespace Killendar.Tests
             using var them = new SyncedCalendars();
             int many = int.TryParse(Environment.GetEnvironmentVariable("KILLENDAR_SYNC_MANY"), out int n) ? n : 300;
             var time = System.Diagnostics.Stopwatch.StartNew(); var said = new List<string>();
-            void Took(string what) { said.Add(what + " " + time.ElapsedMilliseconds + " ms"); time.Restart(); }
-            var pc = them.Add(s => { s.ImportEvents(Enumerable.Range(0, many).Select(i => { var e = In(i % 3 == 0 ? "Red" : "Blue, Work", "a" + i); e.Start = Monday.AddHours(i); e.End = Monday.AddHours(i + 1); return e; }).ToList()); });
+            SyncedCalendars.Pc? pc = null, laptop = null;
+            void Took(string what)
+            {
+                var held = new[] { pc, laptop }.Where(p => p != null).SelectMany(p => p!.Held).OrderByDescending(h => h).ToList(); pc?.Held.Clear(); laptop?.Held.Clear();
+                said.Add(what + " " + time.ElapsedMilliseconds + " ms" + (held.Count == 0 ? "" : ", " + held.Count + " steps, the longest " + string.Join(" ", held.Take(4).Select(h => Math.Round(h.TotalMilliseconds)))));
+                time.Restart();
+            }
+            pc = them.Add(s => { s.ImportEvents(Enumerable.Range(0, many).Select(i => { var e = In(i % 3 == 0 ? "Red" : "Blue, Work", "a" + i); e.Start = Monday.AddHours(i); e.End = Monday.AddHours(i + 1); return e; }).ToList()); });
             Took("import"); pc.Sync(); Took("first sync"); pc.Sync(); Took("nothing to do");
             pc.Store.Update(Renamed(pc, "a5", "b")); Took("edit"); pc.Sync(); Took("one change");
             pc.Store.RenameCategory("Blue", "Green2"); Took("rename"); pc.Sync(); Took("renamed category");
             pc.In(() => pc.App.NotReported()); Took("count");
-            var laptop = them.Add(); Took("begin"); laptop.Sync(); Took("the other one gets everything"); laptop.Sync(); Took("nothing to do there");
+            laptop = them.Add(); Took("begin"); laptop.Sync(); Took("the other one gets everything"); laptop.Sync(); Took("nothing to do there");
             pc.Restart(); Took("restart"); pc.Sync(); Took("first pass after it");
             them.Sync();
             Assert.Equal(many, laptop.Store.Events.Count);

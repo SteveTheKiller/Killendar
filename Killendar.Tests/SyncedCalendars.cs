@@ -113,9 +113,18 @@ namespace Killendar.Tests
                 _them = them; _secrets = secrets; File = file; Name = name; Me = me; Zone = zone;
                 Enter();
                 Store.Open(file);
-                App = Store.Sync();
+                App = Store.Sync(OnTheWindow);
             }
             internal readonly SyncSelf Me;
+
+            /// <summary>How long each step had the window to itself. Nobody can type in it meanwhile.</summary>
+            internal readonly List<TimeSpan> Held = [];
+            private Task OnTheWindow(Action work, CancellationToken stop)
+            {
+                var time = System.Diagnostics.Stopwatch.StartNew();
+                try { work(); } finally { Held.Add(time.Elapsed); }
+                return Task.CompletedTask;
+            }
 
             /// <summary>As if the app was started just now.</summary>
             internal void Start()
@@ -132,7 +141,7 @@ namespace Killendar.Tests
                 Store.Close();
                 if (from == null) Store.Open(File); else Store.OpenAsIfIn(File, from);
                 Assert.Null(Store.LoadError);
-                App = Store.Sync();
+                App = Store.Sync(OnTheWindow);
                 Start();
             }
 

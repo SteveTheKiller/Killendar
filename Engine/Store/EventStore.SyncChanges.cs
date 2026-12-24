@@ -16,8 +16,8 @@ namespace Killendar.Services
         // ============================================================
         internal sealed partial class Syncing
         {
-            /// <summary>So many steps are given out at a time.</summary>
-            private const int Some = 200;
+            /// <summary>So many steps are given out at a time. Nobody can type before they're all in the file.</summary>
+            private const int Some = 25;
             /// <summary>Nothing was left to report the last time this was asked.</summary>
             private bool _quiet;
 
