@@ -14,6 +14,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Windows, a fast spin of the mouse wheel scrolls the calendar, lists and dialogs the whole way, instead of losing turns while Killendar is busy. Each turn also moves the agenda, week, day and year views further.
 - On Linux with Wayland, the Orca screen reader finds Killendar, and on every desktop it speaks Killendar's messages. On Windows too, the date and time that quick add reads from your text are announced when you stop typing.
 - On Linux, a reminder that closes while you type in the main window no longer takes the keyboard and your selection away.
+- On Linux, the tooltip of a button at the bottom of the screen opens above the pointer. It covered the button and took the click.
 - On Linux, a maximized window comes back maximized from the tray and still knows its normal size, and with Wayland, Killendar opens maximized if you closed it that way. Under X11, a minimized window that was tiled, or as tall as the screen, also comes back that way.
 - On Linux with a scaled display under X11, the window no longer jumps left when the side panel opens, and reminders appear in the bottom right corner.
 - On Linux in Arabic, Hebrew, Persian and Urdu, menus such as the theme and language menus open beside their buttons instead of a menu's width too far left, and right-click menus open at the pointer.
