@@ -110,7 +110,10 @@ namespace Killendar.Linux.Tests
                     string code = Reads(box).First(t => SyncCode.Read(t) != null);
                     desk.Open(SyncPage.Enter); await desk.Enter(code); Assert.Equal(store.DisplayName, desk.Card?.Name); await desk.Join();
                     await Sees(box, T("Str_Sync_GuestHead", "Laptop")); RealWindow.Shoot(box, "sync-3-guest"); Press(box, T("Str_Btn_Add"));
-                    await Sees(box, T("Str_Sync_CodeHead")); RealWindow.Shoot(box, "sync-4-code"); Press(box, T("Str_Sync_CodeSaved"));
+                    await Sees(box, T("Str_Sync_CodeHead")); RealWindow.Shoot(box, "sync-4-code");
+                    // The sign has its triangle now, so it also says why.
+                    await RealWindow.Until(() => AutomationProperties.GetName(sign) == T("Str_Sync_Title") + ". " + T("Str_Sync_UpToDate") + " " + T("Str_Sync_CodeNotSaved") && ((TextBlock)sign.Content!).Text == "\uE7BA", "the sign to say what's missing");
+                    Assert.Equal(T("Str_Sync_Title") + "\n" + T("Str_Sync_UpToDate") + "\n" + T("Str_Sync_CodeNotSaved"), ToolTip.GetTip(sign)); Press(box, T("Str_Sync_CodeSaved"));
                     await Sees(box, T("Str_Sync_UpToDate")); await RealWindow.Until(() => there.GetById(mine.Id) != null, "the appointments to get there"); RealWindow.Shoot(box, "sync-5-status");
                 });
                 await RealWindow.Until(() => AutomationProperties.GetName(sign)!.EndsWith(T("Str_Sync_UpToDate"), StringComparison.Ordinal), "the sign"); Assert.Equal(1, ((Control)sign.Content!).Opacity);

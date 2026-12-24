@@ -56,9 +56,9 @@ namespace Killendar.Controls
             if (sign.Content is not Glyph glyph) sign.Content = glyph = new Glyph();
             glyph.Text = ((char)(asks ? 0xE7BA : 0xE895)).ToString();
             glyph.Opacity = host.IsOpen && line.Key == SyncDialog.Off ? 0.55 : 1;
-            string says = arrived is { } count ? string.Format(locked, count) : line.Say(by);
+            string says = arrived is { } count ? string.Format(locked, count) : now.Sign(by);
             sign.ToolTip = SyncDialog.Text("Title") + "\n" + says;
-            System.Windows.Automation.AutomationProperties.SetName(sign, SyncDialog.Text("Title") + ". " + says);
+            System.Windows.Automation.AutomationProperties.SetName(sign, SyncDialog.Text("Title") + ". " + says.Replace("\n", " "));
         }
     }
 
