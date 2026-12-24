@@ -119,7 +119,7 @@ namespace Killendar.Tests
         [Fact]
         public void What_somebody_does_on_one_computer_is_on_the_other_a_moment_later()
         {
-            var (pc, laptop) = Two(before: s => s.Add(New("one"))); Assert.Equal("one", laptop.Titles); Assert.Equal("Work", laptop.Desk.Card?.Name ?? "Work"); Assert.NotEmpty(pc.Do(s => s.ListBackups()));
+            var (pc, laptop) = Two(before: s => s.Add(New("one"))); Assert.Equal("one", laptop.Titles); Assert.Equal(("Work", 1L), (laptop.Desk.Card!.Name, laptop.Desk.Card.Items)); Assert.NotEmpty(pc.Do(s => s.ListBackups()));
             var soon = pc.Write("two", DateTime.Now.AddMinutes(5), 15); Until(() => laptop.Titles == "one two", () => laptop.Says);
             laptop.Do(s => { var e = s.Events.Single(x => x.Title == "one").Clone(); e.Location = "Room 5"; s.Update(e); return 0; }); Until(() => pc.Do(s => s.Events.Any(e => e.Location == "Room 5")), () => pc.Says);
 

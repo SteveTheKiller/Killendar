@@ -1,0 +1,198 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Threading;
+using System.Xml.Linq;
+using KillerFamily.Sync;
+using Killendar.Controls;
+using Killendar.Models;
+using Killendar.Services;
+using Xunit;
+
+namespace Killendar.Tests
+{
+    /// <summary>
+    /// Two computers with a real calendar file each and a real folder between them, and somebody who has nothing but the buttons of
+    /// the sync window. The window is made, but never shown. With KILLENDAR_SYNC_SHOTS set to a folder, each page is drawn there.
+    /// </summary>
+    [Collection("Calendar settings")]
+    public sealed class SyncDialogTests
+    {
+        [Theory]
+        [InlineData("setup")]
+        [InlineData("both")]
+        [InlineData("backup")]
+        [InlineData("deleted")]
+        public void The_window_leads_through_everything(string part) => ScratchUiProcess.Run(typeof(SyncDialogFixture), part + "|" + Environment.GetEnvironmentVariable("KILLENDAR_SYNC_SHOTS"));
+
+        [Fact]
+        public void Every_language_has_every_text_that_sync_asks_for_with_the_same_places_in_it()
+        {
+            var all = SyncSentences.Keys.Concat(SyncDesk.Keys).Concat(SyncDialog.Keys).Concat(SyncSheet.Keys.Select(k => new KeyValuePair<string, int>(k, 0)))
+                .Concat([new("Str_Sync_Locked", 1), new("Str_Sync_NoPassword", 0)]).ToArray(); Assert.Equal(all.Length, all.Select(k => k.Key).Distinct().Count());
+            var files = Directory.GetFiles(Path.Combine(KitTestHost.Root(), "Strings"), "*.xaml"); Assert.Equal(28, files.Length); var wrong = new List<string>();
+            foreach (string file in files)
+            {
+                XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml"; string language = Path.GetFileNameWithoutExtension(file);
+                var texts = XDocument.Load(file).Root!.Elements().Where(e => e.Attribute(x + "Key") != null).ToDictionary(e => e.Attribute(x + "Key")!.Value, e => e.Value);
+                foreach (var (key, with) in all.Select(k => (k.Key, k.Value)))
+                    if (!texts.TryGetValue(key, out string text)) wrong.Add($"{language}: {key} is missing");
+                    else if (Enumerable.Range(0, 4).Any(i => text.Contains("{" + i + "}") != i < with)) wrong.Add($"{language}: {key}: {text}");
+            }
+            Assert.True(wrong.Count == 0, string.Join("\n", wrong));
+        }
+    }
+
+    public sealed class SyncDialogFixture
+    {
+        private string _root = "", _shots = "", _part = "";
+
+        public void Run(string what)
+        {
+            _part = what.Split('|')[0]; _shots = what.Split('|')[1]; _root = Path.Combine(TestScratch.Root, "sync-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(Path.Combine(_root, "shared"));
+            KitTestHost.Themed(_ =>
+            {
+                SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());
+                try { switch (_part) { case "setup": Setup(); break; case "both": Both(); break; case "backup": Backup(); break; default: Deleted(); break; } }
+                finally { foreach (var pc in _all) pc.Dispose(); }
+            });
+            Directory.Delete(_root, true);
+        }
+
+        private readonly List<Pc> _all = [];
+        private Pc Add(string name, params string[] titles) { var pc = new Pc(_root, name, titles); _all.Add(pc); Until(() => pc.Sync.Host.IsOff, () => pc.Says); return pc; }
+
+        private sealed class Pc : IDisposable
+        {
+            internal readonly EventStore Store = new(); internal readonly CalendarSync Sync; internal readonly string File; private readonly string _name; private readonly DispatcherTimer _tick = new() { Interval = TimeSpan.FromMilliseconds(100) };
+            internal SyncDialog Window = null!; internal SyncDesk Desk = null!; internal bool IsClosed; internal string Opened = ""; internal (string, string, Action)? Bare;
+            internal Pc(string root, string name, string[] titles)
+            {
+                _name = name; File = Path.Combine(root, name, "Work.kcal"); string shared = Path.Combine(root, "shared"); var window = Dispatcher.CurrentDispatcher;
+                var means = new SyncMeans(new SyncedCalendars.Secrets(), door => [new SyncFolder(new SyncDisk(shared), door.Copy, door.Device) { Pause = TimeSpan.FromMilliseconds(100) }], _ => SyncFolder.ForBoxes(new SyncDisk(shared)));
+                Sync = new CalendarSync(Store, means, (work, stop) => window.InvokeAsync(work, DispatcherPriority.Normal, stop).Task);
+                var clock = Stopwatch.StartNew(); Sync.Host.Pause = (time, stop) => Task.Delay(TimeSpan.FromTicks(time.Ticks / 20), stop);
+                Sync.Host.Opening = l => { l.Pause = Sync.Host.Pause; l.Clock = () => TimeSpan.FromTicks(clock.Elapsed.Ticks * 20); };
+                Store.Open(File, null); foreach (string title in titles) Write(title); _tick.Tick += async (_, _) => await Desk.Tick(); Sit(); _tick.Start();
+            }
+            internal void Sit()
+            {
+                Desk = Sync.Desk(_name); IsClosed = false; var app = new SyncDialogApp("Work", new SyncWriter(LocaleManager.Loc, (d, time) => time ? DateFormatManager.Format(d) + " " + DateFormatManager.Time(d) : DateFormatManager.Format(d), size => size / 1024 / 1024 + " MB"))
+                { Unprotected = () => Bare, Places = [(LocaleManager.Loc("Str_Ctx_RestoreBackup"), () => Opened = "backups")], Update = () => Opened = "update" };
+                Window = new SyncDialog(null, Sync.Host, Desk, app); Window.Closed += (_, _) => IsClosed = true;
+            }
+            internal void Write(string title) { var at = DateTime.Today.AddDays(1).AddHours(9); Store.Add(new CalendarEvent { Title = title, Start = at, End = at.AddHours(1) }); }
+            internal string Titles => string.Join(" ", Store.Events.Select(e => e.Title).OrderBy(t => t, StringComparer.Ordinal));
+            internal string Says => $"{_name}: {Desk.Page}, {Desk.Message?.Key}, {Sync.Host.Say().Headline.Key}, {Sync.Host.Loop?.Broke}, {Titles}";
+            public void Dispose() { _tick.Stop(); if (!IsClosed) Desk.Dispose(); Sync.Dispose(); Store.Close(); var ended = Sync.Host.Ended; Until(() => ended.IsCompleted, () => "it doesn't end"); }
+        }
+
+        // ---- somebody at the window ----
+
+        private static void Until(Func<bool> so, Func<string> but)
+        {
+            var time = Stopwatch.StartNew();
+            while (!so()) { if (time.Elapsed.TotalSeconds > 12) throw new TimeoutException(but()); var frame = new DispatcherFrame(); _ = Task.Delay(20).ContinueWith(_ => frame.Continue = false, TaskScheduler.Default); Dispatcher.PushFrame(frame); }
+        }
+        private static IEnumerable<FrameworkElement> Parts(DependencyObject from) => LogicalTreeHelper.GetChildren(from).OfType<FrameworkElement>().Where(e => e.Visibility == Visibility.Visible).SelectMany(e => new[] { e }.Concat(Parts(e)));
+        private static string T(string key, params object[] with) => string.Format(LocaleManager.Loc(key), with);
+        private static string[] Read(Pc pc) => Parts((FrameworkElement)pc.Window.Content).OfType<TextBlock>().Select(t => t.Text).Where(t => t.Length > 0).ToArray();
+        private static ButtonBase? Find(Pc pc, string text) => Parts((FrameworkElement)pc.Window.Content).OfType<ButtonBase>().FirstOrDefault(b => AutomationProperties.GetName(b) == text || b.Content is string s && s == text || b.Content is TextBlock t && t.Text == text);
+        private static void Press(Pc pc, string key, params object[] with)
+        {
+            string text = T(key, with); var button = Find(pc, text) ?? throw new InvalidOperationException($"There's no \"{text}\". {pc.Says}\n{string.Join("\n", Read(pc))}"); Assert.True(button.IsEnabled, text);
+            if (button is ToggleButton on) on.IsChecked = on.IsChecked != true; button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        }
+        private static void Type(Pc pc, string label, string text) => Parts((FrameworkElement)pc.Window.Content).OfType<TextBox>().Single(b => AutomationProperties.GetName(b) == T(label)).Text = text;
+        private static void On(Pc pc, SyncPage page) { Until(() => pc.Desk.Page == page && !pc.Desk.IsBusy, () => pc.Says + ", and not " + page); Wait(); }
+        private static void Wait() { var frame = new DispatcherFrame(); Dispatcher.CurrentDispatcher.BeginInvoke(new Action(() => frame.Continue = false), DispatcherPriority.ApplicationIdle); Dispatcher.PushFrame(frame); }
+        private static void Sees(Pc pc, string key, params object[] with) => Until(() => Read(pc).Contains(T(key, with)), () => $"It doesn't say \"{T(key, with)}\". {pc.Says}\n{string.Join("\n", Read(pc))}");
+
+        private void Draw(Pc pc, string name)
+        {
+            if (_shots == "") return;
+            Wait(); var all = (FrameworkElement)pc.Window.Content; all.Opacity = 1;
+            foreach (var theme in name.StartsWith("setup-3", StringComparison.Ordinal) || name.StartsWith("setup-6", StringComparison.Ordinal) ? new[] { Theme.Dark, Theme.Light, Theme.SE98 } : new[] { Theme.Dark })
+            {
+                ThemeManager.Apply(theme); Wait(); const double scale = 1.5; var ground = new Border { Child = null, Background = (Brush)Application.Current.FindResource("SurfaceBrush") };
+                VisualTreeHelper.SetRootDpi(all, new DpiScale(scale, scale)); all.Measure(new Size(452, double.PositiveInfinity)); all.Arrange(new Rect(0, 0, 452, all.DesiredSize.Height)); all.UpdateLayout(); Wait();
+                var size = new Size(452, all.DesiredSize.Height); ground.Measure(size); ground.Arrange(new Rect(size)); var bitmap = new RenderTargetBitmap((int)(size.Width * scale), (int)(size.Height * scale), 96 * scale, 96 * scale, PixelFormats.Pbgra32); bitmap.Render(ground); bitmap.Render(all);
+                var png = new PngBitmapEncoder(); png.Frames.Add(BitmapFrame.Create(bitmap)); using var file = File.Create(Path.Combine(_shots, name + (theme == Theme.Dark ? "" : "-" + theme) + ".png")); png.Save(file);
+            }
+            ThemeManager.Apply(Theme.Dark);
+        }
+
+        // ---- what somebody does ----
+
+        /// <summary>The second one comes in with the code that the first one shows.</summary>
+        private void Pair(Pc pc, Pc laptop, string shots)
+        {
+            On(pc, SyncPage.Invite); string code = pc.Desk.Invitation!.Code.ToString(); Assert.Contains(code, Read(pc)); Draw(pc, shots + "-3-invite");
+            Press(laptop, "Str_Sync_EnterCode"); On(laptop, SyncPage.Enter); Type(laptop, "Str_Sync_CodeLabel", code); Draw(laptop, shots + "-4-enter"); Press(laptop, "Str_Sync_Next"); On(laptop, SyncPage.Card);
+            Sees(laptop, "Str_Sync_CardHead", "Steve-PC"); Sees(laptop, "Str_Sync_CardItems", "Work", pc.Store.Events.Count); Draw(laptop, shots + "-5-card"); Press(laptop, "Str_Sync_Join"); On(laptop, SyncPage.Asking); Draw(laptop, shots + "-5b-asking");
+            On(pc, SyncPage.Guest); Sees(pc, "Str_Sync_GuestHead", "Laptop"); Draw(pc, shots + "-5c-guest"); Press(pc, "Str_Btn_Add");
+        }
+
+        private void Setup()
+        {
+            var pc = Add("Steve-PC", "one", "two"); var laptop = Add("Laptop"); On(pc, SyncPage.Off); Draw(pc, "setup-1-off");
+            Type(pc, "Str_Sync_DeviceName", " "); Press(pc, "Str_Sync_TurnOn"); Sees(pc, "Str_Sync_NeedsName"); On(pc, SyncPage.Off); Draw(pc, "setup-2-no-name"); Type(pc, "Str_Sync_DeviceName", "Steve-PC");
+            laptop.Bare = (LocaleManager.Loc("Str_Tip_LockOff"), LocaleManager.Loc("Str_Btn_Encrypt"), () => { laptop.Bare = null; laptop.Opened = "password"; });
+            Press(pc, "Str_Sync_TurnOn"); Assert.False(((FrameworkElement)Find(pc, T("Str_Sync_TurnOn"))!).IsEnabled, "only once"); Pair(pc, laptop, "setup"); On(pc, SyncPage.Code); Sees(pc, "Str_Sync_Added", "Laptop");
+            string code = pc.Desk.Code!.ToString(); Assert.Contains(code, Read(pc)); Draw(pc, "setup-6-code"); Press(pc, "Str_Sync_NotNow"); On(pc, SyncPage.Status); Sees(pc, "Str_Sync_CodeNotSaved"); On(laptop, SyncPage.Status);
+            Until(() => laptop.Titles == "one two", () => laptop.Says); Press(pc, "Str_Sync_ActShow"); On(pc, SyncPage.Code); Assert.Contains(code, Read(pc)); Press(pc, "Str_Sync_CodeSaved"); On(pc, SyncPage.Status); Sees(pc, "Str_Sync_UpToDate"); Assert.DoesNotContain(T("Str_Sync_CodeNotSaved"), Read(pc));
+            Sees(pc, "Str_Sync_ThisDevice"); Assert.Contains("Laptop", Read(pc)); Draw(pc, "setup-7-status"); laptop.Write("three"); Until(() => pc.Titles == "one three two", () => pc.Says);
+
+            // Another code while the window is open, and then it isn't wanted.
+            Press(pc, "Str_Sync_AddDevice"); On(pc, SyncPage.Invite); Assert.NotNull(pc.Desk.Invitation); Press(pc, "Str_Sync_Back"); On(pc, SyncPage.Status);
+            Press(pc, "Str_Sync_NewCode"); On(pc, SyncPage.NewCode); Draw(pc, "setup-8-new-code"); Type(pc, "Str_Sync_HaveCode", "nonsense"); Press(pc, "Str_Sync_Next"); Sees(pc, "Str_Sync_NotACode"); Type(pc, "Str_Sync_HaveCode", code); Press(pc, "Str_Sync_Next"); On(pc, SyncPage.Code);
+            Sees(pc, "Str_Sync_CodeNew"); Assert.DoesNotContain(code, Read(pc)); Press(pc, "Str_Sync_CodeSaved"); On(pc, SyncPage.Status); Sees(pc, "Str_Sync_NewCodeCounts");
+            Press(pc, "Str_Sync_TurnOff"); On(pc, SyncPage.TurnOff); Assert.Null(Find(pc, T("Str_Sync_HaveCode"))); Press(pc, "Str_Sync_EndCopy"); Sees(pc, "Str_Sync_EndCopyText"); Draw(pc, "setup-9-turn-off"); Press(pc, "Str_Sync_Back"); On(pc, SyncPage.Status);
+
+            Press(pc, "Str_Sync_RemoveDevice"); if (pc.Desk.Page != SyncPage.Remove) ((ButtonBase)Find(pc, T("Str_Sync_RemoveDevice") + ", Laptop")!).RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+            On(pc, SyncPage.Remove); Sees(pc, "Str_Sync_RemoveHead", "Laptop"); Draw(pc, "setup-9b-remove"); Press(pc, "Str_Sync_LockOut"); On(pc, SyncPage.Status); Until(() => pc.Desk.Status!.Devices.Count == 1, () => pc.Says);
+            Until(() => laptop.Sync.Host.Say().Headline.Key == "Str_Sync_RemovedBy", () => laptop.Says); Wait(); Draw(laptop, "setup-9c-removed"); Press(laptop, "Str_Sync_TurnOff"); On(laptop, SyncPage.TurnOff); Press(laptop, "Str_Sync_TurnOff"); On(laptop, SyncPage.Off); Assert.Equal("one three two", laptop.Titles);
+
+            // Leaving the window, and what belongs to the app.
+            Press(pc, "Str_Ctx_RestoreBackup"); Assert.True(pc.IsClosed); Assert.Equal("backups", pc.Opened); pc.Sit(); Press(pc, "Str_Sys_Close"); Assert.True(pc.IsClosed); pc.Sit(); pc.Store.Close(); Until(() => pc.IsClosed, () => "a closed calendar has no sync window");
+        }
+
+        private void Both()
+        {
+            var pc = Add("Steve-PC", "one", "two"); var laptop = Add("Laptop", "mine"); laptop.Bare = (T("Str_Pw_SetBody"), T("Str_Btn_Encrypt"), () => { laptop.Bare = null; laptop.Opened = "password"; });
+            Press(pc, "Str_Sync_TurnOn"); On(pc, SyncPage.Invite); string code = pc.Desk.LinkOf(pc.Desk.Invitation!.Code); Press(laptop, "Str_Sync_EnterCode"); Type(laptop, "Str_Sync_CodeLabel", code); Press(laptop, "Str_Sync_Next"); On(laptop, SyncPage.Card);
+            Draw(laptop, "both-1-card"); Press(laptop, "Str_Btn_Encrypt"); Assert.Equal("password", laptop.Opened); Assert.Null(Find(laptop, T("Str_Btn_Encrypt"))); Press(laptop, "Str_Sync_Join"); On(pc, SyncPage.Guest); Press(pc, "Str_Btn_Add"); On(pc, SyncPage.Code); Press(pc, "Str_Sync_CodeSaved");
+            On(laptop, SyncPage.Decide); Sees(laptop, "Str_Sync_OnlyHere", 1); Sees(laptop, "Str_Sync_OnlyThere", 2); Draw(laptop, "both-2-join"); Press(laptop, "Str_Sync_Back"); On(laptop, SyncPage.Status); Sees(laptop, "Str_Sync_Joining"); Draw(laptop, "both-3-later");
+            Press(laptop, "Str_Sync_ActDecide"); On(laptop, SyncPage.Decide); Press(laptop, "Str_Sync_JoinThem"); On(laptop, SyncPage.Status); Until(() => laptop.Titles == "mine one two" && pc.Titles == "mine one two", () => laptop.Says + " | " + pc.Says);
+        }
+
+        private (Pc Pc, Pc Laptop) Two(params string[] titles)
+        {
+            var pc = Add("Steve-PC", titles); var laptop = Add("Laptop"); Press(pc, "Str_Sync_TurnOn"); Pair(pc, laptop, "two"); On(pc, SyncPage.Code); Press(pc, "Str_Sync_CodeSaved"); On(pc, SyncPage.Status); On(laptop, SyncPage.Status); Until(() => laptop.Titles == pc.Titles, () => laptop.Says); return (pc, laptop);
+        }
+
+        private void Backup()
+        {
+            var (pc, laptop) = Two("one", "two"); Sees(pc, "Str_Sync_UpToDate"); pc.Store.Close(); Until(() => pc.IsClosed, () => "closed"); string old = pc.File + ".old"; File.Copy(pc.File, old); pc.Store.Open(pc.File, null); pc.Sit(); pc.Write("three"); Until(() => laptop.Titles == "one three two", () => laptop.Says + " | " + pc.Says);
+            Sees(pc, "Str_Sync_UpToDate"); pc.Store.Close(); Until(() => pc.Sync.Host.Ended.IsCompleted, () => "ended"); foreach (string beside in new[] { "-wal", "-shm" }) File.Delete(pc.File + beside); File.Copy(old, pc.File, true); pc.Store.Open(pc.File, null); pc.Sit(); Sees(pc, "Str_Sync_Backup");
+            Press(pc, "Str_Sync_ActDecide"); On(pc, SyncPage.Decide); Sees(pc, "Str_Sync_OnlyThere", 1); Draw(pc, "backup-1"); Press(pc, "Str_Sync_WhatsInSync"); On(pc, SyncPage.Status); Until(() => pc.Titles == "one three two", () => pc.Says);
+        }
+
+        private void Deleted()
+        {
+            var (pc, laptop) = Two(Enumerable.Range(10, 30).Select(i => "a" + i).ToArray()); foreach (var e in pc.Store.Events.Take(25).ToArray()) pc.Store.Delete(e.Id);
+            Until(() => laptop.Desk.Status?.Vanished != null, () => laptop.Says); Wait(); Draw(laptop, "deleted-1-status"); Press(laptop, "Str_Sync_ActDecide"); On(laptop, SyncPage.Vanished); Sees(laptop, "Str_Sync_VanishedBy", 25, 30, "Steve-PC"); Draw(laptop, "deleted-2"); Press(laptop, "Str_Sync_BringBack"); On(laptop, SyncPage.Status);
+            Until(() => pc.Store.Events.Count() == 30 && laptop.Store.Events.Count() == 30, () => pc.Says + " | " + laptop.Says);
+        }
+    }
+}

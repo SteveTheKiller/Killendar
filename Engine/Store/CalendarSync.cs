@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using KillerFamily.Sync;
@@ -56,7 +57,8 @@ namespace Killendar.Services
             var open = _open = _store.Sync(_window);
             open.IsBeingEdited = id => IsBeingEdited?.Invoke(id) == true;
             open.WhenWritten(Host.Saved);
-            Host.Open(new SyncOpened(open, _store.FilePath, _store.DisplayName));
+            // A changed date of a series isn't an appointment of its own to anybody.
+            Host.Open(new SyncOpened(open, _store.FilePath, _store.DisplayName, () => _store.Events.Count(e => !e.IsOverride)));
         }
 
         private void End(bool locked) { _open = null; Host.Close(locked); }

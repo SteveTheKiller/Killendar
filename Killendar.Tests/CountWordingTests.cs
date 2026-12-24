@@ -20,6 +20,8 @@ namespace Killendar.Tests
             "Str_Status_ImportCanceled", "Str_Status_ImportMalformed", "Str_Status_ImportNewer", "Str_Status_ImportCancelsHere",
             "Str_Imp_Saving", "Str_Imp_Applying", "Str_Imp_PreviewHead", "Str_Status_Exported", "Str_Status_ExportZoneUtc",
             "Str_Status_Migrated", "Str_Rem_Locked", "Str_Rem_DueCount",
+            "Str_Sync_OfflineWaits", "Str_Sync_ToSend", "Str_Sync_ToShow", "Str_Sync_FilesToSend", "Str_Sync_FilesToLoad", "Str_Sync_Locked",
+            "Str_Sync_Vanished", "Str_Sync_VanishedBy", "Str_Sync_CardItems", "Str_Sync_Same", "Str_Sync_OnlyHere", "Str_Sync_OnlyThere", "Str_Sync_Different",
         ];
 
         [Theory]
