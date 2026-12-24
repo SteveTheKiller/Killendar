@@ -28,8 +28,9 @@ namespace Killendar.Screens.Tests
         public void TheAppHasNoUpdater(Type part) =>
             Assert.Empty(part.Assembly.GetTypes().Where(t => t.Name.Contains("Update", StringComparison.Ordinal)).Select(t => t.FullName));
 
-        /// <summary>The engine carries the sync core, for the desktop apps, and nothing else in it can reach the internet. The
-        /// phone app uses none of that core. When it gets sync, this changes together with the privacy page.</summary>
+        /// <summary>The engine carries the sync core, and nothing else in it can reach the internet. The phone's screens know
+        /// sync, but no way to anywhere: the app around them names those, and Android's names none yet. When it does, this
+        /// changes together with the privacy page.</summary>
         [Fact]
         public void NothingInTheAppReachesTheInternet()
         {
@@ -42,8 +43,9 @@ namespace Killendar.Screens.Tests
             Assert.DoesNotContain(code, f => words.Any(File.ReadAllText(f).Contains));
 
             using var file = new PEReader(File.OpenRead(typeof(AppView).Assembly.Location)); var uses = file.GetMetadataReader();
-            Assert.DoesNotContain(uses.TypeReferences.Select(uses.GetTypeReference).Select(t => uses.GetString(t.Namespace) + "." + uses.GetString(t.Name)),
-                name => name.StartsWith("KillerFamily.Sync.", StringComparison.Ordinal) || name.EndsWith(".CalendarSync", StringComparison.Ordinal));
+            string[] ways = ["SyncServer", "SyncFolder", "SyncDisk", "SyncVault"];
+            Assert.Empty(uses.TypeReferences.Select(uses.GetTypeReference).Where(t => uses.GetString(t.Namespace) == "KillerFamily.Sync").Select(t => uses.GetString(t.Name)).Intersect(ways));
+            Assert.DoesNotContain(code, f => !f.Contains($"{slash}Engine{slash}", StringComparison.Ordinal) && (ways.Append("CalendarSync.Means").Append("new SyncMeans").Any(File.ReadAllText(f).Contains)));
         }
 
         /// <summary>Android and Google Play replace the app only with a version code at least as high. The .apk has

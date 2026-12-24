@@ -32,6 +32,18 @@ namespace Killendar.Screens
         /// <summary>Reads the appointments again and draws all of it.</summary>
         internal abstract void Fill();
 
+        /// <summary>Something came from another device. Whoever is reading stays where they are.</summary>
+        internal virtual void Arrived() => Fill();
+
+        protected void KeepPlace(ScrollViewer scroll)
+        {
+            var at = scroll.Offset;
+            Fill();
+            if (at == default) return;
+            UpdateLayout();
+            scroll.Offset = at;
+        }
+
         /// <summary>Another day was chosen.</summary>
         internal virtual void Choose(DateTime before) => Fill();
 
@@ -164,6 +176,8 @@ namespace Killendar.Screens
             if (App.Store.IsOpen) _view!.Fill();
             else MakeView();
         }
+
+        internal void Arrived() { if (_head != null && App.Store.IsOpen) _view!.Arrived(); }
 
         private void FillHead()
         {

@@ -77,4 +77,9 @@
     <sys:String x:Key="Str_Phone_BkLocked">バックアップはカレンダーと同じパスワードで開きます。</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">このカレンダーにはパスワードがないため、フォルダーを開ける人なら誰でもバックアップを読めます。</sys:String>
     <sys:String x:Key="Str_Phone_PrivacyPolicy">プライバシーポリシー</sys:String>
+    <sys:String x:Key="Str_Phone_SyncWith">別のデバイスと同期</sys:String>
+    <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
+    <sys:String x:Key="Str_Sync_NoPassword">この Killendar には、ここではパスワードがありません。このスマートフォンを使う人なら誰でも開けます。</sys:String>
+    <sys:String x:Key="Str_Sync_Removed">このデバイスは {0} に同期から削除されました。この Killendar はこのデバイスから削除されました。</sys:String>
+    <sys:String x:Key="Str_Sync_RemovedBy">{1} に、{0} がこのデバイスを同期から削除しました。この Killendar はこのデバイスから削除されました。</sys:String>
 </ResourceDictionary>

@@ -1,4 +1,7 @@
 using System.Globalization;
+using Avalonia.Input.Platform;
+using Avalonia.Platform.Storage;
+using KillerFamily.Sync;
 
 namespace Killendar.Screens
 {
@@ -31,6 +34,23 @@ namespace Killendar.Screens
         internal virtual Action<string, string>? Share => null;
 
         internal virtual IFingerprint? Fingerprint => null;
+
+        /// <summary>Where the keys for sync are kept, and the ways to the other devices. The same one for as long as the process
+        /// runs, because nothing may sync twice at once. Null where there is none, and then the app has no sync.</summary>
+        internal virtual SyncMeans? SyncMeans => null;
+
+        /// <summary>What its owner calls this device, for the list of those that sync.</summary>
+        internal virtual string DeviceName => "";
+
+        /// <summary>Keeps the screen on while there is a code on it that would be gone with the lock.</summary>
+        internal virtual void StayAwake(bool on) { }
+
+        /// <summary>Copies something that no keyboard or preview should show.</summary>
+        internal virtual Task CopySecret(IClipboard clipboard, string text) => clipboard.SetTextAsync(text);
+
+        /// <summary>Asks where a new file shall go, and gives what to write it into. Null when nobody picked a place.</summary>
+        internal virtual async Task<Stream?> NewFile(IStorageProvider files, FilePickerSaveOptions options) =>
+            await files.SaveFilePickerAsync(options) is { } file ? await file.OpenWriteAsync() : null;
 
         /// <summary>The plan in <see cref="ReminderBook"/> is another one. The system shows what is due, takes
         /// back what no longer is, and wakes for the next.</summary>

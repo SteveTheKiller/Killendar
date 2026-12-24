@@ -77,4 +77,9 @@
     <sys:String x:Key="Str_Phone_BkLocked">Bản sao lưu mở bằng cùng mật khẩu với lịch.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">Lịch này không có mật khẩu, nên ai mở được thư mục cũng đọc được các bản sao lưu.</sys:String>
     <sys:String x:Key="Str_Phone_PrivacyPolicy">Chính sách quyền riêng tư</sys:String>
+    <sys:String x:Key="Str_Phone_SyncWith">Đồng bộ với thiết bị khác</sys:String>
+    <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
+    <sys:String x:Key="Str_Sync_NoPassword">Killendar này chưa có mật khẩu ở đây. Bất kỳ ai dùng điện thoại này đều có thể mở nó.</sys:String>
+    <sys:String x:Key="Str_Sync_Removed">Thiết bị này đã bị gỡ khỏi đồng bộ vào ngày {0}. Killendar này đã bị xóa ở đây.</sys:String>
+    <sys:String x:Key="Str_Sync_RemovedBy">Thiết bị {0} đã gỡ thiết bị này khỏi đồng bộ vào ngày {1}. Killendar này đã bị xóa ở đây.</sys:String>
 </ResourceDictionary>

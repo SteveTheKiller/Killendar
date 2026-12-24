@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Documents;
 using Avalonia.Input;
 using Avalonia.Layout;
+using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
@@ -22,7 +23,30 @@ namespace Killendar.Screens
             sign.HorizontalAlignment = HorizontalAlignment.Center;
             var all = new StackPanel { Spacing = 18, MaxWidth = 344, Margin = new(28), VerticalAlignment = VerticalAlignment.Center, Children = { Kit.AppIcon(76), sign, new Border { Height = 12 } } };
             FilesPage.AddNew(app, all);
+            if (app.Sync != null)
+            {
+                var code = K.Act("sync", W["Phone_SyncWith"], Join, words: true);
+                code.HorizontalAlignment = HorizontalAlignment.Center;
+                all.Children.Insert(all.Children.Count - 2, code);   // the other way and its note belong together
+            }
             Child = new DockPanel { Children = { Copyright(), new ScrollViewer { Content = all } } };
+        }
+
+        /// <summary>Everything is on another device. It comes into a new Killendar, with the code from there or the one from paper.</summary>
+        private void Join()
+        {
+            string? file = null;
+            _ = App.Work(() =>
+            {
+                file = EventStore.CreateKillendar("Killendar");
+                EventStore.SetActive(file);
+                App.Store.Open(EventStore.ActivePath);
+            }, () => { App.Opened(); SyncingPage.Show(App, enter: true); }, ex =>
+            {
+                App.Store.Close();
+                if (file != null) EventStore.DeleteKillendar(file);
+                App.Toast(W.Of("Kc_CreateFailed", ex.Message));
+            });
         }
     }
 
@@ -44,6 +68,17 @@ namespace Killendar.Screens
             var what = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { K.Text(_file, 16.5), K.Text(W["Pw_UnlockHead"], 13, "MutedTextBrush") } };
             (var field, _box) = K.Password(W["Phone_Password"]);
             _box.KeyDown += (_, e) => { if (e.Key == Key.Enter) { e.Handled = true; _ = Unlock(_box.Text ?? ""); } };
+            if (app.Sync != null)
+            {
+                // What other devices have sent since it was locked.
+                var arrived = K.Text("", 14);
+                arrived.Margin = new(0, 4, 0, 0);
+                AutomationProperties.SetLiveSetting(arrived, AutomationLiveSetting.Polite);
+                what.Children.Add(arrived);
+                void Count() { arrived.Text = app.SyncArrived() ?? ""; arrived.IsVisible = arrived.Text.Length > 0; }
+                AttachedToVisualTree += (_, _) => { app.SyncChanged += Count; Count(); };
+                DetachedFromVisualTree += (_, _) => app.SyncChanged -= Count;
+            }
             _wrong = Wrong();
             _unlock = K.Primary("unlock", W["Btn_Unlock"], () => _ = Unlock(_box.Text ?? ""));
             var all = new StackPanel
@@ -333,7 +368,9 @@ namespace Killendar.Screens
     /// <summary>Sets, changes or takes off the password of the open Killendar, and locks it.</summary>
     internal sealed class PasswordPage : Page
     {
-        internal PasswordPage(AppView app) : base(app)
+        /// <param name="app">The app it is in.</param>
+        /// <param name="then">What comes after a new password, for a page that asked for one and stays open behind this one.</param>
+        internal PasswordPage(AppView app, Action? then = null) : base(app)
         {
             bool has = app.Store.HasPassword;
             var all = new StackPanel { Spacing = 12, Margin = new(0, 8, 0, 0) };
@@ -365,7 +402,8 @@ namespace Killendar.Screens
                 }, () =>
                 {
                     app.Host.Fingerprint?.Forget(file);   // it holds the old one
-                    app.Opened();
+                    if (then == null) app.Opened();
+                    else { app.Reopened(); app.Close(this); then(); }
                     app.Toast(retained ?? W[password.Length == 0 ? "Status_PwRemoved" : has ? "Status_PwChanged" : "Status_Encrypted"]);
                 }, ex =>
                 {
@@ -380,10 +418,28 @@ namespace Killendar.Screens
 
     internal sealed class SettingsPage : Page
     {
-        internal SettingsPage(AppView app) : base(app) => Fill();
+        private Border? _sync;
+
+        internal SettingsPage(AppView app) : base(app)
+        {
+            Fill();
+            AttachedToVisualTree += (_, _) => app.SyncChanged += ShowSync;
+            DetachedFromVisualTree += (_, _) => app.SyncChanged -= ShowSync;
+        }
+
+        private string HowSyncStands() => App.Sync!.Host.Say().Headline.Say(App.SyncWriter);
+
+        private void ShowSync()
+        {
+            if (_sync?.Child is not Tap line || !SyncingPage.IsThere(App)) return;
+            string now = HowSyncStands();
+            line.GetLogicalDescendants().OfType<TextBlock>().First().Text = now;
+            AutomationProperties.SetName(line, now);
+        }
 
         private void Fill()
         {
+            double at = ScrolledTo;   // a choice fills the page again, and what was in sight stays there
             var all = new StackPanel();
             void Switch(string title, string? hint, string setting, bool otherwise = false, Action? then = null) =>
                 all.Children.Add(Line(title, hint, K.Switch(Options.Is(setting, otherwise), title, on => { Options.Set(setting, on); then?.Invoke(); })));
@@ -404,18 +460,19 @@ namespace Killendar.Screens
             all.Children.Add(Heading(W["TT_DateSettings"]));
             FillDates(all);
 
+            _sync = null;
+            if (SyncingPage.IsThere(App))
+            {
+                all.Children.Add(Heading(W["Sync_Title"]));
+                all.Children.Add(_sync = Line(HowSyncStands(), null, K.Icon("right", 14, "MutedTextBrush"), () => SyncingPage.Show(App, Fill)));
+            }
+
             all.Children.Add(Heading(W["Card_ShownBackups"]));
             all.Children.Add(Line(BackupsPage.Summary(App), null, K.Icon("right", 14, "MutedTextBrush"), () => App.Show(new BackupsPage(App), Fill)));
 
-            // A choice fills the page again. What was in sight stays there.
-            double at = Scrolled()?.Offset.Y ?? 0;
             Child = Titled(W["Settings_Title"], all);
-            if (at == 0) return;
-            UpdateLayout();
-            Scrolled()!.Offset = new(0, at);
+            ScrolledTo = at;
         }
-
-        private ScrollViewer? Scrolled() => (Child as Panel)?.Children.OfType<ScrollViewer>().FirstOrDefault();
 
         private void FillDates(StackPanel all)
         {

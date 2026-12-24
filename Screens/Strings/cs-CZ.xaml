@@ -77,4 +77,9 @@
     <sys:String x:Key="Str_Phone_BkLocked">Záloha se otevírá stejným heslem jako kalendář.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">Tento kalendář nemá heslo, takže jeho zálohy může číst každý, kdo otevře složku.</sys:String>
     <sys:String x:Key="Str_Phone_PrivacyPolicy">Zásady ochrany soukromí</sys:String>
+    <sys:String x:Key="Str_Phone_SyncWith">Synchronizovat s jiným zařízením</sys:String>
+    <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
+    <sys:String x:Key="Str_Sync_NoPassword">Tento Killendar tu nemá heslo. Otevřít ho může kdokoli, kdo používá tento telefon.</sys:String>
+    <sys:String x:Key="Str_Sync_Removed">Toto zařízení bylo dne {0} odebráno ze synchronizace. Tento Killendar tu byl odstraněn.</sys:String>
+    <sys:String x:Key="Str_Sync_RemovedBy">Zařízení {0} dne {1} odebralo toto zařízení ze synchronizace. Tento Killendar tu byl odstraněn.</sys:String>
 </ResourceDictionary>

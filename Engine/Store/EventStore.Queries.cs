@@ -24,6 +24,22 @@ namespace Killendar.Services
             return _events.FirstOrDefault(e => e.Id == key && e.IsSeries);
         }
 
+        /// <summary>One that was shown a while ago, as it is in the calendar now, or null if it's gone. One date of a series is known
+        /// by its original date, because it gets a row of its own, or loses it, when somebody changes only that date.</summary>
+        public CalendarEvent? Find(CalendarEvent shown)
+        {
+            // A date without a row has its series' number.
+            if (shown.Id != shown.SeriesId && GetById(shown.Id) is { } row) return row;
+            if (shown.OccurrenceStart is not { } original) return null;
+            var date = original.Date;
+            bool IsIt(CalendarEvent e) => e.SeriesKey == shown.SeriesKey && (e.OccurrenceStart ?? e.Start).Date == date;
+            // A date can be shown some days from where the pattern puts it.
+            var week = TimeSpan.FromDays(7);
+            var from = date - DateTime.MinValue > week ? date - week : DateTime.MinValue;
+            var to = DateTime.MaxValue - date > week ? date + week : DateTime.MaxValue;
+            return _events.FirstOrDefault(e => e.IsOverride && IsIt(e)) ?? GetInRange(from, to, e => e.SeriesKey == shown.SeriesKey).FirstOrDefault(IsIt);
+        }
+
         /// <summary>
         /// All appointments overlapping the half-open interval [start, end), earliest first.
         ///

@@ -77,4 +77,9 @@
     <sys:String x:Key="Str_Phone_BkLocked">גיבוי נפתח באותה סיסמה של לוח השנה.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">ללוח השנה הזה אין סיסמה, ולכן כל מי שיכול לפתוח את התיקייה יכול לקרוא את הגיבויים שלו.</sys:String>
     <sys:String x:Key="Str_Phone_PrivacyPolicy">מדיניות פרטיות</sys:String>
+    <sys:String x:Key="Str_Phone_SyncWith">סנכרון עם מכשיר אחר</sys:String>
+    <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
+    <sys:String x:Key="Str_Sync_NoPassword">ל-Killendar הזה אין כאן סיסמה. כל מי שמשתמש בטלפון הזה יכול לפתוח אותו.</sys:String>
+    <sys:String x:Key="Str_Sync_Removed">המכשיר הזה הוסר מהסנכרון בתאריך {0}, וה-Killendar הזה נמחק מכאן.</sys:String>
+    <sys:String x:Key="Str_Sync_RemovedBy">המכשיר {0} הסיר את המכשיר הזה מהסנכרון בתאריך {1}, וה-Killendar הזה נמחק מכאן.</sys:String>
 </ResourceDictionary>

@@ -285,6 +285,29 @@ namespace Killendar.Screens
             to.Children.Add(K.Primary("video", W["Meet_Join"], () => TopLevel.GetTopLevel(this)?.Launcher.LaunchUriAsync(new Uri(link))));
         }
 
+        // ---- While something comes from another device ----
+
+        /// <summary>Somebody has changed something here, or is about to. Then a change to the same appointment waits, and saving
+        /// does not write over it.</summary>
+        internal bool IsBusy => Draft.HasChanges || App.IsKeyboardOpen || !ReferenceEquals(App.Front, this);
+
+        /// <summary>The calendar has changed. A page that nobody has touched shows what is true now, or closes if the appointment
+        /// is gone. Saving it as it was would undo the change.</summary>
+        internal void Arrived()
+        {
+            if (IsBusy || Draft.Original is not { } shown) return;
+            if (App.Store.Find(shown) is not { } now)
+            {
+                App.Close(this);
+                App.Toast(W.Of("Status_Deleted", shown.Title));
+                return;
+            }
+            if (now.Id == shown.Id && now.Modified == shown.Modified && now.Categories == shown.Categories) return;
+            var draft = Draft.Of(App.Store, now);
+            if (draft.IsOneOfMany && (Draft.Reach != Reach.Following || draft.CanFollow)) draft.Reach = Draft.Reach;
+            App.Replace(this, new EditorPage(App, draft));
+        }
+
         // ---- The ways out ----
 
         private void Save()
@@ -301,6 +324,7 @@ namespace Killendar.Screens
             App.Close(this);
             App.Calendar.Show(App.Calendar.Kind, saved.Start.Date);
             App.Toast(said);
+            App.Sync?.Host.Hurry();   // a phone is often put away right after
         }
 
         // What is in the file is what is shared, so changes are saved first.

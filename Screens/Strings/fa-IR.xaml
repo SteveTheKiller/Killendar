@@ -77,4 +77,9 @@
     <sys:String x:Key="Str_Phone_BkLocked">پشتیبان با همان گذرواژهٔ تقویم باز می‌شود.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">این تقویم گذرواژه ندارد، پس هر کسی که بتواند پوشه را باز کند می‌تواند پشتیبان‌های آن را بخواند.</sys:String>
     <sys:String x:Key="Str_Phone_PrivacyPolicy">سیاست حریم خصوصی</sys:String>
+    <sys:String x:Key="Str_Phone_SyncWith">همگام‌سازی با دستگاه دیگر</sys:String>
+    <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
+    <sys:String x:Key="Str_Sync_NoPassword">این Killendar اینجا گذرواژه ندارد. هر کسی که از این گوشی استفاده کند می‌تواند آن را باز کند.</sys:String>
+    <sys:String x:Key="Str_Sync_Removed">این دستگاه در تاریخ {0} از همگام‌سازی حذف شد. این Killendar از اینجا حذف شد.</sys:String>
+    <sys:String x:Key="Str_Sync_RemovedBy">دستگاه {0} در تاریخ {1} این دستگاه را از همگام‌سازی حذف کرد. این Killendar از اینجا حذف شد.</sys:String>
 </ResourceDictionary>

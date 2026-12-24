@@ -1,0 +1,109 @@
+using System.Globalization;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Threading;
+using KillerFamily.Sync;
+using Killendar.Services;
+
+namespace Killendar.Screens
+{
+    // Sync with somebody's other devices. Whatever is open syncs, if somebody has turned that on for it.
+    internal sealed partial class AppView
+    {
+        private IPointer? _finger;
+        private bool _syncWaits;
+
+        /// <summary>Null where the system has nothing for it.</summary>
+        internal CalendarSync? Sync { get; private set; }
+
+        /// <summary>How it stands is different now. On the screen's thread, and once for many changes in a row.</summary>
+        internal event Action? SyncChanged;
+
+        private void StartSync()
+        {
+            if (Host.SyncMeans is not { } means) return;
+            Sync = new CalendarSync(Store, means, WhenNobodyTouches) { IsBeingEdited = IsBeingEdited };
+            Sync.Host.Changed += SyncSays;
+            SyncChanged += Side.ShowSync;
+            Store.Changed += ShowArrived;
+            AddHandler(PointerPressedEvent, (_, e) => _finger = e.Pointer, RoutingStrategies.Tunnel, true);
+        }
+
+        // What is still running ends on its own. A locked calendar is still counted for, and the sync of the next window waits
+        // until nothing of this one runs anymore.
+        private void EndSync()
+        {
+            if (Sync is not { } sync) return;
+            sync.Host.Changed -= SyncSays;
+            Store.Changed -= ShowArrived;
+            sync.Dispose();
+            Sync = null;
+        }
+
+        /// <summary>From any thread, and often many times in a row.</summary>
+        private void SyncSays()
+        {
+            if (Interlocked.Exchange(ref _syncWaits, true)) return;
+            Dispatcher.UIThread.Post(() => { Volatile.Write(ref _syncWaits, false); SyncChanged?.Invoke(); }, DispatcherPriority.Background);
+        }
+
+        /// <summary>Behind drawing and typing, and not while a finger is down: what arrives draws the calendar again, and that would
+        /// take away what the finger is on. Never beside something slow that has the file on another thread.</summary>
+        private async Task WhenNobodyTouches(Action work, CancellationToken stop)
+        {
+            for (bool done = false; !done;)
+            {
+                await Dispatcher.UIThread.InvokeAsync(() =>
+                {
+                    if (_working || _unlocking || _finger?.Captured != null) return;
+                    work();
+                    done = true;
+                }, DispatcherPriority.Background, stop);
+                if (!done) await Task.Delay(50, stop);
+            }
+        }
+
+        // ---- What arrives ----
+
+        /// <summary>Whether somebody is changing this appointment. One that was still open when the app locked itself counts too.</summary>
+        private bool IsBeingEdited(Guid row)
+        {
+            bool Is(Draft? draft) => draft?.Original is { } one && (one.Id == row || one.SeriesKey == row);
+            return Editors.Any(p => p.IsBusy && Is(p.Draft)) || Is(_unfinished.GetValueOrDefault(EventStore.ActiveFile));
+        }
+
+        private IEnumerable<EditorPage> Editors => _layers.Select(l => l.View).OfType<EditorPage>();
+
+        private void ShowArrived()
+        {
+            if (Sync?.IsArriving != true) return;
+            Calendar.Arrived();
+            foreach (var page in Editors.ToArray()) page.Arrived();
+            foreach (var page in _layers.Select(l => l.View).OfType<CategoriesPage>().ToArray()) page.Fill();
+        }
+
+        /// <summary>Something in front of the calendar was closed, so what waited because of it can come in.</summary>
+        private void LetIn(bool wasEditing) { if (wasEditing) Sync?.EditEnded(); }
+
+        // ---- What there is to say ----
+
+        /// <summary>For the small sign. Null for a calendar that does not sync, and for as long as nobody knows whether it does.</summary>
+        internal (string Text, SyncTone Tone)? SyncSign()
+        {
+            if (Sync?.Host is not { IsOpen: true } host || host.Loop == null && host.Problem == null && host is { IsJoining: false, IsOff: false }) return null;
+            var says = host.Say();
+            string off = SyncSentences.Start + nameof(SyncOff.Off), working = SyncSentences.Start + nameof(SyncState.Working);
+            if (says.Headline.Key == off) return null;
+            var tone = says.Tone == SyncTone.Asks ? SyncTone.Asks : says.Headline.Key == working ? SyncTone.Fine : says.Headline.Tone;   // or it blinks after every save
+            return (says.Sign(SyncWriter), tone);
+        }
+
+        /// <summary>For the password's screen. Null if nothing has arrived, or nobody can tell.</summary>
+        internal string? SyncArrived() =>
+            Sync?.Host is { IsOpen: false, Arrived: > 0 and var count } ? string.Format(CultureInfo.CurrentCulture, Kit.W["Sync_Locked"], count) : null;
+
+        internal SyncWriter SyncWriter => new(Kit.W.Whole,
+            (at, time) => DateFormatManager.Format(at) + (time ? " " + DateFormatManager.Time(at) : ""),
+            size => (size / 1024.0 / 1024.0).ToString("0.#", CultureInfo.CurrentCulture) + " MB");
+    }
+}

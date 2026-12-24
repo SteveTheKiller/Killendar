@@ -77,4 +77,9 @@
     <sys:String x:Key="Str_Phone_BkLocked">A backup opens with the same password as the calendar.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">This calendar has no password, so anyone who can open the folder can read its backups.</sys:String>
     <sys:String x:Key="Str_Phone_PrivacyPolicy">Privacy policy</sys:String>
+    <sys:String x:Key="Str_Phone_SyncWith">Sync with another device</sys:String>
+    <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
+    <sys:String x:Key="Str_Sync_NoPassword">This Killendar has no password here. Anybody who uses this phone can open it.</sys:String>
+    <sys:String x:Key="Str_Sync_Removed">This device was removed from sync on {0}. This Killendar was deleted here.</sys:String>
+    <sys:String x:Key="Str_Sync_RemovedBy">{0} removed this device from sync on {1}. This Killendar was deleted here.</sys:String>
 </ResourceDictionary>

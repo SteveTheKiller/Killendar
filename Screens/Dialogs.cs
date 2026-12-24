@@ -82,6 +82,20 @@ namespace Killendar.Screens
             return new DockPanel { Children = { top, under, scroll } };
         }
 
+        /// <summary>How far down it is scrolled. A page that is filled again goes on where it was.</summary>
+        internal double ScrolledTo
+        {
+            get => Scrolled()?.Offset.Y ?? 0;
+            set
+            {
+                if (value == 0) return;
+                UpdateLayout();
+                Scrolled()?.Offset = new(0, value);
+            }
+        }
+
+        protected ScrollViewer? Scrolled() =>(Child as Panel)?.Children.OfType<ScrollViewer>().FirstOrDefault();
+
         protected TextBlock Heading(string text)
         {
             var heading = K.Text(text, 14, "PrimaryBrush");

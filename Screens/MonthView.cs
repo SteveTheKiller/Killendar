@@ -121,6 +121,8 @@ namespace Killendar.Screens
             FillDay();
         }
 
+        internal override void Arrived() => KeepPlace(_dayScroll);
+
         private void Offer(DateTime day)
         {
             _mayTurn = false;

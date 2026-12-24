@@ -28,18 +28,24 @@ namespace Killendar.Screens
 
         internal static int Minutes => Options.Number(AfterMinutes, 5);
 
+        private const int ToPick = 5;   // minutes to choose a place for a file, where the rule is at once
+        private int _allowed;
+
+        /// <summary>The system's picker, which this app asked for, is what covers it.</summary>
+        internal bool IsPicking { get; set; }
+
         /// <summary>The app went to the background. True when it has to lock right now.</summary>
         internal bool Left()
         {
-            _left = now();
-            return hasPassword() && Minutes == 0;
+            (_left, _allowed) = (now(), IsPicking && Minutes == 0 ? ToPick : Minutes);
+            return hasPassword() && _allowed == 0;
         }
 
         /// <summary>The app is back. True when it was gone for too long.</summary>
         internal bool Returned()
         {
             // A clock set back while the app was away proves nothing about how long that was.
-            bool late = _left is { } left && Minutes >= 0 && (now() - left >= TimeSpan.FromMinutes(Minutes) || now() < left);
+            bool late = _left is { } left && _allowed >= 0 && (now() - left >= TimeSpan.FromMinutes(_allowed) || now() < left);
             _left = null;
             return hasPassword() && late;
         }

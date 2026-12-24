@@ -50,6 +50,8 @@ namespace Killendar.Screens
             _list.Children.Add(none);
         }
 
+        internal override void Arrived() => KeepPlace(_scroll);
+
         private Tap Heading(DateTime day)
         {
             bool today = day == Pane.Today;

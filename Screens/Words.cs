@@ -52,6 +52,9 @@ namespace Killendar.Screens
         /// <summary>A text by its whole name, which is how the engine asks for one (UiText).</summary>
         internal string? Find(string name) => _texts.GetValueOrDefault(name);
 
+        /// <summary>The same, and one that is missing counts as such. The shared sync core asks this way.</summary>
+        internal string Whole(string name) => this[name["Str_".Length..]];
+
         /// <summary>What was asked for and no file has.</summary>
         internal IReadOnlyList<string> Missing => _missing;
 

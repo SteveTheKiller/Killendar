@@ -77,4 +77,9 @@
     <sys:String x:Key="Str_Phone_BkLocked">تُفتح النسخة الاحتياطية بكلمة مرور التقويم نفسها.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">لا توجد كلمة مرور لهذا التقويم، لذا يستطيع أي شخص يفتح المجلد قراءة نسخه الاحتياطية.</sys:String>
     <sys:String x:Key="Str_Phone_PrivacyPolicy">سياسة الخصوصية</sys:String>
+    <sys:String x:Key="Str_Phone_SyncWith">المزامنة مع جهاز آخر</sys:String>
+    <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
+    <sys:String x:Key="Str_Sync_NoPassword">لا توجد لهذا الـ Killendar كلمة مرور هنا. يستطيع أي شخص يستخدم هذا الهاتف فتحه.</sys:String>
+    <sys:String x:Key="Str_Sync_Removed">تمت إزالة هذا الجهاز من المزامنة بتاريخ {0}، وتم حذف هذا الـ Killendar من هنا.</sys:String>
+    <sys:String x:Key="Str_Sync_RemovedBy">الجهاز {0} أزال هذا الجهاز من المزامنة بتاريخ {1}، وتم حذف هذا الـ Killendar من هنا.</sys:String>
 </ResourceDictionary>

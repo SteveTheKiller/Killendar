@@ -77,4 +77,9 @@
     <sys:String x:Key="Str_Phone_BkLocked">Une sauvegarde s'ouvre avec le même mot de passe que le calendrier.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">Ce calendrier n'a pas de mot de passe : toute personne pouvant ouvrir le dossier peut lire ses sauvegardes.</sys:String>
     <sys:String x:Key="Str_Phone_PrivacyPolicy">Politique de confidentialité</sys:String>
+    <sys:String x:Key="Str_Phone_SyncWith">Synchroniser avec un autre appareil</sys:String>
+    <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
+    <sys:String x:Key="Str_Sync_NoPassword">Ce Killendar n'a pas de mot de passe ici. Toute personne qui utilise ce téléphone peut l'ouvrir.</sys:String>
+    <sys:String x:Key="Str_Sync_Removed">Cet appareil a été retiré de la synchronisation le {0}. Ce Killendar a été supprimé ici.</sys:String>
+    <sys:String x:Key="Str_Sync_RemovedBy">{0} a retiré cet appareil de la synchronisation le {1}. Ce Killendar a été supprimé ici.</sys:String>
 </ResourceDictionary>

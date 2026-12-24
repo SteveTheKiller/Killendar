@@ -1,12 +1,16 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Reflection;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Headless;
+using Avalonia.Input.Platform;
+using Avalonia.Platform.Storage;
 using Avalonia.Themes.Simple;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using KillerFamily.Sync;
 using Killendar.Models;
 using Killendar.Services;
 using Killendar.Tests;
@@ -54,6 +58,16 @@ namespace Killendar.Screens.Tests
         internal int Asked { get; private set; }
         internal override void AskToRemind() => Asked++;
         internal override void Log(Exception problem) => Problems.Add(problem);
+        internal SyncMeans? Means { get; init; }
+        internal override SyncMeans? SyncMeans => Means;
+        internal override string DeviceName => "Pixel 8a";
+        internal bool IsAwake { get; private set; }
+        internal override void StayAwake(bool on) => IsAwake = on;
+        internal List<string> Copied { get; } = [];
+        internal override Task CopySecret(IClipboard clipboard, string text) { Copied.Add(text); return Task.CompletedTask; }
+        /// <summary>What somebody does when they are asked where a file shall go.</summary>
+        internal Func<string, Stream?> Picks { get; set; } = _ => null;
+        internal override Task<Stream?> NewFile(IStorageProvider files, FilePickerSaveOptions options) => Task.FromResult(Picks(options.SuggestedFileName + "." + options.DefaultExtension));
     }
 
     internal sealed class TestFinger : IFingerprint
@@ -78,22 +92,36 @@ namespace Killendar.Screens.Tests
         internal Window Window { get; private set; }
         internal DateTimeOffset Now { get; set; } = new(2026, 12, 13, 12, 0, 0, TimeSpan.Zero);
 
-        private Phone(double width, double height, TestFinger? finger)
+        private Phone(double width, double height, TestFinger? finger, SyncMeans? sync)
         {
-            Host = new TestHost { Finger = finger };
+            Host = new TestHost { Finger = finger, Means = sync };
             AppView.Moves = false;
+            Start(width, height);
+        }
+
+        [MemberNotNull(nameof(App), nameof(Window))]
+        private void Start(double width, double height)
+        {
             App = new AppView(Host, () => Now);
             Window = new Window { Width = width, Height = height, Content = App };
             Window.Show();
             Settle();
         }
 
-        internal static Task Run(Func<Phone, Task> test, Action? prepare = null, double width = 360, double height = 720, TestFinger? finger = null) =>
+        /// <summary>The window goes for good, and the next one opens in the same process.</summary>
+        internal void Again()
+        {
+            App.Ended();
+            Window.Close();
+            Start(Window.Width, Window.Height);
+        }
+
+        internal static Task Run(Func<Phone, Task> test, Action? prepare = null, double width = 360, double height = 720, TestFinger? finger = null, Func<SyncMeans>? sync = null) =>
             Session.Dispatch(async () =>
             {
                 Fresh();
                 prepare?.Invoke();
-                var phone = new Phone(width, height, finger);
+                var phone = new Phone(width, height, finger, sync?.Invoke());
                 try
                 {
                     await test(phone);

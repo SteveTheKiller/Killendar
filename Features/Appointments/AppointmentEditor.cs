@@ -70,7 +70,7 @@ namespace Killendar.Features
         internal void Arrived()
         {
             if (_editing is not { } shown || _asking || HasUnsavedChanges) return;
-            if (Current(shown) is not { } now)
+            if (_store.Find(shown) is not { } now)
             {
                 Clear();
                 _view.ClosePanel();
@@ -81,22 +81,6 @@ namespace Killendar.Features
             if (now.Id == shown.Id && now.Modified == shown.Modified && now.Categories == shown.Categories) return;
             Fill(now);
             Show();
-        }
-
-        /// <summary>The appointment as it is in the calendar now. One date of a series is known by its original date, because it gets
-        /// a row of its own, or loses it, when somebody changes only that date.</summary>
-        private CalendarEvent? Current(CalendarEvent shown)
-        {
-            // A date without a row has its series' number.
-            if (shown.Id != shown.SeriesId && _store.GetById(shown.Id) is { } row) return row;
-            if (shown.OccurrenceStart is not { } original) return null;
-            var date = original.Date;
-            bool IsIt(CalendarEvent e) => e.SeriesKey == shown.SeriesKey && (e.OccurrenceStart ?? e.Start).Date == date;
-            // A date can be shown some days from where the pattern puts it.
-            var week = TimeSpan.FromDays(7);
-            var from = date - DateTime.MinValue > week ? date - week : DateTime.MinValue;
-            var to = DateTime.MaxValue - date > week ? date + week : DateTime.MaxValue;
-            return _store.Events.FirstOrDefault(e => e.IsOverride && IsIt(e)) ?? _store.GetInRange(from, to, e => e.SeriesKey == shown.SeriesKey).FirstOrDefault(IsIt);
         }
 
         /// <summary>The panel's contents as they were right after it opened. Null while the panel

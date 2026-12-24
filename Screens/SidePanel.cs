@@ -4,6 +4,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using KillerFamily.Sync;
 
 namespace Killendar.Screens
 {
@@ -11,7 +12,8 @@ namespace Killendar.Screens
     internal sealed class SidePanel(AppView app) : Surface
     {
         private const double RailWidth = 50, Tool = 46;
-        private Tap? _books;
+        private Tap? _books, _sign;
+        private (string, SyncTone)? _signed;
 
         private Kit K => app.Kit;
         private Words W => app.Kit.W;
@@ -43,7 +45,12 @@ namespace Killendar.Screens
 
             var file = K.Text(app.Store.DisplayName, 14, "MutedTextBrush", TextWrapping.NoWrap);
             file.Margin = new(8, 4, 8, 8);
-            var list = new StackPanel { Margin = new(12, 0, 4, 0), Spacing = 2, Children = { file } };
+            _signed = null;
+            _sign = K.IconButton("sync", "", () => SyncingPage.Show(app), 17, 44);
+            _sign.Margin = new(0, -10, 0, -8);   // more for the finger, and the line stays as high as it is
+            DockPanel.SetDock(_sign, Dock.Right);
+            ShowSync();
+            var list = new StackPanel { Margin = new(12, 0, 4, 0), Spacing = 2, Children = { new DockPanel { Children = { _sign, file } } } };
             var add = K.Primary("plus", W["Side_New"], () =>
             {
                 if (!app.IsWide) app.ClosePanel();
@@ -78,6 +85,20 @@ namespace Killendar.Screens
             ((ScrollViewer)all.Children[^1]).VerticalAlignment = VerticalAlignment.Bottom;
             Child = all;
             Place();
+        }
+
+        /// <summary>The small sign beside the calendar's name, as in the title bar of the desktop app. None for one that does not sync.</summary>
+        internal void ShowSync()
+        {
+            if (_sign == null) return;
+            var says = app.SyncSign();
+            _sign.IsVisible = says != null;
+            if (says is not var (text, tone) || says == _signed) return;
+            _signed = says;
+            var icon = tone == SyncTone.Asks ? K.Icon("warn", 18, "WarnBrush") : K.Icon("sync", 17, "DimTextBrush");
+            icon.Opacity = tone == SyncTone.Waits ? 0.45 : 1;
+            _sign.Content = icon;
+            AutomationProperties.SetName(_sign, W["Sync_Title"] + ". " + text.Replace("\n", " ", StringComparison.Ordinal));
         }
 
         // The one that is shown has the solid selection of the Windows app.

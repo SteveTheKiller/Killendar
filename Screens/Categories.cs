@@ -13,8 +13,9 @@ namespace Killendar.Screens
     {
         internal CategoriesPage(AppView app) : base(app) => Fill();
 
-        private void Fill()
+        internal void Fill()
         {
+            double at = ScrolledTo;
             var all = new StackPanel { Spacing = 6 };
             var hint = K.Text(W["Cat_Hint"], 14, "MutedTextBrush");
             hint.Margin = new(0, 0, 0, 10);
@@ -31,6 +32,7 @@ namespace Killendar.Screens
                 all.Children.Add(row);
             }
             Child = Titled(W["Cat_Title"], all, K.IconButton("plus", W["Phone_NewCategory"], () => CategoryCard.Show(App, null, _ => Fill())));
+            ScrolledTo = at;
         }
     }
 

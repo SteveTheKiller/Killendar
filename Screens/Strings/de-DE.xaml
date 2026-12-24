@@ -78,4 +78,9 @@
     <sys:String x:Key="Str_Phone_BkLocked">Eine Sicherung öffnet sich mit demselben Kennwort wie der Kalender.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">Dieser Kalender hat kein Kennwort, daher kann jeder, der den Ordner öffnen kann, seine Sicherungen lesen.</sys:String>
     <sys:String x:Key="Str_Phone_PrivacyPolicy">Datenschutzerklärung</sys:String>
+    <sys:String x:Key="Str_Phone_SyncWith">Mit einem anderen Gerät synchronisieren</sys:String>
+    <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
+    <sys:String x:Key="Str_Sync_NoPassword">Dieser Killendar hat hier kein Kennwort. Jeder, der dieses Telefon benutzt, kann ihn öffnen.</sys:String>
+    <sys:String x:Key="Str_Sync_Removed">Dieses Gerät wurde am {0} aus der Synchronisierung entfernt. Dieser Killendar wurde hier gelöscht.</sys:String>
+    <sys:String x:Key="Str_Sync_RemovedBy">{0} hat dieses Gerät am {1} aus der Synchronisierung entfernt. Dieser Killendar wurde hier gelöscht.</sys:String>
 </ResourceDictionary>

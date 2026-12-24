@@ -20,7 +20,7 @@ namespace Killendar.Screens
     /// The whole app: the calendar over all of the screen, the panel that a swipe brings out, and whatever
     /// page or question is in front of them. On a tablet the panel stands beside the calendar.
     /// </summary>
-    internal sealed class AppView : UserControl
+    internal sealed partial class AppView : UserControl
     {
         /// <summary>From this size on there is room for the panel beside the calendar.</summary>
         private const double TabletWidth = 700, TabletHeight = 560, PanelWidth = 350;
@@ -61,6 +61,7 @@ namespace Killendar.Screens
             AddHandler(PointerPressedEvent, SwipePressed, RoutingStrategies.Tunnel, true);
             AddHandler(PointerMovedEvent, SwipeMoved, RoutingStrategies.Tunnel, true);
             AddHandler(PointerReleasedEvent, SwipeReleased, RoutingStrategies.Tunnel, true);
+            StartSync();
             Build();
         }
 
@@ -211,6 +212,7 @@ namespace Killendar.Screens
             double before = _keyboard;
             _keyboard = open && keyboard.Height > 0 && TopLevel.GetTopLevel(this) is { } top ? Math.Max(0, top.ClientSize.Height - keyboard.Top) : 0;
             PlaceSafely();
+            LetIn(before > 0 && _keyboard == 0 && Editors.Any());
             // The field was in sight when it was tapped, and may be behind the keyboard that came for it.
             if (_keyboard > before) Dispatcher.UIThread.Post(() =>
             {
@@ -260,6 +262,22 @@ namespace Killendar.Screens
 
         internal void Browse(string address) => TopLevel.GetTopLevel(this)?.Launcher.LaunchUriAsync(new Uri("https://" + address));
 
+        /// <summary>For work that nobody waits for, or nobody would hear what went wrong with it.</summary>
+        internal async void Watch(Task work)
+        {
+            try { await work; }
+            catch (Exception ex) when (ex is not OutOfMemoryException) { Host.Log(ex); Toast(ex.Message); }
+        }
+
+        /// <summary>Shows one of the system's own pickers. It covers the app like any other app would, and whatever is picked there
+        /// has to find the calendar still open.</summary>
+        internal async Task<T> Pick<T>(Func<Task<T>> picker)
+        {
+            _locks.IsPicking = true;
+            try { return await picker(); }
+            finally { _locks.IsPicking = false; }
+        }
+
         // ---- The open Killendar ----
 
         /// <summary>Opens the Killendar in use, or asks for its password first.</summary>
@@ -291,18 +309,24 @@ namespace Killendar.Screens
         internal void Opened()
         {
             CloseAll();
+            Reopened();
+            if (!IsWide) ClosePanel(atOnce: true);
+            if (_unfinished.Remove(EventStore.ActiveFile, out var draft)) Show(new EditorPage(this, draft));
+            _ = Backup();
+            ShowReminder();
+            // After the work that opened it, if there was any, is over.
+            Dispatcher.UIThread.Post(() => _ = Transfer.TakeWaiting(this), DispatcherPriority.Background);
+        }
+
+        /// <summary>It was closed and opened again, such as for another password. Whatever is in front of it stays.</summary>
+        internal void Reopened()
+        {
             Host.HideFromSwitcher(Store.HasPassword);
             ShownCalendars.Reload(EventStore.ActiveFile);
             Holidays.Load(Store, EventStore.ActiveFile);
             Side.Build();
             Calendar.Refresh();
-            if (!IsWide) ClosePanel(atOnce: true);
-            if (_unfinished.Remove(EventStore.ActiveFile, out var draft)) Show(new EditorPage(this, draft));
-            _ = Backup();
             PlanReminders();
-            ShowReminder();
-            // After the work that opened it, if there was any, is over.
-            Dispatcher.UIThread.Post(() => _ = Transfer.TakeWaiting(this), DispatcherPriority.Background);
         }
 
         // ---- Reminders ----
@@ -455,7 +479,7 @@ namespace Killendar.Screens
             IsAway = true;
             // Before locking: the backup takes its copy of the calendar at once.
             _ = BackupsPage.IfDue(this);
-            if (_locks.Left()) Lock();
+            if (_locks.Left()) Lock(); else Sync?.Host.Hurry();   // the system stops the app in a moment
         }
 
         /// <summary>The window is going away for good. Another one may follow in the same process.</summary>
@@ -463,6 +487,7 @@ namespace Killendar.Screens
         {
             ReminderBook.Answered -= PlanReminders;
             PutAway();
+            EndSync();
         }
 
         /// <summary>Nobody is looking at the app, so it asks for nothing.</summary>
@@ -472,7 +497,11 @@ namespace Killendar.Screens
         {
             IsAway = false;
             if (_locks.Returned()) Lock();
-            else (Front as UnlockPage)?.Greet();
+            else
+            {
+                (Front as UnlockPage)?.Greet();
+                Sync?.Host.Hurry();
+            }
             Store.FollowClock();   // the phone can be in another time zone by now
             Calendar.NewDay();
         }
@@ -497,9 +526,23 @@ namespace Killendar.Screens
             int at = _layers.FindIndex(l => ReferenceEquals(l.View, view));
             if (at < 0) return;
             var layer = _layers[at];
+            bool wasEditing = Editors.Any();
             _layers.RemoveAt(at);
             _front.Children.Remove(view);
+            LetIn(wasEditing);
             layer.Closed?.Invoke();
+        }
+
+        /// <summary>The same page anew, with what is true now, scrolled to where it was.</summary>
+        internal void Replace(Page old, Page page)
+        {
+            int at = _layers.FindIndex(l => ReferenceEquals(l.View, old));
+            if (at < 0) return;
+            double down = old.ScrolledTo;
+            page.Place();
+            _layers[at] = _layers[at] with { View = page };
+            _front.Children[_front.Children.IndexOf(old)] = page;
+            page.ScrolledTo = down;
         }
 
         internal void CloseAll()

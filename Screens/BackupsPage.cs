@@ -28,6 +28,20 @@ namespace Killendar.Screens
             await folder.GetFileAsync(name) ?? throw new FileNotFoundException(name);
     }
 
+    /// <summary>The engine's own backups of a calendar. They are inside the app and go when it is uninstalled.</summary>
+    internal sealed class OwnBackups(string calendarPath) : IBackupFolder
+    {
+        public Task<IReadOnlyList<string>> Names() =>
+            Task.FromResult<IReadOnlyList<string>>([.. EventStore.ListBackupsFor(calendarPath).Select(b => Path.GetFileName(b.Path))]);
+
+        public Task<Stream> Open(string name) =>
+            Task.FromResult<Stream>(new FileStream(Path.Combine(EventStore.BackupDirFor(calendarPath), name), FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete));
+
+        // The engine writes them and lets go of the old ones.
+        public Task<Stream> Create(string name) => throw new NotSupportedException();
+        public Task Delete(string name) => throw new NotSupportedException();
+    }
+
     /// <summary>Backups of the calendar in use to a folder outside the app, by hand and when the app is left.</summary>
     internal sealed class BackupsPage : Page
     {
@@ -145,18 +159,20 @@ namespace Killendar.Screens
 
         private async Task ChooseRestore()
         {
-            IBackupFolder? folder;
-            IReadOnlyList<string> names;
+            // The app makes one for itself every day, and before anything comes in from another device. One that is in the picked
+            // folder too has the same name there.
+            var found = new Dictionary<string, IBackupFolder>(StringComparer.OrdinalIgnoreCase);
+            async Task Look(IBackupFolder folder) { foreach (string name in PhoneBackup.Of(await folder.Names(), EventStore.ActiveFile)) found.TryAdd(name, folder); }
+            IBackupFolder? picked = null;
             try
             {
-                folder = await Folder(App);
-                if (folder == null) { App.Toast(W["Phone_BkNoFolder"]); return; }
-                names = await folder.Names();
+                await Look(new OwnBackups(EventStore.ActivePath));
+                picked = await Folder(App);
+                if (picked != null) await Look(picked);
             }
-            catch (Exception ex) when (ex is not OutOfMemoryException) { App.Host.Log(ex); App.Toast(W.Of("Status_BackupFailed", ex.Message)); return; }
-            var mine = PhoneBackup.Of(names, EventStore.ActiveFile);
-            if (mine.Count == 0) { App.Toast(W["Phone_BkEmpty"]); return; }
-            Dialogs.List(App, W["Ctx_RestoreBackup"], mine.Select(name => (name, (string?)"month", false, (Action)(() => _ = Restore(folder, name)))));
+            catch (Exception ex) when (ex is not OutOfMemoryException) { App.Host.Log(ex); App.Toast(W.Of("Status_BackupFailed", ex.Message)); }
+            if (found.Count > 0) Dialogs.List(App, W["Ctx_RestoreBackup"], found.OrderByDescending(f => f.Key, StringComparer.Ordinal).Select(f => (f.Key, (string?)"month", false, (Action)(() => _ = Restore(f.Value, f.Key)))));
+            else App.Toast(W[picked == null ? "Kc_NoBackups" : "Phone_BkEmpty"]);
         }
 
         private async Task Restore(IBackupFolder folder, string name)

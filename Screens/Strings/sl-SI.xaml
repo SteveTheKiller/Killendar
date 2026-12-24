@@ -77,4 +77,9 @@
     <sys:String x:Key="Str_Phone_BkLocked">Varnostna kopija se odpre z istim geslom kot koledar.</sys:String>
     <sys:String x:Key="Str_Phone_BkPlain">Ta koledar nima gesla, zato lahko njegove kopije prebere vsak, ki lahko odpre mapo.</sys:String>
     <sys:String x:Key="Str_Phone_PrivacyPolicy">Pravilnik o zasebnosti</sys:String>
+    <sys:String x:Key="Str_Phone_SyncWith">Sinhroniziraj z drugo napravo</sys:String>
+    <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
+    <sys:String x:Key="Str_Sync_NoPassword">Ta Killendar tukaj nima gesla. Odpre ga lahko vsak, ki uporablja ta telefon.</sys:String>
+    <sys:String x:Key="Str_Sync_Removed">Ta naprava je bila dne {0} odstranjena iz sinhronizacije. Ta Killendar je bil tukaj izbrisan.</sys:String>
+    <sys:String x:Key="Str_Sync_RemovedBy">Naprava {0} je dne {1} to napravo odstranila iz sinhronizacije. Ta Killendar je bil tukaj izbrisan.</sys:String>
 </ResourceDictionary>
