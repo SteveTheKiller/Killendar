@@ -103,7 +103,8 @@ namespace Killendar.Shell
 
         private void AskToUnlockWhenSeen()
         {
-            if (!_security.IsLocked || _unlockDeclined || _unlockAsking || !IsVisible || WindowState == WindowState.Minimized) return;
+            // Not visible comes first: on Linux the window is maximized while it is being made, before there is a lock.
+            if (!IsVisible || !_security.IsLocked || _unlockDeclined || _unlockAsking || WindowState == WindowState.Minimized) return;
             bool hold = false;
             HoldUnlockPrompt(ref hold);
             if (hold) return;

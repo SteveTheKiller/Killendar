@@ -84,6 +84,108 @@ namespace Killendar.Linux.Tests
             Assert.Equal(WindowState.Normal, window.WindowState);
         });
 
+        /// <summary>An X11 desktop forgets a window's state as it hides, and under Wayland one shown again is a new window. A
+        /// window in this test keeps its state, so the test takes it away as they do.</summary>
+        [Theory]
+        [InlineData(false, WindowState.Maximized)]
+        [InlineData(false, WindowState.Normal)]
+        [InlineData(true, WindowState.Maximized)]
+        [InlineData(true, WindowState.Normal)]
+        public Task AWindowComesBackFromTheTrayAsItWas(bool wayland, WindowState before) => RealWindow.Run(async _ =>
+        {
+            Settings.Set("WindowPlacement", "10,20,1010,710,0");
+            Settings.Set(KillerFamily.Shell.CloseToTray.SettingName, "1");
+            var window = new MainWindow();
+            string place = "10,20,1010,710," + (before == WindowState.Maximized ? 1 : 0);
+            try
+            {
+                App.OnWayland = wayland;
+                window.Show();
+                RealWindow.Settle();
+                window.PropertyChanged += (_, e) => { if (!wayland && e.Property == Avalonia.Visual.IsVisibleProperty && !window.IsVisible) window.WindowState = WindowState.Normal; };
+                window.Opened += (_, _) => { if (wayland) window.WindowState = WindowState.Normal; };
+                window.WindowState = before;
+                if (before == WindowState.Maximized) (window.Width, window.Height) = (1600, 900);   // as the desktop does
+                RealWindow.Settle();
+                foreach (string time in new[] { "first", "second" })
+                {
+                    window.Close();
+                    RealWindow.Settle();
+                    Assert.False(window.IsVisible, time);
+                    Assert.Equal(place, Settings.Get("WindowPlacement"));   // signing out now leaves it at that
+                    window.ShowFromTray();
+                    RealWindow.Settle();
+                    Assert.Equal((time, true, before), (time, window.IsVisible, window.WindowState));
+                    // Under X11 a window that asks for its normal size just then is drawn smaller than the desktop makes it.
+                    if (before == WindowState.Maximized && !wayland) Assert.Equal(1600, window.Width);
+                }
+                window.WindowState = WindowState.Normal;
+                RealWindow.Settle();
+                Assert.Equal((10, 20, 1010, 710), (window.Left, window.Top, window.Width, window.Height));
+            }
+            finally
+            {
+                App.OnWayland = false;
+                Settings.Set(KillerFamily.Shell.CloseToTray.SettingName, "0");
+                await CloseForGood(window);
+            }
+            Assert.Equal("10,20,1010,710,0", Settings.Get("WindowPlacement"));
+        });
+
+        /// <summary>Under Wayland a window can't be maximized before it is there, and comes up Normal. Asked to start minimized
+        /// too, it still is.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public Task OnWaylandAWindowClosedMaximizedOpensMaximized(bool minimized) => RealWindow.Run(async _ =>
+        {
+            Settings.Set("WindowPlacement", "10,20,1010,710,1");
+            App.OnWayland = true;
+            var window = new MainWindow();
+            try
+            {
+                window.WindowState = WindowState.Normal;   // what is left of it before the window is there
+                window.Opened += (_, _) => window.WindowState = WindowState.Normal;
+                if (minimized) App.StartMinimized(window);
+                window.Show();
+                RealWindow.Settle();
+                if (minimized)
+                {
+                    Assert.Equal(WindowState.Minimized, window.WindowState);
+                    window.ShowFromTray();
+                    RealWindow.Settle();
+                }
+                Assert.Equal(WindowState.Maximized, window.WindowState);
+                window.WindowState = WindowState.Normal;
+                RealWindow.Settle();
+                Assert.Equal((1010, 710), (window.Width, window.Height));
+            }
+            finally { App.OnWayland = false; await CloseForGood(window); }
+        });
+
+        /// <summary>The desktop here never restores a minimized window, so the app does it after a moment.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public Task AMaximizedWindowThatTheDesktopWontRestoreComesBackMaximized(bool wayland) => RealWindow.Run(async _ =>
+        {
+            Settings.Set("WindowPlacement", "10,20,1010,710,1");   // opened maximized, which the lock hears before it is set up
+            var window = new MainWindow();
+            try
+            {
+                App.OnWayland = wayland;
+                window.Show();
+                RealWindow.Settle();
+                Assert.Equal(WindowState.Maximized, window.WindowState);
+                window.WindowState = WindowState.Minimized;
+                RealWindow.Settle();
+                window.ShowFromTray();
+                await RealWindow.Until(() => window.WindowState != WindowState.Minimized, "the window to come back");
+                Assert.Equal((true, WindowState.Maximized), (window.IsVisible, window.WindowState));
+            }
+            finally { App.OnWayland = false; await CloseForGood(window); }
+        });
+
         /// <summary>A screen at 200% has two pixels to each of the app's units, and the desktop places windows in pixels.</summary>
         [Theory]
         [InlineData(1000, 1000)]   // room to grow, so it stays

@@ -59,8 +59,9 @@ internal sealed partial class CloseToTray
     {
         bool away = !_window.IsVisible;
         bool minimized = !away && (_window.WindowState == WindowState.Minimized || (wayland && !_window.IsActive));
+        var before = Killendar.Controls.WindowPlacement.IsMaximized(_window) ? WindowState.Maximized : WindowState.Normal;
         if (away) _window.Show();
-        if (_window.WindowState == WindowState.Minimized && (wayland || away)) _window.WindowState = WindowState.Normal;
+        if (wayland || away) Restore();
         if (minimized && wayland && AskingDialog() == null)   // a waiting dialog would lose the window it belongs to
         {
             var state = _window.WindowState;   // a window shown afresh on Wayland comes up Normal
@@ -70,7 +71,10 @@ internal sealed partial class CloseToTray
         }
         (AskingDialog() ?? _window).Activate();
         if (_window.WindowState == WindowState.Minimized)   // a desktop can refuse, and then the app does it after all
-            Avalonia.Threading.DispatcherTimer.RunOnce(() => { if (_window.IsVisible && _window.WindowState == WindowState.Minimized) _window.WindowState = WindowState.Normal; }, TimeSpan.FromSeconds(0.5));
+            Avalonia.Threading.DispatcherTimer.RunOnce(Restore, TimeSpan.FromSeconds(0.5));
+
+        // Told "normal", X11 would unmaximize it for good.
+        void Restore() { if (_window.IsVisible && _window.WindowState == WindowState.Minimized) _window.WindowState = before; }
     }
 
     /// <summary>Exit on the icon, or on the app's launcher entry: the window comes back and closes the normal way, so it can still ask about a draft.</summary>

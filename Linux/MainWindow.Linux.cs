@@ -39,7 +39,59 @@ public partial class MainWindow : Features.About.IAboutDraftGuard
     }
     private void MainWindow_SourceInitialized(object? sender, EventArgs e) { }
     private void InitChromeExtras() { }
-    private void RestoreWindowPlacement() => WindowPlacement.Restore(this, ThemeManager.GetSetting);
+    private void RestoreWindowPlacement()
+    {
+        WindowPlacement.Restore(this, ThemeManager.GetSetting);
+        if (App.OnWayland && ThemeManager.GetSetting("WindowPlacement")?.EndsWith(",1", StringComparison.Ordinal) == true) _normalPlace = RestoreBounds;
+    }
+
+    // ---- Maximized, over a time in the tray ----
+    /// <summary>Where a window that hid while it was maximized goes back to once it isn't maximized anymore.</summary>
+    private Rect? _normalPlace;
+
+    /// <summary>Hidden, the window can be ended without showing again, so its place is saved here.</summary>
+    public override void Hide()
+    {
+        if (IsVisible)
+        {
+            SavePlacement();
+            _normalPlace = WindowPlacement.IsMaximized(this) ? _normalPlace ?? RestoreBounds : null;
+        }
+        base.Hide();
+    }
+
+    /// <summary>Shown again, the window is maximized if it was. An X11 desktop forgets that as the window hides, and reads it
+    /// again as the window appears. Under Wayland the window that appears is a new one, also the first time, and can only ask
+    /// once it is there.</summary>
+    public override void Show()
+    {
+        if (IsVisible || _normalPlace is not { } normal) { base.Show(); return; }
+        if (!App.OnWayland)
+        {
+            // It keeps the size it hid with. One that asks for its normal size just then is drawn smaller than the desktop makes it.
+            WindowState = WindowState.Maximized;
+            base.Show();
+            return;
+        }
+        _normalPlace = null;
+        (Width, Height) = (normal.Width, normal.Height);
+        base.Show();
+        WindowState = WindowState.Maximized;
+    }
+
+    /// <summary>Puts the window in its normal place, which an X11 desktop no longer knows once it was hidden. It moves while it
+    /// is hidden, and gets its size back when it stops being maximized.</summary>
+    private void TakeNormalPlace()
+    {
+        if (_normalPlace is not { } normal) return;
+        if (!IsVisible) { Position = new((int)normal.X, (int)normal.Y); return; }
+        _normalPlace = null;
+        (Width, Height) = (normal.Width, normal.Height);
+    }
+
+    // Maximized ever since it hid, the window still has the place that was saved then.
+    private void SavePlacement() { if (IsVisible && _normalPlace == null) WindowPlacement.Save(this, ThemeManager.SetSetting); }
+
     private void MinimizeBtn_Click(object? sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
     private void MaximizeBtn_Click(object? sender, RoutedEventArgs e) => WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
     private void CloseBtn_Click(object? sender, RoutedEventArgs e) => Close();
@@ -50,10 +102,12 @@ public partial class MainWindow : Features.About.IAboutDraftGuard
     {
         base.OnStateChanged(e);   // locking on minimize listens for it
         if (WindowState == WindowState.Minimized) { _restoringFromMinimize = true; return; }
-        bool maximizeAgain = _restoringFromMinimize && WindowState == WindowState.Normal && _stateBeforeMinimize == WindowState.Maximized;
+        bool unmaximized = WindowState == WindowState.Normal && _stateBeforeMinimize == WindowState.Maximized;
+        bool maximizeAgain = _restoringFromMinimize && unmaximized && IsVisible;
         _restoringFromMinimize = false;
         if (maximizeAgain) { WindowState = WindowState.Maximized; return; }
         _stateBeforeMinimize = WindowState;
+        if (unmaximized) TakeNormalPlace();
         if (MaximizeBtn == null) return;   // a saved maximized state arrives while the window is still being made
         MaximizeBtn.Content = WindowState == WindowState.Maximized ? "" : "";
     }
@@ -99,7 +153,7 @@ public partial class MainWindow : Features.About.IAboutDraftGuard
         }
         base.OnClosing(e);
         // Saved here, because a closed window no longer knows where it was.
-        if (!e.Cancel) WindowPlacement.Save(this, ThemeManager.SetSetting);
+        if (!e.Cancel) SavePlacement();
     }
 
     // ---- Start options for the render checks ----
