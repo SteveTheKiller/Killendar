@@ -1,2 +1,4 @@
 # These run and install on Linux, which takes a carriage return as part of the text.
 * text eol=lf
+# A picture has such bytes too, and they have to stay.
+*.png binary
