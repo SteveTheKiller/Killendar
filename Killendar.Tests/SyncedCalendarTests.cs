@@ -937,6 +937,69 @@ namespace Killendar.Tests
             }
         }
 
+        [Theory]
+        [InlineData("Work", "Family")]
+        [InlineData("Family", "Work")]
+        public void TwoNamesThatOnlyMeetOnTheWayStayTwo(string first, string second)
+        {
+            using var them = new SyncedCalendars();
+            var (pc, laptop) = them.Two(s => { Define(s); s.Add(In("Work", "Work")); s.Add(In("Family", "Family")); });
+            string one = ColorOf(pc, first), other = ColorOf(pc, second);
+            laptop.Slow = true;   // so for a moment, both have the same name there
+
+            pc.Store.RenameCategory(first, "Old"); pc.Store.RenameCategory(second, first);
+            them.Sync();
+
+            foreach (var here in new[] { pc, laptop })
+            {
+                Assert.Equal("Old", here.Find(first).Categories);
+                Assert.Equal(first, here.Find(second).Categories);
+                Assert.Equal(one, ColorOf(here, "Old"));
+                Assert.Equal(other, ColorOf(here, first));
+            }
+            Assert.DoesNotContain(pc.States("category"), c => c.Shown("into") is { IsNone: false });
+        }
+
+        [Fact]
+        public void WhatOnlyTheOthersFilledInStaysThere()
+        {
+            using var them = new SyncedCalendars();
+            // Both opened the same invitation before sync, and one of them has added to it since.
+            var first = In("Family"); first.Location = "Room 2"; first.Description = "Bring the card"; first.ReminderMinutes = 30;
+            var second = first.Clone(); second.Location = ""; second.Description = ""; second.Categories = ""; second.ReminderMinutes = null;
+            var pc = them.Add(s => { Define(s); s.Add(first); });
+            pc.Sync();
+
+            var laptop = them.Add(s => s.Add(second));
+            them.Sync();
+
+            foreach (var here in new[] { pc, laptop })
+            {
+                var e = here.Find("Dentist");
+                Assert.Equal(("Room 2", "Bring the card", "Family", (int?)30), (e.Location, e.Description, e.Categories, e.ReminderMinutes));
+            }
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ACategoryWithoutAColorGetsTheOneThatTheOthersGaveIt(bool renamed)
+        {
+            using var them = new SyncedCalendars();
+            var pc = them.Add(s => { s.AddCategory(renamed ? "Group" : "Band", "#FF112233"); s.Add(In(renamed ? "Group" : "Band", "Gig")); });
+            pc.Sync();
+            if (renamed) { pc.Store.RenameCategory("Group", "Band"); pc.Sync(); }
+
+            var laptop = them.Add(s => s.Add(In("Band", "Practice")));
+            them.Sync();
+
+            foreach (var here in new[] { pc, laptop })
+            {
+                Assert.Equal("#FF112233", ColorOf(here, "Band"));
+                Assert.All(here.Store.Events, e => Assert.Equal("Band", e.Categories));
+            }
+        }
+
         [Fact]
         public void ADeletedCategoryIsGoneAndANewOneOfThatNameIsAnotherOne()
         {

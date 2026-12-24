@@ -41,6 +41,7 @@ namespace Killendar.Tests
             using var them = new SyncedCalendars();
             var pcs = new List<SyncedCalendars.Pc> { them.Add(s => { for (int i = _dice.Next(4); i > 0; i--) New(s); }, SomeZone()), them.Add(s => { for (int i = _dice.Next(3); i > 0; i--) New(s); }, SomeZone()) };
             int late = _dice.Next(20, 60);
+            pcs[1].Slow = seed % 2 == 0;
             try
             {
                 for (int i = 0; i < 90; i++)

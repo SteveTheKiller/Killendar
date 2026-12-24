@@ -132,7 +132,10 @@ namespace Killendar.Tests
                 Loop = Now(SyncLoop.Open(App, _secrets, Name, Ways, _ => false, default)) ?? throw new InvalidOperationException("sync is off");
                 Loop.Now = () => _time;
                 Loop.Pause = (_, _) => Task.CompletedTask;
+                Slow = Slow;
             }
+            /// <summary>Every item that arrives gets a transaction of its own, as if this computer took a second for each.</summary>
+            internal bool Slow { get; set { field = value; if (value) { double time = 0; Loop.Spent = () => TimeSpan.FromSeconds(time++); } } }
             private IEnumerable<ISyncPlace> Ways(SyncDoor door) => [new SyncFolder(_them._shelf, door.Copy, door.Device) { Now = () => _time, Pause = TimeSpan.Zero }];
             /// <param name="from">If it was open all the way from there, and hasn't noticed yet that it's here now.</param>
             internal void Restart(string? from = null)

@@ -24,7 +24,7 @@ namespace Killendar.Services
             public IReadOnlyList<IReadOnlyList<ItemChange>> Changes()
             {
                 _quiet = false;
-                LeaveOutTheStart();
+                LeaveOutTheStart(); TakeColors();
                 var steps = CategoryChanges();
                 if (steps.Count == 0) steps.AddRange(TemplateChanges());
                 if (steps.Count == 0) steps.AddRange(EventChanges(Some));

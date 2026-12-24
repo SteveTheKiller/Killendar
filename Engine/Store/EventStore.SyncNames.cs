@@ -116,6 +116,19 @@ namespace Killendar.Services
                 var used = UsedNames(); var all = _store.ListCategories(); var stay = all.Where(c => used.Contains(c.Name) || !DefaultCategories.Contains(c)).ToList();
                 if (stay.Count < all.Count) SetCategories(stay);
             }
+            /// <summary>
+            /// An appointment here has a category that nobody gave a color on this computer, and the others' category of that name,
+            /// which arrives just now, has one. This one gets it too. Without that, it would look like a color that was taken away
+            /// here, and it would be gone everywhere.
+            /// </summary>
+            private void TakeColors()
+            {
+                if (!Entries.Values.Any(e => e.Name.Kind == Category && e.State == null && e.Held is { Deleted: false })) return;
+                var all = _store.ListCategories(); var standing = Standing; int before = all.Count;
+                foreach (string name in UsedNames().Where(u => !all.Any(c => ByLetters.Order.Equals(c.Name, u)) && IdOf(u, standing) == null).ToArray())
+                    if (Get(new ItemName(Category, Calculated("category", ByLetters.Fold(name)))) is { State: null, Held: { Deleted: false } held } && ByLetters.Order.Equals(Text(held, Name), name) && Text(held, Color) is { Length: > 0 } color) all.Add((name, color));
+                if (all.Count > before) SetCategories(all);
+            }
             private HashSet<string> UsedNames()
             {
                 var used = new HashSet<string>(ByLetters.Order);
@@ -139,15 +152,19 @@ namespace Killendar.Services
                     if (!here.Add(id)) continue;   // two of one name can't be told apart
                     var was = standing.Shown[id]; var changes = new Dictionary<SyncId, List<PartChange>>();
                     void Change(SyncId of, PartChange part) { if (changes.TryGetValue(of, out var some)) some.Add(part); else changes[of] = [part]; }
-                    if (color != null ? was.Name != name : !ByLetters.Order.Equals(was.Name, name)) Change(id, Says(Name, name));
+                    if (color != null ? was.Name != name : !ByLetters.Order.Equals(was.Name, name))
+                    {
+                        Change(id, Says(Name, name));
+                        // The others of that name go along. Nobody says so before this, because two can have one name only for a
+                        // moment, while somebody's new names are still arriving, and that must not make them one for good.
+                        foreach (var (other, _) in standing.Same.Where(s => s.Into.Equals(id))) Change(other, Says(Into, id.ToString()));
+                    }
                     if (color != null && was.Color != color) Change(id, Says(Color, color));
                     if (color == null && was.Color != null) foreach (var one in Members(id).Where(m => Text(State(Category, m)!, Color).Length > 0)) Change(one, Says(Color, null));
                     if (changes.Count > 0) steps.Add([.. changes.Select(c => ItemChange.Write(new ItemName(Category, c.Key), [.. c.Value]))]);
                 }
                 // One without a color was never defined, so it isn't missing. The ones that were joined to it would stand for themselves again.
                 foreach (var gone in standing.Shown.Where(c => c.Value.Color != null && !here.Contains(c.Key))) steps.Add([.. Members(gone.Key).Select(m => ItemChange.Delete(new ItemName(Category, m)))]);
-                foreach (var (id, into) in standing.Same.Where(s => here.Contains(s.Into) || standing.Shown[s.Into].Color == null))
-                    if (Text(State(Category, id)!, Into) != into.ToString() && !steps.Any(s => s.Any(c => c.Name.Id.Equals(id)))) steps.Add([ItemChange.Write(new ItemName(Category, id), Says(Into, into.ToString()))]);
                 return steps;
 
                 IEnumerable<SyncId> Members(SyncId root) => standing.Root.Where(r => r.Value.Equals(root)).Select(r => r.Key).ToArray();
