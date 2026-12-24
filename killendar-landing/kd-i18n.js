@@ -5692,7 +5692,7 @@ I18N.sl = {
   "tk_115": "Barva za poudarke teme. Temna, Svetla, Črna, 98SE in Trash Polka ponujajo po osem\nbarv. Štirinajst tem tako ponuja 49 videzov; preostalih devet ima lastne barve.",
   "tk_116": "Brez obnovitve gesla",
   "tk_117": "Česa ne ščiti",
-  "tk_film_grain": "Filmsko zrno",
+  "tk_film_grain": "Filmska zrnatost",
   "ui_more": "Več",
   "ui_expand": "Razširi razdelek",
   "mcp_gh": "KillerMCP na GitHubu",
