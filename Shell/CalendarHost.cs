@@ -59,6 +59,7 @@ namespace Killendar.Shell
 
             _calendar.Initialize();         // builds the views, shows Month
             _security.RefreshLockState();   // so the title-bar lock is never blank before the open
+            InitSync();                     // Syncing.cs
         }
 
         /// <summary>

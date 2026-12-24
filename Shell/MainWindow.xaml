@@ -109,14 +109,14 @@
                         shell:WindowChrome.IsHitTestVisibleInChrome="True">
                 <!-- File actions sit in the title bar: both are about the open Killendar, not about
                      the view. Theme and language stay on the sidebar rail. Order is Killendars,
-                     lock, then the caption buttons.
+                     sync, lock, then the caption buttons.
 
                      The icon and the open Killendar's name are one button (the kit's TitleNameButton); the name
                      is hidden while there is only the default one.
 
                      Bigger than ChromeButton's 10, which is sized for the caption glyphs: at that
-                     size these two read as specks. Set locally rather than in Controls.xaml, since
-                     it is only these two. The Library glyph fills less of its em than the padlock, so
+                     size these three read as specks. Set locally rather than in Controls.xaml, since
+                     it is only these three. The Library glyph fills less of its em than the padlock, so
                      16 and 12 draw them equally tall, on the same rows as the name's capitals.
 
                      E8F1 is Library (three books); E8B7 was tried first and renders as a blank
@@ -133,6 +133,9 @@
                                    MaxWidth="220" TextTrimming="CharacterEllipsis"/>
                     </StackPanel>
                 </Button>
+                <!-- Whether it syncs, and the sync window. Its glyph, tooltip and name come from code (Syncing.cs). -->
+                <Button x:Name="SyncButton" Click="SyncButton_Click" Style="{StaticResource ChromeButton}"
+                        FontSize="12" Visibility="Collapsed"/>
                 <!-- Lock glyph and tooltip are set from code (ISecurityHost.ShowLockState), so the
                      state and the picture can never disagree - never hardcode a glyph here. -->
                 <Button x:Name="LockButton" Click="LockButton_Click" Style="{StaticResource ChromeButton}"

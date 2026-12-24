@@ -64,6 +64,7 @@ namespace Killendar.Shell
             ApplyShortcutTooltips();
             RefreshDensityTooltip();   // Density.cs builds it in code with the current step
             NameKillendarsButton();
+            ShowSyncSign();            // Syncing.cs
 
             if (_agendaDay is System.DateTime day && AgendaScroll.Visibility == Visibility.Visible)
             {

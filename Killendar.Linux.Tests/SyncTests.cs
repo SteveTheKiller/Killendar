@@ -1,0 +1,166 @@
+using System.Reflection;
+using Avalonia.Automation;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using KillerFamily.Sync;
+using Killendar.Controls;
+using Killendar.Features;
+using Killendar.Models;
+using Killendar.Services;
+using Killendar.Shell;
+using Xunit;
+using PasswordBox = KillerFamily.Compat.PasswordBox;
+
+namespace Killendar.Linux.Tests
+{
+    /// <summary>
+    /// Sync in the app's own window: its sign in the title bar, the sync window behind it, and what the calendar and the
+    /// appointment panel do when something arrives. The other computer is only a calendar file with a folder between the two.
+    /// </summary>
+    public sealed class SyncTests
+    {
+        private const BindingFlags Inside = BindingFlags.Instance | BindingFlags.NonPublic;
+        private static T Field<T>(MainWindow window, string name) => (T)typeof(MainWindow).GetField(name, Inside)!.GetValue(window)!;
+        private static string T(string key, params object[] with) => string.Format(LocaleManager.Loc(key), with);
+
+        private sealed class Secrets : ISyncSecrets
+        {
+            private readonly Dictionary<string, byte[]> _kept = [];
+            public byte[]? Load(string name) => _kept.GetValueOrDefault(name);
+            public void Save(string name, byte[]? secret) { if (secret == null) _kept.Remove(name); else _kept[name] = secret; }
+        }
+        private static SyncMeans Over(string folder) => new(new Secrets(), door => [new SyncFolder(new SyncDisk(folder), door.Copy, door.Device) { Pause = TimeSpan.FromMilliseconds(100) }], _ => SyncFolder.ForBoxes(new SyncDisk(folder)));
+        /// <summary>Twenty times faster than in the app.</summary>
+        private static void Hurry(CalendarSync sync)
+        {
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            sync.Host.Pause = (time, stop) => Task.Delay(time / 20, stop);
+            sync.Host.Opening = l => { l.Pause = sync.Host.Pause; l.Clock = () => clock.Elapsed * 20; };
+        }
+
+        private static IEnumerable<string> Reads(Control from) => from.GetVisualDescendants().OfType<TextBlock>().Where(t => t.IsEffectivelyVisible).Select(t => (t.Inlines is { Count: > 0 } runs ? runs.Text : t.Text) ?? "");
+        private static void Press(Control from, string text)
+        {
+            var button = from.GetVisualDescendants().OfType<Button>().FirstOrDefault(b => b.IsEffectivelyVisible && (AutomationProperties.GetName(b) == text || Equals(b.Content, text) || b.Content is TextBlock t && t.Text == text));
+            Assert.True(button is { IsEffectivelyEnabled: true }, $"\"{text}\" can't be pressed.\n{string.Join("\n", Reads(from))}");
+            button!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        }
+        private static async Task Sees(Control from, string text) { try { await RealWindow.Until(() => Reads(from).Contains(text), text); } catch (TimeoutException) { Assert.Fail($"It doesn't say \"{text}\".\n{string.Join("\n", Reads(from))}"); } }
+
+        /// <summary>Clicks the sign, does something in the sync window, and closes it.</summary>
+        private static async Task InTheSyncWindow(RealWindow real, Func<SyncDialog, Task> what)
+        {
+            Exception? wrong = null;
+            Dispatcher.UIThread.Post(async () =>
+            {
+                SyncDialog? box = null;
+                try
+                {
+                    await RealWindow.Until(() => (box = real.Window.OwnedWindows.OfType<SyncDialog>().FirstOrDefault(d => d.IsVisible)) != null, "the sync window");
+                    await RealWindow.Until(() => ((Control)box!.Content!).Opacity == 1, "it to fade in");
+                    await what(box!);
+                }
+                catch (Exception ex) { wrong = ex; }
+                box?.Close();
+            });
+            real.Named<Button>("SyncButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));   // until it's closed
+            await RealWindow.Until(() => !real.Window.OwnedWindows.OfType<SyncDialog>().Any(), "it to close");
+            if (wrong != null) throw new InvalidOperationException(wrong.Message, wrong);
+        }
+
+        [Fact]
+        public Task TheSignInTheTitleBarOpensTheSyncWindow() => RealWindow.Run(async real =>
+        {
+            var sign = real.Named<Button>("SyncButton");
+            await RealWindow.Until(() => sign.IsVisible && ((Control)sign.Content!).Opacity == 0.55, "the sign"); Assert.Equal(1, sign.Opacity);
+            Assert.Equal(T("Str_Sync_Title") + ". " + T("Str_Sync_Off"), AutomationProperties.GetName(sign));
+            // As the language menu does it.
+            var before = LocaleManager.Current; void Speak(Locale language) { LocaleManager.Apply(language); typeof(MainWindow).GetMethod("RelocalizeDynamicUi", Inside)!.Invoke(real.Window, null); }
+            try { Speak(Locale.De); Assert.Equal("Synchronisierung. " + T("Str_Sync_Off"), AutomationProperties.GetName(sign)); }
+            finally { Speak(before); }
+            real.Shoot("sync-0-title-bar");
+
+            await InTheSyncWindow(real, async box =>
+            {
+                await Sees(box, T("Str_Sync_OffHead")); RealWindow.Shoot(box, "sync-1-off");
+                Assert.Equal(Environment.MachineName, box.GetVisualDescendants().OfType<TextBox>().Single().Text);
+            });
+        });
+
+        [Fact]
+        public Task WhatArrivesFromAnotherComputerIsShown() => RealWindow.Run(async real =>
+        {
+            string root = Path.Combine(Path.GetTempPath(), "killendar-sync-" + Guid.NewGuid().ToString("N")), shared = Path.Combine(root, "shared"); Directory.CreateDirectory(shared);
+            var store = Field<EventStore>(real.Window, "_store"); var editor = Field<AppointmentEditor>(real.Window, "_appointments"); var security = Field<SecurityController>(real.Window, "_security"); var sign =real.Named<Button>("SyncButton");
+            real.Window.UseSync(Over(shared)); Hurry(Field<CalendarSync>(real.Window, "_sync")); string file = store.FilePath;
+
+            var there = new EventStore(); using var theirs = new CalendarSync(there, Over(shared), (work, stop) => Dispatcher.UIThread.InvokeAsync(work, DispatcherPriority.Background, stop).GetTask());
+            Hurry(theirs); there.Open(Path.Combine(root, "Work.kcal"), null); var desk = theirs.Desk("Laptop");
+            var tick = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) }; tick.Tick += async (_, _) => await desk.Tick(); tick.Start();
+            var day = DateTime.Today.AddDays(1).AddHours(9);
+            var mine = new CalendarEvent { Title = "Made here", Start = day, End = day.AddHours(1) }; store.Add(mine);
+            try
+            {
+                await InTheSyncWindow(real, async box =>
+                {
+                    Press(box, T("Str_Sync_TurnOn")); await Sees(box, T("Str_Sync_InviteHead"));
+                    await RealWindow.Until(() => Reads(box).Any(t => SyncCode.Read(t) != null), "the code"); RealWindow.Shoot(box, "sync-2-invite");
+                    string code = Reads(box).First(t => SyncCode.Read(t) != null);
+                    desk.Open(SyncPage.Enter); await desk.Enter(code); Assert.Equal(store.DisplayName, desk.Card?.Name); await desk.Join();
+                    await Sees(box, T("Str_Sync_GuestHead", "Laptop")); RealWindow.Shoot(box, "sync-3-guest"); Press(box, T("Str_Btn_Add"));
+                    await Sees(box, T("Str_Sync_CodeHead")); RealWindow.Shoot(box, "sync-4-code"); Press(box, T("Str_Sync_CodeSaved"));
+                    await Sees(box, T("Str_Sync_UpToDate")); await RealWindow.Until(() => there.GetById(mine.Id) != null, "the appointments to get there"); RealWindow.Shoot(box, "sync-5-status");
+                });
+                await RealWindow.Until(() => AutomationProperties.GetName(sign)!.EndsWith(T("Str_Sync_UpToDate"), StringComparison.Ordinal), "the sign"); Assert.Equal(1, ((Control)sign.Content!).Opacity);
+
+                // Open,and nobody has typed anything.
+                Assert.True(editor.Load(store.GetById(mine.Id)!));
+                var changed = there.GetById(mine.Id)!.Clone(); changed.Title = "Changed there"; there.Update(changed);
+                await RealWindow.Until(() => ((IAppointmentView)real.Window).FieldTitle == "Changed there", "the panel to show it");
+                real.Shoot("sync-6-arrived");
+                Assert.Contains("Changed there", Reads(real.Window)); Assert.False(editor.HasUnsavedChanges);
+
+                // With typing in it, the change waits, and it's there as soon as the panel closes.
+                ((IAppointmentView)real.Window).FieldLocation = "Typing";
+                changed = there.GetById(mine.Id)!.Clone(); changed.Title = "Changed again"; there.Update(changed);
+                there.Add(new CalendarEvent { Title = "Something else", Start = day.AddHours(2), End = day.AddHours(3) });
+                await RealWindow.Until(() => store.Events.Any(e => e.Title == "Something else"), "the other one");
+                Assert.Equal("Changed there", store.GetById(mine.Id)!.Title); Assert.Equal("Typing", ((IAppointmentView)real.Window).FieldLocation);
+                ((IAppointmentView)real.Window).ClosePanel();
+                await RealWindow.Until(() => store.GetById(mine.Id)!.Title == "Changed again", "what waited");
+
+                // A category that's made there can be picked here.
+                Assert.True(there.AddCategory("From there", "#50AEE8"));
+                await RealWindow.Until(() => real.Named<Panel>("FieldCategories").Children.OfType<Avalonia.Controls.Primitives.ToggleButton>().Any(c => Equals(c.Content, "From there")), "the category");
+
+                // Locked: the sign counts, says nothing else, and asks for the password.
+                store.SetPassword("opensesame"); await RealWindow.Until(() => AutomationProperties.GetName(sign)!.EndsWith(T("Str_Sync_UpToDate"), StringComparison.Ordinal), "sync with the password");
+                Assert.True(security.Lock());
+                there.Add(new CalendarEvent { Title = "While locked", Start = day.AddHours(4), End = day.AddHours(5) });
+                await RealWindow.Until(() => AutomationProperties.GetName(sign) == T("Str_Sync_Title") + ". " + T("Str_Sync_Locked", 1), "the count"); real.Shoot("sync-7-locked");
+                var asked = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(20) };
+                asked.Tick += (_, _) =>
+                {
+                    if (real.Window.OwnedWindows.OfType<PasswordDialog>().FirstOrDefault(d => d.IsVisible) is not { } prompt) return;
+                    asked.Stop(); prompt.GetVisualDescendants().OfType<PasswordBox>().First(b => b.Name == "PwBox").Password = "opensesame"; Press(prompt, T("Str_Btn_Unlock"));
+                };
+                asked.Start(); sign.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                try { await RealWindow.Until(() => !security.IsLocked, "the password"); } finally { asked.Stop(); }
+                await RealWindow.Until(() => store.Events.Any(e => e.Title == "While locked"), "what came while it was locked");
+            }
+            finally
+            {
+                if (security.IsLocked) { store.Open(file, "opensesame");typeof(SecurityController).GetMethod("EndLock", Inside)!.Invoke(security, null); }
+                if (store.HasPassword) { store.SetPassword(null); security.ForgetPassword(); security.RefreshLockState(); }
+                tick.Stop(); editor.Clear(); desk.Dispose(); there.Close();
+                using (var off = Field<CalendarSync>(real.Window, "_sync").Desk("Here")) await off.TurnOff();
+                foreach (var e in store.Events.Where(e => e.Title is "Changed again" or "Changed there" or "Made here" or "Something else" or "While locked").ToArray()) store.Delete(e.Id);
+                store.DeleteCategory("From there"); real.Window.UseSync(Over(shared));
+                await RealWindow.Until(() => AutomationProperties.GetName(sign)!.EndsWith(T("Str_Sync_Off"), StringComparison.Ordinal), "sync to be off"); await theirs.Host.Ended;
+                Directory.Delete(root, true);
+            }
+        });
+    }
+}
