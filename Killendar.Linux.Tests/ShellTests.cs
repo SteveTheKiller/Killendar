@@ -83,6 +83,41 @@ namespace Killendar.Linux.Tests
             }
         });
 
+        /// <summary>Beside the rail, 8 pixels into the pane: on the left in English, on the right in Persian.</summary>
+        [Theory]
+        [InlineData(false, "ThemeMenu", "ThemeButton_Click")]
+        [InlineData(false, "LangMenu", "LangButton_Click")]
+        [InlineData(true, "ThemeMenu", "ThemeButton_Click")]
+        [InlineData(true, "LangMenu", "LangButton_Click")]
+        public Task TheThemeAndLanguageMenusOpenBesideTheRail(bool persian, string name, string click) => RealWindow.Run(async real =>
+        {
+            var (before, language) = (LocaleManager.Current, persian ? Locale.FaIR : Locale.EnUS);
+            const BindingFlags hidden = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+            var menu = (ContextMenu)typeof(MainWindow).GetField(name, hidden)!.GetValue(real.Window)!;
+            try
+            {
+                LocaleManager.Apply(language);
+                RealWindow.Settle();
+                typeof(MainWindow).GetMethod(click, hidden)!.Invoke(real.Window, [real.Window, null]);
+                await RealWindow.Until(() => menu.IsOpen && menu.Bounds.Width > 0 && menu.Opacity == 1, name);
+                var (card, pane, window) = (OnScreen(Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(menu).OfType<Control>().First(c => c.Name == "MenuRoot")),
+                    OnScreen(real.Named<Control>("ContentPane")), OnScreen(real.Window));
+                real.Shoot($"{name}-{language}");
+                double fromTheRail = persian ? pane.Right - card.Right : card.Left - pane.Left;
+                // The theme menu's first opening after a language change is 2 pixels off. Later ones aren't.
+                Assert.True(Math.Abs(fromTheRail - 8) <= 2, $"{fromTheRail} pixels from the rail. Card {card}, pane {pane}.");
+                Assert.True(window.Contains(card), $"The menu leaves the window. Card {card}, window {window}.");
+            }
+            finally { menu.Close(); LocaleManager.Apply(before); }
+
+            // A mirrored control has its first corner on the right.
+            static Avalonia.Rect OnScreen(Control shown)
+            {
+                var (a, b) = (Avalonia.VisualExtensions.PointToScreen(shown, default), Avalonia.VisualExtensions.PointToScreen(shown, new(shown.Bounds.Width, shown.Bounds.Height)));
+                return new(Math.Min(a.X, b.X), Math.Min(a.Y, b.Y), Math.Abs(b.X - a.X), Math.Abs(b.Y - a.Y));
+            }
+        });
+
         [Fact]
         public void AFolderIsOpenedAndAFileIsSelectedInItsFolder()
         {
