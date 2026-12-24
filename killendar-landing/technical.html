@@ -21,6 +21,7 @@ var bg={dark:'#1c1c1c',light:'#dcdcdc',black:'#000000',blood:'#240c0d',greed:'#0
 <script>/* landing-tabs.js turns the page into tabs at the end of body; hold the paint until then (or 2.5 s). */(function(){var d=document.documentElement;d.classList.add('kp-tabs-pending');setTimeout(function(){d.classList.remove('kp-tabs-pending');},2500);})();</script>
 <link rel="stylesheet" href="kd.css?v=39">
 <link rel="stylesheet" href="landing-scale.css?v=1">
+<link rel="stylesheet" href="landing-phone.css?v=1">
 <style>
 .content-inner { max-width: 1440px; margin: 0 auto; padding: 26px 28px 50px; }
 .page-sub { text-align: center; color: var(--muted); font-size: 14.5px; margin: 0 0 30px; }
@@ -67,6 +68,7 @@ html[data-theme="light"] .kbd-group h4 { text-shadow: none; }
 .kbd-row { display: contents; }
 .kbd-row .k { font-family: Consolas, monospace; font-size: 12.5px; color: var(--text); white-space: nowrap; }
 .kbd-row .d { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 560px) { .kbd-group { grid-template-columns: minmax(100px, 130px) minmax(0, 1fr); } .kbd-row .k { white-space: normal; overflow-wrap: anywhere; } }
 @media (max-width: 765px) { .content-inner { padding: 22px 16px 42px; } .kbd-cols { grid-template-columns: 1fr; gap: 0; } }
 /* Collapsible outline. Subsections are hidden until their section is the one being read or is
    opened by hand; the chevron sits on the row rather than in the link, so clicking the title
@@ -553,7 +555,7 @@ eight, so the fourteen themes come to 49 looks in all; the other nine carry thei
 
 <aside class="sidebar">
 <div class="sb-tabs"><span class="on" data-i18n="navTech">Technical</span></div>
-<nav class="outline">
+<details class="contents"><summary>Contents</summary></details><nav class="outline">
 <a href="#file" class="on" data-i18n="tk_3">The file</a>
 <a href="#file-inside" class="sub" data-i18n="tk_10">What is inside it</a>
 <a href="#time" data-i18n="tk_14">Time</a>
@@ -642,6 +644,6 @@ eight, so the fourteen themes come to 49 looks in all; the other nine carry thei
 <script src="privacy-i18n.js?v=1"></script>
 <script src="kd-i18n-privacy.js?v=1"></script>
 <script src="trash-polka.js?v=2"></script>
-<script src="kd.js?v=27"></script>
+<script src="kd.js?v=28"></script>
 </body>
 </html>
