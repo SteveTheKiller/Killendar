@@ -345,19 +345,22 @@ namespace Killendar.Linux.Tests
             var asked = typeof(MainWindow).GetField("_whatsNewChecked", Inside)!;
             var card = real.Named<Grid>("WhatsNewOverlay");
             object? was = demo.GetValue(null), askedWas = asked.GetValue(real.Window);
-            string? seen = Settings.Get("WhatsNewSeen");
+            // A test build, as this one is, keeps a mark of its own beside the released app's.
+            string? seen = Settings.Get("WhatsNewSeen"), seenHere = Settings.Get("WhatsNewSeenUnreleased");
             demo.SetValue(null, false);
             asked.SetValue(real.Window, false);
             Settings.Set("WhatsNewSeen", "1.0.0");
+            Settings.Set("WhatsNewSeenUnreleased", "1.0.0");
             try
             {
                 action.SetValue(real.Window, New);
                 Call(real.Window, "ShowWhatsNewAfterUpdate");
                 Assert.False(card.IsVisible);
-                Assert.Equal("1.0.0", Settings.Get("WhatsNewSeen"));
+                Assert.Equal("1.0.0", Settings.Get("WhatsNewSeenUnreleased"));
                 action.SetValue(real.Window, null);
                 Call(real.Window, "ShowWhatsNewAfterUpdate");
                 Assert.True(card.IsVisible);
+                Assert.Equal("1.0.0", Settings.Get("WhatsNewSeen"));
             }
             finally
             {
@@ -365,6 +368,7 @@ namespace Killendar.Linux.Tests
                 asked.SetValue(real.Window, askedWas);
                 action.SetValue(real.Window, null);
                 Settings.Set("WhatsNewSeen", seen ?? "");
+                Settings.Set("WhatsNewSeenUnreleased", seenHere ?? "");
                 card.IsVisible = false;
                 Tidy(real.Window);
             }
