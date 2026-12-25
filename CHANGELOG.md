@@ -26,6 +26,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, a turn of the mouse wheel moves the calendar, lists and dialogs as far as on Windows. A drop-down list opens again on the first click after you've picked something, and a group of options is one Tab stop with arrow keys to move through it.
 - On Linux, the Year view has the faint lines between its rows of months, and dialogs in the 98SE theme use that theme's font.
 - On Android, a reminder that you haven't answered is shown again after an update of the app, instead of being gone for good.
+- The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.
 - The Trash Polka theme has a name in every language, and so do the other themes in Hindi, Indonesian and Persian. An exported web page names its themes and accent colors in your language too.
 - The Windows setup message has its three lines in Hungarian, Slovenian and Vietnamese too, and Polish has the missing space before "Killer Tools" in About.
 
