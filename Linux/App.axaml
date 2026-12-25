@@ -1,5 +1,9 @@
 <Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Killendar.App" Name="Killendar">
-  <Application.Styles><SimpleTheme/><StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Simple.xaml"/></Application.Styles>
+  <Application.Styles>
+    <SimpleTheme/><StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Simple.xaml"/>
+    <!-- Every window takes the theme's own face unless it names one, as App.xaml.cs does it on Windows. In 98SE that's a different one. -->
+    <Style Selector=":is(Window)"><Setter Property="FontFamily" Value="{DynamicResource UiFont}"/></Style>
+  </Application.Styles>
   <Application.Resources>
     <ResourceDictionary>
       <FontFamily x:Key="KillerIcons">avares://Killendar/Fonts/#Killer Icons</FontFamily>

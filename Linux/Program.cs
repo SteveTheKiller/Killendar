@@ -223,6 +223,8 @@ static class Program
         if (!UriParser.IsKnownScheme("pack")) UriParser.Register(new GenericUriParser(GenericUriParserOptions.GenericAuthority), "pack", -1);
         // Card header lines fade and scroll like a tab title, as App.xaml.cs sets them on Windows.
         KillerFamily.Controls.CardBuilder.LineScroll = clip => { TabTitleScroll.SetHoverSource(clip, clip); TabTitleScroll.PlayWhenShown(clip); };
+        // The file window has plain icons for pictures too.
+        PickerEntry.ShowThumbnails = false;
     }
 
     [STAThread]

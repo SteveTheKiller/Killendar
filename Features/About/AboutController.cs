@@ -269,7 +269,7 @@ namespace Killendar.Features.About
             var tag = _updateTag;
             if (string.IsNullOrEmpty(tag) || _updating) return;
 #if !NET48 && !WINDOWS
-            if (OtherWay(tag!, startup: false)) return;   // Linux/Kit/LinuxUpdate.cs
+            if (TellAlreadyUpdated() || OtherWay(tag!, startup: false)) return;   // Linux/Kit/LinuxUpdate.cs
 #endif
 
             var dlg = new ConfirmDialog(
@@ -372,11 +372,11 @@ namespace Killendar.Features.About
         {
 #if NET48 || WINDOWS
             if (!SelfUpdate.IsReplaced()) return false;
+#else
+            if (!RunningCopy.IsReplaced()) return false;
+#endif
             ConfirmDialog.ShowNotice(string.Format(_host.Loc("Str_About_AlreadyUpdated"), AppInfo.DisplayName, _host.Loc("Str_Tray_Exit")), _host.Window);
             return true;
-#else
-            return false;
-#endif
         }
 
         /// <summary>Tells the user a downloaded update was refused by its checksum or signature. Each app

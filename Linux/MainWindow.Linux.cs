@@ -27,6 +27,12 @@ public partial class MainWindow : Features.About.IAboutDraftGuard
             if (e.ClickCount == 2) MaximizeBtn_Click(this, new RoutedEventArgs());
             else BeginMoveDrag(e);
         };
+        // The grip changes its corner with the language, and its pointer shows that corner's diagonal.
+        foreach (var grip in new[] { ResizeGripDots, ResizeGripLines })
+        {
+            grip.Cursor = LayoutDirection.GripCursor(grip.FlowDirection);
+            grip.PropertyChanged += (_, e) => { if (e.Property == FlowDirectionProperty) grip.Cursor = LayoutDirection.GripCursor(grip.FlowDirection); };
+        }
         InitializeSystemMenu();
         InitializeDockList();
         Loaded += (_, _) => StartOptions();

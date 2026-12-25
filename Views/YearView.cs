@@ -271,6 +271,43 @@ namespace Killendar.Views
                     dc.Pop();
                 }
             }
+#else
+            // Avalonia lets no panel draw. So the rules are an element of their own over the whole grid, which isn't one of its cells.
+            private readonly Rules _rules = new();
+
+            protected override void OnInitialized()
+            {
+                base.OnInitialized();
+                VisualChildren.Add(_rules);
+                _rules.Bind(Rules.BrushProperty, this.GetObservable(RuleBrushProperty));
+            }
+
+            protected override Size ArrangeOverride(Size finalSize)
+            {
+                var size = base.ArrangeOverride(finalSize);
+                _rules.Tops = Rows < 2 || Children.Count == 0 ? [] : [.. Enumerable.Range(0, Rows - 1).Select(row => RuleTop(row, size.Height / Rows, Children[0].DesiredSize.Height))];
+                _rules.Measure(size);
+                _rules.Arrange(new Rect(size));
+                return size;
+            }
+
+            private sealed class Rules : Avalonia.Controls.Control
+            {
+                internal static readonly Avalonia.StyledProperty<object?> BrushProperty = Avalonia.AvaloniaProperty.Register<Rules, object?>("Brush");
+                static Rules() => AffectsRender<Rules>(BrushProperty);
+                public Rules() => IsHitTestVisible = false;
+                internal double[] Tops { get; set { if (!field.SequenceEqual(value)) { field = value; InvalidateVisual(); } } } = [];
+
+                public override void Render(Avalonia.Media.DrawingContext context)
+                {
+                    if (GetValue(BrushProperty) is not Avalonia.Media.IBrush brush) return;
+                    foreach (double top in Tops)
+                    {
+                        var rule = new Rect(0, top, Bounds.Width, 1);
+                        using (context.PushOpacityMask(KillerFamily.Controls.CardBuilder.DividerFade, rule)) context.FillRectangle(brush, rule);
+                    }
+                }
+            }
 #endif
         }
 

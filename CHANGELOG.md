@@ -20,6 +20,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux in Arabic, Hebrew, Persian and Urdu, menus such as the theme and language menus open beside their buttons instead of a menu's width too far left, and right-click menus open at the pointer. A period behind a name or a number no longer jumps to its right.
 - On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray until Killendar restarts.
 - On GNOME, a dialog that opens during the first start of a copy run from a folder or an AppImage no longer keeps a gear for an icon in the dock.
+- On Linux, if Killendar was updated while its window was open, Update in About says so and what to do, instead of offering the same update again.
+- On Linux, the Year view has the faint lines between its rows of months, and dialogs in the 98SE theme use that theme's font.
 - On Android, a reminder that you haven't answered is shown again after an update of the app, instead of being gone for good.
 - The Trash Polka theme has a name in every language, and so do the other themes in Hindi, Indonesian and Persian. An exported web page names its themes and accent colors in your language too.
 - The Windows setup message has its three lines in Hungarian, Slovenian and Vietnamese too, and Polish has the missing space before "Killer Tools" in About.
