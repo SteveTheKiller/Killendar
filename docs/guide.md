@@ -72,7 +72,7 @@ Sync keeps a Killendar the same on your Windows and Linux computers and Android 
 
 - **Turn it on** with the button beside the lock, or beside the calendar's name on a phone.
 - **Add a device.** Scan the code with the phone's camera, or open Sync on the other device and type the code. A code works once and for 10 minutes, and you confirm the new device on the first one.
-- **Save the recovery code.** It brings everything back if you lose all your devices. Without a device or this code nobody can recover the copy on the server, and neither can we.
+- **Save the recovery code.** It brings everything back if you lose all your devices. Without a device or this code nobody can recover the copy on the server, and neither can I.
 - **When two devices change the same thing** before they have synced, nothing is thrown away. If two different texts can't be put together, you get both.
 - **Remove a device** in the same window. It gets nothing new from then on, and a phone deletes its copy the next time it syncs. What is already on a computer can't be taken back from there.
 - **Turn it off** in the same window. Your appointments stay on the device, and you can also delete the copy on the server.
