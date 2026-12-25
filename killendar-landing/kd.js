@@ -570,7 +570,7 @@
   function eggText() {
     var l = read('kcal-lang') || 'en';
     return (I18N[l] && I18N[l].egg) ||
-      'No account. No sync. No server. Your appointments never leave this machine.';
+      'No account. No telemetry. No ads.';
   }
 
   function defaultLang() {

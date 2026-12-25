@@ -111,8 +111,8 @@ var bg={dark:'#1c1c1c',light:'#dcdcdc',black:'#000000',blood:'#240c0d',greed:'#0
 </section>
 
 <div class="about-card" id="summary">
-<p data-i18n="pp_1">This policy covers Killendar for Android, Windows and Linux, made by Steve the Killer. The app has no account, no telemetry and no ads, and its developer never receives your appointments.</p>
-<p><span data-i18n="pp_date">Last changed:</span> <bdi dir="ltr">2026-12-23</bdi></p>
+<p data-i18n="pp_1">This policy covers Killendar for Android, Windows and Linux, made by Steve the Killer. The app has no account, no telemetry and no ads, and its developer can't read your appointments.</p>
+<p><span data-i18n="pp_date">Last changed:</span> <bdi dir="ltr">2026-12-25</bdi></p>
 </div>
 
 <div class="about-card" id="device">
@@ -121,9 +121,17 @@ var bg={dark:'#1c1c1c',light:'#dcdcdc',black:'#000000',blood:'#240c0d',greed:'#0
 <p data-i18n="pp_dev_2">If you unlock with a fingerprint on Android, the phone checks it. The app never sees the fingerprint, and the password it unlocks stays encrypted on the phone.</p>
 </div>
 
+<div class="about-card" id="sync">
+<h2 data-i18n="pp_sy_h">If you turn on sync</h2>
+<p data-i18n="pp_sy_1">Sync is off until you turn it on, for each calendar by itself. Then an encrypted copy of that calendar is kept on my server, which runs at Cloudflare. It's encrypted on your device, and only your devices and your recovery code have the key. Neither I nor Cloudflare can read your appointments, the calendar's name or your devices' names.</p>
+<p data-i18n="pp_sy_2">What the server can see: random numbers for your devices and for the encrypted pieces, how large the pieces are, and when something is sent or fetched.</p>
+<p data-i18n="pp_sy_3">Like every website, it also sees your internet address while you're connected. I don't write it down. When a new copy is made, the server remembers the address for about a day in memory, so nobody can flood it with copies. Cloudflare handles the connection and has its own privacy policy.</p>
+<p data-i18n="pp_sy_4">Your data isn't sold, shared or used for ads.</p>
+</div>
+
 <div class="about-card" id="internet">
 <h2 data-i18n="pp_net_h">What goes over the internet</h2>
-<p data-i18n="pp_net_1">The Android app has no internet permission, so it can't send anything by itself.</p>
+<p data-i18n="pp_net_1">The Android app goes online only for sync, and only after you turn it on. When the app is installed, Android itself asks killendar.net whether links to it may open in the app.</p>
 <p data-i18n="pp_net_2">The Windows and Linux apps look for updates on GitHub when they start, unless you turn that off, and when you open About. The Android app doesn't look for updates.</p>
 <p data-i18n="pp_net_3">On Windows and Linux, address suggestions are off until you turn them on. After that, what you type in Location goes to Photon, a search service from Komoot. The map button opens Google Maps with the location.</p>
 <p data-i18n="pp_net_4">What you share or export, and the links you open, go to the app, person or website you choose.</p>
@@ -137,7 +145,7 @@ var bg={dark:'#1c1c1c',light:'#dcdcdc',black:'#000000',blood:'#240c0d',greed:'#0
 <div class="about-card" id="deleting">
 <h2 data-i18n="pp_del_h">Keeping and deleting</h2>
 <p data-i18n="pp_del_1">Your appointments stay until you delete them. Deleted appointments stay in the calendar file for 30 days and are then removed for good. The app's own daily backups are replaced over time. Uninstalling the Android app removes its calendars unless you choose to keep them. On Windows and Linux they stay. Exports, shared files and backups you keep elsewhere are yours to delete.</p>
-<p data-i18n="pp_del_2">The developer has no data from the app, so there is nothing to delete there.</p>
+<p data-i18n="pp_del_2">You can delete the copy on the server when you turn sync off. With the recovery code it's deleted at once. Without it, it takes 7 days, and any of your devices can stop that until then. If none of your devices syncs for 12 months, the copy is deleted by itself. Without sync I have nothing from the app.</p>
 </div>
 
 <div class="about-card" id="website">
@@ -162,10 +170,11 @@ var bg={dark:'#1c1c1c',light:'#dcdcdc',black:'#000000',blood:'#240c0d',greed:'#0
 </footer>
 
 <script src="kd-i18n.js?v=20"></script>
-<script src="kd-i18n-linux.js?v=5"></script>
+<script src="kd-i18n-linux.js?v=6"></script>
 <script src="kd-i18n-privacy.js?v=1"></script>
+<script src="kd-i18n-sync.js?v=1"></script>
 <script src="privacy-i18n.js?v=1"></script>
 <script src="trash-polka.js?v=2"></script>
-<script src="kd.js?v=28"></script>
+<script src="kd.js?v=29"></script>
 </body>
 </html>
