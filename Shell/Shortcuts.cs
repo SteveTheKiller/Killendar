@@ -264,7 +264,7 @@ namespace Killendar.Shell
                     case EscapeAction.LeaveToDropDown: return;
                     case EscapeAction.CloseShortcuts: FadeOverlayOut(ShortcutsOverlay); break;
                     case EscapeAction.CloseAbout: AboutClose_Click(this, new RoutedEventArgs()); break;
-                    case EscapeAction.CloseSidebar: CloseSidebar(); SidebarToggleBtn.Focus(); break;
+                    case EscapeAction.CloseSidebar: CloseSidebar(); break;
                 }
                 e.Handled = true;
                 return;

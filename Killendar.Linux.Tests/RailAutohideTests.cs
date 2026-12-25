@@ -63,6 +63,17 @@ namespace Killendar.Linux.Tests
         });
 
         [Fact]
+        public Task EscapeClosesThePanelAndTheRailGoesToo() => On("Left", 1, true, async (real, window) =>
+        {
+            Click(window); await Wait(900);
+            window.KeyPress(Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null); window.KeyRelease(Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null); await Wait(1800);
+            Assert.Equal("0", Settings.Get("AppointmentSidebarOpen"));
+            Assert.False(Shown(window), "the rail stayed over the calendar");
+            window.KeyPress(Key.F9, RawInputModifiers.None, PhysicalKey.F9, null); window.KeyRelease(Key.F9, RawInputModifiers.None, PhysicalKey.F9, null); await Wait(900);
+            Assert.Equal("1", Settings.Get("AppointmentSidebarOpen"));   // the shortcuts still work
+        });
+
+        [Fact]
         public Task TheCardTurnsItOnAndOffAndTheOtherSideKeepsIt() => On("Left", 1, false, async (real, window) =>
         {
             Assert.True(Shown(window), "it is off until somebody turns it on");

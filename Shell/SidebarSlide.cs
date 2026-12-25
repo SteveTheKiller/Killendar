@@ -92,8 +92,9 @@ namespace Killendar.Shell
             _sidebarOpen = false;
             CancelLocationLookup();
             SidebarContent.IsEnabled = false;
-            // The keyboard in an autohide rail would hold it over the calendar.
-            if (RailAutohides) Keyboard.ClearFocus();
+            // The keyboard in an autohide rail would hold it over the calendar. The window takes it, because with it nowhere
+            // Windows sends no keys at all, and the shortcuts would stop.
+            if (RailAutohides) Focus();
             else SidebarToggleBtn.Focus();
             Settings.Set("AppointmentSidebarOpen", "0");
             SidebarSplitter.IsEnabled = false;

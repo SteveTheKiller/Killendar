@@ -1,6 +1,7 @@
 using System.Reflection;
 using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Headless;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -101,6 +102,24 @@ namespace Killendar.Linux.Tests
                 Assert.Equal(Environment.MachineName, box.GetVisualDescendants().OfType<TextBox>().Single().Text);
             });
         });
+
+        [Theory]
+        [InlineData(400, 1.0)]
+        [InlineData(400, 2.0)]
+        public Task ATallerPageStaysInTheMiddleAndItsTitleBarOnTheScreen(int above, double scale) => RealWindow.Run(real => InTheSyncWindow(real, async box =>
+        {
+            await Sees(box, T("Str_Sync_OffHead")); box.SetRenderScaling(scale); RealWindow.Settle();
+            var page = box.GetVisualDescendants().OfType<TextBox>().Single();
+            async Task<(double Top, double Height)> Taller(int start, double to)
+            {
+                page.Height = 40; RealWindow.Settle(); await Task.Delay(50); RealWindow.Settle();
+                box.Top = start; double before = box.Bounds.Height; page.Height = 40 + to; RealWindow.Settle(); await Task.Delay(50); RealWindow.Settle();
+                Assert.Equal(before + to, box.Bounds.Height, 1.0); return (box.Top, box.Bounds.Height);
+            }
+            Assert.Equal(real.Window.Top + above - 100 * scale / 2, (await Taller((int)real.Window.Top + above, 100)).Top, 1.0);
+            // There isn't room above it for half of that.
+            Assert.Equal(real.Window.Top, (await Taller((int)real.Window.Top + 20, 100)).Top, 1.0);
+        }));
 
         /// <summary>After a yes to a calendar that another device offers.</summary>
         [Fact]
