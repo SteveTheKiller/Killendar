@@ -27,11 +27,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Changed
 
 - On Windows and Linux, Film Grain in the 98SE theme is on every white area, such as the month and the text boxes. The gray surfaces stay clean. In every theme, turning Film Grain off also clears the Agenda and Year views.
-- The app icon is redrawn, a little larger and with thicker red drips, and calendar files have an icon of their own.
+- The app icon is redrawn, a little larger and with thicker red drips, and sharp at every size. Calendar files have an icon of their own.
 
 ### Added
 
 - "This and following" also works for a repeating appointment that is kept in another time zone.
+- On Linux, a copy run from a folder or an AppImage opens `.kcal` files with a double-click, as the packages do. It also offers itself for `.ics` files, and never takes them away from another calendar app.
 - On Android, About links to the privacy policy.
 
 ## [2.0.1] - 2026-12-22
