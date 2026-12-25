@@ -611,6 +611,7 @@
     <sys:String x:Key="Str_Sidebar">نوار کناری</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">راست</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">چپ</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">پنهان کردن خودکار نمادها</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">جابه‌جایی نوار کناری به راست / چپ</sys:String>
     <sys:String x:Key="Str_KS_Hand">کشیدن تقویم به تاریخ‌های دیگر</sys:String>
     <sys:String x:Key="Str_KS_AltMove">جابه‌جایی پنجره</sys:String>

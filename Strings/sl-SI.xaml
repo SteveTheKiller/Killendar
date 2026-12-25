@@ -540,6 +540,7 @@
     <sys:String x:Key="Str_Sidebar">STRANSKA VRSTICA</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Levo</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Desno</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Samodejno skrij ikone</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Premakni stransko vrstico levo / desno</sys:String>
     <sys:String x:Key="Str_KS_Hand">Povleci koledar na druge datume</sys:String>
     <sys:String x:Key="Str_KS_AltMove">Premakni okno</sys:String>

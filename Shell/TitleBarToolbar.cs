@@ -104,9 +104,8 @@ namespace Killendar.Shell
             ToolbarGrid.Margin = new Thickness(8, 4, 8, 4);
             // Under the title bar, the tab row rises by one pixel, so the open tab's face starts TitleTabClear under
             // the bar, as it does in the bar.
-            var pane = TryFindResource("ContentPaneMargin") is Thickness m ? m : new Thickness(0);
-            ViewTabRow.Margin = new Thickness(_sidebarRight ? pane.Right : pane.Left, -1,
-                _sidebarRight ? pane.Left : pane.Right, pane.Bottom);
+            var pane = CalendarInset();   // SidebarAutohide.cs
+            ViewTabRow.Margin = new Thickness(pane.Left, -1, pane.Right, pane.Bottom);
         }
 
         /// <summary>The tabs and the Month mode arrow on the bar, or in their own row over the card.</summary>

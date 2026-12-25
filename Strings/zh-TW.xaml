@@ -536,6 +536,7 @@
     <sys:String x:Key="Str_Sidebar">側邊欄</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">左側</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">右側</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">自動隱藏圖示</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">側邊欄移到左 / 右側</sys:String>
     <sys:String x:Key="Str_KS_Hand">拖曳日曆到其他日期</sys:String>
     <sys:String x:Key="Str_KS_AltMove">移動視窗</sys:String>

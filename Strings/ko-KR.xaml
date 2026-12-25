@@ -611,6 +611,7 @@
     <sys:String x:Key="Str_Sidebar">사이드바</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">왼쪽</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">오른쪽</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">아이콘 자동 숨기기</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">사이드바를 왼쪽 / 오른쪽으로 이동</sys:String>
     <sys:String x:Key="Str_KS_Hand">캘린더를 드래그하여 다른 날짜로 이동</sys:String>
     <sys:String x:Key="Str_KS_AltMove">창 이동</sys:String>

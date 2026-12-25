@@ -103,6 +103,8 @@ namespace Killendar.Shell
             // footer, clear of the rail. Set before the flyouts are built (Shell/FlyoutPlacement.cs);
             // the side set by InitSidebarSide is kept.
             Controls.FlyoutPlacement.UsePane(ContentPane);
+            // An autohide rail starts away, unless the panel is about to open again.
+            if (Settings.Get("AppointmentSidebarOpen") != "1") HideRail(shown: false);
 
             InitThemePicker();
             ConfigureThemePicker();   // ThemeFlyout.Extras.cs

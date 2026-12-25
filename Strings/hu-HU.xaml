@@ -612,6 +612,7 @@
     <sys:String x:Key="Str_Sidebar">OLDALSÁV</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Bal</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Jobb</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Ikonok automatikus elrejtése</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Oldalsáv mozgatása balra / jobbra</sys:String>
     <sys:String x:Key="Str_KS_Hand">A naptár húzása más dátumokra</sys:String>
     <sys:String x:Key="Str_KS_AltMove">Ablak mozgatása</sys:String>

@@ -611,6 +611,7 @@
     <sys:String x:Key="Str_Sidebar">الشريط الجانبي</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">اليمين</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">اليسار</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">إخفاء الأيقونات تلقائيًا</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">نقل الشريط الجانبي يمينًا / يسارًا</sys:String>
     <sys:String x:Key="Str_KS_Hand">سحب التقويم إلى تواريخ أخرى</sys:String>
     <sys:String x:Key="Str_KS_AltMove">نقل النافذة</sys:String>

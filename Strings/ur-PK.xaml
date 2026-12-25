@@ -611,6 +611,7 @@
     <sys:String x:Key="Str_Sidebar">سائیڈ بار</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">دائیں</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">بائیں</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">آئیکنز خودکار طور پر چھپائیں</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">سائیڈ بار دائیں / بائیں منتقل کریں</sys:String>
     <sys:String x:Key="Str_KS_Hand">کیلنڈر کو دوسری تاریخوں پر گھسیٹیں</sys:String>
     <sys:String x:Key="Str_KS_AltMove">ونڈو منتقل کریں</sys:String>

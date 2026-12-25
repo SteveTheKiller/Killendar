@@ -536,6 +536,7 @@
     <sys:String x:Key="Str_Sidebar">KENAR ÇUBUĞU</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Sol</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Sağ</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Simgeleri otomatik gizle</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Kenar çubuğunu sola / sağa taşı</sys:String>
     <sys:String x:Key="Str_KS_Hand">Takvimi başka tarihlere sürükle</sys:String>
     <sys:String x:Key="Str_KS_AltMove">Pencereyi taşı</sys:String>

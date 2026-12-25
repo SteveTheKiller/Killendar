@@ -536,6 +536,7 @@
     <sys:String x:Key="Str_Sidebar">BARRA LATERAL</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Izquierda</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Derecha</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Ocultar iconos automáticamente</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Barra lateral a la izquierda / derecha</sys:String>
     <sys:String x:Key="Str_KS_Hand">Arrastrar el calendario a otras fechas</sys:String>
     <sys:String x:Key="Str_KS_AltMove">Mover la ventana</sys:String>

@@ -12,7 +12,7 @@ using System.Windows.Media;
 //
 // Alt+Shift+Left or Right docks the panel to that side, the family keys for a movable pane, and
 // the arrow of the side it is already on opens or closes it, as B does. The rail's right-click
-// menu offers the two sides with those keys beside them.
+// menu offers the two sides with those keys beside them, and Autohide rail (SidebarAutohide.cs).
 namespace Killendar.Shell
 {
     public partial class MainWindow
@@ -50,6 +50,9 @@ namespace Killendar.Shell
 
         private void ApplySidebarSide()
         {
+            // An autohide rail goes back into its column first, and leaves again from the new one.
+            bool railOut = _railAutohide?.IsOut == true;
+            ShowRail();
             // Panel | rail | calendar, or calendar | rail | panel. The rail stays in the middle.
             var cols = ScaleHost.ColumnDefinitions;
             cols.Clear();
@@ -68,22 +71,17 @@ namespace Killendar.Shell
             SidebarSplitter.HorizontalAlignment = _sidebarRight ? HorizontalAlignment.Left : HorizontalAlignment.Right;
             ApplySplitterLineSide();
             SidebarToggleBtn.Content = _sidebarOpen ? ChevronClose : ChevronOpen;
-            InsetToolbarRows();   // TitleBarToolbar.cs
-            ApplyCalendarInset();
+            InsetCalendar();
 
             Controls.FlyoutPlacement.UsePane(ContentPane, _sidebarRight ? SidebarSide.Right : SidebarSide.Left);
+            HideRail(shown: railOut);
         }
 
         // The calendar card butts against the rail and keeps the theme's inset on its window side.
         private void ApplyCalendarInset()
         {
-            if (!_sidebarRight)
-            {
-                ContentPane.SetResourceReference(MarginProperty, "ContentPaneMargin");
-                return;
-            }
-            Thickness inset = TryFindResource("ContentPaneMargin") is Thickness t ? t : new Thickness(0, 0, 4, 0);
-            ContentPane.Margin = new Thickness(inset.Right, inset.Top, inset.Left, inset.Bottom);
+            if (_sidebarRight || RailAway) ContentPane.Margin = CalendarInset();
+            else ContentPane.SetResourceReference(MarginProperty, "ContentPaneMargin");
         }
 
         // The rail's and panel's right-click menu selects the panel's docking side.
@@ -93,11 +91,12 @@ namespace Killendar.Shell
 
             var menu = BuildSidebarDockMenu();
             menu.PlacementTarget = (UIElement)sender;
+            Autohide.KeepFor(menu);
             menu.IsOpen = true;
             e.Handled = true;
         }
 
-        /// <summary>The Sidebar card: Left and Right as checked tiles, with their Alt+Shift keys.</summary>
+        /// <summary>The Sidebar card: Left and Right as checked tiles, with their Alt+Shift keys, and Autohide rail.</summary>
         private ContextMenu BuildSidebarDockMenu()
         {
             var menu = Controls.KillendarCards.Menu();
@@ -117,6 +116,7 @@ namespace Killendar.Shell
                     onScreenRight ? "Alt+Shift+Right" : "Alt+Shift+Left",
                     () => SelectSidebarSide(side)) { Checked = right == _sidebarRight });
             }
+            tiles.Add(new KillerFamily.Controls.CardTile("\uE77A", Loc("Str_Sidebar_AutohideRail"), null, ToggleRailAutohide) { Checked = RailAutohides });
             menu.Items.Add(Controls.KillendarCards.Grid(menu, tiles));
             var altShift = ModifierKeys.Alt | ModifierKeys.Shift;
             Controls.KillendarCards.Keys(menu,

@@ -151,7 +151,7 @@
 
         <!-- ================= CONTENT ================= -->
         <!-- Chrome tier behind the content row so the side margins carry the grain. -->
-        <Border Grid.Row="1" Background="{DynamicResource BackgroundBrush}"
+        <Border x:Name="ContentChrome" Grid.Row="1" Background="{DynamicResource BackgroundBrush}"
                 icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="BackgroundBrush">
             <Border IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}"
                     Background="{DynamicResource GrainTileBrush}"/>
@@ -413,9 +413,9 @@
                 </Border>
             </Grid>
 
-                    <!-- Permanent icon rail on the panel's inner lip. Chevron at the top opens
-                         and closes the panel; theme sits pinned at the bottom. The rail is always
-                         visible, so there is one fixed place to reach for either. Painted in the
+                    <!-- Icon rail on the panel's inner lip. Chevron at the top opens and closes the
+                         panel; theme sits pinned at the bottom. The rail is there with the panel open
+                         or closed, unless Autohide rail is on (SidebarAutohide.cs). Painted in the
                          chrome tier's own brush and grain show through, with no border of its own. -->
                     <Border x:Name="RailHost" Grid.Column="1" Background="Transparent"
                             MouseRightButtonUp="SidebarArea_MouseRightButtonUp">

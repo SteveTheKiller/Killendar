@@ -2,6 +2,7 @@ using System;
 using System.Runtime.InteropServices;   // Marshal.SizeOf for the monitor query
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;              // CompositionTarget - the per-frame width ride
 using System.Windows.Media.Animation;
@@ -72,7 +73,7 @@ namespace Killendar.Shell
             SidebarContent.IsEnabled = true;
             _sidebarOpen = true;
             Settings.Set("AppointmentSidebarOpen", "1");
-            if (!was) { GrowForSidebar(); SlideSidebar(_sidebarWidth); }
+            if (!was) { ShowRail(); GrowForSidebar(); SlideSidebar(_sidebarWidth); }
             else SidebarSplitter.IsEnabled = true;
             SidebarToggleBtn.Content = ChevronClose;
             SidebarToggleBtn.Tag = "on";                  // lights the rail icon in the accent
@@ -91,7 +92,9 @@ namespace Killendar.Shell
             _sidebarOpen = false;
             CancelLocationLookup();
             SidebarContent.IsEnabled = false;
-            SidebarToggleBtn.Focus();
+            // The keyboard in an autohide rail would hold it over the calendar.
+            if (RailAutohides) Keyboard.ClearFocus();
+            else SidebarToggleBtn.Focus();
             Settings.Set("AppointmentSidebarOpen", "0");
             SidebarSplitter.IsEnabled = false;
             if (was) { ShrinkAfterSidebar(); SlideSidebar(0); }
@@ -130,9 +133,10 @@ namespace Killendar.Shell
         private double _rideGrow;      // how much width the panel is borrowing; 0 = not riding
         private bool _riding;
 
-        /// <summary>Window minimum with the panel shut: rail + calendar + card slack.</summary>
+        /// <summary>Window minimum with the panel shut: rail + calendar + card slack. The same while an autohide rail is
+        /// away, because it takes its column back when the panel opens.</summary>
         private double ClosedMinWidth =>
-            (RailCol.Width.Value + CalendarMinW + WindowChromeSlack()) * _appScale;
+            (RailWidth + CalendarMinW + WindowChromeSlack()) * _appScale;
 
         /// <summary>Window minimum with the panel OPEN - the panel's width on top.</summary>
         private double OpenMinWidth => ClosedMinWidth + _sidebarWidth * _appScale;
@@ -396,6 +400,7 @@ namespace Killendar.Shell
                 // The window has been deriving its width from this column every frame; settle it
                 // on the exact final value and detach. (See the width-ride block above.)
                 EndWidthRide(to);
+                HideRail(shown: true);   // an autohide rail, once the panel is closed
             };
 
             SidebarCol.BeginAnimation(ColumnDefinition.WidthProperty, anim);

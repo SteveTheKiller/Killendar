@@ -612,6 +612,7 @@
     <sys:String x:Key="Str_Sidebar">БҮЙІРЛІК ПАНЕЛЬ</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Сол</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Оң</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Белгішелерді автоматты жасыру</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Бүйірлік панельді солға / оңға жылжыту</sys:String>
     <sys:String x:Key="Str_KS_Hand">Күнтізбені басқа күндерге сүйреу</sys:String>
     <sys:String x:Key="Str_KS_AltMove">Терезені жылжыту</sys:String>

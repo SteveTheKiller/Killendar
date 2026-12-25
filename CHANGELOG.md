@@ -44,6 +44,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - "This and following" also works for a repeating appointment that is kept in another time zone.
 - On Windows and Linux, the file picker shows Killer icons for folders, drives and common file types, drawn in pixels in the 98SE theme. A switch in the theme menu brings back your system's own.
 - On Linux, a copy run from a folder or an AppImage opens `.kcal` files with a double-click, as the packages do. It also offers itself for `.ics` files, and never takes them away from another calendar app.
+- On Windows and Linux, the sidebar's right-click card has Autohide rail: when the side panel is closed, its icons slide out of the window and come back over the calendar when the mouse rests at that edge.
 - On Android, About links to the privacy policy.
 
 ## [2.0.1] - 2026-12-22

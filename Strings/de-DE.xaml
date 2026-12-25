@@ -536,6 +536,7 @@
     <sys:String x:Key="Str_Sidebar">SEITENLEISTE</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Links</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Rechts</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Symbole automatisch ausblenden</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Seitenleiste links / rechts</sys:String>
     <sys:String x:Key="Str_KS_Hand">Kalender zu anderen Daten ziehen</sys:String>
     <sys:String x:Key="Str_KS_AltMove">Fenster verschieben</sys:String>

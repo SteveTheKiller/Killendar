@@ -581,6 +581,7 @@
   <sys:String x:Key="Str_Sidebar">THANH BÊN</sys:String>
   <sys:String x:Key="Str_Sidebar_Left">Trái</sys:String>
   <sys:String x:Key="Str_Sidebar_Right">Phải</sys:String>
+  <sys:String x:Key="Str_Sidebar_AutohideRail">Tự động ẩn biểu tượng</sys:String>
   <sys:String x:Key="Str_KS_SidebarSide">Di chuyển thanh bên trái / phải</sys:String>
   <sys:String x:Key="Str_KS_Hand">Kéo lịch sang ngày khác</sys:String>
   <sys:String x:Key="Str_KS_AltMove">Di chuyển cửa sổ</sys:String>
