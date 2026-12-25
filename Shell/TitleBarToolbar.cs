@@ -276,14 +276,15 @@ namespace Killendar.Shell
             return tab.DesiredSize.Width;
         }
 
-        /// <summary>What the tabs take on the bar for their names alone: all of them, and the widest one. Kept until a language,
+        /// <summary>What the tabs take on the bar for their names alone: all of them, the widest one, and Month. Kept until a language,
         /// a theme or the app size changes them (InvalidateToolbarOverflow), so a window that is being resized measures nothing.</summary>
-        private (double All, double Widest)? _tabNames;
+        private (double All, double Widest, double Month)? _tabNames;
 
-        private (double All, double Widest) TabNames()
+        private (double All, double Widest, double Month) TabNames()
         {
             if (_tabNames is { } known) return known;
-            double all = 0, widest = 0;
+            PlaceMonthArrow();
+            double all = 0, widest = 0, month = 0;
             foreach (var child in ViewTabs.Children)
             {
                 if (child is not Button tab) continue;
@@ -291,9 +292,10 @@ namespace Killendar.Shell
                 double own = OwnWidth(tab);
                 all += own;
                 widest = Math.Max(widest, own);
+                if (ReferenceEquals(tab, TabMonth)) month = own;
             }
-            _tabNames = (all, widest);
-            return (all, widest);
+            _tabNames = (all, widest, month);
+            return (all, widest, month);
         }
 
         /// <summary>
@@ -313,15 +315,26 @@ namespace Killendar.Shell
         }
 
         /// <summary>The tab's name beside its icon at the left, or the icon alone in the middle.</summary>
-        private void ShowViewTabName(Button tab, bool show, bool evenMargins)
+        /// <param name="monthSpare">What the Month tab has beyond its own width.</param>
+        private void ShowViewTabName(Button tab, bool show, bool evenMargins, double monthSpare = 0)
         {
             if (tab.Content is not Grid row || row.Children.Count < 2 || row.Children[0] is not FrameworkElement icon
                 || row.Children[1] is not FrameworkElement label) return;
             icon.HorizontalAlignment = show ? HorizontalAlignment.Left : HorizontalAlignment.Center;
             label.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-            // On the bar the name keeps to the icon's right, with room for the Month arrow after it.
-            bool arrow = ReferenceEquals(tab, TabMonth);
-            label.Margin = new Thickness(ViewTabLabelInset, 0, evenMargins || arrow ? ViewTabLabelInset : 0, 0);
+            // On a narrow bar the name is centered in what the icon leaves. Month's is too, as long as it stays clear of its arrow.
+            double after = evenMargins ? ViewTabLabelInset : ReferenceEquals(tab, TabMonth) ? Math.Max(0, MonthArrowRoom - monthSpare) : 0;
+            label.Margin = new Thickness(ViewTabLabelInset, 0, after, 0);
+        }
+
+        /// <summary>What the Month arrow and a gap before it take of the tab's body. In 98SE the body ends farther from the tab's side.</summary>
+        private static double MonthArrowRoom => IsRetro ? 16 : 10;
+
+        /// <summary>The Month arrow ends as far from the tab's side as the icon starts from the other one.</summary>
+        private void PlaceMonthArrow()
+        {
+            var margin = new Thickness(0, -4, IsRetro ? 0 : -6, -4);
+            if (MonthModeBtn.Margin != margin) MonthModeBtn.Margin = margin;
         }
 
         /// <summary>
@@ -340,12 +353,13 @@ namespace Killendar.Shell
                 // The share is whole pixels, and the last tab takes the remainder, so the strip ends on the card's edge.
                 share = Math.Max(0, Math.Min(ViewTabMaxWidth, Math.Floor(ViewTabRow.ActualWidth / ViewTabs.Children.Count)));
             }
+            PlaceMonthArrow();
             double height = ViewTabHeight();
             int count = ViewTabs.Children.Count;
             bool even = share > 0;
             if (_tabsOnBar) share = BarShare(out even);
             foreach (var child in ViewTabs.Children)
-                if (child is Button named) ShowViewTabName(named, show: true, evenMargins: even);
+                if (child is Button named) ShowViewTabName(named, show: true, evenMargins: even, monthSpare: _tabsOnBar && share > 0 ? share - TabNames().Month : 0);
             if (!_tabsOnBar && share > 0 && !ViewTabNamesFit(share))
                 foreach (var child in ViewTabs.Children)
                     if (child is Button bare) ShowViewTabName(bare, show: false, evenMargins: true);

@@ -85,6 +85,7 @@ namespace Killendar.Linux.Tests
             async Task Rest() { for (int i = 0; i < 10; i++) { await Task.Delay(30); RealWindow.Settle(); } }
             var tabs = new[] { "Month", "Week", "Day", "Agenda", "Year" }.Select(v => real.Named<Button>("Tab" + v)).ToArray();
             var host = real.Named<Grid>("TitleToolbarHost"); var band = real.Named<Control>("ViewTabBand");
+            var calendar = (Killendar.Features.CalendarController)typeof(MainWindow).GetField("_calendar", inside)!.GetValue(real.Window)!;
             try
             {
                 ThemeManager.Apply(theme); Speak(language); Size(size);
@@ -106,6 +107,24 @@ namespace Killendar.Linux.Tests
                         var label = (TextBlock)((Grid)tab.Content!).Children[1]; Assert.True(label.IsVisible);
                         Assert.True(label.Bounds.Width + 0.6 >= label.DesiredSize.Width - label.Margin.Left - label.Margin.Right && label.TextLayout.WidthIncludingTrailingWhitespace <= label.Bounds.Width + 0.6, $"{all}: \"{label.Text}\" is cut off");
                     }
+                    // Month is laid out like the others, and its arrow stands as far from the right side as the icon from the left.
+                    // An icon isn't mirrored in Arabic, so there its own left is the tab's right.
+                    double From(Visual of, double at, Button tab)
+                    {
+                        double X(double x) => Avalonia.VisualExtensions.TranslatePoint(of, new Point(x, 0), tab)!.Value.X;
+                        return X(0) <= X(of.Bounds.Width) ? X(at) : X(of.Bounds.Width - at);
+                    }
+                    (double Icon, double Middle) Lies(int i)
+                    {
+                        calendar.SelectView(i == 0 ? "Month" : "Week"); RealWindow.Settle(); RealWindow.Settle();
+                        var parts = ((Grid)tabs[i].Content!).Children; return (From(parts[0], 0, tabs[i]), From(parts[1], parts[1].Bounds.Width / 2, tabs[i]));
+                    }
+                    var week = Lies(1); var month = Lies(0); var name = ((Grid)tabs[0].Content!).Children[1];
+                    var mark = (Control)real.Named<Button>("MonthModeBtn").Content!;
+                    double end = tabs[0].Bounds.Width - From(mark, mark.Bounds.Width, tabs[0]), gap = From(mark, 0, tabs[0]) - From(name, name.Bounds.Width, tabs[0]);
+                    string lies = $"{all}: icon {month.Icon} and {week.Icon}, name {month.Middle} and {week.Middle}, arrow {end} from the side, {gap} after the name";
+                    Assert.True(Math.Abs(month.Icon - week.Icon) < 0.6 && Math.Abs(end - month.Icon) < 1.6 && gap > 2, lies);
+                    Assert.True(Math.Abs(month.Middle - week.Middle) < 0.6 || gap < 5.1, lies);
                     if (wide == 1300) { if (was > 0) Assert.Equal(was, widths[0], 0.6); was = widths[0]; }
                 }
             }
