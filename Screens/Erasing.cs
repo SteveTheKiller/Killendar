@@ -55,16 +55,38 @@ namespace Killendar.Screens
         /// joins the other devices, it stays: that was never sent, so it's nowhere else. Then sync is turned off here, which takes
         /// away whatever came from the others, and nobody had seen that yet.
         /// </summary>
-        /// <returns>False if it stays, and doesn't sync anymore.</returns>
-        internal static async Task<bool> Begin(EventStore store, SyncHost sync, Host host)
+        internal static async Task<Fate> Begin(EventStore store, SyncHost sync, Host host)
         {
-            if (sync.Loop is not { Status: { RemovedOn: { } on } status } loop) return true;
+            if (sync.Loop is not { Status: { RemovedOn: { } on } status } loop) return Fate.NotYet;
             bool isKept = status.NeverJoined;
             var one = new RemovedKillendar(EventStore.ActiveFile, store.DisplayName, status.RemovedBy, on, IsKept: isKept, Device: isKept ? null : loop.Device);
             lock (Gate) Write([.. All.Where(o => o.IsGone || o.File != one.File), one]);
-            try { await loop.TurnOff(CancellationToken.None); }   // this device's keys, which aren't in the file
+            bool isOff = false;
+            try
+            {
+                isOff = await loop.TurnOff(CancellationToken.None);   // this device's keys, which aren't in the file
+                if (!isOff) host.Log(new InvalidOperationException("The Killendar was closed before sync could be turned off."));
+            }
             catch (Exception ex) when (ex is not OutOfMemoryException) { host.Log(ex); }
-            return !isKept;
+            return !isKept ? Fate.Goes : isOff ? Fate.Stays : Fate.NotYet;
+        }
+
+        internal enum Fate
+        {
+            /// <summary>As soon as nothing has it open anymore (<see cref="Finish"/>).</summary>
+            Goes,
+            /// <summary>It doesn't sync anymore, and <see cref="Clean"/> comes next.</summary>
+            Stays,
+            /// <summary>It would stay, and sync is still on. The next check or start tries again.</summary>
+            NotYet,
+        }
+
+        /// <summary>What came from the others was deleted, and a file keeps that until something else needs the room. This one is on a
+        /// phone that may be lost. Only while nothing else uses the store.</summary>
+        internal static void Clean(EventStore store, Host host)
+        {
+            try { store.Rebuild(); }
+            catch (Exception ex) when (ex is not OutOfMemoryException) { host.Log(ex); }
         }
 
         /// <summary>Once nothing has it open anymore, and before anything is opened again. If the phone ends the app in here, the

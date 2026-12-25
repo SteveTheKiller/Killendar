@@ -139,9 +139,13 @@ namespace Killendar.Screens
         private async Task Erase(SyncHost host)
         {
             string file = EventStore.ActiveFile;
-            if (!await Erasing.Begin(Store, host, Host))
+            var fate = await Erasing.Begin(Store, host, Host);
+            if (fate == Erasing.Fate.NotYet) return;
+            if (fate == Erasing.Fate.Stays)
             {
+                while (_working || _unlocking) await Task.Delay(50);
                 if (_ended) return;
+                if (Store.IsOpen && EventStore.ActiveFile == file) Erasing.Clean(Store, Host);
                 host.Forget();
                 host.Restart();   // it's off now
                 foreach (var page in _layers.Select(l => l.View).OfType<SyncingPage>().ToArray()) Close(page);

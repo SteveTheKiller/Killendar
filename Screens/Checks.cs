@@ -65,13 +65,14 @@ namespace Killendar.Screens
             var store = new EventStore();
             store.Open(path);
             var sync = new CalendarSync(store, means, (work, _) => { work(); return Task.CompletedTask; });
+            Erasing.Fate? fate = null;
             try
             {
                 ReminderBook.TakeAnswers(store, now().UtcDateTime);   // so that the others hear of them now
                 bool isOff = false;
                 try { isOff = !await sync.Host.Look(stop) && sync.Host.IsOff; }
                 catch (OperationCanceledException) when (stop.IsCancellationRequested) { }
-                if (Erasing.IsDue(sync.Host)) isOff = !await Erasing.Begin(store, sync.Host, host);
+                if (Erasing.IsDue(sync.Host)) isOff = (fate = await Erasing.Begin(store, sync.Host, host)) == Erasing.Fate.Stays;
                 if (isOff) CheckBook.Set(file, false, now().UtcDateTime);   // one that has to go still needs somebody who does that
             }
             finally
@@ -79,6 +80,7 @@ namespace Killendar.Screens
                 sync.Dispose();
                 await sync.Host.Ended;
             }
+            if (fate == Erasing.Fate.Stays) Erasing.Clean(store, host);
             try { if (!Erasing.All.Any(o => o.Waits)) ReminderBook.Plan(store, words, now().DateTime); }
             finally { store.Close(); }
             Erasing.Finish(host);

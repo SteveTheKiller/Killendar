@@ -201,6 +201,9 @@ CREATE TABLE IF NOT EXISTS reminder_state (
             cmd.ExecuteNonQuery();
         }
 
+        /// <summary>Writes the open file anew, without anything that was deleted from it.</summary>
+        internal void Rebuild() => Exec("VACUUM");
+
         private void Exec(string sql)
         {
             using var cmd = _db!.CreateCommand();

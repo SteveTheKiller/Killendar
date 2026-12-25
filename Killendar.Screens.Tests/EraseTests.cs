@@ -213,6 +213,7 @@ namespace Killendar.Screens.Tests
             phone.Picture("sync-kept");
             Assert.Equal("Dentist", Assert.Single(phone.App.Store.Events).Title);
             Assert.Empty(second.Vault);
+            Assert.Empty(Left("School"));   // not in what the file has freed either
             phone.Tap("OK");
             await phone.Until(() => phone.App.Sync!.Host.IsOff && !phone.Shows(says));
             Assert.False(CheckBook.IsWanted);
