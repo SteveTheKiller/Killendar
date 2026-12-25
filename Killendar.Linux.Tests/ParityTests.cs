@@ -69,7 +69,7 @@ namespace Killendar.Linux.Tests
 
         /// <summary>98SE has the view tabs in the title bar and the toolbar on the card too, at every app size.</summary>
         [Fact]
-        public Task The98SETabsRideInTheTitleBar() => RealWindow.Run(real =>
+        public Task The98SETabsRideInTheTitleBar() => RealWindow.Run(async real =>
         {
             const BindingFlags inside = BindingFlags.Instance | BindingFlags.NonPublic;
             var before = ThemeManager.Current; double scale = (double)typeof(MainWindow).GetField("_appScale", inside)!.GetValue(real.Window)!;
@@ -104,6 +104,18 @@ namespace Killendar.Linux.Tests
                         }
                     }
                 }
+                // Too narrow for them in the bar: a row of their own, and the open one still joins the page. Dark as it always was.
+                Size(1); real.Window.Width = 700;
+                foreach (var (theme, reach) in new[] { (Theme.SE98, 3), (Theme.Dark, 2) })
+                {
+                    ThemeManager.Apply(theme); calendar.SelectView("Agenda"); await Task.Delay(700); RealWindow.Settle();
+                    real.Shoot($"tabs-row-{theme}");
+                    Assert.Same(real.Named<Grid>("ViewTabRow"), real.Named<Control>("ViewTabBand").Parent);
+                    double Y(string name, bool foot) { var of = real.Named<Control>(name); return Avalonia.VisualExtensions.TranslatePoint(of, new Point(0, foot ? of.Bounds.Height : 0), real.Window)!.Value.Y; }
+                    Assert.InRange(Y("TabAgenda", true) - Y("ContentPane", false), reach - 1, reach + 1);
+                }
+                real.Window.Width = 1200; await Task.Delay(100); for (int i = 0; i < 4; i++) RealWindow.Settle();
+                real.Shoot("tabs-bar-Dark");
             }
             finally { Size(scale); real.Window.Width = 1200; ThemeManager.Apply(before); calendar.SelectView("Month"); RealWindow.Settle(); }
         });
