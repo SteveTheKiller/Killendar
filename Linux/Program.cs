@@ -231,6 +231,7 @@ static class Program
     [STAThread]
     public static int Main(string[] args)
     {
+        KillerFamily.Localization.RegionFormats.Apply();   // the region's clock and week, before anything reads them
         if (KillerFamily.CommandLine.CommandLineEntry.GetArguments(args, ["agenda", "create"]) is { } command) return Cli.Program.Main(command);
         if (args is [Exit])
         {
@@ -245,8 +246,8 @@ static class Program
         if (OperatingSystem.IsLinux())
         {
             MenuEntry.Keep();   // before the window, so the desktop knows its icon and list
-            // Start at login (About card): the entry follows a copy that was moved.
-            KillerFamily.Deployment.StartupRegistration.Refresh(AppInfo.DisplayName);
+            // Start at login (About card): the entry follows a copy that was moved. A look at the demo leaves it alone.
+            if (!args.Contains("--demo")) KillerFamily.Deployment.StartupRegistration.Refresh(AppInfo.DisplayName);
         }
         BindTextShaper();   // before anything looks for a font
         OwnerOnly(Path.Combine(AppPaths.LocalData, "Killendar"), EventStore.DefaultDataDir);

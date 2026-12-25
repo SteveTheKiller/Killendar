@@ -192,6 +192,156 @@ namespace Killendar.Linux.Tests
             finally { window.Close(); }
         });
 
+        /// <summary>The click that picks closes the list, and the box has to hear of it, or the next click does nothing.</summary>
+        [Fact]
+        public Task ADropDownOpensOnTheFirstClickAfterAPick() => RealWindow.Run(async _ =>
+        {
+            var box = new ComboBox { Width = 120, Height = 24, SelectedIndex = 0, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top };
+            foreach (string item in new[] { "One", "Two" }) box.Items.Add(new ComboBoxItem { Content = item });
+            var window = new Window { Width = 300, Height = 300, Content = box };
+            window.Show();
+            try
+            {
+                foreach (int pick in new[] { 1, 1, 0 })
+                {
+                    Click(window, box);
+                    await RealWindow.Until(() => List().IsOpen && ((Control)box.Items[pick]!).Bounds.Height > 0, "the list to open for pick " + pick);
+                    Click(TopLevel.GetTopLevel((Control)box.Items[pick]!)!, (Control)box.Items[pick]!);
+                    await RealWindow.Until(() => !List().IsOpen && box.SelectedIndex == pick, "the list to close");
+                }
+            }
+            finally { window.Close(); }
+
+            Avalonia.Controls.Primitives.Popup List() => box.GetVisualDescendants().OfType<Avalonia.Controls.Primitives.Popup>().Single();
+        });
+
+        /// <summary>Sync waits while a mouse button is down, for up to 30 seconds. It counts as down only until it comes up, wherever that was.</summary>
+        [Fact]
+        public Task AMouseButtonIsUpAgainAfterAClick() => RealWindow.Run(_ =>
+        {
+            var button = new Button { Content = "OK" };
+            var window = new Window { Width = 200, Height = 100, Content = button };
+            window.Show();
+            try
+            {
+                foreach (var (which, now) in new (Avalonia.Input.MouseButton, Func<System.Windows.Input.MouseButtonState>)[]
+                    { (Avalonia.Input.MouseButton.Left, () => System.Windows.Input.Mouse.LeftButton), (Avalonia.Input.MouseButton.Right, () => System.Windows.Input.Mouse.RightButton) })
+                {
+                    window.MouseDown(new Point(100, 50), which);
+                    Assert.Equal(System.Windows.Input.MouseButtonState.Pressed, now());
+                    window.MouseUp(new Point(100, 50), which);
+                    Assert.Equal(System.Windows.Input.MouseButtonState.Released, now());
+                }
+            }
+            finally { window.Close(); }
+        });
+
+        private static void Click(TopLevel window, Control target)
+        {
+            RealWindow.Settle();
+            var at = Avalonia.VisualExtensions.TranslatePoint(target, new Point(target.Bounds.Width / 2, target.Bounds.Height / 2), window)!.Value;
+            window.MouseMove(at);
+            window.MouseDown(at, Avalonia.Input.MouseButton.Left);
+            window.MouseUp(at, Avalonia.Input.MouseButton.Left);
+            RealWindow.Settle();
+        }
+
+        /// <summary>A group of radio buttons in a dialog is one Tab stop, on the option that's picked, and the arrow keys go from one to the next.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public Task ARadioGroupIsOneTabStop(bool persian) => RealWindow.Run(_ =>
+        {
+            var before = LocaleManager.Current;
+            if (persian) LocaleManager.Apply(Locale.FaIR);
+            var dialog = new SearchDialog();
+            dialog.Show();
+            try
+            {
+                RealWindow.Settle();
+                var row = dialog.GetVisualDescendants().OfType<Panel>().First(p => p.Name == "SpanRow");
+                var options = row.Children.OfType<RadioButton>().ToArray();
+                options[1].IsChecked = true;
+                var query = dialog.GetVisualDescendants().OfType<TextBox>().First(t => t.Name == "QueryBox");
+                query.Focus();
+                Press(Avalonia.Input.Key.Tab);
+                Assert.Same(options[1], Focused());
+                Press(persian ? Avalonia.Input.Key.Left : Avalonia.Input.Key.Right);
+                Assert.Same(options[2], Focused());
+                Press(Avalonia.Input.Key.Down);
+                Assert.Same(options[0], Focused());
+                Press(persian ? Avalonia.Input.Key.Right : Avalonia.Input.Key.Left);
+                Assert.Same(options[2], Focused());
+                Press(Avalonia.Input.Key.Up);
+                Assert.Same(options[1], Focused());
+                Press(Avalonia.Input.Key.Up);
+                Assert.True(options[1].IsChecked);   // as on Windows, going there picks nothing yet
+                Press(Avalonia.Input.Key.Tab);
+                Assert.DoesNotContain(Focused(), options);
+                Press(Avalonia.Input.Key.Tab, Avalonia.Input.RawInputModifiers.Shift);
+                Assert.Same(options[1], Focused());
+            }
+            finally { dialog.Close(); LocaleManager.Apply(before); RealWindow.Settle(); }
+
+            object? Focused() => dialog.FocusManager!.GetFocusedElement();
+            void Press(Avalonia.Input.Key key, Avalonia.Input.RawInputModifiers with = Avalonia.Input.RawInputModifiers.None)
+            {
+                dialog.KeyPress(key, with, Avalonia.Input.PhysicalKey.None, null);
+                dialog.KeyRelease(key, with, Avalonia.Input.PhysicalKey.None, null);
+                RealWindow.Settle();
+            }
+        });
+
+        /// <summary>A card's long header line scrolls to its end once by itself, but not on a desktop that has its animations off.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public Task ALongHeaderLineKeepsStillWithoutAnimations(bool off) => RealWindow.Run(async _ =>
+        {
+            var calm = typeof(KillerFamily.Accessibility.DesktopMotion).GetMethod("Set", BindingFlags.Static | BindingFlags.NonPublic)!;
+            var line = new TextBlock { Text = "A header line that is a good deal longer than the card it stands in" };
+            var clip = new Border { Width = 100, ClipToBounds = true, Child = new Canvas { Height = 20, Children = { line } } };
+            TabTitleScroll.SetHoverSource(clip, clip);
+            TabTitleScroll.PlayWhenShown(clip);
+            var window = new Window { Width = 300, Height = 100, Content = clip };
+            calm.Invoke(null, [off]);
+            window.Show();
+            try
+            {
+                double furthest = 0;
+                for (var clock = System.Diagnostics.Stopwatch.StartNew(); clock.Elapsed < TimeSpan.FromSeconds(2.5);)
+                {
+                    RealWindow.Settle();
+                    furthest = Math.Min(furthest, (line.RenderTransform as TranslateTransform)?.X ?? 0);
+                    await Task.Delay(20);
+                }
+                Assert.True(off ? furthest == 0 : furthest < -10, $"It went to {furthest}.");
+            }
+            finally { window.Close(); calm.Invoke(null, [false]); }
+        });
+
+        /// <summary>Windows keeps some names for itself, such as "aux". Linux doesn't, so a new folder can have them.</summary>
+        [Theory]
+        [InlineData("aux", FolderNameProblem.None)]
+        [InlineData("con.d", FolderNameProblem.None)]
+        [InlineData("a/b", FolderNameProblem.InvalidCharacters)]
+        [InlineData("..", FolderNameProblem.TrailingDotOrSpace)]
+        [InlineData("  ", FolderNameProblem.Empty)]
+        public void ANewFolderCanHaveANameThatWindowsKeeps(string name, FolderNameProblem problem) => Assert.Equal(problem, FolderNameRule.Check(name, _ => false));
+
+        /// <summary>The formats come from the region somebody picked, whatever language the desktop has. .NET alone would take the language's.</summary>
+        [Theory]
+        [InlineData(null, "de_DE.UTF-8", "en_US.UTF-8", "de-DE")]
+        [InlineData("", "", "en_GB.UTF-8", "en-GB")]
+        [InlineData("fr_FR.UTF-8", "de_DE.UTF-8", "en_US.UTF-8", "fr-FR")]
+        [InlineData(null, "sr_RS.UTF-8@latin", "en_US.UTF-8", "sr-Latn-RS")]
+        [InlineData(null, "de_AT@euro", null, "de-AT")]
+        [InlineData(null, "C.UTF-8", "en_US.UTF-8", null)]
+        [InlineData(null, "no such place", "en_US.UTF-8", null)]
+        [InlineData(null, null, null, null)]
+        public void TheRegionsFormatsCount(string? all, string? time, string? language, string? named) =>
+            Assert.Equal(named, KillerFamily.Localization.RegionFormats.From(name => name switch { "LC_ALL" => all, "LC_TIME" => time, "LANG" => language, _ => null })?.Name);
+
         /// <summary>The old AppImage opens again when the new one couldn't be put in its place, and says so, once.</summary>
         [Theory]
         [InlineData("9.8.7", "v9.8.7")]

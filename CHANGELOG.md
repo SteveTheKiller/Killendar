@@ -22,7 +22,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On GNOME, a dialog that opens during the first start of a copy run from a folder or an AppImage no longer keeps a gear for an icon in the dock.
 - On Linux, if Killendar was updated while its window was open, Update in About says so and what to do, instead of offering the same update again. When a new AppImage can't be put in place, the old one says so as it opens again.
 - On Linux, Killendar still starts at login after you move its folder or AppImage, once you've opened it from the new place.
-- On Linux, a turn of the mouse wheel moves the calendar, lists and dialogs as far as on Windows.
+- On Linux, the clock, dates and first day of the week follow the region you picked, also when your desktop is in another language.
+- On Linux, a turn of the mouse wheel moves the calendar, lists and dialogs as far as on Windows. A drop-down list opens again on the first click after you've picked something, and a group of options is one Tab stop with arrow keys to move through it.
 - On Linux, the Year view has the faint lines between its rows of months, and dialogs in the 98SE theme use that theme's font.
 - On Android, a reminder that you haven't answered is shown again after an update of the app, instead of being gone for good.
 - The Trash Polka theme has a name in every language, and so do the other themes in Hindi, Indonesian and Persian. An exported web page names its themes and accent colors in your language too.

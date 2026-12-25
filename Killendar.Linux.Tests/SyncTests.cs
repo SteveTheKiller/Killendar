@@ -41,9 +41,10 @@ namespace Killendar.Linux.Tests
         }
 
         private static IEnumerable<string> Reads(Control from) => from.GetVisualDescendants().OfType<TextBlock>().Where(t => t.IsEffectivelyVisible).Select(t => (t.Inlines is { Count: > 0 } runs ? runs.Text : t.Text) ?? "");
+        private static Button? ButtonOf(Control from, string text) => from.GetVisualDescendants().OfType<Button>().FirstOrDefault(b => b.IsEffectivelyVisible && (AutomationProperties.GetName(b) == text || Equals(b.Content, text) || b.Content is TextBlock t && t.Text == text));
         private static void Press(Control from, string text)
         {
-            var button = from.GetVisualDescendants().OfType<Button>().FirstOrDefault(b => b.IsEffectivelyVisible && (AutomationProperties.GetName(b) == text || Equals(b.Content, text) || b.Content is TextBlock t && t.Text == text));
+            var button = ButtonOf(from, text);
             Assert.True(button is { IsEffectivelyEnabled: true }, $"\"{text}\" can't be pressed.\n{string.Join("\n", Reads(from))}");
             button!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         }
@@ -68,6 +69,18 @@ namespace Killendar.Linux.Tests
             real.Named<Button>("SyncButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));   // until it's closed
             await RealWindow.Until(() => !real.Window.OwnedWindows.OfType<SyncDialog>().Any(), "it to close");
             if (wrong != null) throw new InvalidOperationException(wrong.Message, wrong);
+        }
+
+        /// <summary>The page has the recovery code on it, so it never goes to a printer before somebody has seen which one.</summary>
+        private static async Task OnePrinterIsAskedAboutToo(SyncDialog box)
+        {
+            var only = new System.Printing.PrintQueue("Office");
+            typeof(System.Printing.LocalPrintServer).GetField("_known", BindingFlags.Static | BindingFlags.NonPublic)!
+                .SetValue(null, Task.FromResult((new List<System.Printing.PrintQueue> { only }, (System.Printing.PrintQueue?)only)));
+            Press(box, T("Str_Sync_Print"));
+            var open = KillerFamily.Compat.ContextMenu.OpenNow;
+            await RealWindow.Until(() => open.Any(m => m.Items.OfType<MenuItem>().Any(i => Equals(i.Header, "Office"))), "the printer's name");
+            open.First(m => m.Items.OfType<MenuItem>().Any(i => Equals(i.Header, "Office"))).IsOpen = false;
         }
 
         [Fact]
@@ -105,12 +118,15 @@ namespace Killendar.Linux.Tests
             {
                 await InTheSyncWindow(real, async box =>
                 {
+                    // It comes once sync has looked at the calendar that was just handed over.
+                    try { await RealWindow.Until(() => ButtonOf(box, T("Str_Sync_TurnOn")) is { IsEffectivelyEnabled: true }, "the button"); } catch (TimeoutException) { }
                     Press(box, T("Str_Sync_TurnOn")); await Sees(box, T("Str_Sync_InviteHead"));
                     await RealWindow.Until(() => Reads(box).Any(t => SyncCode.Read(t) != null), "the code"); RealWindow.Shoot(box, "sync-2-invite");
                     string code = Reads(box).First(t => SyncCode.Read(t) != null);
                     desk.Open(SyncPage.Enter); await desk.Enter(code); Assert.Equal(store.DisplayName, desk.Card?.Name); await desk.Join();
                     await Sees(box, T("Str_Sync_GuestHead", "Laptop")); RealWindow.Shoot(box, "sync-3-guest"); Press(box, T("Str_Btn_Add"));
                     await Sees(box, T("Str_Sync_CodeHead")); RealWindow.Shoot(box, "sync-4-code");
+                    await OnePrinterIsAskedAboutToo(box);
                     // The sign has its triangle now, so it also says why.
                     await RealWindow.Until(() => AutomationProperties.GetName(sign) == T("Str_Sync_Title") + ". " + T("Str_Sync_UpToDate") + " " + T("Str_Sync_CodeNotSaved") && ((TextBlock)sign.Content!).Text == "\uE7BA", "the sign to say what's missing");
                     Assert.Equal(T("Str_Sync_Title") + "\n" + T("Str_Sync_UpToDate") + "\n" + T("Str_Sync_CodeNotSaved"), ToolTip.GetTip(sign)); Press(box, T("Str_Sync_CodeSaved"));

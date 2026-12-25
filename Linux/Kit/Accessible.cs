@@ -3,6 +3,8 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Interactivity;
+using Avalonia.LogicalTree;
+using Avalonia.VisualTree;
 
 namespace KillerFamily.Accessibility;
 
@@ -29,6 +31,40 @@ internal static class AccessibleControls
         Avalonia.Controls.Control.LoadedEvent.AddClassHandler<ContentControl>((control, _) => Name(control));
         Avalonia.Controls.ToolTip.TipProperty.Changed.AddClassHandler<ContentControl>((control, _) => Name(control));
         ContentControl.ContentProperty.Changed.AddClassHandler<ContentControl>((control, _) => Name(control));
+        Avalonia.Controls.Control.LoadedEvent.AddClassHandler<Avalonia.Controls.RadioButton>((radio, _) => OneTabStop(radio));
+    }
+
+    /// <summary>The same rule as on Windows: a group of radio buttons in a window is one Tab stop, on the option that's picked,
+    /// and the arrow keys go from one to the next without picking it. Cards and menus have keys of their own.</summary>
+    private static void OneTabStop(Avalonia.Controls.RadioButton radio)
+    {
+        if (radio.GetVisualParent() is not Avalonia.Controls.Panel group || group.Children.Count < 2 || group.IsSet(Avalonia.Input.KeyboardNavigation.TabNavigationProperty)
+            || TopLevel.GetTopLevel(radio) is not Avalonia.Controls.Window || radio.FindLogicalAncestorOfType<Avalonia.Controls.ContextMenu>() != null
+            || !group.Children.All(child => child is Avalonia.Controls.RadioButton option && option.GroupName == radio.GroupName)) return;
+        Avalonia.Input.KeyboardNavigation.SetTabNavigation(group, Avalonia.Input.KeyboardNavigationMode.Once);
+        void Land() => Avalonia.Input.KeyboardNavigation.SetTabOnceActiveElement(group, group.Children.OfType<Avalonia.Controls.RadioButton>().FirstOrDefault(option => option.IsChecked == true));
+        Land();
+        group.AddHandler(ToggleButton.IsCheckedChangedEvent, (_, _) => Land());
+        group.KeyDown += OnGroupKey;
+    }
+
+    private static void OnGroupKey(object? sender, Avalonia.Input.KeyEventArgs e)
+    {
+        if (e.Handled || e.KeyModifiers != Avalonia.Input.KeyModifiers.None || sender is not Avalonia.Controls.Panel group || e.Source is not Avalonia.Controls.RadioButton at) return;
+        int right = group.FlowDirection == Avalonia.Media.FlowDirection.RightToLeft ? -1 : 1;
+        int step = e.Key switch
+        {
+            Avalonia.Input.Key.Down => 1,
+            Avalonia.Input.Key.Up => -1,
+            Avalonia.Input.Key.Right => right,
+            Avalonia.Input.Key.Left => -right,
+            _ => 0,
+        };
+        if (step == 0) return;
+        e.Handled = true;
+        var options = group.Children.OfType<Avalonia.Controls.RadioButton>().Where(option => option.IsEffectivelyEnabled && option.IsVisible).ToList();
+        int from = options.IndexOf(at);
+        if (from >= 0) options[(from + step + options.Count) % options.Count].Focus(Avalonia.Input.NavigationMethod.Directional);
     }
 
     internal static Style? FocusStyleFor(Avalonia.Controls.Control control) => null;
