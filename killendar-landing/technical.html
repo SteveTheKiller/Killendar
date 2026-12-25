@@ -35,8 +35,17 @@ var bg={dark:'#1c1c1c',light:'#dcdcdc',black:'#000000',blood:'#240c0d',greed:'#0
 @media (max-width: 892px) { .tech-grid { grid-template-columns: 1fr; } }
 /* Interactive keyboard map - same treatment as killerpdf.net/help.html, driven by the same
    binding table the app uses. Neon category colors, layer tabs, hover for the action. */
-.kbmap { --kc-file:#00fff9; --kc-view:#f222ff; --kc-nav:#8c1eff; --kc-appt:#ffd319; --kc-help:#39ff14; margin: 0 0 30px; }
+.kbmap { --kc-file:#00fff9; --kc-view:#f222ff; --kc-nav:#c38aff; --kc-appt:#ffd319; --kc-help:#39ff14; margin: 0 0 30px; }
+/* The violet is as light as each theme needs, in the app's own values. */
 html[data-theme="black"] .kbmap { --kc-nav:#a64dff; }
+html[data-theme="blood"] .kbmap { --kc-nav:#ba78ff; }
+html[data-theme="greed"] .kbmap { --kc-nav:#c68eff; }
+html[data-theme="cyanotic"] .kbmap, html[data-theme="delirium"] .kbmap { --kc-nav:#c083ff; }
+html[data-theme="ectoplasm"] .kbmap { --kc-nav:#c288ff; }
+html[data-theme="decay"] .kbmap { --kc-nav:#dbb9ff; }
+html[data-theme="malaise"] .kbmap { --kc-nav:#dcbcff; }
+html[data-theme="sepulchre"] .kbmap { --kc-nav:#d6aeff; }
+html[data-theme="mourning"] .kbmap { --kc-nav:#d8b2ff; }
 html[data-theme="light"] .kbmap { --kc-file:#009e99; --kc-view:#a316b5; --kc-nav:#6a11cc; --kc-appt:#a67c00; --kc-help:#128c07; }
 .kbmap-layers { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
 .kbmap-layers button { font-family: Consolas, monospace; font-size: 12px; padding: 5px 12px; background: var(--surface); color: var(--text2); border: 1px solid var(--border); border-radius: 4px; cursor: pointer; }
