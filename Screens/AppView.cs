@@ -322,7 +322,7 @@ namespace Killendar.Screens
                 try
                 {
                     // What is closed keeps its last plan.
-                    if (Store.IsOpen) ReminderBook.Plan(Store, Kit.W, _now().DateTime);
+                    if (Store.IsOpen) { Plan(); PlanChecks(); }
                     Host.Remind();
                     if (!Store.IsOpen || IsAway || Host.MayRemind != false || Options.Is("AskedToRemind") || !Store.Events.Any(e => e.ReminderMinutes != null)) return;
                     Options.Set("AskedToRemind", true);
@@ -330,6 +330,19 @@ namespace Killendar.Screens
                 }
                 catch (Exception ex) when (ex is not OutOfMemoryException) { Host.Log(ex); }
             }, DispatcherPriority.Background);
+        }
+
+        /// <summary>Whether the phone can look for what other devices change while this one is locked.</summary>
+        private bool _hearsLocked;
+
+        private void Plan() { if (WhileLocked.Plan(Store, Sync, Kit.W, _now(), Host) is { } hears) _hearsLocked = hears; }
+
+        /// <summary>The last moment to do it. Something may have changed just now, and what syncs has moved on too.</summary>
+        private void PlanBeforeItCloses()
+        {
+            if (!Store.IsOpen || _working) return;
+            try { Plan(); }
+            catch (Exception ex) when (ex is not OutOfMemoryException) { Host.Log(ex); }   // it closes in any case
         }
 
         /// <summary>The calendar that the plan was made from is gone.</summary>
@@ -383,6 +396,7 @@ namespace Killendar.Screens
         internal void PutAway()
         {
             KeepUnfinished();
+            PlanBeforeItCloses();
             Store.Close();
             Holidays.Close();
             ShownCalendars.CloseAll();
@@ -461,7 +475,9 @@ namespace Killendar.Screens
             IsAway = true;
             // Before locking: the backup takes its copy of the calendar at once.
             _ = BackupsPage.IfDue(this);
-            if (_locks.Left()) Lock(); else Sync?.Host.Hurry();   // the system stops the app in a moment
+            if (_locks.Left()) { Lock(); return; }
+            PlanBeforeItCloses();
+            Sync?.Host.Hurry();   // the system stops the app in a moment
         }
 
         /// <summary>The window is going away for good. Another one may follow in the same process.</summary>

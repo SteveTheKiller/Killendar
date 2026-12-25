@@ -9,11 +9,12 @@ namespace Killendar.Tests
 {
     /// <summary>
     /// The server, in memory. It keeps one state of each item and never an older one again, as a folder does with a file for each
-    /// device. The device list, big files and the boxes for pairing lie in a folder all the same.
+    /// device. The steps of the device list have one order for everybody. Big files and the boxes for pairing lie in a folder all the same.
     /// </summary>
     internal sealed class PretendServer
     {
         private readonly Dictionary<string, (byte[] Number, byte[] Bytes, long At)> _newest = [];
+        private readonly List<SyncListStep> _steps = [];
         private long _at;
 
         /// <summary>Nobody gets through to it.</summary>
@@ -32,7 +33,7 @@ namespace Killendar.Tests
             private static long Upto(byte[]? mark) => mark == null ? 0 : BitConverter.ToInt64(mark, 0);
 
             SyncWay ISyncPlace.Way => SyncWay.Server;
-            public bool Ordered => folder.Ordered;
+            public bool Ordered => true;
 
             public Task<SyncFound> Fetch(byte[]? since, CancellationToken stop)
             {
@@ -75,8 +76,18 @@ namespace Killendar.Tests
             public Task<byte[]?> LoadPart(byte[] file, int part, CancellationToken stop) => There.LoadPart(file, part, stop);
             public Task SavePart(byte[] file, int part, int parts, byte[] bytes, CancellationToken stop) => There.SavePart(file, part, parts, bytes, stop);
             public Task Forget(IReadOnlyList<byte[]> files, CancellationToken stop) => There.Forget(files, stop);
-            public Task<IReadOnlyList<SyncListStep>> Steps(byte[]? since, CancellationToken stop) => There.Steps(since, stop);
-            public Task AddStep(byte[] step, CancellationToken stop) => There.AddStep(step, stop);
+            public Task<IReadOnlyList<SyncListStep>> Steps(byte[]? since, CancellationToken stop)
+            {
+                _ = There;
+                lock (server._newest) return Task.FromResult<IReadOnlyList<SyncListStep>>([.. server._steps.Skip((int)Upto(since))]);
+            }
+
+            public Task AddStep(byte[] step, CancellationToken stop)
+            {
+                _ = There;
+                lock (server._newest) { server._steps.Add(new(step, DateTime.UtcNow, BitConverter.GetBytes(server._steps.Count + 1L))); server._at++; }
+                return Task.CompletedTask;
+            }
             public Task Admit(byte[] device, byte[] pass, CancellationToken stop) => There.Admit(device, pass, stop);
             public Task LockOut(byte[] device, CancellationToken stop) => There.LockOut(device, stop);
             public Task Paper(byte[] device, byte[] pass, byte[] box, byte[] entry, CancellationToken stop) => There.Paper(device, pass, box, entry, stop);

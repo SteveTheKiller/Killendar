@@ -29,6 +29,7 @@ namespace Killendar.Screens
             if (_network != null) Sync.Host.IsOnline = () => Volatile.Read(ref _online);
             SyncChanged += Side.ShowSync;
             SyncChanged += TakeLink;
+            SyncChanged += PlanOnceItHasShown;
             SyncChanged += PlanChecks;
             SyncChanged += EraseIfRemoved;
             Store.Changed += ShowArrived;
@@ -81,12 +82,23 @@ namespace Killendar.Screens
 
         // ---- While nobody looks ----
 
-        /// <summary>The phone wakes the app now and then as long as this calendar syncs. Not one with a password: without
-        /// somebody who types that, nothing could be read.</summary>
+        private bool _hasShown;
+
+        /// <summary>From here on the calendar says everything that was heard while it was locked, and what it says counts alone. It may
+        /// also sync only since now, or have another password.</summary>
+        private void PlanOnceItHasShown()
+        {
+            bool now = Sync?.Host.Loop?.HasShown == true;
+            if (now && !_hasShown) PlanReminders();
+            _hasShown = now;
+        }
+
+        /// <summary>The phone wakes the app now and then as long as this calendar syncs. One with a password too, if the phone knows
+        /// enough about it for when nobody is there to type that.</summary>
         private void PlanChecks()
         {
             if (Sync?.Host is not { IsOpen: true, Problem: null } host || host is { Loop: null, IsJoining: false, IsOff: false }) return;
-            if (CheckBook.Set(EventStore.ActiveFile, !Store.HasPassword && !host.IsOff && host.Loop?.Removed != true, _now().UtcDateTime)) Host.Remind();
+            if (CheckBook.Set(EventStore.ActiveFile, (!Store.HasPassword || _hearsLocked) && !host.IsOff && host.Loop?.Removed != true, _now().UtcDateTime)) Host.Remind();
         }
 
         /// <summary>The phone has woken the app, and this window may be long out of sight.</summary>
@@ -96,6 +108,7 @@ namespace Killendar.Screens
             using var stop = new CancellationTokenSource(most);
             try
             {
+                if (!host.IsOpen) { await WhileLocked.Look(Host, Kit.W, _now, stop.Token); return; }
                 await host.Look(stop.Token);
                 await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background, stop.Token);   // behind the new plan for the reminders
                 await _erase.WaitAsync(stop.Token);

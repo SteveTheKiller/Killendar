@@ -23,8 +23,10 @@ namespace Killendar.Screens.Tests
         private readonly DispatcherTimer _clock = new() { Interval = TimeSpan.FromSeconds(0.1) };
         private int _asked;
 
-        internal SecondDevice()
+        /// <param name="server">They meet on a server and not in a folder. A locked phone can ask only that one.</param>
+        internal SecondDevice(bool server = false)
         {
+            Server = server ? new PretendServer() : null;
             Directory.CreateDirectory(Shared);
             Here = Means(() => Interlocked.Increment(ref _asked), Refusing.Around(() => Refuses));
             _sync = new CalendarSync(Store, Means(() => { }), (work, stop) => Dispatcher.UIThread.InvokeAsync(work, DispatcherPriority.Background, stop).GetTask());
@@ -60,10 +62,17 @@ namespace Killendar.Screens.Tests
         }
 
         private string Shared => Path.Combine(_folder, "shared");
+        internal PretendServer? Server { get; }
 
         // Each has its own way there, as two devices have.
         private SyncMeans Means(Action asked, Func<ISyncPlace, ISyncPlace>? around = null) => new(new Secrets(),
-            door => { asked(); var way = new SyncFolder(new SyncDisk(Shared), door.Copy, door.Device) { Pause = TimeSpan.FromSeconds(0.1) }; return [around?.Invoke(way) ?? way]; },
+            door =>
+            {
+                asked();
+                var folder = new SyncFolder(new SyncDisk(Shared), door.Copy, door.Device) { Pause = TimeSpan.FromSeconds(0.1) };
+                var way = Server?.For(folder) ?? folder;
+                return [around?.Invoke(way) ?? way];
+            },
             _ => { asked(); return SyncFolder.ForBoxes(new SyncDisk(Shared)); });
 
         /// <summary>What the phone gets for an answer to everything, as if the way itself said so. Null when it works.</summary>
@@ -85,9 +94,13 @@ namespace Killendar.Screens.Tests
                 call!.ReturnType.IsAssignableTo(typeof(Task)) && _why() is { } problem ? throw new SyncPlaceException(problem) : call.Invoke(_place, with);
         }
 
+        /// <summary>Everything that lies in the phone's vault.</summary>
+        internal IReadOnlyDictionary<string, byte[]> Vault => ((Secrets)Here.Secrets).All;
+
         private sealed class Secrets : ISyncSecrets
         {
             private readonly Dictionary<string, byte[]> _kept = [];
+            internal IReadOnlyDictionary<string, byte[]> All { get { lock (_kept) return new Dictionary<string, byte[]>(_kept); } }
             public byte[]? Load(string name) { lock (_kept) return _kept.GetValueOrDefault(name); }
             public void Save(string name, byte[]? secret) { lock (_kept) if (secret == null) _kept.Remove(name); else _kept[name] = secret; }
         }

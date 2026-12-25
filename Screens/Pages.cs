@@ -226,6 +226,7 @@ namespace Killendar.Screens
             {
                 EventStore.RenameKillendar(file, target);
                 App.Host.Fingerprint?.Forget(file);   // the password was kept under the old name
+                WhileLocked.Forget(App.Host, file);
                 App.Toast(W.Of("Kc_Renamed", file, target));
             }
             catch (Exception ex) when (ex is not OutOfMemoryException) { App.Host.Log(ex); App.Toast(W.Of("Kc_RenameFailed", ex.Message)); }
@@ -269,6 +270,7 @@ namespace Killendar.Screens
             {
                 EventStore.DeleteKillendarAndRetarget(file);
                 App.Host.Fingerprint?.Forget(file);
+                WhileLocked.Forget(App.Host, file);
                 if (active) App.ForgetReminders();   // the next one may be locked and not say anything for a while
                 App.Toast(W.Of("Kc_Deleted", file));
             }

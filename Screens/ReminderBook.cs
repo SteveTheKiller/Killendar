@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Killendar.Services;
+using KillerFamily.Sync;
 
 namespace Killendar.Screens
 {
@@ -35,7 +36,8 @@ namespace Killendar.Screens
     /// The reminders that are coming, in a file of their own beside the settings, so that the phone can show
     /// them and take an answer while the app is closed and the calendar locked. Of a calendar with a password
     /// it has the times and nothing else. The calendar itself is the one that counts: it makes the plan anew
-    /// whenever it is open, after it has taken in the answers.
+    /// whenever it is open, after it has taken in the answers. While it is locked, only what other devices have
+    /// moved is planned again (<see cref="WhileLocked"/>).
     /// </summary>
     internal static class ReminderBook
     {
@@ -176,26 +178,49 @@ namespace Killendar.Screens
 
         // ---- From the open calendar ----
 
-        private const int DaysAhead = 400, Most = 400;
+        private const int Most = 400;
+        private static readonly TimeSpan Ahead = TimeSpan.FromDays(400);
 
         /// <summary>The plan for the open calendar.</summary>
-        internal static void Plan(EventStore store, Words w, DateTime now)
+        /// <param name="page">With what the phone has heard while it was locked, if the calendar doesn't show all of that yet.</param>
+        internal static void Plan(EventStore store, Words w, DateTime now, SyncTimes? page = null)
         {
             TakeAnswers(store, now.ToUniversalTime());
-            bool secret = store.HasPassword;
-            PlannedReminder One(DueReminder r, bool snoozed)
-            {
-                string place = secret ? "" : r.Location.Trim();
-                string when = DateFormatManager.MonthDay(r.Start) + (r.AllDay ? "" : " " + DateFormatManager.Time(r.Start) + " - " + DateFormatManager.Time(r.End));
-                DateTime Kept(DateTime time) => r.AllDay ? DateTime.SpecifyKind(time, DateTimeKind.Unspecified) : time.ToUniversalTime();
-                return new(r.Id, Kept(r.Occurrence), r.AllDay, Kept(r.Start), Kept(r.End), snoozed ? r.Fire.ToUniversalTime() : Kept(r.Fire), snoozed,
-                    secret ? w["Phone_Reminder"] : string.IsNullOrWhiteSpace(r.Title) ? w["Cal_NoTitle"] : r.Title,
-                    place.Length > 0 ? when + "\n" + place : when, place, r.AllDay ? 0 : (int)TimeZoneInfo.Local.GetUtcOffset(r.Start).TotalMinutes);
-            }
+            var all = store.PlannedReminders(now, Ahead).Take(Most).Select(p => One(p.Reminder, p.Snoozed, store.HasPassword, w)).ToList();
             var culture = CultureInfo.CurrentCulture;
-            Plan([.. store.PlannedReminders(now, TimeSpan.FromDays(DaysAhead)).Take(Most).Select(p => One(p.Reminder, p.Snoozed))],
+            Plan(WithNews(all, page, w, now),
                 new(w["Rem_Head"], w.Of("Phone_Snooze", ShortSnooze), w["Phone_SnoozeHour"], w["Rem_Dismiss"], culture.Name,
                     DateFormatManager.ClockFormat(culture).ShortTimePattern));
+        }
+
+        /// <summary>The calendar is locked, and the phone has heard of something. Everything else stays as it was planned.</summary>
+        internal static void Plan(SyncTimes page, Words w, DateTime now)
+        {
+            lock (Gate)
+            {
+                var old = Read();
+                Plan(WithNews(old.Planned, page, w, now), old.Words);
+            }
+        }
+
+        private static List<PlannedReminder> WithNews(List<PlannedReminder> all, SyncTimes? page, Words w, DateTime now)
+        {
+            if (page == null) return all;
+            List<ReminderAnswer> answers;
+            lock (Gate) answers = Read().Answers;
+            var (rows, news) = EventStore.NewsWhileLocked(page, answers.Select(a => new EventStore.GivenAnswer(a.Id, a.Occurrence, a.AllDay, a.Until)), now, Ahead);
+            if (rows.Count == 0) return all;
+            return [.. all.Where(p => !rows.Contains(p.Id)).Concat(news.Select(p => One(p.Reminder, p.Snoozed, true, w))).OrderBy(p => p.FireUtc).Take(Most)];
+        }
+
+        private static PlannedReminder One(DueReminder r, bool snoozed, bool secret, Words w)
+        {
+            string place = secret ? "" : r.Location.Trim();
+            string when = DateFormatManager.MonthDay(r.Start) + (r.AllDay ? "" : " " + DateFormatManager.Time(r.Start) + " - " + DateFormatManager.Time(r.End));
+            DateTime Kept(DateTime time) => r.AllDay ? DateTime.SpecifyKind(time, DateTimeKind.Unspecified) : time.ToUniversalTime();
+            return new(r.Id, Kept(r.Occurrence), r.AllDay, Kept(r.Start), Kept(r.End), snoozed ? r.Fire.ToUniversalTime() : Kept(r.Fire), snoozed,
+                secret ? w["Phone_Reminder"] : string.IsNullOrWhiteSpace(r.Title) ? w["Cal_NoTitle"] : r.Title,
+                place.Length > 0 ? when + "\n" + place : when, place, r.AllDay ? 0 : (int)TimeZoneInfo.Local.GetUtcOffset(r.Start).TotalMinutes);
         }
     }
 }

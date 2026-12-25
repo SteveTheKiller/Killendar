@@ -60,6 +60,7 @@ namespace Killendar.Screens
                 ReminderBook.Clear();
                 CheckBook.Set(one.File, false, DateTime.UtcNow);
                 host.Fingerprint?.Forget(one.File);
+                WhileLocked.Forget(host, one.File);
                 if (Directory.Exists(Transfer.SharedFolder(host))) Directory.Delete(Transfer.SharedFolder(host), true);
                 // What an app that was ended in the middle of something may have left beside it.
                 foreach (string end in new[] { "-wal", "-shm", "-journal", ".bak", ".rekey" }) File.Delete(Path.Combine(EventStore.DataDir, one.File) + end);

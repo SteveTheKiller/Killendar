@@ -64,7 +64,8 @@ namespace Killendar.Screens
 
         private static bool Wants(CheckPage page) => page.File != null && page.File == EventStore.ActiveFile;
 
-        /// <summary>Whether there is anything to look for: the calendar in use syncs, and can be opened without anybody.</summary>
+        /// <summary>Whether there is anything to look for: the calendar in use syncs, and can be opened without anybody or has left
+        /// what a locked phone may know (<see cref="WhileLocked"/>).</summary>
         internal static bool IsWanted { get { lock (Gate) return Wants(Read()); } }
 
         /// <returns>False if that was known already.</returns>

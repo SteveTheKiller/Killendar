@@ -25,6 +25,7 @@
   <!-- Gives the run a profile of its own before any engine type loads. -->
   <ItemGroup>
     <Compile Include="..\Killendar.Tests\TestScratch.cs" Link="TestScratch.cs" />
+    <Compile Include="..\Killendar.Tests\PretendServer.cs" Link="PretendServer.cs" />
   </ItemGroup>
 
   <ItemGroup>

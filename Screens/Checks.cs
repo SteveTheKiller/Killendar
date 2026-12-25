@@ -53,7 +53,7 @@ namespace Killendar.Screens
         {
             Erasing.Finish(host);
             string file = EventStore.ActiveFile, path = EventStore.ActivePath;
-            if (host.SyncMeans is not { } means || !CheckBook.IsWanted || !File.Exists(path) || EventStore.IsEncryptedFile(path)) return;
+            if (host.SyncMeans is not { } means || !CheckBook.IsWanted || !File.Exists(path)) return;
             var words = new Words(Settings.Get("Locale") ?? Words.For(host.Region));
             lock (Gate)
             {
@@ -61,6 +61,7 @@ namespace Killendar.Screens
                 if (stop.IsCancellationRequested) return;
                 Serving.Start(() => words, host);
             }
+            if (EventStore.IsEncryptedFile(path)) { await WhileLocked.Look(host, words, now, stop); return; }
             var store = new EventStore();
             store.Open(path);
             var sync = new CalendarSync(store, means, (work, _) => { work(); return Task.CompletedTask; });

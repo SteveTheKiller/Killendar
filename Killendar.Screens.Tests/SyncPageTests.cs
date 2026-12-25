@@ -28,7 +28,7 @@ namespace Killendar.Screens.Tests
         private static CalendarEvent One(Phone phone, string title) => phone.App.Store.Events.Single(e => e.Title == title);
 
         /// <summary>The phone's calendar doesn't sync yet, and there is a way to sync it.</summary>
-        internal static Task Run(Func<Phone, SecondDevice, Task> test, Action? prepare = null, double width = 360, double height = 720)
+        internal static Task Run(Func<Phone, SecondDevice, Task> test, Action? prepare = null, double width = 360, double height = 720, bool server = false)
         {
             SecondDevice? second = null;
             SyncingPage.Beat = TimeSpan.FromSeconds(0.2);
@@ -38,7 +38,7 @@ namespace Killendar.Screens.Tests
                 await test(phone, pc);
                 Assert.Empty(phone.Host.Problems);
                 Assert.Null(phone.App.Sync?.Host.Problem);
-            }, () => { (prepare ?? Family)(); second = new SecondDevice(); }, width, height, sync: () => second!.Here);
+            }, () => { (prepare ?? Family)(); second = new SecondDevice(server); }, width, height, sync: () => second!.Here);
         }
 
         internal static async Task Unlock(Phone phone)

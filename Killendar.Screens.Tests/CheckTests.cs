@@ -153,8 +153,10 @@ namespace Killendar.Screens.Tests
             Assert.Contains(Nine().AddMinutes(-30), Coming);
         });
 
+        /// <summary>Only the server tells a locked phone when things are (<see cref="LockedPhoneTests"/>). With a folder nothing could
+        /// be read before somebody types the password.</summary>
         [Fact]
-        public Task ACalendarWithAPasswordIsLeftAlone() => SyncPageTests.Run(async (phone, second) =>
+        public Task ALockedCalendarInAFolderIsLeftAlone() =>SyncPageTests.Run(async (phone, second) =>
         {
             await SyncPageTests.Unlock(phone);
             await SyncPageTests.Together(phone, second);
@@ -167,8 +169,9 @@ namespace Killendar.Screens.Tests
             Assert.Equal(asked, second.Asked);
         }, SyncPageTests.Locked);
 
+        /// <summary>For the same reason.</summary>
         [Fact]
-        public Task ANewPasswordEndsTheChecks() => Synced(async (phone, _) =>
+        public Task ANewPasswordEndsTheChecksOfAFolder() =>Synced(async (phone, _) =>
         {
             Assert.NotNull(CheckBook.Next(T(12, 0)));
             phone.App.Store.SetPassword("kitchen sink");

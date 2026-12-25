@@ -43,7 +43,7 @@ namespace Killendar.Screens.Tests
         }
 
         /// <summary>The phone and the PC are in sync, with a reminder, a backup, and a copy that went to another app.</summary>
-        private static Task Synced(Func<Phone, SecondDevice, Task> test, Action? prepare = null) => SyncPageTests.Run(async (phone, second) =>
+        private static Task Synced(Func<Phone, SecondDevice, Task> test, Action? prepare = null, bool server = false) => SyncPageTests.Run(async (phone, second) =>
         {
             bool locks = !phone.App.Store.IsOpen;
             if (locks) await SyncPageTests.Unlock(phone);
@@ -57,7 +57,7 @@ namespace Killendar.Screens.Tests
             Assert.True(locks || Left("Dentist").Length >= 2);
             await test(phone, second);
             Assert.Equal(["Dentist", "Dress rehearsal"], second.Titles);   // the PC keeps everything
-        }, prepare);
+        }, prepare, server: server);
 
         private static async Task Remove(SecondDevice second)
         {
@@ -110,9 +110,11 @@ namespace Killendar.Screens.Tests
         public Task ALockedOneGoesWhenItIsUnlocked() => Synced(async (phone, second) =>
         {
             phone.App.Lock();
+            Assert.Contains(second.Vault.Values, LockedPhoneTests.SaysWhen);
             await Remove(second);
-            await Task.Delay(500);
+            await Look(phone);
             phone.Settle();
+            Assert.Single(ReminderBook.Coming(new DateTime(2026, 12, 1)));
             Assert.True(File.Exists(EventStore.ActivePath));
             Assert.Null(Erasing.Now);
             phone.Host.Finger = new TestFinger { Kept = { ["Family.kcal"] = "kitchen sink", ["Other.kcal"] = "another" } };
@@ -122,7 +124,8 @@ namespace Killendar.Screens.Tests
             NothingIsLeft(phone);
             Assert.Empty(EventStore.ListKillendars());
             Assert.Equal(["Other.kcal"], phone.Host.Finger.Kept.Keys);
-        }, SyncPageTests.Locked);
+            Assert.DoesNotContain(second.Vault.Values, LockedPhoneTests.SaysWhen);
+        }, SyncPageTests.Locked, server: true);
 
         [Fact]
         public Task InTheMiddleOfSomethingElse() => Synced(async (phone, second) =>
@@ -172,6 +175,20 @@ namespace Killendar.Screens.Tests
             Assert.Equal("Meeting", Assert.Single(phone.App.Store.Events).Title);
             Assert.Null(phone.App.Front);
         }, () => { Phone.Calendar("Work", null, Phone.At(14, 9, "Meeting")); Phone.Calendar("Family", null, Phone.At(13, 15, "Dentist")); });
+
+        /// <summary>The phone has ended the app before sync was turned off here, which would have taken the times along.</summary>
+        [Fact]
+        public Task ThenTheTimesOfALockedOneGoToo() => Synced(async (phone, second) =>
+        {
+            phone.App.Lock();
+            Assert.Contains(second.Vault.Values, LockedPhoneTests.SaysWhen);
+            phone.Gone();
+            File.WriteAllText(Path.Combine(Everything, "removed.json"), JsonSerializer.Serialize(new RemovedKillendar("Family.kcal", "Family", SecondDevice.Name, DateTime.UtcNow)));
+            phone.Back();
+            await IsTold(phone);
+            NothingIsLeft(phone);
+            Assert.DoesNotContain(second.Vault.Values, LockedPhoneTests.SaysWhen);
+        }, SyncPageTests.Locked, server: true);
 
         /// <summary>Anybody who gets hold of the server could give these answers.</summary>
         [Fact]
