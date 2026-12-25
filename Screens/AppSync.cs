@@ -101,19 +101,28 @@ namespace Killendar.Screens
             if (CheckBook.Set(EventStore.ActiveFile, (!Store.HasPassword || _hearsLocked) && !host.IsOff && host.Loop?.Removed != true, _now().UtcDateTime)) Host.Remind();
         }
 
+        private volatile bool _looking;
+
         /// <summary>The phone has woken the app, and this window may be long out of sight.</summary>
         internal async Task Look(TimeSpan most)
         {
             if (Sync?.Host is not { } host) return;
             using var stop = new CancellationTokenSource(most);
+            _looking = true;
             try
             {
                 if (!host.IsOpen) { await WhileLocked.Look(Host, Kit.W, _now, stop.Token); return; }
-                await host.Look(stop.Token);
-                await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background, stop.Token);   // behind the new plan for the reminders
+                // What has come by the time that this is over is planned in any case. The phone was woken for that.
+                try { await host.Look(stop.Token); }
+                finally
+                {
+                    await Dispatcher.UIThread.InvokeAsync(PlanWhatWaits, DispatcherPriority.Background);
+                    await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);   // behind the new plan
+                }
                 await _erase.WaitAsync(stop.Token);
             }
             catch (OperationCanceledException) { }
+            finally { _looking = false; }
         }
 
         // ---- After another device has taken this one out ----

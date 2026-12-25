@@ -153,6 +153,55 @@ namespace Killendar.Screens.Tests
             Assert.Contains(Nine().AddMinutes(-30), Coming);
         });
 
+        /// <summary>With thousands of appointments a plan takes a phone most of a second, and a first sync comes in hundreds of
+        /// pieces. Somebody's own change never waits, and neither does anything once the app is out of sight.</summary>
+        [Fact]
+        public Task WhatArrivesInManyPiecesIsPlannedOnce() => Synced(async (phone, second) =>
+        {
+            async Task Arrives(int day, double took = 60)
+            {
+                phone.App.Planned(TimeSpan.FromSeconds(took));
+                Remind(second, "Concert " + day, day);
+                await phone.Until(() => phone.App.Store.Events.Any(e => e.Title == "Concert " + day));
+                phone.Settle();
+            }
+            for (int day = 21; day < 25; day++) Remind(second, "Concert " + day, day);
+            await Arrives(25);
+            await phone.Until(() => phone.App.Store.Events.Count(e => e.Title.StartsWith("Concert", StringComparison.Ordinal)) == 5);
+            Assert.Empty(Coming);
+
+            var own = Phone.At(20, 9, "Dress rehearsal");
+            own.ReminderMinutes = 30;
+            phone.App.Store.Add(own);
+            phone.Settle();
+            Assert.Equal(6, Coming.Count);
+
+            await Arrives(26);
+            Assert.Equal(6, Coming.Count);
+            phone.App.Left();
+            Assert.Equal(7, Coming.Count);
+            await Arrives(27);
+            Assert.Equal(8, Coming.Count);
+            phone.App.Returned();
+
+            // It comes by itself, too.
+            await Arrives(28, took: 0.05);
+            await phone.Until(() => Coming.Count == 9);
+        });
+
+        [Fact]
+        public Task ALookEndsWithThePlan() => Synced(async (phone, second) =>
+        {
+            var loop = phone.App.Sync!.Host.Loop!;
+            loop.Pause = (_, stop) => Task.Delay(Timeout.Infinite, stop);
+            await Look(phone);
+            Remind(second, "Dress rehearsal");
+            await second.Sends();
+            phone.App.Planned(TimeSpan.FromMinutes(1));
+            await Look(phone);
+            Assert.Contains(Nine().AddMinutes(-30), Coming);
+        });
+
         /// <summary>Only the server tells a locked phone when things are (<see cref="LockedPhoneTests"/>). With a folder nothing could
         /// be read before somebody types the password.</summary>
         [Fact]

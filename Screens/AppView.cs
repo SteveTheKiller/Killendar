@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Globalization;
 using Avalonia;
 using Avalonia.Animation;
@@ -51,7 +52,7 @@ namespace Killendar.Screens
             HtmlExport.ThemeKey = () => Kit.P.Theme == "98SE" ? "se98" : Kit.P.Theme.ToLowerInvariant();
             Calendar = new CalendarPane(this);
             Side = new SidePanel(this);
-            Store.Changed += PlanReminders;
+            Store.Changed += PlanChanged;
             ReminderBook.Answered += PlanReminders;
 
             Grid.SetColumn(_calendarHost, 1);
@@ -307,7 +308,27 @@ namespace Killendar.Screens
 
         // ---- Reminders ----
 
-        private bool _planning;
+        private bool _planning, _planWaits;
+        private long _planned;
+        private TimeSpan _planTook;
+
+        /// <summary>A plan is done. With thousands of appointments it can take most of a second.</summary>
+        internal void Planned(TimeSpan took) => (_planned, _planTook) = (Stopwatch.GetTimestamp(), took);
+
+        /// <summary>What other devices have changed comes in many small pieces, hundreds of them in a first sync. So for these,
+        /// planning takes a tenth of the time at most. Once the app is out of sight nothing may wait, because the phone can stop
+        /// it at any moment.</summary>
+        private void PlanChanged()
+        {
+            // The phone may have slept in the middle of the last one, so that number has a limit.
+            var wait = TimeSpan.FromSeconds(Math.Min(9 * _planTook.TotalSeconds, 20)) - Stopwatch.GetElapsedTime(_planned);
+            if (Sync?.IsArriving != true || IsAway && !_looking || wait <= TimeSpan.Zero) { PlanReminders(); return; }
+            if (_planWaits) return;
+            _planWaits = true;
+            DispatcherTimer.RunOnce(PlanWhatWaits, wait);
+        }
+
+        private void PlanWhatWaits() { if (_planWaits) PlanReminders(); }
 
         /// <summary>Tells the phone what to remind of, once after however many changes. The calendar may be
         /// changed on another thread.</summary>
@@ -319,11 +340,13 @@ namespace Killendar.Screens
             {
                 _planning = false;
                 if (_working) return;   // asked for again when the work is done
+                long since = Stopwatch.GetTimestamp();
                 try
                 {
                     // What is closed keeps its last plan.
                     if (Store.IsOpen) { Plan(); PlanChecks(); }
                     Host.Remind();
+                    Planned(Stopwatch.GetElapsedTime(since));
                     if (!Store.IsOpen || IsAway || Host.MayRemind != false || Options.Is("AskedToRemind") || !Store.Events.Any(e => e.ReminderMinutes != null)) return;
                     Options.Set("AskedToRemind", true);
                     Host.AskToRemind();
@@ -335,7 +358,11 @@ namespace Killendar.Screens
         /// <summary>Whether the phone can look for what other devices change while this one is locked.</summary>
         private bool _hearsLocked;
 
-        private void Plan() { if (WhileLocked.Plan(Store, Sync, Kit.W, _now(), Host) is { } hears) _hearsLocked = hears; }
+        private void Plan()
+        {
+            _planWaits = false;
+            if (WhileLocked.Plan(Store, Sync, Kit.W, _now(), Host) is { } hears) _hearsLocked = hears;
+        }
 
         /// <summary>The last moment to do it. Something may have changed just now, and what syncs has moved on too.</summary>
         private void PlanBeforeItCloses()
