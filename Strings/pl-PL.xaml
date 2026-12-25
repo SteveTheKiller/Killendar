@@ -778,7 +778,7 @@
     <sys:String x:Key="Str_Sync_NotNow">Nie teraz</sys:String>
     <sys:String x:Key="Str_Sync_Next">Dalej</sys:String>
     <sys:String x:Key="Str_Sync_OffHead">To samo na wszystkich twoich urządzeniach</sys:String>
-    <sys:String x:Key="Str_Sync_OffText">Zaszyfrowana kopia trafia na nasz serwer synchronizacji. Otworzyć ją mogą tylko twoje urządzenia i twój kod odzyskiwania. My nie możemy jej odczytać. Jeśli żadne z twoich urządzeń nie będzie się synchronizować przez 12 miesięcy, kopia zostanie usunięta.</sys:String>
+    <sys:String x:Key="Str_Sync_OffText">Zaszyfrowana kopia trafia na mój serwer synchronizacji. Otworzyć ją mogą tylko twoje urządzenia i twój kod odzyskiwania. Ja nie mogę jej odczytać. Jeśli żadne z twoich urządzeń nie będzie się synchronizować przez 12 miesięcy, kopia zostanie usunięta.</sys:String>
     <sys:String x:Key="Str_Sync_OnlyRights">Ten pulpit nie ma pęku kluczy, więc klucze synchronizacji są w pliku, który może otworzyć tylko twoje konto użytkownika.</sys:String>
     <sys:String x:Key="Str_Sync_NoPassword">Ten Killendar nie ma tutaj hasła. Otworzyć go może każdy, kto korzysta z tego komputera.</sys:String>
     <sys:String x:Key="Str_Sync_DeviceName">Nazwa tego urządzenia</sys:String>
@@ -792,7 +792,7 @@
     <sys:String x:Key="Str_Sync_GuestText">Będzie mogło tu wszystko czytać i zmieniać. Dodaj je tylko, jeśli jest twoje.</sys:String>
     <sys:String x:Key="Str_Sync_Adding">Trwa dodawanie urządzenia {0}.</sys:String>
     <sys:String x:Key="Str_Sync_CodeHead">Zapisz swój kod odzyskiwania</sys:String>
-    <sys:String x:Key="Str_Sync_CodeText">Ten kod przywróci wszystko, jeśli stracisz wszystkie urządzenia. Bez urządzenia albo tego kodu nie da się odzyskać twoich danych. Nie możemy ich odczytać i nie możemy pomóc.</sys:String>
+    <sys:String x:Key="Str_Sync_CodeText">Ten kod przywróci wszystko, jeśli stracisz wszystkie urządzenia. Bez urządzenia albo tego kodu nie da się odzyskać twoich danych. Nie mogę ich odczytać i nie mogę pomóc.</sys:String>
     <sys:String x:Key="Str_Sync_CodeNew">Zacznie obowiązywać dopiero, gdy potwierdzisz, że jest zapisany.</sys:String>
     <sys:String x:Key="Str_Sync_CodeSaved">Kod zapisany</sys:String>
     <sys:String x:Key="Str_Sync_Print">Drukuj</sys:String>
@@ -847,7 +847,7 @@
     <sys:String x:Key="Str_Sync_EndCopyText">Z kodem odzyskiwania kopia zostanie usunięta od razu. Bez niego zostanie usunięta po 7 dniach, a do tego czasu każde z twoich urządzeń może to zatrzymać.</sys:String>
     <sys:String x:Key="Str_Sync_SheetTitle">Kod odzyskiwania synchronizacji</sys:String>
     <sys:String x:Key="Str_Sync_SheetUse">Jeśli stracisz wszystkie urządzenia, zainstaluj aplikację ponownie, otwórz w niej Synchronizację i wpisz ten kod.</sys:String>
-    <sys:String x:Key="Str_Sync_SheetOnly">Bez urządzenia albo tego kodu nie da się odzyskać twoich danych. Nie możemy ich odczytać i nie możemy pomóc.</sys:String>
+    <sys:String x:Key="Str_Sync_SheetOnly">Bez urządzenia albo tego kodu nie da się odzyskać twoich danych. Nie mogę ich odczytać i nie mogę pomóc.</sys:String>
     <sys:String x:Key="Str_Sync_SheetYear">Jeśli żadne z twoich urządzeń nie będzie się synchronizować przez 12 miesięcy, kopia na serwerze zostanie usunięta.</sys:String>
     <sys:String x:Key="Str_Sync_SheetKeep">Przechowuj tę stronę jak klucz do domu. Kto ją ma, może wszystko przeczytać.</sys:String>
     <sys:String x:Key="Str_Sync_Known">Już sparowane</sys:String>

@@ -778,7 +778,7 @@
     <sys:String x:Key="Str_Sync_NotNow">Ne zdaj</sys:String>
     <sys:String x:Key="Str_Sync_Next">Naprej</sys:String>
     <sys:String x:Key="Str_Sync_OffHead">Enako v vseh tvojih napravah</sys:String>
-    <sys:String x:Key="Str_Sync_OffText">Šifrirana kopija se pošlje v naš strežnik za sinhronizacijo. Odprejo jo lahko samo tvoje naprave in tvoja obnovitvena koda. Mi je ne moremo prebrati. Če se nobena od tvojih naprav ne sinhronizira 12 mesecev, se ta kopija izbriše.</sys:String>
+    <sys:String x:Key="Str_Sync_OffText">Šifrirana kopija se pošlje v moj strežnik za sinhronizacijo. Odprejo jo lahko samo tvoje naprave in tvoja obnovitvena koda. Jaz je ne morem prebrati. Če se nobena od tvojih naprav ne sinhronizira 12 mesecev, se ta kopija izbriše.</sys:String>
     <sys:String x:Key="Str_Sync_OnlyRights">To namizje nima zbirke ključev, zato so ključi za sinhronizacijo v datoteki, ki jo lahko odpre samo tvoj uporabniški račun.</sys:String>
     <sys:String x:Key="Str_Sync_NoPassword">Ta Killendar tukaj nima gesla. Odpre ga lahko vsak, ki uporablja ta računalnik.</sys:String>
     <sys:String x:Key="Str_Sync_DeviceName">Ime te naprave</sys:String>
@@ -792,7 +792,7 @@
     <sys:String x:Key="Str_Sync_GuestText">Tukaj bo lahko vse brala in spreminjala. Dodaj jo samo, če je tvoja.</sys:String>
     <sys:String x:Key="Str_Sync_Adding">Dodajanje naprave {0} poteka.</sys:String>
     <sys:String x:Key="Str_Sync_CodeHead">Shrani svojo obnovitveno kodo</sys:String>
-    <sys:String x:Key="Str_Sync_CodeText">Ta koda vrne vse nazaj, če izgubiš vse naprave. Brez naprave ali te kode tvojih podatkov ni mogoče obnoviti. Ne moremo jih prebrati in ne moremo pomagati.</sys:String>
+    <sys:String x:Key="Str_Sync_CodeText">Ta koda vrne vse nazaj, če izgubiš vse naprave. Brez naprave ali te kode tvojih podatkov ni mogoče obnoviti. Ne morem jih prebrati in ne morem pomagati.</sys:String>
     <sys:String x:Key="Str_Sync_CodeNew">Velja šele, ko potrdiš, da je shranjena.</sys:String>
     <sys:String x:Key="Str_Sync_CodeSaved">Koda je shranjena</sys:String>
     <sys:String x:Key="Str_Sync_Print">Natisni</sys:String>
@@ -847,7 +847,7 @@
     <sys:String x:Key="Str_Sync_EndCopyText">Z obnovitveno kodo se izbriše takoj. Brez nje se izbriše po 7 dneh, do takrat pa to lahko ustavi katera koli od tvojih naprav.</sys:String>
     <sys:String x:Key="Str_Sync_SheetTitle">Obnovitvena koda za sinhronizacijo</sys:String>
     <sys:String x:Key="Str_Sync_SheetUse">Če izgubiš vse naprave, znova namesti aplikacijo, tam odpri Sinhronizacijo in vnesi to kodo.</sys:String>
-    <sys:String x:Key="Str_Sync_SheetOnly">Brez naprave ali te kode tvojih podatkov ni mogoče obnoviti. Ne moremo jih prebrati in ne moremo pomagati.</sys:String>
+    <sys:String x:Key="Str_Sync_SheetOnly">Brez naprave ali te kode tvojih podatkov ni mogoče obnoviti. Ne morem jih prebrati in ne morem pomagati.</sys:String>
     <sys:String x:Key="Str_Sync_SheetYear">Če se nobena od tvojih naprav ne sinhronizira 12 mesecev, se kopija v strežniku izbriše.</sys:String>
     <sys:String x:Key="Str_Sync_SheetKeep">Hrani to stran kot hišni ključ. Kdor jo ima, lahko prebere vse.</sys:String>
     <sys:String x:Key="Str_Sync_Known">Že seznanjene naprave</sys:String>
