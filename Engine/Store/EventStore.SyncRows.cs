@@ -126,7 +126,7 @@ namespace Killendar.Services
             }
             private Dictionary<CalendarEvent, Place> Places { get { Index(); return _places!; } }
             private CalendarEvent? RowFor(SyncId item) { Index(); return _rows.TryGetValue(item, out var row) ? row : null; }
-            private Guid RowOf(SyncId item) => RowFor(item)?.Id ?? RowId(item);
+            internal Guid RowOf(SyncId item) => RowFor(item)?.Id ?? RowId(item);
 
             /// <summary>The series and the date on its own clock, so moving the series to another hour changes nothing here. "" if it can't be found.</summary>
             private string DateOf(CalendarEvent row, CalendarEvent series, SyncId item)

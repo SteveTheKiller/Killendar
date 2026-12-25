@@ -55,6 +55,31 @@ namespace Killendar.Services
         /// <param name="device">What the other devices call this one.</param>
         internal SyncDesk Desk(string device) => new(Host, device, Link, async () => (await _store.BackupWithErrorAsync(DateTime.Now)).Error);
 
+        /// <summary>
+        /// What a phone has to know about this calendar as soon as it's locked: when things are, with what the phone has heard while
+        /// it was locked and the calendar doesn't show yet.
+        /// </summary>
+        /// <param name="page">Null if there's nothing to know, because it has no password or doesn't sync with the server.</param>
+        /// <returns>False if nobody can say that now.</returns>
+        internal bool ForLocked(DateTime now, out SyncTimes? page)
+        {
+            page = null;
+            if (_open is not { } open) return false;
+            if (!_store.HasPassword) return true;
+            var had = Host.Loop?.HasShown == true ? null : SyncTimes.Kept(Host.Means, _store.FilePath);
+            open.Clock = () => now;
+            SyncTimes? all = null;
+            bool isDone = open.AtOnce(() => all = SyncTimes.Of(open, had));
+            page = all;
+            return isDone;
+        }
+
+        /// <summary>Keeps it outside of the calendar, or takes away what was there.</summary>
+        internal void Keep(SyncTimes? page)
+        {
+            if (page == null) SyncTimes.Forget(Host.Means, _store.FilePath); else page.Save(Host.Means, _store.FilePath);
+        }
+
         private void Start()
         {
             var open = _open = _store.Sync(_window);

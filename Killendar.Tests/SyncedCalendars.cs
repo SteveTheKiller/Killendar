@@ -28,8 +28,16 @@ namespace Killendar.Tests
 
         internal static readonly string[] Names = ["Steve-PC", "Laptop", "Pixel 8a", "Kitchen"];
 
-        internal SyncedCalendars()
+        private readonly PretendServer? _server;
+        private SyncWay Way => _server != null ? SyncWay.Server : SyncWay.Folder;
+        /// <summary>Nobody gets through to the server.</summary>
+        internal bool Unreachable { get => _server?.Unreachable == true; set => _server!.Unreachable = value; }
+        private long Written => _shelf.Changes + (_server?.At ?? 0);
+
+        /// <param name="server">There's a server in the middle and no folder. A locked phone only asks that one.</param>
+        internal SyncedCalendars(bool server = false)
         {
+            _server = server ? new PretendServer() : null;
             Directory.CreateDirectory(_root);
             _places = [.. Names.Select(n => { var s = new Secrets(); return (s, SyncSelf.Make(s, n), n); })];
             _list = SyncList.First(_places[0].Me.Keys, Names[0], DeviceKeys.Make().Public);
@@ -43,7 +51,7 @@ namespace Killendar.Tests
             var pc = new Pc(this, Path.Combine(_root, place.Name + ".kcal"), place.Secrets, place.Me, place.Name, zone);
             before?.Invoke(pc.Store);
             Assert.Null(pc.Store.LoadError);
-            Assert.True(Now(SyncLoop.Begin(pc.App, place.Me, _list, _keys, SyncWay.Folder, default)));
+            Assert.True(Now(SyncLoop.Begin(pc.App, place.Me, _list, _keys, Way, default)));
             pc.Start();
             _all.Add(pc);
             return pc;
@@ -61,9 +69,9 @@ namespace Killendar.Tests
         {
             for (int i = 0; ; i++)
             {
-                long before = _shelf.Changes;
+                long before = Written;
                 foreach (var pc in _all) pc.Sync();
-                if (_shelf.Changes == before) break;
+                if (Written == before) break;
                 Assert.True(i < 30, "they never come to an end");
             }
             string[] first = _all[0].All.Split('\n');
@@ -136,7 +144,11 @@ namespace Killendar.Tests
             }
             /// <summary>Every item that arrives gets a transaction of its own, as if this computer took a second for each.</summary>
             internal bool Slow { get; set { field = value; if (value) { double time = 0; Loop.Spent = () => TimeSpan.FromSeconds(time++); } } }
-            private IEnumerable<ISyncPlace> Ways(SyncDoor door) => [new SyncFolder(_them._shelf, door.Copy, door.Device) { Now = () => _time, Pause = TimeSpan.Zero }];
+            private IEnumerable<ISyncPlace> Ways(SyncDoor door)
+            {
+                var folder = new SyncFolder(_them._shelf, door.Copy, door.Device) { Now = () => _time, Pause = TimeSpan.Zero };
+                return [_them._server?.For(folder) ?? folder];
+            }
             /// <param name="from">If it was open all the way from there, and hasn't noticed yet that it's here now.</param>
             internal void Restart(string? from = null)
             {
@@ -155,8 +167,37 @@ namespace Killendar.Tests
                 Loop.Heard();
                 Assert.True(Now(Loop.Pass(default)));
                 Assert.Null(Store.LoadError);
-                Assert.Null(Loop.Trouble(SyncWay.Folder));
+                Assert.Equal(_them.Unreachable ? SyncProblem.Unreachable : null, Loop.Trouble(_them.Way));
             }
+
+            // ---- as a phone does it that has a password ----
+
+            private SyncMeans Means => new(_secrets, Ways, _ => throw new InvalidOperationException("nobody pairs here"));
+            /// <summary>What the phone is going to remind of, made by the open calendar and changed by what's heard while it's locked.</summary>
+            internal List<(DueReminder Reminder, bool Snoozed)> Reminders = [];
+            private static readonly TimeSpan Ahead = TimeSpan.FromDays(400);
+            private void Plan(SyncTimes page, DateTime now)
+            {
+                var (rows, planned) = EventStore.NewsWhileLocked(page, [], now, Ahead);
+                Reminders = [.. Reminders.Where(p => !rows.Contains(p.Reminder.Id)), .. planned];
+            }
+
+            /// <summary>The reminders are planned, and what a locked phone has to know goes outside of the calendar.</summary>
+            internal void Plan(DateTime now)
+            {
+                Enter();
+                App.Clock = () => now;
+                SyncTimes? page = null;
+                Assert.True(App.AtOnce(() => page = SyncTimes.Of(App, Loop.HasShown ? null : SyncTimes.Kept(Means, Name))));
+                Assert.NotNull(page);
+                Reminders = Store.PlannedReminders(now, Ahead);
+                Plan(page!, now);
+                page!.Save(Means, Name);
+            }
+            internal void Lock(DateTime now) { Plan(now); Store.Close(); }
+            internal SyncTimes Look() { Enter(); return Now(SyncTimes.Look(Means, Name, EventStore.Syncing.Matters, default))!; }
+            internal void Planned(SyncTimes page, DateTime now) { Enter(); Assert.True(page.Finish(Means, Name, () => Plan(page, now))); }
+            internal IEnumerable<byte[]> Outside => _secrets.All;
             internal T In<T>(Func<T> work) { Enter(); T answer = default!; Assert.True(Now(App.Together(() => answer = work(), default))); return answer; }
 
             /// <summary>What was just written has to say what the states say, in memory and in the file.</summary>
@@ -251,6 +292,7 @@ namespace Killendar.Tests
         internal sealed class Secrets : ISyncSecrets
         {
             private readonly Dictionary<string, byte[]> _kept = [];
+            internal IEnumerable<byte[]> All => _kept.Values;
             public byte[]? Load(string name) => _kept.TryGetValue(name, out var b) ? b : null;
             public void Save(string name, byte[]? secret) { if (secret == null) _kept.Remove(name); else _kept[name] = secret; }
         }

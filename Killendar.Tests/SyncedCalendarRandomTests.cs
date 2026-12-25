@@ -74,6 +74,89 @@ namespace Killendar.Tests
             catch (Exception ex) { throw new InvalidOperationException("seed " + seed + " after\n" + string.Join("\n", _done.Skip(Math.Max(0, _done.Count - 40))) + "\n" + ex, ex); }
         }
 
+        /// <summary>
+        /// The second one is a phone with a password. While it's locked it only hears when something is, and what it wants to remind
+        /// of then has to be what the calendar wants to remind of as soon as somebody unlocks it.
+        /// </summary>
+        [Theory]
+        [MemberData(nameof(Seeds))]
+        public void ALockedPhoneRemindsOfTheSame(int seed)
+        {
+            _dice = new Random(seed);
+            using var them = new SyncedCalendars(server: true);
+            void Some(EventStore s) { for (int i = 2 + _dice.Next(4); i > 0; i--) New(s); }
+            var pcs = new List<SyncedCalendars.Pc> { them.Add(Some, SomeZone()), them.Add(Some, SomeZone()), them.Add(Some, SomeZone()) };
+            var phone = pcs[1]; var others = new[] { pcs[0], pcs[2] }; var now = new DateTime(2026, 1, 12, 8, 0, 0, DateTimeKind.Utc);
+            try
+            {
+                for (int round = 0; round < 4; round++)
+                {
+                    for (int i = _dice.Next(14); i > 0; i--) { var pc = pcs[_dice.Next(3)]; pc.Enter(); if (_dice.Next(5) == 0) Answer(pc, now); else Do(pc); if (_dice.Next(3) == 0) { pc.Sync(); _done.Add(pc.Name + " syncs"); } }
+                    phone.Sync();
+                    if (_dice.Next(2) == 0) { them.Unreachable = true; for (int i = _dice.Next(4); i > 0; i--) { Do(phone); phone.Sync(); } them.Unreachable = false; _done.Add("that was without a connection"); }
+                    if (_dice.Next(2) == 0) { phone.Enter(); if (_dice.Next(3) == 0) Answer(phone, now); else Do(phone); }   // sync hasn't seen that one
+                    phone.Enter(); phone.Lock(now.ToLocalTime()); _done.Add("the phone locks");
+
+                    for (int i = _dice.Next(12); i > 0; i--)
+                    {
+                        var pc = others[_dice.Next(2)]; pc.Enter(); if (_dice.Next(4) == 0) Answer(pc, now); else Do(pc);
+                        if (_dice.Next(3) > 0) { pc.Sync(); _done.Add(pc.Name + " syncs"); }
+                        if (_dice.Next(4) == 0) { var some = phone.Look(); if (_dice.Next(3) > 0) phone.Planned(some, now.ToLocalTime()); _done.Add("the phone looks"); }
+                    }
+                    if (_dice.Next(2) == 0)
+                    {
+                        // Somebody unlocks it in between, without a connection. Only one thing at a time that sync hasn't seen: two would have one mark
+                        // on the page and get one each later, and that can decide it if somebody else has changed the same.
+                        var some = phone.Look(); phone.Planned(some, now.ToLocalTime()); them.Unreachable = true; phone.Restart(); if (_dice.Next(2) == 0) phone.Sync(); if (_dice.Next(2) == 0) phone.Plan(now.ToLocalTime());
+                        now = now.AddMinutes(_dice.Next(2000)); if (_dice.Next(3) > 0 && phone.In(() => phone.App.NotReported()) == 0) { if (_dice.Next(3) == 0) Answer(phone, now); else Do(phone); }
+                        phone.Enter(); phone.Lock(now.ToLocalTime()); them.Unreachable = false; _done.Add("the phone was unlocked without a connection");
+                        for (int i = _dice.Next(3); i > 0; i--) { var pc = others[_dice.Next(2)]; pc.Enter(); Do(pc); pc.Sync(); _done.Add(pc.Name + " syncs"); }
+                    }
+                    foreach (var pc in others.Concat(others)) pc.Sync();
+                    now = now.AddDays(_dice.Next(1, 8)).AddMinutes(_dice.Next(1000));
+                    var page = phone.Look(); phone.Planned(page, now.ToLocalTime()); var all = EventStore.PlannedWhileLocked(page, [], now.ToLocalTime(), TimeSpan.FromDays(400)); var kept = Left(phone.Reminders, now);
+                    phone.Restart(); phone.Sync(); phone.IsQuiet(); _done.Add("the phone is unlocked");
+
+                    var arrived = new HashSet<ItemName>(page.All.Select(o => o.Times.Name)); var later = Later(phone, arrived);
+                    // An older plan doesn't reach as far as a new one.
+                    var open = Said(phone.Store.PlannedReminders(now.ToLocalTime(), TimeSpan.FromDays(400)), later, now.AddDays(300));
+                    foreach (var (what, closed) in new[] { ("everything it knows", Said(all, later, now.AddDays(300))), ("what it has planned", Said(kept, later, now.AddDays(300))) })
+                        Assert.True(open.SequenceEqual(closed), "locked, by " + what + ", it says\n" + string.Join("\n", closed.Except(open)) + "\nand then the calendar says\n" + string.Join("\n", open.Except(closed)));
+                    Assert.All(all, p => Assert.Equal("", p.Reminder.Title + p.Reminder.Location));
+                }
+            }
+            catch (Exception ex) { throw new InvalidOperationException("seed " + seed + " after\n" + string.Join("\n", _done.Skip(Math.Max(0, _done.Count - 40))) + "\n" + ex, ex); }
+        }
+
+        /// <summary>What an older plan comes to by now. Of what's due, only the latest date of a series counts, and only for a day.</summary>
+        private static IEnumerable<(DueReminder Reminder, bool Snoozed)> Left(List<(DueReminder Reminder, bool Snoozed)> plan, DateTime nowUtc) => plan.Where(p => p.Reminder.Fire.ToUniversalTime() > nowUtc)
+            .Concat(plan.Where(p => p.Reminder.Fire.ToUniversalTime() <= nowUtc && p.Reminder.End.ToUniversalTime() + Reminders.MissedGrace > nowUtc).GroupBy(p => p.Reminder.Id).Select(g => g.OrderBy(p => p.Reminder.Start.ToUniversalTime()).Last())).ToList();
+
+        /// <summary>One that was snoozed until long after its appointment never rings, whoever plans it.</summary>
+        private static List<string> Said(IEnumerable<(DueReminder Reminder, bool Snoozed)> all, HashSet<Guid> later, DateTime upto) => [.. all.Where(p => !later.Contains(p.Reminder.Id) &&
+                p.Reminder.Fire.ToUniversalTime() < upto && p.Reminder.Fire.ToUniversalTime() < p.Reminder.End.ToUniversalTime() + Reminders.MissedGrace)
+            .Select(p => p.Reminder.Id + " " + p.Reminder.Occurrence.ToString("s") + " " + p.Reminder.Start.ToString("s") + " to " + p.Reminder.End.ToString("s") + (p.Reminder.AllDay ? " all day" : "") + " at " + p.Reminder.Fire.ToString("s") + (p.Snoozed ? " again" : "")).OrderBy(s => s, StringComparer.Ordinal)];
+
+        /// <summary>Two things only come out after unlocking. The phone itself makes the copy of a text that was changed twice. And what one has
+        /// that somebody deleted while somebody else changed it depends on what each has heard of, until all have told each other.</summary>
+        private static HashSet<Guid> Later(SyncedCalendars.Pc phone, HashSet<ItemName> arrived) => phone.In(() =>
+        {
+            var states = ((ISyncStore)phone.App).All().Where(e => e.Name.Kind == EventStore.Syncing.Event && e.State is { Deleted: false }).Select(e => e.State!).ToList();
+            string? Of(SyncItem s) => s.Shown("of")?.Here is { } of ? System.Text.Encoding.UTF8.GetString(of).Substring(0, 32) : null;
+            var items = new HashSet<string>(states.Where(s => s.Shown(SyncItem.CopyPart) != null && !arrived.Contains(s.Name) || s.Gone.Count > 0).Select(s => s.Id.ToString()));
+            // What happens to a series happens to its changed dates.
+            return new HashSet<Guid>(states.Where(s => items.Contains(s.Id.ToString()) || Of(s) is { } of && items.Contains(of)).Select(s => phone.App.RowOf(s.Id)));
+        });
+
+        /// <summary>Somebody reads a reminder.</summary>
+        private void Answer(SyncedCalendars.Pc pc, DateTime nowUtc)
+        {
+            var now = nowUtc.ToLocalTime();
+            if (Any(pc.Store.DueReminders(now)) is not { } due) return;
+            _done.Add(pc.Name + " has read the reminder of " + due.Title);
+            if (_dice.Next(3) == 0) pc.Store.SnoozeReminder(due, now.AddDays(_dice.Next(5)).AddMinutes(10)); else pc.Store.DismissReminder(due);
+        }
+
         private static readonly string[] Zones = ["America/Los_Angeles", "Europe/Berlin", "Asia/Tokyo", "Asia/Kolkata", "Australia/Sydney"];
         private string? SomeZone() => TestPlatform.Windows ? null : Zones[_dice.Next(Zones.Length)];
 
