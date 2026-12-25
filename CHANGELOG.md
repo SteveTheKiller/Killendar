@@ -38,7 +38,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Changed
 
 - On Windows and Linux, Film Grain in the 98SE theme is on every white area, such as the month and the text boxes. The gray surfaces stay clean. In every theme, turning Film Grain off also clears the Agenda and Year views.
-- On Windows and Linux, the 98SE theme has the view tabs in the title bar and the toolbar on the calendar's own page, as the other themes do.
+- On Windows and Linux, the view tabs in the title bar are all one width and use the room it has. The 98SE theme has them there too, with the toolbar on the calendar's own page, as the other themes do.
 - The app icon is redrawn, a little larger and with thicker red drips, and sharp at every size. Calendar files have an icon of their own.
 
 ### Added

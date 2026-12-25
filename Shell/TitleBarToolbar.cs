@@ -9,7 +9,8 @@ using System.Windows.Threading;
 // tabs ride in the title bar, right-aligned before the file actions and window buttons, with their feet
 // tucked into the calendar card's top edge, and the toolbar (New, the file buttons, the date, and the
 // arrows at its right end) sits in the card's own top row under them, so the open view's tab
-// runs down through the toolbar and on into its view. Month, Week and Day paint their own surface and the
+// runs down through the toolbar and on into its view. They share the bar's room, all one width up to
+// ViewTabMaxWidth, and leave TitleTabGrab of it empty. Month, Week and Day paint their own surface and the
 // card turns clear for them (CalendarHost.cs), so the toolbar's row then wears ToolbarBand, the same
 // surface, ink, grain and shadow.
 // When the bar has no room for the tabs and TitleTabGrab of empty caption to drag the window by, they move
@@ -244,7 +245,7 @@ namespace Killendar.Shell
         private bool StripReachesCardEnd() =>
             ViewTabRow.ActualWidth > 0 && ViewTabBand.ActualWidth >= ViewTabRow.ActualWidth - 0.5;
 
-        /// <summary>Widest a view tab grows in its own row, KillerScan's ViewTabMaxWidth.</summary>
+        /// <summary>Widest a view tab grows, on the bar and in its own row, KillerScan's ViewTabMaxWidth.</summary>
         private const double ViewTabMaxWidth = 200;
 
         /// <summary>A tab's own edges and padding differ by up to this much open and closed, so the names need it spare:
@@ -257,17 +258,58 @@ namespace Killendar.Shell
         {
             foreach (var child in ViewTabs.Children)
             {
-                if (child is not Button tab) continue;
-                tab.MinWidth = 0;
-                // A name just shown again only marks itself and its row as changed, and the tab would answer with the
-                // width it had as an icon alone.
-                if (tab.Content is Grid row && row.Children.Count > 1)
-                    for (DependencyObject? d = row.Children[1]; d != null && !ReferenceEquals(d, tab); d = VisualTreeHelper.GetParent(d))
-                        (d as UIElement)?.InvalidateMeasure();
-                tab.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-                if (tab.DesiredSize.Width + ViewTabNameSlack > share) return false;
+                if (child is Button tab && OwnWidth(tab) + ViewTabNameSlack > share) return false;
             }
             return true;
+        }
+
+        /// <summary>The width a tab takes for its icon and name alone.</summary>
+        private static double OwnWidth(Button tab)
+        {
+            tab.MinWidth = 0;
+            // A name just shown again only marks itself and its row as changed, and the tab would answer with the
+            // width it had as an icon alone.
+            if (tab.Content is Grid row && row.Children.Count > 1)
+                for (DependencyObject? d = row.Children[1]; d != null && !ReferenceEquals(d, tab); d = VisualTreeHelper.GetParent(d))
+                    (d as UIElement)?.InvalidateMeasure();
+            tab.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            return tab.DesiredSize.Width;
+        }
+
+        /// <summary>What the tabs take on the bar for their names alone: all of them, and the widest one. Kept until a language,
+        /// a theme or the app size changes them (InvalidateToolbarOverflow), so a window that is being resized measures nothing.</summary>
+        private (double All, double Widest)? _tabNames;
+
+        private (double All, double Widest) TabNames()
+        {
+            if (_tabNames is { } known) return known;
+            double all = 0, widest = 0;
+            foreach (var child in ViewTabs.Children)
+            {
+                if (child is not Button tab) continue;
+                ShowViewTabName(tab, show: true, evenMargins: false);
+                double own = OwnWidth(tab);
+                all += own;
+                widest = Math.Max(widest, own);
+            }
+            _tabNames = (all, widest);
+            return (all, widest);
+        }
+
+        /// <summary>
+        /// Each tab's equal share of the bar, less the TitleTabGrab that stays to drag by. Zero when that is too narrow for
+        /// the longest name, and then every tab is as wide as its own name.
+        /// </summary>
+        private double BarShare(out bool evenMargins)
+        {
+            evenMargins = false;
+            double scale = _appScale > 0 ? _appScale : 1, room = TitleToolbarHost.ActualWidth - TitleTabGrab / scale;
+            if (room <= 0 || ViewTabs.Children.Count == 0) return 0;
+            double widest = TabNames().Widest + ViewTabNameSlack;
+            double share = Math.Floor(Math.Min(Math.Max(ViewTabMaxWidth, widest), room / ViewTabs.Children.Count));
+            // The name stands in the tab's middle once there is room for the icon's width on its other side too.
+            evenMargins = share >= widest + ViewTabLabelInset;
+            return share >= widest ? share : 0;
         }
 
         /// <summary>The tab's name beside its icon at the left, or the icon alone in the middle.</summary>
@@ -285,8 +327,8 @@ namespace Killendar.Shell
         /// <summary>
         /// In their own row the tabs take equal shares of the card's width, as KillerScan's do, up to
         /// ViewTabMaxWidth each, with the icon at the left and the name centered. When the shares are too
-        /// narrow for the names, every tab shows its icon alone. On the bar they keep
-        /// to their names, so the title bar keeps its room to drag by. The Month tab's mode arrow sits
+        /// narrow for the names, every tab shows its icon alone. On the bar they share its room the same way
+        /// (BarShare), and move to their row before a name is hidden. The Month tab's mode arrow sits
         /// inside it at the right, in the space the centered name leaves on that side. Every tab is the
         /// title bar's height less TitleTabClear, on the bar and in the row alike.
         /// </summary>
@@ -300,16 +342,18 @@ namespace Killendar.Shell
             }
             double height = ViewTabHeight();
             int count = ViewTabs.Children.Count;
+            bool even = share > 0;
+            if (_tabsOnBar) share = BarShare(out even);
             foreach (var child in ViewTabs.Children)
-                if (child is Button named) ShowViewTabName(named, show: true, evenMargins: share > 0);
-            if (share > 0 && !ViewTabNamesFit(share))
+                if (child is Button named) ShowViewTabName(named, show: true, evenMargins: even);
+            if (!_tabsOnBar && share > 0 && !ViewTabNamesFit(share))
                 foreach (var child in ViewTabs.Children)
                     if (child is Button bare) ShowViewTabName(bare, show: false, evenMargins: true);
             for (int i = 0; i < count; i++)
             {
                 if (ViewTabs.Children[i] is not Button tab) continue;
                 double width = share;
-                if (share > 0 && i == count - 1 && share < ViewTabMaxWidth) width = ViewTabRow.ActualWidth - share * (count - 1);
+                if (!_tabsOnBar && share > 0 && i == count - 1 && share < ViewTabMaxWidth) width = ViewTabRow.ActualWidth - share * (count - 1);
                 tab.MinWidth = width;
                 tab.Height = height;
             }

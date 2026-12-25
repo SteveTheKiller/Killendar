@@ -67,6 +67,51 @@ namespace Killendar.Linux.Tests
             }
         }
 
+        /// <summary>The view tabs share the title bar's room, all one width, as KillerScan's do. 120 pixels stay to drag the window by.</summary>
+        [Theory]
+        [InlineData(Theme.Dark, "EnUS", 1.0)]
+        [InlineData(Theme.Dark, "EnUS", 1.25)]
+        [InlineData(Theme.SE98, "EnUS", 1.0)]
+        [InlineData(Theme.SE98, "HuHU", 1.25)]
+        [InlineData(Theme.Greed, "De", 1.0)]
+        [InlineData(Theme.Greed, "Ar", 1.25)]
+        public Task TheViewTabsShareTheTitleBar(Theme theme, string locale, double size) => RealWindow.Run(async real =>
+        {
+            var language = Enum.Parse<Locale>(locale);
+            const BindingFlags inside = BindingFlags.Instance | BindingFlags.NonPublic;
+            var before = (ThemeManager.Current, LocaleManager.Current); double scale = (double)typeof(MainWindow).GetField("_appScale", inside)!.GetValue(real.Window)!;
+            void Size(double to) => typeof(MainWindow).GetMethod("ApplyAppScale", inside)!.Invoke(real.Window, [to, false]);
+            void Speak(Locale to) { LocaleManager.Apply(to); typeof(MainWindow).GetMethod("RelocalizeDynamicUi", inside)!.Invoke(real.Window, null); }
+            async Task Rest() { for (int i = 0; i < 10; i++) { await Task.Delay(30); RealWindow.Settle(); } }
+            var tabs = new[] { "Month", "Week", "Day", "Agenda", "Year" }.Select(v => real.Named<Button>("Tab" + v)).ToArray();
+            var host = real.Named<Grid>("TitleToolbarHost"); var band = real.Named<Control>("ViewTabBand");
+            try
+            {
+                ThemeManager.Apply(theme); Speak(language); Size(size);
+                double was = 0;
+                foreach (double wide in new[] { 1120, 1300, 1900, 1300, 1120 })
+                {
+                    real.Window.Width = wide * size; await Rest();
+                    real.Shoot($"tabs-{theme}-{language}-{size * 100:0}-{wide}");
+                    Assert.Same(host, band.Parent);
+                    double[] widths = [.. tabs.Select(t => t.Bounds.Width)]; string all = $"{wide}: {string.Join(", ", widths)} in {host.Bounds.Width}";
+                    Assert.True(widths.Max() - widths.Min() < 0.6, all);
+                    // The bar's width is in the window's pixels, the tabs' in their own, which carry the app size.
+                    double free = host.Bounds.Width - widths.Sum() * size;
+                    Assert.True(free > 119, $"{all} leaves {free} to drag by");
+                    // All the room there is, until each is as wide as it gets in a row of its own.
+                    Assert.True(widths[0] >= 199 || free < 120 + 6 * size, $"{all} leaves {free} unused");
+                    foreach (var tab in tabs)
+                    {
+                        var label = (TextBlock)((Grid)tab.Content!).Children[1]; Assert.True(label.IsVisible);
+                        Assert.True(label.Bounds.Width + 0.6 >= label.DesiredSize.Width - label.Margin.Left - label.Margin.Right && label.TextLayout.WidthIncludingTrailingWhitespace <= label.Bounds.Width + 0.6, $"{all}: \"{label.Text}\" is cut off");
+                    }
+                    if (wide == 1300) { if (was > 0) Assert.Equal(was, widths[0], 0.6); was = widths[0]; }
+                }
+            }
+            finally { Size(scale); real.Window.Width = 1200; Speak(before.Item2); ThemeManager.Apply(before.Item1); await Rest(); }
+        });
+
         /// <summary>98SE has the view tabs in the title bar and the toolbar on the card too, at every app size.</summary>
         [Fact]
         public Task The98SETabsRideInTheTitleBar() => RealWindow.Run(async real =>

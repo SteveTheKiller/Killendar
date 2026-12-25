@@ -40,9 +40,11 @@ using KillerFamily.Controls;
 // loop pinned the UI thread, which made every other interaction feel laggy - the whole bar
 // blinked on and off continuously. (2026-07-30)
 //
-// Nothing here measures. It reads ActualWidth - a value layout has already computed - caches each
-// item's width from a frame where that item was visible, and runs dispatched at Loaded priority,
-// coalesced behind a flag.
+// Nothing here measures in a layout event. It reads ActualWidth - a value layout has already computed -
+// caches each item's width from a frame where that item was visible, and runs dispatched at Loaded
+// priority, coalesced behind a flag. The view tabs are the exception: they fill the title bar, so their
+// ActualWidth says nothing about their names. TabNames() (TitleBarToolbar.cs) measures those once and
+// keeps the answer until the language, the theme or the app size changes.
 // ============================================================
 namespace Killendar.Shell
 {
@@ -165,8 +167,9 @@ namespace Killendar.Shell
             foreach (var s in _shed)
             {
                 if (s.Shed || s.Element.ActualWidth <= 0) continue;
-                // The tabs on the title bar also keep TitleTabGrab of empty caption to drag the window by.
-                s.Width = s.Element.ActualWidth + (s.MovesOut ? TitleTabGrab / scale : 0);
+                // The tabs on the title bar share its room, so what counts is their names, and TitleTabGrab of empty
+                // caption to drag the window by.
+                s.Width = s.MovesOut ? TabNames().All + TitleTabGrab / scale : s.Element.ActualWidth;
             }
 
             // The part that never sheds: whatever the left group and the arrows still hold beyond the shed
@@ -182,6 +185,7 @@ namespace Killendar.Shell
 
             // The tabs ride the title bar, so the bar's room decides their place, not the toolbar's.
             bool changed = PlaceTitleTabs();
+            if (_tabsOnBar) FitViewTabs();
 
             // + PeriodMinWidth: the date label is no longer inside ToolbarLeft, it has its own
             // flexible column, so its floor has to be booked here or the bar never sheds and the
@@ -271,6 +275,7 @@ namespace Killendar.Shell
         private void InvalidateToolbarOverflow()
         {
             if (_shed == null) return;
+            _tabNames = null;
             foreach (var s in _shed)
             {
                 s.Width = 0;
@@ -280,6 +285,7 @@ namespace Killendar.Shell
                 if (s.MovesOut) PlaceViewTabs(onBar: true);
                 else s.Element.Visibility = Visibility.Visible;
             }
+            _tabNames = null;   // measured again after the layout pass, when the new theme or language is in the tabs
             UpdateToolbarDividers();
             ViewOverflowBtn.Visibility = Visibility.Collapsed;
             QueueToolbarOverflowUpdate();
