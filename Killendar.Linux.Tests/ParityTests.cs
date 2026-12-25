@@ -67,6 +67,47 @@ namespace Killendar.Linux.Tests
             }
         }
 
+        /// <summary>98SE has the view tabs in the title bar and the toolbar on the card too, at every app size.</summary>
+        [Fact]
+        public Task The98SETabsRideInTheTitleBar() => RealWindow.Run(real =>
+        {
+            const BindingFlags inside = BindingFlags.Instance | BindingFlags.NonPublic;
+            var before = ThemeManager.Current; double scale = (double)typeof(MainWindow).GetField("_appScale", inside)!.GetValue(real.Window)!;
+            void Size(double to) { typeof(MainWindow).GetMethod("ApplyAppScale", inside)!.Invoke(real.Window, [to, false]); for (int i = 0; i < 4; i++) RealWindow.Settle(); }
+            var calendar = (Killendar.Features.CalendarController)typeof(MainWindow).GetField("_calendar", inside)!.GetValue(real.Window)!;
+            try
+            {
+                ThemeManager.Apply(Theme.SE98);
+                foreach (double size in new[] { 1, 1.25, 1.5 })
+                {
+                    Size(size); real.Window.Width = 1200 * size; for (int i = 0; i < 4; i++) RealWindow.Settle();
+                    var band = real.Named<Control>("ViewTabBand"); var card = real.Named<Control>("ContentPane");
+                    Assert.Same(real.Named<Grid>("TitleToolbarHost"), band.Parent);
+                    Assert.Same(real.Named<Grid>("CardGrid"), real.Named<Grid>("ToolbarGrid").Parent);
+                    double Y(Control of, double at) => Avalonia.VisualExtensions.TranslatePoint(of, new Point(0, at), real.Window)!.Value.Y;
+                    double? cardTop = null;
+                    foreach (string view in new[] { "Month", "Week", "Agenda", "Year" })
+                    {
+                        calendar.SelectView(view); for (int i = 0; i < 3; i++) RealWindow.Settle();
+                        real.Shoot($"98se-tabs-{size * 100:0}-{view}");
+                        cardTop ??= Y(card, 0); Assert.Equal(cardTop.Value, Y(card, 0), 1);
+                        foreach (string other in new[] { "Month", "Week", "Day", "Agenda", "Year" })
+                        {
+                            var tab = real.Named<Button>("Tab" + other); var label = (TextBlock)((Grid)tab.Content!).Children[1];
+                            var clip = tab.GetVisualDescendants().OfType<Avalonia.Controls.Presenters.ContentPresenter>().First();
+                            Assert.True(label.Bounds.Height <= clip.Bounds.Height + 0.6, $"{size}, {view} open: \"{other}\" is {label.Bounds.Height} tall in a tab with room for {clip.Bounds.Height}");
+                            // Agenda and Year have three edge rows for the open tab to cover, Month and Week none.
+                            double reach = view is "Agenda" or "Year" ? 3 * size : 0;
+                            if (other == view) Assert.InRange(Y(tab, tab.Bounds.Height) - cardTop.Value, reach - 1, reach + 1);
+                            var month = (TextBlock)((Grid)real.Named<Button>("TabMonth").Content!).Children[1];
+                            Assert.InRange(Y(label, 0) - Y(month, 0), -0.6, 0.6);
+                        }
+                    }
+                }
+            }
+            finally { Size(scale); real.Window.Width = 1200; ThemeManager.Apply(before); calendar.SelectView("Month"); RealWindow.Settle(); }
+        });
+
         /// <summary>A dialog has the theme's own face, also one that names none. In 98SE that's a different one.</summary>
         [Fact]
         public Task EveryWindowHasTheThemesFont() => RealWindow.Run(async real =>

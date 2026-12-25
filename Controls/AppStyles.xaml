@@ -143,10 +143,10 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <!-- The strip reaches 2px over the card's top edge (MainWindow.xaml ViewTabs). The open tab
+                    <!-- The strip reaches over the card's top edge (TitleBarToolbar.cs ReachIntoCard). The open tab
                          takes that reach and covers the card's border and bevel rows under it; the others keep
-                         clear of the card by standing 2px higher. -->
-                    <Grid x:Name="tabHost" Margin="0,0,0,2">
+                         clear of the card by standing that much higher. -->
+                    <Grid x:Name="tabHost" Margin="{DynamicResource ViewTabCardClear}">
                     <kc:TabSurfaceBorder x:Name="tabBd" CornerRadius="0" Margin="{DynamicResource TabMargin}" Padding="{DynamicResource ViewTabPadding}"
                                          RetroBottomEdges="False" UseLayoutRounding="True" SnapsToDevicePixels="True"
                                          MenuBackground="{DynamicResource ViewTabInactiveBrush}" ContentBackground="{DynamicResource ContentPaneBrush}"
@@ -173,7 +173,7 @@
                             <Border x:Name="tabActiveRetroInnerBevel" IsHitTestVisible="False" Panel.ZIndex="6" Margin="{DynamicResource TabActiveInnerBevelMargin}"
                                     BorderBrush="{DynamicResource TabActiveInnerBevelBrush}" BorderThickness="{DynamicResource TabActiveInnerBevelThickness}"
                                     SnapsToDevicePixels="True" Visibility="Collapsed"/>
-                            <ContentPresenter Margin="{DynamicResource ViewTabContentMargin}" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                            <ContentPresenter x:Name="tabName" Margin="{DynamicResource ViewTabContentMargin}" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
                             <!-- The hover line on a tab that isn't open: the accent line's place and fade, in the
                                  accent drained to gray and dimmed (the kit's TabHoverLineBrush, Services/ThemeManager.cs). -->
                             <Border x:Name="tabHoverLine" IsHitTestVisible="False" Panel.ZIndex="8" Height="2" VerticalAlignment="Bottom" Margin="8,0,5,-1"
@@ -211,6 +211,7 @@
                         </Trigger>
                         <Trigger Property="CommandParameter" Value="selected">
                             <Setter TargetName="tabHost" Property="Margin" Value="0"/>
+                            <Setter TargetName="tabName" Property="Margin" Value="{DynamicResource ViewTabOpenContentMargin}"/>
                             <Setter TargetName="tabBd" Property="CornerRadius" Value="{DynamicResource TabCornerRadius}"/>
                             <Setter TargetName="tabBd" Property="BlendProgress" Value="1"/>
                             <Setter TargetName="tabBd" Property="Margin" Value="{DynamicResource TabActiveMargin}"/>

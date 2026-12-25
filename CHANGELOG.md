@@ -29,12 +29,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Android, a reminder that you haven't answered is shown again after an update of the app, instead of being gone for good.
 - The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE. On Windows, the yellow and orange links in About have their gray outline in Light.
 - On Windows and Linux, the window's gray border in the 98SE theme is even on every side. It was missing around the title bar, most of all beside the window buttons.
+- On Windows, a click on the page right under the title bar no longer takes hold of the window.
 - The Trash Polka theme has a name in every language, and so do the other themes in Hindi, Indonesian and Persian. An exported web page names its themes and accent colors in your language too.
 - The Windows setup message has its three lines in Hungarian, Slovenian and Vietnamese too, and Polish has the missing space before "Killer Tools" in About.
 
 ### Changed
 
 - On Windows and Linux, Film Grain in the 98SE theme is on every white area, such as the month and the text boxes. The gray surfaces stay clean. In every theme, turning Film Grain off also clears the Agenda and Year views.
+- On Windows and Linux, the 98SE theme has the view tabs in the title bar and the toolbar on the calendar's own page, as the other themes do.
 - The app icon is redrawn, a little larger and with thicker red drips, and sharp at every size. Calendar files have an icon of their own.
 
 ### Added

@@ -45,8 +45,7 @@
         <Grid Grid.Row="0" Background="{DynamicResource TitleBarBrush}" Panel.ZIndex="1"
               icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="TitleBarBrush">
             <!-- The wordmark, the view tabs, then the file actions and window buttons. The tabs ride in the
-                 title bar on every theme but 98SE, whose navy caption keeps them with the toolbar in its own
-                 row below (Shell/TitleBarToolbar.cs). -->
+                 title bar (Shell/TitleBarToolbar.cs). -->
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
@@ -100,10 +99,10 @@
             <!-- ViewTabBand moves in here (Shell/TitleBarToolbar.cs). -->
             <Grid x:Name="TitleToolbarHost" Grid.Column="1"/>
 
-            <!-- Top, as KillerScan's window buttons: the bar grows with the toolbar, and the window buttons
-                 stay in the corner where Windows puts them. The bar's own height centers 98SE's 18px buttons
-                 in its 22px band, as in KillerNotes. -->
-            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"
+            <!-- Top, as KillerScan's window buttons: the bar grows with the tabs, and the window buttons
+                 stay in the corner where Windows puts them. 98SE's small ones stand in the middle of the bar
+                 (TitleBarToolbar.cs PlaceToolbar). -->
+            <StackPanel x:Name="CaptionButtons" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"
                         Height="{DynamicResource TitleBarHeight}"
                         Margin="{DynamicResource CaptionButtonsMargin}"
                         shell:WindowChrome.IsHitTestVisibleInChrome="True">
@@ -181,25 +180,15 @@
                          buttons ran straight into the top of the calendar card with no gap.
                          MinHeight keeps the bar from collapsing on the shortest mode.
                          (2026-07-30) -->
-                    <!-- The 42 floor now lives on ToolbarGrid (MinHeight 34 plus its 2 and 6 margins), since
-                         the toolbar leaves this row for the title bar on every theme but 98SE and the empty
-                         row must then close up. -->
-                    <RowDefinition Height="Auto"/>   <!-- toolbar, on the CHROME tier (98SE only; elsewhere it tops the card) -->
+                    <!-- The 42 floor now lives on ToolbarGrid (MinHeight 34 plus its margins), since the toolbar
+                         leaves this row for the card's top and the empty row must then close up. -->
+                    <RowDefinition Height="Auto"/>   <!-- the toolbar's until it moves onto the card -->
                     <RowDefinition Height="Auto"/>   <!-- the view tabs, when the bar has no room for them -->
                     <RowDefinition Height="*"/>      <!-- the lifted calendar card -->
                 </Grid.RowDefinitions>
 
-                <!-- On every theme but 98SE the toolbar moves into the card's top row, under the view tabs
-                     in the title bar (TitleBarToolbar.cs PlaceToolbar); what follows is 98SE's row.
-                     The toolbar sits on the app background, NOT on the raised card. No Background of
-                     its own, so the chrome tier's brush and grain show straight through and the
-                     title bar reads as continuing down into the menu bar. The buttons then sit on
-                     the app surface rather than on a lighter panel, and the card can start at the date
-                     header - which is what lets the header's top edge carry a shadow.
-                     Right margin 14 = the card's 4px inset plus the toolbar's own 10, so the view
-                     buttons line up with the card's right edge.
-                     Bottom margin 6 is the gap between the buttons and the card below - the row
-                     used to be exactly as tall as a large icon button, so there was none. -->
+                <!-- The toolbar moves into the card's top row at startup, under the view tabs in the title bar
+                     (TitleBarToolbar.cs PlaceToolbar). No Background of its own, so the card's shows through. -->
                 <!-- ZIndex above the card's 10, so the open view tab covers the card's top edge. -->
                 <Grid x:Name="ToolbarGrid" Grid.Row="0" Margin="10,2,14,6" MinHeight="34" Background="Transparent" Panel.ZIndex="11">
                     <!-- Right-click anywhere on the bar picks the icon/text style. Built in
@@ -259,7 +248,6 @@
                              they cannot be starved: an Auto column takes the width it needs, and it
                              was the next arrow riding the flexible column that made it vanish
                              behind a long date.
-                             This is 98SE's place for them. On every other theme the tabs are in the title bar, so
                              PlaceToolbar (TitleBarToolbar.cs) moves the group to the toolbar's right end, also an
                              Auto column, and the date follows the file buttons. -->
                         <StackPanel x:Name="NavGroup" Orientation="Horizontal">
@@ -304,8 +292,6 @@
                                    FontFamily="{DynamicResource SidebarHeadingFont}" FontWeight="{DynamicResource SidebarHeadingWeight}" FontSize="22"
                                    theme:HeadingAccent.Enabled="True"/>
                     </Grid>
-                    <!-- ToolbarRight's foot is the card's top edge: TitleBarToolbar.cs sets its bottom margin
-                         to the toolbar's own, so the overflow button and the tabs measure from the card. -->
                     <StackPanel x:Name="ToolbarRight" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Bottom">
                     <!-- Overflow. Shown as soon as anything sheds, before the view tabs so the tabs
                          end on the card's corner. Its card carries the shed items. (ToolbarOverflow.cs) -->
@@ -371,7 +357,7 @@
                     <Border.Effect>
                         <DropShadowEffect Color="Black" BlurRadius="16" ShadowDepth="0" Opacity="{DynamicResource PaneShadowOpacity}"/>
                     </Border.Effect>
-                    <!-- Row 0 holds the toolbar on every theme but 98SE (TitleBarToolbar.cs PlaceToolbar), so the
+                    <!-- Row 0 holds the toolbar (TitleBarToolbar.cs PlaceToolbar), so the
                          open view's tab in the title bar runs down into the toolbar and on into the view. -->
                     <Grid x:Name="CardGrid">
                         <Grid.RowDefinitions>

@@ -17,7 +17,7 @@ namespace Killendar.Tests
     // The view tabs in the title bar, KillerScan's layout: wide, the tabs ride in the title bar, 27px tall and
     // 2px clear of its top, the toolbar tops the calendar card under them, and the open tab's foot covers the
     // card's top edge; narrow, the tabs move to their own row over the card and still join it; stepping
-    // through the views never moves them; on 98SE the toolbar and tabs keep their row under the navy caption.
+    // through the views never moves them. 98SE does the same with a 27px bar and tabs of 25.
     [Collection("Calendar settings")]
     public sealed class TitleBarToolbarTests
     {
@@ -118,40 +118,29 @@ namespace Killendar.Tests
                 ((ISecurityHost)window).ShowActiveKillendar("Killendar", visible: false);
                 Assert.Equal("Killendars", Heard());
 
-                Assert.Same(se98 ? Named<object>(window, "CalendarArea") : Named<object>(window, "CardGrid"), toolbar.Parent);
-                if (se98)
-                {
-                    // The wider inset is on the window's side, and a theme applied again keeps it there.
-                    var inset = right ? new Thickness(14, 2, 10, 6) : new Thickness(10, 2, 14, 6);
-                    Assert.Equal(inset, toolbar.Margin);
-                    ThemeManager.Apply(Theme.SE98);
-                    Settle();
-                    Assert.Equal(inset, toolbar.Margin);
-                }
-                var barRow = Named<Grid>(window, "RootGrid").RowDefinitions[0];
-                if (!se98)
-                {
-                    // The family's 29px bar, and the drag band matches it.
-                    Assert.Equal(29, barRow.ActualHeight, 1);
-                    Assert.Equal(barRow.ActualHeight, System.Windows.Shell.WindowChrome.GetWindowChrome(window).CaptionHeight, 1);
-                }
+                Assert.Same(Named<object>(window, "CardGrid"), toolbar.Parent);
+                var rootGrid = Named<Grid>(window, "RootGrid");
+                var barRow = rootGrid.RowDefinitions[0];
+                Assert.Equal(se98 ? 27 : 29, barRow.ActualHeight, 1);
+                // The strip that drags the window ends with the bar. Windows counts it from the foot of the edge that resizes it.
+                var chrome = System.Windows.Shell.WindowChrome.GetWindowChrome(window);
+                Assert.Equal(rootGrid.Margin.Top + barRow.ActualHeight, chrome.ResizeBorderThickness.Top + chrome.CaptionHeight, 1);
 
-                // Wide: the tabs in the title bar (98SE: at the toolbar's right end) in every view, each open tab
-                // covering the card's top edge, and outside 98SE its face 2px under the bar's top.
-                var barParent = se98 ? Named<object>(window, "ToolbarRight") : Named<object>(window, "TitleToolbarHost");
+                // Wide: the tabs in the title bar in every view, each open tab covering the card's top edge, and its face
+                // 2px under the bar's top.
+                var barParent = Named<object>(window, "TitleToolbarHost");
                 foreach (var view in Views)
                 {
                     calendar.SelectView(view);
                     Settle();
                     Assert.Same(barParent, band.Parent);
                     AssertJoins(window, view);
-                    if (!se98) AssertFaceClearsBarTop(window, view);
-                    AssertArrowsPlace(window, view, se98);
+                    AssertFaceClearsBarTop(window, view, se98);
+                    AssertArrowsPlace(window, view);
                 }
 
                 // Windows' own hit test: the window buttons and the tabs take clicks inside the caption band,
-                // while the empty bar before the tabs still drags the window.
-                if (!se98)
+                // while the empty bar before the tabs still drags the window, and the page under it doesn't.
                 {
                     foreach (var name in new[] { "MinimizeBtn", "KillendarsButton", "MonthModeBtn",
                                                  "TabMonth", "TabWeek", "TabDay", "TabAgenda", "TabYear" })
@@ -163,13 +152,14 @@ namespace Killendar.Tests
                     }
                     Assert.Equal(HtCaption, HitTest(window, band, new Point(-40, band.ActualHeight / 2)));
                     // The toolbar is on the card, under the bar.
-                    Assert.True(toolbar.TranslatePoint(new Point(0, 0), (FrameworkElement)window.Content).Y >= barRow.ActualHeight,
+                    Assert.True(toolbar.TranslatePoint(new Point(0, 0), rootGrid).Y >= barRow.ActualHeight,
                         "the toolbar is still in the title bar");
+                    Assert.Equal(HtClient, HitTest(window, rootGrid, new Point(rootGrid.ActualWidth / 2, barRow.ActualHeight + 2)));
                 }
 
-                // Narrow: their own row over the card, still joined. Outside 98SE the bar loses room for them only
-                // well under 1000px, since the toolbar no longer shares it.
-                window.Width = se98 ? 1000 : 700;
+                // Narrow: their own row over the card, still joined. The bar loses room for them only well under
+                // 1000px, since the toolbar doesn't share it.
+                window.Width = 700;
                 Settle();
                 foreach (var view in Views)
                 {
@@ -177,13 +167,13 @@ namespace Killendar.Tests
                     Settle();
                     Assert.Same(Named<object>(window, "ViewTabRow"), band.Parent);
                     AssertJoins(window, view);
-                    if (!se98) AssertFaceClearsBarTop(window, view);
-                    AssertArrowsPlace(window, view, se98);
+                    AssertFaceClearsBarTop(window, view, se98);
+                    AssertArrowsPlace(window, view);
                 }
                 // In their own row the tabs take equal shares of the card, as KillerScan's do, starting at its left edge.
                 var month = Named<FrameworkElement>(window, "TabMonth");
                 double first = month.ActualWidth;
-                Assert.True(first >= (se98 ? 150 : 120), $"a row tab is only {first} wide");
+                Assert.True(first >= 120, $"a row tab is only {first} wide");
                 // The last tab takes the remainder of the whole-pixel shares, under one pixel per tab.
                 foreach (var view in Views)
                     Assert.True(Math.Abs(first - Named<FrameworkElement>(window, "Tab" + view).ActualWidth) < Views.Length,
@@ -229,7 +219,7 @@ namespace Killendar.Tests
                     AssertNames(window, shown: false);
                 }
                 // Room again in the row: the names come back.
-                window.Width = se98 ? 1000 : 700;
+                window.Width = 700;
                 Settle();
                 AssertNames(window, shown: true);
 
@@ -271,7 +261,8 @@ namespace Killendar.Tests
         private static double? _cardTop;
 
         /// <summary>
-        /// The open view's tab stands 2px into the card, over its top edge rows; every tab's name sits on one
+        /// The open view's tab stands 2px into the card, over its top edge rows, or on 98SE over the three that Agenda
+        /// and Year have and none in the other views; every tab's name sits on one
         /// line, open or not; and the card's top never moves between views.
         /// </summary>
         private static void AssertJoins(MainWindow window, string view)
@@ -281,7 +272,8 @@ namespace Killendar.Tests
             var root = (FrameworkElement)window.Content;
             double foot = tab.TranslatePoint(new Point(0, tab.ActualHeight), root).Y;
             double top = card.TranslatePoint(new Point(0, 0), root).Y;
-            Assert.True(Math.Abs(foot - top - 2) < 0.6, $"{view}: the open tab's foot is at {foot}, the card's top at {top}");
+            double reach = ThemeManager.Current != Theme.SE98 ? 2 : view is "Agenda" or "Year" ? 3 : 0;
+            Assert.True(Math.Abs(foot - top - reach) < 0.6, $"{view}: the open tab's foot is at {foot}, the card's top at {top}");
             if (view == Views[0]) _cardTop = top;
             Assert.True(Math.Abs(top - _cardTop!.Value) < 0.6, $"{view}: the card's top moved from {_cardTop} to {top}");
             var names = new List<string>();
@@ -297,36 +289,31 @@ namespace Killendar.Tests
         }
 
         /// <summary>
-        /// Outside 98SE the open tab's face starts 2px under the title bar's top on the bar, or 2px under its foot in
-        /// the row (TabActiveMargin's 3px from the button's top), and stands 27px over the card at 100%.
+        /// The open tab's face starts 2px under the title bar's top on the bar, or 2px under its foot in the row
+        /// (TabActiveMargin's 3px from the button's top), and stands 27px over the card at 100%, 25 on 98SE.
         /// </summary>
-        private static void AssertFaceClearsBarTop(MainWindow window, string view)
+        private static void AssertFaceClearsBarTop(MainWindow window, string view, bool se98)
         {
             var tab = Named<FrameworkElement>(window, "Tab" + view);
-            var root = (FrameworkElement)window.Content;
+            var root = Named<Grid>(window, "RootGrid");
             double faceTop = tab.TranslatePoint(new Point(0, 0), root).Y + 3;
             double bar = Named<Grid>(window, "RootGrid").RowDefinitions[0].ActualHeight;
             double cardTop = Named<FrameworkElement>(window, "ContentPane").TranslatePoint(new Point(0, 0), root).Y;
             bool onBar = ReferenceEquals(Named<object>(window, "ViewTabBand") is FrameworkElement b ? b.Parent : null,
                 Named<object>(window, "TitleToolbarHost"));
             Assert.True(Math.Abs(faceTop - (onBar ? 2 : bar + 2)) < 0.6, $"{view}: the open tab's face starts at {faceTop}, the bar is {bar}");
-            Assert.True(Math.Abs(cardTop - faceTop - 27) < 0.6, $"{view}: the open tab stands {cardTop - faceTop}px over the card");
+            Assert.True(Math.Abs(cardTop - faceTop - (se98 ? 25 : 27)) < 0.6, $"{view}: the open tab stands {cardTop - faceTop}px over the card");
         }
 
         /// <summary>The arrows and Today: at the toolbar's right end, where Next never moves whatever the date's
-        /// length sheds, or on 98SE before the date. Either way they never overlap the date.</summary>
-        private static void AssertArrowsPlace(MainWindow window, string view, bool se98)
+        /// length sheds. They never overlap the date.</summary>
+        private static void AssertArrowsPlace(MainWindow window, string view)
         {
             var toolbar = Named<FrameworkElement>(window, "ToolbarGrid");
             var nav = Named<FrameworkElement>(window, "NavGroup");
             var date = Named<FrameworkElement>(window, "PeriodLabel");
             double navLeft = nav.TranslatePoint(new Point(0, 0), toolbar).X, navRight = navLeft + nav.ActualWidth;
             double dateLeft = date.TranslatePoint(new Point(0, 0), toolbar).X;
-            if (se98)
-            {
-                Assert.True(navRight <= dateLeft, $"{view}: the arrows end at {navRight}, the date starts at {dateLeft}");
-                return;
-            }
             Assert.True(Math.Abs(navRight - toolbar.ActualWidth) < 0.6, $"{view}: the arrows end at {navRight} of {toolbar.ActualWidth}");
             Assert.True(dateLeft + date.ActualWidth <= navLeft, $"{view}: the date ends at {dateLeft + date.ActualWidth}, the arrows start at {navLeft}");
         }
