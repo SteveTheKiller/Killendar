@@ -2,7 +2,7 @@
   <a href="https://killendar.net"><img src="docs/wordmark.png" height="180" alt="The Killendar - Free Encrypted Calendar"></a>
 </p>
 
-Free and open-source calendar for Windows, Linux, and Android with no account, no sync, and no telemetry. Month, week, day, agenda and year views, repeating appointments, color categories, iCalendar import and export, and optional AES-256 encryption at rest. Your appointments live in a single `.kcal` file on your own machine - an ordinary SQLite database until you put a password on it. On Windows, install or run portable: a single EXE, about 6.7 MB, with no runtime install required.
+Free and open-source calendar for Windows, Linux, and Android with optional encrypted sync, no account, and no telemetry. Month, week, day, agenda and year views, repeating appointments, color categories, iCalendar import and export, and optional AES-256 encryption at rest. Your appointments live in a single `.kcal` file on your own machine - an ordinary SQLite database until you put a password on it. On Windows, install or run portable: a single EXE, about 6.7 MB, with no runtime install required.
 
 How importing, repeats, reminders, backups, privacy and the command line work is in the [guide](docs/guide.md). Internals, formats, storage details, and limits live on the [technical page](https://killendar.net/technical.html).
 
@@ -12,8 +12,8 @@ How importing, repeats, reminders, backups, privacy and the command line work is
 - A hand tool in every view: hold Space and drag, or drag with the middle mouse button, to move through the months, weeks, days or years
 - Type a sentence like "lunch with Dave fri 12:30 at Mel's" to start an appointment, with no AI involved, just rules that read days, dates, times, lengths, places and #categories in all 28 languages
 - Find open time across your calendars: pick a length and a range, keep it to work hours, and click a gap to book it
-- Appointments edited in a slide-out sidebar panel, not a dialog: title, start and end, all-day, location, description and attendees
-- Repeating appointments - daily, weekly on the days you tick, monthly on a date or on the first to fourth or last weekday, or yearly, every N of those, ending never, after a count, or on a date - with per-date exceptions; editing or deleting one date offers just that date, this and following (except for a series kept on another time zone's clock), or the whole series
+- Appointments edited in a slide-out sidebar panel, not a dialog: title, start and end, all-day, location, description and attendees; the panel docks left or right, and Autohide rail slides its icons out of the window while it is closed
+- Repeating appointments - daily, weekly on the days you tick, monthly on a date or on the first to fourth or last weekday, or yearly, every N of those, ending never, after a count, or on a date - with per-date exceptions; editing or deleting one date offers just that date, this and following, or the whole series, also when the series is kept in another time zone
 - Reminders with snooze and dismiss, shown when they come due and caught up after Killendar was closed, with a tray notification while it sits in the tray
 - Search, undo, a Recently deleted list kept for 30 days, and verified daily backups going back about five weeks that restore as a new Killendar
 - Duplicate an appointment, save templates, set your work days and hours, see when appointments overlap, and move them by keyboard
@@ -23,12 +23,13 @@ How importing, repeats, reminders, backups, privacy and the command line work is
 - Color categories you define, painting every view; a work week from your own work days, with time off shaded, and a grid density control down to quarter hours
 - Import and export in the formats people actually hand you: iCalendar (.ics, RFC 5545) both ways, CSV in Outlook's column format both ways, saved email invites (.eml) in, and a themed web page out in Month, Week, Day or Agenda layout with a print stylesheet
 - Optional encryption: the lock button puts a password on a Killendar and it is encrypted at rest with SQLCipher (AES-256, per-page HMAC-SHA512); opt-in, so no password means a plain readable SQLite file
+- Sync between your computers and phones, off until you turn it on: end-to-end encrypted, with no account, paired by a code and brought back with a recovery code
 - As many Killendars as you like - work, on-call, family - each its own `.kcal` file with its own password or none; keep them in the default profile folder, another folder you choose, or beside the portable executable; show others beside the open one, each in its own color and read only
-- Fourteen themes - Dark, Light, Black, 98SE, Trash Polka, Blood, Greed, Cyanotic, Ectoplasm, Decay, Mourning, Sepulchre, Delirium and Malaise - five of them (Dark, Light, Black, 98SE and Trash Polka) take eight accent hues each, so 49 looks in all; 28 languages switchable without a restart, with Arabic, Hebrew, Persian and Urdu laid out right to left (contribute via `TRANSLATING.md`)
+- Fourteen themes - Dark, Light, Black, 98SE, Trash Polka, Blood, Greed, Cyanotic, Ectoplasm, Decay, Mourning, Sepulchre, Delirium and Malaise - five of them (Dark, Light, Black, 98SE and Trash Polka) take eight accent hues each, so 49 looks in all; the file picker has Killer icons, or your system's own if you switch them off; 28 languages switchable without a restart, with Arabic, Hebrew, Persian and Urdu laid out right to left (contribute via `TRANSLATING.md`)
 - Keyboard driven with single-key shortcuts; full keyboard shortcut overlay on F1 with list and visual keyboard views
 - Runs portable, or self-installs per-user (no UAC) or machine-wide (`/silent` for scripted deployment); uninstalls cleanly and never deletes your appointments
 - Verified code signing shown in the About card, checked with WinVerifyTrust rather than just read off the file
-- Local-only: no account and no telemetry. The only connection it makes on its own is a check for updates at startup on Windows and Linux, which you can turn off in App Settings (Ctrl+,). Copy diagnostics in About gives a support report with no appointment content, names, addresses or paths, and sends nothing
+- No account and no telemetry. Without sync, the only connection it makes on its own is a check for updates at startup on Windows and Linux, which you can turn off in App Settings (Ctrl+,). Copy diagnostics in About gives a support report with no appointment content, names, addresses or paths, and sends nothing
 
 ## Screenshots
 

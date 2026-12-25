@@ -6,6 +6,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.0.2] - Unreleased
 
+2.0.2 adds encrypted sync between your computers and phones without an account, keeps repeating appointments right in other time zones, and makes Killendar on Linux work with screen readers.
+
 ### Fixed
 
 - Repeating appointments keep their weekdays, skipped dates, changed dates, last day and the hour they end at when your computer or phone is in another time zone, also after the clocks change. Changing such a series there or restoring it from Recently deleted no longer loses any of that, templates keep their hour, and Killendar shows the right times without a restart.
@@ -41,6 +43,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Added
 
+- Sync keeps a calendar the same on your Windows and Linux computers and Android phones, with no account. It's off until you turn it on with the button beside the lock. You pair a device with a code, and a recovery code brings everything back if you lose them all. Appointments are encrypted on your device before they're sent, and the server can't read them.
 - "This and following" also works for a repeating appointment that is kept in another time zone.
 - On Windows and Linux, the file picker shows Killer icons for folders, drives and common file types, drawn in pixels in the 98SE theme. A switch in the theme menu brings back your system's own.
 - On Linux, a copy run from a folder or an AppImage opens `.kcal` files with a double-click, as the packages do. It also offers itself for `.ics` files, and never takes them away from another calendar app.

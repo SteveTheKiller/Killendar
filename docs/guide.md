@@ -47,8 +47,7 @@ Each repeat has **On a day off**: keep the date, move to the next workday, or mo
 
 When you change or delete one date of a series, you choose **just this date**, **this and following** (the series ends the day before and the rest becomes a new series, keeping its single-date edits and skipped dates), or **the whole series**. One undo puts any of these back.
 
-Extra dates in calendar files (RDATE) come in and go out as extra dates; one at a different time of day keeps its date at the series' time, and the import says so. A rule from another calendar that Killendar cannot draw (for example "every weekday except the second Monday") imports as its first date only, and the import says how many did. A series that keeps another time zone's clock offers just this date or the whole series, not this and following.
-
+Extra dates in calendar files (RDATE) come in and go out as extra dates; one at a different time of day keeps its date at the series' time, and the import says so. A rule from another calendar that Killendar cannot draw (for example "every weekday except the second Monday") imports as its first date only, and the import says how many did.
 ## Time zones
 
 Off until you tick **Show time zones** in the date settings (the calendar button on the rail). Then:
@@ -65,7 +64,20 @@ Give an appointment a reminder in the editor, or set a default for new ones in t
 
 When a reminder is due, Killendar shows it with **Snooze** (5, 10, 15 or 60 minutes) and **Dismiss**. If Killendar is closed to the tray, a notification says so; click it to open the window. For an encrypted Killendar the notification says only how many are due, because Windows keeps notifications outside the encrypted file. Reminders that came due while Killendar was not running are shown when it next opens, until a day after the appointment ends. A locked Killendar says how many reminders are waiting without showing what they are.
 
-Killendar does not send reminders to your phone or email, and it cannot remind you while it is not running.
+Killendar does not send reminders by email, and on Windows and Linux it cannot remind you while it is not running. With sync on, your phone reminds you of the same appointments, and one you dismiss on one device goes away on the others.
+
+## Sync
+
+Sync keeps a Killendar the same on your Windows and Linux computers and Android phones. It is off until you turn it on, for each Killendar by itself, and needs no account.
+
+- **Turn it on** with the button beside the lock, or beside the calendar's name on a phone.
+- **Add a device.** Scan the code with the phone's camera, or open Sync on the other device and type the code. A code works once and for 10 minutes, and you confirm the new device on the first one.
+- **Save the recovery code.** It brings everything back if you lose all your devices. Without a device or this code nobody can recover the copy on the server, and neither can we.
+- **When two devices change the same thing** before they have synced, nothing is thrown away. If two different texts can't be put together, you get both.
+- **Remove a device** in the same window. It gets nothing new from then on, and a phone deletes its copy the next time it syncs. What is already on a computer can't be taken back from there.
+- **Turn it off** in the same window. Your appointments stay on the device, and you can also delete the copy on the server.
+
+Everything is encrypted on your device before it is sent, and only your devices and the recovery code have the key. If none of your devices syncs for 12 months, the copy on the server is deleted.
 
 ## Undo, Recently deleted, backups and restore
 
@@ -76,8 +88,8 @@ Killendar does not send reminders to your phone or email, and it cannot remind y
 
 ## Privacy
 
-- No account, no sync and no telemetry. Your appointments never leave your computer unless you export them.
-- The only connection Killendar makes on its own is a check for updates at startup. You can turn it off in App Settings (Ctrl+,).
+- No account and no telemetry. Your appointments leave your computer only if you export them or turn on sync, and sync encrypts them first.
+- Without sync, the only connection Killendar makes on its own is a check for updates at startup. You can turn it off in App Settings (Ctrl+,).
 - **Address suggestions** in the location box use the Photon service from Komoot and are off until you turn them on in App Settings (Ctrl+,). When on, what you type in the location box is sent to Photon.
 - **Copy diagnostics** in About copies a short report for a support request: the version, Windows, your settings and how many appointments, repeats, reminders and backups there are. It contains no appointment text, names, attendee addresses, passwords, file or folder paths, or links, and Killendar sends nothing. You paste it where you choose.
 - Opening a meeting link from an appointment is always your click, and only web (http and https) links open.
