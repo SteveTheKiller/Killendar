@@ -123,11 +123,15 @@ namespace Killendar.Screens.Tests
         /// <summary>Everything that lies in the phone's vault.</summary>
         internal IReadOnlyDictionary<string, byte[]> Vault => ((Secrets)Here.Secrets).All;
 
+        /// <summary>The phone doesn't give out what lies in there.</summary>
+        internal bool IsVaultClosed { set => ((Secrets)Here.Secrets).IsClosed = value; }
+
         private sealed class Secrets : ISyncSecrets
         {
+            internal volatile bool IsClosed;
             private readonly Dictionary<string, byte[]> _kept = [];
             internal IReadOnlyDictionary<string, byte[]> All { get { lock (_kept) return new Dictionary<string, byte[]>(_kept); } }
-            public byte[]? Load(string name) { lock (_kept) return _kept.GetValueOrDefault(name); }
+            public byte[]? Load(string name) { lock (_kept) return IsClosed ? throw new SyncSecretsException("It's closed.") : _kept.GetValueOrDefault(name); }
             public void Save(string name, byte[]? secret) { lock (_kept) if (secret == null) _kept.Remove(name); else _kept[name] = secret; }
         }
 

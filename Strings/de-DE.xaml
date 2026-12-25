@@ -847,6 +847,8 @@
     <sys:String x:Key="Str_Sync_CodeHead">Sichern Sie Ihren Wiederherstellungscode</sys:String>
     <sys:String x:Key="Str_Sync_CodeText">Er bringt alles zurück, wenn Sie alle Ihre Geräte verlieren. Ohne ein Gerät oder diesen Code lassen sich Ihre Daten nicht wiederherstellen. Ich kann sie nicht lesen, und ich kann nicht helfen.</sys:String>
     <sys:String x:Key="Str_Sync_CodeNew">Er gilt erst, wenn Sie sagen, dass Sie ihn gesichert haben.</sys:String>
+    <sys:String x:Key="Str_Sync_CodeMayCount">Dieser Code gilt vielleicht schon. Bewahren Sie ihn auf, auch wenn Sie jetzt zurückgehen.</sys:String>
+    <sys:String x:Key="Str_Sync_KeysGone">Falls die Schlüssel endgültig verloren sind, geben Sie einen Code von einem anderen Gerät oder Ihren Wiederherstellungscode ein. Dieses Gerät zählt dann als neues.</sys:String>
     <sys:String x:Key="Str_Sync_CodeSaved">Ich habe ihn gesichert</sys:String>
     <sys:String x:Key="Str_Sync_Print">Drucken</sys:String>
     <sys:String x:Key="Str_Sync_Printed">An den Drucker gesendet.</sys:String>

@@ -847,6 +847,8 @@
     <sys:String x:Key="Str_Sync_CodeHead">Sauvegardez votre code de récupération</sys:String>
     <sys:String x:Key="Str_Sync_CodeText">Il permet de tout retrouver si vous perdez tous vos appareils. Sans appareil ni ce code, vos données ne peuvent pas être récupérées. Je ne peux pas les lire, et je ne peux pas vous aider.</sys:String>
     <sys:String x:Key="Str_Sync_CodeNew">Il ne sera valable que lorsque vous aurez dit que vous l'avez sauvegardé.</sys:String>
+    <sys:String x:Key="Str_Sync_CodeMayCount">Ce code est peut-être déjà valable. Conservez-le, même si vous revenez en arrière maintenant.</sys:String>
+    <sys:String x:Key="Str_Sync_KeysGone">Si les clés sont définitivement perdues, saisissez un code d'un autre appareil ou votre code de récupération. Cet appareil comptera alors comme un nouveau.</sys:String>
     <sys:String x:Key="Str_Sync_CodeSaved">Je l'ai sauvegardé</sys:String>
     <sys:String x:Key="Str_Sync_Print">Imprimer</sys:String>
     <sys:String x:Key="Str_Sync_Printed">Envoyé à l'imprimante.</sys:String>

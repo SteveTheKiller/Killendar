@@ -149,6 +149,16 @@ namespace Killendar.Screens.Tests
             await See(phone, "Join " + Pc + "?");
         }
 
+        /// <summary>The phone was let in, both have something, and nobody has answered yet whether to join that.</summary>
+        internal static async Task Asked(Phone phone, SecondDevice second)
+        {
+            await Open(phone);
+            await ComeIn(phone, second);
+            phone.Tap("Join");
+            await SaysYes(phone, second);
+            await See(phone, "Join them?");
+        }
+
         private static async Task SaysYes(Phone phone, SecondDevice second)
         {
             await phone.Until(() => second.Desk.Page == SyncPage.Guest);
@@ -449,6 +459,48 @@ namespace Killendar.Screens.Tests
             phone.Settle();
             Assert.Null(phone.App.SyncSign());
             Assert.Equal(["Dentist"], Titles(phone));
+        });
+
+        /// <summary>Nobody can tell whether the answer was lost or the code, so the page doesn't say anymore that it counts only later.</summary>
+        [Fact]
+        public Task ANewCodeMayCountWithoutAnAnswer() => Run(async (phone, second) =>
+        {
+            await Together(phone, second);
+            SyncingPage.Show(phone.App);
+            await See(phone, "Up to date.");
+            phone.Tap("New recovery code");
+            phone.Tap("Next");
+            await See(phone, "It only counts once you say that you've saved it.");
+            string code = Code(phone);
+            second.Refuses = SyncProblem.Unreachable;
+            phone.Tap("I've saved it");
+            await See(phone, "This code may count already. Keep it, even if you go back now.");
+            Assert.False(phone.Shows("It only counts once"));
+            Assert.Equal(code, Code(phone));
+            phone.Picture("sync-may-count");
+            second.Refuses = null;
+            phone.Tap("I've saved it");
+            await See(phone, "Up to date.");
+        });
+
+        [Fact]
+        public Task LostKeysHaveAWayBackIn() => Run(async (phone, second) =>
+        {
+            await Together(phone, second);
+            phone.Gone();
+            second.IsVaultClosed = true;
+            phone.Back();
+            await phone.Until(() => phone.App.Sync!.Host.Problem != null);
+            SyncingPage.Show(phone.App);
+            await See(phone, "If the keys are gone for good, enter a code from another device or your recovery code.");
+            Assert.False(phone.Shows("Turn on"));
+            phone.Picture("sync-keys-gone");
+            phone.Tap("Enter a code");
+            await See(phone, "Another device shows one");
+            Assert.True(phone.App.Back());
+            second.IsVaultClosed = false;
+            phone.Tap("Try again");
+            await See(phone, "Up to date.");
         });
 
         /// <summary>The button can be so far down that the top of the page is off the screen.</summary>

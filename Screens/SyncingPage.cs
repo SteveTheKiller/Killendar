@@ -194,8 +194,9 @@ namespace Killendar.Screens
             on.Children.Add(Caption(Text("DeviceName")));
             on.Children.Add(DeviceName());
             on.Children.Add(Main("sync", Text("TurnOn"), _desk.TurnOn));
-            on.Children.Add(Other("key", Text("EnterCode"), () => _desk.Open(SyncPage.Enter)));
             Add(on);
+            var enter = Other("key", Text("EnterCode"), () => _desk.Open(SyncPage.Enter));
+            Add(enter);
             string was = "";
             _refresh = () =>
             {
@@ -206,7 +207,16 @@ namespace Killendar.Screens
                 bool isOff = says.Key == SyncSentences.Start + nameof(SyncOff.Off);
                 if (!isOff) why.Children.Add(Marked(says.Tone, Words(says.Say(_writer)), Does(says), 0, 12));
                 // It may be in sync, and only its keys cannot be read. Then nothing here is turned on a second time.
+                // Nobody can tell whether they will ever come back, so whoever knows that they won't has a way in again.
+                bool isClosed = says.Act == SyncAct.TryAgain;
+                if (isClosed)
+                {
+                    var gone = Words(Text("KeysGone"));
+                    gone.Margin = new(0, 0, 0, 12);
+                    why.Children.Add(gone);
+                }
                 on.IsVisible = isOff || says.Act == SyncAct.Pair;
+                enter.IsVisible = on.IsVisible || isClosed;
             };
         }
 
@@ -274,8 +284,13 @@ namespace Killendar.Screens
         private void CodePage()
         {
             if (_desk.Code is not { } code) return;
-            var text = new StackPanel { Children = { Title(Text("CodeHead")), Words(Text("CodeText")) } };
-            if (_desk.IsNewCode) text.Children.Add(Words(Text("CodeNew"), 10));
+            var counts = Words("", 10);
+            var text = new StackPanel { Children = { Title(Text("CodeHead")), Words(Text("CodeText")), counts } };
+            _refresh = () =>
+            {
+                counts.Text = _desk.IsNewCode ? Text("CodeNew") : _desk.MayCount ? Text("CodeMayCount") : "";
+                counts.IsVisible = counts.Text.Length > 0;
+            };
             Add(Around(text,
                 new StackPanel
                 {

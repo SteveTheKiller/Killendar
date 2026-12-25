@@ -794,6 +794,8 @@
     <sys:String x:Key="Str_Sync_CodeHead">Shrani svojo obnovitveno kodo</sys:String>
     <sys:String x:Key="Str_Sync_CodeText">Ta koda vrne vse nazaj, če izgubiš vse naprave. Brez naprave ali te kode tvojih podatkov ni mogoče obnoviti. Ne morem jih prebrati in ne morem pomagati.</sys:String>
     <sys:String x:Key="Str_Sync_CodeNew">Velja šele, ko potrdiš, da je shranjena.</sys:String>
+    <sys:String x:Key="Str_Sync_CodeMayCount">Ta koda morda že velja. Shrani jo, tudi če se zdaj vrneš nazaj.</sys:String>
+    <sys:String x:Key="Str_Sync_KeysGone">Če so ključi za vedno izgubljeni, vnesi kodo z druge naprave ali svojo obnovitveno kodo. Ta naprava potem šteje kot nova.</sys:String>
     <sys:String x:Key="Str_Sync_CodeSaved">Koda je shranjena</sys:String>
     <sys:String x:Key="Str_Sync_Print">Natisni</sys:String>
     <sys:String x:Key="Str_Sync_Printed">Poslano v tiskalnik.</sys:String>
