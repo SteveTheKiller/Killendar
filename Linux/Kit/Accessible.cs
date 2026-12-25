@@ -11,7 +11,9 @@ namespace KillerFamily.Accessibility;
 /// <summary>The Linux half of AccessibleControls: the family focus ring for every control, and names for the icon-only ones.</summary>
 internal static class AccessibleControls
 {
-    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Avalonia.Controls.Control, string> Given = new();
+    // The names this gave: the words of a tip, or the caption the name follows until it's let go.
+    private sealed record Gave(object Words, IDisposable? Follows);
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Avalonia.Controls.Control, Gave> Given = new();
     private static bool _initialized;
 
     internal static void Initialize()
@@ -31,6 +33,9 @@ internal static class AccessibleControls
         Avalonia.Controls.Control.LoadedEvent.AddClassHandler<ContentControl>((control, _) => Name(control));
         Avalonia.Controls.ToolTip.TipProperty.Changed.AddClassHandler<ContentControl>((control, _) => Name(control));
         ContentControl.ContentProperty.Changed.AddClassHandler<ContentControl>((control, _) => Name(control));
+        // A screen reader keeps the first name it was given until it is told of another, and the toolkit does not tell it.
+        AutomationProperties.NameProperty.Changed.AddClassHandler<Avalonia.Controls.Control>((control, change) =>
+            Avalonia.Automation.Peers.ControlAutomationPeer.FromElement(control)?.RaisePropertyChangedEvent(AutomationElementIdentifiers.NameProperty, change.OldValue, change.NewValue));
         Avalonia.Controls.Control.LoadedEvent.AddClassHandler<Avalonia.Controls.RadioButton>((radio, _) => OneTabStop(radio));
     }
 
@@ -89,9 +94,20 @@ internal static class AccessibleControls
     {
         if (control is not (Avalonia.Controls.Button or ListBoxItem or TabItem)) return;
         string? now = AutomationProperties.GetName(control);
-        bool ours = Given.TryGetValue(control, out string? given) && given == now;
+        bool ours = Given.TryGetValue(control, out var given) && Text(given.Words) == now;
         if (!ours && Readable(now)) return;
-        if (Readable(Text(control.Content)))
+        object? content = control is HeaderedContentControl tab ? tab.Header : control.Content;
+        // The toolkit takes the first text for the name. With a picture beside the caption that is the picture, a character of the
+        // icon font, and for a tab it is the text of its page.
+        if (content is Avalonia.Controls.Control shown && shown.GetSelfAndLogicalDescendants().OfType<TextBlock>().FirstOrDefault(block => Readable(Text(block))) is { } caption)
+        {
+            if (ours && given?.Words == caption) return;
+            given?.Follows?.Dispose();
+            Given.AddOrUpdate(control, new(caption, control.Bind(AutomationProperties.NameProperty, caption.GetObservable(TextBlock.TextProperty, _ => Text(caption)))));
+            return;
+        }
+        given?.Follows?.Dispose();
+        if (Readable(Text(content)))
         {
             // The tooltip can be set before the caption. A button with a caption reads as its caption.
             if (ours && Given.Remove(control)) control.ClearValue(AutomationProperties.NameProperty);
@@ -100,7 +116,7 @@ internal static class AccessibleControls
         // WithHint puts its shortcut behind a marker; the name is what comes before it.
         string tip = Tip(control).Split(KillerFamily.Layout.ShortcutHints.HintMarker)[0].Trim();
         if (!Readable(tip)) return;
-        Given.AddOrUpdate(control, tip);
+        Given.AddOrUpdate(control, new(tip, null));
         AutomationProperties.SetName(control, tip);
     }
 
