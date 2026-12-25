@@ -15,6 +15,7 @@ namespace Killendar.Phone
         internal const string Key = "reminder", Minutes = "minutes";
         private const string Channel = "reminders";
         private const int One = 1;   // the tag tells notifications apart
+        private const int All = 2;   // what holds them together
 
         internal static void Update(Context context)
         {
@@ -47,18 +48,29 @@ namespace Killendar.Phone
         private static void Show(Context context, List<PlannedReminder> due)
         {
             var manager = Manager(context);
-            var there = (manager.GetActiveNotifications() ?? []).Where(n => n.Id == One && n.Tag != null).Select(n => n.Tag!).ToHashSet();
+            var active = manager.GetActiveNotifications() ?? [];
+            var there = active.Where(n => n.Id == One && n.Tag != null).Select(n => n.Tag!).ToHashSet();
             foreach (string gone in there.Except(due.Select(d => d.Key))) manager.Cancel(gone, One);
+            // Shown and not there anymore: it was answered, and the answer is on its way.
+            var show = due.Where(d => !d.Shown || there.Contains(d.Key)).ToList();
+            if (show.Count == 0) manager.Cancel(All);
             if (due.Count == 0 || !manager.AreNotificationsEnabled()) return;
 
             var words = ReminderBook.Words;
             manager.CreateNotificationChannel(new NotificationChannel(Channel, words.Channel, NotificationImportance.High));
-            foreach (var one in due)
+            // Android 16 puts the notifications of an app together by itself, from the second one on, and takes that one's sound
+            // away. Not if the app has done it already. This one makes no sound and isn't seen while there's only one reminder.
+            if (show.Count > 0 && !active.Any(n => n.Id == All))
             {
-                // Shown and not there anymore: it was answered, and the answer is on its way.
-                if (one.Shown && !there.Contains(one.Key)) continue;
+                using var all = new Notification.Builder(context, Channel);
+                all.SetSmallIcon(Resource.Drawable.reminder).SetGroup(Channel).SetGroupSummary(true).SetGroupAlertBehavior(NotificationGroupAlertBehavior.Children)
+                    .SetCategory(Notification.CategoryReminder).SetAutoCancel(true);
+                manager.Notify(All, all.Build());
+            }
+            foreach (var one in show)
+            {
                 using var builder = new Notification.Builder(context, Channel);
-                builder.SetSmallIcon(Resource.Drawable.reminder).SetContentTitle(one.Title).SetContentText(one.Text.Replace('\n', ' '))
+                builder.SetSmallIcon(Resource.Drawable.reminder).SetGroup(Channel).SetContentTitle(one.Title).SetContentText(one.Text.Replace('\n', ' '))
                     .SetStyle(new Notification.BigTextStyle().BigText(one.Text))
                     .SetCategory(Notification.CategoryReminder).SetOnlyAlertOnce(one.Shown).SetAutoCancel(true)
                     .SetWhen(new DateTimeOffset(one.StartUtc).ToUnixTimeMilliseconds()).SetShowWhen(true)
