@@ -268,6 +268,12 @@ namespace Killendar.Shell
             columns.Children.Add(left);
             columns.Children.Add(right);
 
+            static TextBlock KeyText(string keys) => new()
+            {
+                Text = keys, FontSize = 11.5, Margin = new Thickness(0, 0, 10, 0), TextWrapping = TextWrapping.Wrap,
+            };
+            double keyWidth = KeyColumn.Width(KsListHost, KeyText(""), display.Values.Select(x => x.Keys), least: 104);
+
             for (int groupIndex = 0; groupIndex < KsGroups.Length; groupIndex++)
             {
                 var (cat, titleKey) = KsGroups[groupIndex];
@@ -289,14 +295,9 @@ namespace Killendar.Shell
                 foreach (var (shortcutKeys, binding) in display.Where(x => x.Key.Cat == cat).Select(x => x.Value))
                 {
                     var grid = new Grid { Margin = new Thickness(0, 0, 0, 6) };
-                    grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(104) });
+                    grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(keyWidth) });
                     grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-                    var keys = new TextBlock
-                    {
-                        Text = shortcutKeys,
-                        FontSize = 11.5, Margin = new Thickness(0, 0, 10, 0),
-                        TextWrapping = TextWrapping.Wrap,
-                    };
+                    var keys = KeyText(shortcutKeys);
                     keys.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBrush");
                     grid.Children.Add(keys);
 
