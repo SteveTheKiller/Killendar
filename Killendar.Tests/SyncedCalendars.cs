@@ -45,14 +45,23 @@ namespace Killendar.Tests
         }
 
         /// <summary>The next computer turns sync on, with whatever is in its calendar.</summary>
-        internal Pc Add(Action<EventStore>? before = null, string? zone = null)
+        /// <param name="asks">It compares first and asks, as the window does, and the answer is to join.</param>
+        /// <param name="copy">A calendar file from somewhere else that it starts with.</param>
+        internal Pc Add(Action<EventStore>? before = null, string? zone = null, bool asks = false, byte[]? copy = null)
         {
             var place = _places[_all.Count];
+            if (copy != null) File.WriteAllBytes(Path.Combine(_root, place.Name + ".kcal"), copy);
             var pc = new Pc(this, Path.Combine(_root, place.Name + ".kcal"), place.Secrets, place.Me, place.Name, zone);
             before?.Invoke(pc.Store);
             Assert.Null(pc.Store.LoadError);
-            Assert.True(Now(SyncLoop.Begin(pc.App, place.Me, _list, _keys, Way, default)));
+            Assert.True(Now(SyncLoop.Begin(pc.App, place.Me, _list, _keys, Way, default, ask: asks)));
             pc.Start();
+            if (asks)
+            {
+                pc.Sync();
+                Assert.Equal(SyncAsks.Joining, pc.Loop.Status!.Question!.Asks);
+                Assert.True(Now(pc.Loop.Go(SyncChoice.Join, default)));
+            }
             _all.Add(pc);
             return pc;
         }

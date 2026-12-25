@@ -81,6 +81,32 @@ namespace Killendar.Tests
         }
 
         [Fact]
+        public void APlaceThatThisComputerDoesNotKnowStaysInTheFileThatComesFromSomewhereElse()
+        {
+            using var fixture = new AppointmentFixture();
+            Weekly(fixture.Store);
+            CarryFrom(fixture.Store, Tokyo);
+            string file = fixture.Store.FilePath;
+            fixture.Store.Close();
+            using (var db = new SqliteConnection("Data Source=" + file + ";Pooling=False"))
+            {
+                db.Open();
+                using var write = db.CreateCommand();
+                write.CommandText = "UPDATE events SET repeat_zone_id = 'Moon/Base' WHERE repeat_zone_id <> ''; UPDATE events SET occurrence_zone_id = 'Moon/Base' WHERE occurrence_zone_id <> ''; UPDATE meta SET value = '" + Tokyo + "' WHERE key = 'clock_zone'";
+                write.ExecuteNonQuery();
+            }
+            fixture.Store.Open(file);
+
+            Assert.Null(fixture.Store.LoadError);
+            fixture.Store.Close();
+            using var read = new SqliteConnection("Data Source=" + file + ";Pooling=False");
+            read.Open();
+            using var zones = read.CreateCommand();
+            zones.CommandText = "SELECT DISTINCT repeat_zone_id FROM events WHERE repeat_zone_id <> ''";
+            Assert.Equal("Moon/Base", zones.ExecuteScalar());
+        }
+
+        [Fact]
         public void ADayLeftOutInAPlaceThatThisComputerDoesNotKnowIsLeftOutHere()
         {
             using var fixture = new AppointmentFixture();

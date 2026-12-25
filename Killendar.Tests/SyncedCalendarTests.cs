@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using KillerFamily.Sync;
 using Killendar.Models;
@@ -1105,6 +1106,32 @@ namespace Killendar.Tests
             Assert.Equal(1, pc.Titles.Count(t => t == "Moved"));
             Assert.Equal(1, pc.Titles.Count(t => t == "Standup"));
             Assert.Equal(["Main Street 5", "Side Street 1"], laptop.Store.Events.Where(e => e.Title.StartsWith("Dentist", StringComparison.Ordinal)).Select(e => e.Location).OrderBy(l => l, StringComparer.Ordinal));
+        }
+
+        [Fact]
+        public void AnOlderCopyThatJoinsTakesNothingAway()
+        {
+            using var them = new SyncedCalendars();
+            // The copy of the file was made before the PC added a place, a note, a reminder and a day without the standup.
+            byte[] copy = [];
+            var pc = them.Add(s =>
+            {
+                var plain = Dentist; plain.Location = plain.Description = ""; plain.ReminderMinutes = null;
+                s.Add(plain); s.Add(Standup);
+                using (var file = new FileStream(s.FilePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite)) using (var all = new MemoryStream()) { file.CopyTo(all); copy = all.ToArray(); }
+                var e = s.Events.Single(e => e.Title == "Dentist").Clone(); e.Location = "Main Street 5"; e.Description = "Bring the card"; e.ReminderMinutes = 30; s.Update(e);
+                s.DeleteOccurrence(s.GetOnDay(new DateTime(2026, 1, 19)).Single(e => e.Title == "Standup"));
+            });
+            them.Sync();
+            var laptop = them.Add(asks: true, copy: copy);
+            them.Sync();
+
+            foreach (var one in new[] { pc, laptop })
+            {
+                var dentist = Assert.Single(one.Store.Events, e => e.Title == "Dentist");
+                Assert.Equal(("Main Street 5", "Bring the card", 30), (dentist.Location, dentist.Description, dentist.ReminderMinutes));
+                Assert.DoesNotContain(one.Store.GetOnDay(new DateTime(2026, 1, 19)), e => e.Title == "Standup");
+            }
         }
 
         [Fact]

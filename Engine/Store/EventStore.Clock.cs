@@ -59,11 +59,14 @@ namespace Killendar.Services
         /// Returns the ones that had to change. A file from before 2.0.2 names no place, so it's taken for this one.</summary>
         private List<CalendarEvent> KeepClocks(List<CalendarEvent> rows)
         {
-            foreach (var row in rows) if (!Knows(row.RepeatZoneId) || !Knows(row.OccurrenceZoneId)) ToThisClock(row);
+            // Those keep what the file says, also when the file comes from a third place.
+            var unknown = rows.Where(row => !Knows(row.RepeatZoneId) || !Knows(row.OccurrenceZoneId)).ToList();
+            foreach (var row in unknown) ToThisClock(row);
             string? made = TableExists("meta") ? GetMeta(ClockKey) : null;
             if (made != null && (SameClock(made, ClockHere) || TimeZones.Find(made) == null)) made = null;
-            var changed = rows.Where(row => SayLastMoment(row, made)).ToList();
-            if (made != null) changed.AddRange(SetClocks(rows, made));
+            var known = unknown.Count == 0 ? rows : [.. rows.Except(unknown)];
+            var changed = known.Where(row => SayLastMoment(row, made)).ToList();
+            if (made != null) changed.AddRange(SetClocks(known, made));
             return changed;
         }
 
