@@ -102,6 +102,17 @@ namespace Killendar.Linux.Tests
             });
         });
 
+        /// <summary>After a yes to a calendar that another device offers.</summary>
+        [Fact]
+        public Task AnOfferedCalendarOpensAsOneOfItsOwn() => RealWindow.Run(real =>
+        {
+            var store = Field<EventStore>(real.Window, "_store"); var security = Field<SecurityController>(real.Window, "_security"); string before = EventStore.ActiveFile;
+            Assert.True(security.OpenOffered("Band: 2/3")); Assert.Equal("Band 23.kcal", EventStore.ActiveFile); Assert.True(store.IsOpen); Assert.Empty(store.Events);
+            Assert.True(security.OpenOffered("??")); Assert.Equal("Killendar", store.DisplayName.Split('-')[0]);
+            Assert.Contains(before, EventStore.ListKillendars());
+            return Task.CompletedTask;
+        });
+
         [Fact]
         public Task WhatArrivesFromAnotherComputerIsShown() => RealWindow.Run(async real =>
         {

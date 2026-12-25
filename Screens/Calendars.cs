@@ -13,9 +13,7 @@ namespace Killendar.Screens
 
         internal static bool IsActive(string file) => FileNames.Same(file, EventStore.ActiveFile);
 
-        // The same on every system, so that a file can go back to Windows under its name.
-        internal static string Clean(string name) =>
-            new string([.. name.Where(c => c >= ' ' && !"\\/:*?\"<>|".Contains(c))]).Trim().TrimEnd('.');
+        internal static string Clean(string name) => FileNames.Clean(name);
 
         /// <summary>Copies a picked file in as a Killendar of its own and returns its name. Throws
         /// InvalidDataException for a file that is none.</summary>

@@ -25,7 +25,11 @@ namespace Killendar.Tests
         /// <summary>One device's way there.</summary>
         internal ISyncPlace For(SyncFolder folder) => new Way(this, folder);
 
-        private sealed class Way(PretendServer server, SyncFolder folder) : ISyncPlace
+        /// <summary>How many devices it lets in, without the recovery code.</summary>
+        internal int Devices { get { lock (_in) return _in.Values.Count(d => !d.IsCode); } }
+        private readonly Dictionary<string, SyncServerDevice> _in = [];
+
+        private sealed class Way(PretendServer server, SyncFolder folder) : ISyncServer
         {
             private long _heard = server.At;
 
@@ -88,9 +92,18 @@ namespace Killendar.Tests
                 lock (server._newest) { server._steps.Add(new(step, DateTime.UtcNow, BitConverter.GetBytes(server._steps.Count + 1L))); server._at++; }
                 return Task.CompletedTask;
             }
-            public Task Admit(byte[] device, byte[] pass, CancellationToken stop) => There.Admit(device, pass, stop);
-            public Task LockOut(byte[] device, CancellationToken stop) => There.LockOut(device, stop);
-            public Task Paper(byte[] device, byte[] pass, byte[] box, byte[] entry, CancellationToken stop) => There.Paper(device, pass, box, entry, stop);
+            public Task Admit(byte[] device, byte[] pass, CancellationToken stop) { LetIn(device, isCode: false); return There.Admit(device, pass, stop); }
+            public Task LockOut(byte[] device, CancellationToken stop) { _ = There; lock (server._in) server._in.Remove(BitConverter.ToString(device)); return There.LockOut(device, stop); }
+            public Task Paper(byte[] device, byte[] pass, byte[] box, byte[] entry, CancellationToken stop) { LetIn(device, isCode: true); return There.Paper(device, pass, box, entry, stop); }
+
+            // What only a server does. It knows who may come in, and it doesn't turn anybody away here.
+            public Task Make(byte[] device, byte[] code, byte[] pass, byte[] box, byte[] entry, CancellationToken stop) { LetIn(device, isCode: false); return Paper(code, pass, box, entry, stop); }
+            public Task<SyncServerInfo> Info(CancellationToken stop) { _ = There; lock (server._in) return Task.FromResult(new SyncServerInfo(0, 100 << 20, null, [.. server._in.Values])); }
+            public Task End(CancellationToken stop) => Task.CompletedTask;
+            public Task Stay(byte[]? code, CancellationToken stop) => Task.CompletedTask;
+            public Task Push(byte[]? address, CancellationToken stop) => Task.CompletedTask;
+            private void LetIn(byte[] device, bool isCode) { _ = There; lock (server._in) server._in[BitConverter.ToString(device)] = new(device, isCode, DateTime.UtcNow, null); }
+
             public Task<byte[]?> ReadBox(byte[] number, CancellationToken stop) => There.ReadBox(number, stop);
             public Task WriteBox(byte[] number, byte[]? bytes, TimeSpan keep, CancellationToken stop) => There.WriteBox(number, bytes, keep, stop);
         }

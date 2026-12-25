@@ -219,6 +219,33 @@ namespace Killendar.Screens
             });
         }
 
+        /// <summary>An empty Killendar for one that another device offers. The page where somebody said yes stays in front of it.</summary>
+        /// <returns>False if that didn't work. The one from before is open again then.</returns>
+        internal Task<bool> OpenOffered(string title, Avalonia.Controls.Control page)
+        {
+            var done = new TaskCompletionSource<bool>();
+            string before = EventStore.ActiveFile;
+            string? file = null;
+            PutAway();
+            foreach (var other in _layers.Select(l => l.View).Where(v => v != page).ToArray()) Close(other);
+            _ = Work(() =>
+            {
+                file = EventStore.CreateOffered(title);
+                EventStore.SetActive(file);
+                Store.Open(EventStore.ActivePath);
+            }, () => { Reopened(); done.TrySetResult(true); }, ex =>
+            {
+                done.TrySetResult(false);
+                Store.Close();
+                if (file != null) EventStore.DeleteKillendar(file);
+                EventStore.SetActive(before);
+                CloseAll();
+                OpenCalendar();
+                Toast(Kit.W.Of("Kc_CreateFailed", ex.Message));
+            });
+            return done.Task;
+        }
+
         // ---- What arrives ----
 
         /// <summary>Whether somebody is changing this appointment. One that was still open when the app locked itself counts too.</summary>

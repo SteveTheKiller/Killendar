@@ -641,6 +641,61 @@ namespace Killendar.Screens.Tests
             await phone.Until(() => second.Titles.Contains("From the phone"));
         });
 
+        /// <summary>Both have a calendar together, and the PC offers the phone its Band. The phone's sync page is open and asks.</summary>
+        private static async Task Offered(Phone phone, SecondDevice second)
+        {
+            await Together(phone, second);
+            await Task.Delay(3000);   // the PC hears the phone's keys for later, and nothing says when it has
+            second.Turn("Band");
+            second.Store.Add(Phone.At(13, 19, "Gig"));
+            await second.Desk.TurnOn();
+            await second.Desk.Offer(Assert.Single(second.Desk.Known));
+            await phone.Until(() => second.Servers.Count == 2 && second.Servers[1].Devices == 2);   // it's let in before it's asked
+            await second.Sends();
+            second.Turn(SecondDevice.Title);
+            await phone.Until(() => phone.App.Sync!.Host.Say().More.Any(l => l.Act == SyncAct.Offer));
+            SyncingPage.Show(phone.App);
+            await See(phone, Pc + " wants to add Band to this device.");
+        }
+
+        [Fact]
+        public Task ThePcOffersASecondCalendar() => Run(async (phone, second) =>
+        {
+            await Offered(phone, second);
+            phone.Picture("sync-offer");
+            phone.Tap("Decide");
+            await See(phone, "Add Band to this device?");
+            await See(phone, "From " + Pc + ", appointments: 1");
+            phone.Picture("sync-offered");
+            Assert.Equal(["Family.kcal"], EventStore.ListKillendars());
+            Assert.True(phone.App.Back());   // not now
+            await See(phone, Pc + " wants to add Band to this device.");
+            phone.Tap("Decide");
+            await See(phone, "Add Band to this device?");
+            phone.Tap("Add");
+            await See(phone, "no password");
+            await phone.Until(() => Titles(phone).SequenceEqual(["Gig"]));
+            Assert.Equal("Band.kcal", EventStore.ActiveFile);
+            Assert.Equal(["Band.kcal", "Family.kcal"], EventStore.ListKillendars());
+            phone.Picture("sync-offer-taken");
+            await phone.Until(() => second.Servers.Count == 2 && second.Servers.All(s => s.Devices == 2));
+            phone.Tap("Encrypt this Killendar");
+            await phone.Until(() => phone.App.Front is PasswordPage);
+        }, server: true);
+
+        [Fact]
+        public Task ANoToTheSecondCalendarLeavesNothingHere() => Run(async (phone, second) =>
+        {
+            await Offered(phone, second);
+            phone.Tap("Decide");
+            await See(phone, "Add Band to this device?");
+            phone.Tap("No");
+            await phone.Until(() => phone.Shows("Up to date.") && !phone.Shows("One moment") && !phone.Shows("wants to add Band"));
+            await phone.Until(() => second.Servers[1].Devices == 1 && second.Servers[0].Devices == 2);
+            Assert.Equal(["Family.kcal"], EventStore.ListKillendars());
+            Assert.Equal(["Dentist"], Titles(phone));
+        }, server: true);
+
         /// <summary>One window goes and the next one opens in the same process, as when a phone changes its language.</summary>
         [Fact]
         public Task TheNextWindowGoesOnWithIt() => Run(async (phone, second) =>

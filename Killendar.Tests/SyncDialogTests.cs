@@ -33,6 +33,7 @@ namespace Killendar.Tests
         [InlineData("both")]
         [InlineData("backup")]
         [InlineData("deleted")]
+        [InlineData("second")]
         public void The_window_leads_through_everything(string part) => ScratchUiProcess.Run(typeof(SyncDialogFixture), part + "|" + Environment.GetEnvironmentVariable("KILLENDAR_SYNC_SHOTS"));
 
         [Fact]
@@ -68,23 +69,30 @@ namespace Killendar.Tests
             KitTestHost.Themed(_ =>
             {
                 SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());
-                try { switch (_part) { case "setup": Setup(); break; case "both": Both(); break; case "backup": Backup(); break; default: Deleted(); break; } }
+                try { switch (_part) { case "setup": Setup(); break; case "both": Both(); break; case "backup": Backup(); break; case "second": Second(); break; default: Deleted(); break; } }
                 finally { foreach (var pc in _all) pc.Dispose(); }
             });
             Directory.Delete(_root, true);
         }
 
         private readonly List<Pc> _all = [];
-        private Pc Add(string name, params string[] titles) { var pc = new Pc(_root, name, titles); _all.Add(pc); Until(() => pc.Sync.Host.IsOff, () => pc.Says); return pc; }
+        /// <summary>One for each calendar. Without them everybody meets in the folder.</summary>
+        private readonly Dictionary<string, PretendServer> _servers = [];
+        private Pc Add(string name, params string[] titles) { var pc = new Pc(_root, name, titles, _part == "second" ? _servers : null); _all.Add(pc); Until(() => pc.Sync.Host.IsOff, () => pc.Says); return pc; }
 
         private sealed class Pc : IDisposable
         {
-            internal readonly EventStore Store = new(); internal readonly CalendarSync Sync; internal readonly string File; private readonly string _name; private readonly DispatcherTimer _tick = new() { Interval = TimeSpan.FromMilliseconds(100) };
+            internal readonly EventStore Store = new(); internal readonly CalendarSync Sync; internal string File; private readonly string _name; private readonly DispatcherTimer _tick = new() { Interval = TimeSpan.FromMilliseconds(100) };
             internal SyncDialog Window = null!; internal SyncDesk Desk = null!; internal bool IsClosed; internal string Opened = ""; internal Action? Bare;
-            internal Pc(string root, string name, string[] titles)
+            internal Pc(string root, string name, string[] titles, Dictionary<string, PretendServer>? servers)
             {
+                ISyncPlace Way(SyncDoor door, SyncFolder folder)
+                {
+                    if (servers == null) return folder; string copy = BitConverter.ToString(door.Copy);
+                    lock (servers) { if (!servers.TryGetValue(copy, out var one)) servers[copy] = one = new PretendServer(); return one.For(folder); }
+                }
                 _name = name; File = Path.Combine(root, name, "Work.kcal"); string shared = Path.Combine(root, "shared"); var window = Dispatcher.CurrentDispatcher;
-                var means = new SyncMeans(new SyncedCalendars.Secrets(), door => [new SyncFolder(new SyncDisk(shared), door.Copy, door.Device) { Pause = TimeSpan.FromMilliseconds(100) }], _ => SyncFolder.ForBoxes(new SyncDisk(shared)));
+                var means = new SyncMeans(new SyncedCalendars.Secrets(), door => [Way(door, new SyncFolder(new SyncDisk(shared), door.Copy, door.Device) { Pause = TimeSpan.FromMilliseconds(100) })], _ => SyncFolder.ForBoxes(new SyncDisk(shared))) { TakesOffers = true };
                 Sync = new CalendarSync(Store, means, (work, stop) => window.InvokeAsync(work, DispatcherPriority.Normal, stop).Task);
                 var clock = Stopwatch.StartNew(); Sync.Host.Pause = (time, stop) => Task.Delay(TimeSpan.FromTicks(time.Ticks / 20), stop);
                 Sync.Host.Opening = l => { l.Pause = Sync.Host.Pause; l.Clock = () => TimeSpan.FromTicks(clock.Elapsed.Ticks * 20); };
@@ -92,10 +100,13 @@ namespace Killendar.Tests
             }
             internal void Sit()
             {
-                Desk = Sync.Desk(_name); IsClosed = false; var app = new SyncDialogApp("Work", new SyncWriter(LocaleManager.Loc, (d, time) => time ? DateFormatManager.Format(d) + " " + DateFormatManager.Time(d) : DateFormatManager.Format(d), size => size / 1024 / 1024 + " MB"))
+                Desk = Sync.Desk(_name); IsClosed = false; Desk.NewFile = title => { Open(title); return Task.FromResult(true); }; var app = new SyncDialogApp(new SyncWriter(LocaleManager.Loc, (d, time) => time ? DateFormatManager.Format(d) + " " + DateFormatManager.Time(d) : DateFormatManager.Format(d), size => size / 1024 / 1024 + " MB"))
                 { Unprotected = () => Bare == null ? null : (T("Str_Sync_NoPassword"), T("Str_Btn_Encrypt"), Bare), Places = [(LocaleManager.Loc("Str_Ctx_RestoreBackup"), () => Opened = "backups")], Update = () => Opened = "update" };
                 Window = new SyncDialog(null, Sync.Host, Desk, app); Window.Closed += (_, _) => IsClosed = true;
             }
+            internal void Open(string title) { Store.Close(); File = Path.Combine(Path.GetDirectoryName(File)!, title + ".kcal"); Store.Open(File, null); }
+            /// <summary>Another calendar, and the sync window for it.</summary>
+            internal void Turn(string title) { Store.Close(); Until(() => IsClosed, () => "a closed calendar has no sync window"); Open(title); Sit(); }
             internal void Write(string title) { var at = DateTime.Today.AddDays(1).AddHours(9); Store.Add(new CalendarEvent { Title = title, Start = at, End = at.AddHours(1) }); }
             internal string Titles => string.Join(" ", Store.Events.Select(e => e.Title).OrderBy(t => t, StringComparer.Ordinal));
             internal string Says => $"{_name}: {Desk.Page}, {Desk.Message?.Key}, {Sync.Host.Say().Headline.Key}, {Sync.Host.Loop?.Broke}, {Titles}";
@@ -184,6 +195,19 @@ namespace Killendar.Tests
         private (Pc Pc, Pc Laptop) Two(params string[] titles)
         {
             var pc = Add("Steve-PC", titles); var laptop = Add("Laptop"); Press(pc, "Str_Sync_TurnOn"); Pair(pc, laptop, "two"); On(pc, SyncPage.Code); Press(pc, "Str_Sync_CodeSaved"); On(pc, SyncPage.Status); On(laptop, SyncPage.Status); Until(() => laptop.Titles == pc.Titles, () => laptop.Says); return (pc, laptop);
+        }
+
+        /// <summary>Both have Work. The PC turns sync on for Band too, and the laptop is asked without a code.</summary>
+        private void Second()
+        {
+            // The PC has to hear the laptop's keys for later first, and nothing on the page says when it has.
+            var (pc, laptop) = Two("milk"); var time = Stopwatch.StartNew(); Until(() => time.Elapsed.TotalSeconds > 4, () => ""); pc.Turn("Band"); Until(() => pc.Sync.Host.IsOff, () => pc.Says); pc.Write("gig"); Press(pc, "Str_Sync_TurnOn"); On(pc, SyncPage.Invite); Sees(pc, "Str_Sync_Known"); Sees(pc, "Str_Sync_KnownFrom", "Work"); Draw(pc, "second-1-invite");
+            ((ButtonBase)Find(pc, T("Str_Btn_Add") + ", Laptop, Work")!).RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent)); On(pc, SyncPage.Code); Sees(pc, "Str_Sync_Offered", "Laptop", "Work"); Press(pc, "Str_Sync_CodeSaved"); On(pc, SyncPage.Status); Sees(pc, "Str_Sync_AskedSoon", "Work"); Draw(pc, "second-2-asked");
+            pc.Turn("Work"); Sees(laptop, "Str_Sync_Offer", "Steve-PC", "Band"); Assert.Equal("milk", laptop.Titles); Draw(laptop, "second-3-offer"); Press(laptop, "Str_Sync_ActDecide"); On(laptop, SyncPage.Offered); Sees(laptop, "Str_Sync_OfferHead", "Band"); Sees(laptop, "Str_Sync_OfferFrom", "Steve-PC", 1); Draw(laptop, "second-4-offered");
+            Press(laptop, "Str_Sync_NotNow"); On(laptop, SyncPage.Status); Sees(laptop, "Str_Sync_Offer", "Steve-PC", "Band"); Press(laptop, "Str_Sync_ActDecide"); On(laptop, SyncPage.Offered); laptop.Bare = () => laptop.Bare = null; Press(laptop, "Str_Btn_Add"); On(laptop, SyncPage.Status);
+            Until(() => laptop.Titles == "gig", () => laptop.Says); Assert.Equal("Band", laptop.Desk.Title); Sees(laptop, "Str_Sync_NoPassword"); Draw(laptop, "second-5-yes"); Press(laptop, "Str_Btn_Encrypt"); Assert.DoesNotContain(T("Str_Sync_NoPassword"), Read(laptop));
+            Until(() => _servers.Values.All(s => s.Devices == 2), () => "both let both in"); ((ButtonBase)Find(pc, T("Str_Sync_RemoveDevice") + ", Laptop")!).RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent)); On(pc, SyncPage.Remove); Sees(pc, "Str_Sync_RemoveAlso", "Band"); Draw(pc, "second-6-remove");
+            Press(pc, "Str_Sync_LockOut"); On(pc, SyncPage.Status); Until(() => _servers.Values.All(s => s.Devices == 1), () => "it's out of both");
         }
 
         private void Backup()

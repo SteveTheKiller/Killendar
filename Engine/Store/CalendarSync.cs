@@ -39,7 +39,7 @@ namespace Killendar.Services
 
         /// <summary>Our server, and nothing else so far.</summary>
         internal static SyncMeans Means(ISyncSeal seal) =>
-            new(new SyncVault(Folder, seal), door => [new SyncServer(door.Copy, door.Token)], _ => SyncServer.ForBoxes());
+            new(new SyncVault(Folder, seal), door => [new SyncServer(door.Copy, door.Token)], _ => SyncServer.ForBoxes()) { TakesOffers = true };
 
         internal SyncHost Host { get; }
 
@@ -51,7 +51,8 @@ namespace Killendar.Services
         /// <summary>True while the calendar says that it has changed, and the change came from another device.</summary>
         internal bool IsArriving => _open?.Arriving == true;
 
-        /// <summary>For the sync window.</summary>
+        /// <summary>For the sync window. Whoever shows it also says how to make a new Killendar for one that another device offers
+        /// (<see cref="SyncDesk.NewFile"/>).</summary>
         /// <param name="device">What the other devices call this one.</param>
         internal SyncDesk Desk(string device) => new(Host, device, Link, async () => (await _store.BackupWithErrorAsync(DateTime.Now)).Error);
 

@@ -103,13 +103,15 @@ namespace Killendar.Shell
         {
             if (_security.IsLocked) { AskToUnlock(); return; }   // Lock.cs
             if (_sync is not { Host.IsOpen: true } sync) return;
-            var app = new SyncDialogApp(_store.DisplayName, SyncWords)
+            var desk = sync.Desk(Environment.MachineName);
+            desk.NewFile = title => Task.FromResult(_security.OpenOffered(title));
+            var app = new SyncDialogApp(SyncWords)
             {
                 Unprotected = () => _store.HasPassword ? null : (Loc("Str_Sync_NoPassword"), Loc("Str_Btn_Encrypt"), _security.ToggleLock),
                 Places = new List<(string, Action)> { (Loc("Str_Ctx_RestoreBackup"), () => KillendarsButton_Click(this, new RoutedEventArgs())) },
                 Update = ShowAboutOverlay,   // looks for the newer version by itself
             };
-            new SyncDialog(this, sync.Host, sync.Desk(Environment.MachineName), app).ShowDialog();
+            new SyncDialog(this, sync.Host, desk, app).ShowDialog();
         }
     }
 }

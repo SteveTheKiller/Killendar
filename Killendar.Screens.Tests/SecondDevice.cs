@@ -33,7 +33,7 @@ namespace Killendar.Screens.Tests
             Fast(_sync);
             Store.Open(Path.Combine(_folder, Title + EventStore.Extension));
             Desk = _sync.Desk(Name);
-            _sync.Host.Changed += () => Dispatcher.UIThread.Post(Desk.Look);
+            _sync.Host.Changed += () => Dispatcher.UIThread.Post(() => Desk.Look());
             _clock.Tick += (_, _) => _ = Desk.Tick();
             _clock.Start();
         }
@@ -44,7 +44,7 @@ namespace Killendar.Screens.Tests
         internal int Asked => Volatile.Read(ref _asked);
 
         internal EventStore Store { get; } = new();
-        internal SyncDesk Desk { get; }
+        internal SyncDesk Desk { get; private set; }
         internal SyncStatus? Status => _sync.Host.Loop?.Status;
         /// <summary>When everything that's in it now has been sent.</summary>
         internal Task Sends() => _sync.Host.Look(CancellationToken.None);
@@ -70,10 +70,36 @@ namespace Killendar.Screens.Tests
             {
                 asked();
                 var folder = new SyncFolder(new SyncDisk(Shared), door.Copy, door.Device) { Pause = TimeSpan.FromSeconds(0.1) };
-                var way = Server?.For(folder) ?? folder;
+                var way = Server == null ? folder : ServerOf(door.Copy).For(folder);
                 return [around?.Invoke(way) ?? way];
             },
-            _ => { asked(); return SyncFolder.ForBoxes(new SyncDisk(Shared)); });
+            _ => { asked(); return SyncFolder.ForBoxes(new SyncDisk(Shared)); }) { TakesOffers = Server != null };
+
+        /// <summary>One for each calendar, beginning with <see cref="Server"/>.</summary>
+        internal List<PretendServer> Servers { get; } = [];
+        private readonly List<string> _copies = [];
+        private PretendServer ServerOf(byte[] copy)
+        {
+            string name = Convert.ToHexString(copy);
+            lock (_copies)
+            {
+                if (!_copies.Contains(name))
+                {
+                    _copies.Add(name);
+                    Servers.Add(Servers.Count == 0 ? Server! : new PretendServer());
+                }
+                return Servers[_copies.IndexOf(name)];
+            }
+        }
+
+        /// <summary>Another calendar on the PC, and the sync window for it.</summary>
+        internal void Turn(string title)
+        {
+            Store.Close();
+            Store.Open(Path.Combine(_folder, title + EventStore.Extension));
+            Desk.Dispose();
+            Desk = _sync.Desk(Name);
+        }
 
         /// <summary>What the phone gets for an answer to everything, as if the way itself said so. Null when it works.</summary>
         internal SyncProblem? Refuses { get; set; }
@@ -85,8 +111,8 @@ namespace Killendar.Screens.Tests
 
             internal static Func<ISyncPlace, ISyncPlace> Around(Func<SyncProblem?> why) => place =>
             {
-                var one = Create<ISyncPlace, Refusing>();
-                (((Refusing)one)._place, ((Refusing)one)._why) = (place, why);
+                var one = place is ISyncServer ? Create<ISyncServer, Refusing>() : Create<ISyncPlace, Refusing>();
+                (((Refusing)(object)one)._place, ((Refusing)(object)one)._why) = (place, why);
                 return one;
             };
 

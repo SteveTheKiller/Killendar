@@ -457,6 +457,24 @@ namespace Killendar.Features
             }
         }
 
+        /// <summary>Makes an empty Killendar and opens it, for one that another device offers. If that doesn't work, the one
+        /// that was open stays, and the status bar says why.</summary>
+        internal bool OpenOffered(string title)
+        {
+            string name;
+            try { name = EventStore.CreateOffered(title); }
+            catch (Exception ex)
+            {
+                _host.SetStatus(string.Format(_host.Loc("Str_Kc_CreateFailed"), ex.Message));
+                return false;
+            }
+            string said = AdoptFile(Path.Combine(EventStore.DataDir, name));
+            if (said.Length > 0) _host.SetStatus(said);
+            if (_store.IsOpen && FileNames.Same(EventStore.ActiveFile, name)) return true;
+            EventStore.DeleteKillendar(name);
+            return false;
+        }
+
         /// <summary>Adopts a double-clicked .kcal once a Killendar is open.
         ///
         /// A file already in the data folder opens directly. An external file is copied there

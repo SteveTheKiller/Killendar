@@ -67,6 +67,7 @@ namespace Killendar.Screens
             _spoken = K.Text("", 15);
             AutomationProperties.SetLiveSetting(_spoken, AutomationLiveSetting.Polite);
             _desk = app.Sync.Desk(app.Host.DeviceName);
+            _desk.NewFile = title => app.OpenOffered(title, this);
             _desk.Changed += Show;
             app.SyncChanged += Heard;
             SizeChanged += (_, _) => _place();
@@ -146,6 +147,7 @@ namespace Killendar.Screens
                     case SyncPage.Remove: RemovePage(); break;
                     case SyncPage.NewCode: NewCodePage(); break;
                     case SyncPage.TurnOff: TurnOffPage(); break;
+                    case SyncPage.Offered: OfferedPage(); break;
                 }
                 // A screen that goes off locks the app, and with that the code is gone.
                 App.Host.StayAwake(_desk.Page is SyncPage.Invite or SyncPage.Guest or SyncPage.Adding or SyncPage.Asking);
@@ -215,10 +217,21 @@ namespace Killendar.Screens
             var again = Main("sync", Text("NewInvite"), _desk.Invite);
             var rest = new StackPanel { Children = { again } };
             if (_desk.Code != null) rest.Children.Add(Other("right", Text("NotNow"), _desk.Back));
-            Add(Around(new StackPanel { Children = { Title(Text("InviteHead")), text } }, place, rest));
+            var known = new StackPanel();
+            Add(Around(new StackPanel { Children = { Title(Text("InviteHead")), known, text } }, place, rest));
             string? was = null;
+            IReadOnlyList<SyncKnown>? had = null;
             _refresh = () =>
             {
+                if (!_desk.IsBusy && had != _desk.Known)
+                {
+                    had = _desk.Known;
+                    known.Children.Clear();
+                    if (had.Count > 0) known.Children.Add(Caption(Text("Known")));
+                    foreach (var one in had)
+                        known.Children.Add(Line(one.Name, Text("KnownFrom", one.From), K.IconButton("plus", W["Btn_Add"] + ", " + one.Name + ", " + one.From, () => App.Watch(_desk.Offer(one)), 19)));
+                    text.Margin = new(0, had.Count > 0 ? 16 : 0, 0, 0);
+                }
                 var code = _desk.Invitation?.Code;
                 again.IsVisible = code == null && !_desk.IsBusy;
                 text.IsVisible = !again.IsVisible;
@@ -244,6 +257,18 @@ namespace Killendar.Screens
             Add(Words(Text("GuestText")));
             Add(Main("tick", W["Btn_Add"], _desk.LetIn));
             Add(Other("x", W["Btn_No"], _desk.SayNo, "MutedTextBrush"));
+        }
+
+        /// <summary>Another device offers a Killendar that isn't here yet. Back leaves the question open.</summary>
+        private void OfferedPage()
+        {
+            if (_desk.Offered is not { } offer) return;
+            Head(Text("OfferHead", offer.Title));
+            Add(Words(Text("OfferFrom", offer.Device, offer.Items), 0, 17));
+            Add(Words(Text("OfferText"), 8));
+            Add(Words(Text("CardText"), 8));
+            Add(Main("tick", W["Btn_Add"], _desk.Take));
+            Add(Other("x", W["Btn_No"], _desk.Refuse, "MutedTextBrush"));
         }
 
         private void CodePage()
@@ -290,15 +315,18 @@ namespace Killendar.Screens
                 var all = says.More.Prepend(says.Headline).Select(l => (Line: l, Words: l.Say(_writer))).ToArray();
                 var those = status is { State: not SyncState.Removed } ? status.Devices : [];
                 // Only what is different, or a screen reader would lose its place.
-                if (IsNew(ref said, string.Join("\n", all.Select(l => l.Words))))
+                // One that came with a yes has no password yet, whatever the others here have.
+                bool isBare = _desk.IsNew && !App.Store.HasPassword;
+                if (IsNew(ref said, isBare + string.Join("\n", all.Select(l => l.Words))))
                 {
                     lines.Children.Clear();
                     foreach (var (line, words) in all)
                         lines.Children.Add(line == says.Headline
                             ? Marked(line.Tone, Words(words, 0, 17), Does(line))
                             : Marked(line.Tone, Words(words, 0, 14.5, line.Tone == SyncTone.Fine ? "MutedTextBrush" : "TextBrush"), Does(line), 8, mark: line.Tone == SyncTone.Asks));
+                    if (isBare) lines.Children.Add(Bare(8));
                 }
-                if (!IsNew(ref had, _desk.CanChange + string.Concat(those.Select(d => $"\n{d.Id} {d.Name} {d.Leaving} {d.Day:d}")))) return;
+                if (!IsNew(ref had, _desk.CanChange + string.Concat(those.Select(d => $"\n{d.Id} {d.Name} {d.Leaving} {About(d)}")))) return;
                 devices.Children.Clear();
                 foreach (var device in those) devices.Children.Add(Device(device));
                 heading.IsVisible = those.Count > 0;
@@ -315,11 +343,15 @@ namespace Killendar.Screens
 
         private Border Device(SyncDevice device)
         {
-            string more = device.Leaving ? Text("Leaving") : device.IsMe ? Text("ThisDevice") : device.Day is { } day ? Text("Last", _writer.Date(day, false)) : Text("Never");
             var remove = _desk.CanChange && !device.IsMe && !device.Leaving
                 ? K.IconButton("trash", Text("RemoveDevice") + ", " + device.Name, () => _desk.Remove(device), 19) : null;
-            return Line(device.Name, more, remove);
+            return Line(device.Name, About(device), remove);
         }
+
+        private string About(SyncDevice device) => device.Leaving ? Text("Leaving") : device.IsMe ? Text("ThisDevice") : SyncSentences.About(device).Say(_writer);
+
+        /// <summary>That it has no password here, and a way to give it one.</summary>
+        private Grid Bare(double top) => Marked(SyncTone.Asks, Words(Text("NoPassword")), Link(W["Pw_SetHead"], () => App.Show(new PasswordPage(App, Show))), top);
 
         private void EnterPage()
         {
@@ -350,8 +382,7 @@ namespace Killendar.Screens
             _refresh = () =>
             {
                 open.Children.Clear();
-                if (App.Store.HasPassword) return;
-                open.Children.Add(Marked(SyncTone.Asks, Words(Text("NoPassword")), Link(W["Pw_SetHead"], () => App.Show(new PasswordPage(App, Show))), 14));
+                if (!App.Store.HasPassword) open.Children.Add(Bare(14));
             };
         }
 
@@ -402,6 +433,7 @@ namespace Killendar.Screens
         {
             Head(Text("RemoveHead", _desk.Leaving?.Name ?? ""));
             Add(Words(Text("RemoveText")));
+            if (_desk.Leaving?.Also is { Count: > 0 } also) Add(Words(Text("RemoveAlso", string.Join(", ", also)), 8));
             Add(Main("lock", Text("LockOut"), () => _desk.Remove()));
         }
 
@@ -530,7 +562,7 @@ namespace Killendar.Screens
             string? text = line.Act switch
             {
                 SyncAct.None => null,
-                SyncAct.Decide or SyncAct.Answer => Text("ActDecide"),
+                SyncAct.Decide or SyncAct.Answer or SyncAct.Offer => Text("ActDecide"),
                 SyncAct.Pair => _desk.Page == SyncPage.Off ? null : Text("EnterCode"),   // that page has the button
                 SyncAct.Update => W["Btn_Update"],
                 SyncAct.PutCopyBack => Text("ActPutBack"),

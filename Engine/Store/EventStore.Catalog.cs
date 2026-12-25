@@ -47,6 +47,9 @@ namespace Killendar.Services
             return name;
         }
 
+        /// <summary>The same for one that another device offers. It gets the name that it has there, as far as a file can have it.</summary>
+        internal static string CreateOffered(string title) => CreateKillendar(FileNames.Clean(title) is { Length: > 0 } name ? name : "Killendar");
+
         /// <summary>Renames a Killendar inside the data folder. Retargets the active setting when
         /// the active file is the one renamed - without that the app would quietly create a fresh
         /// empty Killendar at the old name on the next open.</summary>
