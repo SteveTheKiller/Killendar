@@ -35,7 +35,19 @@ ln -s /opt/Killendar/Killendar "$root/usr/bin/killendar"
 # The window tells the desktop it is "Killendar", and the menu entry is found by that name.
 install -D -m 644 "$source/Linux/Package/Killendar.desktop" "$root/usr/share/applications/Killendar.desktop"
 install -D -m 644 "$source/Linux/Package/killendar-mime.xml" "$root/usr/share/mime/packages/killendar.xml"
-install -D -m 644 "$source/Resources/kd-icon.png" "$root/usr/share/icons/hicolor/128x128/apps/killendar.png"
+# The app's icon has a picture for each of these sizes but 22, which only Linux panels use. They are PNGs in there already.
+icons=$root/usr/share/icons/hicolor
+for size in 16 22 24 32 48 64 128 256; do mkdir -p "$icons/${size}x$size/apps"; done
+python3 - "$source/Resources/kd-icon.ico" "$icons" 16 24 32 48 64 128 256 <<'EOF'
+import struct, sys
+ico = open(sys.argv[1], "rb").read()
+entries = [struct.unpack_from("<BBBBHHII", ico, 6 + 16 * i) for i in range(struct.unpack_from("<H", ico, 4)[0])]
+pictures = {entry[0] or 256: ico[entry[7]:entry[7] + entry[6]] for entry in entries}
+for size in sys.argv[3:]:
+    open(f"{sys.argv[2]}/{size}x{size}/apps/killendar.png", "wb").write(pictures[int(size)])
+EOF
+cp "$source/Linux/Package/killendar-22.png" "$icons/22x22/apps/killendar.png"
+chmod 644 "$icons"/*/apps/killendar.png
 install -D -m 644 "$source/Linux/Package/application-x-killendar.png" "$root/usr/share/icons/hicolor/256x256/mimetypes/application-x-killendar.png"
 
 install -m 644 "$source/LICENSE" "$doc/copyright"
@@ -131,7 +143,7 @@ cp -a "$root/opt" "$root/usr" %{buildroot}/
 /usr/bin/killendar
 /usr/share/applications/Killendar.desktop
 /usr/share/mime/packages/killendar.xml
-/usr/share/icons/hicolor/128x128/apps/killendar.png
+/usr/share/icons/hicolor/*/apps/killendar.png
 /usr/share/icons/hicolor/256x256/mimetypes/application-x-killendar.png
 %doc /usr/share/doc/killendar
 EOF

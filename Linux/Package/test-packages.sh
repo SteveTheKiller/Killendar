@@ -40,7 +40,12 @@ actions="--new-appointment --today --search --exit"
 for action in $actions; do grep -qx -e "Exec=/opt/Killendar/Killendar $action" "$entry" || fail "the menu entry has no $action"; done
 [ "$(grep -c '^\[Desktop Action ' "$entry")" = "$(wc -w <<< "$actions")" ] || fail "the menu entry has another action"
 # The list's own icons are the desktop's, so only the entry's comes with the package.
-[ -f "$root/usr/share/icons/hicolor/128x128/apps/$(sed -n '/^\[Desktop Action /q; s/^Icon=//p' "$entry").png" ] || fail "the menu entry's icon is missing"
+# Panels and menus take the picture of their own size, and one that is missing is shrunk from the next larger one.
+for size in 16 22 24 32 48 64 128 256; do
+    icon=$root/usr/share/icons/hicolor/${size}x$size/apps/$(sed -n '/^\[Desktop Action /q; s/^Icon=//p' "$entry").png
+    # A PNG says its width and height behind sixteen bytes.
+    [ -f "$icon" ] && [ "$(od -An -tx1 -N24 "$icon" | tr -d ' \n')" = "89504e470d0a1a0a0000000d49484452$(printf '%08x%08x' "$size" "$size")" ] || fail "the menu entry's icon is missing or is not $size pixels wide"
+done
 grep -q 'pattern="\*\.kcal"' "$root/usr/share/mime/packages/killendar.xml" || fail "calendar files have no type"
 [ -s "$root/usr/share/icons/hicolor/256x256/mimetypes/$(sed -n 's/.*<icon name="\([^"]*\)".*/\1/p' "$root/usr/share/mime/packages/killendar.xml").png" ] || fail "calendar files have no icon"
 [ -f "$app/libe_sqlcipher.so" ] || fail "the encrypted database library is missing"
