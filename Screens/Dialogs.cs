@@ -210,12 +210,15 @@ namespace Killendar.Screens
         internal static Tap Cancel(AppView app, Action action) => app.Kit.Act("x", app.Kit.W["Btn_Cancel"], action, "MutedTextBrush");
 
         /// <summary>A question with answers of its own. Back means none of them.</summary>
-        internal static void Choose(AppView app, string title, string body, params (string Icon, string Text, string Color, Action Action)[] answers)
+        internal static void Choose(AppView app, string title, string body, params (string Icon, string Text, string Color, Action Action)[] answers) => Choose(app, title, body, null, answers);
+
+        /// <param name="closed">Whatever the answer was, and right before it does something.</param>
+        internal static void Choose(AppView app, string title, string body, Action? closed, params (string Icon, string Text, string Color, Action Action)[] answers)
         {
             var content = Head(app.Kit, title, body);
             var dialog = new Dialog(app, content);
             content.Children.Add(Answers([.. answers.Select(a => app.Kit.Act(a.Icon, a.Text, () => { app.Close(dialog); a.Action(); }, a.Color))]));
-            app.Show(dialog);
+            app.Show(dialog, closed);
         }
 
         /// <summary>A yes or no question. The other button and Back both mean no.</summary>

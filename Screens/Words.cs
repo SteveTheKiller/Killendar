@@ -19,6 +19,7 @@ namespace Killendar.Screens
 
         private static readonly XNamespace X = "http://schemas.microsoft.com/winfx/2006/xaml";
         private readonly Dictionary<string, string> _texts = [];
+        private readonly Dictionary<string, string> _computer = [];
         private readonly List<string> _missing = [];
 
         internal Words(string language)
@@ -27,8 +28,9 @@ namespace Killendar.Screens
             (Language, Tag) = (name, file);
             foreach (string one in file == "en-US" ? [file] : new[] { "en-US", file })
             {
-                Read("Strings/" + one + ".xaml");
-                Read("PhoneStrings/" + one + ".xaml");
+                Read("Strings/" + one + ".xaml", _computer);
+                foreach (var (key, text) in _computer) _texts[key] = text;
+                Read("PhoneStrings/" + one + ".xaml", _texts);
             }
         }
 
@@ -48,6 +50,9 @@ namespace Killendar.Screens
                 return key;
             }
         }
+
+        /// <summary>What the Windows app says there, where a phone has words of its own.</summary>
+        internal string OnAComputer(string key) => _computer.GetValueOrDefault("Str_" + key) ?? this[key];
 
         /// <summary>A text by its whole name, which is how the engine asks for one (UiText).</summary>
         internal string? Find(string name) => _texts.GetValueOrDefault(name);
@@ -82,7 +87,7 @@ namespace Killendar.Screens
             return Languages.FirstOrDefault(l => l.File.Split('-')[0] == two, Languages[0]).Name;
         }
 
-        private void Read(string file)
+        private static void Read(string file, Dictionary<string, string> to)
         {
             using var stream = typeof(Words).Assembly.GetManifestResourceStream(file);
             if (stream == null) return;
@@ -90,7 +95,7 @@ namespace Killendar.Screens
             {
                 if ((string?)element.Attribute(X + "Key") is not { } key || element.Name.LocalName != "String") continue;
                 bool whole = (string?)element.Attribute(XNamespace.Xml + "space") == "preserve";
-                _texts[key] = whole ? element.Value : Regex.Replace(element.Value.Trim(), @"[ \t\r\n]*\r?\n[ \t\r\n]*", " ");
+                to[key] = whole ? element.Value : Regex.Replace(element.Value.Trim(), @"[ \t\r\n]*\r?\n[ \t\r\n]*", " ");
             }
         }
     }

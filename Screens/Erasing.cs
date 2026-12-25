@@ -8,9 +8,14 @@ namespace Killendar.Screens
     /// <summary>A Killendar that has to go from this phone, and what somebody reads about it afterwards.</summary>
     /// <param name="By">The device that did it, if anybody knows.</param>
     /// <param name="IsGone">Nothing is left but to say so.</param>
-    internal sealed record RemovedKillendar(string File, string Title, string? By, DateTime On, bool IsGone = false);
+    /// <param name="IsKept">It doesn't go (<see cref="Erasing.Begin"/>), and there is only to say that it isn't in sync anymore.</param>
+    /// <param name="Device">Whose keys go with it, as long as it isn't gone.</param>
+    internal sealed record RemovedKillendar(string File, string Title, string? By, DateTime On, bool IsGone = false, bool IsKept = false, string? Device = null)
+    {
+        internal bool Waits => !IsGone && !IsKept;
+    }
 
-    [JsonSerializable(typeof(RemovedKillendar))]
+    [JsonSerializable(typeof(RemovedKillendar[]))]
     internal sealed partial class RemovedTypes : JsonSerializerContext;
 
     /// <summary>
@@ -24,53 +29,80 @@ namespace Killendar.Screens
         private static readonly Lock Gate = new();
         private static string FilePath => Path.Combine(Path.GetDirectoryName(Settings.FilePath)!, "removed.json");
 
-        internal static RemovedKillendar? Now
+        /// <summary>One for each Killendar, until somebody has read what became of it.</summary>
+        internal static RemovedKillendar[] All
         {
             get
             {
-                try { return File.Exists(FilePath) ? JsonSerializer.Deserialize(File.ReadAllText(FilePath), RemovedTypes.Default.RemovedKillendar) : null; }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException) { return null; }
+                lock (Gate)
+                {
+                    try { return File.Exists(FilePath) ? JsonSerializer.Deserialize(File.ReadAllText(FilePath), RemovedTypes.Default.RemovedKillendarArray) ?? [] : []; }
+                    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException) { return []; }
+                }
             }
         }
 
-        private static void Write(RemovedKillendar one)
+        private static void Write(RemovedKillendar[] all)
         {
-            File.WriteAllText(FilePath + ".tmp", JsonSerializer.Serialize(one, RemovedTypes.Default.RemovedKillendar));
+            File.WriteAllText(FilePath + ".tmp", JsonSerializer.Serialize(all, RemovedTypes.Default.RemovedKillendarArray));
             File.Move(FilePath + ".tmp", FilePath, overwrite: true);
         }
 
         internal static bool IsDue(SyncHost host) => host.Loop is { Removed: true, Status.RemovedOn: not null };
 
-        /// <summary>While the Killendar is still open. After this it goes, whatever happens.</summary>
-        internal static async Task Begin(EventStore store, SyncHost sync, Host host)
+        /// <summary>
+        /// While the Killendar is still open. After this it goes, whatever happens. Only if nobody had said yet that what's in it
+        /// joins the other devices, it stays: that was never sent, so it's nowhere else. Then sync is turned off here, which takes
+        /// away whatever came from the others, and nobody had seen that yet.
+        /// </summary>
+        /// <returns>False if it stays, and doesn't sync anymore.</returns>
+        internal static async Task<bool> Begin(EventStore store, SyncHost sync, Host host)
         {
-            if (sync.Loop is not { Status: { RemovedOn: { } on } status } loop) return;
-            Write(new(EventStore.ActiveFile, store.DisplayName, status.RemovedBy, on));
+            if (sync.Loop is not { Status: { RemovedOn: { } on } status } loop) return true;
+            bool isKept = status.NeverJoined;
+            var one = new RemovedKillendar(EventStore.ActiveFile, store.DisplayName, status.RemovedBy, on, IsKept: isKept, Device: isKept ? null : loop.Device);
+            lock (Gate) Write([.. All.Where(o => o.IsGone || o.File != one.File), one]);
             try { await loop.TurnOff(CancellationToken.None); }   // this device's keys, which aren't in the file
             catch (Exception ex) when (ex is not OutOfMemoryException) { host.Log(ex); }
+            return !isKept;
         }
 
         /// <summary>Once nothing has it open anymore, and before anything is opened again. If the phone ends the app in here, the
-        /// next start does all of it once more, so the file itself goes last: as long as it's there, no new one can have its name.</summary>
+        /// next start does all of it once more, so the file itself goes last: as long as it's there, no new one can have its name.
+        /// Until then the phone goes on waking the app.</summary>
         internal static void Finish(Host host)
         {
             lock (Gate)
             {
-                if (Now is not { IsGone: false } one) return;
-                ReminderBook.Clear();
-                CheckBook.Set(one.File, false, DateTime.UtcNow);
-                host.Fingerprint?.Forget(one.File);
-                WhileLocked.Forget(host, one.File);
-                if (Directory.Exists(Transfer.SharedFolder(host))) Directory.Delete(Transfer.SharedFolder(host), true);
-                // What an app that was ended in the middle of something may have left beside it.
-                foreach (string end in new[] { "-wal", "-shm", "-journal", ".bak", ".rekey" }) File.Delete(Path.Combine(EventStore.DataDir, one.File) + end);
-                try { EventStore.DeleteKillendarAndRetarget(one.File); }
-                catch (SettingsWriteException ex) { host.Log(ex); }   // the file is gone all the same, and opening looks for another one
-                Write(one with { IsGone = true });
+                foreach (var one in All.Where(o => o.Waits))
+                {
+                    ReminderBook.Clear();
+                    host.Fingerprint?.Forget(one.File);
+                    WhileLocked.Forget(host, one.File);
+                    try { if (one.Device != null) host.SyncMeans?.Forget(one.Device); }
+                    catch (SyncSecretsException ex) { host.Log(ex); }   // the Killendar goes all the same
+                    if (Directory.Exists(Transfer.SharedFolder(host))) Directory.Delete(Transfer.SharedFolder(host), true);
+                    // What an app that was ended in the middle of something may have left beside it.
+                    foreach (string end in new[] { "-wal", "-shm", "-journal", ".bak", ".rekey", ".rekey-journal" }) File.Delete(Path.Combine(EventStore.DataDir, one.File) + end);
+                    try { EventStore.DeleteKillendarAndRetarget(one.File); }
+                    catch (SettingsWriteException ex) { host.Log(ex); }   // the file is gone all the same, and opening looks for another one
+                    Write([.. All.Select(o => o == one ? one with { IsGone = true, Device = null } : o)]);
+                    CheckBook.Set(one.File, false, DateTime.UtcNow);
+                }
             }
         }
 
+        /// <summary>What somebody has to read next.</summary>
+        internal static RemovedKillendar? News => All.FirstOrDefault(o => !o.Waits);
+
         /// <summary>Somebody has read it.</summary>
-        internal static void Forget() => File.Delete(FilePath);
+        internal static void Forget(RemovedKillendar one)
+        {
+            lock (Gate)
+            {
+                if (All.Where(o => o != one).ToArray() is { Length: > 0 } others) Write(others);
+                else File.Delete(FilePath);
+            }
+        }
     }
 }

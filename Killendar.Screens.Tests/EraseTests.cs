@@ -116,7 +116,7 @@ namespace Killendar.Screens.Tests
             phone.Settle();
             Assert.Single(ReminderBook.Coming(new DateTime(2026, 12, 1)));
             Assert.True(File.Exists(EventStore.ActivePath));
-            Assert.Null(Erasing.Now);
+            Assert.Empty(Erasing.All);
             phone.Host.Finger = new TestFinger { Kept = { ["Family.kcal"] = "kitchen sink", ["Other.kcal"] = "another" } };
             phone.Type("Password", "kitchen sink");
             phone.Tap("Unlock");
@@ -139,6 +139,7 @@ namespace Killendar.Screens.Tests
             await Task.Delay(500);
             phone.Settle();
             Assert.True(phone.App.Store.IsOpen);   // something still uses it
+            Assert.True(CheckBook.IsWanted);   // the phone can end the app now, and then somebody has to go on with it
             ends.Set();
             await work;
             await IsTold(phone);
@@ -164,7 +165,7 @@ namespace Killendar.Screens.Tests
             await phone.Until(() => EventStore.ListBackupsFor(path).Count > 0);   // the day's own
             phone.Gone();
             if (isHalf) File.Delete(path);
-            File.WriteAllText(Path.Combine(Everything, "removed.json"), JsonSerializer.Serialize(new RemovedKillendar("Family.kcal", "Family", SecondDevice.Name, DateTime.UtcNow)));
+            Removed(new RemovedKillendar("Family.kcal", "Family", SecondDevice.Name, DateTime.UtcNow));
             phone.Back();
             await IsTold(phone);
             Assert.False(File.Exists(path));
@@ -183,12 +184,95 @@ namespace Killendar.Screens.Tests
             phone.App.Lock();
             Assert.Contains(second.Vault.Values, LockedPhoneTests.SaysWhen);
             phone.Gone();
-            File.WriteAllText(Path.Combine(Everything, "removed.json"), JsonSerializer.Serialize(new RemovedKillendar("Family.kcal", "Family", SecondDevice.Name, DateTime.UtcNow)));
+            Removed(new RemovedKillendar("Family.kcal", "Family", SecondDevice.Name, DateTime.UtcNow));
             phone.Back();
             await IsTold(phone);
             NothingIsLeft(phone);
             Assert.DoesNotContain(second.Vault.Values, LockedPhoneTests.SaysWhen);
         }, SyncPageTests.Locked, server: true);
+
+        /// <summary>The phone was let in, and nobody has answered yet whether its own appointments go to the others too. So they're
+        /// nowhere else, and nobody who removes the phone knows of them.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public Task WhatWasNeverSentStays(bool isClosed) => SyncPageTests.Run(async (phone, second) =>
+        {
+            second.Store.Add(Phone.At(14, 9, "School"));
+            await SyncPageTests.Asked(phone, second);
+            if (isClosed) phone.Gone();
+            await Remove(second);
+            if (isClosed)
+            {
+                await Look(phone);
+                Assert.False(CheckBook.IsWanted);
+                phone.Back();
+            }
+            string says = Says + DateTime.Now.ToString("yyyy-MM-dd") + ". Your appointments are still here.";
+            await phone.Until(() => phone.Texts().Contains(says));
+            phone.Picture("sync-kept");
+            Assert.Equal("Dentist", Assert.Single(phone.App.Store.Events).Title);
+            Assert.Empty(second.Vault);
+            phone.Tap("OK");
+            await phone.Until(() => phone.App.Sync!.Host.IsOff && !phone.Shows(says));
+            Assert.False(CheckBook.IsWanted);
+            phone.Again();
+            await phone.Until(() => phone.App.Sync!.Host.IsOff);
+            Assert.False(phone.Shows(says));
+            Assert.Single(phone.App.Store.Events);
+        });
+
+        /// <summary>Somebody can go right back in with the code from the other device.</summary>
+        [Fact]
+        public Task TheCameraIsHeardAfterTheMessage() => Synced(async (phone, second) =>
+        {
+            await Remove(second);
+            await IsTold(phone);
+            await second.Desk.Invite();
+            await phone.Until(() => second.Desk.Invitation != null);
+            phone.App.OpenLink(second.Desk.LinkOf(second.Desk.Invitation!.Code));
+            await Task.Delay(300);
+            phone.Settle();
+            Assert.True(phone.Shows(Gone));
+            phone.Tap("OK");
+            await phone.Until(() => phone.Texts().Contains("Join " + SecondDevice.Name + "?"));
+        });
+
+        /// <summary>The first message hasn't been read when the next Killendar goes.</summary>
+        [Fact]
+        public Task EachOneIsTold() => Phone.Run(async phone =>
+        {
+            await phone.Until(() => phone.App.Store.IsOpen);
+            phone.Gone();
+            Assert.Equal("Family.kcal", EventStore.ActiveFile);
+            Removed(new { File = "Work.kcal", Title = "Work", By = "Laptop", On = DateTime.UtcNow, IsGone = true, Device = (string?)null },
+                new { File = "Family.kcal", Title = "Family", By = SecondDevice.Name, On = DateTime.UtcNow, IsGone = false, Device = (string?)null });
+            phone.Back();
+            await phone.Until(() => phone.Texts().Any(t => t.StartsWith("Laptop removed this device", StringComparison.Ordinal)));
+            Assert.Empty(EventStore.ListKillendars());
+            phone.Tap("OK");
+            await IsTold(phone);
+            phone.Tap("OK");
+            phone.Settle();
+            Assert.DoesNotContain(phone.Texts(), t => t.Contains(Gone, StringComparison.Ordinal));
+            Assert.Empty(Left("Laptop"));
+        }, () => Phone.Calendar("Family", null, Phone.At(13, 15, "Dentist")));
+
+        private static void Removed(params object[] all) => File.WriteAllText(Path.Combine(Everything, "removed.json"), JsonSerializer.Serialize(all));
+
+        /// <summary>The phone has ended the app in the middle of turning sync off, so this device's keys are still there.</summary>
+        [Fact]
+        public Task TheKeysGoAfterThePhoneHasEndedTheApp() => Synced(async (phone, second) =>
+        {
+            string device = phone.App.Sync!.Host.Loop!.Device;
+            phone.Gone();
+            Assert.NotEmpty(second.Vault);
+            Removed(new { File = "Family.kcal", Title = "Family", By = SecondDevice.Name, On = DateTime.UtcNow, IsGone = false, Device = device });
+            phone.Back();
+            await IsTold(phone);
+            Assert.Empty(second.Vault);
+            Assert.Empty(Left(device));
+        });
 
         /// <summary>Anybody who gets hold of the server could give these answers.</summary>
         [Fact]
@@ -201,7 +285,7 @@ namespace Killendar.Screens.Tests
                 Assert.Equal(2, phone.App.Store.Events.Count);
                 phone.Gone();
                 await Look(phone);
-                Assert.Null(Erasing.Now);
+                Assert.Empty(Erasing.All);
                 Assert.True(CheckBook.IsWanted);
                 phone.Back();
                 await phone.Until(() => phone.App.Store.IsOpen);

@@ -98,6 +98,7 @@ namespace Killendar.Screens
         private void PlanChecks()
         {
             if (Sync?.Host is not { IsOpen: true, Problem: null } host || host is { Loop: null, IsJoining: false, IsOff: false }) return;
+            if (Erasing.IsDue(host)) return;   // the phone can end the app before that is done, and then a check goes on with it
             if (CheckBook.Set(EventStore.ActiveFile, (!Store.HasPassword || _hearsLocked) && !host.IsOff && host.Loop?.Removed != true, _now().UtcDateTime)) Host.Remind();
         }
 
@@ -138,7 +139,15 @@ namespace Killendar.Screens
         private async Task Erase(SyncHost host)
         {
             string file = EventStore.ActiveFile;
-            await Erasing.Begin(Store, host, Host);
+            if (!await Erasing.Begin(Store, host, Host))
+            {
+                if (_ended) return;
+                host.Forget();
+                host.Restart();   // it's off now
+                foreach (var page in _layers.Select(l => l.View).OfType<SyncingPage>().ToArray()) Close(page);
+                TellRemoved();
+                return;
+            }
             while (_working || _unlocking) await Task.Delay(50);
             PutAway();
             _unfinished.Remove(file);
@@ -153,9 +162,11 @@ namespace Killendar.Screens
         /// <summary>Until somebody has read it, after every start and with every Killendar that is opened.</summary>
         private void TellRemoved()
         {
-            if (Erasing.Now is not { IsGone: true } one) return;
-            string on = SyncWriter.Date(one.On.ToLocalTime(), false);
-            Dialogs.Choose(this, one.Title, one.By == null ? Kit.W.Of("Sync_Removed", on) : Kit.W.Of("Sync_RemovedBy", one.By, on), ("tick", Kit.W["Btn_OK"], "PrimaryBrush", Erasing.Forget));
+            if (Erasing.News is not { } one) return;
+            string on = SyncWriter.Date(one.On.ToLocalTime(), false), key = one.By == null ? "Sync_Removed" : "Sync_RemovedBy";
+            // The computer's words say that the appointments are still there, which is what a computer always does.
+            string says = string.Format(CultureInfo.InvariantCulture, one.IsKept ? Kit.W.OnAComputer(key) : Kit.W[key], one.By == null ? [on] : [one.By, on]);
+            Dialogs.Choose(this, one.Title, says, LinkLater, ("tick", Kit.W["Btn_OK"], "PrimaryBrush", () => { Erasing.Forget(one); TellRemoved(); }));
         }
 
         // ---- The code from another device's screen ----

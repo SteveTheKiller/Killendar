@@ -68,16 +68,18 @@ namespace Killendar.Screens
             try
             {
                 ReminderBook.TakeAnswers(store, now().UtcDateTime);   // so that the others hear of them now
-                try { if (!await sync.Host.Look(stop)) CheckBook.Set(file, false, now().UtcDateTime); }
+                bool isOff = false;
+                try { isOff = !await sync.Host.Look(stop) && sync.Host.IsOff; }
                 catch (OperationCanceledException) when (stop.IsCancellationRequested) { }
-                if (Erasing.IsDue(sync.Host)) await Erasing.Begin(store, sync.Host, host);
+                if (Erasing.IsDue(sync.Host)) isOff = !await Erasing.Begin(store, sync.Host, host);
+                if (isOff) CheckBook.Set(file, false, now().UtcDateTime);   // one that has to go still needs somebody who does that
             }
             finally
             {
                 sync.Dispose();
                 await sync.Host.Ended;
             }
-            try { if (Erasing.Now is not { IsGone: false }) ReminderBook.Plan(store, words, now().DateTime); }
+            try { if (!Erasing.All.Any(o => o.Waits)) ReminderBook.Plan(store, words, now().DateTime); }
             finally { store.Close(); }
             Erasing.Finish(host);
         }
