@@ -24,7 +24,13 @@ namespace Killendar.Shell
 
         private void InitializeDockList()
         {
-            AfterStartup = () => { _started = true; if (_exitAsked) ExitForGood(); else HandleDockAction(); };
+            AfterStartup = () =>
+            {
+                _started = true;
+                if (_exitAsked) { ExitForGood(); return; }
+                TellFailedUpdate();
+                HandleDockAction();
+            };
             _tray.ExitPicked = ExitForGood;
         }
 

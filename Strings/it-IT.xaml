@@ -42,6 +42,9 @@
     <sys:String x:Key="Str_Theme_Mourning">Lutto</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Polka spazzatura</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">Grana pellicola</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIcons">Icone Killer</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIconsWindows">Mostra le icone Killer per file e cartelle. Disattiva l'opzione per usare quelle di Windows.</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIconsLinux">Mostra le icone Killer per file e cartelle. Disattiva l'opzione per usare quelle del tema del tuo desktop.</sys:String>
 
     <sys:String x:Key="Str_Side_New">Nuovo appuntamento</sys:String>
     <sys:String x:Key="Str_Side_Edit">Modifica appuntamento</sys:String>

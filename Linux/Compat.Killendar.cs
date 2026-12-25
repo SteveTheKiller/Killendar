@@ -126,9 +126,17 @@ namespace Microsoft.Win32
 }
 namespace Killendar.Views
 {
-    /// <summary>A Month day's event list: a click gives it the keyboard and goes on to the day under it.</summary>
+    /// <summary>A Month day's event list: a click gives it the keyboard and goes on to the day under it. A notch of the wheel moves
+    /// it 48 pixels, because the family's 120 (Linux/Kit/WheelNotch.cs) is more than a cell shows.</summary>
     internal sealed class DayScrollViewer : ScrollViewer
     {
+        public DayScrollViewer() => AddHandler(PointerWheelChangedEvent, (_, e) =>
+        {
+            double height = Extent.Height - Viewport.Height;
+            if (height <= 0 || e.Delta.Y == 0 || e.KeyModifiers != Avalonia.Input.KeyModifiers.None) return;
+            Offset = Offset.WithY(Math.Clamp(Offset.Y - 48 * e.Delta.Y, 0, height));
+            e.Handled = true;
+        }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
         protected override Type StyleKeyOverride => typeof(ScrollViewer);
         protected override void OnPointerPressed(PointerPressedEventArgs e) { if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) Focus(); }
     }

@@ -53,6 +53,7 @@ public partial class App : Application
         if (OnWayland) KillerFamily.Accessibility.ScreenReader.StartOnWayland();
         AltDrag.Register();        // Alt+drag moves and sizes any window, as on Windows
         TextInputMenu.Register();   // family menu on every text box
+        KillerFamily.Controls.WheelNotch.Register();   // the wheel moves every view as far as on Windows
         // An AppImage copy updates itself from this release asset; build/package-linux.ps1 gives it that name.
         LinuxUpdate.AppImageAsset = "Killendar-x86_64.AppImage";
         Features.IdleClock.Watch();
@@ -241,7 +242,12 @@ static class Program
         App.PendingOpenFile = App.CalendarPathFrom(args);
         // Two programs on one calendar file are two writers, so a second launch hands over and leaves.
         if (!App.Instance.Claim(DockList.From(args) ?? App.PendingOpenFile)) return App.Instance.HandedOver ? 0 : 1;
-        if (OperatingSystem.IsLinux()) MenuEntry.Keep();   // before the window, so the desktop knows its icon and list
+        if (OperatingSystem.IsLinux())
+        {
+            MenuEntry.Keep();   // before the window, so the desktop knows its icon and list
+            // Start at login (About card): the entry follows a copy that was moved.
+            KillerFamily.Deployment.StartupRegistration.Refresh(AppInfo.DisplayName);
+        }
         BindTextShaper();   // before anything looks for a font
         OwnerOnly(Path.Combine(AppPaths.LocalData, "Killendar"), EventStore.DefaultDataDir);
         Defaults();

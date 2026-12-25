@@ -143,6 +143,8 @@
     <!-- The color picker's own caption icon, KillerPDF's color wheel (ColorPicker). -->
     <Resource Include="Resources\color-icon.ico" />
     <Resource Include="Resources\app-icon-master.png" />
+    <!-- The file picker's icons (Icons\KillerIcons.cs). -->
+    <Resource Include="Resources\icons\**\*.png" />
     <!-- About card header art. Generated from brand/logo.png, which is gitignored, so this
          tracked copy is what makes a fresh clone build and render correctly. -->
     <Resource Include="Resources\kd-icon.png" />

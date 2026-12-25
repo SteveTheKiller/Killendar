@@ -37,6 +37,20 @@ public partial class MainWindow : Features.About.IAboutDraftGuard
         InitializeDockList();
         Loaded += (_, _) => StartOptions();
     }
+
+    /// <summary>After an update that couldn't put the new AppImage in place, the old one says so as it opens, as the Windows app does
+    /// (Features/About/UpdateResult.cs).</summary>
+    private void TellFailedUpdate()
+    {
+        if (!LinuxUpdate.TakeFailedSwap(out string? version)) return;
+        LinuxUpdate.FailedSwapTold = true;
+        string still = string.Format(Loc("Str_UpdateResult_StillOn"), "v" + AppInfo.Version), page = Loc("Str_UpdateResult_Page"), close = Loc("Str_Sys_Close");
+        var dialog = version == null ? new ConfirmDialog(still, "", page, close) : new ConfirmDialog(string.Format(Loc("Str_UpdateResult_Failed"), "v" + version), still, page, close);
+        dialog.Owner = this;
+        dialog.ShowDialog();
+        if (dialog.Confirmed) WebLink.Open(UpdateService.ReleasesUrl);
+    }
+
     private static bool InChrome(Visual? at)
     {
         for (; at != null; at = at.GetVisualParent())

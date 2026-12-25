@@ -681,6 +681,9 @@
     <sys:String x:Key="Str_Theme_Mourning">Deuil</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Polka poubelle</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">Grain de film</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIcons">Icônes Killer</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIconsWindows">Affiche les icônes Killer pour les fichiers et les dossiers. Désactivez cette option pour utiliser celles de Windows.</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIconsLinux">Affiche les icônes Killer pour les fichiers et les dossiers. Désactivez cette option pour utiliser celles du thème de votre bureau.</sys:String>
     <sys:String x:Key="Str_Btn_Select">Sélectionner un dossier</sys:String>
     <sys:String x:Key="Str_TT_DataFolder">Changer le dossier de Killendar</sys:String>
     <sys:String x:Key="Str_Fld_From">DE</sys:String>

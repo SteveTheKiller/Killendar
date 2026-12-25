@@ -113,6 +113,120 @@ namespace Killendar.Linux.Tests
         [Fact]
         public Task PicturesHaveTheirIconInTheFileWindow() => RealWindow.Run(_ => Assert.False(PickerEntry.ShowThumbnails));
 
+        /// <summary>The theme menu's switch, on unless somebody turned it off. A picture that is missing from the app would show as the desktop's icon.</summary>
+        [Fact]
+        public Task TheFileWindowHasTheKillerIconsUntilTheyAreTurnedOff() => RealWindow.Run(async real =>
+        {
+            var before = ThemeManager.Current;
+            (string Path, bool IsFolder)[] shown = [("/tmp/Work.kcal", false), ("/tmp/trip.ics", false), ("/tmp/some folder", true)];
+            string folder = Directory.CreateTempSubdirectory("killendar-icons").FullName;
+            Directory.CreateDirectory(Path.Combine(folder, "Trips"));
+            foreach (string name in new[] { "Work.kcal", "trip.ics", "contacts.csv", "photo.png", "song.mp3", "notes.txt", "book.pdf", "page.html", "other.no-such-type" })
+                File.WriteAllText(Path.Combine(folder, name), "");
+            var menu =(ContextMenu)typeof(MainWindow).GetField("ThemeMenu", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)!.GetValue(real.Window)!;
+            try
+            {
+                foreach (var theme in new[] { Theme.Black, Theme.SE98 })
+                {
+                    ThemeManager.Apply(theme);
+                    foreach (var (path, isFolder) in shown)
+                        foreach (int size in new[] { 16, 32 })
+                        {
+                            var icon = KillerIcons.For(path, isFolder, size);
+                            Assert.NotNull(icon);
+                            Assert.Same(icon, size == 16 ? ShellIcons.Small(path, isFolder) : ShellIcons.Large(path, isFolder));
+                        }
+                }
+                Assert.Null(KillerIcons.For("/tmp/a.no-such-type", false, 16));
+                Assert.NotNull(ShellIcons.Small("/tmp/a.no-such-type", false));
+
+                foreach (var theme in new[] { Theme.Black, Theme.SE98 })
+                {
+                    ThemeManager.Apply(theme);
+                    await Task.Delay(700);   // the themes cross over
+                    typeof(MainWindow).GetMethod("ThemeButton_Click", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(real.Window, [real.Window, null]);
+                    await RealWindow.Until(() => menu.IsOpen && menu.Bounds.Width > 0 && menu.Opacity == 1, "the theme menu");
+                    real.Shoot("theme-menu-" + theme);
+                    menu.Close();
+
+                    var dialog = new FileDialog(FileDialogMode.Open) { InitialDirectory = folder };
+                    try
+                    {
+                        dialog.Prepare();
+                        dialog.Show();
+                        for (int i = 0; i < 12; i++) { RealWindow.Settle(); await Task.Delay(50); }
+                        RealWindow.Shoot(dialog, "file-window-" + theme);
+                    }
+                    finally { dialog.Close(); }
+                }
+
+                KillerIcons.Set(false);
+                Assert.All(shown, one => Assert.Null(KillerIcons.For(one.Path, one.IsFolder, 16)));
+                Assert.All(shown, one => Assert.NotNull(ShellIcons.Small(one.Path, one.IsFolder)));
+            }
+            finally { menu.Close(); KillerIcons.Set(true); ThemeManager.Apply(before); real.Window.Activate(); RealWindow.Settle(); Directory.Delete(folder, true); }
+        });
+
+        /// <summary>One notch moves a view 120 pixels, as on Windows. A day of the month shows less than that, so there it's 48.</summary>
+        [Fact]
+        public Task TheWheelMovesAsFarAsOnWindows() => RealWindow.Run(_ =>
+        {
+            var view = new ScrollViewer { Content = new Border { Height = 1000, Background = Brushes.Black } };
+            var day = new DayScrollViewer { Content = new Border { Height = 1000, Background = Brushes.Black } };
+            var window = new Window { Width = 200, Height = 200, Content = new Grid { ColumnDefinitions = new("*,*"), Children = { view, day } } };
+            Grid.SetColumn(day, 1);
+            window.Show();
+            try
+            {
+                RealWindow.Settle();
+                window.MouseWheel(new Point(50, 100), new Vector(0, -1));
+                RealWindow.Settle();
+                Assert.Equal(120, view.Offset.Y);
+                window.MouseWheel(new Point(150, 100), new Vector(0, -1));
+                RealWindow.Settle();
+                Assert.Equal(48, day.Offset.Y);
+                window.MouseWheel(new Point(150, 100), new Vector(0, 1));
+                RealWindow.Settle();
+                Assert.Equal(0, day.Offset.Y);
+            }
+            finally { window.Close(); }
+        });
+
+        /// <summary>The old AppImage opens again when the new one couldn't be put in its place, and says so, once.</summary>
+        [Theory]
+        [InlineData("9.8.7", "v9.8.7")]
+        [InlineData("", null)]
+        public Task AnUpdateThatDidntGoThroughIsTold(string note, string? named) => RealWindow.Run(real =>
+        {
+            var before = LinuxUpdate.AppImage;
+            string folder = Directory.CreateTempSubdirectory("killendar-swap").FullName, image = Path.Combine(folder, "Killendar-x86_64.AppImage");
+            File.WriteAllText(LinuxUpdateRules.FailedSwapNote(image), note);
+            string? said = null;
+            int asked = 0;
+            var timer = new Avalonia.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(20) };
+            timer.Tick += (_, _) =>
+            {
+                if (real.Window.OwnedWindows.OfType<ConfirmDialog>().FirstOrDefault(d => d.IsVisible) is not { } dialog) return;
+                asked++;
+                said = string.Join("\n", dialog.GetVisualDescendants().OfType<TextBlock>().Where(t => t.IsEffectivelyVisible).Select(t => t.Text));
+                RealWindow.Shoot(dialog, "update-failed-" + (named ?? "unnamed"));
+                dialog.Close();
+            };
+            timer.Start();
+            try
+            {
+                LinuxUpdate.AppImage = () => image;
+                real.Window.AfterStartup!();
+                Assert.Equal(1, asked);
+                Assert.Contains("v" + AppInfo.Version, said);
+                if (named != null) Assert.Contains(named, said);
+                Assert.True(LinuxUpdate.FailedSwapTold);   // so Update goes to the release page and not round the same swap
+                real.Window.AfterStartup!();
+                Assert.Equal(1, asked);
+            }
+            finally { timer.Stop(); LinuxUpdate.AppImage = before; LinuxUpdate.FailedSwapTold = false; Directory.Delete(folder, true); }
+        });
+
         /// <summary>A package upgrade puts a new file where this program came from. Linux then says "(deleted)" behind the path of the running one.</summary>
         [Theory]
         [InlineData("/opt/Killendar/Killendar", true, false)]
