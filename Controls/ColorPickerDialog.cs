@@ -416,7 +416,7 @@ namespace Killendar.Controls
         private void UpdateReplaceChip()
         {
             if (_replaceBtn is null) return;
-            _replaceBtn.Background = _replaceArmed ? R("RowSelectedBrush") : R("KeyCapBrush");
+            _replaceBtn.Background = _replaceArmed ? R("RowSelectedBrush") : R("ChipFaceBrush");
             _replaceBtn.SetResourceReference(Border.BorderBrushProperty, _replaceArmed ? "PrimaryBrush" : "InputBorderBrush");
         }
 
@@ -569,19 +569,19 @@ namespace Killendar.Controls
         }
 
         /// <summary>A swatch action chip, stretched to its half of the even pair under the
-        /// swatches and as tall as the fields above. KeyCapBrush is the pane's color without the film grain
-        /// that 98SE puts on its white panes, which a button doesn't carry.</summary>
+        /// swatches and as tall as the fields above. ChipFaceBrush is the gray button's own fill, lighter
+        /// than the card and without the film grain that 98SE puts on its white panes.</summary>
         private Border Chip(string text, string tip, Action invoke)
         {
             var b = new Border { Height = FieldHeight, CornerRadius = new CornerRadius(3), Cursor = Cursors.Hand,
-                BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1), Background = R("KeyCapBrush"),
+                BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1), Background = R("ChipFaceBrush"),
                 Padding = new Thickness(6, 0, 6, 0), ToolTip = tip,
                 Child = new TextBlock { Text = text, Foreground = R("TextBrush"), FontSize = 11,
                     TextTrimming = TextTrimming.CharacterEllipsis,
                     HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } };
             // Unified hover, respecting Replace's armed highlight.
-            b.MouseEnter += (_, _) => { if (b != _replaceBtn || !_replaceArmed) b.Background = R("InputBorderBrush"); };
-            b.MouseLeave += (_, _) => { b.Background = (b == _replaceBtn && _replaceArmed) ? R("RowSelectedBrush") : R("KeyCapBrush"); };
+            b.MouseEnter += (_, _) => { if (b != _replaceBtn || !_replaceArmed) b.Background = R("ChipHoverBrush"); };
+            b.MouseLeave += (_, _) => { b.Background = (b == _replaceBtn && _replaceArmed) ? R("RowSelectedBrush") : R("ChipFaceBrush"); };
             b.MouseLeftButtonUp += (_, _) => invoke();
             KeyStop(b, text, tip, invoke);
             return b;
