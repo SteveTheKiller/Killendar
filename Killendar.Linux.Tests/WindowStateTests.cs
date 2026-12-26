@@ -260,11 +260,15 @@ namespace Killendar.Linux.Tests
             var tell = InFront.SetParent;
             InFront.SetParent = (window, parent) => { told.Add((window, parent)); tell(window, parent); };
             var dialog = new Avalonia.Controls.Window();
+            bool wayland = App.OnWayland;
+            App.OnWayland = true;
             try
             {
                 store.Add(first);
                 Check();
                 var reminder = Assert.IsType<RemindersWindow>(Open());
+                real.Window.Activate();
+                RealWindow.Settle();
                 Check();   // nothing new
                 Assert.Empty(told);
 
@@ -278,12 +282,34 @@ namespace Killendar.Linux.Tests
                 // Wayland puts both in the middle, and a question must not be covered.
                 dialog.Show(real.Window);
                 RealWindow.Settle();
+                InFront.Of(reminder, real.Window);
+                Assert.Equal(2, told.Count);
+                dialog.Close();
+                real.Window.Activate();
+                RealWindow.Settle();
+                InFront.Of(reminder, real.Window);   // and with the question gone it does come forward
+                Assert.Equal(3, told.Count);
+                await RealWindow.Until(() => told.Count > 3, "the calendar to let go of it");
+
+                // Wayland doesn't say that a window is minimized, only that it isn't active. Its child would go away with it.
+                var impl = typeof(TopLevel).GetProperty("PlatformImpl", BindingFlags.Public | inside)!.GetValue(real.Window)!;
+                ((Action)impl.GetType().GetProperty("Deactivated")!.GetValue(impl)!)();
+                RealWindow.Settle();
+                Assert.False(real.Window.IsActive);
                 store.Add(third);
                 Check();
-                Assert.Equal(2, told.Count);
+                Assert.Equal(4, told.Count);
+
+                // X11 keeps the reminder on top by itself.
+                real.Window.Activate();
+                RealWindow.Settle();
+                App.OnWayland = false;
+                InFront.Of(reminder, real.Window);
+                Assert.Equal(4, told.Count);
             }
             finally
             {
+                App.OnWayland = wayland;
                 InFront.SetParent = tell;
                 dialog.Close();
                 foreach (var one in new[] { first, second, third }) store.Delete(one.Id);
