@@ -802,6 +802,7 @@
     <sys:String x:Key="Str_Sync_Asking">Ждём подтверждения на другом устройстве.</sys:String>
     <sys:String x:Key="Str_Sync_Starting">Синхронизация запускается.</sys:String>
     <sys:String x:Key="Str_Sync_Broke">При синхронизации что-то пошло не так. Ваши встречи здесь в сохранности, синхронизация повторится сама.</sys:String>
+    <sys:String x:Key="Str_Sync_TooMany">С этого подключения к интернету синхронизацию включали слишком много раз за короткое время. Попытка повторится автоматически и обычно удаётся в течение часа.</sys:String>
     <sys:String x:Key="Str_Sync_SyncFull">Сервер синхронизации сейчас не принимает ничего нового. Попытка повторится автоматически.</sys:String>
     <sys:String x:Key="Str_Sync_UpToDate">Всё актуально.</sys:String>
     <sys:String x:Key="Str_Sync_Working">Идёт синхронизация.</sys:String>

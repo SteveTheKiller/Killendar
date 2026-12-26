@@ -775,6 +775,7 @@
     <sys:String x:Key="Str_Sync_Asking">Diğer cihazda onay verilmesi bekleniyor.</sys:String>
     <sys:String x:Key="Str_Sync_Starting">Senkronizasyon başlatılıyor.</sys:String>
     <sys:String x:Key="Str_Sync_Broke">Senkronizasyonda bir sorun oluştu. Randevularınız burada güvende. İşlem kendiliğinden yeniden denenecek.</sys:String>
+    <sys:String x:Key="Str_Sync_TooMany">Bu internet bağlantısından kısa sürede çok fazla kez senkronizasyon açıldı. Kendiliğinden yeniden denenecek ve genellikle bir saat içinde olur.</sys:String>
     <sys:String x:Key="Str_Sync_SyncFull">Senkronizasyon sunucusu şu anda yeni hiçbir şey kabul etmiyor. Kendiliğinden yeniden denenecek.</sys:String>
     <sys:String x:Key="Str_Sync_UpToDate">Güncel.</sys:String>
     <sys:String x:Key="Str_Sync_Working">Senkronize ediliyor.</sys:String>

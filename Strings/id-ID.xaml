@@ -800,6 +800,7 @@
     <sys:String x:Key="Str_Sync_Asking">Menunggu persetujuan Anda di perangkat lain.</sys:String>
     <sys:String x:Key="Str_Sync_Starting">Sinkronisasi dimulai.</sys:String>
     <sys:String x:Key="Str_Sync_Broke">Terjadi masalah pada sinkronisasi. Janji temu Anda aman di sini, dan sinkronisasi akan dicoba lagi secara otomatis.</sys:String>
+    <sys:String x:Key="Str_Sync_TooMany">Sinkronisasi terlalu sering diaktifkan dari koneksi internet ini dalam waktu singkat. Akan dicoba lagi secara otomatis, dan biasanya berhasil dalam satu jam.</sys:String>
     <sys:String x:Key="Str_Sync_SyncFull">Server sinkronisasi sedang tidak menerima hal baru. Akan dicoba lagi secara otomatis.</sys:String>
     <sys:String x:Key="Str_Sync_UpToDate">Semua sudah terbaru.</sys:String>
     <sys:String x:Key="Str_Sync_Working">Menyinkronkan.</sys:String>

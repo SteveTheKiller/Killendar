@@ -775,6 +775,7 @@
     <sys:String x:Key="Str_Sync_Asking">Čeká se na potvrzení v druhém zařízení.</sys:String>
     <sys:String x:Key="Str_Sync_Starting">Synchronizace se spouští.</sys:String>
     <sys:String x:Key="Str_Sync_Broke">Při synchronizaci se něco pokazilo. Vaše schůzky jsou tady v bezpečí a synchronizace to zkusí znovu sama.</sys:String>
+    <sys:String x:Key="Str_Sync_TooMany">Z tohoto internetového připojení byla synchronizace za krátkou dobu zapnuta příliš mnohokrát. Zkusí se to znovu automaticky a obvykle se to do hodiny podaří.</sys:String>
     <sys:String x:Key="Str_Sync_SyncFull">Synchronizační server teď nepřijímá nic nového. Zkusí se to znovu automaticky.</sys:String>
     <sys:String x:Key="Str_Sync_UpToDate">Vše je aktuální.</sys:String>
     <sys:String x:Key="Str_Sync_Working">Synchronizuje se.</sys:String>
