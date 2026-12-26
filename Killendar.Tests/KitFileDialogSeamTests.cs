@@ -32,27 +32,19 @@ namespace Killendar.Tests
         // ---- GK-002 ----
 
         [Fact]
-        public async System.Threading.Tasks.Task OneDeadPlaceDropsOnlyItself()
+        public void OneDeadPlaceHoldsUpNoOther()
         {
-            var candidates = new System.Collections.Generic.List<(string? Label, string Path, bool Pinned, bool Check)>
+            var never = new System.Threading.Tasks.TaskCompletionSource<bool>();
+            var places = new System.Collections.ObjectModel.ObservableCollection<PickerPlace>();
+            _ = new PlaceFiller(places)
             {
-                (null, @"C:\ok-one", true, true),
-                (null, @"\\dead\share", true, true),
-                ("Quick", @"C:\quick", false, false),
-                ("D:  Data", @"D:\", false, true),
-            };
-            Func<string, bool> exists = path =>
-            {
-                if (path.StartsWith(@"\\dead")) System.Threading.Thread.Sleep(10000);
-                return true;
-            };
-            // Two seconds, because a full run keeps the machine too busy to start every probe's thread in less.
-            var watch = System.Diagnostics.Stopwatch.StartNew();
-            var kept = await FileDialog.KeepExistingPlacesAsync(candidates, exists, TimeSpan.FromSeconds(2));
-            watch.Stop();
+                Drives = () => new[] { (@"D:\", (string?)null, System.IO.DriveType.Fixed), (@"Z:\", null, System.IO.DriveType.Network) },
+                AskDrive = async drive => { if (drive == @"Z:\") await never.Task; return (true, "Data"); },
+                Exists = path => path.StartsWith(@"\\dead") ? never.Task : System.Threading.Tasks.Task.FromResult(path != @"C:\gone"),
+            }.FillAsync(new[] { @"C:\ok-one", @"\\dead\share", @"C:\gone" });
 
-            Assert.Equal(new[] { @"C:\ok-one", @"C:\quick", @"D:\" }, kept.Select(p => p.Path).ToArray());
-            Assert.True(watch.ElapsedMilliseconds < 8000, "The healthy places waited " + watch.ElapsedMilliseconds + " ms behind the dead one.");
+            Assert.Equal(new[] { @"C:\ok-one", @"\\dead\share", @"D:\", @"Z:\" }, places.Select(p => p.Path).ToArray());
+            Assert.Equal("D:  Data", places[2].Label);
         }
 
         // ---- GK-005 ----

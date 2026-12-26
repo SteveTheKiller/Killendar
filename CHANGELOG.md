@@ -31,6 +31,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, the Year view has the faint lines between its rows of months, and dialogs in the 98SE theme use that theme's font.
 - On Android 16, a reminder also rings when an earlier one is still showing, instead of coming without a sound.
 - On Android, a reminder that you haven't answered is shown again after an update of the app, instead of being gone for good.
+- On Windows, the file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept the list empty for 8 seconds and then left most of it out. On Linux, folders bookmarked in KDE are listed too.
+- On Windows and Linux, closing Killendar in the Trash Polka theme also ends the copy of it that draws the theme's pictures, instead of leaving it running without a window until it's done.
 - The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE. On Windows, the yellow and orange links in About have their gray outline in Light.
 - On Windows and Linux, the window's gray border in the 98SE theme is even on every side. It was missing around the title bar, most of all beside the window buttons.
 - On Windows, a click on the page right under the title bar no longer takes hold of the window.
