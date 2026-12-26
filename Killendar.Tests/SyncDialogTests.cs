@@ -129,6 +129,8 @@ namespace Killendar.Tests
         private static string T(string key, params object[] with) => string.Format(LocaleManager.Loc(key), with);
         private static string[] Read(Pc pc) => Parts((FrameworkElement)pc.Window.Content).OfType<TextBlock>().Select(t => t.Text).Where(t => t.Length > 0).ToArray();
         private static ButtonBase? Find(Pc pc, string text) => Parts((FrameworkElement)pc.Window.Content).OfType<ButtonBase>().FirstOrDefault(b => AutomationProperties.GetName(b) == text || b.Content is string s && s == text || b.Content is TextBlock t && t.Text == text);
+        /// <summary>The way a screen reader does it, which never clicks.</summary>
+        private static void Tick(Pc pc, string key) => ((System.Windows.Automation.Provider.IToggleProvider)System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(Find(pc, T(key))!).GetPattern(System.Windows.Automation.Peers.PatternInterface.Toggle)).Toggle();
         private static void Press(Pc pc, string key, params object[] with)
         {
             string text = T(key, with); var button = Find(pc, text) ?? throw new InvalidOperationException($"There's no \"{text}\". {pc.Says}\n{string.Join("\n", Read(pc))}"); Assert.True(button.IsEnabled, text);
@@ -178,7 +180,7 @@ namespace Killendar.Tests
             Press(pc, "Str_Sync_AddDevice"); On(pc, SyncPage.Invite); Assert.NotNull(pc.Desk.Invitation); Press(pc, "Str_Sync_Back"); On(pc, SyncPage.Status);
             Press(pc, "Str_Sync_NewCode"); On(pc, SyncPage.NewCode); Draw(pc, "setup-8-new-code"); Type(pc, "Str_Sync_HaveCode", "nonsense"); Press(pc, "Str_Sync_Next"); Sees(pc, "Str_Sync_NotACode"); Type(pc, "Str_Sync_HaveCode", code); Press(pc, "Str_Sync_Next"); On(pc, SyncPage.Code);
             Sees(pc, "Str_Sync_CodeNew"); Assert.DoesNotContain(code, Read(pc)); Press(pc, "Str_Sync_CodeSaved"); On(pc, SyncPage.Status); Sees(pc, "Str_Sync_NewCodeCounts");
-            Press(pc, "Str_Sync_TurnOff"); On(pc, SyncPage.TurnOff); Assert.Null(Find(pc, T("Str_Sync_HaveCode"))); Press(pc, "Str_Sync_EndCopy"); Sees(pc, "Str_Sync_EndCopyText"); Draw(pc, "setup-9-turn-off"); Press(pc, "Str_Sync_Back"); On(pc, SyncPage.Status);
+            Press(pc, "Str_Sync_TurnOff"); On(pc, SyncPage.TurnOff); Assert.Null(Find(pc, T("Str_Sync_HaveCode"))); Tick(pc, "Str_Sync_EndCopy"); Sees(pc, "Str_Sync_EndCopyText"); Draw(pc, "setup-9-turn-off"); Press(pc, "Str_Sync_Back"); On(pc, SyncPage.Status);
 
             Press(pc, "Str_Sync_RemoveDevice"); if (pc.Desk.Page != SyncPage.Remove) ((ButtonBase)Find(pc, T("Str_Sync_RemoveDevice") + ", Laptop")!).RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
             On(pc, SyncPage.Remove); Sees(pc, "Str_Sync_RemoveHead", "Laptop"); Draw(pc, "setup-9b-remove"); Press(pc, "Str_Sync_LockOut"); On(pc, SyncPage.Status); Until(() => pc.Desk.Status!.Devices.Count == 1, () => pc.Says);
