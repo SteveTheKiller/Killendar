@@ -183,7 +183,7 @@ namespace Killendar.Tests
         [Fact]
         public void The_app_keeps_a_calendar_to_50_MB()
         {
-            Assert.Equal(50L * 1024 * 1024, Add("Steve-PC").Sync.Host.Allowed);
+            Assert.Equal("50 MB", SyncWriter.InBytes(Add("Steve-PC").Sync.Host.Allowed));
         }
     }
 }

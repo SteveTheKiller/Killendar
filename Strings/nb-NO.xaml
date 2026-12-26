@@ -838,6 +838,7 @@
     <sys:String x:Key="Str_Sync_Last">Sist synkronisert: {0}</sys:String>
     <sys:String x:Key="Str_Sync_Never">Ikke synkronisert ennå.</sys:String>
     <sys:String x:Key="Str_Sync_Space">Brukt plass: {0} av {1}</sys:String>
+    <sys:String x:Key="Str_Sync_SpaceGrows">Brukt plass: {0} av {1}. Etter den første uken øker grensen til {2} når enda en enhet synkroniserer.</sys:String>
     <sys:String x:Key="Str_Sync_Locked">Nye endringer: {0}. Lås opp for å se dem.</sys:String>
     <sys:String x:Key="Str_Sync_Closed">Denne Killendar-filen er ikke åpen lenger. Åpne den og prøv igjen.</sys:String>
     <sys:String x:Key="Str_Sync_NoBackup">Sikkerhetskopien kunne ikke lages, så ingenting ble endret. {0}</sys:String>

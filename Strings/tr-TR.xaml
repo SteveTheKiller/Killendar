@@ -812,6 +812,7 @@
     <sys:String x:Key="Str_Sync_Last">Son senkronizasyon: {0}</sys:String>
     <sys:String x:Key="Str_Sync_Never">Henüz senkronize edilmedi.</sys:String>
     <sys:String x:Key="Str_Sync_Space">Kullanılan alan: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_Sync_SpaceGrows">Kullanılan alan: {0} / {1}. İlk haftadan sonra, ikinci bir cihaz da senkronize olunca sınır {2} olur.</sys:String>
     <sys:String x:Key="Str_Sync_Locked">Yeni değişiklikler: {0}. Görmek için kilidi açın.</sys:String>
     <sys:String x:Key="Str_Sync_Closed">Bu Killendar artık açık değil. Açıp yeniden deneyin.</sys:String>
     <sys:String x:Key="Str_Sync_NoBackup">Yedek alınamadığı için hiçbir şey değiştirilmedi. {0}</sys:String>

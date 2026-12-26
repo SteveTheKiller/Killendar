@@ -804,6 +804,7 @@
     <sys:String x:Key="Str_Sync_Last">Đồng bộ lần cuối: {0}</sys:String>
     <sys:String x:Key="Str_Sync_Never">Chưa đồng bộ lần nào.</sys:String>
     <sys:String x:Key="Str_Sync_Space">Dung lượng đã dùng: {0} trên {1}</sys:String>
+    <sys:String x:Key="Str_Sync_SpaceGrows">Dung lượng đã dùng: {0} trên {1}. Sau tuần đầu tiên, giới hạn tăng lên {2} khi có thêm thiết bị thứ hai đồng bộ.</sys:String>
     <sys:String x:Key="Str_Sync_Locked">Thay đổi mới: {0}. Mở khóa để xem.</sys:String>
     <sys:String x:Key="Str_Sync_Closed">Killendar này không còn mở nữa. Hãy mở nó rồi thử lại.</sys:String>
     <sys:String x:Key="Str_Sync_NoBackup">Không tạo được bản sao lưu nên chưa có gì bị thay đổi. {0}</sys:String>

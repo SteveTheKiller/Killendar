@@ -837,6 +837,7 @@
     <sys:String x:Key="Str_Sync_Last">آخر مزامنة: {0}</sys:String>
     <sys:String x:Key="Str_Sync_Never">لم تتم المزامنة بعد.</sys:String>
     <sys:String x:Key="Str_Sync_Space">المساحة المستخدمة: {0} من {1}</sys:String>
+    <sys:String x:Key="Str_Sync_SpaceGrows">المساحة المستخدمة: {0} من {1}. سيرتفع الحد إلى {2} بعد الأسبوع الأول، بشرط أن يتزامن جهاز ثانٍ أيضًا.</sys:String>
     <sys:String x:Key="Str_Sync_Locked">تغييرات جديدة: {0}. ألغِ القفل لرؤيتها.</sys:String>
     <sys:String x:Key="Str_Sync_Closed">لم يعد هذا الـ Killendar مفتوحًا. افتحه وحاول مرة أخرى.</sys:String>
     <sys:String x:Key="Str_Sync_NoBackup">تعذر إنشاء النسخة الاحتياطية، لذلك لم يتغير شيء. {0}</sys:String>

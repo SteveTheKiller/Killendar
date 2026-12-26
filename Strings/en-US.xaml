@@ -840,6 +840,7 @@
     <sys:String x:Key="Str_Sync_Last">Last synced: {0}</sys:String>
     <sys:String x:Key="Str_Sync_Never">Not synced yet.</sys:String>
     <sys:String x:Key="Str_Sync_Space">Space used: {0} of {1}</sys:String>
+    <sys:String x:Key="Str_Sync_SpaceGrows">Space used: {0} of {1}. The limit grows to {2} after the first week, once a second device syncs too.</sys:String>
     <sys:String x:Key="Str_Sync_Locked">New changes: {0}. Unlock to see them.</sys:String>
     <sys:String x:Key="Str_Sync_Closed">This Killendar isn't open anymore. Open it and try again.</sys:String>
     <sys:String x:Key="Str_Sync_NoBackup">The backup couldn't be made, so nothing was changed. {0}</sys:String>

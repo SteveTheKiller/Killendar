@@ -838,6 +838,7 @@
     <sys:String x:Key="Str_Sync_Last">Utolsó szinkronizálás: {0}</sys:String>
     <sys:String x:Key="Str_Sync_Never">Még nem volt szinkronizálás.</sys:String>
     <sys:String x:Key="Str_Sync_Space">Felhasznált tárhely: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_Sync_SpaceGrows">Felhasznált tárhely: {0} / {1}. Az első hét után, ha egy második eszköz is szinkronizál, a korlát ennyire nő: {2}.</sys:String>
     <sys:String x:Key="Str_Sync_Locked">Új módosítások: {0}. A megtekintésükhöz oldja fel a Killendart.</sys:String>
     <sys:String x:Key="Str_Sync_Closed">Ez a Killendar már nincs megnyitva. Nyissa meg, és próbálja újra.</sys:String>
     <sys:String x:Key="Str_Sync_NoBackup">A biztonsági mentés nem készült el, ezért semmi sem változott. {0}</sys:String>

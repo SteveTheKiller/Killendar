@@ -812,6 +812,7 @@
     <sys:String x:Key="Str_Sync_Last">Dernière synchronisation : {0}</sys:String>
     <sys:String x:Key="Str_Sync_Never">Pas encore de synchronisation.</sys:String>
     <sys:String x:Key="Str_Sync_Space">Espace utilisé : {0} sur {1}</sys:String>
+    <sys:String x:Key="Str_Sync_SpaceGrows">Espace utilisé : {0} sur {1}. Après la première semaine, la limite passe à {2} dès qu'un deuxième appareil se synchronise aussi.</sys:String>
     <sys:String x:Key="Str_Sync_Locked">Nouvelles modifications : {0}. Déverrouillez pour les voir.</sys:String>
     <sys:String x:Key="Str_Sync_Closed">Ce Killendar n'est plus ouvert. Ouvrez-le et réessayez.</sys:String>
     <sys:String x:Key="Str_Sync_NoBackup">La sauvegarde n'a pas pu être créée, donc rien n'a été modifié. {0}</sys:String>

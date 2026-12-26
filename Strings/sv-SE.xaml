@@ -837,6 +837,7 @@
     <sys:String x:Key="Str_Sync_Last">Senaste synkronisering: {0}</sys:String>
     <sys:String x:Key="Str_Sync_Never">Inget har synkroniserats än.</sys:String>
     <sys:String x:Key="Str_Sync_Space">Använt utrymme: {0} av {1}</sys:String>
+    <sys:String x:Key="Str_Sync_SpaceGrows">Använt utrymme: {0} av {1}. Efter den första veckan höjs gränsen till {2} när även en andra enhet synkroniserar.</sys:String>
     <sys:String x:Key="Str_Sync_Locked">Nya ändringar: {0}. Lås upp för att se dem.</sys:String>
     <sys:String x:Key="Str_Sync_Closed">Den här Killendar-filen är inte öppen längre. Öppna den och försök igen.</sys:String>
     <sys:String x:Key="Str_Sync_NoBackup">Säkerhetskopian kunde inte skapas, så ingenting ändrades. {0}</sys:String>

@@ -105,7 +105,7 @@ namespace Killendar.Tests
             }
             internal void Sit()
             {
-                Desk = Sync.Desk(_name); IsClosed = false; Desk.NewFile = title => { Open(title); return Task.FromResult(true); }; var app = new SyncDialogApp(new SyncWriter(LocaleManager.Loc, (d, time) => time ? DateFormatManager.Format(d) + " " + DateFormatManager.Time(d) : DateFormatManager.Format(d), size => size / 1024 / 1024 + " MB"))
+                Desk = Sync.Desk(_name); IsClosed = false; Desk.NewFile = title => { Open(title); return Task.FromResult(true); }; var app = new SyncDialogApp(new SyncWriter(LocaleManager.Loc, (d, time) => time ? DateFormatManager.Format(d) + " " + DateFormatManager.Time(d) : DateFormatManager.Format(d), SyncWriter.InBytes))
                 { Unprotected = () => Bare == null ? null : (T("Str_Sync_NoPassword"), T("Str_Btn_Encrypt"), Bare), Places = [(LocaleManager.Loc("Str_Ctx_RestoreBackup"), () => Opened = "backups")], Update = () => Opened = "update" };
                 Window = new SyncDialog(null, Sync.Host, Desk, app); Window.Closed += (_, _) => IsClosed = true;
             }

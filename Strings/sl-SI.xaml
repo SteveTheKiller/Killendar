@@ -759,6 +759,7 @@
     <sys:String x:Key="Str_Sync_Last">Zadnja sinhronizacija: {0}</sys:String>
     <sys:String x:Key="Str_Sync_Never">Še ni sinhronizirano.</sys:String>
     <sys:String x:Key="Str_Sync_Space">Porabljen prostor: {0} od {1}</sys:String>
+    <sys:String x:Key="Str_Sync_SpaceGrows">Porabljen prostor: {0} od {1}. Po prvem tednu se omejitev poveča na {2}, če se sinhronizira tudi druga naprava.</sys:String>
     <sys:String x:Key="Str_Sync_Locked">Nove spremembe: {0}. Če jih želiš videti, odkleni Killendar.</sys:String>
     <sys:String x:Key="Str_Sync_Closed">Ta Killendar ni več odprt. Odpri ga in poskusi znova.</sys:String>
     <sys:String x:Key="Str_Sync_NoBackup">Varnostne kopije ni bilo mogoče ustvariti, zato ni bilo nič spremenjeno. {0}</sys:String>

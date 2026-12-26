@@ -838,6 +838,7 @@
     <sys:String x:Key="Str_Sync_Last">Остання синхронізація: {0}</sys:String>
     <sys:String x:Key="Str_Sync_Never">Синхронізації ще не було.</sys:String>
     <sys:String x:Key="Str_Sync_Space">Використано місця: {0} з {1}</sys:String>
+    <sys:String x:Key="Str_Sync_SpaceGrows">Використано місця: {0} з {1}. Після першого тижня ліміт зросте до {2}, якщо синхронізується й другий пристрій.</sys:String>
     <sys:String x:Key="Str_Sync_Locked">Нові зміни: {0}. Розблокуйте Killendar, щоб побачити їх.</sys:String>
     <sys:String x:Key="Str_Sync_Closed">Цей Killendar уже не відкритий. Відкрийте його та спробуйте ще раз.</sys:String>
     <sys:String x:Key="Str_Sync_NoBackup">Не вдалося створити резервну копію, тому нічого не змінено. {0}</sys:String>

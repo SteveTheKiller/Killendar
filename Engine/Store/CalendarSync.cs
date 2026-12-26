@@ -17,7 +17,7 @@ namespace Killendar.Services
     internal sealed class CalendarSync : IDisposable
     {
         /// <summary>How much one calendar may take up elsewhere. The server can't tell a calendar from a notepad, so nobody else counts it.</summary>
-        internal const long Allowed = 50L * 1024 * 1024;
+        internal const long Allowed = 50_000_000;
         /// <summary>What a phone's camera opens. The code stands behind it after a #, and a browser never sends that part.</summary>
         internal const string Link = "https://killendar.net/join";
 

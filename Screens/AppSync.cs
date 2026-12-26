@@ -302,6 +302,6 @@ namespace Killendar.Screens
 
         internal SyncWriter SyncWriter => new(Kit.W.Whole,
             (at, time) => DateFormatManager.Format(at) + (time ? " " + DateFormatManager.Time(at) : ""),
-            size => (size / 1024.0 / 1024.0).ToString("0.#", CultureInfo.CurrentCulture) + " MB");
+            SyncWriter.InBytes);
     }
 }

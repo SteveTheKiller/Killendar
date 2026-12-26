@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -86,7 +85,7 @@ namespace Killendar.Shell
 
         private static SyncWriter SyncWords { get; } = new(LocaleManager.Loc,
             (at, time) => time ? DateFormatManager.Format(at) + " " + DateFormatManager.Time(at) : DateFormatManager.Format(at),
-            size => (size / 1024.0 / 1024.0).ToString("0.#", CultureInfo.CurrentCulture) + " MB");
+            SyncWriter.InBytes);
 
         /// <summary>From any thread, and often many times in a row.</summary>
         private void SyncChanged()
