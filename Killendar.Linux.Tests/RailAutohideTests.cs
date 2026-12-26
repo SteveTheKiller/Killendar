@@ -103,6 +103,22 @@ namespace Killendar.Linux.Tests
             Assert.Equal(usual, Place(window, "ContentPane"));
         });
 
+        [Fact]
+        public Task ASecondRightClickOnTheRailClosesItsCard() => On("Left", 1, false, async (real, window) =>
+        {
+            var rail = Place(window, "RailHost");
+            var at = new Point(rail.Center.X, rail.Top + 120);   // the empty stretch above the icons
+            var open = new System.Collections.Generic.List<bool>();
+            for (int click = 0; click < 3; click++)
+            {
+                window.MouseMove(at); window.MouseDown(at, MouseButton.Right); window.MouseUp(at, MouseButton.Right);
+                await Wait(400);
+                open.Add(KillerFamily.Compat.ContextMenu.OpenNow.Count > 0);
+            }
+            KillerFamily.Compat.ContextMenu.CloseOn(window); await Wait(200);
+            Assert.Equal(new[] { true, false, true }, open);
+        });
+
         /// <summary>Only pictures, for somebody to look at.</summary>
         [Theory]
         [InlineData("Dark", "Left", 1.0)]

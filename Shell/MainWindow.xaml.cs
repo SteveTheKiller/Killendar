@@ -137,6 +137,7 @@ namespace Killendar.Shell
         /// dragged into any order.</summary>
         private void InitRailOrder()
         {
+            Controls.FlyoutPlacement.CloseOnSecondRightClick(RailHost);
             RailOrder.Attach(RailStack,
                 new FrameworkElement[] { SettingsButton, ThemeButton, LangButton, ShortcutsButton },
                 new FrameworkElement[] { CategoriesButton, DensityBtn, DateSettingsButton },
