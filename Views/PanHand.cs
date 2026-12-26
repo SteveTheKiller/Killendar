@@ -103,7 +103,7 @@ namespace Killendar.Views
 
         private void OnKeyDown(object sender, KeyEventArgs e)
         {
-            if (e.Key != Key.Space || e.Handled) return;
+            if (e.Key != Key.Space || e.Handled || _passesOn) return;
             if (_spaceArmed && e.IsRepeat) { e.Handled = true; return; }
             if (e.IsRepeat || Keyboard.Modifiers != ModifierKeys.None || !_view.IsMouseOver || TypesSpace(Keyboard.FocusedElement)) return;
             e.Handled = true;
@@ -139,8 +139,18 @@ namespace Killendar.Views
         internal static bool TypesSpace(object? focused) =>
             focused is TextBoxBase or PasswordBox or ComboBox { IsEditable: true };
 
+        // On Linux a key that's passed on goes through the window's preview again, and no hand may catch it a second time.
+        private static bool _passesOn;
+
         /// <summary>The Space the focused control would have had, now that no drag came of it.</summary>
         internal static void PassSpaceOn(UIElement? focused, KeyEventArgs from)
+        {
+            _passesOn = true;
+            try { Pass(focused, from); }
+            finally { _passesOn = false; }
+        }
+
+        private static void Pass(UIElement? focused, KeyEventArgs from)
         {
 #if NET48
             if (focused == null || from.InputSource == null) return;

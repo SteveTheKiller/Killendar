@@ -53,6 +53,28 @@ namespace Killendar.Linux.Tests
             Control? Months() => real.Window.GetVisualDescendants().OfType<Control>().FirstOrDefault(c => c.GetType().Name == "MonthGrid");
         });
 
+        /// <summary>
+        /// Over the calendar, Space waits for a drag, and a tap is passed on to the focused day. Here, whatever is passed on goes
+        /// through the window once more, so it could be caught again and again until the app crashed.
+        /// </summary>
+        [Fact]
+        public Task SpaceOverTheCalendarOpensTheFocusedDayOnce() => RealWindow.Run(async real =>
+        {
+            object calendar = typeof(MainWindow).GetField("_calendar", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(real.Window)!;
+            calendar.GetType().GetMethod("SelectView", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)!.Invoke(calendar, ["Month"]);
+            MonthView? month = null; Control? day = null;
+            await RealWindow.Until(() => (month = real.Window.GetVisualDescendants().OfType<MonthView>().FirstOrDefault(m => m.IsEffectivelyVisible)) != null
+                && (day = month.GetVisualDescendants().OfType<CalendarKeyboard.DayBorder>().Skip(16).FirstOrDefault()) is { Bounds.Height: > 20 }, "the month");
+            int opened = 0; month!.DaySelected += _ => opened++;
+            real.Window.MouseMove(Avalonia.VisualExtensions.TranslatePoint(day!, new Point(20, day!.Bounds.Height - 6), real.Window)!.Value);
+            Assert.True(day.Focus()); RealWindow.Settle();
+            real.Window.KeyPress(Avalonia.Input.Key.Space, Avalonia.Input.RawInputModifiers.None, Avalonia.Input.PhysicalKey.Space, " ");
+            Assert.Equal(0, opened);   // a drag could still follow
+            real.Window.KeyRelease(Avalonia.Input.Key.Space, Avalonia.Input.RawInputModifiers.None, Avalonia.Input.PhysicalKey.Space, " ");
+            RealWindow.Settle();
+            Assert.Equal(1, opened);
+        });
+
         // How far a row of pixels stands out from the one two above it, on average, because the film grain is on both.
         private static double Stands(Avalonia.Media.Imaging.Bitmap picture, Point from, int skip, int count)
         {
