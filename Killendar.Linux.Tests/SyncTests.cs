@@ -1,4 +1,5 @@
 using System.Reflection;
+using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Headless;
@@ -76,12 +77,24 @@ namespace Killendar.Linux.Tests
         private static async Task OnePrinterIsAskedAboutToo(SyncDialog box)
         {
             var only = new System.Printing.PrintQueue("Office");
-            typeof(System.Printing.LocalPrintServer).GetField("_known", BindingFlags.Static | BindingFlags.NonPublic)!
+            // The app asks again after each look, and this computer has no such printer.
+            void Connect() => typeof(System.Printing.LocalPrintServer).GetField("_known", BindingFlags.Static | BindingFlags.NonPublic)!
                 .SetValue(null, Task.FromResult((new List<System.Printing.PrintQueue> { only }, (System.Printing.PrintQueue?)only)));
-            Press(box, T("Str_Sync_Print"));
+            Connect(); Press(box, T("Str_Sync_Print"));
             var open = KillerFamily.Compat.ContextMenu.OpenNow;
             await RealWindow.Until(() => open.Any(m => m.Items.OfType<MenuItem>().Any(i => Equals(i.Header, "Office"))), "the printer's name");
             open.First(m => m.Items.OfType<MenuItem>().Any(i => Equals(i.Header, "Office"))).IsOpen = false;
+
+            // With the mouse, a second click on the button closes the list, and a third opens it with each printer in it once.
+            foreach (bool shown in new[] { true, false, true })
+            {
+                await Task.Delay(400); RealWindow.Settle(); Connect();
+                var button =ButtonOf(box, T("Str_Sync_Print"))!; var top = TopLevel.GetTopLevel(button)!; var at = button.TranslatePoint(new Rect(button.Bounds.Size).Center, top)!.Value;
+                top.MouseMove(at); top.MouseDown(at, Avalonia.Input.MouseButton.Left); top.MouseUp(at, Avalonia.Input.MouseButton.Left);
+                await Task.Delay(400); RealWindow.Settle();
+                Assert.Equal(shown ? 1 : 0, open.Where(m => m.IsOpen).SelectMany(m => m.Items.OfType<MenuItem>()).Count(i => Equals(i.Header, "Office")));
+            }
+            foreach (var menu in open.Where(m => m.IsOpen).ToList()) menu.IsOpen = false;
         }
 
         [Fact]
