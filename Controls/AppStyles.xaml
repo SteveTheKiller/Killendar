@@ -10,7 +10,6 @@
                     xmlns:input="clr-namespace:KillerFamily.Controls"
                     xmlns:kc="clr-namespace:Killendar.Controls"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <input:FilledTextContrastConverter x:Key="FilledTextContrast"/>
     <!-- Chip Toggle: a small on/off pill for picking one of a short row of options (the repeat
          pattern, the weekdays, how a series ends).
 
@@ -22,62 +21,11 @@
          (OutlineButton); a chip wearing it would read as the primary action rather than as a
          setting that is currently on.
 
-         KeyCapBrush is the pane's color without the film grain that 98SE puts on its white panes. -->
-    <Style x:Key="ChipToggle" TargetType="ToggleButton">
-        <Setter Property="Background" Value="{DynamicResource KeyCapBrush}"/>
-        <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
+         The look, the hover and the filled "on" state are the kit's SurfaceToggle. Only the size is this app's. -->
+    <Style x:Key="ChipToggle" TargetType="ToggleButton" BasedOn="{StaticResource SurfaceToggle}">
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="Padding" Value="8,3"/>
         <Setter Property="Margin" Value="0,0,4,4"/>
-        <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="ToggleButton">
-                    <Grid><Border x:Name="borderRing" IsHitTestVisible="False" CornerRadius="{Binding CornerRadius, ElementName=border}" BorderThickness="{Binding BorderThickness, ElementName=border}" BorderBrush="{Binding Background, ElementName=border}" Margin="{Binding Margin, ElementName=border}" Visibility="{Binding Visibility, ElementName=border}" Opacity="{Binding Opacity, ElementName=border}"/><Border x:Name="border" Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{DynamicResource SmallCornerRadius}">
-                        <Grid>
-                            <!-- Grain over the hover fill, under the caption, as on menu rows and card tiles. Inside
-                                 the outline, so the outline stays clean. -->
-                            <Border x:Name="ChipGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource SmallCornerRadius}"
-                                    Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
-                            <ContentPresenter x:Name="caption" Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Grid>
-                    </Border></Grid>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
-                            <Setter TargetName="ChipGrain" Property="Visibility" Value="Visible"/>
-                            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
-                        </Trigger>
-                        <!-- After IsMouseOver so hovering a checked chip does not undo the fill. The grain belongs
-                             to the hover fill only, so the checked fill drops it. -->
-                        <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="ChipGrain" Property="Visibility" Value="Collapsed"/>
-                            <Setter TargetName="border" Property="Background" Value="{DynamicResource PrimaryFillBrush}"/>
-                            <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}"/>
-                            <Setter TargetName="caption" Property="TextElement.Foreground">
-                                <Setter.Value>
-                                    <MultiBinding Converter="{StaticResource FilledTextContrast}">
-                                        <Binding Path="Foreground" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                        <Binding Path="Background" ElementName="border"/>
-                                    </MultiBinding>
-                                </Setter.Value>
-                            </Setter>
-                        </Trigger>
-                        <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Opacity" Value="0.4"/>
-                            <Setter Property="Cursor" Value="Arrow"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
     </Style>
 
     <!-- One outline around a date and its calendar affordance. The calendar glyph is part of the

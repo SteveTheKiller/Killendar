@@ -45,7 +45,7 @@ namespace Killendar.Controls
         private TextBox _rBox = null!, _gBox = null!, _bBox = null!, _hexBox = null!;
         private Border _newSwatch = null!;
         private UniformGrid _savedRow = null!;
-        private Border _replaceBtn = null!;
+        private ToggleButton _replaceBtn = null!;
         private bool _replaceArmed;            // when on, the next swatch click is overwritten, not selected
 
         // SvW is only the fallback before layout; the square takes whatever width the strip leaves.
@@ -238,15 +238,10 @@ namespace Killendar.Controls
             topRow.Children.Add(_newSwatch);
             var eyedrop = new Button
             {
+                Style = Application.Current.TryFindResource("SurfaceButton") as Style,
                 Height = SwatchRowHeight, HorizontalAlignment = HorizontalAlignment.Stretch,
-                Background = R("BackgroundBrush"), BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1),
-                // No Cursor here: the crosshair belongs to the capture window that opens on click.
+                // The crosshair cursor belongs to the capture window that opens on click.
                 Content = CrosshairIcon(), ToolTip = L("Str_TT_Eyedropper", "Pick a color from anywhere on screen"),
-#if NET48
-                Template = MakeBtnTemplate()
-#else
-                Template = KillerFamily.Compat.EyedropperLook.Template(R("InputBorderBrush"))
-#endif
             };
             System.Windows.Automation.AutomationProperties.SetName(eyedrop, L("Str_TT_Eyedropper", "Pick a color from anywhere on screen"));
             eyedrop.Click += (_, _) => RunEyedropper();
@@ -292,9 +287,9 @@ namespace Killendar.Controls
             swActions.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             swActions.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(InputGap) });
             swActions.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            _replaceBtn = Chip(L("Str_Btn_Replace", "Replace"), L("Str_TT_ReplaceSwatch", "Click, then click a swatch to set it to the current color"),
+            _replaceBtn = Chip<ToggleButton>("SurfaceToggle", L("Str_Btn_Replace", "Replace"), L("Str_TT_ReplaceSwatch", "Click, then click a swatch to set it to the current color"),
                 () => { _replaceArmed = !_replaceArmed; UpdateReplaceChip(); RebuildSavedRow(); });
-            var resetBtn = Chip(L("Str_Btn_Reset", "Reset"), L("Str_TT_ResetSwatches", "Reset swatches to defaults"),
+            var resetBtn = Chip<Button>("SurfaceButton", L("Str_Btn_Reset", "Reset"), L("Str_TT_ResetSwatches", "Reset swatches to defaults"),
                 () => { StoreSaved([.. DefaultSwatches]); _replaceArmed = false; UpdateReplaceChip(); RebuildSavedRow(); });
             Grid.SetColumn(resetBtn, 2);
             swActions.Children.Add(_replaceBtn);
@@ -416,8 +411,7 @@ namespace Killendar.Controls
         private void UpdateReplaceChip()
         {
             if (_replaceBtn is null) return;
-            _replaceBtn.Background = _replaceArmed ? R("RowSelectedBrush") : R("ChipFaceBrush");
-            _replaceBtn.SetResourceReference(Border.BorderBrushProperty, _replaceArmed ? "PrimaryBrush" : "InputBorderBrush");
+            _replaceBtn.IsChecked = _replaceArmed;
         }
 
         private void RebuildSavedRow()
@@ -538,13 +532,9 @@ namespace Killendar.Controls
             var ring = new Ellipse { Width = 15, Height = 15, StrokeThickness = 2,
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
                 Fill = Brushes.Transparent };
+            // In the accent, as KillerPDF's is, so the eyedropper reads as a tool.
             foreach (var shape in new FrameworkElement[] { vertical, horizontal, ring })
-#if !NET48
-                shape.SetResourceReference(shape is Ellipse ? Shape.StrokeProperty : Shape.FillProperty, "PrimaryBrush");   // the button's resting color
-#else
-                shape.SetBinding(shape is Ellipse ? Shape.StrokeProperty : Shape.FillProperty,
-                    new Binding("Foreground") { RelativeSource = new RelativeSource(RelativeSourceMode.FindAncestor, typeof(Button), 1) });
-#endif
+                shape.SetResourceReference(shape is Ellipse ? Shape.StrokeProperty : Shape.FillProperty, "PrimaryBrush");
             g.Children.Add(vertical);
             g.Children.Add(horizontal);
             g.Children.Add(ring);
@@ -569,21 +559,17 @@ namespace Killendar.Controls
         }
 
         /// <summary>A swatch action chip, stretched to its half of the even pair under the
-        /// swatches and as tall as the fields above. ChipFaceBrush is the gray button's own fill, lighter
-        /// than the card and without the film grain that 98SE puts on its white panes.</summary>
-        private Border Chip(string text, string tip, Action invoke)
+        /// swatches and as tall as the fields above. The style is the kit's, so it looks and hovers like
+        /// every other gray button.</summary>
+        private static T Chip<T>(string style, string text, string tip, Action invoke) where T : ButtonBase, new()
         {
-            var b = new Border { Height = FieldHeight, CornerRadius = new CornerRadius(3), Cursor = Cursors.Hand,
-                BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1), Background = R("ChipFaceBrush"),
+            var b = new T { Style = Application.Current.TryFindResource(style) as Style,
+                Height = FieldHeight, HorizontalAlignment = HorizontalAlignment.Stretch, FontSize = 11,
                 Padding = new Thickness(6, 0, 6, 0), ToolTip = tip,
-                Child = new TextBlock { Text = text, Foreground = R("TextBrush"), FontSize = 11,
-                    TextTrimming = TextTrimming.CharacterEllipsis,
-                    HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } };
-            // Unified hover, respecting Replace's armed highlight.
-            b.MouseEnter += (_, _) => { if (b != _replaceBtn || !_replaceArmed) b.Background = R("ChipHoverBrush"); };
-            b.MouseLeave += (_, _) => { b.Background = (b == _replaceBtn && _replaceArmed) ? R("RowSelectedBrush") : R("ChipFaceBrush"); };
-            b.MouseLeftButtonUp += (_, _) => invoke();
-            KeyStop(b, text, tip, invoke);
+                Content = new TextBlock { Text = text, TextTrimming = TextTrimming.CharacterEllipsis } };
+            System.Windows.Automation.AutomationProperties.SetName(b, text);
+            System.Windows.Automation.AutomationProperties.SetHelpText(b, tip);
+            b.Click += (_, _) => invoke();
             return b;
         }
 
@@ -598,27 +584,6 @@ namespace Killendar.Controls
             sv.SetValue(ScrollViewer.VerticalAlignmentProperty, VerticalAlignment.Center);
             b.AppendChild(sv);
             return new ControlTemplate(typeof(TextBox)) { VisualTree = b };
-        }
-
-        private static ControlTemplate MakeBtnTemplate()
-        {
-            var bf = new FrameworkElementFactory(typeof(Border), "face");
-            foreach (var pair in new[] { (Border.BackgroundProperty, "Background"), (Border.BorderBrushProperty, "BorderBrush"), (Border.BorderThicknessProperty, "BorderThickness") })
-                bf.SetBinding(pair.Item1, new Binding(pair.Item2) { RelativeSource = new RelativeSource(RelativeSourceMode.TemplatedParent) });
-            bf.SetValue(Border.CornerRadiusProperty, new CornerRadius(4));
-            var cp = new FrameworkElementFactory(typeof(ContentPresenter));
-            cp.SetValue(ContentPresenter.HorizontalAlignmentProperty, HorizontalAlignment.Center);
-            cp.SetValue(ContentPresenter.VerticalAlignmentProperty, VerticalAlignment.Center);
-            bf.AppendChild(cp);
-            var t = new ControlTemplate(typeof(Button)) { VisualTree = bf };
-            // The crosshair rests in the accent, as KillerPDF's does, so the eyedropper reads as a tool.
-            var normal = new Trigger { Property = ButtonBase.IsPressedProperty, Value = false };
-            normal.Setters.Add(new Setter(Control.ForegroundProperty, R("PrimaryBrush")));
-            t.Triggers.Add(normal);
-            var hover = new Trigger { Property = UIElement.IsMouseOverProperty, Value = true };
-            hover.Setters.Add(new Setter(Border.BackgroundProperty, R("InputBorderBrush"), "face"));
-            t.Triggers.Add(hover);
-            return t;
         }
 #endif
 

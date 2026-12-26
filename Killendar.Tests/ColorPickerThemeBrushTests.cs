@@ -33,10 +33,12 @@ namespace Killendar.Tests
             try
             {
                 var dialog = new ColorPickerDialog(null, Colors.SteelBlue);
-                var replace = Find(dialog, "Replace");
-                for (int i = 0; i < 2; i++)
-                    replace.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left)
-                        { RoutedEvent = UIElement.MouseLeftButtonUpEvent });
+                var replace = (System.Windows.Controls.Primitives.ToggleButton)Find(dialog, "Replace");
+                foreach (bool armed in new[] { true, false })
+                {
+                    replace.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                    Assert.Equal(armed, replace.IsChecked);
+                }
                 dialog.Close();
             }
             finally

@@ -239,11 +239,10 @@ namespace Killendar.Controls
             var label = Text(glyph, "TextBrush", 10, "Segoe MDL2 Assets");
             label.HorizontalAlignment = HorizontalAlignment.Center;
             label.VerticalAlignment = VerticalAlignment.Center;
-            var button = new Button { Content = label, Cursor = Cursors.Hand, IsEnabled = enabled, Background = Brushes.Transparent };
-            PrepareButton(button);
+            var button = new Button { Content = label, IsEnabled = enabled, Padding = new Thickness(0) };
+            button.SetResourceReference(FrameworkElement.StyleProperty, "ToolbarButton");
+            button.FocusVisualStyle = AccessibleControls.FocusStyleFor(button);
             AutomationProperties.SetName(button, name);
-            button.MouseEnter += (_, _) => button.SetResourceReference(Control.BackgroundProperty, "RowHoverBrush");
-            button.MouseLeave += (_, _) => button.Background = Brushes.Transparent;
             button.Click += (_, e) => { e.Handled = true; if (button.IsEnabled) click(); };
             return button;
         }

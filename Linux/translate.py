@@ -15,7 +15,7 @@ def _languages():
 _languages()
 CONTROLS={'WordmarkFont','WordmarkAccentFont','BrandSansFont','PrimaryButton','OutlineButton','BareButton','DarkTextBox','TextBox','DialogPickerTextBox','ComboBox','ComboBoxItem','DarkComboItem','DarkComboBox',
  'PickerPlaceRow','PickerRow','PickerName','PickerMeta','PickerViewBtn','PickerColBtn','RowTemplate','IconTemplate','DetailsTemplate','PanelStack','PanelListCols','PanelIconGrid','DarkDataGridRow','DarkDataGridCell',
- 'RailButton','ChromeButton','ChromeCloseButton','SurfaceButton','MenuGlyph','MenuIcon','CardMenu','CardSlot','CardLabel','CardCaptionWidth','CardQuickButton','CardSwatch','CardSegment','CardToggle','OverlayCloseButton',
+ 'RailButton','ChromeButton','ChromeCloseButton','SurfaceButton','SurfaceToggle','MenuGlyph','MenuIcon','CardMenu','CardSlot','CardLabel','CardCaptionWidth','CardQuickButton','CardSwatch','CardSegment','CardToggle','OverlayCloseButton',
  'ToolbarButton','CheckBox','RadioButton','ThemeRadio','ThemeCheck','AccentDot','PanelMenuItem','DialogCard','Card','DangerRed','WarningAmber','InfoBlue','KsToggle','TitleNameButton','FlyoutCard','FlyoutGrain',
  'MenuRowButton','SidebarResizeGrip','SidebarFadeBase','SidebarFadeTop','SidebarFadeBottom','RailButtonHost','CheckRow','DangerCloseButton',
  'ScrollCueBase','ScrollTopCue','ScrollBottomCueBrush','ScrollBottomCue','ScrollLeftCueBrush','ScrollLeftCue','ScrollRightCue'}
@@ -46,9 +46,8 @@ def level(p):
     return e
 w.load=level
 w.run('Controls.xaml (used part)',lambda:w.dictionary('Controls/Controls.xaml',CONTROLS))
-# A style cannot name an element of the template it styles, so the caption finds the chip's face as its nearest Border.
 # Windows contrast themes have no Linux counterpart, so the view tabs' two styles for them go.
-w.run('AppStyles.xaml',but(lambda:w.dictionary('Controls/AppStyles.xaml'),('<Binding Path="Background" ElementName="border"/>','<Binding Path="Background" RelativeSource="{RelativeSource AncestorType=Border}"/>'),
+w.run('AppStyles.xaml',but(lambda:w.dictionary('Controls/AppStyles.xaml'),
  ('''    <Style Selector="^[a11y:HighContrastResources.IsActive=True] /template/ controls|TabSurfaceBorder#tabBd">
       <Setter Property="MenuBackground" Value="{DynamicResource TabInactiveBrush}"/>
     </Style>

@@ -71,12 +71,14 @@ namespace Killendar.Tests
         public void EveryPickerControlIsAFocusableNamedStop() => PickerUi.Run(() =>
         {
             var dialog = new ColorPickerDialog(null, Colors.SteelBlue);
-            var stops = Descendants(dialog).OfType<Border>().Where(b => b.Focusable).ToList();
+            var stops = Descendants(dialog).OfType<FrameworkElement>()
+                .Where(b => b.Focusable && b is Border or System.Windows.Controls.Primitives.ButtonBase).ToList();
             var names = stops.Select(AutomationProperties.GetName).ToList();
             Assert.Contains("Saturation and brightness", names);
             Assert.Contains("Hue", names);
-            Assert.Contains("Replace", names);
-            Assert.Contains("Reset", names);
+            // Replace stays on until it is used, so it is the kit's toggle. Reset acts at once.
+            Assert.IsType<System.Windows.Controls.Primitives.ToggleButton>(stops[names.IndexOf("Replace")]);
+            Assert.IsType<Button>(stops[names.IndexOf("Reset")]);
             Assert.Equal(9, names.Count(n => n.Length == 7 && n[0] == '#'));
             Assert.All(stops, b => Assert.True(KeyboardNavigation.GetIsTabStop(b)));
             dialog.Close();
