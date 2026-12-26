@@ -14,7 +14,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A calendar with an appointment in a time zone that your computer doesn't know shows all of them now, instead of none.
 - A repeating appointment that you turn into a single one no longer leaves its changed dates behind, where they couldn't be edited.
 - On Windows, a fast spin of the mouse wheel scrolls the calendar, lists and dialogs the whole way, instead of losing turns while Killendar is busy. Each turn also moves the agenda, week, day and year views further.
-- On Linux with Wayland, the Orca screen reader finds Killendar, and on every desktop it speaks Killendar's messages, names each control as you move to it with the keyboard, and reads a button by its caption instead of its tooltip. On Windows too, the date and time that quick add reads from your text are announced when you stop typing.
+- On Linux with Wayland, the Orca screen reader finds Killendar, and on every desktop it speaks Killendar's messages, names each control as you move to it with the keyboard, and reads a button by its caption instead of its tooltip. The arrow keys walk the language and theme menus from the first press. On Windows too, the date and time that quick add reads from your text are announced when you stop typing.
 - On Linux, Space no longer crashes Killendar when a day or an appointment has the keyboard and the mouse is over the calendar.
 - On Linux, a reminder that closes while you type in the main window no longer takes the keyboard and your selection away. With Wayland, a new reminder brings the open reminder window back in front of the calendar.
 - On Linux, the tooltip of a button at the bottom of the screen opens above the pointer. It covered the button and took the click.
@@ -35,6 +35,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Windows and Linux, the window's gray border in the 98SE theme is even on every side. It was missing around the title bar, most of all beside the window buttons.
 - On Windows, a click on the page right under the title bar no longer takes hold of the window.
 - A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again.
+- On Windows and Linux, gray buttons such as Cancel stand out from the pane, card or window behind them in every theme. In most themes, they had the same color as the pane they were on.
 - The Trash Polka theme has a name in every language, and so do the other themes in Hindi, Indonesian and Persian. An exported web page names its themes and accent colors in your language too.
 - The Windows setup message has its three lines in Hungarian, Slovenian and Vietnamese too, and Polish has the missing space before "Killer Tools" in About.
 
