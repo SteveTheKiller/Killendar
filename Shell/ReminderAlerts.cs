@@ -48,7 +48,9 @@ namespace Killendar.Shell
                 {
                     // A closed window stays closed until another reminder comes due.
                     _lockedShown = count;
+                    var open = _remindersWindow;
                     ReminderWindow().ShowLockedCount(count);
+                    BringForward(open);
                     Alert();
                     _tray.Notify(AppInfo.DisplayName, string.Format(Loc("Str_Rem_Locked"), count));
                 }
@@ -68,9 +70,11 @@ namespace Killendar.Shell
             bool fresh = !keys.IsSubsetOf(_shownReminders);
             _shownReminders = keys;
             if (_remindersWindow == null && !fresh) return;   // closed by the user; wait for a new one
+            var before = _remindersWindow;
             ReminderWindow().ShowReminders(due, Describe);
             if (fresh)
             {
+                BringForward(before);
                 Alert();
                 // In the tray the reminders window still shows; the balloon says where it came from.
                 // Windows keeps notifications in Action Center and its own database, outside the
@@ -128,6 +132,15 @@ namespace Killendar.Shell
             _remindersWindow = window;
             window.Show();
             return window;
+        }
+
+        /// <summary>The window stays above all others on Windows and X11. Wayland has no such thing, so there one that was already
+        /// open can be behind this window.</summary>
+        private void BringForward(RemindersWindow? open)
+        {
+#if !NET48
+            if (open != null) InFront.Of(open, this);
+#endif
         }
 
         private static void Alert()

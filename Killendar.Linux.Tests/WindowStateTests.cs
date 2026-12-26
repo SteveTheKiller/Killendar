@@ -2,6 +2,7 @@ using System.Reflection;
 using Avalonia.Controls;
 using Killendar.Controls;
 using Killendar.Features;
+using Killendar.Models;
 using Killendar.Services;
 using Killendar.Shell;
 using KillerFamily.Windowing;
@@ -241,6 +242,52 @@ namespace Killendar.Linux.Tests
                 reminder.Close();
                 Avalonia.Headless.HeadlessWindowExtensions.SetRenderScaling(real.Window, 1);
                 RealWindow.Settle();
+            }
+        });
+
+        /// <summary>Wayland has no window that stays on top, so a reminder window left open is behind the calendar once that was clicked. What
+        /// comes due next belongs in front of it. The calendar is its parent only for a moment: minimizing a parent hides its child too.</summary>
+        [Fact]
+        public Task ASecondReminderBringsTheOpenWindowForward() => RealWindow.Run(async real =>
+        {
+            const BindingFlags inside = BindingFlags.Instance | BindingFlags.NonPublic;
+            var store = (EventStore)typeof(MainWindow).GetField("_store", inside)!.GetValue(real.Window)!;
+            void Check() { typeof(MainWindow).GetMethod("CheckReminders", inside)!.Invoke(real.Window, null); RealWindow.Settle(); }
+            RemindersWindow? Open() => (RemindersWindow?)typeof(MainWindow).GetField("_remindersWindow", inside)!.GetValue(real.Window);
+            static CalendarEvent Due(string title) => new() { Title = title, Start = DateTime.Now.AddMinutes(-1), End = DateTime.Now.AddHours(1), ReminderMinutes = 0 };
+            CalendarEvent first = Due("First"), second = Due("Second"), third = Due("Third");
+            var told = new List<(Avalonia.Controls.Window, Avalonia.Controls.Window?)>();
+            var tell = InFront.SetParent;
+            InFront.SetParent = (window, parent) => { told.Add((window, parent)); tell(window, parent); };
+            var dialog = new Avalonia.Controls.Window();
+            try
+            {
+                store.Add(first);
+                Check();
+                var reminder = Assert.IsType<RemindersWindow>(Open());
+                Check();   // nothing new
+                Assert.Empty(told);
+
+                store.Add(second);
+                Check();
+                Assert.Same(reminder, Open());
+                Assert.Equal((reminder, real.Window), Assert.Single(told));
+                await RealWindow.Until(() => told.Count > 1, "the calendar to let go of it");
+                Assert.Equal((reminder, null), told[1]);
+
+                // Wayland puts both in the middle, and a question must not be covered.
+                dialog.Show(real.Window);
+                RealWindow.Settle();
+                store.Add(third);
+                Check();
+                Assert.Equal(2, told.Count);
+            }
+            finally
+            {
+                InFront.SetParent = tell;
+                dialog.Close();
+                foreach (var one in new[] { first, second, third }) store.Delete(one.Id);
+                Check();
             }
         });
 
