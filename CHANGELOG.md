@@ -18,6 +18,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, Space no longer crashes Killendar when a day or an appointment has the keyboard and the mouse is over the calendar.
 - On Linux, a reminder that closes while you type in the main window no longer takes the keyboard and your selection away. With Wayland, a new reminder brings the open reminder window back in front of the calendar.
 - On Linux, the tooltip of a button at the bottom of the screen opens above the pointer. It covered the button and took the click.
+- On Linux, the first tooltip in a window that opens under the mouse shows at the mouse instead of in the window's corner. With X11 and no compositor, menus and dialogs no longer have a white box around them.
 - On Linux, a maximized window comes back maximized from the tray and still knows its normal size, and with Wayland, Killendar opens maximized if you closed it that way. Under X11, a minimized window that was tiled, or as tall as the screen, also comes back that way.
 - On Linux with a scaled display under X11, the window no longer jumps left when the side panel opens, and reminders appear in the bottom right corner.
 - On Linux in Arabic, Hebrew, Persian and Urdu, menus such as the theme and language menus open beside their buttons instead of a menu's width too far left, and right-click menus open at the pointer. A period behind a name or a number no longer jumps to its right.
