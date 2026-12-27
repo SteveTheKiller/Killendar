@@ -47,6 +47,7 @@
 
     <Style x:Key="DropdownButton" TargetType="Button" BasedOn="{StaticResource SurfaceButton}">
         <Setter Property="Background" Value="{DynamicResource ComboFieldBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="Template">

@@ -50,28 +50,28 @@ namespace Killendar.Tests
             }
         });
 
-        // The accent can't be told from the hovered gray in some themes, so the crosshair takes the words' color there.
+        // An accent can't be told from the gray in some themes, so the crosshair has the color of the words on a gray button.
         [Fact]
-        public void TheCrosshairTakesTheTextColorUnderThePointer() => PickerUi.Run(() =>
+        public void TheCrosshairHasTheColorOfTheWordsOnAGrayButton() => PickerUi.Run(() =>
         {
             var resources = Application.Current.Resources;
-            var saved = resources.Contains("ChipAccentBrush") ? resources["ChipAccentBrush"] : null;
-            var accent = new SolidColorBrush(Colors.Teal);
-            resources["ChipAccentBrush"] = accent;
+            var saved = resources.Contains("SecondaryTextBrush") ? resources["SecondaryTextBrush"] : null;
+            var words = new SolidColorBrush(Colors.Teal);
+            resources["SecondaryTextBrush"] = words;
             try
             {
                 var dialog = new ColorPickerDialog(null, Colors.SteelBlue);
                 var eyedrop = (Button)Find(dialog, "Pick a color from anywhere on screen");
                 Brush Crosshair() => ((Grid)eyedrop.Content).Children.OfType<System.Windows.Shapes.Rectangle>().First().Fill;
                 void Move(RoutedEvent e) => eyedrop.RaiseEvent(new MouseEventArgs(Mouse.PrimaryDevice, 0) { RoutedEvent = e });
-                Assert.Same(accent, Crosshair());
+                Assert.Same(words, Crosshair());
                 Move(UIElement.MouseEnterEvent);
-                Assert.Equal(dialog.TryFindResource("TextBrush"), Crosshair());
+                Assert.Same(words, Crosshair());
                 Move(UIElement.MouseLeaveEvent);
-                Assert.Same(accent, Crosshair());
+                Assert.Same(words, Crosshair());
                 dialog.Close();
             }
-            finally { if (saved == null) resources.Remove("ChipAccentBrush"); else resources["ChipAccentBrush"] = saved; }
+            finally { if (saved == null) resources.Remove("SecondaryTextBrush"); else resources["SecondaryTextBrush"] = saved; }
         });
 
         private static FrameworkElement Find(DependencyObject root, string name)
