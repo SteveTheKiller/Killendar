@@ -74,6 +74,20 @@ namespace Killendar.Screens.Tests
             }, Busy);
         }
 
+        [Fact]
+        public Task TheWholeQuestionFitsAPhoneOnItsSide() => Phone.Run(phone =>
+        {
+            var w = phone.App.Kit.W;
+            _ = Dialogs.Ask(phone.App, w.Of("Cat_DeleteHead", "Blue"), w["Cat_DeleteBody"], "trash", w["Btn_Delete"]);
+            phone.Settle();
+            phone.Picture("delete-landscape");
+            foreach (string key in new[] { "Btn_Cancel", "Btn_Delete" })
+            {
+                var button = phone.Find(w[key]);
+                Assert.True(new Rect(0, 0, 720, 360).Contains(new Rect(button.TranslatePoint(default, phone.Window)!.Value, button.Bounds.Size)), key);
+            }
+        }, () => { Busy(); Settings.Set("Theme", "Black"); }, 720, 360);
+
         // A thumb that means one of the two answers can't reach the other, and every language's word fits on its line.
         [Fact]
         public async Task CancelIsFarFromTheAnswerThatDeletesInEveryLanguage()
