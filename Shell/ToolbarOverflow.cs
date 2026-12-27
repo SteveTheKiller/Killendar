@@ -163,7 +163,7 @@ namespace Killendar.Shell
             // Cache each visible item's width. A collapsed element reports 0, so only ever record
             // from a frame where it is actually showing.
             // In the title bar the tabs and the bar's room are in the tab host's own units, which carry the app size.
-            double scale = _appScale > 0 ? _appScale : 1;
+            double scale = BarScale;
             foreach (var s in _shed)
             {
                 if (s.Shed || s.Element.ActualWidth <= 0) continue;

@@ -119,11 +119,11 @@ namespace Killendar.Linux.Tests
                     Assert.Same(host, band.Parent);
                     double[] widths = [.. tabs.Select(t => t.Bounds.Width)]; string all = $"{wide}: {string.Join(", ", widths)} in {host.Bounds.Width}";
                     Assert.True(widths.Max() - widths.Min() < 0.6, all);
-                    // The bar's width is in the window's pixels, the tabs' in their own, which carry the app size.
-                    double free = host.Bounds.Width - widths.Sum() * size;
+                    // The bar's width is in the window's pixels, the tabs' in their own, which carry the app size. In 98SE they don't.
+                    double bar = theme == Theme.SE98 ? 1 : size, free = host.Bounds.Width - widths.Sum() * bar;
                     Assert.True(free > 119, $"{all} leaves {free} to drag by");
                     // All the room there is, until each is as wide as it gets in a row of its own.
-                    Assert.True(widths[0] >= 199 || free < 120 + 6 * size, $"{all} leaves {free} unused");
+                    Assert.True(widths[0] >= 199 || free < 120 + 6 * bar, $"{all} leaves {free} unused");
                     foreach (var tab in tabs)
                     {
                         var label = ((Grid)((Grid)tab.Content!).Children[1]).Children.OfType<TextBlock>().Single(); Assert.True(label.IsVisible);
@@ -151,6 +151,54 @@ namespace Killendar.Linux.Tests
                 }
             }
             finally { Size(scale); real.Window.Width = 1200; Speak(before.Item2); ThemeManager.Apply(before.Item1); await Rest(); }
+        });
+
+        /// <summary>98SE's title bar, its buttons and the tabs in it keep their size at every app size, and the page under it
+        /// grows. In the other themes the bar and its tabs grow too. A theme picked at a larger size changes that at once.</summary>
+        [Fact]
+        public Task The98SETitleBarKeepsItsSize() => RealWindow.Run(async real =>
+        {
+            const BindingFlags inside = BindingFlags.Instance | BindingFlags.NonPublic;
+            var before = ThemeManager.Current; double scale = (double)typeof(MainWindow).GetField("_appScale", inside)!.GetValue(real.Window)!;
+            async Task Size(double to) { typeof(MainWindow).GetMethod("ApplyAppScale", inside)!.Invoke(real.Window, [to, false]); await Rest(); }
+            async Task Pick(Theme to) { ThemeManager.Apply(to); await Rest(); }
+            async Task Rest() { for (int i = 0; i < 10; i++) { await Task.Delay(30); RealWindow.Settle(); } }
+            // How large a part is in the window's own pixels.
+            Size Drawn(string name)
+            {
+                var of = real.Named<Control>(name);
+                Point At(double x, double y) => Avalonia.VisualExtensions.TranslatePoint(of, new Point(x, y), real.Window)!.Value;
+                return new Size(Math.Abs(At(of.Bounds.Width, 0).X - At(0, 0).X), At(0, of.Bounds.Height).Y - At(0, 0).Y);
+            }
+            double Bar() => real.Named<Grid>("RootGrid").RowDefinitions[0].ActualHeight;
+            string[] marks = ["MinimizeBtn", "MaximizeBtn", "CloseBtn", "KillendarsButton"];
+            try
+            {
+                real.Window.Width = 1700;
+                await Pick(Theme.SE98); await Size(1);
+                var buttons = marks.Select(Drawn).ToArray(); double tab = Drawn("TabMonth").Height, page = Drawn("NewEventBtn").Height;
+                foreach (double size in new[] { 0.8, 1.25, 1.5 })
+                {
+                    await Size(size);
+                    real.Shoot($"98-bar-{size * 100:0}");
+                    Assert.Same(real.Named<Grid>("TitleToolbarHost"), real.Named<Control>("ViewTabBand").Parent);
+                    Assert.Equal(27, Bar(), 0.1);
+                    Assert.Equal(buttons, marks.Select(Drawn).ToArray());
+                    Assert.Equal(tab, Drawn("TabMonth").Height, 0.1);
+                    Assert.Equal(page * size, Drawn("NewEventBtn").Height, 1.0);
+                }
+                await Size(1.25);
+                await Pick(Theme.Light);
+                Assert.Equal(36, Bar(), 0.1);
+                double large = Drawn("TabMonth").Height;
+                await Pick(Theme.SE98);
+                Assert.Equal(27, Bar(), 0.1); Assert.Equal(tab, Drawn("TabMonth").Height, 0.1);
+                await Pick(Theme.Light);
+                Assert.Equal(36, Bar(), 0.1); Assert.Equal(large, Drawn("TabMonth").Height, 0.1);
+                await Size(1);
+                Assert.Equal(29, Bar(), 0.1); Assert.True(large > Drawn("TabMonth").Height + 6);
+            }
+            finally { await Size(scale); real.Window.Width = 1200; await Pick(before); }
         });
 
         /// <summary>98SE has the view tabs in the title bar and the toolbar on the card too, at every app size.</summary>
@@ -182,8 +230,8 @@ namespace Killendar.Linux.Tests
                             var tab = real.Named<Button>("Tab" + other); var label = ((Grid)((Grid)tab.Content!).Children[1]).Children.OfType<TextBlock>().Single();
                             var clip = tab.GetVisualDescendants().OfType<Avalonia.Controls.Presenters.ContentPresenter>().First();
                             Assert.True(label.Bounds.Height <= clip.Bounds.Height + 0.6, $"{size}, {view} open: \"{other}\" is {label.Bounds.Height} tall in a tab with room for {clip.Bounds.Height}");
-                            // The open tab covers the toolbar's two raised rows.
-                            if (other == view) Assert.InRange(Y(tab, tab.Bounds.Height) - cardTop.Value, 2 * size - 1, 2 * size + 1);
+                            // The open tab covers the toolbar's two raised rows, a pixel each at these sizes.
+                            if (other == view) Assert.InRange(Y(tab, tab.Bounds.Height) - cardTop.Value, 1.9, 3);
                             var month = ((Grid)((Grid)real.Named<Button>("TabMonth").Content!).Children[1]).Children.OfType<TextBlock>().Single();
                             Assert.InRange(Y(label, 0) - Y(month, 0), -0.6, 0.6);
                         }

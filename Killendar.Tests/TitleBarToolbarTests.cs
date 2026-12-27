@@ -237,6 +237,28 @@ namespace Killendar.Tests
                     Assert.True(one >= 199 || free < 126, $"at {wide} the tabs are {one} wide and leave {free} unused");
                     AssertNames(window, shown: true);
                 }
+
+                // At a larger app size the bar and its tabs grow with the page. 98SE's keep their size, and the open tab
+                // still joins the page, which has grown under it.
+                window.Width = 1800;
+                var apply = typeof(MainWindow).GetMethod("ApplyAppScale", BindingFlags.Instance | BindingFlags.NonPublic)!;
+                double caption = Named<FrameworkElement>(window, "CloseBtn").ActualHeight;
+                foreach (double size in new[] { 1.25, 1.5 })
+                {
+                    apply.Invoke(window, new object[] { size, false });
+                    Settle();
+                    Assert.Equal(se98 ? 27 : Math.Round(29 * size), barRow.ActualHeight, 1);
+                    Assert.Equal(caption, Named<FrameworkElement>(window, "CloseBtn").ActualHeight, 1);
+                    if (!se98) continue;
+                    foreach (var view in Views)
+                    {
+                        calendar.SelectView(view);
+                        Settle();
+                        Assert.Same(barParent, band.Parent);
+                        AssertJoins(window, view);
+                        AssertFaceClearsBarTop(window, view, se98);
+                    }
+                }
             }
             finally
             {
