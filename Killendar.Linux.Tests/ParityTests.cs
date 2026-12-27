@@ -830,6 +830,56 @@ namespace Killendar.Linux.Tests
             finally { Size(scale); real.Window.Width = 1200; ThemeManager.Apply(before); calendar.SelectView("Month"); RealWindow.Settle(); }
         });
 
+        /// <summary>Windows 98's tabs have both top corners cut on the diagonal: the white top row starts two lines in from the white
+        /// left edge, and the row under it one. A line is a whole number of pixels at every app size, so none is blurred.</summary>
+        [Theory]
+        [InlineData(1.0, 1)]
+        [InlineData(1.25, 1)]
+        [InlineData(1.5, 2)]
+        public Task The98SETabsHaveCutTopCorners(double size, int line) => RealWindow.Run(async real =>
+        {
+            const BindingFlags inside = BindingFlags.Instance | BindingFlags.NonPublic;
+            var before = ThemeManager.Current; double scale = (double)typeof(MainWindow).GetField("_appScale", inside)!.GetValue(real.Window)!;
+            void Size(double to) => typeof(MainWindow).GetMethod("ApplyAppScale", inside)!.Invoke(real.Window, [to, false]);
+            var calendar = (Killendar.Features.CalendarController)typeof(MainWindow).GetField("_calendar", inside)!.GetValue(real.Window)!;
+            try
+            {
+                ThemeManager.Apply(Theme.SE98); Size(size); real.Window.Width = 1200 * size; calendar.SelectView("Week");
+                for (int i = 0; i < 20; i++) { RealWindow.Settle(); await Task.Delay(25); }
+                real.Shoot($"98-corners-{size * 100:0}");
+                using var picture = real.Window.CaptureRenderedFrame()!;
+                int wide = picture.PixelSize.Width, tall = (int)(60 * size);
+                var all = new byte[wide * tall * 4];
+                var pin = System.Runtime.InteropServices.GCHandle.Alloc(all, System.Runtime.InteropServices.GCHandleType.Pinned);
+                try { picture.CopyPixels(new PixelRect(0, 0, wide, tall), pin.AddrOfPinnedObject(), all.Length, wide * 4); }
+                finally { pin.Free(); }
+                bool White(int x, int y) => all[(y * wide + x) * 4] == 0xFF && all[(y * wide + x) * 4 + 1] == 0xFF && all[(y * wide + x) * 4 + 2] == 0xFF;
+                foreach (string view in new[] { "Month", "Week", "Agenda" })   // closed, open, closed and away from the open one
+                {
+                    var face = real.Named<Button>("Tab" + view).GetVisualDescendants().OfType<TabSurfaceBorder>().First();
+                    Point corner = Avalonia.VisualExtensions.TranslatePoint(face, default, real.Window)!.Value, far = Avalonia.VisualExtensions.TranslatePoint(face, new Point(face.Bounds.Width, face.Bounds.Height), real.Window)!.Value;
+                    int from = (int)corner.X - 8, middle = (int)((corner.X + far.X) / 2), half = (int)((corner.Y + far.Y) / 2);
+                    int top = Enumerable.Range((int)corner.Y - 1, 16).FirstOrDefault(y => White(middle, y), -1);
+                    int left = Enumerable.Range(from, 20).FirstOrDefault(x => White(x, half), -1);
+                    Assert.True(top > 0 && left > 0, $"{view}: no white edge, top {top}, left {left}");
+                    for (int row = 0; row < 3; row++)
+                    {
+                        // From the tab's own edge on: the closed tab beside the open one has its top row at the open one's third line.
+                        int first = Enumerable.Range(left, 40).FirstOrDefault(x => White(x, top + row * line), -1);
+                        Assert.True(first == left + (2 - row) * line, $"{view}, line {row} from the top starts at {first}, the left edge at {left}");
+                    }
+                    Assert.Equal(line, Enumerable.Range(left, 8).TakeWhile(x => White(x, half)).Count());
+                }
+                // The toolbar's raised edge under a closed tab has lines of the same size, or the open tab meets it with a notch.
+                var closed = real.Named<Button>("TabAgenda");
+                int under = (int)Avalonia.VisualExtensions.TranslatePoint(closed, new Point(closed.Bounds.Width / 4, 0), real.Window)!.Value.X;
+                int card = (int)Math.Round(Avalonia.VisualExtensions.TranslatePoint(real.Named<Control>("ContentPane"), default, real.Window)!.Value.Y);
+                int edge = Enumerable.Range(card - 2, 6).First(y => White(under, y));
+                Assert.Equal(line, Enumerable.Range(edge, 6).TakeWhile(y => White(under, y)).Count());
+            }
+            finally { Size(scale); real.Window.Width = 1200; ThemeManager.Apply(before); calendar.SelectView("Month"); RealWindow.Settle(); }
+        });
+
         /// <summary>In 98SE the open view tab stands in front of the next one, so its dark right edge runs its whole height.
         /// Behind it, only a fleck of the edge stuck out at the top.</summary>
         [Theory]

@@ -173,12 +173,12 @@ namespace Killendar.Shell
             ClipCardShade();
         }
 
-        /// <summary>Each of the toolbar's two raised rows is a whole number of pixels, as the kit's RetroTabFace counts a
-        /// page's edge lines. A row and a quarter would show faintly under the open tab.</summary>
+        /// <summary>Each of the toolbar's two raised rows is a whole number of pixels, as the kit's TabSurfaceBorder counts a
+        /// page's edge lines (DrawRetroTopEdges). A row and a quarter would show faintly under the open tab.</summary>
         private void SizeToolbarEdge()
         {
             double unit = (_appScale > 0 ? _appScale : 1) * VisualTreeHelper.GetDpi(this).DpiScaleY;
-            double line = Math.Max(1, Math.Floor(unit + 0.01)) / unit;
+            double line = Math.Max(1, Math.Round(unit)) / unit;
             ToolbarEdgeTop.BorderThickness = ToolbarEdgeUnder.BorderThickness = new Thickness(0, line, 0, 0);
             ToolbarEdgeUnder.Margin = new Thickness(0, line, 0, 0);
         }
@@ -283,6 +283,8 @@ namespace Killendar.Shell
             for (int i = 0; i < ViewTabs.Children.Count; i++)
             {
                 if (ViewTabs.Children[i] is not Button tab || tab.Template?.FindName("tabBd", tab) is not Controls.TabSurfaceBorder face) continue;
+                // 98SE's tab ends exactly where the toolbar's raised edge begins.
+                face.FootEdge = IsRetro ? ContentPane : null;
                 face.FlareLeft = !(rowStart && i == 0);
                 face.FlareRight = !(rowEnd && i == ViewTabs.Children.Count - 1);
             }

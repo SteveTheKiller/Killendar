@@ -84,7 +84,7 @@
          TabSurfaceBorder, standing on the calendar card. CalendarHost marks the open view with
          CommandParameter="selected"; that tab wears the card's own fill, ink and grain and its foot curves
          out onto the card, so the two read as one surface. The others sit on the toolbar's chrome.
-         The 98SE outlines and bevels are the KillerNotes tab's, on the same theme keys. -->
+         98SE's edges, with the cut top corners, are drawn by the TabSurfaceBorder (RetroTopEdges). -->
     <Style x:Key="ViewTab" TargetType="Button">
         <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
         <Setter Property="Cursor" Value="Hand"/>
@@ -97,7 +97,7 @@
                          clear of the card by standing that much higher. -->
                     <Grid x:Name="tabHost" Margin="{DynamicResource ViewTabCardClear}">
                     <kc:TabSurfaceBorder x:Name="tabBd" CornerRadius="0" Margin="{DynamicResource TabMargin}" Padding="{DynamicResource ViewTabPadding}"
-                                         RetroBottomEdges="False" UseLayoutRounding="True" SnapsToDevicePixels="True"
+                                         RetroTopEdges="{DynamicResource TabRetroTopEdges}" UseLayoutRounding="True" SnapsToDevicePixels="True"
                                          MenuBackground="{DynamicResource ViewTabInactiveBrush}" ContentBackground="{DynamicResource ContentPaneBrush}"
                                          InkBrushKey="ContentPaneBrush" BorderThickness="0,0,1,0"
                                          DividerBrush="{DynamicResource PaneBorderBrush}" BorderBrush="{DynamicResource TabDividerFadeBrush}">
@@ -109,19 +109,6 @@
                                 <Border x:Name="tabGrain" IsHitTestVisible="False" CornerRadius="{Binding CornerRadius, ElementName=tabBd}"
                                         Margin="{DynamicResource TabGrainMargin}" Background="{DynamicResource GrainTileBrush}" Opacity="0"/>
                             </Grid>
-                            <Border x:Name="tabActiveRetroOuterOutline" IsHitTestVisible="False" Panel.ZIndex="7" Margin="{DynamicResource TabActiveOuterOutlineMargin}"
-                                    BorderBrush="{DynamicResource TabOuterOutlineBrush}" BorderThickness="{DynamicResource TabOuterOutlineThickness}"
-                                    SnapsToDevicePixels="True" Visibility="Collapsed"/>
-                            <Border x:Name="tabInactiveRetroOuterOutline" IsHitTestVisible="False" Panel.ZIndex="7" Margin="{DynamicResource TabInactiveOuterOutlineMargin}"
-                                    BorderBrush="{DynamicResource TabOuterOutlineBrush}" BorderThickness="{DynamicResource TabOuterOutlineThickness}"
-                                    SnapsToDevicePixels="True" Visibility="{DynamicResource RetroActiveTabOutlineVisibility}"/>
-                            <Border x:Name="tabBevelLight" IsHitTestVisible="False" Margin="{DynamicResource TabBevelMargin}" Panel.ZIndex="4"
-                                    BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource TabBevelLightThickness}"/>
-                            <Border x:Name="tabBevelDark" IsHitTestVisible="False" Margin="{DynamicResource TabBevelDarkMargin}" Panel.ZIndex="4"
-                                    BorderBrush="{DynamicResource BevelDarkBrush}" BorderThickness="{DynamicResource TabInactiveBevelDarkThickness}"/>
-                            <Border x:Name="tabActiveRetroInnerBevel" IsHitTestVisible="False" Panel.ZIndex="6" Margin="{DynamicResource TabActiveInnerBevelMargin}"
-                                    BorderBrush="{DynamicResource TabActiveInnerBevelBrush}" BorderThickness="{DynamicResource TabActiveInnerBevelThickness}"
-                                    SnapsToDevicePixels="True" Visibility="Collapsed"/>
                             <ContentPresenter x:Name="tabName" Margin="{DynamicResource ViewTabContentMargin}" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
                             <!-- The hover line on a tab that isn't open: the accent line's place and fade, in the
                                  accent drained to gray and dimmed (the kit's TabHoverLineBrush, Services/ThemeManager.cs). -->
@@ -177,12 +164,6 @@
                             <Setter TargetName="tabInk" Property="Visibility" Value="Visible"/>
                             <Setter TargetName="tabAccentLine" Property="Visibility" Value="{DynamicResource ViewTabAccentVisibility}"/>
                             <Setter TargetName="tabHoverLine" Property="Visibility" Value="Collapsed"/>
-                            <Setter TargetName="tabBevelLight" Property="Margin" Value="{DynamicResource TabActiveBevelLightMargin}"/>
-                            <Setter TargetName="tabBevelDark" Property="BorderThickness" Value="{DynamicResource TabActiveBevelDarkThickness}"/>
-                            <Setter TargetName="tabBevelDark" Property="Margin" Value="{DynamicResource TabActiveBevelDarkMargin}"/>
-                            <Setter TargetName="tabActiveRetroOuterOutline" Property="Visibility" Value="{DynamicResource RetroActiveTabOutlineVisibility}"/>
-                            <Setter TargetName="tabActiveRetroInnerBevel" Property="Visibility" Value="{DynamicResource RetroActiveTabOutlineVisibility}"/>
-                            <Setter TargetName="tabInactiveRetroOuterOutline" Property="Visibility" Value="Collapsed"/>
                             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                         </Trigger>
                         <!-- A Windows contrast theme replaces the family's TabInactiveBrush but not ViewTabInactiveBrush. -->
