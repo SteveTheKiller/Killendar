@@ -1063,7 +1063,7 @@
             </Grid.Resources>
 
             <!-- Centered with a margin and capped by MaxWidth, so the card wraps its content instead of
-                 filling the cap and leaving the list and keyboard in empty space (Steve 2026-11-23). The
+                 filling the cap and leaving the list and keyboard in empty space. The
                  map's DownOnly Viewbox and the list's disabled horizontal scroll still get the window's
                  width as their limit, so a narrow window shrinks the card rather than clipping keys. -->
             <Grid x:Name="ShortcutCardGrid"

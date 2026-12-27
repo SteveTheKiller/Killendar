@@ -46,7 +46,7 @@ namespace Killendar.Services
             // Text fields and the date field shell sit on the surface tier unless a theme says otherwise.
             ThemeManager.Mirror(d, "InputFieldBrush", "SurfaceBrush");
             // Sidebar headings (New appointment, a day's date) are Killer Sans over the language's fallbacks,
-            // the title bar file name's stack, for a plainer heading than Lacquer (Steve 2026-12-10).
+            // the title bar file name's stack, for a plainer heading than Lacquer.
             // 98SE keeps Courier New bold (the weight is in Themes/App).
             ThemeManager.SetIfAbsent(d, "SidebarHeadingFont", se98 ? new FontFamily("Courier New") : ThemeManager.KillerSansTitleStack);
             // No FileNameTransform or TitleLogoMargin here: the title bar keeps KillerPDF's block from ThemeManager.
@@ -128,7 +128,7 @@ namespace Killendar.Services
             d["KsCatAppt"] = d["PrimaryBrush"];
 
             // The toolbar's date takes the wordmark's accent. Trash Polka's red ink runs under the
-            // toolbar, so there the date is the theme's white text instead (Steve 2026-12-11).
+            // toolbar, so there the date is the theme's white text instead.
             if (theme == Theme.TrashPolka) ThemeManager.Mirror(d, "PeriodLabelBrush", "TextBrush");
             ThemeManager.Mirror(d, "PeriodLabelBrush", "AccentLogo");
         }
