@@ -619,6 +619,54 @@ namespace Killendar.Linux.Tests
             finally { timer.Stop(); LinuxUpdate.AppImage = before; LinuxUpdate.FailedSwapTold = false; Directory.Delete(folder, true); }
         });
 
+        /// <summary>A deleted Killendar or category can't be brought back, so Enter on the question deletes nothing.</summary>
+        [Theory]
+        [InlineData("Killendar")]
+        [InlineData("category")]
+        public Task EnterDoesntDeleteWhatCantBeBroughtBack(string what) => RealWindow.Run(real =>
+        {
+            const BindingFlags I = BindingFlags.Instance | BindingFlags.NonPublic;
+            var store = (EventStore)typeof(MainWindow).GetField("_store", I)!.GetValue(real.Window)!;
+            string file = EventStore.CreateKillendar("Enter test");
+            store.AddCategory("Enter test", "#112233");
+            var killendars = new KillendarsDialog();
+            var categories = new CategoriesDialog(store);
+            Avalonia.Controls.Window owner = what == "category" ? categories : killendars;
+            int asked = 0;
+            var timer = new Avalonia.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(20) };
+            timer.Tick += (_, _) =>
+            {
+                if (owner.OwnedWindows.OfType<ConfirmDialog>().FirstOrDefault(d => d.IsVisible) is not { } question) return;
+                asked++;
+                RealWindow.Shoot(question, "delete-" + what);
+                question.KeyPressQwerty(Avalonia.Input.PhysicalKey.Enter, Avalonia.Input.RawInputModifiers.None);
+                if (question.IsVisible) question.Close();
+            };
+            try
+            {
+                owner.Show();
+                RealWindow.Settle();
+                timer.Start();
+                if (owner == categories) typeof(CategoriesDialog).GetMethod("DeleteCategory", I)!.Invoke(categories, ["Enter test"]);
+                else
+                {
+                    var list = killendars.GetVisualDescendants().OfType<ListBox>().First();
+                    list.SelectedItem = list.Items.OfType<ListBoxItem>().Single(i => (string?)i.Tag == file);
+                    typeof(KillendarsDialog).GetMethod("Delete_Click", I)!.Invoke(killendars, [killendars, new Avalonia.Interactivity.RoutedEventArgs()]);
+                }
+                Assert.Equal(1, asked);
+                Assert.Contains(file, EventStore.ListKillendars());
+                Assert.Contains("Enter test", store.ListCategories().Select(c => c.Name));
+            }
+            finally
+            {
+                timer.Stop();
+                owner.Close();
+                store.DeleteCategory("Enter test");
+                if (EventStore.ListKillendars().Contains(file)) EventStore.DeleteKillendar(file);
+            }
+        });
+
         /// <summary>A package upgrade puts a new file where this program came from. Linux then says "(deleted)" behind the path of the running one.</summary>
         [Theory]
         [InlineData("/opt/Killendar/Killendar", true, false)]

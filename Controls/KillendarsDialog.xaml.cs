@@ -284,7 +284,7 @@ namespace Killendar.Controls
                 Loc("Str_Kc_DeleteBody"),
                 Loc("Str_Btn_Delete"),
                 Loc("Str_Btn_Cancel")) { Owner = this };
-            confirm.Destructive();
+            confirm.DefaultToCancel();   // the file is gone for good
             confirm.ShowDialog();
             if (!confirm.Confirmed) return;
 
