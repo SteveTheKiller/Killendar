@@ -52,7 +52,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Windows and Linux, Enter no longer answers Delete when you're asked about deleting a whole Killendar or a category, because neither can be brought back. It answers Cancel.
 - On Windows and Linux, the main button of a dialog or panel, such as Save or OK, is filled with the accent color, buttons such as Cancel beside it are solid gray, and Delete is red. The 5-Day and work hours buttons in Week and Day are filled while they're on. Every button changes under the mouse, in every theme. Trash Polka and 98SE keep their own buttons.
 - On Windows and Linux, Film Grain in the 98SE theme is on every white area, such as the month and the text boxes. The gray surfaces stay clean. In every theme, turning Film Grain off also clears the Agenda and Year views.
-- On Windows and Linux, the view tabs in the title bar are all one width and use the room it has. The 98SE theme has them there too, with the toolbar on the calendar's own page, as the other themes do.
+- On Windows and Linux, the view tabs in the title bar are all one width and use the room it has. The 98SE theme has them there too, and its open tab is gray like the toolbar under it.
 - The app icon is redrawn, a little larger and with thicker red drips, and sharp at every size. Calendar files have an icon of their own.
 
 ### Added

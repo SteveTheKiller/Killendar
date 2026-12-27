@@ -131,13 +131,42 @@ namespace Killendar.Shell
             QueueTitleBarSize();
         }
 
+        /// <summary>Windows 98's toolbar is gray, and an open tab is the color of what it opens into. So with 98SE's tabs in
+        /// the title bar, the open one and the toolbar's row are the window's gray, one surface, and the page with its
+        /// sunken edge starts under them. In every other case both are the page's own color.</summary>
+        private bool GrayToolbar => IsRetro && _tabsOnBar;
+
+        private void DressToolbar()
+        {
+            bool gray = GrayToolbar;
+            // The tab's style and the band both paint with ContentPaneBrush, so here that name means the gray.
+            foreach (var part in new FrameworkElement[] { ViewTabBand, ToolbarBand })
+            {
+                if (!gray) part.Resources.Remove("ContentPaneBrush");
+                else if (TryFindResource("BackgroundBrush") is Brush face && !ReferenceEquals(part.Resources["ContentPaneBrush"], face))
+                    part.Resources["ContentPaneBrush"] = face;
+            }
+            ToolbarBand.Visibility = gray || _viewOwnsSurface ? Visibility.Visible : Visibility.Collapsed;
+            ToolbarBand.Margin = new Thickness(0, 0, 0, gray ? 0 : -1);
+            // The card's own line runs around the toolbar too, so it would lie between it and the tab.
+            if (gray) ContentPane.Resources["ContentPaneBaseBorderThickness"] = new Thickness(0);
+            else ContentPane.Resources.Remove("ContentPaneBaseBorderThickness");
+            foreach (var edge in new[] { ContentPaneBevel1, ContentPaneBevel2, ContentPaneBevel3, ContentPaneBevel4 })
+            {
+                Grid.SetRow(edge, gray ? 1 : 0);
+                Grid.SetRowSpan(edge, gray ? 1 : 2);
+            }
+            ClipToolbarBand();
+        }
+
         /// <summary>How far the open tab's foot reaches into the card, over its edge rows. On 98SE Agenda and Year have
-        /// a sunken edge of three rows, and Month, Week and Day have none.</summary>
+        /// a sunken edge of three rows, unless the gray toolbar is on top, and Month, Week and Day have none.</summary>
         private double _tabReach = 2;
 
         private void ReachIntoCard()
         {
-            _tabReach = !IsRetro ? 2 : _viewOwnsSurface ? 0 : 3;
+            DressToolbar();
+            _tabReach = !IsRetro ? 2 : GrayToolbar || _viewOwnsSurface ? 0 : 3;
             // A tab is taller than its face by the 3px over it (ViewTabHeight), and on the bar only TitleTabClear of them are
             // there. Without the rest WPF cuts the tab to its own box, and with it the feet's curves, the shadow and
             // 98SE's right edge beside it. A pixel more is for rounding. The band stands on its foot, so nothing moves.
@@ -164,16 +193,14 @@ namespace Killendar.Shell
         }
 
         /// <summary>
-        /// ToolbarBand shows while the open view paints its own surface. Called from CalendarHost.HighlightTab and
-        /// PlaceToolbar.
+        /// ToolbarBand shows while the open view paints its own surface, and as 98SE's gray toolbar (DressToolbar). Called
+        /// from CalendarHost.HighlightTab and PlaceToolbar.
         /// </summary>
         private void UpdateToolbarBand()
         {
-            ToolbarBand.Visibility = _viewOwnsSurface ? Visibility.Visible : Visibility.Collapsed;
             MarkTabBeforeOpen();
             ReachIntoCard();
             FitViewTabs();
-            ClipToolbarBand();
         }
 
         /// <summary>

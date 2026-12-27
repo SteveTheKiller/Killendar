@@ -182,9 +182,8 @@ namespace Killendar.Linux.Tests
                             var tab = real.Named<Button>("Tab" + other); var label = ((Grid)((Grid)tab.Content!).Children[1]).Children.OfType<TextBlock>().Single();
                             var clip = tab.GetVisualDescendants().OfType<Avalonia.Controls.Presenters.ContentPresenter>().First();
                             Assert.True(label.Bounds.Height <= clip.Bounds.Height + 0.6, $"{size}, {view} open: \"{other}\" is {label.Bounds.Height} tall in a tab with room for {clip.Bounds.Height}");
-                            // Agenda and Year have three edge rows for the open tab to cover, Month and Week none.
-                            double reach = view is "Agenda" or "Year" ? 3 * size : 0;
-                            if (other == view) Assert.InRange(Y(tab, tab.Bounds.Height) - cardTop.Value, reach - 1, reach + 1);
+                            // The gray toolbar has no edge for the open tab to cover.
+                            if (other == view) Assert.InRange(Y(tab, tab.Bounds.Height) - cardTop.Value, -1, 1);
                             var month = ((Grid)((Grid)real.Named<Button>("TabMonth").Content!).Children[1]).Children.OfType<TextBlock>().Single();
                             Assert.InRange(Y(label, 0) - Y(month, 0), -0.6, 0.6);
                         }
@@ -648,6 +647,52 @@ namespace Killendar.Linux.Tests
                 }
             }
             finally { ThemeManager.Apply(before); calendar.SelectView("Month"); RealWindow.Settle(); }
+        });
+
+        /// <summary>In 98SE the toolbar under the title bar is gray, and so is the open tab over it: one surface, with no line
+        /// or step of color from the tab's face down to the toolbar's foot.</summary>
+        [Theory]
+        [InlineData(1.0)]
+        [InlineData(1.25)]
+        public Task The98SETabAndToolbarAreOneGraySurface(double size) => RealWindow.Run(async real =>
+        {
+            const BindingFlags inside = BindingFlags.Instance | BindingFlags.NonPublic;
+            var before = ThemeManager.Current; double scale = (double)typeof(MainWindow).GetField("_appScale", inside)!.GetValue(real.Window)!;
+            void Size(double to) => typeof(MainWindow).GetMethod("ApplyAppScale", inside)!.Invoke(real.Window, [to, false]);
+            var calendar = (Killendar.Features.CalendarController)typeof(MainWindow).GetField("_calendar", inside)!.GetValue(real.Window)!;
+            Point At(Visual of, double x, double y) => Avalonia.VisualExtensions.TranslatePoint(of, new Point(x, y), real.Window)!.Value;
+            try
+            {
+                ThemeManager.Apply(Theme.SE98); Size(size); real.Window.Width = 1200 * size;
+                foreach (string view in new[] { "Month", "Day", "Agenda", "Year" })
+                {
+                    calendar.SelectView(view);
+                    for (int i = 0; i < 20; i++) { RealWindow.Settle(); await Task.Delay(25); }
+                    real.Shoot($"98-gray-{size * 100:0}-{view}");
+                    var face = real.Named<Button>("Tab" + view).GetVisualDescendants().OfType<TabSurfaceBorder>().First();
+                    var bar = real.Named<Grid>("ToolbarGrid"); var page = real.Named<Control>("ViewHost");
+                    // Two columns inside the tab, clear of its edges, its icon and its name, and down to just over the page.
+                    int top = (int)At(face, 0, 4).Y, foot = (int)At(page, 0, 0).Y - 2;
+                    Assert.True(foot > At(bar, 0, 0).Y + 20);
+                    using var picture = real.Window.CaptureRenderedFrame()!;
+                    var row = new byte[picture.PixelSize.Width * 4];
+                    int toolbar = (int)At(bar, 0, 2).Y;
+                    for (int y = top; y <= foot; y++)
+                    {
+                        var pin = System.Runtime.InteropServices.GCHandle.Alloc(row, System.Runtime.InteropServices.GCHandleType.Pinned);
+                        try { picture.CopyPixels(new PixelRect(0, y, picture.PixelSize.Width, 1), pin.AddrOfPinnedObject(), row.Length, row.Length); }
+                        finally { pin.Free(); }
+                        // Below the tab, the toolbar's buttons may stand in the way, so only its first rows are looked at.
+                        if (y > toolbar) break;
+                        foreach (double x in new[] { 6, face.Bounds.Width - 8 })
+                        {
+                            int at = (int)At(face, x, 0).X * 4;
+                            Assert.True(row[at] == 0xC0 && row[at + 1] == 0xC0 && row[at + 2] == 0xC0, $"{view}, row {y - top} of {toolbar - top}: {row[at + 2]:X2}{row[at + 1]:X2}{row[at]:X2}");
+                        }
+                    }
+                }
+            }
+            finally { Size(scale); real.Window.Width = 1200; ThemeManager.Apply(before); calendar.SelectView("Month"); RealWindow.Settle(); }
         });
 
         /// <summary>In 98SE the open view tab stands in front of the next one, so its dark right edge runs its whole height.
