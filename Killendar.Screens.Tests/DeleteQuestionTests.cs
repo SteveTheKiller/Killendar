@@ -1,0 +1,101 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Headless;
+using Avalonia.Input;
+using Avalonia.Media;
+using Avalonia.VisualTree;
+using Killendar.Services;
+using Xunit;
+
+namespace Killendar.Screens.Tests
+{
+    /// <summary>A question that deletes: a wide red button with its word at the end of the card, and Cancel at its start.</summary>
+    public sealed class DeleteQuestionTests
+    {
+        private static void Busy() => Phone.Calendar("Family", null, Phone.At(13, 15, "Show", category: "Blue"));
+
+        private static Color? FaceOf(Phone phone, string name) =>
+            ((TemplatedControl)phone.Find(name)).Background is ISolidColorBrush { Color.A: > 0 } brush ? brush.Color : null;
+
+        private static Color IconOf(Phone phone, string name) =>
+            ((ISolidColorBrush)phone.Find(name).GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().First().Stroke!).Color;
+
+        // The reds of the Windows app's DangerButton (Controls/MarkerStroke.cs). 98SE's button is gray there, with red words.
+        [Theory]
+        [InlineData("Dark", "#D93A3A", "#FFFFFF")]
+        [InlineData("Light", "#A81C1C", "#FFFFFF")]
+        [InlineData("98SE", "#C0C0C0", "#A81C1C")]
+        [InlineData("Black", "#D93A3A", "#FFFFFF")]
+        [InlineData("TrashPolka", "#D93A3A", "#FFFFFF")]
+        [InlineData("Mourning", "#D93A3A", "#FFFFFF")]
+        public Task TheAnswerThatDeletesIsRed(string theme, string face, string ink) => Phone.Run(phone =>
+        {
+            var w = phone.App.Kit.W;
+            var answer = Dialogs.Ask(phone.App, w.Of("Cat_DeleteHead", "Blue"), w["Cat_DeleteBody"], "trash", w["Btn_Delete"]);
+            phone.Settle();
+            phone.Picture($"delete-{theme}");
+            Assert.Equal(Color.Parse(face), FaceOf(phone, w["Btn_Delete"]));
+            Assert.Equal(Color.Parse(ink), IconOf(phone, w["Btn_Delete"]));
+            Assert.Equal(Color.Parse(ink), ((ISolidColorBrush)phone.Find(w["Btn_Delete"]).GetVisualDescendants().OfType<TextBlock>().Single().Foreground!).Color);
+            Assert.Null(FaceOf(phone, w["Btn_Cancel"]));
+            // Light above and on the left, dark below and on the right.
+            string[] edges = theme == "98SE" ? ["#FFFFFF", "#000000", "#DFDFDF", "#808080"] : [];
+            Assert.Equal(edges.Select(Color.Parse), phone.Find(w["Btn_Delete"]).GetVisualDescendants().OfType<Border>()
+                .Where(b => b.BorderThickness != default).Select(b => ((ISolidColorBrush)b.BorderBrush!).Color));
+            // The Windows app's cards cast no shadow in 98SE.
+            Assert.Equal(theme != "98SE", ((Dialog)phone.App.Front!).Card.BoxShadow.Count > 0);
+
+            // Enter on a real keyboard never deletes by itself.
+            phone.Window.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+            phone.Window.KeyReleaseQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+            phone.Settle();
+            Assert.False(answer.IsCompleted && answer.Result);
+            phone.App.CloseAll();
+
+            // A question that deletes nothing keeps the accent.
+            _ = Dialogs.Ask(phone.App, w["Dlg_UnsavedDraftHead"], null, "tick", w["Btn_Save"]);
+            phone.Settle();
+            Assert.Null(FaceOf(phone, w["Btn_Save"]));
+            Assert.Equal(phone.App.Kit.P.Color("PrimaryBrush"), IconOf(phone, w["Btn_Save"]));
+        }, () => { Busy(); Settings.Set("Theme", theme); });
+
+        [Fact]
+        public async Task ATapOnDeleteDeletes()
+        {
+            await Phone.Run(async phone =>
+            {
+                var w = phone.App.Kit.W;
+                var answer = Dialogs.Ask(phone.App, "Blue?", null, "trash", w["Btn_Delete"]);
+                phone.Settle();
+                phone.Tap(w["Btn_Delete"]);
+                phone.Settle();
+                Assert.True(await answer);
+            }, Busy);
+        }
+
+        // A thumb that means one of the two answers can't reach the other, and every language's word fits on its line.
+        [Fact]
+        public async Task CancelIsFarFromTheAnswerThatDeletesInEveryLanguage()
+        {
+            foreach (var (language, _) in Words.Languages)
+                await Phone.Run(phone =>
+                {
+                    var w = phone.App.Kit.W;
+                    _ = Dialogs.Ask(phone.App, "Blue?", null, "trash", w["Btn_Delete"]);
+                    phone.Settle();
+                    Rect On(Control c) => new Rect(c.TranslatePoint(default, phone.Window)!.Value,
+                        c.TranslatePoint(new(c.Bounds.Width, c.Bounds.Height), phone.Window)!.Value).Normalize();
+                    Rect all = On(((Dialog)phone.App.Front!).Card), no = On(phone.Find(w["Btn_Cancel"])), yes = On(phone.Find(w["Btn_Delete"]));
+                    string where = $"{language}: {no} {yes} in {all}";
+                    bool turned = phone.App.FlowDirection == FlowDirection.RightToLeft;
+                    Assert.True(no.Width >= 48 && no.Height >= 48 && yes.Width >= 140 && yes.Height >= 48, where);
+                    Assert.True(turned ? all.Right - no.Right < 24 && yes.X - all.X < 24 : no.X - all.X < 24 && all.Right - yes.Right < 24, where);
+                    Assert.True((turned ? no.X - yes.Right : yes.X - no.Right) >= 24, where);
+                    var word = phone.Find(w["Btn_Delete"]).GetVisualDescendants().OfType<TextBlock>().Single();
+                    Assert.True(word.TextLayout.TextLines.Count == 1 && !word.TextLayout.TextLines[0].HasOverflowed && yes.Contains(On(word)), where + " " + On(word));
+                    if (turned) phone.Picture($"delete-{language}");
+                }, () => { Busy(); Settings.Set("Theme", "Light"); Settings.Set("Locale", language); });
+        }
+    }
+}
