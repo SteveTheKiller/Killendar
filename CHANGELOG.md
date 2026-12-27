@@ -41,7 +41,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, the calendar and the window cast their shadows, the Year view has the faint lines between its rows of months, and dialogs in the 98SE theme use that theme's font. Links such as Copy diagnostics in About aren't cut off after you change the language.
 - On Linux with X11 and no compositor, menus and dialogs no longer have a white box around them. On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light. On GNOME, a first dialog no longer keeps a gear for an icon in the dock.
 - The Trash Polka theme has a name in every language, and so do the other themes in Hindi, Indonesian and Persian. An exported web page names its themes and accent colors in your language too.
-- On Windows and Linux, a translation file that you try out with `--lang-file` still loads when it has texts that Killendar no longer uses. Those are left out, and a notice names them.
+- On Windows and Linux, a translation file that you try out with `--lang-file` still loads when it has texts that Killendar no longer uses. Those are left out, and a notice names them. On Linux, Killendar no longer crashes with that option when your account has no file watchers left.
 - The Windows setup message has its three lines in Hungarian, Slovenian and Vietnamese too, and Polish has the missing space before "Killer Tools" in About.
 
 ### Changed

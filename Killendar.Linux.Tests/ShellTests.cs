@@ -23,6 +23,41 @@ namespace Killendar.Linux.Tests
             finally { LocaleManager.ExternalFile = before; }
         });
 
+        /// <summary>A Linux account has a limited number of file watchers, 128 on many systems. With all of them taken, a
+        /// translation file still loads and the app starts. Windows has no such limit, so there is nothing to try there.</summary>
+        [Fact]
+        public Task ATranslationFileLoadsWithNoFileWatcherLeft() => RealWindow.Run(_ =>
+        {
+            if (!OperatingSystem.IsLinux()) return;
+            var before = (LocaleManager.ExternalFile, LocaleManager.Current);
+            string folder = Directory.CreateTempSubdirectory("kd-lang-").FullName, file = Path.Combine(folder, "try.xaml");
+            var taken = new List<int>();
+            try
+            {
+                File.WriteAllText(file, """
+                    <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                        xmlns:sys="clr-namespace:System;assembly=mscorlib">
+                        <sys:String x:Key="Str_Status_Ready">Tried and ready</sys:String>
+                    </ResourceDictionary>
+                    """);
+                for (int one = inotify_init(); one >= 0; one = inotify_init()) taken.Add(one);
+                using (var last = new FileSystemWatcher(folder)) Assert.ThrowsAny<IOException>(() => last.EnableRaisingEvents = true);
+                LocaleManager.ExternalFile = file;
+                LocaleManager.Apply(before.Current);
+                Assert.Equal("Tried and ready", Avalonia.Application.Current!.FindResource("Str_Status_Ready"));
+            }
+            finally
+            {
+                foreach (int one in taken) close(one);
+                LocaleManager.ExternalFile = before.ExternalFile;
+                LocaleManager.Apply(before.Current);
+                Directory.Delete(folder, true);
+            }
+        });
+
+        [System.Runtime.InteropServices.DllImport("libc")] private static extern int inotify_init();
+        [System.Runtime.InteropServices.DllImport("libc")] private static extern int close(int file);
+
         [Fact]
         public Task TheShortcutsCardStartsBelowIts98SECaption() => RealWindow.Run(async real =>
         {
