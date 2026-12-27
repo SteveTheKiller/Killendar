@@ -28,7 +28,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, Killendar still starts at login after you move its folder or AppImage, once you've opened it from the new place.
 - On Linux, the clock, dates and first day of the week follow the region you picked, also when your desktop is in another language.
 - On Linux, a turn of the mouse wheel moves the calendar, lists and dialogs as far as on Windows. A drop-down list opens again on the first click after you've picked something, and a group of options is one Tab stop with arrow keys to move through it.
-- On Linux, the Year view has the faint lines between its rows of months, and dialogs in the 98SE theme use that theme's font.
+- On Linux, the calendar casts its shadow on the footer and sidebar, the Year view has the faint lines between its rows of months, and dialogs in the 98SE theme use that theme's font.
 - On Android 16, a reminder also rings when an earlier one is still showing, instead of coming without a sound.
 - On Android, a reminder that you haven't answered is shown again after an update of the app, instead of being gone for good.
 - On Windows, the file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept the list empty for 8 seconds and then left most of it out. On Linux, folders bookmarked in KDE are listed too.

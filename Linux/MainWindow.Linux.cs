@@ -20,6 +20,7 @@ public partial class MainWindow : Features.About.IAboutDraftGuard
         _ = (SidebarCol, RailCol);
         foreach (var icon in new[] { WordmarkTitleIcon, PlainTitleIcon, WhatsNewTitleIcon }) icon.Source = AppIcon.Main;
         using (var icon = Avalonia.Platform.AssetLoader.Open(new Uri("avares://Killendar/Resources/kd-icon.ico"))) Icon = new WindowIcon(icon);
+        ViewHost.ClipToBounds = false;   // the calendar's shadow falls outside it (Program.Defaults)
         TitleBarGrid.Background = Brushes.Transparent;   // so its empty parts take the pointer
         TitleBarGrid.PointerPressed += (_, e) =>
         {

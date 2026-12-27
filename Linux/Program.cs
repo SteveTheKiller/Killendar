@@ -218,6 +218,9 @@ static class Program
     {
         // WPF lets a button draw outside its own box; Avalonia cuts it off there (theme radios sit 8 px to the left).
         Visual.ClipToBoundsProperty.OverrideDefaultValue<Avalonia.Controls.Button>(false);
+        // The same for Month, Week and Day, whose card casts its shadow on the sidebar and the footer.
+        Visual.ClipToBoundsProperty.OverrideDefaultValue<Views.MonthView>(false);
+        Visual.ClipToBoundsProperty.OverrideDefaultValue<Views.TimeGridView>(false);
         // A WPF list takes the keyboard itself, so a dialog can open with its results ready for the arrows and Enter.
         InputElement.FocusableProperty.OverrideDefaultValue<Avalonia.Controls.ListBox>(true);
         // WPF registers pack: addresses; the shared files name their theme files and fonts with them.
