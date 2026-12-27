@@ -68,7 +68,7 @@ namespace Killendar.Services
             KillerSansUiStack = UiStack(language);
             LacquerHeadingStack = HeadingStack(language);
             KillerSansTitleStack = TitleStack(language);
-            LoadDict(_current);
+            LoadDict(Current);
         }
         /// <summary>
         /// Read a corner radius out of the live theme. For code-built controls, which cannot use a
