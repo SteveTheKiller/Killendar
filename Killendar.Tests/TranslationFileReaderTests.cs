@@ -9,7 +9,7 @@ using Xunit;
 namespace Killendar.Tests
 {
     // TranslationFileReader reads a --lang-file as data only. A file is accepted only in the locale
-    // file shape with keys the English strings already have.
+    // file shape, and a text whose key the English strings don't have is left out.
     public sealed class TranslationFileReaderTests
     {
         private static readonly string[] Known = ["Str_Btn_New", "Str_Btn_Today", "Str_Width"];
@@ -84,7 +84,6 @@ namespace Killendar.Tests
         [InlineData("<sys:String x:Key=\"Str_Btn_New\" Foreground=\"Red\">x</sys:String>", "attribute Foreground is not allowed")]
         [InlineData("<sys:String>no key</sys:String>", "needs an x:Key")]
         [InlineData("<sys:String x:Key=\"\">no key</sys:String>", "needs an x:Key")]
-        [InlineData("<sys:String x:Key=\"Str_Unknown\">x</sys:String>", "Str_Unknown is not in the English strings")]
         [InlineData("<sys:String x:Key=\"Str_Btn_New\">a</sys:String><sys:String x:Key=\"Str_Btn_New\">b</sys:String>", "appears twice")]
         [InlineData("<sys:Double x:Key=\"Str_Width\">wide</sys:Double>", "not a number")]
         [InlineData("<sys:Double x:Key=\"Str_Width\">NaN</sys:Double>", "not a number")]
@@ -95,6 +94,23 @@ namespace Killendar.Tests
         {
             var error = Assert.Throws<FormatException>(() => Read(Dictionary(body)));
             Assert.Contains(expected, error.Message);
+        }
+
+        [Fact]
+        public void ATextTheAppNoLongerHasIsSkippedAndTheRestLoads()
+        {
+            var entries = Read(Dictionary("<sys:String x:Key=\"Str_Btn_New\">a</sys:String><sys:String x:Key=\"Str_Unknown\">y</sys:String>"));
+
+            Assert.Equal("a", Assert.Single(entries).Value);
+        }
+
+        [Fact]
+        public void AFileWithOnlySuchTextsSaysSoAndNamesThem()
+        {
+            var refused = Assert.ThrowsAny<FormatException>(() => Read(Dictionary("<sys:String x:Key=\"Str_Unknown\">y</sys:String>")));
+
+            Assert.Contains("None of the texts in this file", refused.Message);
+            Assert.Contains("Str_Unknown", refused.Message);
         }
 
         [Fact]

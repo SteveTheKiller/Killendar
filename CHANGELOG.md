@@ -40,6 +40,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again. So does a second right-click beside the sidebar's icons.
 - On Linux, the title bar's icon is no longer a mirror image in Arabic, Hebrew, Persian and Urdu, and links such as Copy diagnostics in About aren't cut off after you change the language.
 - The Trash Polka theme has a name in every language, and so do the other themes in Hindi, Indonesian and Persian. An exported web page names its themes and accent colors in your language too.
+- On Windows and Linux, a translation file that you try out with `--lang-file` still loads when it has texts that Killendar no longer uses. Those are left out, and a notice names them.
 - The Windows setup message has its three lines in Hungarian, Slovenian and Vietnamese too, and Polish has the missing space before "Killer Tools" in About.
 
 ### Changed
