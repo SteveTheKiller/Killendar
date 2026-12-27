@@ -138,11 +138,29 @@ namespace Killendar.Shell
         private void ReachIntoCard()
         {
             _tabReach = !IsRetro ? 2 : _viewOwnsSurface ? 0 : 3;
-            ViewTabBand.Margin = new Thickness(0, 0, 0, -_tabReach);
+            // A tab is taller than its face by the 3px over it (ViewTabHeight), and on the bar only TitleTabClear of them are
+            // there. Without the rest WPF cuts the tab to its own box, and with it the feet's curves, the shadow and
+            // 98SE's right edge beside it. A pixel more is for rounding. The band stands on its foot, so nothing moves.
+            ViewTabBand.Margin = new Thickness(0, _tabsOnBar ? TitleTabClear - 4 : 0, 0, -_tabReach);
             // The ViewTab style reads both. A closed tab ends where the card begins, and every name is on one line.
             Resources["ViewTabCardClear"] = new Thickness(0, 0, 0, _tabReach);
             if (IsRetro) Resources["ViewTabOpenContentMargin"] = new Thickness(8, 2, 6, _tabReach - 2);
             else Resources.Remove("ViewTabOpenContentMargin");
+        }
+
+        /// <summary>The open tab's own edges are the line beside it, so the tab just left of it drops its divider
+        /// (KillerPDF's BeforeActive). 98SE's tabs have frames instead, and keep them.</summary>
+        private void MarkTabBeforeOpen()
+        {
+            Button? before = null;
+            foreach (var child in ViewTabs.Children)
+            {
+                if (child is not Button tab) continue;
+                bool open = Equals(tab.CommandParameter, "selected");
+                if (open && !IsRetro) before?.CommandParameter = "beforeOpen";
+                if (!open) tab.CommandParameter = null;
+                before = tab;
+            }
         }
 
         /// <summary>
@@ -152,6 +170,7 @@ namespace Killendar.Shell
         private void UpdateToolbarBand()
         {
             ToolbarBand.Visibility = _viewOwnsSurface ? Visibility.Visible : Visibility.Collapsed;
+            MarkTabBeforeOpen();
             ReachIntoCard();
             FitViewTabs();
             ClipToolbarBand();

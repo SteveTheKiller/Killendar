@@ -158,6 +158,11 @@
                             <Setter TargetName="tabHoverLine" Property="Visibility" Value="{DynamicResource ViewTabAccentVisibility}"/>
                             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                         </Trigger>
+                        <!-- The tab just left of the open one has no divider (TitleBarToolbar.cs MarkTabBeforeOpen). It keeps
+                             the line's room, so its name stays where it is. -->
+                        <Trigger Property="CommandParameter" Value="beforeOpen">
+                            <Setter TargetName="tabBd" Property="BorderBrush" Value="Transparent"/>
+                        </Trigger>
                         <Trigger Property="CommandParameter" Value="selected">
                             <Setter Property="Panel.ZIndex" Value="{DynamicResource ViewTabOpenLayer}"/>
                             <Setter TargetName="tabHost" Property="Margin" Value="0"/>

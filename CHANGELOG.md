@@ -37,7 +37,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Windows and Linux, closing Killendar in the Trash Polka theme also ends the copy of it that draws the theme's pictures, instead of leaving it running without a window until it's done.
 - The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.
 - On Windows and Linux, the window's gray border in the 98SE theme is even on every side. It was missing around the title bar, most of all beside the window buttons.
-- On Windows and Linux, the open view tab in the 98SE theme has its whole right edge when the tabs are in their own row, instead of a black fleck.
+- On Windows, the open view tab in the title bar curves into the page on both sides, instead of being cut off straight. On Windows and Linux, it has its whole right edge in the 98SE theme, and no divider beside it in the others.
 - On Windows and Linux, the letters R, M, S, N, X and C pick from the window menu (Alt+Space).
 - On Windows, a click on the page right under the title bar no longer takes hold of the window.
 - A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again. So does a second right-click beside the sidebar's icons.

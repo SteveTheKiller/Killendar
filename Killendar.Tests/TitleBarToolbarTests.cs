@@ -311,6 +311,10 @@ namespace Killendar.Tests
                 Named<object>(window, "TitleToolbarHost"));
             Assert.True(Math.Abs(faceTop - (onBar ? 2 : bar + 2)) < 0.6, $"{view}: the open tab's face starts at {faceTop}, the bar is {bar}");
             Assert.True(Math.Abs(cardTop - faceTop - (se98 ? 25 : 27)) < 0.6, $"{view}: the open tab stands {cardTop - faceTop}px over the card");
+            // The feet's curves, the shadow and 98SE's right edge are drawn beside the tab. A tab that gets less height
+            // than it asks for is cut to its own box, and they are gone.
+            var cut = System.Windows.Controls.Primitives.LayoutInformation.GetLayoutClip(tab);
+            Assert.True(cut == null, $"{view}: the open tab is cut to {cut?.Bounds}, {(onBar ? "in the title bar" : "in its own row")}");
         }
 
         /// <summary>The arrows and Today: at the toolbar's right end, where Next never moves whatever the date's

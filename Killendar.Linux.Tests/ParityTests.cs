@@ -619,6 +619,37 @@ namespace Killendar.Linux.Tests
             finally { timer.Stop(); LinuxUpdate.AppImage = before; LinuxUpdate.FailedSwapTold = false; Directory.Delete(folder, true); }
         });
 
+        /// <summary>A line stands between two closed view tabs, and none beside the open one, whose own edges are the line.</summary>
+        [Fact]
+        public Task NoLineStandsBesideTheOpenTab() => RealWindow.Run(async real =>
+        {
+            var before = ThemeManager.Current;
+            string[] views = ["Month", "Week", "Day", "Agenda", "Year"];
+            var calendar = (Killendar.Features.CalendarController)typeof(MainWindow).GetField("_calendar", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(real.Window)!;
+            TabSurfaceBorder Face(string view) => real.Named<Button>("Tab" + view).GetVisualDescendants().OfType<TabSurfaceBorder>().First();
+            bool Line(string view) => Face(view) is { BorderThickness.Right: > 0, BorderBrush: { } brush } && brush is not Avalonia.Media.ISolidColorBrush { Color.A: 0 };
+            async Task Look(Theme theme, string open)
+            {
+                for (int i = 0; i < 4; i++) { RealWindow.Settle(); await Task.Delay(20); }
+                int at = Array.IndexOf(views, open);
+                // 98SE's tabs have frames, not lines, and the one beside the open tab is like the others.
+                string far = views[at == 4 ? 0 : 4];
+                for (int i = 0; i < views.Length; i++)
+                    if (i != at) Assert.True(theme == Theme.SE98 ? Equals(Face(views[i]).BorderBrush, Face(far).BorderBrush) : Line(views[i]) == (i != at - 1), $"{theme}, {open} open: {views[i]}");
+            }
+            try
+            {
+                foreach (var theme in new[] { Theme.Dark, Theme.SE98, Theme.Light })
+                {
+                    calendar.SelectView("Day");
+                    ThemeManager.Apply(theme);
+                    await Look(theme, "Day");   // the tab that was open through the change
+                    foreach (string open in views) { calendar.SelectView(open); await Look(theme, open); }
+                }
+            }
+            finally { ThemeManager.Apply(before); calendar.SelectView("Month"); RealWindow.Settle(); }
+        });
+
         /// <summary>In 98SE the open view tab stands in front of the next one, so its dark right edge runs its whole height.
         /// Behind it, only a fleck of the edge stuck out at the top.</summary>
         [Theory]
