@@ -16,6 +16,8 @@ public partial class MainWindow : Features.About.IAboutDraftGuard
     {
         WindowDecorations = Avalonia.Controls.WindowDecorations.None;
         WindowShadow.Give(this);
+        // The edges size the window, as wide as in MainWindow.xaml, whose own line for it isn't translated.
+        System.Windows.Shell.WindowChrome.SetWindowChrome(this, new System.Windows.Shell.WindowChrome { ResizeBorderThickness = new Thickness(8) });
         TextOptions.SetTextRenderingMode(this, TextRenderingMode.Antialias);   // gray smoothing, as the Windows app draws
         HookEvents();
         _ = (SidebarCol, RailCol);

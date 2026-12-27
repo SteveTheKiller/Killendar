@@ -6,6 +6,7 @@ using Killendar.Models;
 using Killendar.Services;
 using Killendar.Shell;
 using KillerFamily.Windowing;
+using Cursors = KillerFamily.Compat.Cursors;
 using Xunit;
 
 namespace Killendar.Linux.Tests
@@ -61,8 +62,49 @@ namespace Killendar.Linux.Tests
             finally { WorkAreaFit.Monitors = monitors; await CloseForGood(window); }
         });
 
+        /// <summary>The window draws its own frame here, so its edges have to size it, as they do on Windows. The pointer says which way.</summary>
+        [Theory]
+        [InlineData(Avalonia.Media.FlowDirection.LeftToRight)]
+        [InlineData(Avalonia.Media.FlowDirection.RightToLeft)]
+        public Task TheWindowSizesFromItsEdges(Avalonia.Media.FlowDirection reads) => RealWindow.Run(real =>
+        {
+            var window = real.Window;
+            var (before, size) = (window.FlowDirection, window.Bounds.Size);
+            double right = size.Width - 3, bottom = size.Height - 3, middle = size.Width / 2, half = size.Height / 2;
+            double name = reads == Avalonia.Media.FlowDirection.LeftToRight ? 60 : size.Width - 60;   // the view tabs further in keep their clicks up to the top
+            var ways = new (string Edge, Avalonia.Point At, Avalonia.Input.Cursor Pointer)[]
+            {
+                ("left", new(3, half), Cursors.SizeWE), ("right", new(right, half), Cursors.SizeWE),
+                ("top", new(name, 3), Cursors.SizeNS), ("bottom", new(middle, bottom), Cursors.SizeNS),
+                ("bottom left", new(3, bottom), Cursors.SizeNESW), ("bottom right", new(right, bottom), Cursors.SizeNWSE),
+            };
+            void Move(Avalonia.Point to) { Avalonia.Headless.HeadlessWindowExtensions.MouseMove(window, to); RealWindow.Settle(); }
+            try
+            {
+                window.FlowDirection = reads;
+                RealWindow.Settle();
+                foreach (var (edge, at, pointer) in ways)
+                {
+                    Move(at);
+                    Assert.True(window.Cursor == pointer, $"{edge}: {window.Cursor}");
+                    Move(new(middle, half));
+                    Assert.True(window.Cursor != pointer, $"{edge}, and back inside: {window.Cursor}");
+                }
+                window.WindowState = WindowState.Maximized;   // which has no edges
+                RealWindow.Settle();
+                Move(new(3, half));
+                Assert.True(window.Cursor != Cursors.SizeWE, $"maximized: {window.Cursor}");
+            }
+            finally
+            {
+                window.WindowState = WindowState.Normal;
+                window.FlowDirection = before;
+                Move(new(middle, half));
+            }
+        });
+
         [Fact]
-        public Task AWindowClosedMaximizedOpensMaximized() => RealWindow.Run(async _ =>
+        public Task AWindowClosedMaximizedOpensMaximized()=> RealWindow.Run(async _ =>
         {
             Settings.Set("WindowPlacement", "10,20,1010,710,1");
             var window = new MainWindow();
