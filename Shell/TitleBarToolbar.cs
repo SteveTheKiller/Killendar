@@ -17,8 +17,8 @@ using System.Windows.Threading;
 // to their own row over the card instead (ToolbarOverflow.cs), and come back once the window is wide
 // enough again.
 // A tab is 27px tall in the 29px bar at 100%, 2px clear of its top, as KillerScan's is, and as tall in its
-// own row; both grow with the app size. On 98SE the bar is 27px and the tab 25px, and there everything in the
-// bar grows with them, its name and its buttons too (KillerUI TitleTabs.BarScale).
+// own row; both grow with the app size. On 98SE the bar is 27px and the tab 25px. Everything in the bar grows
+// with it in every theme, its icon, its name and its buttons too (KillerUI TitleTabs.BarScale).
 // ============================================================
 namespace Killendar.Shell
 {
@@ -104,18 +104,14 @@ namespace Killendar.Shell
         /// <summary>The size of the title bar and the tabs in it.</summary>
         private double BarScale => KillerFamily.Windowing.TitleTabs.BarScale(_appScale, IsRetro);
 
-        /// <summary>The title bar is outside ScaleHost, so it takes the app's size itself: in 98SE all of it, in the other
-        /// themes only the tabs. Called when the app size or the theme changes.</summary>
+        /// <summary>The title bar is outside ScaleHost, so it takes the app's size itself, all of it as one piece: the icon, the
+        /// wordmark, the tabs and every button. Called when the app size or the theme changes.</summary>
         private void ScaleTitleToolbar()
         {
-            Scale(TitleBarParts, IsRetro ? BarScale : 1);
-            Scale(TitleToolbarHost, IsRetro ? 1 : BarScale);
-            static void Scale(Grid part, double to)
-            {
-                if (to == 1) { part.ClearValue(UseLayoutRoundingProperty); part.ClearValue(TextOptions.TextFormattingModeProperty); }
-                else { part.UseLayoutRounding = false; TextOptions.SetTextFormattingMode(part, TextFormattingMode.Ideal); }
-                part.LayoutTransform = to == 1 ? Transform.Identity : new ScaleTransform(to, to);
-            }
+            double to = BarScale;
+            if (to == 1) { TitleBarParts.ClearValue(UseLayoutRoundingProperty); TitleBarParts.ClearValue(TextOptions.TextFormattingModeProperty); }
+            else { TitleBarParts.UseLayoutRounding = false; TextOptions.SetTextFormattingMode(TitleBarParts, TextFormattingMode.Ideal); }
+            TitleBarParts.LayoutTransform = to == 1 ? Transform.Identity : new ScaleTransform(to, to);
         }
 
         /// <summary>The side insets of the toolbar and the tab row. The tab row's wider one is on the window's side, so a

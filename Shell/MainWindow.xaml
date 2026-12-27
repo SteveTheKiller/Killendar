@@ -53,7 +53,7 @@
         <!-- ZIndex 1 so the wordmark's drips can hang into the top of the content row below. -->
         <Grid x:Name="TitleBarGrid" Grid.Row="0" Background="Transparent" Panel.ZIndex="1">
             <!-- The wordmark, the view tabs, then the file actions and window buttons. The tabs ride in the
-                 title bar, and in 98SE this grid grows with the app (Shell/TitleBarToolbar.cs). -->
+                 title bar, and all of this grid grows with the app (Shell/TitleBarToolbar.cs). -->
             <Grid x:Name="TitleBarParts">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
@@ -102,8 +102,7 @@
             <!-- ViewTabBand moves in here (Shell/TitleBarToolbar.cs). -->
             <Grid x:Name="TitleToolbarHost" Grid.Column="1"/>
 
-            <!-- Top, as KillerScan's window buttons: the bar grows with the tabs, and the window buttons
-                 stay in the corner where Windows puts them. 98SE's small ones stand in the middle of the bar
+            <!-- Top, in the corner where Windows puts them. 98SE's small ones stand in the middle of the bar
                  (TitleBarToolbar.cs PlaceToolbar). -->
             <StackPanel x:Name="CaptionButtons" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"
                         Height="{DynamicResource TitleBarHeight}"

@@ -238,22 +238,24 @@ namespace Killendar.Tests
                     AssertNames(window, shown: true);
                 }
 
-                // At a larger app size the bar and its tabs grow with the page. 98SE's grows as one piece, its buttons too, and
-                // the open tab still joins the page.
+                // At a larger app size the bar grows with the page as one piece, its icon, its buttons and its tabs, and the
+                // open tab still joins the page.
                 window.Width = 1800;
                 var apply = typeof(MainWindow).GetMethod("ApplyAppScale", BindingFlags.Instance | BindingFlags.NonPublic)!;
-                double Caption()
+                double Tall(string name)
                 {
-                    var close = Named<FrameworkElement>(window, "CloseBtn");
-                    return close.TransformToAncestor(window).TransformBounds(new Rect(close.RenderSize)).Height;
+                    var part = Named<FrameworkElement>(window, name);
+                    return part.TransformToAncestor(window).TransformBounds(new Rect(part.RenderSize)).Height;
                 }
-                double caption = Caption();
+                string mark = se98 ? "PlainTitleIcon" : "WordmarkTitleIcon";
+                double caption = Tall("CloseBtn"), icon = Tall(mark);
                 foreach (double size in new[] { 1.25, 1.5 })
                 {
                     apply.Invoke(window, new object[] { size, false });
                     Settle();
                     Assert.Equal(se98 ? Math.Ceiling(27 * size) : Math.Round(29 * size), barRow.ActualHeight, 1);
-                    Assert.Equal(se98 ? caption * size : caption, Caption(), 1);
+                    Assert.Equal(caption * size, Tall("CloseBtn"), 1);
+                    Assert.Equal(icon * size, Tall(mark), 1);
                     if (!se98) continue;
                     foreach (var view in Views)
                     {

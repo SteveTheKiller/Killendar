@@ -119,8 +119,8 @@ namespace Killendar.Linux.Tests
                     Assert.Same(host, band.Parent);
                     double[] widths = [.. tabs.Select(t => t.Bounds.Width)]; string all = $"{wide}: {string.Join(", ", widths)} in {host.Bounds.Width}";
                     Assert.True(widths.Max() - widths.Min() < 0.6, all);
-                    // The tabs' widths are in their own units, which carry the app size. The bar's is too in 98SE, where all of it grows.
-                    double free = theme == Theme.SE98 ? (host.Bounds.Width - widths.Sum()) * size : host.Bounds.Width - widths.Sum() * size;
+                    // Both widths are in the bar's own units, which carry the app size.
+                    double free = (host.Bounds.Width - widths.Sum()) * size;
                     Assert.True(free > 119, $"{all} leaves {free} to drag by");
                     // All the room there is, until each is as wide as it gets in a row of its own.
                     Assert.True(widths[0] >= 199 || free < 120 + 6 * size, $"{all} leaves {free} unused");
@@ -153,11 +153,10 @@ namespace Killendar.Linux.Tests
             finally { Size(scale); real.Window.Width = 1200; Speak(before.Item2); ThemeManager.Apply(before.Item1); await Rest(); }
         });
 
-        /// <summary>98SE's title bar grows with the app as one piece: its height, the icon, the buttons and the tabs in it, as
-        /// much as the page under it. In the other themes the bar and its tabs grow and the window buttons don't. A theme picked
-        /// at a larger size changes that at once.</summary>
+        /// <summary>In every theme the title bar grows with the app as one piece: its height, the icon, the wordmark, the buttons
+        /// and the tabs in it, as much as the page under it. A theme picked at a larger size has its own bar at that size at once.</summary>
         [Fact]
-        public Task The98SETitleBarGrowsAsOnePiece() => RealWindow.Run(async real =>
+        public Task TheTitleBarGrowsAsOnePiece() => RealWindow.Run(async real =>
         {
             const BindingFlags inside = BindingFlags.Instance | BindingFlags.NonPublic;
             var before = ThemeManager.Current; double scale = (double)typeof(MainWindow).GetField("_appScale", inside)!.GetValue(real.Window)!;
@@ -172,24 +171,26 @@ namespace Killendar.Linux.Tests
                 return new Size(Math.Abs(At(of.Bounds.Width, 0).X - At(0, 0).X), At(0, of.Bounds.Height).Y - At(0, 0).Y);
             }
             double Bar() => real.Named<Grid>("RootGrid").RowDefinitions[0].ActualHeight;
-            string[] parts = ["MinimizeBtn", "MaximizeBtn", "CloseBtn", "KillendarsButton", "PlainTitleIcon", "TabMonth"];
+            string[] parts = ["MinimizeBtn", "MaximizeBtn", "CloseBtn", "KillendarsButton", "LockButton", "TabMonth"];
             void Grown(double size, Dictionary<string, Size> from, double bar)
             {
-                Assert.InRange(Bar(), bar * size - 0.1, bar * size + 1);
+                Assert.InRange(Bar(), bar * size - 0.6, bar * size + 1);
                 foreach (var (name, was) in from)
                 {
-                    Assert.Equal(was.Height * size, Drawn(name).Height, 0.1);
+                    // A tab fits the bar, which is a whole number of pixels tall.
+                    Assert.Equal(was.Height * size, Drawn(name).Height, name == "TabMonth" ? 0.6 : 0.1);
                     // The tabs share the room, and a name's letters don't grow to the exact pixel.
-                    if (name != "TabMonth") Assert.Equal(was.Width * size, Drawn(name).Width, name == "KillendarsButton" ? 2 : 0.1);
+                    if (name != "TabMonth") Assert.Equal(was.Width * size, Drawn(name).Width, name is "KillendarsButton" or "LogoBar" ? 2 : 0.1);
                 }
             }
             try
             {
                 real.Window.Width = 1700;
                 await Pick(Theme.Light); await Size(1);
-                var light = parts.Take(3).ToDictionary(name => name, Drawn);
+                var light = parts.Concat(["WordmarkTitleIcon", "LogoBar"]).ToDictionary(name => name, Drawn);
+                Grown(1, light, 29);
                 await Pick(Theme.SE98);
-                var at100 = parts.ToDictionary(name => name, Drawn); double page = Drawn("NewEventBtn").Height;
+                var at100 = parts.Append("PlainTitleIcon").ToDictionary(name => name, Drawn); double page = Drawn("NewEventBtn").Height;
                 Assert.Equal(new Size(20, 18), at100["CloseBtn"]);
                 Grown(1, at100, 27);
                 foreach (double size in new[] { 0.8, 1.1, 1.25, 1.3, 1.5 })
@@ -203,7 +204,12 @@ namespace Killendar.Linux.Tests
                 await Size(1.25);
                 await Pick(Theme.Light);
                 Assert.Equal(36, Bar(), 0.1);
-                foreach (var (name, was) in light) Assert.Equal(was, Drawn(name));
+                foreach (double size in new[] { 1.25, 0.8, 1.5, 1.25 })
+                {
+                    await Size(size);
+                    real.Shoot($"light-bar-{size * 100:0}");
+                    Grown(size, light, 29);
+                }
                 double large = Drawn("TabMonth").Height;
                 await Pick(Theme.SE98);
                 Grown(1.25, at100, 27);
@@ -211,6 +217,7 @@ namespace Killendar.Linux.Tests
                 Assert.Equal(36, Bar(), 0.1); Assert.Equal(large, Drawn("TabMonth").Height, 0.1);
                 await Size(1);
                 Assert.Equal(29, Bar(), 0.1); Assert.True(large > Drawn("TabMonth").Height + 6);
+                foreach (var (name, was) in light) if (name != "TabMonth") Assert.Equal(was, Drawn(name));
             }
             finally { await Size(scale); real.Window.Width = 1200; await Pick(before); }
         });
