@@ -728,6 +728,20 @@ namespace Killendar.Linux.Tests
             finally { timer.Stop(); LinuxUpdate.AppImage = before; LinuxUpdate.FailedSwapTold = false; Directory.Delete(folder, true); }
         });
 
+        /// <summary>The calendar icons are drawn for 16 pixels and blur at any size below it. The name keeps its 6 px from them.</summary>
+        [Fact]
+        public Task TheViewTabsIconsHaveTheSizeTheyAreDrawnFor() => RealWindow.Run(real =>
+        {
+            foreach (string view in new[] { "Month", "Week", "Day", "Agenda", "Year" })
+            {
+                var parts = ((Grid)real.Named<Button>("Tab" + view).Content!).Children;
+                Assert.Equal(16, ((TextBlock)parts[0]).FontSize);
+                Assert.True(((Control)parts[1]).Margin.Left >= 22, view);
+            }
+            real.Shoot("view-tab-icons");
+            return Task.CompletedTask;
+        });
+
         /// <summary>A line stands between two closed view tabs, and none beside the open one, whose own edges are the line.</summary>
         [Fact]
         public Task NoLineStandsBesideTheOpenTab() => RealWindow.Run(async real =>

@@ -96,8 +96,8 @@ namespace Killendar.Shell
 
         /// <summary>Each view tab's glyph and name, and its tooltip with its shortcut. The name follows the
         /// language by resource reference; the tooltip is rebuilt here on every restyle and language change.</summary>
-        /// <summary>The name's distance from the tab body's left edge: the 14px icon and 6px after it.</summary>
-        private const double ViewTabLabelInset = 20;
+        /// <summary>The name's distance from the tab body's left edge: the 16px icon, the size it is drawn for, and 6px after it.</summary>
+        private const double ViewTabLabelInset = 22;
 
         private void BuildViewTabs()
         {
@@ -122,7 +122,7 @@ namespace Killendar.Shell
                 var row = new Grid();
                 row.Children.Add(new KillerFamily.Accessibility.Glyph
                 {
-                    Text = glyph, FontFamily = MdlFont, FontSize = 14,
+                    Text = glyph, FontFamily = MdlFont, FontSize = 16,
                     VerticalAlignment = VerticalAlignment.Center,
                     HorizontalAlignment = HorizontalAlignment.Left,
                 });
