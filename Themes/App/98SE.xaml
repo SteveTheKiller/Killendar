@@ -40,6 +40,8 @@
     <GridLength x:Key="TitleBarGridLength">22</GridLength>
     <Thickness x:Key="ContentPaneMargin">0,0,0,0</Thickness>
     <Visibility x:Key="ViewTabAccentVisibility">Collapsed</Visibility>
+    <!-- The open tab's right edges land on the next tab's first two columns (TabActiveMargin), so it stands in front. -->
+    <sys:Int32 x:Key="ViewTabOpenLayer">1</sys:Int32>
     <!-- Win98's raised tabs: the theme's TabInactiveBrush (Themes/98SE.xaml). -->
     <SolidColorBrush x:Key="ViewTabInactiveBrush" Color="#9f9f9f" po:Freeze="True"/>
     <!-- The theme's TabPadding: the outlines reach 4 out of it, so less at the foot let them hang into the page. The

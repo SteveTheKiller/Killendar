@@ -619,6 +619,45 @@ namespace Killendar.Linux.Tests
             finally { timer.Stop(); LinuxUpdate.AppImage = before; LinuxUpdate.FailedSwapTold = false; Directory.Delete(folder, true); }
         });
 
+        /// <summary>In 98SE the open view tab stands in front of the next one, so its dark right edge runs its whole height.
+        /// Behind it, only a fleck of the edge stuck out at the top.</summary>
+        [Theory]
+        [InlineData("Month", 640)]
+        [InlineData("Day", 640)]
+        [InlineData("Month", 1200)]
+        [InlineData("Day", 1200)]
+        public Task TheOpen98TabHasItsWholeRightEdge(string view, int width) => RealWindow.Run(async real =>
+        {
+            var before = ThemeManager.Current;
+            double was = real.Window.Width;
+            object calendar = typeof(MainWindow).GetField("_calendar", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(real.Window)!;
+            void Show(string name) => calendar.GetType().GetMethod("SelectView", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)!.Invoke(calendar, [name]);
+            try
+            {
+                ThemeManager.Apply(Theme.SE98);
+                real.Window.Width = width;
+                Show(view);
+                for (int i = 0; i < 30; i++) { RealWindow.Settle(); await Task.Delay(25); }
+                real.Shoot($"98-tab-{view}-{width}");
+                var tab = real.Named<Button>("Tab" + view);
+                var face = tab.GetVisualDescendants().OfType<TabSurfaceBorder>().First();
+                var corner = Avalonia.VisualExtensions.TranslatePoint(face, new Point(face.Bounds.Width, 0), real.Window)!.Value;
+                using var picture = real.Window.CaptureRenderedFrame()!;
+                int left = (int)corner.X - 4, top = (int)corner.Y, tall = (int)face.Bounds.Height - 6;
+                var row = new byte[picture.PixelSize.Width * 4];
+                var dark = new int[10];
+                for (int y = top; y < top + tall; y++)
+                {
+                    var pin = System.Runtime.InteropServices.GCHandle.Alloc(row, System.Runtime.InteropServices.GCHandleType.Pinned);
+                    try { picture.CopyPixels(new PixelRect(0, y, picture.PixelSize.Width, 1), pin.AddrOfPinnedObject(), row.Length, row.Length); }
+                    finally { pin.Free(); }
+                    for (int x = 0; x < dark.Length; x++) if (row[(left + x) * 4] + row[(left + x) * 4 + 1] + row[(left + x) * 4 + 2] < 60) dark[x]++;
+                }
+                Assert.True(dark.Max() >= tall - 4, $"The edge is dark in {string.Join(",", dark)} of {tall} rows.");
+            }
+            finally { real.Window.Width = was; Show("Month"); ThemeManager.Apply(before); RealWindow.Settle(); }
+        });
+
         /// <summary>A deleted Killendar or category can't be brought back, so Enter on the question deletes nothing.</summary>
         [Theory]
         [InlineData("Killendar")]

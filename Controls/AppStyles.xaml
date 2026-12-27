@@ -159,6 +159,7 @@
                             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                         </Trigger>
                         <Trigger Property="CommandParameter" Value="selected">
+                            <Setter Property="Panel.ZIndex" Value="{DynamicResource ViewTabOpenLayer}"/>
                             <Setter TargetName="tabHost" Property="Margin" Value="0"/>
                             <Setter TargetName="tabName" Property="Margin" Value="{DynamicResource ViewTabOpenContentMargin}"/>
                             <Setter TargetName="tabBd" Property="CornerRadius" Value="{DynamicResource TabCornerRadius}"/>
