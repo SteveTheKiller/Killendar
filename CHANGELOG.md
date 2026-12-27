@@ -13,6 +13,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Repeating appointments keep their weekdays, skipped dates, changed dates, last day and the hour they end at when your computer or phone is in another time zone, also after the clocks change. Changing such a series there or restoring it from Recently deleted no longer loses any of that, templates keep their hour, and Killendar shows the right times without a restart.
 - A calendar with an appointment in a time zone that your computer doesn't know shows all of them now, instead of none.
 - A repeating appointment that you turn into a single one no longer leaves its changed dates behind, where they couldn't be edited.
+- On Linux with Wayland, Killendar keeps taking clicks and keys after a dialog opens while the mouse is moving. It could stop answering until you ended it.
 - On Linux, Space no longer crashes Killendar when a day or an appointment has the keyboard and the mouse is over the calendar.
 - On Android, a reminder that you haven't answered is shown again after an update of the app, instead of being gone for good. On Android 16, a reminder also rings when an earlier one is still showing.
 - On Windows, with Killendar installed both for you and for everyone, removing one copy leaves the other its desktop icon, its file types and whether it starts with Windows. They were lost.
