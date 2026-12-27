@@ -15,6 +15,7 @@ public partial class MainWindow : Features.About.IAboutDraftGuard
     private void InitializeLinux()
     {
         WindowDecorations = Avalonia.Controls.WindowDecorations.None;
+        WindowShadow.Give(this);
         TextOptions.SetTextRenderingMode(this, TextRenderingMode.Antialias);   // gray smoothing, as the Windows app draws
         HookEvents();
         _ = (SidebarCol, RailCol);
