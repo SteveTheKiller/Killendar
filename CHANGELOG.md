@@ -13,36 +13,30 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Repeating appointments keep their weekdays, skipped dates, changed dates, last day and the hour they end at when your computer or phone is in another time zone, also after the clocks change. Changing such a series there or restoring it from Recently deleted no longer loses any of that, templates keep their hour, and Killendar shows the right times without a restart.
 - A calendar with an appointment in a time zone that your computer doesn't know shows all of them now, instead of none.
 - A repeating appointment that you turn into a single one no longer leaves its changed dates behind, where they couldn't be edited.
+- On Linux, Space no longer crashes Killendar when a day or an appointment has the keyboard and the mouse is over the calendar.
+- On Android, a reminder that you haven't answered is shown again after an update of the app, instead of being gone for good. On Android 16, a reminder also rings when an earlier one is still showing.
 - On Windows, with Killendar installed both for you and for everyone, removing one copy leaves the other its desktop icon, its file types and whether it starts with Windows. They were lost.
 - On Windows, a fast spin of the mouse wheel scrolls the calendar, lists and dialogs the whole way, instead of losing turns while Killendar is busy. Each turn also moves the agenda, week, day and year views further.
 - On Linux with Wayland, the Orca screen reader finds Killendar, and on every desktop it speaks Killendar's messages, names each control as you move to it with the keyboard, and reads a button by its caption instead of its tooltip. The arrow keys walk the language and theme menus from the first press. On Windows too, the date and time that quick add reads from your text are announced when you stop typing.
-- On Linux, Space no longer crashes Killendar when a day or an appointment has the keyboard and the mouse is over the calendar.
 - On Linux, a reminder that closes while you type in the main window no longer takes the keyboard and your selection away. With Wayland, a new reminder brings the open reminder window back in front of the calendar.
 - On Linux, the tooltip of a button at the bottom of the screen opens above the pointer. It covered the button and took the click.
-- On Linux, you can size the window from every edge and corner, not only from the grip in the bottom corner. With Wayland, such as on GNOME, it also has a shadow around it, as on Windows.
-- On Linux, the arrow keys size and move the window after you pick Size or Move in its menu (Alt+Space). Enter keeps the result, and Esc puts the window back. With Wayland, Move still needs the mouse.
-- On Linux with X11 and no compositor, menus and dialogs no longer have a white box around them.
+- On Linux, you can size the window from every edge and corner, and with the arrow keys after you pick Size or Move in its menu (Alt+Space). With Wayland, Move still needs the mouse. On Windows too, the letters R, M, S, N, X and C pick from that menu.
 - On Linux, a maximized window comes back maximized from the tray and still knows its normal size, and with Wayland, Killendar opens maximized if you closed it that way. Under X11, a minimized window that was tiled, or as tall as the screen, also comes back that way.
 - On Linux with a scaled display under X11, the window no longer jumps left when the side panel opens, and reminders appear in the bottom right corner.
-- On Linux in Arabic, Hebrew, Persian and Urdu, menus such as the theme and language menus open beside their buttons instead of a menu's width too far left, and right-click menus open at the pointer. A period behind a name or a number no longer jumps to its right.
-- On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray until Killendar restarts.
-- On GNOME, a dialog that opens during the first start of a copy run from a folder or an AppImage no longer keeps a gear for an icon in the dock.
+- On Linux in Arabic, Hebrew, Persian and Urdu, menus such as the theme and language menus open beside their buttons instead of a menu's width too far left, and right-click menus open at the pointer. A period behind a name or a number no longer jumps to its right, and the title bar's icon is no longer a mirror image.
 - On Linux, if Killendar was updated while its window was open, Update in About says so and what to do, instead of offering the same update again. When a new AppImage can't be put in place, the old one says so as it opens again.
 - On Linux, Killendar still starts at login after you move its folder or AppImage, once you've opened it from the new place.
 - On Linux, the clock, dates and first day of the week follow the region you picked, also when your desktop is in another language.
 - On Linux, a turn of the mouse wheel moves the calendar, lists and dialogs as far as on Windows. A drop-down list opens again on the first click after you've picked something, and a group of options is one Tab stop with arrow keys to move through it.
-- On Linux, the calendar casts its shadow on the footer and sidebar, the Year view has the faint lines between its rows of months, and dialogs in the 98SE theme use that theme's font.
-- On Android 16, a reminder also rings when an earlier one is still showing, instead of coming without a sound.
-- On Android, a reminder that you haven't answered is shown again after an update of the app, instead of being gone for good.
 - On Windows, the file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept the list empty for 8 seconds and then left most of it out. On Linux, folders bookmarked in KDE, network drives and shares opened in the file manager are listed too.
+- A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again. So does a second right-click beside the sidebar's icons.
+- On Windows, a click on the page right under the title bar no longer takes hold of the window.
 - On Windows and Linux, closing Killendar in the Trash Polka theme also ends the copy of it that draws the theme's pictures, instead of leaving it running without a window until it's done.
 - The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.
 - On Windows and Linux, the window's gray border in the 98SE theme is even on every side. It was missing around the title bar, most of all beside the window buttons.
 - On Windows, the open view tab in the title bar curves into the page on both sides, instead of being cut off straight. On Windows and Linux, it has its whole right edge in the 98SE theme, and no divider beside it in the others.
-- On Windows and Linux, the letters R, M, S, N, X and C pick from the window menu (Alt+Space).
-- On Windows, a click on the page right under the title bar no longer takes hold of the window.
-- A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again. So does a second right-click beside the sidebar's icons.
-- On Linux, the title bar's icon is no longer a mirror image in Arabic, Hebrew, Persian and Urdu, and links such as Copy diagnostics in About aren't cut off after you change the language.
+- On Linux, the calendar and the window cast their shadows, the Year view has the faint lines between its rows of months, and dialogs in the 98SE theme use that theme's font. Links such as Copy diagnostics in About aren't cut off after you change the language.
+- On Linux with X11 and no compositor, menus and dialogs no longer have a white box around them. On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light. On GNOME, a first dialog no longer keeps a gear for an icon in the dock.
 - The Trash Polka theme has a name in every language, and so do the other themes in Hindi, Indonesian and Persian. An exported web page names its themes and accent colors in your language too.
 - On Windows and Linux, a translation file that you try out with `--lang-file` still loads when it has texts that Killendar no longer uses. Those are left out, and a notice names them.
 - The Windows setup message has its three lines in Hungarian, Slovenian and Vietnamese too, and Polish has the missing space before "Killer Tools" in About.
