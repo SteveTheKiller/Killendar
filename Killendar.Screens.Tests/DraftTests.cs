@@ -229,7 +229,7 @@ namespace Killendar.Screens.Tests
         [Fact]
         public Task ALengthInCalendarDaysSurvivesAndMovesWithTheStart() => With(store =>
         {
-            Assert.Equal("Pacific Standard Time", TimeZoneInfo.Local.Id);
+            Assert.Contains(TimeZoneInfo.Local.Id, new[] { "Pacific Standard Time", "America/Los_Angeles" });
             store.ImportEvents(IcsService.ParseText("BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nUID:editor-nominal-duration\r\nDTSTART;TZID=Europe/London:20261024T090000\r\n" +
                 "DURATION:P1DT2H\r\nRRULE:FREQ=DAILY;COUNT=2\r\nSUMMARY:Nominal duration\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n").Events);
             var draft = Draft.Of(store, store.Events[0]);

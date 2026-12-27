@@ -33,6 +33,7 @@ namespace Killendar.Linux.Tests
                 input();
                 Assert.True(IdleClock.Elapsed < before, name + " did not start the clock again.");
             }
+            window.MouseUp(at, MouseButton.Left);   // sync waits while a button is down, in the tests that follow too
             window.Close();
         });
 

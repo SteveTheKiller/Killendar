@@ -210,7 +210,8 @@ namespace Killendar.Screens.Tests
                 {
                     var place = new Rect(one.Bounds.Size).TransformToAABB(one.TransformToVisual(phone.Window)!.Value);
                     if (phone.App.IsPanelOpen && !one.GetVisualAncestors().Contains(phone.App.Side)) continue;
-                    Assert.False(place.Intersects(hole.Deflate(new Thickness(7, 0))), $"{picture}: {(one as TextBlock)?.Text ?? "icon"} {place}");
+                    // Nor is the air over a line of Arabic, 4 pixels under the camera with Linux's font.
+                    Assert.False(place.Intersects(hole.Deflate(new Thickness(7, 0, 7, 5))), $"{picture}: {(one as TextBlock)?.Text ?? "icon"} {place}");
                 }
             }
             string W(string key) => phone.App.Kit.W[key];

@@ -172,7 +172,7 @@ namespace Killendar.Screens.Tests
         {
             var one = ReminderBook.Due(At(14, 45)).Single();
             ReminderBook.Plan([one with { Offset = one.Offset + 60, Text = "from before" }], ReminderBook.Words);
-            string text = ReminderBook.Due(At(14, 45)).Single().Text;
+            string text = ReminderBook.Due(At(14, 45)).Single().Text.Replace('\u202F', ' ');   // off Windows a narrow space stands before PM
             Assert.Contains("3:00 PM - 4:00 PM", text);
             Assert.Contains("Garage", text);
         }, Plain);
