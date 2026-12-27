@@ -175,7 +175,7 @@ namespace Killendar.Linux.Tests
             var tell = (Action)activated.GetValue(impl)!;
             var seen = new List<Avalonia.Controls.Window>();
             var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(20) };
-            timer.Tick += (_, _) => { foreach (var d in real.Window.OwnedWindows.Where(d => d.IsVisible).ToList()) { seen.Add(d); d.Close(); } };
+            timer.Tick += (_, _) => { foreach (var d in real.Window.OwnedWindows.Where(d => d.IsVisible && !seen.Contains(d)).ToList()) { seen.Add(d); d.Close(); } };
             real.Window.Hide();
             activated.SetValue(impl, null);
             timer.Start();
@@ -228,17 +228,17 @@ namespace Killendar.Linux.Tests
         /// <summary>Closes the prompts that come up on their own while something runs, and counts them.</summary>
         private static async Task<int> Prompts(MainWindow window, Func<Func<int>, Task> does)
         {
-            int prompts = 0;
+            var prompts = new HashSet<PasswordDialog>();   // one that's fading out is still there on the next tick
             var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(20) };
-            timer.Tick += (_, _) => { foreach (var d in window.OwnedWindows.Where(d => d.IsVisible).OfType<PasswordDialog>().ToList()) { prompts++; d.Close(); } };
+            timer.Tick += (_, _) => { foreach (var d in window.OwnedWindows.Where(d => d.IsVisible).OfType<PasswordDialog>().ToList()) if (prompts.Add(d)) d.Close(); };
             timer.Start();
-            try { await does(() => prompts); }
+            try { await does(() => prompts.Count); }
             finally
             {
                 await RealWindow.Until(() => !Field<bool>(window, "_unlockAsking"), "the prompt to be gone");
                 timer.Stop();
             }
-            return prompts;
+            return prompts.Count;
         }
 
         /// <summary>What the desktop tells the window: that it has the keyboard, or that it lost it.</summary>

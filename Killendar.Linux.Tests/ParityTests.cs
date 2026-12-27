@@ -633,19 +633,18 @@ namespace Killendar.Linux.Tests
             }
         });
 
-        /// <summary>A card's long header line scrolls to its end once by itself, but not on a desktop that has its animations off.</summary>
+        /// <summary>A card's long header line scrolls to its end once by itself, but not with animations off.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
         public Task ALongHeaderLineKeepsStillWithoutAnimations(bool off) => RealWindow.Run(async _ =>
         {
-            var calm = typeof(KillerFamily.Accessibility.DesktopMotion).GetMethod("Set", BindingFlags.Static | BindingFlags.NonPublic)!;
             var line = new TextBlock { Text = "A header line that is a good deal longer than the card it stands in" };
             var clip = new Border { Width = 100, ClipToBounds = true, Child = new Canvas { Height = 20, Children = { line } } };
             TabTitleScroll.SetHoverSource(clip, clip);
             TabTitleScroll.PlayWhenShown(clip);
             var window = new Window { Width = 300, Height = 100, Content = clip };
-            calm.Invoke(null, [off]);
+            Anim.Enabled = !off;
             window.Show();
             try
             {
@@ -658,7 +657,7 @@ namespace Killendar.Linux.Tests
                 }
                 Assert.True(off ? furthest == 0 : furthest < -10, $"It went to {furthest}.");
             }
-            finally { window.Close(); calm.Invoke(null, [false]); }
+            finally { window.Close(); Anim.Enabled = true; }
         });
 
         /// <summary>Windows keeps some names for itself, such as "aux". Linux doesn't, so a new folder can have them.</summary>
@@ -694,10 +693,12 @@ namespace Killendar.Linux.Tests
             File.WriteAllText(LinuxUpdateRules.FailedSwapNote(image), note);
             string? said = null;
             int asked = 0;
+            ConfirmDialog? answered = null;   // still there on the next tick while it fades out
             var timer = new Avalonia.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(20) };
             timer.Tick += (_, _) =>
             {
-                if (real.Window.OwnedWindows.OfType<ConfirmDialog>().FirstOrDefault(d => d.IsVisible) is not { } dialog) return;
+                if (real.Window.OwnedWindows.OfType<ConfirmDialog>().FirstOrDefault(d => d.IsVisible && d != answered) is not { } dialog) return;
+                answered = dialog;
                 asked++;
                 said = string.Join("\n", dialog.GetVisualDescendants().OfType<TextBlock>().Where(t => t.IsEffectivelyVisible).Select(t => t.Text));
                 RealWindow.Shoot(dialog, "update-failed-" + (named ?? "unnamed"));
@@ -874,10 +875,12 @@ namespace Killendar.Linux.Tests
             var categories = new CategoriesDialog(store);
             Avalonia.Controls.Window owner = what == "category" ? categories : killendars;
             int asked = 0;
+            ConfirmDialog? answered = null;   // still there on the next tick while it fades out
             var timer = new Avalonia.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(20) };
             timer.Tick += (_, _) =>
             {
-                if (owner.OwnedWindows.OfType<ConfirmDialog>().FirstOrDefault(d => d.IsVisible) is not { } question) return;
+                if (owner.OwnedWindows.OfType<ConfirmDialog>().FirstOrDefault(d => d.IsVisible && d != answered) is not { } question) return;
+                answered = question;
                 asked++;
                 RealWindow.Shoot(question, "delete-" + what);
                 question.KeyPressQwerty(Avalonia.Input.PhysicalKey.Enter, Avalonia.Input.RawInputModifiers.None);

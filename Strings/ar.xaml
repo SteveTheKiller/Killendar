@@ -81,6 +81,7 @@
     <sys:String x:Key="Str_Settings_Title">إعدادات التطبيق</sys:String>
     <sys:String x:Key="Str_Settings_Startup">بدء التشغيل</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">السلوك</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">الحركات</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">اقتراحات العناوين</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">استخدام خدمة Photon/Komoot</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">نسخ التشخيصات</sys:String>

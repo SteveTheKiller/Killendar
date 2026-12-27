@@ -18,6 +18,7 @@ namespace Killendar.Controls
         {
             InitializeComponent();
             Loaded += (_, _) => { Anim.FadeIn(RootBorder); PwBox.Focus(); };
+            DialogFade.Attach(this);
         }
 
         public PasswordDialog(string heading, string detail, string confirmText,

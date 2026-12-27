@@ -385,7 +385,7 @@ namespace Killendar.Shell
             {
                 From = from,
                 To = to,
-                Duration = new Duration(TimeSpan.FromMilliseconds(Anim.FadeMs)),
+                Duration = Anim.Length(),
                 EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
             };
 

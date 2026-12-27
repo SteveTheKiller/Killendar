@@ -139,6 +139,7 @@ namespace Killendar.Controls
             Content = card;
             Opacity = 0;
             Loaded += (_, _) => Anim.FadeIn(this);
+            DialogFade.Attach(this);
 
             // A real caption band across the top of the card, draggable like the family dialog
             // title bars, carrying the ColorPicker wordmark and the family close X.

@@ -31,7 +31,7 @@ namespace Killendar.Shell
                 Closed += (_, _) =>
                 {
                     _reminderTimer.Stop();
-                    _remindersWindow?.Close();
+                    CloseRemindersAtOnce();
                 };
             }
             CheckReminders();
@@ -98,8 +98,13 @@ namespace Killendar.Shell
             _lockedComing = coming;
             _lockedShown = 0;
             _shownReminders.Clear();
-            _remindersWindow?.Close();
+            CloseRemindersAtOnce();
             CheckReminders();
+        }
+
+        private void CloseRemindersAtOnce()
+        {
+            if (_remindersWindow != null) Controls.DialogFade.CloseAtOnce(_remindersWindow);
         }
 
         private RemindersWindow ReminderWindow()
@@ -122,13 +127,14 @@ namespace Killendar.Shell
 #if !NET48
                 // Wayland places both in the middle and raises neither, so the count would cover the unlock prompt.
                 // Unlocking shows what is due again.
-                if (_security.IsLocked) window.Close();
+                if (_security.IsLocked) Controls.DialogFade.CloseAtOnce(window);
 #endif
                 ShowFromTray();
                 Activate();
                 if (reminder != null && !_security.IsLocked) ReminderOpen.Run(_appointments.ConfirmReplace, () => ShowDayAgenda(reminder.Start.Date, reminder.Id));
             };
-            window.Closed += (_, _) => { if (_remindersWindow == window) _remindersWindow = null; };
+            // From the start of its fade it's no longer the one, so a reminder that comes due then gets a new window.
+            window.Closing += (_, _) => { if (_remindersWindow == window) _remindersWindow = null; };
             _remindersWindow = window;
             window.Show();
             return window;

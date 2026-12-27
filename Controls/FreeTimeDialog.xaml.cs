@@ -31,6 +31,7 @@ namespace Killendar.Controls
             _events = events;
             InitializeComponent();
             TaskbarIdentity.Track(this);
+            DialogFade.Attach(this);
 
             foreach (var (minutes, key) in new[] { (30, "Str_Free_30m"), (60, "Str_Free_1h"), (120, "Str_Free_2h"), (180, "Str_Free_3h") })
                 LengthRow.Children.Add(Chip("FreeLength", Loc(key), minutes == 60, () => { _length = TimeSpan.FromMinutes(minutes); Refresh(); }));

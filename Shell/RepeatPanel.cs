@@ -187,12 +187,8 @@ namespace Killendar.Shell
             set
             {
                 RepeatsLabel.Visibility = RepeatFreqButton.Visibility = value ? Visibility.Visible : Visibility.Collapsed;
-                if (!value)
-                {
-                    RepeatDetail.Visibility = Visibility.Collapsed;
-                    RepeatIntervalRow.Visibility = Visibility.Collapsed;
-                }
-                else BuildRepeatChips();
+                if (value) BuildRepeatChips();
+                else ShowRepeatRows(false, slide: false);
             }
         }
 
@@ -260,16 +256,27 @@ namespace Killendar.Shell
                 {
                     if (_loadingRepeat) return;
                     _repeatFreq = freq;
-                    BuildRepeatChips();
+                    BuildRepeatChips(slide: true);
                 };
                 RepeatFreqMenu.Items.Add(item);
             }
         }
 
+        private Controls.RowSlide? _repeatSlide;
+
+        /// <summary>The rows under the repeat button. They slide when the user's own pick shows or hides them, and are there
+        /// at once when an appointment opens.</summary>
+        private void ShowRepeatRows(bool shown, bool slide)
+        {
+            (_repeatSlide ??= new(RepeatDetail)).Show(shown, slide);
+            if (shown && slide && RepeatIntervalRow.Visibility != Visibility.Visible) Controls.Anim.FadeIn(RepeatIntervalRow);
+            RepeatIntervalRow.Visibility = shown ? Visibility.Visible : Visibility.Collapsed;
+        }
+
         /// <summary>The pattern row, the interval unit, the weekday row and the end row. Rebuilt
         /// whole on every change: there are fifteen small buttons, and rebuilding is how the
         /// captions stay correct after a language switch without a second refresh path.</summary>
-        private void BuildRepeatChips()
+        private void BuildRepeatChips(bool slide = false)
         {
             if (RepeatFreqButton == null) return;   // called before InitializeComponent
 
@@ -286,9 +293,7 @@ namespace Killendar.Shell
                 bool patternHidden = SeriesScopeRow.Visibility == Visibility.Visible &&
                                      !_editWholeSeries && !(_editFollowing && _followingOffered);
                 bool showRows = repeats && !patternHidden;
-                RepeatDetail.Visibility = showRows ? Visibility.Visible : Visibility.Collapsed;
-                RepeatIntervalRow.Visibility = showRows ? Visibility.Visible : Visibility.Collapsed;
-                if (!repeats) return;
+                if (!repeats) { ShowRepeatRows(false, slide); return; }
 
                 RepeatUnitLabel.Text = Loc(UnitKey(_repeatFreq));
                 // The box sits between "Every" and the unit with no label of its own, so a screen
@@ -358,6 +363,7 @@ namespace Killendar.Shell
                 FieldRepeatEnd.ToolTip = _repeatEnd == RepeatEndMode.After
                     ? Loc("Str_Rep_HintCount")
                     : DateFormatManager.Hint;
+                ShowRepeatRows(showRows, slide);   // last, so they slide open to their full height
             }
             finally { _loadingRepeat = wasLoading; }
         }
@@ -383,7 +389,7 @@ namespace Killendar.Shell
                     () => { _repeatMonthWeek = value; BuildRepeatChips(); }));
         }
 
-        private void BuildScopeChips()
+        private void BuildScopeChips(bool slide = false)
         {
             if (SeriesScopeChips == null) return;
 
@@ -394,12 +400,12 @@ namespace Killendar.Shell
                 SeriesScopeChips.Children.Clear();
                 bool following = _editFollowing && _followingOffered;
                 SeriesScopeChips.Children.Add(Chip(Loc("Str_Btn_ThisDate"), !_editWholeSeries && !following,
-                    () => { _editWholeSeries = false; _editFollowing = false; BuildScopeChips(); }));
+                    () => { _editWholeSeries = false; _editFollowing = false; BuildScopeChips(slide: true); }));
                 if (_followingOffered)
                     SeriesScopeChips.Children.Add(Chip(Loc("Str_Btn_ThisAndFollowing"), following,
-                        () => { _editWholeSeries = false; _editFollowing = true; BuildScopeChips(); }));
+                        () => { _editWholeSeries = false; _editFollowing = true; BuildScopeChips(slide: true); }));
                 SeriesScopeChips.Children.Add(Chip(Loc("Str_Btn_WholeSeries"), _editWholeSeries,
-                    () => { _editWholeSeries = true; _editFollowing = false; BuildScopeChips(); }));
+                    () => { _editWholeSeries = true; _editFollowing = false; BuildScopeChips(slide: true); }));
 
                 // The PATTERN belongs to the series, so it is only editable once the edit is
                 // aimed at the series. Offering it while "just this date" is lit would let you
@@ -408,9 +414,7 @@ namespace Killendar.Shell
                 {
                     bool pattern = _editWholeSeries || following;
                     RepeatsLabel.Visibility = RepeatFreqButton.Visibility = pattern ? Visibility.Visible : Visibility.Collapsed;
-                    RepeatDetail.Visibility  = pattern && _repeatFreq != RepeatFreq.None
-                                               ? Visibility.Visible : Visibility.Collapsed;
-                    RepeatIntervalRow.Visibility = RepeatDetail.Visibility;
+                    ShowRepeatRows(pattern && _repeatFreq != RepeatFreq.None, slide);
                 }
             }
             finally { _loadingRepeat = wasLoading; }

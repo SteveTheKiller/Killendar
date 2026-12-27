@@ -63,6 +63,7 @@ namespace Killendar.Shell
         void IAppointmentView.ShowError(string message)
         {
             SidebarError.Text = message;
+            if (SidebarError.Visibility != Visibility.Visible) Controls.Anim.FadeIn(SidebarError);
             SidebarError.Visibility = Visibility.Visible;
         }
 

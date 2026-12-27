@@ -41,6 +41,7 @@ namespace Killendar.Controls
             StorageBtn.Content  = ((char)0xE838).ToString();
 
             Loaded += (_, _) => Anim.FadeIn(RootBorder);
+            DialogFade.Attach(this);
             RefreshList();
         }
 

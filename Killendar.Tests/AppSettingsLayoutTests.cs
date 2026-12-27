@@ -37,7 +37,7 @@ namespace Killendar.Tests
         {
             var xaml = XDocument.Load(Path.Combine(Root(), "Controls", "AppSettingsDialog.xaml"));
             string[] boxes = { "StartupUpdateCheckBox", "StartWithWindowsBox", "WhatsNewBox",
-                "CloseToTrayBox", "ShowShortcutsBox", "PhotonLookupBox" };
+                "CloseToTrayBox", "ShowShortcutsBox", "PhotonLookupBox", "AnimationsBox" };
             foreach (string name in boxes)
             {
                 var box = Assert.Single(xaml.Descendants(), e => (string?)e.Attribute(X + "Name") == name);
@@ -69,7 +69,7 @@ namespace Killendar.Tests
                 && (string?)e.Attribute(X + "Key") == "SettingsCheck");
             Assert.Equal("{StaticResource ThemeCheck}", (string?)check.Attribute("BasedOn"));
             var rows = xaml.Descendants().Where(e => e.Name.LocalName == "CheckBox").ToArray();
-            Assert.Equal(6, rows.Length);
+            Assert.Equal(7, rows.Length);
             Assert.All(rows, r => Assert.Equal("{StaticResource SettingsCheck}", (string?)r.Attribute("Style")));
             Assert.All(rows, r => Assert.Null(r.Attribute("Margin")));
             // Behavior is the left column; Close sits at the foot of the Startup column.
@@ -121,6 +121,7 @@ namespace Killendar.Tests
                 "dlg.WhatsNewBox.Click += AboutWhatsNewCheck_Click;",
                 "_about.SetStartWithWindows(dlg.StartWithWindowsBox.IsChecked == true)",
                 "_about.SetCloseToTray(dlg.CloseToTrayBox.IsChecked == true)",
+                "AnimationSwitch.On = dlg.AnimationsBox.IsChecked == true",
             })
                 Assert.Contains(line, code, StringComparison.Ordinal);
 
@@ -133,7 +134,7 @@ namespace Killendar.Tests
         [Fact]
         public void EveryLanguageHasTheSettingsStrings()
         {
-            string[] keys = { "Str_Settings_Title", "Str_Settings_Startup", "Str_Settings_Behavior" };
+            string[] keys = { "Str_Settings_Title", "Str_Settings_Startup", "Str_Settings_Behavior", "Str_Settings_Animations" };
             var files = Directory.GetFiles(Path.Combine(Root(), "Strings"), "*.xaml");
             Assert.NotEmpty(files);
             foreach (string file in files)

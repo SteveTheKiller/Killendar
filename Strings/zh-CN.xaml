@@ -692,6 +692,7 @@
     <sys:String x:Key="Str_Settings_Title">应用设置</sys:String>
     <sys:String x:Key="Str_Settings_Startup">启动</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">行为</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">动画</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">地址建议</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">使用 Photon/Komoot 服务</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">复制诊断信息</sys:String>

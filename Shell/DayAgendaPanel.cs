@@ -63,6 +63,12 @@ namespace Killendar.Shell
         /// never shows a stale agenda.</summary>
         private void SidebarMode(bool agenda)
         {
+            // One fades in where the other was. A panel that is only opening slides in with what it holds.
+            if (_sidebarOpen && agenda != (AgendaScroll.Visibility == Visibility.Visible))
+            {
+                Controls.Anim.FadeIn(agenda ? AgendaScroll : EditorScroll);
+                if (!agenda) Controls.Anim.FadeIn(EditorActions);
+            }
             EditorScroll.Visibility  = agenda ? Visibility.Collapsed : Visibility.Visible;
             EditorActions.Visibility = agenda ? Visibility.Collapsed : Visibility.Visible;
             AgendaScroll.Visibility  = agenda ? Visibility.Visible : Visibility.Collapsed;

@@ -7,7 +7,7 @@ using Killendar.Controls;
 // APP-OWNED: the App Settings window (Controls/AppSettingsDialog.xaml), opened by Ctrl+, or the
 // gear under Theme on the rail. It holds every app-wide choice the About card used to carry: the
 // startup update check, Start with Windows, What's new after updates, Close to tray, shortcuts in
-// menus and address suggestions.
+// menus, address suggestions and animations.
 namespace Killendar.Shell
 {
     public partial class MainWindow
@@ -43,6 +43,9 @@ namespace Killendar.Shell
             dlg.WhatsNewBox.Click += AboutWhatsNewCheck_Click;                 // Shell/WhatsNew.cs
             dlg.StartWithWindowsBox.Click += (_, _) => _about.SetStartWithWindows(dlg.StartWithWindowsBox.IsChecked == true);
             dlg.CloseToTrayBox.Click += (_, _) => _about.SetCloseToTray(dlg.CloseToTrayBox.IsChecked == true);
+
+            dlg.AnimationsBox.IsChecked = AnimationSwitch.On;
+            dlg.AnimationsBox.Click += (_, _) => AnimationSwitch.On = dlg.AnimationsBox.IsChecked == true;
 
             _appSettings = dlg;
             try

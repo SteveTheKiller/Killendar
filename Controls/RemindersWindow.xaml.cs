@@ -31,6 +31,7 @@ namespace Killendar.Controls
         {
             InitializeComponent();
             Loaded += (_, _) => Anim.FadeIn(RootBorder);
+            DialogFade.Attach(this);
             SizeChanged += (_, _) => PlaceInCorner();
         }
 

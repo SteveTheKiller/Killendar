@@ -21,6 +21,7 @@ namespace Killendar.Controls
             InitializeComponent();
             KillerFamily.Accessibility.LiveText.Announce(PreviewText);
             TaskbarIdentity.Track(this);
+            DialogFade.Attach(this);
             Loaded += (_, _) =>
             {
                 Anim.FadeIn(RootBorder);

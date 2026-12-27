@@ -97,6 +97,43 @@ namespace Killendar.Linux.Tests
             foreach (var menu in open.Where(m => m.IsOpen).ToList()) menu.IsOpen = false;
         }
 
+        /// <summary>Restore a backup and Update close the sync window. What they open comes up once that has faded, and has the keyboard.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public Task WhatFollowsTheSyncWindowOpensAfterItsFade(bool backup) => RealWindow.Run(async real =>
+        {
+            SyncDialog? sync = null; bool faded = false, shown = false, together = false;
+            var card = real.Named<Grid>("AboutOverlay");
+            var watch = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(10) };
+            watch.Tick += (_, _) =>
+            {
+                if (sync is { IsVisible: true, Opacity: < 1 }) faded = true;
+                var next = real.Window.OwnedWindows.OfType<KillendarsDialog>().FirstOrDefault(d => d.IsVisible);
+                if (shown || (backup ? next == null : !card.IsVisible)) return;
+                shown = true; together = sync!.IsVisible; next?.Close();
+            };
+            watch.Start();
+            try
+            {
+                await InTheSyncWindow(real, box =>
+                {
+                    sync = box;
+                    var app = (SyncDialogApp)typeof(SyncDialog).GetField("_app", Inside)!.GetValue(box)!;
+                    typeof(SyncDialog).GetMethod("CloseThen", Inside)!.Invoke(box, [backup ? app.Places[0].Open : app.Update]);
+                    return Task.CompletedTask;
+                });
+                await RealWindow.Until(() => shown, "what comes next");
+                Assert.True(faded); Assert.False(together);
+            }
+            finally
+            {
+                watch.Stop();
+                if (card.IsVisible) typeof(MainWindow).GetMethod("AboutClose_Click", Inside)!.Invoke(real.Window, [real.Window, new RoutedEventArgs()]);
+                await RealWindow.Until(() => !card.IsVisible && !real.Window.OwnedWindows.OfType<KillendarsDialog>().Any(), "it to close");
+            }
+        });
+
         [Fact]
         public Task TheSignInTheTitleBarOpensTheSyncWindow() => RealWindow.Run(async real =>
         {

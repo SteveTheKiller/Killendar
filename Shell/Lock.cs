@@ -91,7 +91,7 @@ namespace Killendar.Shell
             // return then takes the locked path) could still show the calendar.
             if (ShortcutsOverlay.Visibility == Visibility.Visible) ToggleShortcutsOverlay();
             if (_deletedMenu != null) _deletedMenu.IsOpen = false;
-            foreach (Window owned in OwnedWindows.Cast<Window>().ToList()) owned.Close();
+            CloseDialogsAtOnce();
             var pending = _store.HasPassword ? _store.DueReminders(DateTime.Now).Count : 0;
             var coming = _store.HasPassword ? _store.UpcomingReminderTimes(DateTime.Now, TimeSpan.FromDays(1)) : [];
             if (!_security.Lock()) return;
@@ -99,6 +99,12 @@ namespace Killendar.Shell
             LockButton.ToolTip = Loc("Str_Pw_UnlockHead");
             RemindWhileLocked(pending, coming);   // ReminderAlerts.cs
             Dispatcher.BeginInvoke(new Action(AskToUnlockWhenSeen), DispatcherPriority.Background);
+        }
+
+        /// <summary>Without their fade, because they can show appointments.</summary>
+        private void CloseDialogsAtOnce()
+        {
+            foreach (Window owned in OwnedWindows.Cast<Window>().ToList()) Controls.DialogFade.CloseAtOnce(owned);
         }
 
         private void AskToUnlockWhenSeen()

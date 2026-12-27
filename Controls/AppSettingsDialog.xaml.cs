@@ -18,6 +18,7 @@ namespace Killendar.Controls
             InitializeComponent();
             Title = Services.AppInfo.DisplayName + " - " + Loc("Str_Settings_Title");
             TaskbarIdentity.Track(this);
+            DialogFade.Attach(this);
             Loaded += (_, _) =>
             {
                 Anim.FadeIn(RootBorder);

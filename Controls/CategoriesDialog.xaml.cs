@@ -47,6 +47,7 @@ namespace Killendar.Controls
             _store = store;
             InitializeComponent();
             Loaded += (_, _) => Anim.FadeIn(RootBorder);
+            DialogFade.Attach(this);
             NewColorSwatch.Background = BrushFromHex(_newColor);
             Refresh();
         }

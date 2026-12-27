@@ -81,6 +81,7 @@
     <sys:String x:Key="Str_Settings_Title">ऐप सेटिंग</sys:String>
     <sys:String x:Key="Str_Settings_Startup">स्टार्टअप</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">व्यवहार</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">एनिमेशन</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">पते के सुझाव</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">Photon/Komoot सेवा का उपयोग करें</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">डायग्नोस्टिक्स कॉपी करें</sys:String>

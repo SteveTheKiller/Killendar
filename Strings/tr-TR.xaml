@@ -692,6 +692,7 @@
     <sys:String x:Key="Str_Settings_Title">Uygulama Ayarları</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Başlangıç</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Davranış</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animasyonlar</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">Adres önerileri</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">Photon/Komoot hizmetini kullan</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">Tanılamayı kopyala</sys:String>

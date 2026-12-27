@@ -32,6 +32,7 @@ namespace Killendar.Controls
             _store = store;
             InitializeComponent();
             TaskbarIdentity.Track(this);
+            DialogFade.Attach(this);
             foreach (var (span, key) in new[] { (SearchSpan.Any, "Str_Search_Any"), (SearchSpan.Upcoming, "Str_Search_Upcoming"), (SearchSpan.Past, "Str_Search_Past") })
             {
                 var chip = new RadioButton

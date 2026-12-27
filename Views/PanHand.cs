@@ -278,10 +278,8 @@ namespace Killendar.Views
 
         internal void SettleAt(double rest)
         {
-            // Windows' "Animation effects" switch is not asked: the slide finishes a movement the pointer began, and
-            // without it the days jump most of the way across the view.
             double now = Position;
-            if (Math.Abs(rest - now) < 0.002)
+            if (!Controls.Anim.Enabled || Math.Abs(rest - now) < 0.002)
             {
                 Position = rest;
                 Settled();
@@ -289,7 +287,7 @@ namespace Killendar.Views
             }
             IsSettling = true;
             _settleAt = rest;
-            var settle = new DoubleAnimation(now, rest, TimeSpan.FromMilliseconds(260))
+            var settle = new DoubleAnimation(now, rest, Controls.Anim.Length(260))
             {
                 EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
             };

@@ -81,6 +81,7 @@
     <sys:String x:Key="Str_Settings_Title">הגדרות היישום</sys:String>
     <sys:String x:Key="Str_Settings_Startup">הפעלה</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">התנהגות</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">הנפשות</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">הצעות כתובת</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">שימוש בשירות Photon/Komoot</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">העתקת נתוני אבחון</sys:String>

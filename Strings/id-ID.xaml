@@ -81,6 +81,7 @@
     <sys:String x:Key="Str_Settings_Title">Pengaturan Aplikasi</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Startup</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Perilaku</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animasi</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">Saran alamat</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">Gunakan layanan Photon/Komoot</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">Salin diagnostik</sys:String>

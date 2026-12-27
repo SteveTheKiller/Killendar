@@ -81,6 +81,7 @@
     <sys:String x:Key="Str_Settings_Title">تنظیمات برنامه</sys:String>
     <sys:String x:Key="Str_Settings_Startup">شروع</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">رفتار</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">پویانمایی‌ها</sys:String>
     <sys:String x:Key="Str_About_PhotonLookup">پیشنهاد نشانی</sys:String>
     <sys:String x:Key="Str_About_PhotonPrivacy">استفاده از سرویس Photon/Komoot</sys:String>
     <sys:String x:Key="Str_About_CopyDiagnostics">کپی اطلاعات تشخیصی</sys:String>
