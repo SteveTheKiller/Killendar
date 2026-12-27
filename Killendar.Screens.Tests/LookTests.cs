@@ -32,7 +32,7 @@ namespace Killendar.Screens.Tests
             foreach (string name in Needed) Assert.NotNull(palette[name]);
             Assert.True(Palette.Contrast(palette.Color("TextBrush"), palette.Color("PaneBrush")) >= 4.5, "text on the calendar");
             Assert.True(Palette.Contrast(palette.Color("TextBrush"), palette.Color("BackgroundBrush")) >= 4.5, "text on the panel");
-            Assert.True(Palette.Contrast(palette.Color("OnPrimaryBrush"), palette.Color("PrimaryBrush")) >= 3, "text on a button");
+            Assert.True(Palette.Contrast(palette.Color("OnPrimaryBrush"), palette.FillColor) >= 3, "text on a button");
             // These can be tapped to go to the month they are in.
             Assert.True(Palette.Contrast(palette.Color("OutsideMonthTextBrush"), palette.Color("CalendarOutsideMonthBrush")) >= 3, "a date of the month before or after");
         }

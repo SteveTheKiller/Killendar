@@ -126,7 +126,7 @@ namespace Killendar.Linux.Tests
                     Assert.True(widths[0] >= 199 || free < 120 + 6 * size, $"{all} leaves {free} unused");
                     foreach (var tab in tabs)
                     {
-                        var label = (TextBlock)((Grid)tab.Content!).Children[1]; Assert.True(label.IsVisible);
+                        var label = ((Grid)((Grid)tab.Content!).Children[1]).Children.OfType<TextBlock>().Single(); Assert.True(label.IsVisible);
                         Assert.True(label.Bounds.Width + 0.6 >= label.DesiredSize.Width - label.Margin.Left - label.Margin.Right && label.TextLayout.WidthIncludingTrailingWhitespace <= label.Bounds.Width + 0.6, $"{all}: \"{label.Text}\" is cut off");
                     }
                     // Month is laid out like the others, and its arrow stands as far from the right side as the icon from the left.
@@ -179,13 +179,13 @@ namespace Killendar.Linux.Tests
                         cardTop ??= Y(card, 0); Assert.Equal(cardTop.Value, Y(card, 0), 1);
                         foreach (string other in new[] { "Month", "Week", "Day", "Agenda", "Year" })
                         {
-                            var tab = real.Named<Button>("Tab" + other); var label = (TextBlock)((Grid)tab.Content!).Children[1];
+                            var tab = real.Named<Button>("Tab" + other); var label = ((Grid)((Grid)tab.Content!).Children[1]).Children.OfType<TextBlock>().Single();
                             var clip = tab.GetVisualDescendants().OfType<Avalonia.Controls.Presenters.ContentPresenter>().First();
                             Assert.True(label.Bounds.Height <= clip.Bounds.Height + 0.6, $"{size}, {view} open: \"{other}\" is {label.Bounds.Height} tall in a tab with room for {clip.Bounds.Height}");
                             // Agenda and Year have three edge rows for the open tab to cover, Month and Week none.
                             double reach = view is "Agenda" or "Year" ? 3 * size : 0;
                             if (other == view) Assert.InRange(Y(tab, tab.Bounds.Height) - cardTop.Value, reach - 1, reach + 1);
-                            var month = (TextBlock)((Grid)real.Named<Button>("TabMonth").Content!).Children[1];
+                            var month = ((Grid)((Grid)real.Named<Button>("TabMonth").Content!).Children[1]).Children.OfType<TextBlock>().Single();
                             Assert.InRange(Y(label, 0) - Y(month, 0), -0.6, 0.6);
                         }
                     }

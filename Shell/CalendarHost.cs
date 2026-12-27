@@ -151,6 +151,7 @@ namespace Killendar.Shell
             {
                 // The ViewTab style draws the open tab on the card from this mark alone.
                 btn.CommandParameter = tag == which ? "selected" : null;
+                MarkViewTab(btn);
             }
             // The card's corner under the open tab goes square when the tab stands on it (TitleBarToolbar.cs).
             QueueCardCorners();

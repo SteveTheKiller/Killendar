@@ -184,7 +184,7 @@ namespace Killendar.Controls
             box.SetResourceReference(TextBox.ForegroundProperty, "TextBrush");
             box.SetResourceReference(TextBox.CaretBrushProperty, "TextBrush");
             box.SetResourceReference(TextBox.BorderBrushProperty, "PrimaryBrush");
-            box.SetResourceReference(TextBox.SelectionBrushProperty, "PrimaryBrush");
+            box.SetResourceReference(TextBox.SelectionBrushProperty, "TextSelectionBrush");
             box.SelectionOpacity = 0.35;
 
             bool done = false;   // guard: Enter commits, then LostFocus fires again

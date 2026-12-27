@@ -77,7 +77,7 @@ namespace Killendar.Screens
             for (int i = 0; i < 7; i++)
                 Write(culture.DateTimeFormat.ShortestDayNames[((int)WeekStartManager.FirstDay + i) % 7], i, 0, colors.Flat("DimTextBrush"), face);
             int lead = ((int)month.DayOfWeek - (int)WeekStartManager.FirstDay + 7) % 7;
-            Color pane = colors.Color("PaneBrush"), accent = colors.Color("PrimaryBrush"), text = colors.Color("TextBrush");
+            Color pane = colors.Color("PaneBrush"), accent = colors.FillColor, text = colors.Color("TextBrush");
             double round = Math.Min(3, colors.Corner().TopLeft);
             for (int day = 1; day <= DateTime.DaysInMonth(month.Year, month.Month); day++)
             {

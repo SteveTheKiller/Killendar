@@ -196,7 +196,7 @@ namespace Killendar.Views
             if (level > 0)
             {
                 var shade = new Border { Opacity = 0.18 + 0.18 * level };
-                shade.SetResourceReference(Border.BackgroundProperty, "PrimaryBrush");
+                shade.SetResourceReference(Border.BackgroundProperty, "AccentFillBrush");
                 shade.SetResourceReference(Border.CornerRadiusProperty, "SmallCornerRadius");
                 cell.Children.Add(shade);
             }

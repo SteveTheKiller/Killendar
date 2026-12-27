@@ -106,13 +106,19 @@ namespace Killendar.Shell
                 // KillerScan's tab body: the icon at the left edge and the name centered in the tab. On the
                 // bar the tab is only as wide as both, so this reads as icon then name; in the tabs' own
                 // row FitViewTabs widens the tab and evens the name's margins (TitleBarToolbar.cs).
-                var label = new TextBlock
+                var label = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
+                label.SetResourceReference(TextBlock.TextProperty, key);
+                // The open tab's name stands on a marker stroke where the theme has ink. The stroke reaches past the words.
+                var mark = new KillerFamily.Theming.MarkerBack { Margin = new Thickness(-7, -3, -8, -3) };
+                mark.SetResourceReference(KillerFamily.Theming.MarkerBack.WordsProperty, key);
+                var name = new Grid
                 {
                     Margin = new Thickness(ViewTabLabelInset, 0, 0, 0),
                     VerticalAlignment = VerticalAlignment.Center,
                     HorizontalAlignment = HorizontalAlignment.Center,
                 };
-                label.SetResourceReference(TextBlock.TextProperty, key);
+                name.Children.Add(mark);
+                name.Children.Add(label);
                 var row = new Grid();
                 row.Children.Add(new KillerFamily.Accessibility.Glyph
                 {
@@ -120,7 +126,7 @@ namespace Killendar.Shell
                     VerticalAlignment = VerticalAlignment.Center,
                     HorizontalAlignment = HorizontalAlignment.Left,
                 });
-                row.Children.Add(label);
+                row.Children.Add(name);
                 // The Month mode arrow rides inside the Month tab at its right end, so the strip starts with
                 // the tab itself and lines up with the card's left edge.
                 if (ReferenceEquals(tab, TabMonth))
@@ -129,9 +135,17 @@ namespace Killendar.Shell
                     row.Children.Add(MonthModeBtn);
                 }
                 tab.Content = row;
+                MarkViewTab(tab);
                 tab.SetResourceReference(System.Windows.Automation.AutomationProperties.NameProperty, key);
                 tab.ToolTip = WithShortcut(Loc(key), ToolbarShortcutKey(tab));
             }
+        }
+
+        /// <summary>Only the open tab's name has the marker stroke behind it.</summary>
+        private static void MarkViewTab(Button tab)
+        {
+            if (tab.Content is Grid row && row.Children.Count > 1 && row.Children[1] is Grid name)
+                name.Children[0].Visibility = Equals(tab.CommandParameter, "selected") ? Visibility.Visible : Visibility.Collapsed;
         }
 
         partial void OnToolbarStyleApplied()

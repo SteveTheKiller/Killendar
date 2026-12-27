@@ -138,7 +138,7 @@
                             <!-- The accent line along the active tab's foot, fading out at both ends, on the two rows
                                  just above the card's edge row, as KillerShell's sits above its pane's. -->
                             <Border x:Name="tabAccentLine" IsHitTestVisible="False" Panel.ZIndex="8" Height="2" VerticalAlignment="Bottom" Margin="8,0,5,-1"
-                                    Background="{DynamicResource TabActiveRingBrush}" SnapsToDevicePixels="True" Visibility="Collapsed">
+                                    Background="{DynamicResource TabFootLineBrush}" SnapsToDevicePixels="True" Visibility="Collapsed">
                                 <Border.OpacityMask>
                                     <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
                                         <GradientStop Color="#00000000" Offset="0"/>
