@@ -392,6 +392,39 @@ namespace Killendar.Linux.Tests
             finally { editor.Clear(); ((ISecurityHost)real.Window).CloseSidebar(); RealWindow.Settle(); }
         });
 
+        /// <summary>Alt+Space opens the window menu, and Windows' letters pick from it.</summary>
+        [Theory]
+        [InlineData(PhysicalKey.X, WindowState.Maximized, WindowState.Normal)]
+        [InlineData(PhysicalKey.R, WindowState.Normal, WindowState.Maximized)]
+        [InlineData(PhysicalKey.N, WindowState.Minimized, WindowState.Normal)]
+        public Task ALetterPicksFromTheWindowMenu(PhysicalKey letter, WindowState after, WindowState from) => RealWindow.Run(async real =>
+        {
+            var window = real.Window;
+            ContextMenu? Card() => typeof(MainWindow).GetField("_sysMenu", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(window) as ContextMenu;
+            void Press(PhysicalKey key, RawInputModifiers held = RawInputModifiers.None)
+            {
+                window.KeyPressQwerty(key, held);
+                window.KeyReleaseQwerty(key, held);
+                RealWindow.Settle();
+            }
+            window.WindowState = from;
+            for (int i = 0; i < 6; i++) { RealWindow.Settle(); await Task.Delay(40); }
+            try
+            {
+                Press(PhysicalKey.Space, RawInputModifiers.Alt);
+                await RealWindow.Until(() => Card() is { IsOpen: true }, "the window menu");
+                Press(letter);
+                await RealWindow.Until(() => window.WindowState == after, $"{letter} to make the window {after}");
+                Assert.False(Card()?.IsOpen == true);
+            }
+            finally
+            {
+                if (Card() is { IsOpen: true } open) open.Close();
+                window.WindowState = WindowState.Normal;
+                for (int i = 0; i < 6; i++) { RealWindow.Settle(); await Task.Delay(40); }
+            }
+        });
+
         /// <summary>After Size and Move in the window menu the arrow keys do it, as on Windows, with Ctrl by one pixel.
         /// Enter keeps it, and Esc puts the window back.</summary>
         [Fact]
