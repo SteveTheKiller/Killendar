@@ -254,7 +254,9 @@ namespace Killendar.Tests
                     apply.Invoke(window, new object[] { size, false });
                     Settle();
                     Assert.Equal(se98 ? Math.Ceiling(27 * size) : Math.Round(29 * size), barRow.ActualHeight, 1);
-                    Assert.Equal(caption * size, Tall("CloseBtn"), 1);
+                    // 98SE's fill the bar, with 2 pixels over and under them at 100% and 3 at 125% and 150%.
+                    if (se98) Assert.Equal(barRow.ActualHeight - 2 * Math.Floor(2 * size + 0.5), Tall("CloseBtn"), 1);
+                    else Assert.Equal(caption * size, Tall("CloseBtn"), 1);
                     Assert.Equal(icon * size, Tall(mark), 1);
                     if (!se98) continue;
                     foreach (var view in Views)

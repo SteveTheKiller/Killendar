@@ -177,10 +177,11 @@ namespace Killendar.Linux.Tests
                 Assert.InRange(Bar(), bar * size - 0.6, bar * size + 1);
                 foreach (var (name, was) in from)
                 {
-                    // A tab fits the bar, which is a whole number of pixels tall.
-                    Assert.Equal(was.Height * size, Drawn(name).Height, name == "TabMonth" ? 0.6 : 0.1);
+                    // A tab fits the bar, which is a whole number of pixels tall, and 98SE's buttons are too, with whole pixels around them.
+                    bool whole = bar == 27 && name.EndsWith("Btn") || bar == 27 && name.EndsWith("Button");
+                    Assert.Equal(was.Height * size, Drawn(name).Height, name == "TabMonth" ? 0.6 : whole ? 0.8 : 0.1);
                     // The tabs share the room, and a name's letters don't grow to the exact pixel.
-                    if (name != "TabMonth") Assert.Equal(was.Width * size, Drawn(name).Width, name is "KillendarsButton" or "LogoBar" ? 2 : 0.1);
+                    if (name != "TabMonth") Assert.Equal(was.Width * size, Drawn(name).Width, name is "KillendarsButton" or "LogoBar" ? 2 : whole ? 0.8 : 0.1);
                 }
             }
             try
@@ -191,7 +192,7 @@ namespace Killendar.Linux.Tests
                 Grown(1, light, 29);
                 await Pick(Theme.SE98);
                 var at100 = parts.Append("PlainTitleIcon").ToDictionary(name => name, Drawn); double page = Drawn("NewEventBtn").Height;
-                Assert.Equal(new Size(20, 18), at100["CloseBtn"]);
+                Assert.Equal(new Size(25, 23), at100["CloseBtn"]);
                 Grown(1, at100, 27);
                 foreach (double size in new[] { 0.8, 1.1, 1.25, 1.3, 1.5 })
                 {
@@ -828,6 +829,47 @@ namespace Killendar.Linux.Tests
                 }
             }
             finally { Size(scale); real.Window.Width = 1200; ThemeManager.Apply(before); calendar.SelectView("Month"); RealWindow.Settle(); }
+        });
+
+        /// <summary>98SE's title bar buttons fill the bar, with 2 pixels of blue over and under them and beside the last one, as in
+        /// KillerPDF. In the other themes nothing of that applies.</summary>
+        [Theory]
+        [InlineData(1.0, 2, 1200)]
+        [InlineData(1.25, 3, 1200)]
+        [InlineData(1.5, 3, 1200)]
+        [InlineData(1.0, 2, 640)]
+        public Task The98SEButtonsFillTheBar(double size, int blue, int width) => RealWindow.Run(async real =>
+        {
+            const BindingFlags inside = BindingFlags.Instance | BindingFlags.NonPublic;
+            var before = ThemeManager.Current; double scale = (double)typeof(MainWindow).GetField("_appScale", inside)!.GetValue(real.Window)!;
+            void Size(double to) => typeof(MainWindow).GetMethod("ApplyAppScale", inside)!.Invoke(real.Window, [to, false]);
+            var lockButton = real.Named<Button>("LockButton");
+            try
+            {
+                ThemeManager.Apply(Theme.Dark); RealWindow.Settle();
+                double dark = lockButton.Bounds.Height;
+                ThemeManager.Apply(Theme.SE98); Size(size); real.Window.Width = width * size;
+                for (int i = 0; i < 20; i++) { RealWindow.Settle(); await Task.Delay(25); }
+                real.Shoot($"98-buttons-{width}-{size * 100:0}");
+                using var picture = real.Window.CaptureRenderedFrame()!;
+                int wide = picture.PixelSize.Width, tall = (int)(60 * size);
+                var all = new byte[wide * tall * 4];
+                var pin = System.Runtime.InteropServices.GCHandle.Alloc(all, System.Runtime.InteropServices.GCHandleType.Pinned);
+                try { picture.CopyPixels(new PixelRect(0, 0, wide, tall), pin.AddrOfPinnedObject(), all.Length, wide * 4); }
+                finally { pin.Free(); }
+                bool Blue(int x, int y) => Math.Abs(all[(y * wide + x) * 4] - all[(y * wide + x) * 4 + 2]) > 60;
+                foreach (string name in new[] { "KillendarsButton", "LockButton", "MinimizeBtn", "CloseBtn" })
+                {
+                    var button = real.Named<Button>(name);
+                    Point corner = Avalonia.VisualExtensions.TranslatePoint(button, default, real.Window)!.Value, far = Avalonia.VisualExtensions.TranslatePoint(button, new Point(button.Bounds.Width, button.Bounds.Height), real.Window)!.Value;
+                    int x = (int)((corner.X + far.X) / 2), top = (int)Math.Round(corner.Y), foot = (int)Math.Round(far.Y);
+                    Assert.Equal((blue, blue), (Enumerable.Range(1, 12).TakeWhile(i => Blue(x, top - i)).Count(), Enumerable.Range(0, 12).TakeWhile(i => Blue(x, foot + i)).Count()));
+                    if (name == "CloseBtn") Assert.InRange(Enumerable.Range(0, 12).TakeWhile(i => Blue((int)Math.Round(far.X) + i, (top + foot) / 2)).Count(), 2, blue);
+                }
+                Size(1); ThemeManager.Apply(Theme.Dark); for (int i = 0; i < 4; i++) RealWindow.Settle();
+                Assert.Equal(dark, lockButton.Bounds.Height);
+            }
+            finally { Size(scale); real.Window.Width = 1200; ThemeManager.Apply(before); RealWindow.Settle(); }
         });
 
         /// <summary>Windows 98's tabs have both top corners cut on the diagonal: the white top row starts two lines in from the white

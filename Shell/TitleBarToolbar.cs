@@ -57,6 +57,8 @@ namespace Killendar.Shell
             ViewHost.SizeChanged += (_, _) => ClipCardShade();
             // On the bar the tabs move with the window's width, so the card's corners follow them.
             SizeChanged += (_, _) => QueueCardCorners();
+            // 98SE's lines and buttons are whole pixels, and another screen has others.
+            DpiChanged += (_, _) => QueueTitleBarSize();
             PlaceToolbar();
             UpdateCardCorners();
             Services.ThemeManager.ThemeChanged += OnThemePlaceToolbar;
@@ -443,6 +445,24 @@ namespace Killendar.Shell
             return IsRetro ? Math.Floor(height + 0.01) : Math.Round(height, 2);
         }
 
+        /// <summary>98SE's buttons fill the bar (KillerUI TitleTabs.ClassicButton). The sizes are set on the bar, so the close
+        /// buttons of the cards over the page keep the theme's.</summary>
+        private void SizeRetroButtons(double bar)
+        {
+            var own = TitleBarParts.Resources;
+            if (!IsRetro)
+            {
+                foreach (string key in new[] { "TitleBarHeight", "CaptionButtonHeight", "CaptionButtonWidth" }) own.Remove(key);
+                return;
+            }
+            double scale = BarScale, tall = bar / scale;
+            var (width, height) = KillerFamily.Windowing.TitleTabs.ClassicButton(tall, scale * VisualTreeHelper.GetDpi(this).DpiScaleY);
+            void Set(string key, double value) { if (!(own[key] is double now && now == value)) own[key] = value; }
+            Set("TitleBarHeight", tall);
+            Set("CaptionButtonHeight", height);
+            Set("CaptionButtonWidth", width);
+        }
+
         private double TitleBarBaseHeight() => IsRetro ? RetroBarHeight : TryFindResource("TitleBarHeight") is double b && b > 0 ? b : 29;
 
         private void QueueTitleBarSize()
@@ -462,6 +482,7 @@ namespace Killendar.Shell
             SizeToolbarEdge();
             // 98SE's tabs are a whole number of units tall (ViewTabHeight), so its bar never loses part of one.
             double full = TitleBarBaseHeight() * BarScale, h = IsRetro ? Math.Ceiling(full - 0.01) : Math.Round(full);
+            SizeRetroButtons(h);
             if (h == _titleBarHeight) return;
             _titleBarHeight = h;
             RootGrid.RowDefinitions[0].Height = new GridLength(h);
