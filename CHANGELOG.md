@@ -19,6 +19,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, a reminder that closes while you type in the main window no longer takes the keyboard and your selection away. With Wayland, a new reminder brings the open reminder window back in front of the calendar.
 - On Linux, the tooltip of a button at the bottom of the screen opens above the pointer. It covered the button and took the click.
 - On Linux, you can size the window from every edge and corner, not only from the grip in the bottom corner. With Wayland, such as on GNOME, it also has a shadow around it, as on Windows.
+- On Linux, the arrow keys size and move the window after you pick Size or Move in its menu (Alt+Space). Enter keeps the result, and Esc puts the window back. With Wayland, Move still needs the mouse.
 - On Linux with X11 and no compositor, menus and dialogs no longer have a white box around them.
 - On Linux, a maximized window comes back maximized from the tray and still knows its normal size, and with Wayland, Killendar opens maximized if you closed it that way. Under X11, a minimized window that was tiled, or as tall as the screen, also comes back that way.
 - On Linux with a scaled display under X11, the window no longer jumps left when the side panel opens, and reminders appear in the bottom right corner.

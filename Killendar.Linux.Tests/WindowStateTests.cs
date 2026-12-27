@@ -1,5 +1,8 @@
 using System.Reflection;
 using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Input;
+using Avalonia.VisualTree;
 using Killendar.Controls;
 using Killendar.Features;
 using Killendar.Models;
@@ -387,6 +390,53 @@ namespace Killendar.Linux.Tests
                 Assert.Equal((true, "Dentist"), (title.IsFocused, title.SelectedText));
             }
             finally { editor.Clear(); ((ISecurityHost)real.Window).CloseSidebar(); RealWindow.Settle(); }
+        });
+
+        /// <summary>After Size and Move in the window menu the arrow keys do it, as on Windows, with Ctrl by one pixel.
+        /// Enter keeps it, and Esc puts the window back.</summary>
+        [Fact]
+        public Task TheArrowKeysSizeAndMoveTheWindow() => RealWindow.Run(async real =>
+        {
+            var window = real.Window;
+            ContextMenu? Card() => typeof(MainWindow).GetField("_sysMenu", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(window) as ContextMenu;
+            void Press(PhysicalKey key, RawInputModifiers held = RawInputModifiers.None)
+            {
+                window.KeyPressQwerty(key, held);
+                window.KeyReleaseQwerty(key, held);
+                RealWindow.Settle();
+            }
+            async Task Choose(string name)
+            {
+                Press(PhysicalKey.Space, RawInputModifiers.Alt);
+                await RealWindow.Until(() => Card() is { IsOpen: true }, "the window menu");
+                string words = LocaleManager.Loc(name);
+                Card()!.GetVisualDescendants().OfType<Button>().Single(b => b.GetVisualDescendants().OfType<TextBlock>().Any(t => t.Text == words)).Focus();
+                Press(PhysicalKey.Enter);
+                await RealWindow.Until(() => Card()?.IsOpen != true, "the menu to close");
+            }
+            var (size, place) = (window.ClientSize, window.Position);
+            try
+            {
+                await Choose("Str_Sys_Size");
+                Press(PhysicalKey.ArrowRight);
+                Press(PhysicalKey.ArrowDown);
+                Press(PhysicalKey.ArrowDown, RawInputModifiers.Control);
+                Assert.Equal(new Avalonia.Size(size.Width + 10, size.Height + 11), window.ClientSize);
+                Press(PhysicalKey.Escape);
+                Assert.Equal(size, window.ClientSize);
+
+                await Choose("Str_Sys_Move");
+                Press(PhysicalKey.ArrowLeft);
+                Press(PhysicalKey.Enter);
+                Press(PhysicalKey.ArrowLeft);   // the calendar has the keys again
+                Assert.Equal(place.WithX(place.X - 10), window.Position);
+            }
+            finally
+            {
+                Press(PhysicalKey.Escape);
+                (window.Width, window.Height, window.Position) = (size.Width, size.Height, place);
+                RealWindow.Settle();
+            }
         });
 
         /// <summary>Closes a window and waits out its fade. The app ends there, so the window leaves its calendar open. Here
