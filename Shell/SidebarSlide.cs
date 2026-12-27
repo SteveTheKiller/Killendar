@@ -385,8 +385,8 @@ namespace Killendar.Shell
             {
                 From = from,
                 To = to,
-                Duration = Anim.Length(),
-                EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
+                Duration = Anim.Length(Anim.FoldMs),
+                EasingFunction = Anim.FoldEase
             };
 
             // Hand the final value back to the property and detach the clock. A held animation keeps
