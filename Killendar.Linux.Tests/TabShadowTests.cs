@@ -1,0 +1,91 @@
+using System.Reflection;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.VisualTree;
+using Killendar.Controls;
+using Killendar.Services;
+using Killendar.Shell;
+using Xunit;
+
+namespace Killendar.Linux.Tests
+{
+    /// <summary>One shadow runs around the calendar card and the open view's tab, in every view. Month's follows its days below
+    /// the weekday names, so there only the part above them is even.</summary>
+    public sealed class TabShadowTests
+    {
+        [Theory]
+        [InlineData(1200)]   // tabs in the title bar
+        [InlineData(700)]    // tabs in a row of their own
+        public Task TheOpenTabAndItsCardCastOneEvenShadow(int width) => RealWindow.Run(async real =>
+        {
+            var before = ThemeManager.Current;
+            var calendar = (Features.CalendarController)typeof(MainWindow).GetField("_calendar", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(real.Window)!;
+            var faults = new List<string>();
+            try
+            {
+                ThemeManager.Apply(Theme.Light);
+                real.Window.Width = width;
+                foreach (string view in new[] { "Month", "Week", "Day", "Agenda", "Year" })
+                {
+                    calendar.SelectView(view);
+                    await Task.Delay(700);   // the themes and the tabs cross over
+                    real.Shoot($"shadow-{width}-{view}");
+                    using var with = Picture(real);
+                    real.Window.Resources["PaneShadowOpacity"] = 0.0;
+                    using var without = Picture(real);
+                    real.Window.Resources.Remove("PaneShadowOpacity");
+                    RealWindow.Settle();
+                    int Dark(double x, double y) => without.At(x, y) - with.At(x, y);
+
+                    var face = real.Named<Button>("Tab" + view).GetVisualDescendants().OfType<TabSurfaceBorder>().First();
+                    var card = real.Named<Control>("ContentPane");
+                    Rect tab = Place(face, real.Window), page = Place(card, real.Window);
+                    double middle = tab.Top + tab.Height * 0.5;
+                    int left = Dark(tab.Left - 3, middle), right = Dark(tab.Right + 2, middle), over = Dark(tab.Center.X, middle);
+                    if (tab.Left - page.Left > 12 && left < 8) faults.Add($"{view}: {left} levels of shadow left of the open tab");
+                    if (right < 8) faults.Add($"{view}: {right} levels of shadow right of the open tab");
+                    if (tab.Left - page.Left > 12 && Math.Abs(left - right) > 6) faults.Add($"{view}: {left} left of the open tab and {right} right of it");
+                    if (over != 0) faults.Add($"{view}: {over} levels of shadow on the open tab");
+
+                    // Down the card's outer side, from under its corner to where Month's days begin or the lower corner does.
+                    double foot = view == "Month" ? Place(real.Named<Control>("ViewHost"), real.Window).Top + 14 : page.Bottom - 16;
+                    var side = new List<int>();
+                    for (double y = page.Top + 16; y < foot; y += 2) side.Add(Dark(page.Right + 1, y));
+                    // The film grain is worth 5.
+                    if (side.Min() < 8 || side.Max() - side.Min() > 6) faults.Add($"{view}: beside the card the shadow goes from {side.Min()} to {side.Max()}: {string.Join(" ", side.Take(30))}");
+                }
+                Assert.True(faults.Count == 0, string.Join("\n", faults));
+            }
+            finally
+            {
+                real.Window.Resources.Remove("PaneShadowOpacity");
+                real.Window.Width = 1200;
+                ThemeManager.Apply(before);
+                calendar.SelectView("Month");
+                RealWindow.Settle();
+            }
+        });
+
+        private static Rect Place(Control part, Visual window) =>
+            new(part.TranslatePoint(new Point(0, 0), window)!.Value, part.TranslatePoint(new Point(part.Bounds.Width, part.Bounds.Height), window)!.Value);
+
+        private static Greens Picture(RealWindow real)
+        {
+            for (int i = 0; i < 4; i++) RealWindow.Settle();
+            using var frame = real.Window.CaptureRenderedFrame()!;
+            int wide = frame.PixelSize.Width, high = frame.PixelSize.Height;
+            var pixels = new byte[wide * high * 4];
+            var pin = System.Runtime.InteropServices.GCHandle.Alloc(pixels, System.Runtime.InteropServices.GCHandleType.Pinned);
+            try { frame.CopyPixels(new PixelRect(0, 0, wide, high), pin.AddrOfPinnedObject(), pixels.Length, wide * 4); }
+            finally { pin.Free(); }
+            return new Greens(pixels, wide);
+        }
+
+        private sealed record Greens(byte[] Pixels, int Wide) : IDisposable
+        {
+            internal int At(double x, double y) => Pixels[((int)y * Wide + (int)x) * 4 + 1];
+            public void Dispose() { }
+        }
+    }
+}

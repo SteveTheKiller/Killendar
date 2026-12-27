@@ -2,7 +2,6 @@ using System.Windows.Input;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using System.Windows.Media.Effects;
 using Killendar.Features;
 using Killendar.Services;
 using Killendar.Views;
@@ -136,9 +135,6 @@ namespace Killendar.Shell
             return card.Confirmed || !work.IsCompleted;
         }
 
-        /// <summary>The card's shadow, kept while a view that draws its own has the card go without.</summary>
-        private DropShadowEffect? _cardShadow;
-
         /// <summary>
         /// The open view's tab stands on the calendar card (Controls/AppStyles.xaml ViewTab).
         /// </summary>
@@ -162,6 +158,7 @@ namespace Killendar.Shell
             bool ownsSurface = which is "Month" or "Week" or "Day";
             // The toolbar's row on the card then needs a surface of its own (TitleBarToolbar.cs ToolbarBand).
             _viewOwnsSurface = ownsSurface;
+            _daysCastShadow = which == "Month";
             UpdateToolbarBand();
             // Trash Polka: the card carries the pane ink only while it is the card. Month, Week and
             // Day paint their own body surface, which carries the ink instead (MonthView,
@@ -183,13 +180,6 @@ namespace Killendar.Shell
                 ContentPane.SetResourceReference(Border.BorderThicknessProperty, "ContentPaneBaseBorderThickness");
                 ContentPaneGrain.SetResourceReference(VisibilityProperty, "FilmGrainVisibility");   // the switch still hides it
             }
-
-            // Taken off, not faded out: at no opacity it still has WPF measure and draw the whole calendar
-            // through it, which made every move of a drag several times slower.
-            _cardShadow ??= ContentPane.Effect as DropShadowEffect;
-            if (!ownsSurface && _cardShadow != null)
-                _cardShadow.Opacity = TryFindResource("PaneShadowOpacity") is double opacity ? opacity : 0.6;
-            ContentPane.Effect = ownsSurface ? null : _cardShadow;
 
             var bevelVisibility = ownsSurface ? Visibility.Collapsed : Visibility.Visible;
             ContentPaneBevel1.Visibility = bevelVisibility;

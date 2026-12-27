@@ -12,7 +12,7 @@ using System.Windows.Threading;
 // runs down through the toolbar and on into its view. They share the bar's room, all one width up to
 // ViewTabMaxWidth, and leave TitleTabGrab of it empty. Month, Week and Day paint their own surface and the
 // card turns clear for them (CalendarHost.cs), so the toolbar's row then wears ToolbarBand, the same
-// surface, ink, grain and shadow.
+// surface, ink and grain.
 // When the bar has no room for the tabs and TitleTabGrab of empty caption to drag the window by, they move
 // to their own row over the card instead (ToolbarOverflow.cs), and come back once the window is wide
 // enough again.
@@ -38,6 +38,8 @@ namespace Killendar.Shell
         private bool _titleBarSizeQueued;
         /// <summary>Month, Week and Day paint their own surface, so the toolbar's row needs ToolbarBand.</summary>
         private bool _viewOwnsSurface;
+        /// <summary>Month's shadow follows its days, so the card's ends at the toolbar's foot.</summary>
+        private bool _daysCastShadow;
 
         /// <summary>Called once from the ctor, before InitToolbarOverflow.</summary>
         private void InitTitleBarToolbar()
@@ -51,8 +53,8 @@ namespace Killendar.Shell
             ViewTabRow.SizeChanged += (_, e) => { if (e.WidthChanged) FitViewTabs(); };
             // The room the tabs have in the bar decides whether they stay there (ToolbarOverflow.cs).
             TitleToolbarHost.SizeChanged += (_, _) => QueueToolbarOverflowUpdate();
-            ToolbarBand.SizeChanged += (_, _) => ClipToolbarBand();
-            ViewHost.SizeChanged += (_, _) => ClipToolbarBand();
+            ToolbarBand.SizeChanged += (_, _) => ClipCardShade();
+            ViewHost.SizeChanged += (_, _) => ClipCardShade();
             // On the bar the tabs move with the window's width, so the card's corners follow them.
             SizeChanged += (_, _) => QueueCardCorners();
             PlaceToolbar();
@@ -172,7 +174,7 @@ namespace Killendar.Shell
                 Grid.SetRow(edge, gray ? 1 : 0);
                 Grid.SetRowSpan(edge, gray ? 1 : 2);
             }
-            ClipToolbarBand();
+            ClipCardShade();
         }
 
         /// <summary>Each of the toolbar's two raised rows is a whole number of pixels, as the kit's RetroTabFace counts a
@@ -228,34 +230,18 @@ namespace Killendar.Shell
         }
 
         /// <summary>
-        /// The band and the view each cast the card's shadow, but neither may cast it on the other: the band's would
-        /// lie across the view's top and the view's across the band's foot. So the band's shadow stops at its foot and
-        /// the view's at its top, except beside them, where the two halos meet down the card's sides.
+        /// In Month the card's shadow stops at the toolbar's foot, and that of the days starts there. The days cast
+        /// theirs from a shape that goes on above their top (MonthView.xaml.cs), so the two meet at full strength.
         /// </summary>
-        private void ClipToolbarBand()
+        private void ClipCardShade()
         {
-            if (ToolbarBand.Visibility != Visibility.Visible || ToolbarBand.ActualWidth <= 0)
-            {
-                ToolbarBand.Clip = null;
-                ViewHost.Clip = null;
-                return;
-            }
-            const double reach = 40;
-            double w = ToolbarBand.ActualWidth, h = ToolbarBand.ActualHeight;
-            ToolbarBand.Clip = SideClip(new Rect(-reach, -reach, w + reach * 2, h + reach), w, h, reach);
-            double vw = ViewHost.ActualWidth, vh = ViewHost.ActualHeight;
-            ViewHost.Clip = SideClip(new Rect(-reach, 0, vw + reach * 2, vh + reach), vw, -reach, reach);
-        }
-
-        /// <summary>The main clip rectangle plus the two side strips from y, reach tall, outside a width w.</summary>
-        private static Geometry SideClip(Rect main, double w, double y, double reach)
-        {
-            var group = new GeometryGroup { FillRule = FillRule.Nonzero };
-            group.Children.Add(new RectangleGeometry(main));
-            group.Children.Add(new RectangleGeometry(new Rect(-reach, y, reach, reach)));
-            group.Children.Add(new RectangleGeometry(new Rect(w, y, reach, reach)));
-            group.Freeze();
-            return group;
+            double row = CardGrid.RowDefinitions[0].ActualHeight, w = ViewHost.ActualWidth, h = ViewHost.ActualHeight;
+            bool band = ToolbarBand.Visibility == Visibility.Visible && row > 0 && w > 0;
+            const double beyond = 40, tab = 200;   // the shadow's reach, and that of the tab over the card with the tab's own height
+            CardShade.Clip = band && _daysCastShadow ? new RectangleGeometry(new Rect(-tab, -tab, w + tab * 2, row + tab)) : null;
+            // The band and every view under it end where they meet, or off 100% that row changes its shade.
+            ViewHost.Clip = band ? new RectangleGeometry(new Rect(-beyond, 0, w + beyond * 2, h + beyond)) : null;
+            ToolbarBand.Clip = band ? new RectangleGeometry(new Rect(-beyond, -beyond, w + beyond * 2, ToolbarBand.ActualHeight + beyond)) : null;
         }
 
         private bool _cardCornersQueued;

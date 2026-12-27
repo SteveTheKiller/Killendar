@@ -524,7 +524,13 @@ namespace Killendar.Views
                 geometry.Children.Add(new RectangleGeometry(new Rect(column * cellWidth, top, cellWidth, bottom - top)));
             }
 
-            MonthSilhouette.Data = geometry;
+            // The shape that casts the shadow goes on up behind the toolbar, where the window cuts it off, so the shadow is
+            // at full strength where the card's own ends (Shell/TitleBarToolbar.cs ClipCardShade). 98SE has no shadow.
+            const double behind = 40;
+            var caster = new GeometryGroup { FillRule = FillRule.Nonzero };
+            caster.Children.Add(geometry);
+            if (ThemeManager.Current != Services.Theme.SE98) caster.Children.Add(new RectangleGeometry(new Rect(0, -behind, width, behind + headerHeight / 2)));
+            MonthSilhouette.Data = caster;
             MonthSilhouetteGrain.Data = geometry;
             MonthSilhouetteInk.Clip = geometry;
         }

@@ -632,7 +632,7 @@ namespace Killendar.Tests
             Assert.Equal(new DateTime(2026, 12, 23), calendar.Anchor);
         }
 
-        // Month, Week and Day draw their own shadow. The card's, left on them at no opacity, still had WPF measure and
+        // The card's shadow is drawn behind it. An effect on the card itself, even one at no opacity, had WPF measure and
         // draw the whole calendar through it on every move of the mouse.
         private static void NoIdleShadow(Window window, CalendarController calendar)
         {
@@ -641,10 +641,7 @@ namespace Killendar.Tests
             {
                 calendar.SelectView(view);
                 Settle();
-                if (view is "Year" or "Agenda")
-                    Assert.Equal((double)window.FindResource("PaneShadowOpacity"),
-                        Assert.IsType<System.Windows.Media.Effects.DropShadowEffect>(card.Effect).Opacity);
-                else Assert.Null(card.Effect);
+                Assert.Null(card.Effect);
             }
         }
 

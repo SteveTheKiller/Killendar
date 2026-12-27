@@ -1,4 +1,3 @@
-using System.Windows.Media.Effects;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -61,11 +60,9 @@ namespace Killendar.Views
         {
             _dayCount = dayCount;
             BuildSkeleton();
-            Loaded += (_, _) => RefreshBodyShadow();
             Loaded += (_, _) => RefreshBodyCorners();
             Loaded += (_, _) => SystemParameters.StaticPropertyChanged += OnSystemContrastChanged;
             Unloaded += (_, _) => SystemParameters.StaticPropertyChanged -= OnSystemContrastChanged;
-            ThemeManager.ThemeChanged += RefreshBodyShadow;
             ThemeManager.ThemeChanged += RefreshBodyCorners;
 
             // Ctrl+wheel changes density; plain wheel keeps scrolling the day. Preview, so it is
@@ -218,18 +215,6 @@ namespace Killendar.Views
         {
             _bodySurface.SetResourceReference(Border.CornerRadiusProperty, "CalendarBodyCornerRadius");
             _bodyGrain.SetResourceReference(Border.CornerRadiusProperty, "CalendarBodyCornerRadius");
-        }
-
-        private void RefreshBodyShadow()
-        {
-            _bodySurface.Effect = ThemeManager.Current == Services.Theme.SE98 ? null
-                : new DropShadowEffect
-                {
-                    Color = Colors.Black,
-                    BlurRadius = 16,
-                    ShadowDepth = 0,
-                    Opacity = TryFindResource("PaneShadowOpacity") is double opacity ? opacity : 0.6,
-                };
         }
 
         private void BuildSkeleton()

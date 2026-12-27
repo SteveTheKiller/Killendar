@@ -41,16 +41,17 @@
         </Grid.RowDefinitions>
 
         <!-- ================= TITLE BAR ================= -->
+        <!-- Its paint lies under the content row, so the calendar card's shadow (CardShade) falls on it. -->
+        <Border Grid.Row="0" Background="{DynamicResource TitleBarBrush}" IsHitTestVisible="False"
+                icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="TitleBarBrush"/>
+        <Border Grid.Row="0" IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}">
+            <Border.Background>
+                <ImageBrush x:Name="TitleGrainBrush" TileMode="Tile" ViewportUnits="Absolute"
+                            Viewport="0,0,256,256" Stretch="None"/>
+            </Border.Background>
+        </Border>
         <!-- ZIndex 1 so the wordmark's drips can hang into the top of the content row below. -->
-        <Grid Grid.Row="0" Background="{DynamicResource TitleBarBrush}" Panel.ZIndex="1"
-              icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="TitleBarBrush">
-            <Border IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}">
-                <Border.Background>
-                    <ImageBrush x:Name="TitleGrainBrush" TileMode="Tile" ViewportUnits="Absolute"
-                                Viewport="0,0,256,256" Stretch="None"/>
-                </Border.Background>
-            </Border>
-
+        <Grid x:Name="TitleBarGrid" Grid.Row="0" Background="Transparent" Panel.ZIndex="1">
             <!-- The wordmark, the view tabs, then the file actions and window buttons. The tabs ride in the
                  title bar, and in 98SE this grid grows with the app (Shell/TitleBarToolbar.cs). -->
             <Grid x:Name="TitleBarParts">
@@ -343,13 +344,10 @@
                      the card's top edge. -->
                 <Grid x:Name="ViewTabRow" Grid.Row="1" Margin="{DynamicResource ContentPaneMargin}" Panel.ZIndex="11"/>
 
-                <!-- The lifted card starts HERE, at the date header, not up at the toolbar.
-                     ShadowDepth 0 - a symmetric halo. The card has to cast BOTH ways: upward
-                     onto the toolbar background above the date header, and downward onto the footer.
-                     A single DropShadowEffect cannot do two directions, so an offset shadow always
-                     robs one edge - at ShadowDepth 3 the upward reach measured only ~2px. This works
-                     downward only because the footer is at Panel.ZIndex -1 and no longer paints over
-                     it; that was the original reason a depth was needed at all. -->
+                <!-- One shadow around the card and the open view's tab. It falls on the title bar and on the footer too,
+                     which is at Panel.ZIndex -1 for that. Month's days cast their own under the toolbar
+                     (TitleBarToolbar.cs ClipCardShade). -->
+                <icons:PaneShade x:Name="CardShade" Grid.Row="2" Margin="{Binding Margin, ElementName=ContentPane}" Corners="{Binding CornerRadius, ElementName=ContentPane}" Panel.ZIndex="9"/>
                 <!-- Trash Polka: the card carries the pane ink as a whole (CalendarHost turns it off
                      for the views that paint their own body surface). -->
                 <Border x:Name="ContentPane"
@@ -357,9 +355,6 @@
                         Grid.Row="2" Background="{DynamicResource ContentPaneBrush}" BorderBrush="{DynamicResource PaneBorderBrush}"
                         BorderThickness="{DynamicResource ContentPaneBaseBorderThickness}"
                         CornerRadius="{DynamicResource CalendarCardCornerRadius}" Margin="{DynamicResource ContentPaneMargin}" Panel.ZIndex="10">
-                    <Border.Effect>
-                        <DropShadowEffect Color="Black" BlurRadius="16" ShadowDepth="0" Opacity="{DynamicResource PaneShadowOpacity}"/>
-                    </Border.Effect>
                     <!-- Row 0 holds the toolbar (TitleBarToolbar.cs PlaceToolbar), so the
                          open view's tab in the title bar runs down into the toolbar and on into the view. -->
                     <Grid x:Name="CardGrid">
@@ -374,15 +369,10 @@
                             </Border.Background>
                         </Border>
                         <!-- Month, Week and Day paint their own surface and the card turns clear (CalendarHost.cs), so
-                             the toolbar's row gets the same surface, ink and grain from this band, with the views' shadow.
-                             Above the view, so the view's shadow never falls on it (TitleBarToolbar.cs ClipToolbarBand). It
-                             reaches a pixel into the view, so off 100% the two soft edges never leave a dark seam between them. -->
+                             the toolbar's row gets the same surface, ink and grain from this band. Above the view, and a pixel
+                             into it, so off 100% the two soft edges never leave a dark seam between them. -->
                         <Grid x:Name="ToolbarBand" Grid.Row="0" Margin="0,0,0,-1" Panel.ZIndex="1" IsHitTestVisible="False" Visibility="Collapsed">
-                            <Border Background="{DynamicResource ContentPaneBrush}" CornerRadius="{DynamicResource CalendarBandCornerRadius}">
-                                <Border.Effect>
-                                    <DropShadowEffect Color="Black" BlurRadius="16" ShadowDepth="0" Opacity="{DynamicResource PaneShadowOpacity}"/>
-                                </Border.Effect>
-                            </Border>
+                            <Border Background="{DynamicResource ContentPaneBrush}" CornerRadius="{DynamicResource CalendarBandCornerRadius}"/>
                             <Border CornerRadius="{DynamicResource CalendarBandCornerRadius}"
                                     icons:ThemeMotif.Part="Window" icons:ThemeMotif.BaseBrush="ContentPaneBrush"/>
                             <Border CornerRadius="{DynamicResource CalendarBandCornerRadius}"
@@ -756,7 +746,7 @@
                                                   FontSize="12" Padding="4,0" TextChanged="FieldLocation_TextChanged"
                                                   PreviewKeyDown="LocationSuggestion_PreviewKeyDown"/>
                                         <Popup x:Name="LocationSuggestionsPopup" Grid.Column="0" PlacementTarget="{Binding ElementName=FieldLocation}"
-                                               Placement="Bottom" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+                                               Placement="Bottom" StaysOpen="False" AllowsTransparency="True" PopupAnimation="{DynamicResource PopupFade}">
                                             <Border Width="{Binding ActualWidth, ElementName=FieldLocation}" Margin="0,2,0,0"
                                                     Background="{DynamicResource MenuBackgroundBrush}" BorderBrush="{DynamicResource MenuBorderBrush}"
                                                     BorderThickness="1" CornerRadius="{DynamicResource FlyoutCornerRadius}">
