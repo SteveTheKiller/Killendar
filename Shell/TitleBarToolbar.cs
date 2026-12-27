@@ -131,14 +131,12 @@ namespace Killendar.Shell
             QueueTitleBarSize();
         }
 
-        /// <summary>Windows 98's toolbar is gray, and an open tab is the color of what it opens into. So with 98SE's tabs in
-        /// the title bar, the open one and the toolbar's row are the window's gray, one surface, and the page with its
-        /// sunken edge starts under them. In every other case both are the page's own color.</summary>
-        private bool GrayToolbar => IsRetro && _tabsOnBar;
-
+        /// <summary>Windows 98's toolbar is gray, and an open tab is the color of what it opens into. So in 98SE
+        /// the open tab and the toolbar's row are the window's gray, one surface, and the page with its sunken edge starts
+        /// under them. In the other themes both are the page's own color.</summary>
         private void DressToolbar()
         {
-            bool gray = GrayToolbar;
+            bool gray = IsRetro;
             // The tab's style and the band both paint with ContentPaneBrush, so here that name means the gray.
             foreach (var part in new FrameworkElement[] { ViewTabBand, ToolbarBand })
             {
@@ -148,9 +146,8 @@ namespace Killendar.Shell
             }
             ToolbarBand.Visibility = gray || _viewOwnsSurface ? Visibility.Visible : Visibility.Collapsed;
             ToolbarBand.Margin = new Thickness(0, 0, 0, gray ? 0 : -1);
-            // The card's own line runs around the toolbar too, so it would lie between it and the tab.
-            if (gray) ContentPane.Resources["ContentPaneBaseBorderThickness"] = new Thickness(0);
-            else ContentPane.Resources.Remove("ContentPaneBaseBorderThickness");
+            ToolbarEdge.Visibility = gray ? Visibility.Visible : Visibility.Collapsed;
+            SizeToolbarEdge();
             foreach (var edge in new[] { ContentPaneBevel1, ContentPaneBevel2, ContentPaneBevel3, ContentPaneBevel4 })
             {
                 Grid.SetRow(edge, gray ? 1 : 0);
@@ -159,21 +156,29 @@ namespace Killendar.Shell
             ClipToolbarBand();
         }
 
-        /// <summary>How far the open tab's foot reaches into the card, over its edge rows. On 98SE Agenda and Year have
-        /// a sunken edge of three rows, unless the gray toolbar is on top, and Month, Week and Day have none.</summary>
-        private double _tabReach = 2;
+        /// <summary>Each of the toolbar's two raised rows is a whole number of pixels, as the kit's RetroTabFace counts a
+        /// page's edge lines. A row and a quarter would show faintly under the open tab.</summary>
+        private void SizeToolbarEdge()
+        {
+            double unit = (_appScale > 0 ? _appScale : 1) * VisualTreeHelper.GetDpi(this).DpiScaleY;
+            double line = Math.Max(1, Math.Floor(unit + 0.01)) / unit;
+            ToolbarEdgeTop.BorderThickness = ToolbarEdgeUnder.BorderThickness = new Thickness(0, line, 0, 0);
+            ToolbarEdgeUnder.Margin = new Thickness(0, line, 0, 0);
+        }
+
+        /// <summary>How far the open tab's foot reaches into the card, over its edge rows.</summary>
+        private const double TabReach = 2;
 
         private void ReachIntoCard()
         {
             DressToolbar();
-            _tabReach = !IsRetro ? 2 : GrayToolbar || _viewOwnsSurface ? 0 : 3;
             // A tab is taller than its face by the 3px over it (ViewTabHeight), and on the bar only TitleTabClear of them are
             // there. Without the rest WPF cuts the tab to its own box, and with it the feet's curves, the shadow and
             // 98SE's right edge beside it. A pixel more is for rounding. The band stands on its foot, so nothing moves.
-            ViewTabBand.Margin = new Thickness(0, _tabsOnBar ? TitleTabClear - 4 : 0, 0, -_tabReach);
+            ViewTabBand.Margin = new Thickness(0, _tabsOnBar ? TitleTabClear - 4 : 0, 0, -TabReach);
             // The ViewTab style reads both. A closed tab ends where the card begins, and every name is on one line.
-            Resources["ViewTabCardClear"] = new Thickness(0, 0, 0, _tabReach);
-            if (IsRetro) Resources["ViewTabOpenContentMargin"] = new Thickness(8, 2, 6, _tabReach - 2);
+            Resources["ViewTabCardClear"] = new Thickness(0, 0, 0, TabReach);
+            if (IsRetro) Resources["ViewTabOpenContentMargin"] = new Thickness(8, 2, 6, 0);
             else Resources.Remove("ViewTabOpenContentMargin");
         }
 
@@ -422,7 +427,7 @@ namespace Killendar.Shell
 
         /// <summary>
         /// A tab's height in its own units. The open tab's face starts 3px down the button (TabActiveMargin) and its foot reaches into the card
-        /// (ReachIntoCard), 2px outside 98SE, so a button of the bar's height plus 3 has its face TitleTabClear under the bar's
+        /// (ReachIntoCard), so a button of the bar's height plus 3 has its face TitleTabClear under the bar's
         /// top: 27px over the card at 100%. The bar and the row both carry the app size, so the bar's screen height
         /// comes back to the tabs' units.
         /// </summary>
@@ -430,7 +435,7 @@ namespace Killendar.Shell
         {
             double scale = _appScale > 0 ? _appScale : 1;
             double bar = _titleBarHeight > 0 ? _titleBarHeight : TitleBarBaseHeight() * scale;
-            double height = bar / scale - TitleTabClear + _tabReach + 3;
+            double height = bar / scale - TitleTabClear + TabReach + 3;
             // 98SE's tabs are drawn to their edges, and a fraction would be rounded up, a row over the page.
             return IsRetro ? Math.Floor(height + 0.01) : Math.Round(height, 2);
         }
@@ -451,6 +456,7 @@ namespace Killendar.Shell
         /// </summary>
         private void SizeTitleBar()
         {
+            SizeToolbarEdge();
             double h = Math.Round(TitleBarBaseHeight() * (_appScale > 0 ? _appScale : 1));
             if (h == _titleBarHeight) return;
             _titleBarHeight = h;

@@ -280,9 +280,7 @@ namespace Killendar.Tests
             var root = (FrameworkElement)window.Content;
             double foot = tab.TranslatePoint(new Point(0, tab.ActualHeight), root).Y;
             double top = card.TranslatePoint(new Point(0, 0), root).Y;
-            // Under 98SE's title bar the toolbar is gray, with no edge for the open tab to cover.
-            bool onBar = ReferenceEquals(Named<FrameworkElement>(window, "ViewTabBand").Parent, Named<object>(window, "TitleToolbarHost"));
-            double reach = ThemeManager.Current != Theme.SE98 ? 2 : !onBar && view is "Agenda" or "Year" ? 3 : 0;
+            const double reach = 2;
             Assert.True(Math.Abs(foot - top - reach) < 0.6, $"{view}: the open tab's foot is at {foot}, the card's top at {top}");
             if (view == Views[0]) _cardTop = top;
             Assert.True(Math.Abs(top - _cardTop!.Value) < 0.6, $"{view}: the card's top moved from {_cardTop} to {top}");

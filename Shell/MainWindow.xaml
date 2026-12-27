@@ -384,6 +384,12 @@
                                     icons:ThemeMotif.Part="Window" icons:ThemeMotif.BaseBrush="ContentPaneBrush"/>
                             <Border CornerRadius="{DynamicResource CalendarBandCornerRadius}"
                                     Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                            <!-- 98SE: the raised top edge of a Windows 98 property sheet, white and then light gray. The open
+                                 tab covers both rows (TitleBarToolbar.cs TabReach), so no line crosses it. -->
+                            <Grid x:Name="ToolbarEdge" Visibility="Collapsed" UseLayoutRounding="False">
+                                <Border x:Name="ToolbarEdgeTop" BorderBrush="{DynamicResource BevelLightBrush}" SnapsToDevicePixels="True"/>
+                                <Border x:Name="ToolbarEdgeUnder" BorderBrush="{DynamicResource BevelInnerLightBrush}" SnapsToDevicePixels="True"/>
+                            </Grid>
                         </Grid>
                         <ContentControl x:Name="ViewHost" Grid.Row="1" IsTabStop="False"/>
                         <!-- The modern pane outline must sit above the hosted view. Drawing it on

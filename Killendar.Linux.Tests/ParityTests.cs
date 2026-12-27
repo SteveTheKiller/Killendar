@@ -182,8 +182,8 @@ namespace Killendar.Linux.Tests
                             var tab = real.Named<Button>("Tab" + other); var label = ((Grid)((Grid)tab.Content!).Children[1]).Children.OfType<TextBlock>().Single();
                             var clip = tab.GetVisualDescendants().OfType<Avalonia.Controls.Presenters.ContentPresenter>().First();
                             Assert.True(label.Bounds.Height <= clip.Bounds.Height + 0.6, $"{size}, {view} open: \"{other}\" is {label.Bounds.Height} tall in a tab with room for {clip.Bounds.Height}");
-                            // The gray toolbar has no edge for the open tab to cover.
-                            if (other == view) Assert.InRange(Y(tab, tab.Bounds.Height) - cardTop.Value, -1, 1);
+                            // The open tab covers the toolbar's two raised rows.
+                            if (other == view) Assert.InRange(Y(tab, tab.Bounds.Height) - cardTop.Value, 2 * size - 1, 2 * size + 1);
                             var month = ((Grid)((Grid)real.Named<Button>("TabMonth").Content!).Children[1]).Children.OfType<TextBlock>().Single();
                             Assert.InRange(Y(label, 0) - Y(month, 0), -0.6, 0.6);
                         }
@@ -191,7 +191,7 @@ namespace Killendar.Linux.Tests
                 }
                 // Too narrow for them in the bar: a row of their own, and the open one still joins the page. Dark as it always was.
                 Size(1); real.Window.Width = 700;
-                foreach (var (theme, reach) in new[] { (Theme.SE98, 3), (Theme.Dark, 2) })
+                foreach (var (theme, reach) in new[] { (Theme.SE98, 2), (Theme.Dark, 2) })
                 {
                     ThemeManager.Apply(theme); calendar.SelectView("Agenda"); await Task.Delay(700); RealWindow.Settle();
                     real.Shoot($"tabs-row-{theme}");
@@ -650,11 +650,14 @@ namespace Killendar.Linux.Tests
         });
 
         /// <summary>In 98SE the toolbar under the title bar is gray, and so is the open tab over it: one surface, with no line
-        /// or step of color from the tab's face down to the toolbar's foot.</summary>
+        /// or step of color from the tab's face down into the toolbar. Beside the tab, the toolbar has its raised edge, a white
+        /// row and a light gray one under it.</summary>
         [Theory]
-        [InlineData(1.0)]
-        [InlineData(1.25)]
-        public Task The98SETabAndToolbarAreOneGraySurface(double size) => RealWindow.Run(async real =>
+        [InlineData(1.0, 1200)]
+        [InlineData(1.25, 1200)]
+        [InlineData(1.0, 640)]   // the tabs in their own row, over the toolbar there too
+        [InlineData(1.25, 640)]
+        public Task The98SETabAndToolbarAreOneGraySurface(double size, int width) => RealWindow.Run(async real =>
         {
             const BindingFlags inside = BindingFlags.Instance | BindingFlags.NonPublic;
             var before = ThemeManager.Current; double scale = (double)typeof(MainWindow).GetField("_appScale", inside)!.GetValue(real.Window)!;
@@ -663,12 +666,13 @@ namespace Killendar.Linux.Tests
             Point At(Visual of, double x, double y) => Avalonia.VisualExtensions.TranslatePoint(of, new Point(x, y), real.Window)!.Value;
             try
             {
-                ThemeManager.Apply(Theme.SE98); Size(size); real.Window.Width = 1200 * size;
+                ThemeManager.Apply(Theme.SE98); Size(size); real.Window.Width = width * size;
                 foreach (string view in new[] { "Month", "Day", "Agenda", "Year" })
                 {
                     calendar.SelectView(view);
                     for (int i = 0; i < 20; i++) { RealWindow.Settle(); await Task.Delay(25); }
-                    real.Shoot($"98-gray-{size * 100:0}-{view}");
+                    real.Shoot($"98-gray-{width}-{size * 100:0}-{view}");
+                    Assert.Same(real.Named<Grid>(width == 640 ? "ViewTabRow" : "TitleToolbarHost"), real.Named<Control>("ViewTabBand").Parent);
                     var face = real.Named<Button>("Tab" + view).GetVisualDescendants().OfType<TabSurfaceBorder>().First();
                     var bar = real.Named<Grid>("ToolbarGrid"); var page = real.Named<Control>("ViewHost");
                     // Two columns inside the tab, clear of its edges, its icon and its name, and down to just over the page.
@@ -676,7 +680,9 @@ namespace Killendar.Linux.Tests
                     Assert.True(foot > At(bar, 0, 0).Y + 20);
                     using var picture = real.Window.CaptureRenderedFrame()!;
                     var row = new byte[picture.PixelSize.Width * 4];
-                    int toolbar = (int)At(bar, 0, 2).Y;
+                    int toolbar = (int)At(bar, 0, 2).Y, edges = 0;
+                    byte[]? above = null;
+                    var card = real.Named<Control>("ContentPane");
                     for (int y = top; y <= foot; y++)
                     {
                         var pin = System.Runtime.InteropServices.GCHandle.Alloc(row, System.Runtime.InteropServices.GCHandleType.Pinned);
@@ -684,12 +690,32 @@ namespace Killendar.Linux.Tests
                         finally { pin.Free(); }
                         // Below the tab, the toolbar's buttons may stand in the way, so only its first rows are looked at.
                         if (y > toolbar) break;
+                        // The raised edge, on each side of the tab that has room for it.
+                        if (y >= (int)At(card, 0, 0).Y && above != null)
+                        {
+                            var beside = new List<int>();
+                            if (At(face, -8, 0).X > At(card, 0, 0).X) beside.Add((int)At(face, -8, 0).X * 4);
+                            if (At(face, face.Bounds.Width + 8, 0).X < At(card, card.Bounds.Width, 0).X) beside.Add((int)At(face, face.Bounds.Width + 8, 0).X * 4);
+                            Assert.NotEmpty(beside);
+                            // At 125% the row starts on a fraction of a pixel in the narrow window, so its white is a little gray.
+                            int white = size == 1 ? 0xFF : 0xE8;
+                            if (beside.All(at => above[at] >= white && above[at + 1] >= white && above[at + 2] >= white && row[at] > 0xC0 && row[at] < above[at]))
+                            {
+                                edges++;
+                                // The tab's black edge ends where the white row begins. The window's frame beside the last tab goes on.
+                                int end = (int)Math.Min(At(face, face.Bounds.Width + 5, 0).X, At(card, card.Bounds.Width, 0).X + 1);
+                                for (int x = (int)At(face, face.Bounds.Width - 4, 0).X; size == 1 && x < end; x++)
+                                    Assert.True(above[x * 4] >= 0x80 && row[x * 4] >= 0x80, $"{view}: the open tab's black edge runs on through the raised one");
+                            }
+                        }
+                        above = (byte[])row.Clone();
                         foreach (double x in new[] { 6, face.Bounds.Width - 8 })
                         {
                             int at = (int)At(face, x, 0).X * 4;
                             Assert.True(row[at] == 0xC0 && row[at + 1] == 0xC0 && row[at + 2] == 0xC0, $"{view}, row {y - top} of {toolbar - top}: {row[at + 2]:X2}{row[at + 1]:X2}{row[at]:X2}");
                         }
                     }
+                    Assert.True(edges == 1, $"{view}: {edges} raised edges beside the open tab");
                 }
             }
             finally { Size(scale); real.Window.Width = 1200; ThemeManager.Apply(before); calendar.SelectView("Month"); RealWindow.Settle(); }

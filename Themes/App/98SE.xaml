@@ -16,8 +16,6 @@
     <Thickness x:Key="ButtonBevelLightThickness">2,2,0,0</Thickness>
     <Thickness x:Key="CheckSunkenDarkThickness">1,1,0,0</Thickness>
     <Thickness x:Key="CheckSunkenLightThickness">0,0,1,1</Thickness>
-    <!-- The sunken Agenda and Year card keeps its 1px PaneBorderBrush line outside the four bevel rings. -->
-    <Thickness x:Key="ContentPaneBaseBorderThickness">1,1,1,1</Thickness>
     <Thickness x:Key="ContentPaneOutlineThickness">0,0,0,0</Thickness>
     <Thickness x:Key="DialogCaptionCloseMargin">0,2,3,2</Thickness>
     <sys:Double x:Key="DialogShadowOpacity">0</sys:Double>
@@ -42,6 +40,8 @@
     <Visibility x:Key="ViewTabAccentVisibility">Collapsed</Visibility>
     <!-- The open tab's right edges land on the next tab's first two columns (TabActiveMargin), so it stands in front. -->
     <sys:Int32 x:Key="ViewTabOpenLayer">1</sys:Int32>
+    <!-- The open tab covers the toolbar's two raised rows, and its black edge ends where the white one begins. -->
+    <Thickness x:Key="TabActiveOuterOutlineMargin">-8,-4,-6,-2</Thickness>
     <!-- Win98's raised tabs: the theme's TabInactiveBrush (Themes/98SE.xaml). -->
     <SolidColorBrush x:Key="ViewTabInactiveBrush" Color="#9f9f9f" po:Freeze="True"/>
     <!-- The theme's TabPadding: the outlines reach 4 out of it, so less at the foot let them hang into the page. The
