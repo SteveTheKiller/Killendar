@@ -126,7 +126,7 @@ namespace Killendar.Shell
             InitLocationLookup();
 
             _about = new AboutController(this);
-            VersionLabel.Text = "v" + Services.AppInfo.Version;
+            InitFooter();   // Footer.cs
 
             InitCalendar();   // store, the four views, navigation, ICS
             ApplyShortcutTooltips();   // ShortcutsOverlay.cs - the keys on every bound button

@@ -51,7 +51,7 @@ namespace Killendar.Shell
             TextOptions.SetTextFormattingMode(ScaleHost,
                 scale == 1.0 ? TextFormattingMode.Display : TextFormattingMode.Ideal);
             // The title bar is outside ScaleHost. It and the tabs in it grow too (TitleBarToolbar.cs).
-            ScaleTitleToolbar();
+            GrowTitleBar();
             QueueTitleBarSize();
 
             (MinWidth, MinHeight) = ClampMinSize(_sidebarOpen ? OpenMinWidth : ClosedMinWidth,

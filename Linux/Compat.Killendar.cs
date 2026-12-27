@@ -5,6 +5,7 @@ global using FrameworkElementAutomationPeer = KillerFamily.Compat.ElementPeer;
 global using Animatable = KillerFamily.Compat.Animatable;
 global using DragStartedEventArgs = Avalonia.Input.VectorEventArgs;
 global using UIElementCollection = Avalonia.Controls.Controls;
+global using static Killendar.InheritedNames;
 using System.Windows;
 using Avalonia.Layout;
 using System.Windows.Automation.Peers;
@@ -108,6 +109,15 @@ namespace KillerFamily.Compat
         }
         extension(Avalonia.Automation.Peers.AutomationPeer) { public static bool ListenerExists(AutomationEvents _) => true; }
         extension(System.Windows.Input.Keyboard) { public static bool IsKeyDown(Key key) => System.Windows.Input.Keyboard.Down.Contains(key); }
+    }
+}
+namespace Killendar
+{
+    /// <summary>Properties every WPF element inherits, which the shared controls name without saying whose they are.</summary>
+    internal static class InheritedNames
+    {
+        internal static AvaloniaProperty VisibilityProperty => KillerFamily.Compat.Wpf.VisibilityProperty;
+        internal static AvaloniaProperty ToolTipProperty => Avalonia.Controls.ToolTip.TipProperty;
     }
 }
 namespace System.Windows.Media.Media3D { }

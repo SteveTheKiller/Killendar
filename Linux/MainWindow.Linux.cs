@@ -21,13 +21,6 @@ public partial class MainWindow : Features.About.IAboutDraftGuard
         TextOptions.SetTextRenderingMode(this, TextRenderingMode.Antialias);   // gray smoothing, as the Windows app draws
         HookEvents();
         _ = (SidebarCol, RailCol);
-        // Avalonia measures nothing again when rounding comes back on. A name laid out at another app size kept its fraction
-        // of a pixel at 100%, and moved everything beside it off the pixels.
-        TitleBarParts.PropertyChanged += (_, e) =>
-        {
-            if (e.Property != Avalonia.Layout.Layoutable.UseLayoutRoundingProperty) return;
-            foreach (var part in Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(TitleBarParts)) (part as Avalonia.Layout.Layoutable)?.InvalidateMeasure();
-        };
         foreach (var icon in new[] { WordmarkTitleIcon, PlainTitleIcon, WhatsNewTitleIcon }) icon.Source = AppIcon.Main;
         using (var icon = Avalonia.Platform.AssetLoader.Open(new Uri("avares://Killendar/Resources/kd-icon.ico"))) Icon = new WindowIcon(icon);
         ViewHost.ClipToBounds = false;   // the calendar's shadow falls outside it (Program.Defaults)

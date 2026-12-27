@@ -79,8 +79,9 @@ namespace Killendar.Tests
             var window = new MainWindow();
             try
             {
-                var version = (TextBlock)window.FindName("VersionLabel");
-                var portable = (TextBlock)window.FindName("PortableBadge");
+                var footer = (FooterCorner)window.FindName("FooterCell");
+                var version = footer.VersionText;
+                var portable = footer.PortableText;
                 var about = (FrameworkElement)window.FindName("AboutOverlay");
                 Assert.Equal(Visibility.Collapsed, about.Visibility);
                 switch (scenario)
@@ -101,7 +102,7 @@ namespace Killendar.Tests
                         break;
                     case "KeyboardStops":
                         foreach (var link in new[] { version, portable })
-                            Assert.True(link.Focusable && KeyboardNavigation.GetIsTabStop(link), link.Name + " is not a Tab stop.");
+                            Assert.True(link.Focusable && KeyboardNavigation.GetIsTabStop(link), link.Text + " is not a Tab stop.");
                         break;
                     default: throw new ArgumentOutOfRangeException(nameof(scenario), scenario, null);
                 }
