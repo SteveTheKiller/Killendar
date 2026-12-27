@@ -1,4 +1,3 @@
-using System.Windows.Media.Effects;
 using System.Windows.Media;
 using System;
 using System.IO;
@@ -135,24 +134,21 @@ namespace Killendar.Features
             // Top-left corner of the content pane, mirroring the rail flyouts' bottom-left -
             // one place, inside the window, clear of the toolbar (FlyoutPlacement.cs).
             FlyoutPlacement.AttachTopLeft(_scopePopup!);
-            _scopePopup!.IsOpen = true;
+            // The card stands 8 px in from both edges, and around it is the room its shadow needs.
+            bool mirrored = (_scopePopup!.PlacementTarget as FrameworkElement)?.FlowDirection == FlowDirection.RightToLeft;
+            _scopePopup.HorizontalOffset = mirrored ? Room.Right - 8 : 8 - Room.Left;
+            _scopePopup.VerticalOffset = 8 - Room.Top;
+            _scopePopup.IsOpen = true;
         }
 
         private void BuildScopePopup()
         {
-            // Same raised-surface pattern as every popup in the app: drop shadow on an item-free
-            // sibling border, content border on top, grain over the surface.
-            var shadow = new Border { CornerRadius = new CornerRadius(4), IsHitTestVisible = false };
-            shadow.SetResourceReference(Border.BackgroundProperty, "BackgroundBrush");
-            shadow.Effect = new DropShadowEffect
-            {
-                Color = Colors.Black,
-                BlurRadius = 14, ShadowDepth = 2, Direction = 270, Opacity = 0.5
-            };
-
-            var grain = new Border { CornerRadius = new CornerRadius(4), IsHitTestVisible = false };
-            grain.SetResourceReference(Border.BackgroundProperty, "GrainTileBrush");
-            grain.SetResourceReference(UIElement.OpacityProperty, "GrainOpacity");
+            // The family's card (FlyoutCard in Controls.xaml). Its shadow is on a border of its own, or the words would be
+            // drawn through the effect.
+            var shadow = Card();
+            shadow.IsHitTestVisible = false;
+            var grain = new Border();
+            grain.SetResourceReference(FrameworkElement.StyleProperty, "FlyoutGrain");
 
             // Two buttons, no separate confirm (2026-07-31): "Whole calendar" goes
             // straight to the save dialog; "Date range" reveals the from/to boxes, and Enter in
@@ -211,21 +207,25 @@ namespace Killendar.Features
             panel.Children.Add(_rangeRow);
             panel.Children.Add(_rangeHint);
 
-            var content = new Border
-            {
-                CornerRadius = new CornerRadius(4),
-                BorderThickness = new Thickness(1)
-            };
-            content.SetResourceReference(Border.BackgroundProperty, "BackgroundBrush");
-            content.SetResourceReference(Border.BorderBrushProperty, "MenuBorderBrush");
+            var content = Card();
+            content.Effect = null;
             var inner = new Grid();
             inner.Children.Add(grain);
             inner.Children.Add(panel);
             content.Child = inner;
 
-            var host = new Grid { Margin = new Thickness(8) };
+            var host = new Grid { Margin = Room };
             host.Children.Add(shadow);
             host.Children.Add(content);
+            // Windows 98's raised edge. The other themes have no thickness for it.
+            foreach (var (edge, inset) in new[] { ("MenuBevelLight", true), ("MenuBevelDark", true), ("MenuBevel2Light", false), ("MenuBevel2Dark", false) })
+            {
+                var bevel = new Border { IsHitTestVisible = false };
+                bevel.SetResourceReference(Border.BorderBrushProperty, edge + "Brush");
+                bevel.SetResourceReference(Border.BorderThicknessProperty, edge + "Thickness");
+                if (inset) bevel.SetResourceReference(FrameworkElement.MarginProperty, "MenuBevelInnerMargin");
+                host.Children.Add(bevel);
+            }
 
             _scopePopup = new Popup
             {
@@ -235,6 +235,16 @@ namespace Killendar.Features
                 StaysOpen = false,
                 AllowsTransparency = true
             };
+        }
+
+        /// <summary>What FlyoutCard leaves around it for its shadow.</summary>
+        private static readonly Thickness Room = new(22, 18, 22, 26);
+
+        private static Border Card()
+        {
+            var card = new Border { Margin = new Thickness(0) };
+            card.SetResourceReference(FrameworkElement.StyleProperty, "FlyoutCard");
+            return card;
         }
 
         private static ToggleButton Chip(string key)
