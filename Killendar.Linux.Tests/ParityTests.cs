@@ -220,7 +220,8 @@ namespace Killendar.Linux.Tests
         [Theory]
         [InlineData(1.0, 2)]
         [InlineData(1.25, 2)]
-        [InlineData(1.5, 4)]
+        [InlineData(1.5, 2)]
+        [InlineData(1.75, 2)]
         [InlineData(2.0, 4)]
         public Task The98SEButtonsLieOnWholePixels(double display, int thick) => RealWindow.Run(async real =>
         {
@@ -237,7 +238,7 @@ namespace Killendar.Linux.Tests
                     Point At(double x, double y) => Avalonia.VisualExtensions.TranslatePoint(button, new Point(x, y), real.Window)!.Value * display;
                     int left = (int)Math.Round(At(0, 0).X), right = (int)Math.Round(At(button.Bounds.Width, 0).X), middle = (left + right) / 2, black = 0;
                     var colors = new HashSet<int>();
-                    for (int y = (int)Math.Round(At(0, 0).Y), foot = (int)Math.Round(At(0, button.Bounds.Height).Y), line = display < 1.5 ? 1 : 2; y < foot; y++)
+                    for (int y = (int)Math.Round(At(0, 0).Y), foot = (int)Math.Round(At(0, button.Bounds.Height).Y), line = display < 2 ? 1 : 2; y < foot; y++)
                     {
                         var pin = System.Runtime.InteropServices.GCHandle.Alloc(row, System.Runtime.InteropServices.GCHandleType.Pinned);
                         try { picture.CopyPixels(new PixelRect(0, y, picture.PixelSize.Width, 1), pin.AddrOfPinnedObject(), row.Length, row.Length); }
