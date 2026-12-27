@@ -4,6 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.VisualTree;
 using Killendar.Controls;
+using Killendar.Features;
 using Killendar.Services;
 using Killendar.Shell;
 using Xunit;
@@ -11,13 +12,15 @@ using Xunit;
 namespace Killendar.Linux.Tests
 {
     /// <summary>One shadow runs around the calendar card and the open view's tab, in every view. Month's follows its days below
-    /// the weekday names, so there only the part above them is even.</summary>
+    /// the weekday names, so there only the part above them is even. With the side panel open the title bar's tabs start left of the
+    /// card, and the part of a tab out there has the shadow too.</summary>
     public sealed class TabShadowTests
     {
         [Theory]
-        [InlineData(1200)]   // tabs in the title bar
-        [InlineData(700)]    // tabs in a row of their own
-        public Task TheOpenTabAndItsCardCastOneEvenShadow(int width) => RealWindow.Run(async real =>
+        [InlineData(1200, false)]   // tabs in the title bar
+        [InlineData(1200, true)]
+        [InlineData(700, false)]    // tabs in a row of their own
+        public Task TheOpenTabAndItsCardCastOneEvenShadow(int width, bool panel) => RealWindow.Run(async real =>
         {
             var before = ThemeManager.Current;
             var calendar = (Features.CalendarController)typeof(MainWindow).GetField("_calendar", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(real.Window)!;
@@ -25,12 +28,16 @@ namespace Killendar.Linux.Tests
             try
             {
                 ThemeManager.Apply(Theme.Light);
+                // Another test may have left the panel open, or closed.
+                if (panel) ((ICalendarHost)real.Window).ShowDayAgenda(calendar.Anchor.Date, null);
+                else ((ISecurityHost)real.Window).CloseSidebar();
+                await Task.Delay(900);   // it slides, and the window grows with it
                 real.Window.Width = width;
                 foreach (string view in new[] { "Month", "Week", "Day", "Agenda", "Year" })
                 {
                     calendar.SelectView(view);
                     await Task.Delay(700);   // the themes and the tabs cross over
-                    real.Shoot($"shadow-{width}-{view}");
+                    real.Shoot($"shadow-{width}{(panel ? "-panel" : "")}-{view}");
                     using var with = Picture(real);
                     real.Window.Resources["PaneShadowOpacity"] = 0.0;
                     using var without = Picture(real);
@@ -43,9 +50,16 @@ namespace Killendar.Linux.Tests
                     Rect tab = Place(face, real.Window), page = Place(card, real.Window);
                     double middle = tab.Top + tab.Height * 0.5;
                     int left = Dark(tab.Left - 3, middle), right = Dark(tab.Right + 2, middle), over = Dark(tab.Center.X, middle);
-                    if (tab.Left - page.Left > 12 && left < 8) faults.Add($"{view}: {left} levels of shadow left of the open tab");
+                    bool apart = Math.Abs(tab.Left - page.Left) > 12;   // else it runs straight down into the card's side
+                    if (view == "Month" && panel && !(tab.Left < page.Left - 24)) faults.Add($"{view}: with the panel open its tab starts left of the card. It starts at {tab.Left:0}, the card at {page.Left:0}");
+                    if (page.Left - tab.Left > 24)
+                    {
+                        int under = Dark((tab.Left + page.Left) / 2 - 6, tab.Bottom + 3);
+                        if (under < 8) faults.Add($"{view}: {under} levels of shadow under the part of the tab that is left of the card");
+                    }
+                    if (apart && left < 8) faults.Add($"{view}: {left} levels of shadow left of the open tab");
                     if (right < 8) faults.Add($"{view}: {right} levels of shadow right of the open tab");
-                    if (tab.Left - page.Left > 12 && Math.Abs(left - right) > 6) faults.Add($"{view}: {left} left of the open tab and {right} right of it");
+                    if (apart && Math.Abs(left - right) > 6) faults.Add($"{view}: {left} left of the open tab and {right} right of it");
                     if (over != 0) faults.Add($"{view}: {over} levels of shadow on the open tab");
 
                     // Down the card's outer side, from under its corner to where Month's days begin or the lower corner does.
@@ -60,6 +74,8 @@ namespace Killendar.Linux.Tests
             finally
             {
                 real.Window.Resources.Remove("PaneShadowOpacity");
+                ((ISecurityHost)real.Window).CloseSidebar();
+                await Task.Delay(900);
                 real.Window.Width = 1200;
                 ThemeManager.Apply(before);
                 calendar.SelectView("Month");
