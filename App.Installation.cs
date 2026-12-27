@@ -129,7 +129,8 @@ namespace Killendar
                 true, heading)) return;
 
             bool removed;
-            if (runningMachine) removed = RemovePerUserInstall();
+            if (runningMachine)
+                removed = OtherCopy.Replace(DesktopLnk, InstallExe, MachineInstallExe, ShortcutTarget, RemovePerUserInstall, CreateShortcut);
             else
             {
                 try
@@ -137,8 +138,8 @@ namespace Killendar
                     using var p = Process.Start(new ProcessStartInfo(current, "/remove-machine-conflict")
                     { UseShellExecute = true, Verb = "runas" });
                     if (p == null) return;
-                    p.WaitForExit();
-                    removed = p.ExitCode == 0;
+                    removed = OtherCopy.Replace(DesktopLnk, MachineInstallExe, InstallExe, ShortcutTarget,
+                        () => { p.WaitForExit(); return p.ExitCode == 0; }, CreateShortcut);
                 }
                 catch { return; }   // elevation declined: nothing was touched
             }
@@ -155,7 +156,7 @@ namespace Killendar
             bool removed = InstalledCopyRemoval.Remove(MachineInstallDir, InstalledFiles, () =>
             {
                 string common = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms), AppName);
-                try { Registry.LocalMachine.DeleteSubKeyTree(RegKey, false); } catch { }
+                try { OtherCopy.RemoveMarks(Registry.LocalMachine, RegKey); } catch { }
                 try { Registry.LocalMachine.DeleteSubKeyTree(UninstallKey, false); } catch { }
                 FileAssociations.Unregister(Registry.LocalMachine);
                 try { File.Delete(Path.Combine(common, AppName + ".lnk")); } catch { }
@@ -259,13 +260,7 @@ namespace Killendar
                 }
                 catch { }
                 Services.CommandLinePath.Unregister(InstallDir, machine: false);
-                try
-                {
-                    using var key = Registry.CurrentUser.OpenSubKey(RegKey, writable: true);
-                    key?.DeleteValue("Installed", throwOnMissingValue: false);
-                    key?.DeleteValue("InstallPath", throwOnMissingValue: false);
-                }
-                catch { }
+                try { OtherCopy.RemoveMarks(Registry.CurrentUser, RegKey); } catch { }
                 try { Registry.CurrentUser.DeleteSubKeyTree(UninstallKey, throwOnMissingSubKey: false); }
                 catch { }
                 FileAssociations.Unregister(Registry.CurrentUser);
@@ -571,8 +566,11 @@ namespace Killendar
 
             string shortcut = Path.Combine(startMenuDir, AppName + ".lnk");
             UninstallWorkflow.DeleteLiteral(shortcut);
-            UninstallWorkflow.DeleteLiteral(DesktopLnk);
-            if (!UninstallWorkflow.Absent(shortcut) || !UninstallWorkflow.Absent(DesktopLnk))
+            // The other installed copy keeps what the account has only once (Services/OtherCopy.cs).
+            bool iconGoes = OtherCopy.IconGoes(ShortcutTarget(DesktopLnk), Path.Combine(targetDir, ExeName),
+                otherInstalled: File.Exists(machine ? InstallExe : MachineInstallExe));
+            if (iconGoes) UninstallWorkflow.DeleteLiteral(DesktopLnk);
+            if (!UninstallWorkflow.Absent(shortcut) || (iconGoes && !UninstallWorkflow.Absent(DesktopLnk)))
                 throw new IOException("An installed shortcut remains.");
             if (Directory.Exists(startMenuDir) && Directory.GetFileSystemEntries(startMenuDir).Length == 0)
                 Directory.Delete(startMenuDir, recursive: false);
@@ -584,20 +582,20 @@ namespace Killendar
                 if (Services.CommandLinePath.WithoutEntry(value, targetDir) != value)
                     throw new IOException("The installed command path remains registered.");
             }
-            if (!KillerFamily.Deployment.StartupRegistration.Set(Services.AppInfo.DisplayName, false))
-                throw new UnauthorizedAccessException("The startup registration could not be removed.");
-            using (var startup = Registry.CurrentUser.OpenSubKey(KillerFamily.Deployment.StartupRegistration.RunKeyPath))
-                if (startup?.GetValue(Services.AppInfo.DisplayName) != null)
-                    throw new IOException("The startup registration remains.");
+            OtherCopy.StopStarting(Services.AppInfo.DisplayName, Path.Combine(targetDir, ExeName));
 
             // Drop the association from the same scope that installed it. Also remove an HKCU
-            // shadow left by older machine installs for the account performing this uninstall.
+            // shadow left by older machine installs for the account performing this uninstall,
+            // unless that account has its own copy, whose file types those are.
             if (machine)
             {
                 FileAssociations.Unregister(Registry.LocalMachine);
                 VerifyUninstallAssociations(Registry.LocalMachine);
-                FileAssociations.Unregister(Registry.CurrentUser);
-                VerifyUninstallAssociations(Registry.CurrentUser);
+                if (!File.Exists(InstallExe))
+                {
+                    FileAssociations.Unregister(Registry.CurrentUser);
+                    VerifyUninstallAssociations(Registry.CurrentUser);
+                }
             }
             else
             {
@@ -610,9 +608,7 @@ namespace Killendar
         {
             var hive = machine ? Registry.LocalMachine : Registry.CurrentUser;
 
-            hive.DeleteSubKeyTree(RegKey, throwOnMissingSubKey: false);
-            using (var remaining = hive.OpenSubKey(RegKey))
-                if (remaining != null) throw new IOException("The install registration remains.");
+            OtherCopy.RemoveMarks(hive, RegKey);
             // Keep the uninstall entry available until every mandatory cleanup check succeeded.
             hive.DeleteSubKeyTree(UninstallKey, throwOnMissingSubKey: false);
             using (var remaining = hive.OpenSubKey(UninstallKey))
