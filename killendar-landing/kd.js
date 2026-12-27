@@ -9,6 +9,8 @@
 (function () {
   'use strict';
 
+  // The highlighter ink of the Light theme, the same file on every site.
+  document.head.appendChild(document.createElement('script')).src = new URL('landing-ink.js?v=1', document.currentScript.src).href;
   var THEMES = ['dark', 'light', 'black', 'blood', 'greed', 'cyanotic', 'ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning', 'trashpolka'];
   // Trash Polka takes an accent too, but keeps its own, stored apart from the neutral families.
   var TP_ACCENT_KEY = 'kcal-tp-accent';
@@ -18,7 +20,7 @@
   // wordmark and the og-image are built on, which is why Red is the default.
   var ACCENTS = {
     dark:  { Red: '#FF7C77', Orange: '#E8962C', Yellow: '#EAD900', Green: '#22BB56', Teal: '#1FB8A8', Blue: '#50AEE8', Purple: '#C08FE6', Magenta: '#FF6CD1' },
-    light: { Red: '#931A1A', Orange: '#E8962C', Yellow: '#F2C500', Green: '#1B5E20', Teal: '#095E5B', Blue: '#165883', Purple: '#5A1690', Magenta: '#A3006E' },
+    light: { Red: '#FF6F61', Orange: '#FF9F33', Yellow: '#FFE81A', Green: '#6BE45C', Teal: '#38DCCB', Blue: '#5CC4FF', Purple: '#BB80FF', Magenta: '#FF7AD0' },
     black: { Red: '#FF3131', Orange: '#FF910A', Yellow: '#FFEB00', Green: '#00FF66', Teal: '#0AFFE7', Blue: '#298DFF', Purple: '#C34AFF', Magenta: '#FF2BBD' },
     // Trash Polka: hover and pressed stay on the base color, like the app.
     trashpolka: { Red: '#D7263D', Orange: '#EE7B22', Yellow: '#EED500', Green: '#7A9A3A', Teal: '#1E9A96', Blue: '#3A6FD0', Purple: '#8A4CC2', Magenta: '#E4588E' }
@@ -97,12 +99,12 @@
 
   function applyAccent(name) {
     var t = theme(), sw = $('accentSwitch');
-    root.toggleAttribute('data-yellow-outline', t === 'light' && hasAccents(t) && (name === 'Yellow' || name === 'Orange'));
+    root.toggleAttribute('data-yellow-outline', t === 'light' && hasAccents(t));
     ['dark', 'light', 'black', 'trashpolka'].forEach(function (neutralTheme) {
       if ((neutralTheme === 'trashpolka') !== (t === 'trashpolka')) return;
       var preview = ACCENTS[neutralTheme][name] || ACCENTS[neutralTheme][DEFAULT_ACCENT];
       document.querySelectorAll('.sw-' + neutralTheme).forEach(function (dot) {
-        dot.style.setProperty('--sw-accent', neutralTheme === 'light' && name === 'Yellow' ? 'linear-gradient(#FFF5A3, #FFD43B)' : fillOf(preview));
+        dot.style.setProperty('--sw-accent', fillOf(preview));
       });
     });
     if (!hasAccents(t)) {
