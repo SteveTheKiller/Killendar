@@ -103,6 +103,7 @@ namespace Killendar.Screens.Tests
             await TurnOn(phone);
             Assert.True(phone.Host.IsAwake);   // a phone that turns itself off would lock, and the code would be gone
             phone.Picture("sync-invite");
+            Assert.Single(Page(phone)!.GetVisualDescendants().OfType<Image>(), i => i.Width == 53);   // the app's icon in the code
             await LetIn(phone, second);
             await See(phone, Pc + " was added.");
             Assert.Matches(AnyCode(), Code(phone));
