@@ -298,13 +298,13 @@ namespace Killendar.Controls
             UpdateReplaceChip();
             RebuildSavedRow();
 
-            // OK / Cancel - the shared family button styles (OutlineButton = primary).
+            // OK / Cancel - the shared family button styles.
             var btnRow = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 16, 0, 0) };
             var cancel = new Button { Content = L("Str_Btn_Cancel", "Cancel"), Width = 74, IsCancel = true,
                 Style = Application.Current.TryFindResource("SurfaceButton") as Style };
             cancel.Click += (_, _) => { DialogResult = false; Close(); };
             var ok = new Button { Content = "OK", Width = 74, Margin = new Thickness(8, 0, 0, 0), IsDefault = true,
-                Style = Application.Current.TryFindResource("OutlineButton") as Style };
+                Style = Application.Current.TryFindResource("PrimaryButton") as Style };
             System.Windows.Automation.AutomationProperties.SetAutomationId(cancel, "PickerCancel");
             System.Windows.Automation.AutomationProperties.SetAutomationId(ok, "PickerOK");
             ok.Click += (_, _) => Accept();

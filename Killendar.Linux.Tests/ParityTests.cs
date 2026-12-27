@@ -248,6 +248,109 @@ namespace Killendar.Linux.Tests
             finally { LocaleManager.Apply(before); }
         });
 
+        /// <summary>Work week and work hours stay on or off, and say so: filled with the accent when on, gray when off, and a screen reader hears which.</summary>
+        [Theory]
+        [InlineData("Str_TT_WorkWeek")]
+        [InlineData("Str_TT_WorkHours")]
+        public Task TheWorkButtonsShowWhetherTheyAreOn(string name) => RealWindow.Run(async real =>
+        {
+            const BindingFlags inside = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+            object calendar = typeof(MainWindow).GetField("_calendar", inside)!.GetValue(real.Window)!;
+            void Show(string view) => calendar.GetType().GetMethod("SelectView", inside)!.Invoke(calendar, [view]);
+            Avalonia.Controls.Primitives.ToggleButton? Shown() => real.Window.GetVisualDescendants().OfType<Avalonia.Controls.Primitives.ToggleButton>()
+                .FirstOrDefault(b => b.IsEffectivelyVisible && Avalonia.Automation.AutomationProperties.GetName(b) == LocaleManager.Loc(name));
+            void Click()
+            {
+                var at = Shown()!.TranslatePoint(new Point(6, 6), real.Window)!.Value;
+                real.Window.MouseMove(at);
+                real.Window.MouseDown(at, Avalonia.Input.MouseButton.Left);
+                real.Window.MouseUp(at, Avalonia.Input.MouseButton.Left);
+                RealWindow.Settle();
+            }
+            try
+            {
+                Show("Week");
+                await RealWindow.Until(() => Shown() != null, "the button to be there");
+                Assert.False(Shown()!.IsChecked);
+                Click();
+                Assert.True(Shown()!.IsChecked);
+                Click();
+                Assert.False(Shown()!.IsChecked);
+            }
+            finally { Show("Month"); RealWindow.Settle(); }
+        });
+
+        /// <summary>The app's icon is a picture, so a language that reads from right to left doesn't turn it around.</summary>
+        [Fact]
+        public Task TheIconIsNotMirrored() => RealWindow.Run(_ =>
+        {
+            byte[] Drawn(FlowDirection reads)
+            {
+                var window = new Avalonia.Controls.Window { Width = 64, Height = 64, FlowDirection = reads, Content = new AppIcon { Source = AppIcon.Main, Width = 64, Height = 64 } };
+                try
+                {
+                    window.Show();
+                    RealWindow.Settle();
+                    var picture = new MemoryStream();
+                    window.CaptureRenderedFrame()!.Save(picture, Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+                    return picture.ToArray();
+                }
+                finally { window.Close(); }
+            }
+            Assert.Equal(Drawn(FlowDirection.LeftToRight), Drawn(FlowDirection.RightToLeft));
+        });
+
+        /// <summary>The text around a link makes room for it once, and has to again when the link's words change with the language.</summary>
+        [Fact]
+        public Task ALinkIsAsWideAsItsWordsInANewLanguage() => RealWindow.Run(async real =>
+        {
+            var before = LocaleManager.Current;
+            void Do(string what, params object?[] with) => typeof(MainWindow).GetMethod(what, BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(real.Window, with);
+            var about = real.Named<Control>("AboutOverlay");
+            var copy = about.GetVisualDescendants().OfType<KillerFamily.Compat.Hyperlink>();
+            async Task<Dictionary<string, double>> Widths(string shot)
+            {
+                Do("ShowAboutOverlay");
+                await RealWindow.Until(() => about.IsVisible && copy.Any(), "About to open");
+                RealWindow.Settle();
+                real.Shoot(shot);
+                return copy.Where(link => link.Inlines!.Text is { Length: > 0 }).DistinctBy(link => link.Inlines!.Text).ToDictionary(link => link.Inlines!.Text!, link => link.Bounds.Width);
+            }
+            try
+            {
+                LocaleManager.Apply(Locale.EnUS);
+                await Widths("about-english");
+                LocaleManager.Apply(Locale.De);   // with About open
+                var switched = await Widths("about-german");
+                foreach (var link in copy.ToArray())
+                    for (Visual? around = link; around != null && around != about; around = around.GetVisualParent()) (around as Avalonia.Layout.Layoutable)?.InvalidateMeasure();
+                foreach (var (words, wide) in await Widths("about-german-again"))
+                    Assert.True(Math.Abs(wide - switched[words]) < 0.6, $"\"{words}\" has {switched[words]} and needs {wide}");
+            }
+            finally
+            {
+                LocaleManager.Apply(before);
+                Do("AboutClose_Click", real.Window, new Avalonia.Interactivity.RoutedEventArgs());
+                await RealWindow.Until(() => !about.IsVisible, "About to close");
+            }
+        });
+
+        /// <summary>Windows lists a connected network drive among the others. Linux has it wherever somebody mounted it.</summary>
+        [Fact]
+        public void ANetworkDriveIsListedWhereverItIsMounted() =>
+            Assert.Equal(["/", "/home/me/music", "/srv/team files"], FileDialog.MountedPlaces(
+                ["/dev/sda2 / ext4 rw 0 0", "//nas/music /home/me/music cifs rw 0 0", "nas:/team /srv/team\\040files nfs4 rw 0 0", "/dev/sda3 /home ext4 rw 0 0", "systemd-1 /srv/later autofs rw 0 0"],
+                new Dictionary<string, string>(), device => device, "Local Disk").Select(place => place.Path));
+
+        /// <summary>GNOME and others keep a share that was opened in their file manager as a folder with its address for a name.</summary>
+        [Theory]
+        [InlineData("smb-share:server=nas.local,share=music,user=me", "music (\u200Enas.local\u200E)")]
+        [InlineData("smb-share:domain=home,server=nas,share=team%20files", "team files (\u200Enas\u200E)")]
+        [InlineData("sftp:host=pi,user=me", "pi")]
+        [InlineData("dav:host=cloud.example.com,ssl=true,prefix=%2Ffiles", "cloud.example.com")]
+        [InlineData("nothing like that", null)]
+        public void AShareOpenedInTheFileManagerGoesByItsName(string folder, string? name) => Assert.Equal(name, FileDialog.ShareName(folder));
+
         /// <summary>Killendar's file window has plain icons for pictures too.</summary>
         [Fact]
         public Task PicturesHaveTheirIconInTheFileWindow() => RealWindow.Run(_ => Assert.False(PickerEntry.ShowThumbnails));

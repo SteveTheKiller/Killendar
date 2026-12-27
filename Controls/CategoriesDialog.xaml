@@ -87,7 +87,7 @@
                          of the same line. -->
                     <Grid Margin="0,10,0,0">
                     <Button x:Name="DoneBtn" Content="{DynamicResource Str_Btn_Done}" Click="Close_Click"
-                            Style="{StaticResource OutlineButton}" MinWidth="80" Height="26"
+                            Style="{StaticResource PrimaryButton}" Padding="10,0" MinWidth="80" Height="26"
                             HorizontalAlignment="Right"/>
                     <StackPanel Orientation="Horizontal">
                         <!-- FontSize/Padding/VerticalContentAlignment all overridden: DarkTextBox's

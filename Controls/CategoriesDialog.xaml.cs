@@ -303,6 +303,7 @@ namespace Killendar.Controls
                 string.Format(Loc("Str_Cat_DeleteHead"), name),
                 Loc("Str_Cat_DeleteBody"),
                 Loc("Str_Btn_Delete")) { Owner = this };
+            confirm.Destructive();
             confirm.ShowDialog();
             if (!confirm.Confirmed) return;
             _store.DeleteCategory(name);

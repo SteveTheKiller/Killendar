@@ -93,7 +93,7 @@
                                 </StackPanel>
                                 <!-- Close on the right; Esc closes too. -->
                                 <Button x:Name="CloseButton" DockPanel.Dock="Bottom" Margin="0,6,0,0" Content="{DynamicResource Str_Sys_Close}" Click="Close_Click"
-                                        Style="{StaticResource OutlineButton}" MinWidth="80"
+                                        Style="{StaticResource PrimaryButton}" MinWidth="80"
                                         HorizontalAlignment="Right" IsCancel="True"/>
                             </DockPanel>
                     </Grid>

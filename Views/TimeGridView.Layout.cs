@@ -5,6 +5,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using Killendar.Models;
@@ -49,15 +50,13 @@ namespace Killendar.Views
             // its lit state always matches the columns beside it.
             if (OffersWorkWeekToggle)
             {
-                // A labeled button that says 5-Day, not a bare glyph (2026-07-31). The STYLE is
-                // the state: off it is the gray SurfaceButton, the Cancel treatment; on it is
-                // the accent OutlineButton, the OK treatment - which also means the moment it is
-                // clicked it shows solid under the pointer (OutlineButton's hover fill) and
-                // settles to the accent outline when the mouse leaves. The header rebuilds on
-                // every toggle, so the style swap is just picking the right key at build.
-                var ww = new Button
+                // A labeled button that says 5-Day, not a bare glyph (2026-07-31). It is the kit's
+                // toggle: gray when off, filled with the accent when on. The header rebuilds on
+                // every toggle, and the new button starts with the new state.
+                var ww = new ToggleButton
                 {
                     Content = LocaleManager.Loc("Str_Btn_WorkWeek"),
+                    IsChecked = CalendarChrome.WorkWeek,
                     FontSize = 10,
                     Padding = new Thickness(4, 1, 4, 1),
                     Margin = new Thickness(1, 3, 1, 3),
@@ -65,8 +64,8 @@ namespace Killendar.Views
                     VerticalAlignment = VerticalAlignment.Center,
                     ToolTip = LocaleManager.Loc("Str_TT_WorkWeek"),
                 };
-                ww.SetResourceReference(FrameworkElement.StyleProperty,
-                    CalendarChrome.WorkWeek ? "OutlineButton" : "SurfaceButton");
+                ww.SetResourceReference(FrameworkElement.StyleProperty, "SurfaceToggle");
+                AutomationProperties.SetName(ww, LocaleManager.Loc("Str_TT_WorkWeek"));
                 ww.Click += (_, _) => CalendarChrome.WorkWeekToggle?.Invoke();
                 Grid.SetColumn(ww, 0);
                 if (TimeZones.Second != null) ww.HorizontalAlignment = HorizontalAlignment.Right;
@@ -133,8 +132,7 @@ namespace Killendar.Views
             _workHoursBtn.Margin = new Thickness(TimeZones.Second != null ? 49 : 3, 3, 3, 0);
             _workHoursBtn.Content = WorkSchedule.RangeLabel(CultureInfo.CurrentCulture);
             _workHoursBtn.ToolTip = LocaleManager.Loc("Str_TT_WorkHours");
-            _workHoursBtn.SetResourceReference(FrameworkElement.StyleProperty,
-                CalendarChrome.WorkHours ? "OutlineButton" : "SurfaceButton");
+            _workHoursBtn.IsChecked = CalendarChrome.WorkHours;
             AutomationProperties.SetName(_workHoursBtn, LocaleManager.Loc("Str_TT_WorkHours"));
         }
 

@@ -37,7 +37,7 @@ namespace Killendar.Views
         private Border _allDayHost = null!;
         private Grid _bodyGrid = null!;
         private Border _bodyClip = null!;
-        private Button _workHoursBtn = null!;
+        private ToggleButton _workHoursBtn = null!;
         // First and last hour on screen: 0 to 24, or the work-hours band (ApplyShownHours).
         private (int First, int Last) _shown = (0, 24);
         private Border _bodySurface = null!;
@@ -298,7 +298,7 @@ namespace Killendar.Views
 
             // The work-hours toggle, pinned over the gutter's top corner where no hour label sits,
             // so Day has it as well as Week and it stays put while the hours scroll.
-            _workHoursBtn = new Button
+            _workHoursBtn = new ToggleButton
             {
                 FontSize = 10,
                 Padding = new Thickness(2, 1, 2, 1),
@@ -307,6 +307,7 @@ namespace Killendar.Views
                 VerticalAlignment = VerticalAlignment.Top,
                 ToolTip = LocaleManager.Loc("Str_TT_WorkHours"),
             };
+            _workHoursBtn.SetResourceReference(FrameworkElement.StyleProperty, "SurfaceToggle");
             _workHoursBtn.Click += (_, _) => CalendarChrome.WorkHoursToggle?.Invoke();
             Grid.SetRow(_workHoursBtn, 2);
             root.Children.Add(_workHoursBtn);

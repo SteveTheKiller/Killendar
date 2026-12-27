@@ -280,7 +280,7 @@ namespace Killendar.Controls
             {
                 Content = LocaleManager.Loc("Str_Shown_Unlock"), HorizontalAlignment = HorizontalAlignment.Left,
                 Margin = new Thickness(0, 4, 0, 0), Padding = new Thickness(10, 3, 10, 3),
-                Style = (Style)Application.Current.FindResource("OutlineButton"),
+                Style = (Style)Application.Current.FindResource("PrimaryButton"),
             };
             void ShowState()
             {

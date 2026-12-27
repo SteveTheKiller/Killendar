@@ -900,6 +900,7 @@ namespace Killendar.Features
                 string.Format(_view.Loc("Str_Dlg_DeleteMsg"), _editing.Title),
                 detail,
                 _view.Loc("Str_Btn_Delete")) { Owner = _view.Window };
+            dlg.Destructive();
             _asking = true;
             try { dlg.ShowDialog(); }
             finally { _asking = false; }

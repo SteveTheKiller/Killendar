@@ -46,7 +46,7 @@
                             Style="{StaticResource SurfaceButton}"
                             Height="28" MinWidth="80" Padding="12,2" Margin="0,0,8,0"/>
                     <Button x:Name="DismissAllButton" Content="{DynamicResource Str_Rem_DismissAll}" Click="DismissAll_Click"
-                            Style="{StaticResource OutlineButton}"
+                            Style="{StaticResource PrimaryButton}"
                             Height="28" MinWidth="80" Padding="12,2"/>
                 </StackPanel>
             </Grid>

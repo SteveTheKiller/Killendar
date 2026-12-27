@@ -284,6 +284,7 @@ namespace Killendar.Controls
                 Loc("Str_Kc_DeleteBody"),
                 Loc("Str_Btn_Delete"),
                 Loc("Str_Btn_Cancel")) { Owner = this };
+            confirm.Destructive();
             confirm.ShowDialog();
             if (!confirm.Confirmed) return;
 

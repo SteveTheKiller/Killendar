@@ -116,7 +116,7 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                         <Button x:Name="OpenBtn" Content="{DynamicResource Str_Btn_Open}" Click="Open_Click"
-                                Style="{StaticResource OutlineButton}" Width="80"/>
+                                Style="{StaticResource PrimaryButton}" Width="80"/>
                     </StackPanel>
                 </Grid>
             </Grid>

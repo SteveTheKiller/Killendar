@@ -97,7 +97,7 @@ namespace Killendar.Controls
             snooze.SetResourceReference(StyleProperty, "SurfaceButton");
             snooze.Click += (_, _) => SnoozeMenu(snooze, reminder).IsOpen = true;
             var dismiss = new Button { Content = Loc("Str_Rem_Dismiss"), Height = 26, Padding = new Thickness(10, 0, 10, 0) };
-            dismiss.SetResourceReference(StyleProperty, "OutlineButton");
+            dismiss.SetResourceReference(StyleProperty, "SurfaceButton");   // Dismiss all is the window's main button
             dismiss.Click += (_, _) => Dismissed?.Invoke(reminder);
             buttons.Children.Add(snooze);
             buttons.Children.Add(dismiss);

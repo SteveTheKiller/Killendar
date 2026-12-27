@@ -32,19 +32,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, the calendar casts its shadow on the footer and sidebar, the Year view has the faint lines between its rows of months, and dialogs in the 98SE theme use that theme's font.
 - On Android 16, a reminder also rings when an earlier one is still showing, instead of coming without a sound.
 - On Android, a reminder that you haven't answered is shown again after an update of the app, instead of being gone for good.
-- On Windows, the file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept the list empty for 8 seconds and then left most of it out. On Linux, folders bookmarked in KDE are listed too.
+- On Windows, the file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept the list empty for 8 seconds and then left most of it out. On Linux, folders bookmarked in KDE, network drives and shares opened in the file manager are listed too.
 - On Windows and Linux, closing Killendar in the Trash Polka theme also ends the copy of it that draws the theme's pictures, instead of leaving it running without a window until it's done.
 - The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.
 - On Windows and Linux, the window's gray border in the 98SE theme is even on every side. It was missing around the title bar, most of all beside the window buttons.
 - On Windows, a click on the page right under the title bar no longer takes hold of the window.
 - A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again. So does a second right-click beside the sidebar's icons.
-- On Windows and Linux, gray buttons such as Cancel stand out from the pane, card or window behind them, and every button changes under the mouse, in every theme. In most themes, gray buttons had the same color as the pane they were on, and some buttons hardly changed.
+- On Linux, the title bar's icon is no longer a mirror image in Arabic, Hebrew, Persian and Urdu, and links such as Copy diagnostics in About aren't cut off after you change the language.
 - The Trash Polka theme has a name in every language, and so do the other themes in Hindi, Indonesian and Persian. An exported web page names its themes and accent colors in your language too.
 - The Windows setup message has its three lines in Hungarian, Slovenian and Vietnamese too, and Polish has the missing space before "Killer Tools" in About.
 
 ### Changed
 
 - The Light theme's accent colors are highlighter inks. Buttons, switches and selected rows are filled with the ink, headings, the open tab's name and the app's name stand on a marker stroke, and links, icons and small text are dark, so every accent is easy to read.
+- On Windows and Linux, the main button of a dialog or panel, such as Save or OK, is filled with the accent color, buttons such as Cancel beside it are solid gray, and Delete is red. The 5-Day and work hours buttons in Week and Day are filled while they're on. Every button changes under the mouse, in every theme. Trash Polka and 98SE keep their own buttons.
 - On Windows and Linux, Film Grain in the 98SE theme is on every white area, such as the month and the text boxes. The gray surfaces stay clean. In every theme, turning Film Grain off also clears the Agenda and Year views.
 - On Windows and Linux, the view tabs in the title bar are all one width and use the room it has. The 98SE theme has them there too, with the toolbar on the calendar's own page, as the other themes do.
 - The app icon is redrawn, a little larger and with thicker red drips, and sharp at every size. Calendar files have an icon of their own.
