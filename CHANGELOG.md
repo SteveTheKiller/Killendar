@@ -15,6 +15,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A repeating appointment that you turn into a single one no longer leaves its changed dates behind, where they couldn't be edited.
 - On Linux with Wayland, Killendar keeps taking clicks and keys after a dialog opens while the mouse is moving. It could stop answering until you ended it. A click beside an open dialog no longer takes the keyboard away from it, so typing and Escape still reach it.
 - On Linux, Space no longer crashes Killendar when a day or an appointment has the keyboard and the mouse is over the calendar.
+- On Linux, a password box no longer opens the word list of an input method, such as one for Chinese, which showed the password's letters. A password in such characters is pasted, as on Windows.
+- On Windows, Killendar opens at its earlier size after you close it while it's minimized, instead of tiny. After you close it maximized, Restore shrinks the window again.
 - On Android, a reminder that you haven't answered is shown again after an update of the app, instead of being gone for good. On Android 16, a reminder also rings when an earlier one is still showing.
 - On Windows, with Killendar installed both for you and for everyone, removing one copy leaves the other its desktop icon, its file types and whether it starts with Windows. They were lost.
 - On Windows, a fast spin of the mouse wheel scrolls the calendar, lists and dialogs the whole way, instead of losing turns while Killendar is busy. Each turn also moves the agenda, week, day and year views further.
