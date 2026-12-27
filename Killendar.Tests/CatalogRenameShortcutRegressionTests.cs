@@ -139,6 +139,9 @@ namespace Killendar.Tests
                         Press(secondEditor, Key.Escape);
                         list.Focus();
                         Press(list, Key.Enter);
+                        // It fades out first.
+                        for (var until = DateTime.UtcNow.AddSeconds(5); dialog.IsVisible && DateTime.UtcNow < until; Thread.Sleep(10))
+                            dialog.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
                         Assert.False(dialog.IsVisible);
                         Assert.Equal("Renamed.kcal", dialog.Selected);
                     }
