@@ -92,7 +92,7 @@ namespace Killendar.Shell
             [
                 new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE734), Loc("Str_Cat_MakePrimary"), null,
                     () => BuildCategoryChips(EventStore.WithPrimaryCategory(ReadCategoryChips(), name))) { Shown = Loc("Str_Card_ShownPrimary") },
-                new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE8FD), Loc("Str_Cat_Title"), null, OpenCategoriesDialog),
+                new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE8EC), Loc("Str_Cat_Title"), null, OpenCategoriesDialog),
             ]));
             chip.ContextMenu = menu;
             return chip;

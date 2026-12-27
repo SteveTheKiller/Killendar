@@ -36,7 +36,7 @@ namespace Killendar.Controls
             // E8DA points the arrow INTO the page; E8E5 was tried first and points out, which
             // reads as export. E838 is the folder glyph.
             NewBtn.Content      = ((char)0xE710).ToString();
-            DeleteBtn.Content   = ((char)0xE711).ToString();
+            DeleteBtn.Content   = ((char)0xE74D).ToString();
             LoadBtn.Content     = ((char)0xE8DA).ToString();
             StorageBtn.Content  = ((char)0xE838).ToString();
 
@@ -371,7 +371,7 @@ namespace Killendar.Controls
             card.Items.Add(KillendarCards.Grid(card, new[]
             {
                 new CardTile("\uE8E5", Loc("Str_Ctx_Open"), "Enter", () => Open_Click(this, run)),
-                new CardTile("\uE70F", Loc("Str_Ctx_Rename"), "F2", () => RenameMenu_Click(this, run), Enabled: allowed.CanRename),
+                new CardTile("\uE8AC", Loc("Str_Ctx_Rename"), "F2", () => RenameMenu_Click(this, run), Enabled: allowed.CanRename),
                 new CardTile("\uE8C8", Loc("Str_Ctx_CopyFile"), null, () => CopyFileMenu_Click(this, run)) { Hint = Loc("Str_TT_CopyFile") },
                 new CardTile("\uE838", Loc("Str_Ctx_Reveal"), null, () => RevealMenu_Click(this, run)) { Shown = Loc("Str_Card_ShownExplorer") },
                 KillendarCards.Flyout("\uE81C", Loc("Str_Ctx_RestoreBackup"), null, rows)
@@ -394,7 +394,7 @@ namespace Killendar.Controls
             {
                 new CardTile("\uE838", Loc("Str_Menu_OpenDataFolder"), null, () => Explorer_Click(this, run)) { Shown = Loc("Str_Kc_ShownOpenFolder") },
                 new CardTile("\uE8B7", Loc("Str_Menu_ChooseDataFolder"), null, () => Folder_Click(this, run)) { Shown = Loc("Str_Kc_ShownChooseFolder") },
-                new CardTile("\uE7C3", Loc("Str_Menu_PortableDataFolder"), null, () => PortableFolder_Click(this, run)) { Shown = Loc("Str_Kc_ShownPortableFolder") },
+                new CardTile("\uE88E", Loc("Str_Menu_PortableDataFolder"), null, () => PortableFolder_Click(this, run)) { Shown = Loc("Str_Kc_ShownPortableFolder") },
             }));
         }
 

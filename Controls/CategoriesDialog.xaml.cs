@@ -113,7 +113,7 @@ namespace Killendar.Controls
             menu.Items.Add(KillendarCards.Header(menu, name, null, Loc("Str_TT_CatDelete"), "Delete", () => DeleteCategory(name)));
             menu.Items.Add(KillendarCards.Grid(menu,
             [
-                new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE70F), Loc("Str_TT_CatRename"), "F2", () => BeginRename(grid, label, name)),
+                new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE8AC), Loc("Str_TT_CatRename"), "F2", () => BeginRename(grid, label, name)),
                 new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE790), Loc("Str_TT_CatRecolor"), null, () => RecolorCategory(name))
                     { Shown = Loc("Str_Color_Name") },
             ]));

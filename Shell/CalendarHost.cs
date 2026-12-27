@@ -241,7 +241,7 @@ namespace Killendar.Shell
             {
                 new KillerFamily.Controls.CardTile("\uE787", Loc("Str_MonthMode_Calendar"), rolling ? "R" : null,
                     () => _calendar.SetMonthRollingMode(false)) { Checked = !rolling },
-                new KillerFamily.Controls.CardTile("\uE8FD", Loc("Str_MonthMode_Rolling"), rolling ? null : "R",
+                new KillerFamily.Controls.CardTile("\uECE7", Loc("Str_MonthMode_Rolling"), rolling ? null : "R",
                     () => _calendar.SetMonthRollingMode(true)) { Checked = rolling },
             }));
             Controls.KillendarCards.Keys(menu, (Key.R, ModifierKeys.None,
