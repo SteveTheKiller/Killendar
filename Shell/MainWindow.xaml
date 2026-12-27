@@ -44,19 +44,21 @@
         <!-- ZIndex 1 so the wordmark's drips can hang into the top of the content row below. -->
         <Grid Grid.Row="0" Background="{DynamicResource TitleBarBrush}" Panel.ZIndex="1"
               icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="TitleBarBrush">
-            <!-- The wordmark, the view tabs, then the file actions and window buttons. The tabs ride in the
-                 title bar (Shell/TitleBarToolbar.cs). -->
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            <Border Grid.ColumnSpan="3" IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}">
+            <Border IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}">
                 <Border.Background>
                     <ImageBrush x:Name="TitleGrainBrush" TileMode="Tile" ViewportUnits="Absolute"
                                 Viewport="0,0,256,256" Stretch="None"/>
                 </Border.Background>
             </Border>
+
+            <!-- The wordmark, the view tabs, then the file actions and window buttons. The tabs ride in the
+                 title bar, and in 98SE this grid grows with the app (Shell/TitleBarToolbar.cs). -->
+            <Grid x:Name="TitleBarParts">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
 
             <!-- Wordmark: "The" in the text color, "Killendar" 1.3x and bold in the accent.
                  Blurred dark copy underneath is the soft drop shadow. -->
@@ -146,6 +148,7 @@
                 <Button x:Name="CloseBtn" Click="CloseBtn_Click" Style="{StaticResource ChromeCloseButton}"
                         Content="&#xE8BB;" ToolTip="{DynamicResource Str_Sys_Close}"/>
             </StackPanel>
+            </Grid>
 
         </Grid>
 

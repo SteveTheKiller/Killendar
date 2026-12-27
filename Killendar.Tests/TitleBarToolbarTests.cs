@@ -238,25 +238,30 @@ namespace Killendar.Tests
                     AssertNames(window, shown: true);
                 }
 
-                // At a larger app size the bar and its tabs grow with the page. 98SE's keep their size, and the open tab
-                // still joins the page, which has grown under it.
+                // At a larger app size the bar and its tabs grow with the page. 98SE's grows as one piece, its buttons too, and
+                // the open tab still joins the page.
                 window.Width = 1800;
                 var apply = typeof(MainWindow).GetMethod("ApplyAppScale", BindingFlags.Instance | BindingFlags.NonPublic)!;
-                double caption = Named<FrameworkElement>(window, "CloseBtn").ActualHeight;
+                double Caption()
+                {
+                    var close = Named<FrameworkElement>(window, "CloseBtn");
+                    return close.TransformToAncestor(window).TransformBounds(new Rect(close.RenderSize)).Height;
+                }
+                double caption = Caption();
                 foreach (double size in new[] { 1.25, 1.5 })
                 {
                     apply.Invoke(window, new object[] { size, false });
                     Settle();
-                    Assert.Equal(se98 ? 27 : Math.Round(29 * size), barRow.ActualHeight, 1);
-                    Assert.Equal(caption, Named<FrameworkElement>(window, "CloseBtn").ActualHeight, 1);
+                    Assert.Equal(se98 ? Math.Ceiling(27 * size) : Math.Round(29 * size), barRow.ActualHeight, 1);
+                    Assert.Equal(se98 ? caption * size : caption, Caption(), 1);
                     if (!se98) continue;
                     foreach (var view in Views)
                     {
                         calendar.SelectView(view);
                         Settle();
                         Assert.Same(barParent, band.Parent);
-                        AssertJoins(window, view);
-                        AssertFaceClearsBarTop(window, view, se98);
+                        AssertJoins(window, view, size);
+                        AssertFaceClearsBarTop(window, view, se98, size);
                     }
                 }
             }
@@ -295,14 +300,14 @@ namespace Killendar.Tests
         /// and Year have and none in the other views; every tab's name sits on one
         /// line, open or not; and the card's top never moves between views.
         /// </summary>
-        private static void AssertJoins(MainWindow window, string view)
+        private static void AssertJoins(MainWindow window, string view, double size = 1)
         {
             var tab = Named<FrameworkElement>(window, "Tab" + view);
             var card = Named<FrameworkElement>(window, "ContentPane");
             var root = (FrameworkElement)window.Content;
             double foot = tab.TranslatePoint(new Point(0, tab.ActualHeight), root).Y;
             double top = card.TranslatePoint(new Point(0, 0), root).Y;
-            const double reach = 2;
+            double reach = 2 * size;
             Assert.True(Math.Abs(foot - top - reach) < 0.6, $"{view}: the open tab's foot is at {foot}, the card's top at {top}");
             if (view == Views[0]) _cardTop = top;
             Assert.True(Math.Abs(top - _cardTop!.Value) < 0.6, $"{view}: the card's top moved from {_cardTop} to {top}");
@@ -322,17 +327,17 @@ namespace Killendar.Tests
         /// The open tab's face starts 2px under the title bar's top on the bar, or 2px under its foot in the row
         /// (TabActiveMargin's 3px from the button's top), and stands 27px over the card at 100%, 25 on 98SE.
         /// </summary>
-        private static void AssertFaceClearsBarTop(MainWindow window, string view, bool se98)
+        private static void AssertFaceClearsBarTop(MainWindow window, string view, bool se98, double size = 1)
         {
             var tab = Named<FrameworkElement>(window, "Tab" + view);
             var root = Named<Grid>(window, "RootGrid");
-            double faceTop = tab.TranslatePoint(new Point(0, 0), root).Y + 3;
+            double faceTop = tab.TranslatePoint(new Point(0, 0), root).Y + 3 * size;
             double bar = Named<Grid>(window, "RootGrid").RowDefinitions[0].ActualHeight;
             double cardTop = Named<FrameworkElement>(window, "ContentPane").TranslatePoint(new Point(0, 0), root).Y;
             bool onBar = ReferenceEquals(Named<object>(window, "ViewTabBand") is FrameworkElement b ? b.Parent : null,
                 Named<object>(window, "TitleToolbarHost"));
-            Assert.True(Math.Abs(faceTop - (onBar ? 2 : bar + 2)) < 0.6, $"{view}: the open tab's face starts at {faceTop}, the bar is {bar}");
-            Assert.True(Math.Abs(cardTop - faceTop - (se98 ? 25 : 27)) < 0.6, $"{view}: the open tab stands {cardTop - faceTop}px over the card");
+            Assert.True(Math.Abs(faceTop - (onBar ? 2 * size : bar + 2 * size)) < 0.6, $"{view}: the open tab's face starts at {faceTop}, the bar is {bar}");
+            Assert.True(Math.Abs(cardTop - faceTop - (se98 ? 25 : 27) * size) < 0.6, $"{view}: the open tab stands {cardTop - faceTop}px over the card");
             // The feet's curves, the shadow and 98SE's right edge are drawn beside the tab. A tab that gets less height
             // than it asks for is cut to its own box, and they are gone.
             var cut = System.Windows.Controls.Primitives.LayoutInformation.GetLayoutClip(tab);

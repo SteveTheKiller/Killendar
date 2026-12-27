@@ -119,11 +119,11 @@ namespace Killendar.Linux.Tests
                     Assert.Same(host, band.Parent);
                     double[] widths = [.. tabs.Select(t => t.Bounds.Width)]; string all = $"{wide}: {string.Join(", ", widths)} in {host.Bounds.Width}";
                     Assert.True(widths.Max() - widths.Min() < 0.6, all);
-                    // The bar's width is in the window's pixels, the tabs' in their own, which carry the app size. In 98SE they don't.
-                    double bar = theme == Theme.SE98 ? 1 : size, free = host.Bounds.Width - widths.Sum() * bar;
+                    // The tabs' widths are in their own units, which carry the app size. The bar's is too in 98SE, where all of it grows.
+                    double free = theme == Theme.SE98 ? (host.Bounds.Width - widths.Sum()) * size : host.Bounds.Width - widths.Sum() * size;
                     Assert.True(free > 119, $"{all} leaves {free} to drag by");
                     // All the room there is, until each is as wide as it gets in a row of its own.
-                    Assert.True(widths[0] >= 199 || free < 120 + 6 * bar, $"{all} leaves {free} unused");
+                    Assert.True(widths[0] >= 199 || free < 120 + 6 * size, $"{all} leaves {free} unused");
                     foreach (var tab in tabs)
                     {
                         var label = ((Grid)((Grid)tab.Content!).Children[1]).Children.OfType<TextBlock>().Single(); Assert.True(label.IsVisible);
@@ -153,10 +153,11 @@ namespace Killendar.Linux.Tests
             finally { Size(scale); real.Window.Width = 1200; Speak(before.Item2); ThemeManager.Apply(before.Item1); await Rest(); }
         });
 
-        /// <summary>98SE's title bar, its buttons and the tabs in it keep their size at every app size, and the page under it
-        /// grows. In the other themes the bar and its tabs grow too. A theme picked at a larger size changes that at once.</summary>
+        /// <summary>98SE's title bar grows with the app as one piece: its height, the icon, the buttons and the tabs in it, as
+        /// much as the page under it. In the other themes the bar and its tabs grow and the window buttons don't. A theme picked
+        /// at a larger size changes that at once.</summary>
         [Fact]
-        public Task The98SETitleBarKeepsItsSize() => RealWindow.Run(async real =>
+        public Task The98SETitleBarGrowsAsOnePiece() => RealWindow.Run(async real =>
         {
             const BindingFlags inside = BindingFlags.Instance | BindingFlags.NonPublic;
             var before = ThemeManager.Current; double scale = (double)typeof(MainWindow).GetField("_appScale", inside)!.GetValue(real.Window)!;
@@ -171,34 +172,85 @@ namespace Killendar.Linux.Tests
                 return new Size(Math.Abs(At(of.Bounds.Width, 0).X - At(0, 0).X), At(0, of.Bounds.Height).Y - At(0, 0).Y);
             }
             double Bar() => real.Named<Grid>("RootGrid").RowDefinitions[0].ActualHeight;
-            string[] marks = ["MinimizeBtn", "MaximizeBtn", "CloseBtn", "KillendarsButton"];
+            string[] parts = ["MinimizeBtn", "MaximizeBtn", "CloseBtn", "KillendarsButton", "PlainTitleIcon", "TabMonth"];
+            void Grown(double size, Dictionary<string, Size> from, double bar)
+            {
+                Assert.InRange(Bar(), bar * size - 0.1, bar * size + 1);
+                foreach (var (name, was) in from)
+                {
+                    Assert.Equal(was.Height * size, Drawn(name).Height, 0.1);
+                    // The tabs share the room, and a name's letters don't grow to the exact pixel.
+                    if (name != "TabMonth") Assert.Equal(was.Width * size, Drawn(name).Width, name == "KillendarsButton" ? 2 : 0.1);
+                }
+            }
             try
             {
                 real.Window.Width = 1700;
-                await Pick(Theme.SE98); await Size(1);
-                var buttons = marks.Select(Drawn).ToArray(); double tab = Drawn("TabMonth").Height, page = Drawn("NewEventBtn").Height;
-                foreach (double size in new[] { 0.8, 1.25, 1.5 })
+                await Pick(Theme.Light); await Size(1);
+                var light = parts.Take(3).ToDictionary(name => name, Drawn);
+                await Pick(Theme.SE98);
+                var at100 = parts.ToDictionary(name => name, Drawn); double page = Drawn("NewEventBtn").Height;
+                Assert.Equal(new Size(20, 18), at100["CloseBtn"]);
+                Grown(1, at100, 27);
+                foreach (double size in new[] { 0.8, 1.1, 1.25, 1.3, 1.5 })
                 {
                     await Size(size);
                     real.Shoot($"98-bar-{size * 100:0}");
                     Assert.Same(real.Named<Grid>("TitleToolbarHost"), real.Named<Control>("ViewTabBand").Parent);
-                    Assert.Equal(27, Bar(), 0.1);
-                    Assert.Equal(buttons, marks.Select(Drawn).ToArray());
-                    Assert.Equal(tab, Drawn("TabMonth").Height, 0.1);
+                    Grown(size, at100, 27);
                     Assert.Equal(page * size, Drawn("NewEventBtn").Height, 1.0);
                 }
                 await Size(1.25);
                 await Pick(Theme.Light);
                 Assert.Equal(36, Bar(), 0.1);
+                foreach (var (name, was) in light) Assert.Equal(was, Drawn(name));
                 double large = Drawn("TabMonth").Height;
                 await Pick(Theme.SE98);
-                Assert.Equal(27, Bar(), 0.1); Assert.Equal(tab, Drawn("TabMonth").Height, 0.1);
+                Grown(1.25, at100, 27);
                 await Pick(Theme.Light);
                 Assert.Equal(36, Bar(), 0.1); Assert.Equal(large, Drawn("TabMonth").Height, 0.1);
                 await Size(1);
                 Assert.Equal(29, Bar(), 0.1); Assert.True(large > Drawn("TabMonth").Height + 6);
             }
             finally { await Size(scale); real.Window.Width = 1200; await Pick(before); }
+        });
+
+        /// <summary>98SE's window buttons have only Windows 98's five colors at every display scale, so no line of an edge or
+        /// a mark lies between two pixels, and the underscore is as thick as it should be.</summary>
+        [Theory]
+        [InlineData(1.0, 2)]
+        [InlineData(1.25, 2)]
+        [InlineData(1.5, 4)]
+        [InlineData(2.0, 4)]
+        public Task The98SEButtonsLieOnWholePixels(double display, int thick) => RealWindow.Run(async real =>
+        {
+            var before = ThemeManager.Current;
+            try
+            {
+                ThemeManager.Apply(Theme.SE98); real.Window.SetRenderScaling(display);
+                for (int i = 0; i < 10; i++) { await Task.Delay(30); RealWindow.Settle(); }
+                using var picture = real.Window.CaptureRenderedFrame()!;
+                var row = new byte[picture.PixelSize.Width * 4];
+                foreach (string name in new[] { "MinimizeBtn", "MaximizeBtn", "CloseBtn" })
+                {
+                    var button = real.Named<Control>(name);
+                    Point At(double x, double y) => Avalonia.VisualExtensions.TranslatePoint(button, new Point(x, y), real.Window)!.Value * display;
+                    int left = (int)Math.Round(At(0, 0).X), right = (int)Math.Round(At(button.Bounds.Width, 0).X), middle = (left + right) / 2, black = 0;
+                    var colors = new HashSet<int>();
+                    for (int y = (int)Math.Round(At(0, 0).Y), foot = (int)Math.Round(At(0, button.Bounds.Height).Y), line = display < 1.5 ? 1 : 2; y < foot; y++)
+                    {
+                        var pin = System.Runtime.InteropServices.GCHandle.Alloc(row, System.Runtime.InteropServices.GCHandleType.Pinned);
+                        try { picture.CopyPixels(new PixelRect(0, y, picture.PixelSize.Width, 1), pin.AddrOfPinnedObject(), row.Length, row.Length); }
+                        finally { pin.Free(); }
+                        for (int x = left; x < right; x++) colors.Add(row[x * 4] << 16 | row[x * 4 + 1] << 8 | row[x * 4 + 2]);
+                        if (y < foot - line && row[middle * 4] == 0) black++;
+                    }
+                    int[] five = [0xFFFFFF, 0xDFDFDF, 0xC0C0C0, 0x808080, 0x000000];
+                    Assert.True(colors.SetEquals(five), $"{name} at {display}: {string.Join(", ", colors.Select(c => c.ToString("X6")))}");
+                    if (name == "MinimizeBtn") Assert.Equal(thick, black);
+                }
+            }
+            finally { real.Window.SetRenderScaling(1); ThemeManager.Apply(before); RealWindow.Settle(); }
         });
 
         /// <summary>98SE has the view tabs in the title bar and the toolbar on the card too, at every app size.</summary>

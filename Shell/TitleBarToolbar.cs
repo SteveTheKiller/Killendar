@@ -17,8 +17,8 @@ using System.Windows.Threading;
 // to their own row over the card instead (ToolbarOverflow.cs), and come back once the window is wide
 // enough again.
 // A tab is 27px tall in the 29px bar at 100%, 2px clear of its top, as KillerScan's is, and as tall in its
-// own row; both grow with the app size. On 98SE the bar is 27px and the tab 25px, and they stay so at every
-// app size (KillerUI TitleTabs.BarScale). In their own row the tabs belong to the page there too, and grow.
+// own row; both grow with the app size. On 98SE the bar is 27px and the tab 25px, and there everything in the
+// bar grows with them, its name and its buttons too (KillerUI TitleTabs.BarScale).
 // ============================================================
 namespace Killendar.Shell
 {
@@ -99,18 +99,21 @@ namespace Killendar.Shell
 
         private static bool IsRetro => Services.ThemeManager.Current == Services.Theme.SE98;
 
-        /// <summary>The size of the title bar and the tabs in it: the app's, and in 98SE always 1.</summary>
+        /// <summary>The size of the title bar and the tabs in it.</summary>
         private double BarScale => KillerFamily.Windowing.TitleTabs.BarScale(_appScale, IsRetro);
 
-        /// <summary>The tabs in the title bar are outside ScaleHost, so their host takes the bar's size itself. Called when
-        /// the app size or the theme changes.</summary>
+        /// <summary>The title bar is outside ScaleHost, so it takes the app's size itself: in 98SE all of it, in the other
+        /// themes only the tabs. Called when the app size or the theme changes.</summary>
         private void ScaleTitleToolbar()
         {
-            double scale = BarScale;
-            TitleToolbarHost.UseLayoutRounding = scale == 1.0;
-            TextOptions.SetTextFormattingMode(TitleToolbarHost,
-                scale == 1.0 ? TextFormattingMode.Display : TextFormattingMode.Ideal);
-            TitleToolbarHost.LayoutTransform = scale == 1.0 ? Transform.Identity : new ScaleTransform(scale, scale);
+            Scale(TitleBarParts, IsRetro ? BarScale : 1);
+            Scale(TitleToolbarHost, IsRetro ? 1 : BarScale);
+            static void Scale(Grid part, double to)
+            {
+                if (to == 1) { part.ClearValue(UseLayoutRoundingProperty); part.ClearValue(TextOptions.TextFormattingModeProperty); }
+                else { part.UseLayoutRounding = false; TextOptions.SetTextFormattingMode(part, TextFormattingMode.Ideal); }
+                part.LayoutTransform = to == 1 ? Transform.Identity : new ScaleTransform(to, to);
+            }
         }
 
         /// <summary>The side insets of the toolbar and the tab row. The tab row's wider one is on the window's side, so a
@@ -176,36 +179,25 @@ namespace Killendar.Shell
         /// page's edge lines. A row and a quarter would show faintly under the open tab.</summary>
         private void SizeToolbarEdge()
         {
-            double line = ToolbarEdgeLine;
+            double unit = (_appScale > 0 ? _appScale : 1) * VisualTreeHelper.GetDpi(this).DpiScaleY;
+            double line = Math.Max(1, Math.Floor(unit + 0.01)) / unit;
             ToolbarEdgeTop.BorderThickness = ToolbarEdgeUnder.BorderThickness = new Thickness(0, line, 0, 0);
             ToolbarEdgeUnder.Margin = new Thickness(0, line, 0, 0);
         }
 
-        /// <summary>One raised row's height in the card's own units.</summary>
-        private double ToolbarEdgeLine
-        {
-            get
-            {
-                double unit = (_appScale > 0 ? _appScale : 1) * VisualTreeHelper.GetDpi(this).DpiScaleY;
-                return Math.Max(1, Math.Floor(unit + 0.01)) / unit;
-            }
-        }
-
-        /// <summary>How far the open tab's foot reaches into the card, over its edge rows, in the tabs' own units. In 98SE's
-        /// title bar the tabs keep their size and the rows can grow, so there the foot goes as deep as the rows do.</summary>
-        private double TabReach => IsRetro && _tabsOnBar ? Math.Max(2, 2 * ToolbarEdgeLine * _appScale) : 2;
+        /// <summary>How far the open tab's foot reaches into the card, over its edge rows.</summary>
+        private const double TabReach = 2;
 
         private void ReachIntoCard()
         {
             DressToolbar();
-            double reach = TabReach;
             // A tab is taller than its face by the 3px over it (ViewTabHeight), and on the bar only TitleTabClear of them are
             // there. Without the rest WPF cuts the tab to its own box, and with it the feet's curves, the shadow and
             // 98SE's right edge beside it. A pixel more is for rounding. The band stands on its foot, so nothing moves.
-            ViewTabBand.Margin = new Thickness(0, _tabsOnBar ? TitleTabClear - 4 : 0, 0, -reach);
+            ViewTabBand.Margin = new Thickness(0, _tabsOnBar ? TitleTabClear - 4 : 0, 0, -TabReach);
             // The ViewTab style reads both. A closed tab ends where the card begins, and every name is on one line.
-            Resources["ViewTabCardClear"] = new Thickness(0, 0, 0, reach);
-            if (IsRetro) Resources["ViewTabOpenContentMargin"] = new Thickness(8, 2, 6, reach - 2);
+            Resources["ViewTabCardClear"] = new Thickness(0, 0, 0, TabReach);
+            if (IsRetro) Resources["ViewTabOpenContentMargin"] = new Thickness(8, 2, 6, 0);
             else Resources.Remove("ViewTabOpenContentMargin");
         }
 
@@ -478,15 +470,15 @@ namespace Killendar.Shell
 
         /// <summary>
         /// The bar's height: the family's 29px, or 98SE's, grown with the app size to whole pixels, as KillerScan's is,
-        /// since the tabs in it grow too. 98SE's keeps its height. The row and WindowChrome's drag band move together, or the
+        /// since the tabs in it grow too. The row and WindowChrome's drag band move together, or the
         /// strip you can drag stops matching the bar you can see.
         /// </summary>
         private void SizeTitleBar()
         {
-            ReachIntoCard();
-            double h = Math.Round(TitleBarBaseHeight() * BarScale);
-            // The same bar can still need other tabs: 98SE's reach as deep as the toolbar's edge.
-            if (h == _titleBarHeight) { FitViewTabs(); return; }
+            SizeToolbarEdge();
+            // 98SE's tabs are a whole number of units tall (ViewTabHeight), so its bar never loses part of one.
+            double full = TitleBarBaseHeight() * BarScale, h = IsRetro ? Math.Ceiling(full - 0.01) : Math.Round(full);
+            if (h == _titleBarHeight) return;
             _titleBarHeight = h;
             RootGrid.RowDefinitions[0].Height = new GridLength(h);
             SyncCaptionHeight();

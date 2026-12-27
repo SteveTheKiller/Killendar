@@ -50,7 +50,7 @@ namespace Killendar.Shell
             ScaleHost.UseLayoutRounding = scale == 1.0;
             TextOptions.SetTextFormattingMode(ScaleHost,
                 scale == 1.0 ? TextFormattingMode.Display : TextFormattingMode.Ideal);
-            // The tabs ride in the title bar, outside ScaleHost. They and the bar grow too, except in 98SE (TitleBarToolbar.cs).
+            // The title bar is outside ScaleHost. It and the tabs in it grow too (TitleBarToolbar.cs).
             ScaleTitleToolbar();
             QueueTitleBarSize();
 
