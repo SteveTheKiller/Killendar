@@ -13,7 +13,7 @@ def _languages():
     try: w.themes_and_languages()
     finally: w.write=real
 _languages()
-CONTROLS={'WordmarkFont','WordmarkAccentFont','BrandSansFont','PrimaryButton','OutlineButton','BareButton','DarkTextBox','TextBox','DialogPickerTextBox','ComboBox','ComboBoxItem','DarkComboItem','DarkComboBox',
+CONTROLS={'WordmarkFont','WordmarkAccentFont','BrandSansFont','PrimaryButton','OutlineButton','BareButton','DarkTextBox','TextBox','DarkPasswordBox','PasswordBox','DialogPickerTextBox','ComboBox','ComboBoxItem','DarkComboItem','DarkComboBox',
  'PickerPlaceRow','PickerRow','PickerName','PickerMeta','PickerViewBtn','PickerColBtn','RowTemplate','IconTemplate','DetailsTemplate','PanelStack','PanelListCols','PanelIconGrid','DarkDataGridRow','DarkDataGridCell',
  'RailButton','ChromeButton','ChromeCloseButton','SurfaceButton','SurfaceToggle','MenuGlyph','MenuIcon','CardMenu','CardSlot','CardLabel','CardCaptionWidth','CardQuickButton','CardSwatch','CardSegment','CardToggle','OverlayCloseButton',
  'ToolbarButton','CheckBox','RadioButton','ThemeRadio','ThemeCheck','AccentDot','PanelMenuItem','DialogCard','Card','DangerRed','WarningAmber','InfoBlue','KsToggle','TitleNameButton','FlyoutCard','FlyoutGrain',
