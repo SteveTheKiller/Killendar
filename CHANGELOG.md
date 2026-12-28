@@ -39,6 +39,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, a double-click opens a folder in the file picker and picks from the lists in dialogs. It did nothing there.
 - On Windows, a click on the page right under the title bar no longer takes hold of the window.
 - On Windows and Linux, closing Killendar in the Trash Polka theme also ends the copy of it that draws the theme's pictures, instead of leaving it running without a window until it's done.
+- On Linux, words you select in a text box can be read in every theme. In the dark themes the selection was so strong that it hid them.
 - The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.
 - On Windows and Linux, the window's gray border in the 98SE theme is even on every side. It was missing around the title bar, most of all beside the window buttons.
 - On Windows, the open view tab in the title bar curves into the page on both sides, instead of being cut off straight. On Windows and Linux, the view tabs have Windows 98's cut corners and whole edges in the 98SE theme, and the open one has no divider beside it in the others.
