@@ -35,7 +35,7 @@ namespace Killendar.Tests
         private readonly Dictionary<string, string> _settings = new();
         private string _shots = "";
 
-        public void Run(string shots) => KitTestHost.Themed(app => { _shots = shots; Check(app); }, seconds: 90);
+        public void Run(string shots) => KitTestHost.Themed(app => { _shots = shots; Check(app); }, seconds: 180);
 
         private void Check(Application app)
         {
@@ -89,7 +89,65 @@ namespace Killendar.Tests
             int At(double x) => (int)hit.Invoke(edges, [new Point(x, edges.ActualHeight / 2)])!;
             Assert.Equal((10, 0, 11, 0), (At((halo.Left + 2) * 1.5), At((halo.Left + 6) * 1.5), At(edges.ActualWidth - (halo.Right + 2) * 1.5), At(edges.ActualWidth - (halo.Right + 6) * 1.5)));
             Closed(edges, "");
+            OwnWindows(main);
             main.Close();
+        }
+
+        /// <summary>Killendar's own windows. Killendar.Linux.Tests opens them through the app, here each one has to fit the screen
+        /// with its buttons.</summary>
+        private void OwnWindows(Window main)
+        {
+            string folder = Path.Combine(TestScratch.Root, "dialog-size-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(folder);
+            var store = new EventStore();
+            try
+            {
+                EventStore.SetDataDir(folder);
+                EventStore.SetActive(EventStore.CreateKillendar("Original"));
+                store.Open(Path.Combine(folder, "windows.kcal"));
+                var windows = new Dictionary<string, Func<Window>>
+                {
+                    ["settings"] = () => new AppSettingsDialog(),
+                    ["search"] = () => new SearchDialog(store),
+                    ["quick"] = () => new QuickAddDialog(),
+                    ["free"] = () => new FreeTimeDialog((_, _) => []),
+                    ["killendars"] = () => new KillendarsDialog(),
+                    ["categories"] = () => new CategoriesDialog(store),
+                    ["password"] = () => new PasswordDialog("Set a password", "Killendar asks for it when you open the calendar.", "Set password", showConfirm: true, showHint: true),
+                    ["color"] = () => new ColorPickerDialog(null, Colors.SteelBlue),
+                };
+                foreach (var window in windows)
+                {
+                    Size plain = default;
+                    foreach (double scale in new[] { 1, 1.5, 2.5 })
+                    {
+                        DialogScale.SetAppSize(main, scale);
+                        var dialog = window.Value();
+                        dialog.Owner = main;
+                        DialogScale.Apply(dialog);
+                        dialog.Show();
+                        Settle();
+                        Settle();
+                        if (scale == 1) plain = dialog.RenderSize;
+                        double drawn = DialogScale.Drawn(dialog);
+                        Assert.True(scale == 2.5 || drawn == scale, $"{window.Key} at {scale} is drawn at {drawn}");
+                        // Lines of text are rounded to whole pixels at 100% only.
+                        Assert.True(Math.Abs(dialog.ActualHeight / (plain.Height * drawn) - 1) < .04 && Math.Abs(dialog.ActualWidth / (plain.Width * drawn) - 1) < .04,
+                            $"{window.Key} at {scale}: {dialog.RenderSize}, {plain} at 100%, drawn at {drawn}");
+                        var area = SystemParameters.WorkArea;
+                        Assert.True(dialog.ActualHeight <= area.Height + 1 && dialog.ActualWidth <= area.Width + 1, $"{window.Key} at {scale} is {dialog.RenderSize}");
+                        // Only one that is too tall for the screen is drawn smaller than the app.
+                        Assert.True(drawn == scale || dialog.ActualHeight > area.Height * .9, $"{window.Key} at {scale} is drawn at {drawn} and only {dialog.ActualHeight} tall");
+                        Closed(dialog, $"{window.Key}-{scale * 100}");
+                    }
+                }
+            }
+            finally
+            {
+                store.Close();
+                Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+                try { Directory.Delete(folder, true); } catch { /* best effort */ }
+            }
         }
 
         private static ConfirmDialog Question(Window owner)
