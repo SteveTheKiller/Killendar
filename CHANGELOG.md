@@ -19,6 +19,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Windows, Killendar opens at its earlier size after you close it while it's minimized, instead of tiny. After you close it maximized, Restore shrinks the window again.
 - On Android, a reminder that you haven't answered is shown again after an update of the app, instead of being gone for good. On Android 16, a reminder also rings when an earlier one is still showing.
 - On an Android phone on its side, the back button no longer lies under the camera in Arabic, Hebrew, Persian and Urdu.
+- On Android, a tap that fails, for example because the phone is full, says what went wrong. A screen reader says which item of a list is chosen.
 - On Windows, with Killendar installed both for you and for everyone, removing one copy leaves the other its desktop icon, its file types and whether it starts with Windows. They were lost.
 - On Windows, Killendar opens again when an update is refused after it has closed, because another install is running or the installed copy has changed.
 - On Windows, a fast spin of the mouse wheel scrolls the calendar, lists and dialogs the whole way, instead of losing turns while Killendar is busy. Each turn also moves the agenda, week, day and year views further.
