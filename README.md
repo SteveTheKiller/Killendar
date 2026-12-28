@@ -1,5 +1,8 @@
 <p align="center">
-  <a href="https://killendar.net"><img src="docs/wordmark.png" height="180" alt="The Killendar - Free Encrypted Calendar"></a>
+  <a href="https://killendar.net"><picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/wordmark-light.png">
+    <img src="docs/wordmark.png" height="180" alt="The Killendar: Free Encrypted Calendar with Sync for Windows, Linux, and Android">
+  </picture></a>
 </p>
 
 Free and open-source calendar for Windows, Linux, and Android with optional encrypted sync, no account, and no telemetry. Month, week, day, agenda and year views, repeating appointments, color categories, iCalendar import and export, and optional AES-256 encryption at rest. Your appointments live in a single `.kcal` file on your own machine - an ordinary SQLite database until you put a password on it. On Windows, install or run portable: a single EXE, about 6.7 MB, with no runtime install required.
