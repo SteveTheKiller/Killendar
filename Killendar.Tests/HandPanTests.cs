@@ -105,6 +105,7 @@ namespace Killendar.Tests
             store.Close();
 
             RuntimeHelpers.RunClassConstructor(typeof(App).TypeHandle);   // what App sets up before anything else
+            KillerFamily.Controls.WheelScroll.Register();   // as App does when it starts
             var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
             foreach (string resource in new[] { "Themes/Dark.xaml", "Controls/Controls.xaml", "Controls/AppStyles.xaml", "Strings/en-US.xaml" })
                 app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/Killendar;component/" + resource, UriKind.Relative) });

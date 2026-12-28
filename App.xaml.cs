@@ -21,16 +21,12 @@ namespace Killendar
         // pointer, like a tab title; set here so the tests get it too.
         static App()
         {
-            // Draws a selection behind its words and lets SelectionTextBrush color them. Patched .NET
-            // Framework 4.8 defaults to the older renderer, which paints over the words: at 98SE's full
-            // strength they vanish. WPF reads this once, so it is set before any text control exists.
-            AppContext.SetSwitch("Switch.System.Windows.Controls.Text.UseAdornerForTextboxSelectionRendering", false);
+            KillerFamily.Controls.SelectedWords.DrawOverSelection();
             KillerFamily.Controls.CardBuilder.LineScroll = clip =>
             {
                 Controls.TabTitleScroll.SetHoverSource(clip, clip);
                 Controls.TabTitleScroll.PlayWhenShown(clip);
             };
-            KillerFamily.Controls.WheelScroll.Register();   // Controls/WheelScroll.cs - the family wheel step
         }
 
         private const string RegKey = @"Software\Killendar";
@@ -109,6 +105,7 @@ namespace Killendar
             // Before the helpers below, so the uninstall and install prompts turn too.
             Services.LayoutDirection.Install();
             Controls.ContextMenuFlip.Register();   // a card that flips at a screen edge keeps the 5px gap
+            KillerFamily.Controls.WheelScroll.Register();   // the family wheel step; only the window's own thread may set it up
             // Killendar's file picker keeps plain shell icons for pictures in the icon grid.
             Controls.PickerEntry.ShowThumbnails = false;
             if (Array.Exists(e.Args, a => string.Equals(a, TrustedUpdate.HelperArgument, StringComparison.OrdinalIgnoreCase)))

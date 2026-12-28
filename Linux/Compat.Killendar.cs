@@ -83,7 +83,6 @@ namespace KillerFamily.Compat
         extension(System.Windows.Input.Keyboard) { public static RoutedKey PreviewKeyDownEvent => RoutedKey.PreviewDown; }
         extension(ScrollViewer viewer) { public PanningMode PanningMode { get => PanningMode.VerticalOnly; set { } } }
         extension(ScrollChangedEventArgs e) { public double ExtentHeightChange => e.ExtentDelta.Y; public double ViewportHeightChange => e.ViewportDelta.Y; public double VerticalChange => e.OffsetDelta.Y; }
-        extension(TextBox box) { public double SelectionOpacity { get => 1; set { } } }
         extension(ListBoxItem item)
         {
             public EventHook<EventArgs> Selected { get => Picked(item, "selected", true); set { } }

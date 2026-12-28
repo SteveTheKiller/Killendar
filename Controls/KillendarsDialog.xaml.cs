@@ -180,13 +180,10 @@ namespace Killendar.Controls
                 MinWidth = 180,
                 Padding = new Thickness(2, 0, 2, 0),
                 BorderThickness = new Thickness(1),
-                Background = Brushes.Transparent,
             };
             box.SetResourceReference(TextBox.ForegroundProperty, "TextBrush");
             box.SetResourceReference(TextBox.CaretBrushProperty, "TextBrush");
             box.SetResourceReference(TextBox.BorderBrushProperty, "PrimaryBrush");
-            box.SetResourceReference(TextBox.SelectionBrushProperty, "TextSelectionBrush");
-            box.SelectionOpacity = 0.35;
 
             bool done = false;   // guard: Enter commits, then LostFocus fires again
             void Finish(bool commit)
