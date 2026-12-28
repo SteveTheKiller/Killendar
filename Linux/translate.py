@@ -69,10 +69,6 @@ def main_window():
                 if g.hasAttribute(k): face.setAttribute(k,g.getAttribute(k)); g.removeAttribute(k)
             if face.hasAttribute('Background'): g.setAttribute('Background','Transparent')
             g.insertBefore(face,next(k for k in w.kids(g) if not k.tagName.startswith('Grid.'))); w.hand['ink behind a grid']+=1
-        for r in w.kids(e):   # the shortcut list scrolls with the kit's own viewer
-            if r.tagName=='Window.Resources': e.removeChild(r)
-        for s in e.getElementsByTagName('ScrollViewer'):
-            if s.getAttribute('Style')=='{StaticResource OverlayScrollViewer}': s.setAttribute('Style','{StaticResource ShadowScrollViewer}')
         return e
     w.load=named; w.window('Shell/MainWindow'); w.load=load
 w.run('MainWindow.xaml',main_window)

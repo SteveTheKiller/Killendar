@@ -26,10 +26,6 @@
                             GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
     </shell:WindowChrome.WindowChrome>
 
-    <Window.Resources>
-        <ResourceDictionary Source="/Killendar;component/Controls/OverlayScrollViewer.xaml"/>
-    </Window.Resources>
-
     <!-- Trash Polka: the window background carries the background ink (Controls/ThemeMotif.cs). -->
     <Grid x:Name="FrameHost" icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="BackgroundBrush">
     <!-- Opacity 0: Chrome.cs FadeInContent brings RootGrid up on Loaded. -->
@@ -1096,11 +1092,17 @@
                                            FontSize="11" VerticalAlignment="Center" Margin="8,0,0,0"/>
                             </StackPanel>
 
-                            <!-- LIST -->
+                            <!-- LIST. The viewer reaches the card's edge on both sides and at the foot, where its
+                                 shadow lies, and the room below the last row is the list's own. Nothing draws a
+                                 line above it, so it asks for one. -->
                             <ScrollViewer x:Name="KsListHostScroll" Grid.Row="2" VerticalScrollBarVisibility="Auto"
                                           HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly" Focusable="False"
-                                          Style="{StaticResource OverlayScrollViewer}" Margin="-24,0,-24,0" Padding="24,0">
-                                <StackPanel x:Name="KsListHost"/>
+                                          Style="{StaticResource OverlayScrollViewer}" Margin="-24,0,-24,-18" Padding="24,0"
+                                          BorderThickness="0,1,0,0">
+                                <ScrollViewer.Resources>
+                                    <CornerRadius x:Key="ScrollCueCorners">0,0,5,5</CornerRadius>
+                                </ScrollViewer.Resources>
+                                <StackPanel x:Name="KsListHost" Margin="0,0,0,18"/>
                             </ScrollViewer>
 
                             <!-- MAP -->

@@ -101,6 +101,49 @@ namespace Killendar.Linux.Tests
             void Toggle() => typeof(MainWindow).GetMethod("ToggleShortcutsOverlay", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(real.Window, null);
         });
 
+        /// <summary>The shortcut list scrolls right to the card's edge on both sides and at the foot, and its shadow there is the
+        /// soft one that cards have on Windows: darkest on the last row, and none in 98SE.</summary>
+        [Theory]
+        [InlineData(Theme.Dark, 1)]
+        [InlineData(Theme.Light, 1)]
+        [InlineData(Theme.SE98, 0)]
+        public Task TheShortcutListFillsItsCard(Theme theme, double strength) => RealWindow.Run(async real =>
+        {
+            var before = ThemeManager.Current;
+            var overlay = real.Named<Grid>("ShortcutsOverlay");
+            void Toggle() => typeof(MainWindow).GetMethod("ToggleShortcutsOverlay", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(real.Window, null);
+            try
+            {
+                ThemeManager.Apply(theme);
+                Toggle();
+                await RealWindow.Until(() => overlay.IsVisible && overlay.Opacity == 1, "the shortcuts card");
+                var card = real.Named<Grid>("ShortcutCardGrid");
+                var list = real.Named<ScrollViewer>("KsListHostScroll");
+                list.Offset = new Avalonia.Vector(0, 40);
+                RealWindow.Settle();
+                real.Shoot("shortcut-list-" + theme);
+                Avalonia.Point At(Avalonia.Visual part, double x, double y) => Avalonia.VisualExtensions.TranslatePoint(part, new Avalonia.Point(x, y), card)!.Value;
+                var foot = Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(list).OfType<Border>()
+                    .Single(b => b is { Height: 28, VerticalAlignment: Avalonia.Layout.VerticalAlignment.Bottom, IsVisible: true });
+                Assert.Equal(1, At(foot, 0, 0).X, 0.6);
+                Assert.Equal(card.Bounds.Width - 1, At(foot, foot.Bounds.Width, 0).X, 0.6);
+                Assert.Equal(card.Bounds.Height - 1, At(foot, 0, foot.Bounds.Height).Y, 0.6);
+                Assert.Equal(strength, foot.Opacity);
+                Assert.Equal(0x50, Assert.IsAssignableFrom<Avalonia.Media.IGradientBrush>(foot.Background).GradientStops[^1].Color.A);
+                Assert.Equal(new Avalonia.CornerRadius(0, 0, 5, 5), foot.CornerRadius);
+                list.ScrollToEnd();
+                RealWindow.Settle();
+                var rows = real.Named<StackPanel>("KsListHost");
+                Assert.Equal(18, card.Bounds.Height - 1 - At(rows, 0, rows.Bounds.Height).Y, 1.0);
+            }
+            finally
+            {
+                if (overlay.IsVisible) Toggle();
+                await RealWindow.Until(() => !overlay.IsVisible, "the card to go");
+                ThemeManager.Apply(before);
+            }
+        });
+
         /// <summary>The keyboard map without a mouse: Tab stops on a lit key, the line under the board says what the key does,
         /// a screen reader reads the same, and a dark key is no stop.</summary>
         [Fact]

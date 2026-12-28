@@ -118,6 +118,8 @@ namespace Killendar.Tests
                 ((ISecurityHost)window).ShowActiveKillendar("Killendar", visible: false);
                 Assert.Equal("Killendars", Heard());
 
+                AssertShortcutListFillsItsCard(window);
+
                 Assert.Same(Named<object>(window, "CardGrid"), toolbar.Parent);
                 var rootGrid = Named<Grid>(window, "RootGrid");
                 var barRow = rootGrid.RowDefinitions[0];
@@ -364,6 +366,29 @@ namespace Killendar.Tests
             double dateLeft = date.TranslatePoint(new Point(0, 0), toolbar).X;
             Assert.True(Math.Abs(navRight - toolbar.ActualWidth) < 0.6, $"{view}: the arrows end at {navRight} of {toolbar.ActualWidth}");
             Assert.True(dateLeft + date.ActualWidth <= navLeft, $"{view}: the date ends at {dateLeft + date.ActualWidth}, the arrows start at {navLeft}");
+        }
+
+        /// <summary>The shortcut list scrolls right to the card's edge on both sides and at the foot, where its shadow lies,
+        /// and still ends with room below its last row.</summary>
+        private static void AssertShortcutListFillsItsCard(MainWindow window)
+        {
+            void Toggle() => typeof(MainWindow).GetMethod("ToggleShortcutsOverlay", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(window, null);
+            Toggle();
+            Settle();
+            var card = Named<Grid>(window, "ShortcutCardGrid");
+            var list = Named<ScrollViewer>(window, "KsListHostScroll");
+            Assert.True(list.ScrollableHeight > 40, "The list fits its card, so there is nothing to see here.");
+            var place = list.TransformToAncestor(card).TransformBounds(new Rect(list.RenderSize));
+            var inside = new Rect(1, 0, card.ActualWidth - 2, card.ActualHeight - 1);   // the card's border is 1
+            Assert.True(Math.Abs(place.Left - inside.Left) < 0.6 && Math.Abs(place.Right - inside.Right) < 0.6 && Math.Abs(place.Bottom - inside.Bottom) < 0.6,
+                $"The list lies at {place} in a card of {inside}.");
+            list.ScrollToEnd();
+            Settle();
+            var rows = Named<StackPanel>(window, "KsListHost");
+            Assert.Equal(18, list.ActualHeight - rows.TranslatePoint(new Point(0, rows.ActualHeight), list).Y, 1);
+            Toggle();
+            Settle();
+            Named<Grid>(window, "ShortcutsOverlay").Visibility = Visibility.Collapsed;
         }
 
         private const int HtClient = 1, HtCaption = 2;
