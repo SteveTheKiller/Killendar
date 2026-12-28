@@ -298,7 +298,7 @@ namespace Killendar.Views
             menu.Items.Add(KillendarCards.Header(menu, title, meta,
                 L("Str_Ctx_Delete"), "Ctrl+Delete", () => DeleteRequested?.Invoke(ev), deleteEnabled: !other));
 
-            // E8E5 opens, E70F edits, E8C8 copies, and in Edit's own flyout E8EE (repeat) edits the whole series.
+            // E8E5 opens, E70F edits, F413 duplicates, and in Edit's own flyout E8EE (repeat) edits the whole series.
             void EditOnce() => EditRequested?.Invoke(ev);
             var edit = new CardTile(Glyph(0xE70F), L("Str_Side_Edit"), null, EditOnce, Enabled: !other) { Shown = L("Str_Btn_Edit") };
             if (ev.SeriesId != null)
@@ -316,7 +316,7 @@ namespace Killendar.Views
             {
                 new(Glyph(0xE8E5), L("Str_Ctx_OpenAppointment"), "Enter", () => onClick(ev)) { Shown = L("Str_Ctx_Open") },
                 edit,
-                new(Glyph(0xE8C8), L("Str_Ctx_Duplicate"), "Ctrl+D", () => DuplicateRequested?.Invoke(ev), Enabled: !other),
+                new(Glyph(0xF413), L("Str_Ctx_Duplicate"), "Ctrl+D", () => DuplicateRequested?.Invoke(ev), Enabled: !other),
             };
             extendCard?.Invoke(menu, tiles);
             // Customizable (kit CardEdit): Open always shows and Delete stays in the header. Every tile starts on

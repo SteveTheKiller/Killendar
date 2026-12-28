@@ -829,9 +829,9 @@
                                             ToolTip="{DynamicResource Str_Btn_Delete}"
                                             VerticalAlignment="Center" Visibility="Collapsed"
                                             Foreground="{DynamicResource DangerRed}"/>
-                                    <!-- E8C8 Copy, E8A5 Document. Duplicate shows only for a saved appointment
+                                    <!-- F413 CopyTo, E8A5 Document. Duplicate shows only for a saved appointment
                                          (IAppointmentView.CanDelete); templates are always offered. -->
-                                    <Button x:Name="DuplicateAppointmentBtn" Content="&#xE8C8;" Click="DuplicateAppointment_Click"
+                                    <Button x:Name="DuplicateAppointmentBtn" Content="&#xF413;" Click="DuplicateAppointment_Click"
                                             Style="{StaticResource RailButton}" FontFamily="Segoe MDL2 Assets" FontSize="14"
                                             ToolTip="{DynamicResource Str_TT_Duplicate}" Margin="6,0,0,0"
                                             VerticalAlignment="Center" Visibility="Collapsed"/>
