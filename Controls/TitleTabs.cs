@@ -43,9 +43,8 @@ using System.Collections.Generic;
 //   - The title bar grows with the app size as one piece, in every theme: its height, the icon, the
 //     title, the tabs, a search or address box and every button in it, all by BarScale, so nothing in
 //     it has another size than its neighbors or the page. TitleBarSize.Grow does all of it in one call,
-//     and a theme change has to call it again. 98SE's buttons are Windows 98's size at 100% and grow
-//     from there. They never fill a taller bar, and draw their edges and marks on whole pixels
-//     themselves (RetroCaptionFace.cs).
+//     and in 98SE it makes the buttons fill the bar too. They draw their edges and marks on whole
+//     pixels themselves (RetroCaptionFace.cs). A theme change has to call it again.
 //
 // ---- Wiring it up -------------------------------------------------------------------------
 //   1. Copy this file unchanged. The namespace is shared on purpose, like TabTuck, and nothing in
@@ -105,6 +104,16 @@ namespace KillerFamily.Windowing
         /// <summary>98SE: where a tab this tall starts and ends, down from the top of its caption.</summary>
         public static (double Top, double Bottom) ClassicTab(double tab, bool open) =>
             open ? (Clear, ClassicBar(tab) + ClassicFoot) : (Clear + ClassicStep, ClassicBar(tab));
+
+        /// <summary>98SE: the size of the window's buttons, and of the others beside them, in a caption this tall. They fill it,
+        /// with Clear over and under them, and are 2 wider than tall: 20 by 18 in a caption of 22, as the theme has them.
+        /// Everything comes out in whole pixels, with as many over a button as under it.</summary>
+        /// <param name="pixels">Pixels for one unit of the bar, the display's scale and the app size together.</param>
+        public static (double Width, double Height) ClassicButton(double bar, double pixels)
+        {
+            double edge = Math.Floor(Clear * pixels + 0.5), tall = Math.Max(edge, Math.Floor(bar * pixels + 0.5) - 2 * edge);
+            return ((tall + edge) / pixels, tall / pixels);
+        }
 
         /// <summary>Whether the strip shows at all with this many tabs.</summary>
         public static bool Shows(int tabs, bool fixedViews = false) => tabs > (fixedViews ? 0 : 1);
