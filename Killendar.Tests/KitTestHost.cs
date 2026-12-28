@@ -15,7 +15,7 @@ namespace Killendar.Tests
     {
         private static readonly object Gate = new object();
 
-        public static void Sta(Action body, bool needApp = false)
+        public static void Sta(Action body, bool needApp = false, int seconds = 30)
         {
             Exception? failure = null;
             var thread = new Thread(() =>
@@ -30,13 +30,13 @@ namespace Killendar.Tests
             });
             thread.SetApartmentState(ApartmentState.STA);
             thread.Start();
-            Assert.True(thread.Join(TimeSpan.FromSeconds(30)), "The kit test hung.");
+            Assert.True(thread.Join(TimeSpan.FromSeconds(seconds)), "The kit test hung.");
             if (failure != null) throw new InvalidOperationException(failure.ToString());
         }
 
         /// <summary>Runs a body under an Application with Killendar's theme engine and styles, saving nothing. A process
         /// can do this once, so it is for the fixtures that ScratchUiProcess starts.</summary>
-        public static void Themed(Action<Application> body) => Sta(() =>
+        public static void Themed(Action<Application> body, int seconds = 30) => Sta(() =>
         {
             // Creating the Application makes pack: addresses readable, and ThemeManager's static fields need that. A
             // Release build can fill those fields as soon as a method that uses ThemeManager starts, before the
@@ -48,7 +48,7 @@ namespace Killendar.Tests
                 app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/" + killendar + ";component/" + resource, UriKind.Relative) });
             ConfigureTheme();
             body(app);
-        });
+        }, seconds: seconds);
 
         [MethodImpl(MethodImplOptions.NoInlining)]
         private static void ConfigureTheme()

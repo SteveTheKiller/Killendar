@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
@@ -13,6 +14,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using System.Xml.Linq;
+using KillerFamily.Accessibility;
 using KillerFamily.Sync;
 using Killendar.Controls;
 using Killendar.Models;
@@ -72,8 +74,9 @@ namespace Killendar.Tests
                 SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext()); ThemeManager.Apply(Theme.Dark);
                 try { switch (_part) { case "setup": Setup(); break; case "both": Both(); break; case "backup": Backup(); break; case "second": Second(); break; case "keys": Keys(); break; default: Deleted(); break; } }
                 finally { foreach (var pc in _all) pc.Dispose(); }
-            });
+            }, seconds: 110);   // each page is laid out in every language
             Directory.Delete(_root, true);
+            Assert.True(_tight.Count == 0, $"{_tight.Count} times something has no room:\n" + string.Join("\n", _tight));
         }
 
         private readonly List<Pc> _all = [];
@@ -105,10 +108,12 @@ namespace Killendar.Tests
             }
             internal void Sit()
             {
-                Desk = Sync.Desk(_name); IsClosed = false; Desk.NewFile = title => { Open(title); return Task.FromResult(true); }; var app = new SyncDialogApp(new SyncWriter(LocaleManager.Loc, (d, time) => time ? DateFormatManager.Format(d) + " " + DateFormatManager.Time(d) : DateFormatManager.Format(d), SyncWriter.InBytes))
-                { Unprotected = () => Bare == null ? null : (T("Str_Sync_NoPassword"), T("Str_Btn_Encrypt"), Bare), Places = [(LocaleManager.Loc("Str_Sync_Backups"), () => Opened = "backups")], Update = () => Opened = "update" };
-                Window = new SyncDialog(null, Sync.Host, Desk, app); Window.Closed += (_, _) => IsClosed = true;
+                Desk = Sync.Desk(_name); IsClosed = false; Desk.NewFile = title => { Open(title); return Task.FromResult(true); }; 
+                Window = Another(); Window.Closed += (_, _) => IsClosed = true;
             }
+            /// <summary>The window as the app opens it in the language of the moment, at the page where the desk is.</summary>
+            internal SyncDialog Another() => new(null, Sync.Host, Desk, new SyncDialogApp(new SyncWriter(LocaleManager.Loc, (d, time) => time ? DateFormatManager.Format(d) + " " + DateFormatManager.Time(d) : DateFormatManager.Format(d), SyncWriter.InBytes))
+                { Unprotected = () => Bare == null ? null : (T("Str_Sync_NoPassword"), T("Str_Btn_Encrypt"), Bare), Places = [(LocaleManager.Loc("Str_Sync_Backups"), () => Opened = "backups")], Update = () => Opened = "update" });
             internal void Open(string title) { Store.Close(); File = Path.Combine(Path.GetDirectoryName(File)!, title + ".kcal"); Store.Open(File, null); }
             /// <summary>Another calendar, and the sync window for it.</summary>
             internal void Turn(string title) { Store.Close(); Until(() => IsClosed, () => "a closed calendar has no sync window"); Open(title); Sit(); }
@@ -141,8 +146,98 @@ namespace Killendar.Tests
         private static void Wait() { var frame = new DispatcherFrame(); Dispatcher.CurrentDispatcher.BeginInvoke(new Action(() => frame.Continue = false), DispatcherPriority.ApplicationIdle); Dispatcher.PushFrame(frame); }
         private static void Sees(Pc pc, string key, params object[] with) => Until(() => Read(pc).Contains(T(key, with)), () => $"It doesn't say \"{T(key, with)}\". {pc.Says}\n{string.Join("\n", Read(pc))}");
 
+        // ---- every language ----
+
+        private const BindingFlags Own = BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
+        private readonly SortedSet<string> _tight = new(StringComparer.Ordinal);
+        private static double Scale { get; } = int.TryParse(Environment.GetEnvironmentVariable("KILLENDAR_SYNC_SCALE"), out int percent) ? percent / 100.0 : 1.25;
+
+        /// <summary>The page in each language, in 98SE too because its letters are others: each row of buttons is one row, and no word is cut. At 125%, or at KILLENDAR_SYNC_SCALE.</summary>
+        private void Fits(Pc pc, string name)
+        {
+            // The two at the end of the way are the same again.
+            if (name.StartsWith("two-", StringComparison.Ordinal)) return;
+            Everywhere(name, () =>
+            {
+                // Closed at once, or each change of language draws every one of them again. The desk is still the other window's.
+                var window = pc.Another(); var all = (FrameworkElement)window.Content; window.Content = null;
+                all.UseLayoutRounding = window.UseLayoutRounding; TextOptions.SetTextFormattingMode(all, TextOptions.GetTextFormattingMode(window)); TextBlock.SetFontFamily(all, window.FontFamily); foreach (string over in new[] { "_ended", "_leaving" }) typeof(SyncDialog).GetField(over, Own)!.SetValue(window, true); window.Close();
+                foreach (var box in Parts(all).OfType<CheckBox>().ToArray()) box.IsChecked = true; return all;
+            }, 452);
+        }
+
+        /// <summary>The sentences that have a button beside them, most of which nobody here gets to see, and the page that's gone too soon.</summary>
+        private void Lines(Pc pc)
+        {
+            var pairs = new (string Button, string[] Sentences)[]
+            {
+                ("Str_Sync_EnterCode", ["Copy", "NotThisDevice", "RemovedBy", "Removed", "Forked"]), ("Str_Sync_ActAgain", ["KeysClosed"]), ("Str_Btn_Update", ["Newer", "NewerOn"]), ("Str_Sync_ActPutBack", ["Gone"]),
+                ("Str_Sync_ActDecide", ["Joining", "Backup", "Vanished", "VanishedBy", "Offer"]), ("Str_Sync_ActKeep", ["CopyEnds"]), ("Str_Sync_ActStop", ["CodeWaits"]), ("Str_Sync_ActShow", ["CodeNotSaved"]), ("Str_Sync_NewCode", ["CodeMissing"]), ("Str_Btn_OK", ["LeftOut"]),
+            };
+            // These never come first, and only the first sentence has the larger letters.
+            string[] later = ["Offer", "CopyEnds", "CodeWaits", "CodeNotSaved", "CodeMissing", "LeftOut"];
+            object Made(string name, params object?[] with) => typeof(SyncDialog).GetMethods(Own).Single(m => m.Name == name && m.GetParameters() is var p && p.Length == with.Length && (name != "Push" || p[1].ParameterType == typeof(Action))).Invoke(null, with);
+            Everywhere("lines", () =>
+            {
+                var all = new StackPanel();
+                foreach (var (button, sentences) in pairs) foreach (string key in sentences)
+                    all.Children.Add((Grid)Made("Row", Made("Words", string.Format(LocaleManager.Loc("Str_Sync_" + key), "Laptop", "Work", "Laptop"), later.Contains(key) ? 12.0 : 14.0, "TextBrush", 0.0), Made("Push", T(button), new Action(() => { }), false, false), SyncTone.Asks, 0.0, true));
+                return all;
+            }, 376);
+            var page = typeof(SyncDesk).GetProperty("Page")!; var was = pc.Desk.Page; page.SetValue(pc.Desk, SyncPage.Adding);
+            try { Fits(pc, "adding"); } finally { page.SetValue(pc.Desk, was); }
+        }
+
+        private void Everywhere(string name, Func<FrameworkElement> make, double wide)
+        {
+            var spoke = LocaleManager.Current;
+            foreach (var theme in new[] { Theme.SE98, Theme.Dark })
+            {
+                ThemeManager.Apply(theme);
+                foreach (Locale language in Enum.GetValues(typeof(Locale)))
+                {
+                    LocaleManager.Apply(language);
+                    var all = make();
+                    VisualTreeHelper.SetRootDpi(all, new DpiScale(Scale, Scale)); all.Measure(new Size(wide, double.PositiveInfinity)); all.Arrange(new Rect(0, 0, wide, all.DesiredSize.Height)); all.UpdateLayout();
+                    foreach (string what in Tight(all)) _tight.Add($"{name}, {language}, {theme}, {what}");
+                }
+            }
+            LocaleManager.Apply(spoke);
+        }
+
+        private static IEnumerable<string> Tight(FrameworkElement all)
+        {
+            foreach (var part in Seen(all).ToArray())
+            {
+                if (part is WrapPanel row)
+                {
+                    var buttons = row.Children.OfType<FrameworkElement>().Where(b => b.Visibility == Visibility.Visible).ToArray();
+                    if (buttons.Select(b => Math.Round(b.TranslatePoint(default, row).Y)).Distinct().Count() > 1) yield return "more than one row: " + string.Join(", ", buttons.Select(AutomationProperties.GetName));
+                }
+                if (part is ButtonBase && LayoutInformation.GetLayoutClip(part)?.Bounds is { } left && (part.RenderSize.Width - left.Width > 1 || part.RenderSize.Height - left.Height > 1)) yield return $"a button is cut: {AutomationProperties.GetName(part)}, {left.Size} of {part.RenderSize}";
+                if (part is not TextBlock text || text is Glyph || string.IsNullOrEmpty(text.Text)) continue;
+                double Wide(string words)
+                {
+                    var alone = new TextBlock { Text = words, FontFamily = text.FontFamily, FontSize = text.FontSize, FontWeight = text.FontWeight, FontStyle = text.FontStyle, Language = text.Language, FlowDirection = text.FlowDirection, UseLayoutRounding = true };
+                    TextOptions.SetTextFormattingMode(alone, TextOptions.GetTextFormattingMode(text)); VisualTreeHelper.SetRootDpi(alone, new DpiScale(Scale, Scale)); alone.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity)); return alone.DesiredSize.Width;
+                }
+                // Chinese and Japanese go on in the next line after any letter.
+                bool anywhere = LocaleManager.LanguageTag is "ja-JP" or "zh-CN" or "zh-TW";
+                foreach (string word in text.TextWrapping == TextWrapping.NoWrap ? [text.Text] : anywhere ? [] : text.Text.Split(' ', '\n', '-', '/'))
+                    // No letter is wider than twice its height, so a short word needs no measuring, which takes the most time here.
+                    if (word.Length * text.FontSize * 2 > text.ActualWidth && Wide(word) > text.ActualWidth + 1) yield return $"cut: \"{word}\" is {Wide(word):0} wide and has {text.ActualWidth:0}";
+            }
+        }
+
+        private static IEnumerable<FrameworkElement> Seen(DependencyObject from)
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(from); i++)
+                if (VisualTreeHelper.GetChild(from, i) is FrameworkElement { Visibility: Visibility.Visible } part) { yield return part; foreach (var more in Seen(part)) yield return more; }
+        }
+
         private void Draw(Pc pc, string name)
         {
+            Fits(pc, name);
             if (_shots == "") return;
             Wait(); var all = (FrameworkElement)pc.Window.Content; all.Opacity = 1;
             foreach (var theme in name.StartsWith("setup-3", StringComparison.Ordinal) || name.StartsWith("setup-6", StringComparison.Ordinal) ? new[] { Theme.Dark, Theme.Light, Theme.SE98 } : new[] { Theme.Dark })
@@ -239,7 +334,7 @@ namespace Killendar.Tests
         {
             var (pc, laptop) = Two("one", "two"); Sees(pc, "Str_Sync_UpToDate"); pc.Store.Close(); Until(() => pc.IsClosed, () => "closed"); string old = pc.File + ".old"; File.Copy(pc.File, old); pc.Store.Open(pc.File, null); pc.Sit(); pc.Write("three"); Until(() => laptop.Titles == "one three two", () => laptop.Says + " | " + pc.Says);
             Sees(pc, "Str_Sync_UpToDate"); pc.Store.Close(); Until(() => pc.Sync.Host.Ended.IsCompleted, () => "ended"); foreach (string beside in new[] { "-wal", "-shm" }) File.Delete(pc.File + beside); File.Copy(old, pc.File, true); pc.Store.Open(pc.File, null); pc.Sit(); Sees(pc, "Str_Sync_Backup");
-            Press(pc, "Str_Sync_ActDecide"); On(pc, SyncPage.Decide); Sees(pc, "Str_Sync_OnlyThere", 1); Draw(pc, "backup-1"); Press(pc, "Str_Sync_WhatsInSync"); On(pc, SyncPage.Status); Until(() => pc.Titles == "one three two", () => pc.Says);
+            Lines(pc); Press(pc, "Str_Sync_ActDecide"); On(pc, SyncPage.Decide); Sees(pc, "Str_Sync_OnlyThere", 1); Draw(pc, "backup-1"); Press(pc, "Str_Sync_WhatsInSync"); On(pc, SyncPage.Status); Until(() => pc.Titles == "one three two", () => pc.Says);
         }
 
         private void Deleted()

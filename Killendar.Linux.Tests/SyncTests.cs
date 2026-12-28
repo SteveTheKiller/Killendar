@@ -73,6 +73,76 @@ namespace Killendar.Linux.Tests
             if (wrong != null) throw new InvalidOperationException(wrong.Message, wrong);
         }
 
+        /// <summary>
+        /// Each row of buttons is one row, and no word or button is cut, in 98SE too because its letters are others. The pages are
+        /// put up one by one with something to show, since only a few of them come by here. Killendar.Tests goes through them for real.
+        /// </summary>
+        private static void EveryPageHasRoomInEveryLanguage(SyncDialog box)
+        {
+            const BindingFlags Own = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
+            object? Call(string name, params object?[] with) => typeof(SyncDialog).GetMethods(Own).Single(m => m.Name == name && m.GetParameters() is var p && p.Length == with.Length && (name != "Push" || p[1].ParameterType == typeof(Action))).Invoke(box, with);
+            var desk = (SyncDesk)typeof(SyncDialog).GetField("_desk", Inside)!.GetValue(box)!;
+            var app = (SyncDialogApp)typeof(SyncDialog).GetField("_app", Inside)!.GetValue(box)!; var places = app.Places;
+            void Has(string what, object? value) => typeof(SyncDesk).GetProperty(what)!.SetValue(desk, value);
+            var fresh = typeof(SyncDesk).GetField("_fresh", Inside)!;
+            var (page, language, theme) = (desk.Page, LocaleManager.Current, ThemeManager.Current);
+            var tight = new SortedSet<string>(StringComparer.Ordinal); int rows = 0;
+            Has("Card", new SyncCard("Laptop", "Work", 12)); Has("Leaving", desk.Status!.Devices.Single(d => !d.IsMe)); fresh.SetValue(desk, SyncCode.Make(SyncCodeKind.Recovery));
+            try
+            {
+                foreach (Theme look in new[] { Theme.SE98, Theme.Dark })
+                {
+                    ThemeManager.Apply(look);
+                    foreach (Locale spoken in Enum.GetValues<Locale>())
+                    {
+                        LocaleManager.Apply(spoken);
+                        app.Places = [(T("Str_Sync_Backups"), places[0].Open)];   // the app says it as it opens the window
+                        foreach (SyncPage shown in Enum.GetValues<SyncPage>())
+                        {
+                            Has("Page", shown); typeof(SyncDialog).GetField("_shown", Inside)!.SetValue(box, null); Call("Show");
+                            // These two need more than a test can hand over, but their buttons are known.
+                            var add = Call("Push", T(shown == SyncPage.Decide ? "Str_Sync_JoinThem" : "Str_Btn_Add"), new Action(() => { }), true, false);
+                            var foot = (Panel)typeof(SyncDialog).GetField("_foot", Inside)!.GetValue(box)!;
+                            if (shown is SyncPage.Decide or SyncPage.Offered) foot.Children.Clear();
+                            if (shown == SyncPage.Decide) Call("Foot", new object?[] { new[] { Call("BackButton"), add }.Cast<Button?>().ToArray() });
+                            if (shown == SyncPage.Offered) Call("Foot", new object?[] { new[] { Call("Push", T("Str_Sync_NotNow"), new Action(() => { }), false, false), Call("Push", T("Str_Btn_No"), new Action(() => { }), false, false), add }.Cast<Button?>().ToArray() });
+                            foreach (var tick in box.GetVisualDescendants().OfType<CheckBox>().ToArray()) tick.IsChecked = true;
+                            box.UpdateLayout();
+                            foreach (string what in Tight(box, ref rows)) tight.Add($"{shown}, {spoken}, {look}, {what}");
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                ThemeManager.Apply(theme); LocaleManager.Apply(language); app.Places = places; Has("Card", null); Has("Leaving", null); fresh.SetValue(desk, null);
+                Has("Page", page); typeof(SyncDialog).GetField("_shown", Inside)!.SetValue(box, null); Call("Show"); RealWindow.Settle();
+            }
+            Assert.True(rows > 1000, $"only {rows} rows of buttons were looked at");
+            Assert.True(tight.Count == 0, $"{tight.Count} times something has no room:\n" + string.Join("\n", tight));
+        }
+
+        private static List<string> Tight(Control all, ref int rows)
+        {
+            var tight = new List<string>();
+            // Chinese and Japanese go on in the next line after any letter, and here Korean does too.
+            bool anywhere = LocaleManager.LanguageTag is "ja-JP" or "ko-KR" or "zh-CN" or "zh-TW";
+            foreach (var part in all.GetVisualDescendants().OfType<Control>().Where(c => c.IsEffectivelyVisible).ToArray())
+            {
+                if (part is WrapPanel row && row.Children.Where(b => b.IsVisible).ToArray() is { Length: > 0 } buttons)
+                {
+                    rows++;
+                    if (buttons.Select(b => Math.Round(b.Bounds.Y)).Distinct().Count() > 1) tight.Add("more than one row: " + string.Join(", ", buttons.Select(AutomationProperties.GetName)));
+                }
+                if (part is Button && (part.DesiredSize.Width - part.Margin.Left - part.Margin.Right > part.Bounds.Width + 1 || part.DesiredSize.Height - part.Margin.Top - part.Margin.Bottom > part.Bounds.Height + 1)) tight.Add($"a button is cut: {AutomationProperties.GetName(part)}, {part.DesiredSize} in {part.Bounds.Size}");
+                if (part is not TextBlock { Text: { Length: > 0 } words } text || text is KillerFamily.Accessibility.Glyph) continue;
+                var lines = text.TextLayout.TextLines;
+                if (text.TextLayout.WidthIncludingTrailingWhitespace > text.Bounds.Width + 1 && lines.Count == 1 || lines.Any(l => l.HasCollapsed)) tight.Add($"cut: \"{words}\"");
+                if (!anywhere) foreach (var line in lines.Skip(1)) if (line.Length > 0 && line.FirstTextSourceIndex is var at && at > 0 && at < words.Length && !char.IsWhiteSpace(words[at - 1]) && words[at - 1] is not ('-' or '/')) tight.Add($"a word is broken: \"{words}\"");
+            }
+            return tight;
+        }
+
         /// <summary>The page has the recovery code on it, so it never goes to a printer before somebody has seen which one.</summary>
         private static async Task OnePrinterIsAskedAboutToo(SyncDialog box)
         {
@@ -211,7 +281,7 @@ namespace Killendar.Linux.Tests
                     // The sign has its triangle now, so it also says why.
                     await RealWindow.Until(() => AutomationProperties.GetName(sign) == T("Str_Sync_Title") + ". " + T("Str_Sync_UpToDate") + " " + T("Str_Sync_CodeNotSaved") && ((TextBlock)sign.Content!).Text == "\uE7BA", "the sign to say what's missing");
                     Assert.Equal(T("Str_Sync_Title") + "\n" + T("Str_Sync_UpToDate") + "\n" + T("Str_Sync_CodeNotSaved"), ToolTip.GetTip(sign)); Press(box, T("Str_Sync_CodeSaved"));
-                    await Sees(box, T("Str_Sync_UpToDate")); await RealWindow.Until(() => there.GetById(mine.Id) != null, "the appointments to get there"); RealWindow.Shoot(box, "sync-5-status");
+                    await Sees(box, T("Str_Sync_UpToDate")); await RealWindow.Until(() => there.GetById(mine.Id) != null, "the appointments to get there"); RealWindow.Shoot(box, "sync-5-status"); EveryPageHasRoomInEveryLanguage(box);
                 });
                 await RealWindow.Until(() => AutomationProperties.GetName(sign)!.EndsWith(T("Str_Sync_UpToDate"), StringComparison.Ordinal), "the sign"); Assert.Equal(1, ((Control)sign.Content!).Opacity);
 
