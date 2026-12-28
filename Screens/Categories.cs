@@ -46,40 +46,16 @@ namespace Killendar.Screens
             name.Text = old?.Name;
             var wrong = Dialogs.Wrong(k);
             var label = k.Field(name);
-            var tiles = new UniformGrid { Columns = app.Bounds.Width > app.Bounds.Height ? 5 : 3,ColumnSpacing = 6, RowSpacing = 6 };
             var ready = Palette.Accents.Select(a => (Name: a, Color: new Palette("Dark", a).Color("PrimaryBrush"))).ToList();
             var picked = old?.Color ?? ready[0].Color;
             Dialog dialog = null!;
 
-            void Tile(string heard, IBrush face, IBrush pressed, Control? sign, bool chosen, Action action)
-            {
-                var tap = k.Button(sign ?? new Control(), heard, action);
-                tap.HorizontalAlignment = HorizontalAlignment.Stretch;
-                tap.Colors(face, pressed);
-                if (chosen) AutomationProperties.SetItemStatus(tap, w["Kc_FlagActive"]);
-                tiles.Children.Add(tap);
-            }
-            Control Sign(string icon, Color ground)
-            {
-                var sign = (Viewbox)k.Icon(icon, 22);
-                var line = (Avalonia.Controls.Shapes.Path)((Canvas)sign.Child!).Children[0];
-                (line.Stroke, line.StrokeThickness) = (new SolidColorBrush(Palette.On(ground)), icon == "tick" ? 2.6 : 1.6);
-                return sign;
-            }
+            var tiles = ColorTiles.Make(app, 3, ready.Select(r => (w["Color_" + r.Name], r.Color)), () => picked, color => { picked = color ?? picked; Paint(); }, w["Dlg_PickColor"]);
             void Paint()
             {
                 var ink = new SolidColorBrush(Palette.On(picked));
                 label.Background = label.BorderBrush = new SolidColorBrush(picked);
                 name.Foreground = name.CaretBrush = name.PlaceholderForeground = ink;
-                tiles.Children.Clear();
-                foreach (var (accent, color) in ready)
-                    Tile(w["Color_" + accent], new SolidColorBrush(color), new SolidColorBrush(color, 0.7), color == picked ? Sign("tick", color) : null, color == picked, () => { picked = color; Paint(); });
-                // The last tile is every other color, and the one that was picked there.
-                bool own = ready.All(r => r.Color != picked);
-                var rainbow = new LinearGradientBrush { StartPoint = new(0, 0, Avalonia.RelativeUnit.Relative), EndPoint = new(1, 0, Avalonia.RelativeUnit.Relative) };
-                for (int i = 0; i <= 6; i++) rainbow.GradientStops.Add(new(new HsvColor(1, i * 60 % 360, 0.62, 0.95).ToRgb(), i / 6.0));
-                IBrush face = own ? new SolidColorBrush(picked) : rainbow;
-                Tile(w["Dlg_PickColor"], face, face, Sign(own ? "tick" : "theme", own ? picked : Colors.White), own, () => ColorPicker.Show(app, picked, color => { picked = color; Paint(); }));
             }
 
             void Accept()

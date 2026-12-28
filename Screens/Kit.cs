@@ -10,7 +10,7 @@ namespace Killendar.Screens
     /// <summary>What Killendar has of its own in the kit's Kit/Kit.cs: its sign, its icon, and what its words, colors and icons are called.</summary>
     internal sealed partial class Kit
     {
-        private const string ChosenWord = "Kc_FlagActive", ShowWord = "Phone_ShowPassword", HideWord = "Phone_HidePassword", FieldBrush = "InputFieldBrush";
+        internal const string ChosenWord = "Kc_FlagActive", ShowWord = "Phone_ShowPassword", HideWord = "Phone_HidePassword", FieldBrush = "InputFieldBrush", CloseIcon = "x";
 
         // Icons with a thicker line, and those that turn around where text runs from right to left.
         private static readonly HashSet<string> Dots = ["more"];

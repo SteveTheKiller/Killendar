@@ -141,7 +141,7 @@ namespace Killendar.Screens
             Draw();
             dialog = Dialogs.Custom(app, title, body, below: Dialogs.Answers(
                 Dialogs.Cancel(app, () => app.Close(dialog)),
-                k.Act("tick", w["Btn_OK"],() => { app.Close(dialog); chosen(TimeSpan.FromMinutes(at)); })));
+                k.Act("tick", w["Btn_OK"],() => { app.Close(dialog); chosen(TimeSpan.FromMinutes(at)); })), isApart: false);
         }
     }
 }

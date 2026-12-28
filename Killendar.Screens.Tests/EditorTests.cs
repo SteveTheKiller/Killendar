@@ -181,7 +181,8 @@ namespace Killendar.Screens.Tests
             phone.App.Calendar.New();
             phone.Settle();
             phone.Tap(w["Phone_NewCategory"]);
-            phone.Tap(w["Color_" + color]);
+            string tile = w["Color_" + color];
+            phone.Tap(color == Palette.Accents[0] ? phone.App.Kit.Chosen(tile) : tile);   // a new one starts with the first color
             phone.Picture(picture);
             var name = (TextBox)phone.Find(w["Phone_Name"]);
             var label = name.GetVisualAncestors().OfType<Border>().First(b => b.MinHeight == 50);
