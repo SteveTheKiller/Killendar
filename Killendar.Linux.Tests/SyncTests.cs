@@ -242,6 +242,30 @@ namespace Killendar.Linux.Tests
             Assert.Equal(real.Window.Top, (await Taller((int)real.Window.Top + 20, 100)).Top, 1.0);
         }));
 
+        /// <summary>With the pages that come later, too: they change the height of a window that is already scaled.</summary>
+        [Fact]
+        public Task TheSyncWindowFollowsTheAppSize() => RealWindow.Run(async real =>
+        {
+            double before = KillerFamily.Windowing.DialogScale.Of(real.Window);
+            async Task<(Size First, Size Taller)> At(double scale)
+            {
+                KillerFamily.Windowing.DialogScale.SetAppSize(real.Window, scale); Size first = default, taller = default;
+                await InTheSyncWindow(real, async box =>
+                {
+                    await Sees(box, T("Str_Sync_OffHead")); first = box.ClientSize; RealWindow.Shoot(box, "sync-size-" + scale * 100);
+                    box.GetVisualDescendants().OfType<TextBox>().Single().Height = 90; RealWindow.Settle(); await Task.Delay(50); RealWindow.Settle(); taller = box.ClientSize;
+                });
+                return (first, taller);
+            }
+            try
+            {
+                var plain = await At(1); var large = await At(1.5);
+                Assert.Equal(plain.First.Width * 1.5, large.First.Width, 2.0); Assert.Equal(plain.First.Height * 1.5, large.First.Height, 2.0);
+                Assert.True(plain.Taller.Height > plain.First.Height + 20); Assert.Equal(plain.Taller.Height * 1.5, large.Taller.Height, 2.0);
+            }
+            finally { KillerFamily.Windowing.DialogScale.SetAppSize(real.Window, before); }
+        });
+
         /// <summary>After a yes to a calendar that another device offers.</summary>
         [Fact]
         public Task AnOfferedCalendarOpensAsOneOfItsOwn() => RealWindow.Run(real =>
