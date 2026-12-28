@@ -65,7 +65,8 @@ namespace Killendar.Tests
         {
             XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
             var xaml = XDocument.Load(Path.Combine(Root(), "Controls", "Controls.xaml"));
-            var styles = xaml.Descendants().Where(e => e.Name.LocalName == "Style")
+            // The file's own styles. A template can hold a style of its own, and two templates can use one name for it.
+            var styles = xaml.Root!.Elements().Where(e => e.Name.LocalName == "Style")
                 .Where(s => s.Attribute(x + "Key") != null)
                 .GroupBy(s => (string)s.Attribute(x + "Key")!).ToDictionary(g => g.Key, g => g.Single());
             foreach (string key in new[] { "PickerRow", "PickerGlyph", "PickerName", "PickerMeta" })

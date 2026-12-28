@@ -116,14 +116,17 @@ namespace Killendar.Tests
             LayoutDirection.Install();   // as App does: windows take their language's direction
             if (mode == "PointerRtl") LocaleManager.Apply(Locale.Ar);
             WorkSchedule.Load(null, null);
+            double tall = wheel || mode == "ShortYear" ? 560 : 900;
             var window = new MainWindow
             {
                 ShowInTaskbar = false, ShowActivated = false, WindowStartupLocation = WindowStartupLocation.Manual,
-                Left = -30000, Top = -30000, Width = 1000, Height = wheel || mode == "ShortYear" ? 560 : 900,
+                Left = -30000, Top = -30000, Width = 1000, Height = tall,
             };
             try
             {
                 window.Show();
+                // The app keeps the window inside its monitor, and a small one has no room for a whole year.
+                (window.Width, window.Height, window.Left, window.Top) = (1000, tall, -30000, -30000);
                 Settle();
                 var calendar = (CalendarController)Field(window, "_calendar")!;
                 var label = (TextBlock)window.FindName("PeriodLabel");

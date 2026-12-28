@@ -260,14 +260,14 @@ namespace Killendar.Tests
 
         private static void DangerButton()
         {
-            var paint = typeof(ConfirmDialog).GetMethod("PaintDanger", HiddenStatic)!;
+            // Red, but not in a Windows contrast theme, which keeps its own colors.
             foreach (bool contrast in new[] { false, true })
             {
                 var button = new Button();
-                button.Resources["DangerRed"] = Brushes.Red;
                 HighContrastResources.SetIsActive(button, contrast);
-                paint.Invoke(null, new object[] { button });
-                Assert.Equal(!contrast, button.Resources.Contains("OutlineRestBrush"));
+                KillerFamily.Theming.DangerButton.Paint(button);
+                Assert.Equal(!contrast, button.Resources.Contains("PrimaryButtonFaceBrush"));
+                Assert.Same(button.FindResource(contrast ? "OutlineButton" : "PrimaryButton"), button.Style);
             }
         }
 

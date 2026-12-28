@@ -256,6 +256,8 @@ namespace Killendar.Tests
                 foreach (double size in new[] { 1.25, 1.5 })
                 {
                     apply.Invoke(window, new object[] { size, false });
+                    // The app keeps the window inside its monitor, and on a small one there is no room for the tabs in the bar.
+                    (window.Width, window.Left, window.Top) = (1800, -30000, -30000);
                     Settle();
                     Assert.Equal(se98 ? Math.Ceiling(27 * size) : Math.Round(29 * size), barRow.ActualHeight, 1);
                     // 98SE's fill the bar, with 2 pixels over and under them at 100% and 3 at 125% and 150%.

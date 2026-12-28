@@ -83,11 +83,13 @@ namespace Killendar.Tests
                 var security = new SecurityController(host, store);
                 bool cancel = false;
                 int prompts = 0;
+                var answered = new HashSet<PasswordDialog>();   // an answered one is still there while it fades out
                 var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(20) };
                 timer.Tick += (_, _) =>
                 {
                     foreach (var dialog in app.Windows.OfType<PasswordDialog>().ToArray())
                     {
+                        if (!answered.Add(dialog)) continue;
                         prompts++;
                         ((PasswordBox)dialog.FindName("PwBox")).Password = "fixture key";
                         ((Button)dialog.FindName(cancel ? "CancelButton" : "OkButton"))

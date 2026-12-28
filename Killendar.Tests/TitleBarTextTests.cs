@@ -89,7 +89,7 @@ namespace Killendar.Tests
             string Key(string key) => defaults.Root!.Elements().Single(e => (string?)e.Attribute(X + "Key") == key).Value;
             Assert.Equal("29", Key("TitleBarGridLength"));
             Assert.Equal("0,0,4,0", Key("ContentPaneMargin"));
-            Assert.Contains("chrome.CaptionHeight = bar;", File.ReadAllText(Path.Combine(root, "Shell", "Chrome.Extras.cs")));
+            Assert.Contains("chrome.CaptionHeight = Math.Max(0, frame + _titleBarHeight - chrome.ResizeBorderThickness.Top);", File.ReadAllText(Path.Combine(root, "Shell", "Chrome.Extras.cs")));
             foreach (var theme in Directory.GetFiles(Path.Combine(root, "Themes"), "*.xaml"))
             {
                 var bar = System.Text.RegularExpressions.Regex.Match(File.ReadAllText(theme), "x:Key=\"TitleBarHeight\"[^>]*>([0-9.]+)<");

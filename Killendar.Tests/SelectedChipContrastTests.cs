@@ -116,8 +116,13 @@ namespace Killendar.Tests
                             Assert.Equal(30, root.ActualHeight);
                             chip.IsChecked = false;
                             root.UpdateLayout();
-                            Assert.Equal(((SolidColorBrush)app.FindResource("MutedTextBrush")).Color,
-                                ((SolidColorBrush)label.Foreground).Color);
+                            // Off it is the gray button, with that button's words, and they read on its gray.
+                            var off = ((SolidColorBrush)label.Foreground).Color;
+                            Assert.Equal(((SolidColorBrush)app.FindResource("SecondaryTextBrush")).Color, off);
+                            var gray = (Brush)app.FindResource("SecondaryFaceBrush");
+                            Assert.Equal(Describe(gray), Describe(face.Background));
+                            Assert.True(Contrast(off, gray is SolidColorBrush plain ? plain.Color : Average((GradientBrush)gray)) >= 4.5,
+                                theme + "/" + accent + " text that isn't selected needs more contrast.");
                             chip.IsChecked = true;
                             root.UpdateLayout();
                             checkedStates++;
