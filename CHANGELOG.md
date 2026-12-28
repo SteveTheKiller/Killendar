@@ -25,14 +25,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux with Wayland, the Orca screen reader finds Killendar, and on every desktop it speaks Killendar's messages, names each control as you move to it with the keyboard, and reads a button by its caption instead of its tooltip. The arrow keys walk the language and theme menus from the first press. On Windows too, the date and time that quick add reads from your text are announced when you stop typing.
 - On Linux, a reminder that closes while you type in the main window no longer takes the keyboard and your selection away. With Wayland, a new reminder brings the open reminder window back in front of the calendar.
 - On Linux, the tooltip of a button at the bottom of the screen opens above the pointer. It covered the button and took the click.
-- On Linux, you can size the window from every edge and corner, and with the arrow keys after you pick Size or Move in its menu (Alt+Space). With Wayland, Move still needs the mouse. On Windows too, the letters R, M, S, N, X and C pick from that menu.
+- On Linux, you can size the window from every edge and corner, and with the arrow keys after you pick Size or Move in its menu (Alt+Space). With Wayland, Move still needs the mouse, and right-clicks are no longer lost after you drag the window by its title bar. On Windows too, the letters R, M, S, N, X and C pick from that menu.
 - On Linux, a maximized window comes back maximized from the tray and still knows its normal size, and with Wayland, Killendar opens maximized if you closed it that way. Under X11, a minimized window that was tiled, or as tall as the screen, also comes back that way.
 - On Linux with a scaled display under X11, the window no longer jumps left when the side panel opens, and reminders appear in the bottom right corner.
 - On Linux in Arabic, Hebrew, Persian and Urdu, menus such as the theme and language menus open beside their buttons instead of a menu's width too far left, and right-click menus open at the pointer. A period behind a name or a number no longer jumps to its right, and the title bar's icon is no longer a mirror image.
 - On Linux, if Killendar was updated while its window was open, Update in About says so and what to do, instead of offering the same update again. When a new AppImage can't be put in place, the old one says so as it opens again.
 - On Linux, Killendar still starts at login after you move its folder or AppImage, once you've opened it from the new place.
 - On Linux, the clock, dates and first day of the week follow the region you picked, also when your desktop is in another language.
-- On Linux, a turn of the mouse wheel moves the calendar, lists and dialogs as far as on Windows. A drop-down list opens again on the first click after you've picked something, and a group of options is one Tab stop with arrow keys to move through it.
+- On Linux, a turn of the mouse wheel moves the calendar, lists and dialogs as far as on Windows. A drop-down list opens again on the first click after you've picked something and shows its choice in the new language after you change it, and a group of options is one Tab stop with arrow keys to move through it.
 - On Windows, the file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept the list empty for 8 seconds and then left most of it out. On Linux, folders bookmarked in KDE, network drives and shares opened in the file manager are listed too.
 - A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again. So does a second right-click beside the sidebar's icons.
 - On Windows, a click on the page right under the title bar no longer takes hold of the window.
@@ -66,6 +66,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, a copy run from a folder or an AppImage opens `.kcal` files with a double-click, as the packages do. It also offers itself for `.ics` files, and never takes them away from another calendar app.
 - On Windows and Linux, the sidebar's right-click card has Autohide rail: when the side panel is closed, its icons slide out of the window and come back over the calendar when the mouse rests at that edge.
 - On Windows and Linux, App Settings has an Animations switch, and dialogs, a new theme and the side panel's pages fade softly. With it off, everything appears at once.
+- On Windows and Linux, the keyboard map under `F1` works without a mouse: `Tab` goes through the keys in use, and the line below, which screen readers read too, says what each one does.
 - On Android, About links to the privacy policy.
 
 ## [2.0.1] - 2026-12-22

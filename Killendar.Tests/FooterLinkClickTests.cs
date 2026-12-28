@@ -28,6 +28,10 @@ namespace Killendar.Tests
         [InlineData("PortableClick")]
         [InlineData("KeyboardStops")]
         public void TheFooterLinksAnswer(string scenario) => ScratchUiProcess.Run(typeof(FooterLinkClickFixture), scenario);
+
+        /// <summary>The shortcuts card's keyboard map without a mouse. Killendar.Linux.Tests walks all of it with Tab.</summary>
+        [Fact]
+        public void ALitKeyOnTheMapAnswersTheKeyboard() => ScratchUiProcess.Run(typeof(FooterLinkClickFixture), "MapKeys");
     }
 
     public sealed class FooterLinkClickFixture
@@ -103,6 +107,23 @@ namespace Killendar.Tests
                     case "KeyboardStops":
                         foreach (var link in new[] { version, portable })
                             Assert.True(link.Focusable && KeyboardNavigation.GetIsTabStop(link), link.Text + " is not a Tab stop.");
+                        break;
+                    case "MapKeys":
+                        typeof(MainWindow).GetMethod("BuildKeyboardMap", HiddenInstance)!.Invoke(window, null);
+                        var map = (StackPanel)window.FindName("KsMapRows");
+                        var line = (TextBlock)map.Children[map.Children.Count - 1];
+                        var keys = map.Children.OfType<StackPanel>().SelectMany(row => row.Children.OfType<Border>()).Where(k => k.Child is Grid).ToList();
+                        var lit = keys.Where(k => ((Grid)k.Child).Children[2].Visibility == Visibility.Visible).ToList();   // the bar under it
+                        Assert.True(lit.Count > 10);
+                        Assert.Equal(lit, keys.Where(k => k.Focusable));
+                        foreach (var key in lit)
+                        {
+                            key.RaiseEvent(new KeyboardFocusChangedEventArgs(Keyboard.PrimaryDevice, 0, null, key) { RoutedEvent = Keyboard.GotKeyboardFocusEvent });
+                            Assert.Equal(line.Text, System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(key).GetName());
+                            Assert.NotEqual("", line.Text.Trim());
+                            key.RaiseEvent(new KeyboardFocusChangedEventArgs(Keyboard.PrimaryDevice, 0, key, null) { RoutedEvent = Keyboard.LostKeyboardFocusEvent });
+                            Assert.Equal(" ", line.Text);
+                        }
                         break;
                     default: throw new ArgumentOutOfRangeException(nameof(scenario), scenario, null);
                 }

@@ -419,7 +419,7 @@ namespace Killendar.Shell
             inner.Children.Add(actHost);
             inner.Children.Add(bar);
 
-            var key = new Border
+            var key = new KeyCap
             {
                 Width = KbUnit * w - 4, Height = 44, CornerRadius = new CornerRadius(4),
                 BorderThickness = new Thickness(1), Margin = new Thickness(0, 0, 4, 0),
@@ -445,13 +445,21 @@ namespace Killendar.Shell
                 bar.SetResourceReference(Shape.FillProperty, catKey);
                 bar.Visibility = Visibility.Visible;
 
+                // A bound key is a keyboard stop too: focus shows the same detail line as the pointer, and a screen
+                // reader reads that line as the key's name.
+                string spoken = b.Keys + "   " + Loc(b.LabelKey);
+                key.Focusable = true;
+                System.Windows.Automation.AutomationProperties.SetName(key, spoken);
+                key.GotKeyboardFocus += (_, _2) => _kbDetail?.Text = spoken;
+                key.LostKeyboardFocus += (_, _2) => _kbDetail?.Text = " ";
+
                 // Only a bound key lifts - dummies staying put is what makes the lit ones read as
                 // the interactive set.
                 var lift = new TranslateTransform();
                 key.RenderTransform = lift;
                 key.MouseEnter += (_, _2) =>
                 {
-                    _kbDetail?.Text = b.Keys + "   " + Loc(b.LabelKey);
+                    _kbDetail?.Text = spoken;
                     lift.BeginAnimation(TranslateTransform.YProperty,
                         new DoubleAnimation(-3, Controls.Anim.Length(Controls.Anim.LiftMs)));
                 };
@@ -470,5 +478,17 @@ namespace Killendar.Shell
             return key;
         }
 
+        /// <summary>A keycap on the map. A plain Border has no automation peer, so a bound key would never reach a
+        /// screen reader.</summary>
+        private sealed class KeyCap : Border
+        {
+#if NET48 || WINDOWS
+            protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() =>
+                new System.Windows.Automation.Peers.FrameworkElementAutomationPeer(this);
+#else
+            protected override Avalonia.Automation.Peers.AutomationPeer OnCreateAutomationPeer() =>
+                new Avalonia.Automation.Peers.ControlAutomationPeer(this);
+#endif
+        }
     }
 }

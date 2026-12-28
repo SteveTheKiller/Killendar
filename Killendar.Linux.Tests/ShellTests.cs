@@ -101,6 +101,65 @@ namespace Killendar.Linux.Tests
             void Toggle() => typeof(MainWindow).GetMethod("ToggleShortcutsOverlay", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(real.Window, null);
         });
 
+        /// <summary>The keyboard map without a mouse: Tab stops on a lit key, the line under the board says what the key does,
+        /// a screen reader reads the same, and a dark key is no stop.</summary>
+        [Fact]
+        public Task TheKeyboardMapWorksWithTheKeyboard() => RealWindow.Run(async real =>
+        {
+            const BindingFlags inside = BindingFlags.Instance | BindingFlags.NonPublic;
+            var card = real.Named<Grid>("ShortcutsOverlay");
+            string? before = Settings.Get("ShortcutsMapView");
+            Settings.Set("ShortcutsMapView", "1");
+            Toggle();
+            try
+            {
+                await RealWindow.Until(() => card.IsVisible && card.Opacity == 1, "the shortcuts card");
+                var map = real.Named<StackPanel>("KsMapRows");
+                foreach (var (layer, lit) in new[] { ("Base", "M"), ("Ctrl", "F"), ("Alt", "A"), ("CtrlShift", "M"), ("AltShift", "G") })
+                {
+                    typeof(MainWindow).GetMethod($"KsLayer{layer}_Click", inside)!.Invoke(real.Window, [real.Window, new Avalonia.Interactivity.RoutedEventArgs()]);
+                    RealWindow.Settle();
+                    real.Named<Button>("KsLayerAltShift").Focus(Avalonia.Input.NavigationMethod.Tab);
+                    var walked = new List<string>();
+                    while (true)
+                    {
+                        Avalonia.Headless.HeadlessWindowExtensions.KeyPressQwerty(real.Window, Avalonia.Input.PhysicalKey.Tab, Avalonia.Input.RawInputModifiers.None);
+                        RealWindow.Settle();
+                        if (real.Window.FocusManager!.GetFocusedElement() is not Border key || !Avalonia.VisualTree.VisualExtensions.IsVisualAncestorOf(map, key)) break;
+                        string line = ((TextBlock)map.Children[^1]).Text!;
+                        Assert.Equal(line, Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement(key).GetName());
+                        walked.Add(Cap(key) + ": " + line);
+                        if (walked.Count == 2 && layer == "Base") real.Shoot("map-focus");
+                    }
+                    Assert.Contains(walked, w => w.StartsWith(lit + ": ", StringComparison.Ordinal));
+                    var keys = map.Children.OfType<StackPanel>().SelectMany(row => row.Children.OfType<Border>()).Where(k => k.Child is Grid).ToList();
+                    Assert.Equal(keys.Count(k => ((Grid)k.Child!).Children[^1].IsVisible), walked.Count);   // the bar under a lit key
+                    Assert.Equal(" ", ((TextBlock)map.Children[^1]).Text);
+                }
+            }
+            finally
+            {
+                typeof(MainWindow).GetMethod("KsLayerBase_Click", inside)!.Invoke(real.Window, [real.Window, new Avalonia.Interactivity.RoutedEventArgs()]);
+                Toggle();
+                Settings.Set("ShortcutsMapView", before ?? "0");
+            }
+            await RealWindow.Until(() => !card.IsVisible, "the card to go");
+
+            void Toggle() => typeof(MainWindow).GetMethod("ToggleShortcutsOverlay", inside)!.Invoke(real.Window, null);
+            static string? Cap(Border key) => ((TextBlock)((Grid)key.Child!).Children[0]).Text;
+        });
+
+        /// <summary>A closed drop-down list shows its choice in the new language.</summary>
+        [Fact]
+        public Task AClosedListFollowsTheLanguage() => RealWindow.Run(real =>
+        {
+            var item = new ComboBoxItem { Content = "None" };
+            var list = new ComboBox { Items = { item }, SelectedIndex = 0 };
+            Assert.Equal("None", list.SelectionBoxItem);
+            item.Content = "Keine";
+            Assert.Equal("Keine", list.SelectionBoxItem);
+        });
+
         /// <summary>The menu is as wide as its longest name, so no language cuts one off.</summary>
         [Fact]
         public Task EveryThemeNameFitsTheMenuInEveryLanguage() => RealWindow.Run(async real =>

@@ -51,7 +51,12 @@ public partial class App : Application
         FollowThemeVariant();
         ThemeManager.ThemeChanged += FollowThemeVariant;
         KillerFamily.Compat.TreeExtensions.TrackInput();
-        if (OnWayland) KillerFamily.Accessibility.ScreenReader.StartOnWayland();
+        KillerFamily.Compat.SelectedText.Track();
+        if (OnWayland)
+        {
+            KillerFamily.Accessibility.ScreenReader.StartOnWayland();
+            KillerFamily.Compat.WaylandPointer.Start();
+        }
         AltDrag.Register();        // Alt+drag moves and sizes any window, as on Windows
         TextInputMenu.Register();   // family menu on every text box
         KillerFamily.Controls.WheelNotch.Register();   // the wheel moves every view as far as on Windows
