@@ -139,6 +139,8 @@ namespace Killendar.Tests
                     case "SpaceLetGoInAMenu": SpaceLetGoInAMenu(window, calendar); break;
                     case "OneMovePerFrame": OneMovePerFrame(window, calendar); break;
                     case "NoIdleShadow": NoIdleShadow(window, calendar); break;
+                    case "CardFocusF1": CardFocus(window, System.Windows.Input.Key.F1); break;
+                    case "CardFocusF12": CardFocus(window, System.Windows.Input.Key.F12); break;
                     case var _ when wheel: Wheel(window, calendar, mode); break;
                     default: ArrowsPointOutward(window, calendar); Pointer(window, calendar, label); break;
                 }
