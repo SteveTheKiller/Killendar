@@ -69,6 +69,8 @@
   <PropertyGroup Condition="'$(ForPlay)' == 'true'">
     <DefineConstants>$(DefineConstants);FOR_PLAY</DefineConstants>
     <AndroidPackageFormat>aab</AndroidPackageFormat>
+    <!-- Otherwise the bundle names the folder that each picture and text came from on the computer that built it. -->
+    <AndroidAapt2LinkExtraArgs>--exclude-sources</AndroidAapt2LinkExtraArgs>
     <ApplicationVersion>$(ApplicationVersion)$(PlayUpload.PadLeft(2, '0'))</ApplicationVersion>
     <OutputPath>bin\ForPlay\</OutputPath>
     <IntermediateOutputPath>obj\ForPlay\</IntermediateOutputPath>

@@ -8,7 +8,7 @@ namespace Killendar.Shell
     /// APP-OWNED: what Killendar adds to the shared About core (Shell/About.cs): Copy diagnostics,
     /// the Start with Windows and Close to tray values for App Settings (Shell/AppSettings.cs),
     /// the frame dimming behind an open overlay and the What's new card's hooks.
-    /// Kept out of the kit drift check (KillerHarness family/kit-owned.json).
+    /// Not compared with the kit's file of the same name, because all of it is Killendar's own.
     /// </summary>
     public partial class MainWindow : IAboutStartup, IAboutTray
     {
