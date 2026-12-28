@@ -19,6 +19,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Windows, Killendar opens at its earlier size after you close it while it's minimized, instead of tiny. After you close it maximized, Restore shrinks the window again.
 - On Android, a reminder that you haven't answered is shown again after an update of the app, instead of being gone for good. On Android 16, a reminder also rings when an earlier one is still showing.
 - On Windows, with Killendar installed both for you and for everyone, removing one copy leaves the other its desktop icon, its file types and whether it starts with Windows. They were lost.
+- On Windows, Killendar opens again when an update is refused after it has closed, because another install is running or the installed copy has changed.
 - On Windows, a fast spin of the mouse wheel scrolls the calendar, lists and dialogs the whole way, instead of losing turns while Killendar is busy. Each turn also moves the agenda, week, day and year views further.
 - On Linux with Wayland, the Orca screen reader finds Killendar, and on every desktop it speaks Killendar's messages, names each control as you move to it with the keyboard, and reads a button by its caption instead of its tooltip. The arrow keys walk the language and theme menus from the first press. On Windows too, the date and time that quick add reads from your text are announced when you stop typing.
 - On Linux, a reminder that closes while you type in the main window no longer takes the keyboard and your selection away. With Wayland, a new reminder brings the open reminder window back in front of the calendar.
@@ -53,7 +54,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Windows and Linux, Film Grain in the 98SE theme is on every white area, such as the month and the text boxes. The gray surfaces stay clean. In every theme, turning Film Grain off also clears the Agenda and Year views.
 - On Windows and Linux, the view tabs in the title bar are all one width and use the room it has. The 98SE theme has them there too, and at every width its open tab is one gray surface with the toolbar, under Windows 98's raised edge. In every theme, the whole title bar grows when you enlarge the app, with its icon, name and buttons, and the 98SE theme's buttons fill it and are drawn sharp at every size.
 - The app icon is redrawn, a little larger and with thicker red drips, and sharp at every size. Calendar files have an icon of their own.
-- On Windows and Linux, Date settings, Rename, Categories, Delete, Portable folder and Rolling weeks have icons that show what they do.
+- On Windows and Linux, Date settings, Rename, Duplicate, Categories, Delete, Portable folder and Rolling weeks have icons that show what they do.
 
 ### Added
 
