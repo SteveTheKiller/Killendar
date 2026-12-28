@@ -18,7 +18,7 @@ var I18N = {
     en: {
       "package_install_intro": "Or install from your terminal:",
       // ---- index.html ----
-      tag: "A calendar with optional encryption, no account and no synchronization.",
+      tag: "A calendar with optional encryption and encrypted sync between your devices.",
       b1h: "Encrypted, if you want it",
       b1a: "Set a password and the file is <b>encrypted at rest</b> with SQLCipher.",
       b1b: "AES-256, per-page HMAC-SHA512, SQLCipher's own key derivation.",
@@ -36,7 +36,7 @@ var I18N = {
       b3d: "Fourteen themes, 28 languages, single-key shortcuts.",
       dl: "Download", dlwin: "Download for Windows", gh: "Source on GitHub",
       navTech: "Technical", navAbout: "About",
-      note: "Install or run portable. Free, open source, GPLv3.<br>No account, no subscription, no sync service.<br>No telemetry is sent and no ads... ever.",
+      note: "Install or run portable. Free, open source, GPLv3.<br>Sync pairs your devices with a code.<br>Everything is encrypted before it leaves them.",
       feats: "What it does",
       f1h: "Month, week, day, agenda",
       f1p: "Overlapping appointments lay out side by side in lanes, so a double-booked hour shows both.\nAll-day entries get their own strip above the hour grid. Month view zooms from one to six weeks and keeps multi-day runs connected.",
@@ -64,7 +64,7 @@ var I18N = {
       maker_p1: "I'm <b>Steve the Killer</b>. Six years as a full-stack developer, eight years as a field technician across several companies, and now I work on an MSP's internal AI engineering team, so writing the tool I need comes as naturally to me as fixing the machine in front of me.",
       maker_p2: "Killendar sat on my drive for a while as a thing I had made for myself. Every calendar I could have used instead wanted an account, and I did not want to hand a login to something whose only job is to remember that the dentist is on Thursday. So the app that had no killer feature turned out to have one after all: it does not want anything from you.",
       app_h: "The app",
-      app_p1: "<b>Killendar</b> is a native Windows calendar that ships as a single self-contained executable. Install it or run it portable. There is no service to register, no account, and no subscription. Hand someone the .exe and they have a calendar.",
+      app_p1: "<b>Killendar</b> is a native Windows calendar that ships as a single self-contained executable. Install it or run it portable. Hand someone the .exe and they have a calendar.",
       app_p2: "Your appointments live in one <b>.kcal</b> file in your own profile. It is an ordinary SQLite database, so it is yours to read, back up, move, or open with any SQLite tool. Set a password and the whole file is encrypted at rest with SQLCipher; leave it off and it stays plain SQLite. Either way nothing leaves the machine, because there is nowhere for it to go.",
       app_p3: "It does month, week, day, agenda and year views, color categories you define yourself, and iCalendar import and export so whatever you put in can come back out. Fourteen themes, 28 languages, and a keyboard shortcut for everything, because a tool you have to go looking for with the mouse costs you the time it was meant to save.",
       app_p4: "Much of what it does next will be driven by what people ask for. The <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> page is open to anyone, and suggestions genuinely shape where it goes. Killendar is free software under the <b>GPL-3.0</b> license, and the <a href=\"technical.html\">Technical</a> page has the deep details.",
@@ -3588,10 +3588,10 @@ if (I18N["pt"]) Object.assign(I18N["pt"], {
 
 // Current release site facts.
 Object.assign(I18N["en"], {
-  "tag": "A calendar with optional encryption, no account and no synchronization.",
+  "tag": "A calendar with optional encryption and encrypted sync between your devices.",
   "b2c": "Unencrypted .kcal files can be opened with SQLite tools. Encrypted files require SQLCipher and the password.",
   "tk_4": "Unencrypted .kcal files can be opened with SQLite tools. Encrypted files require SQLCipher and the password.",
-  "app_p2": "Unencrypted .kcal files can be opened with SQLite tools. Encrypted files require SQLCipher and the password. App data is processed locally, with no telemetry or automatic uploads. Update checks, downloads and network features you choose to use make external connections.",
+  "app_p2": "Unencrypted .kcal files can be opened with SQLite tools. Encrypted files require SQLCipher and the password. App data is processed locally. Update checks, downloads and network features you choose to use make external connections.",
   "f6p": "Every theme switchable while it runs. Dark, Light, Black, 98SE and Trash Polka each take eight accent hues, so there are 49 looks in all. Single-key\nshortcuts that stand down while you are typing in a field. The theme menu can turn Film Grain on or off."
 });
 Object.assign(I18N["vi"], {

@@ -5,7 +5,13 @@
   </picture></a>
 </p>
 
-Free and open-source calendar for Windows, Linux, and Android with optional encrypted sync, no account, and no telemetry. Month, week, day, agenda and year views, repeating appointments, color categories, iCalendar import and export, and optional AES-256 encryption at rest. Your appointments live in a single `.kcal` file on your own machine - an ordinary SQLite database until you put a password on it. On Windows, install or run portable: a single EXE, about 6.7 MB, with no runtime install required.
+Free and open-source calendar for Windows, Linux, and Android, with encryption and encrypted sync when you want them.
+
+- **Views:** month, week, day, agenda and year, with repeating appointments and color categories.
+- **One file you own:** your appointments live in a single `.kcal` file on your own machine. It is an ordinary SQLite database until you put a password on it, and then the whole file is encrypted with AES-256.
+- **Sync:** pair your devices with a code. Everything is encrypted before it leaves the device.
+- **Import and export:** iCalendar, both ways.
+- **Install or run portable:** on Windows it is a single EXE, about 6.7 MB, that brings everything it needs.
 
 How importing, repeats, reminders, backups, privacy and the command line work is in the [guide](docs/guide.md). Internals, formats, storage details, and limits live on the [technical page](https://killendar.net/technical.html).
 
@@ -26,13 +32,14 @@ How importing, repeats, reminders, backups, privacy and the command line work is
 - Color categories you define, painting every view; a work week from your own work days, with time off shaded, and a grid density control down to quarter hours
 - Import and export in the formats people actually hand you: iCalendar (.ics, RFC 5545) both ways, CSV in Outlook's column format both ways, saved email invites (.eml) in, and a themed web page out in Month, Week, Day or Agenda layout with a print stylesheet
 - Optional encryption: the lock button puts a password on a Killendar and it is encrypted at rest with SQLCipher (AES-256, per-page HMAC-SHA512); opt-in, so no password means a plain readable SQLite file
-- Sync between your computers and phones, off until you turn it on: end-to-end encrypted, with no account, paired by a code and brought back with a recovery code
+- Sync between your computers and phones, off until you turn it on: paired by a code, encrypted before anything leaves the device, and brought back with a recovery code
 - As many Killendars as you like - work, on-call, family - each its own `.kcal` file with its own password or none; keep them in the default profile folder, another folder you choose, or beside the portable executable; show others beside the open one, each in its own color and read only
 - Fourteen themes - Dark, Light, Black, 98SE, Trash Polka, Blood, Greed, Cyanotic, Ectoplasm, Decay, Mourning, Sepulchre, Delirium and Malaise - five of them (Dark, Light, Black, 98SE and Trash Polka) take eight accent hues each, so 49 looks in all; the file picker has Killer icons, or your system's own if you switch them off; 28 languages switchable without a restart, with Arabic, Hebrew, Persian and Urdu laid out right to left (contribute via `TRANSLATING.md`)
 - Keyboard driven with single-key shortcuts; full keyboard shortcut overlay on F1 with list and visual keyboard views
 - Runs portable, or self-installs per-user (no UAC) or machine-wide (`/silent` for scripted deployment); uninstalls cleanly and never deletes your appointments
 - Verified code signing shown in the About card, checked with WinVerifyTrust rather than just read off the file
-- No account and no telemetry. Without sync, the only connection it makes on its own is a check for updates at startup on Windows and Linux, which you can turn off in App Settings (Ctrl+,). Copy diagnostics in About gives a support report with no appointment content, names, addresses or paths, and sends nothing
+- Without sync, the only connection it makes on its own is a check for updates at startup on Windows and Linux, which you can turn off in App Settings (Ctrl+,)
+- Copy diagnostics in About gives you a support report to paste where you choose: the version, your settings and how many appointments there are, never what is in them
 
 ## Screenshots
 

@@ -68,7 +68,7 @@ Killendar does not send reminders by email, and on Windows and Linux it cannot r
 
 ## Sync
 
-Sync keeps a Killendar the same on your Windows and Linux computers and Android phones. It is off until you turn it on, for each Killendar by itself, and needs no account.
+Sync keeps a Killendar the same on your Windows and Linux computers and Android phones. You pair them with a code, and everything is encrypted before it leaves the device. It is off until you turn it on, for each Killendar by itself.
 
 - **Turn it on** with the button beside the lock, or beside the calendar's name on a phone.
 - **Add a device.** Scan the code with the phone's camera, or open Sync on the other device and type the code. A code works once and for 10 minutes, and you confirm the new device on the first one.
@@ -88,7 +88,7 @@ Everything is encrypted on your device before it is sent, and only your devices 
 
 ## Privacy
 
-- No account and no telemetry. Your appointments leave your computer only if you export them or turn on sync, and sync encrypts them first.
+- Your appointments stay on your computer until you export them or turn on sync, and sync encrypts them first.
 - Without sync, the only connection Killendar makes on its own is a check for updates at startup. You can turn it off in App Settings (Ctrl+,).
 - **Address suggestions** in the location box use the Photon service from Komoot and are off until you turn them on in App Settings (Ctrl+,). When on, what you type in the location box is sent to Photon.
 - **Copy diagnostics** in About copies a short report for a support request: the version, Windows, your settings and how many appointments, repeats, reminders and backups there are. It contains no appointment text, names, attendee addresses, passwords, file or folder paths, or links, and Killendar sends nothing. You paste it where you choose.

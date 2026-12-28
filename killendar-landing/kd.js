@@ -572,7 +572,7 @@
   function eggText() {
     var l = read('kcal-lang') || 'en';
     return (I18N[l] && I18N[l].egg) ||
-      'No account. No telemetry. No ads.';
+      'Your calendar. Your file. Your password.';
   }
 
   function defaultLang() {
