@@ -92,6 +92,7 @@ namespace Killendar.Screens
                 _ink = Ink.Has(palette) ? new Ink(palette, Host.Log) : null;
                 DrawInk();
             }
+            Grain.IsOn = Options.Is(Grain.Setting, true);
             return new Kit(palette, new Words(Settings.Get("Locale") ?? Words.For(Host.Region)), _ink);
         }
 

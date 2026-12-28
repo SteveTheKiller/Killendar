@@ -87,6 +87,15 @@ namespace Killendar.Screens.Tests
         }, () => { Busy(); Settings.Set("Theme", theme); });
 
         [Fact]
+        public async Task TheFilmGrainStaysAsItWasLeftWhenTheAppStartsAgain()
+        {
+            // The grain itself doesn't know the setting: every start of the app has to hand it over, off and on.
+            foreach (bool on in new[] { false, true })
+                await Phone.Run(phone => Assert.Equal(on, ColorsIn(phone, new PixelRect(60, 640, 1, 50)) > 10),
+                    () => { Busy(); Settings.Set("Theme", "Dark"); Settings.Set("FilmGrain", on ? "1" : "0"); });
+        }
+
+        [Fact]
         public Task ACategoryGetsAnyColorByItsNumber() => Phone.Run(phone =>
         {
             Open(phone, "Cat_Title");

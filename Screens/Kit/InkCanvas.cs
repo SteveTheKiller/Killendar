@@ -4,10 +4,11 @@ using M = Avalonia.Media;
 
 // Controls/TrashPolkaInk.cs draws the Trash Polka ink with the Windows app's drawing types. These are
 // the few of them it uses, under their own names and drawing with Avalonia, so that the same file draws
-// the same picture here and there is one copy of it.
+// the same picture here and there is one copy of it. WpfTypes.cs has the rest, for the flags and the grain.
 
 namespace Killendar.Services
 {
+    /// <summary>Services/GradientPoint.cs for the drawing types below, whose gradients always run in 0 to 1.</summary>
     internal static class GradientPoint
     {
         internal static System.Windows.Point At(double x, double y) => new(x, y);
@@ -47,7 +48,8 @@ namespace System.Windows
 
 namespace System.Windows.Media
 {
-    internal readonly record struct Color(byte A, byte R, byte G, byte B)
+    // Public because Controls/SpokenColor.cs is, in the apps that say a color's name.
+    public readonly record struct Color(byte A, byte R, byte G, byte B)
     {
         public static Color FromArgb(byte a, byte r, byte g, byte b) => new(a, r, g, b);
         public static Color FromRgb(byte r, byte g, byte b) => new(255, r, g, b);
@@ -185,31 +187,39 @@ namespace System.Windows.Media
 
     internal sealed class DrawingContext(List<Action<M.DrawingContext>> steps) : IDisposable
     {
-        // What was pushed last and still has to be popped: its effect and its steps.
-        private sealed record Layer(Func<M.DrawingContext, IDisposable> Begin)
+        // What was pushed last and still has to be popped: its effect, its steps, and the area they cover.
+        private sealed class Layer(Func<M.DrawingContext, A.Rect, IDisposable> begin)
         {
+            internal readonly Func<M.DrawingContext, A.Rect, IDisposable> Begin = begin;
             internal readonly List<Action<M.DrawingContext>> Steps = [];
+            internal A.Rect Covers;
         }
 
         private readonly Stack<Layer> _layers = [];
 
-        private void Add(Action<M.DrawingContext> step) => (_layers.TryPeek(out var layer) ? layer.Steps : steps).Add(step);
+        private void Add(Action<M.DrawingContext> step, A.Rect covers = default)
+        {
+            if (!_layers.TryPeek(out var layer)) { steps.Add(step); return; }
+            layer.Steps.Add(step);
+            layer.Covers = layer.Covers == default ? covers : layer.Covers.Union(covers);
+        }
 
-        public void PushClip(RectangleGeometry area) => _layers.Push(new(to => to.PushClip(area.Area.Here)));
-        public void PushOpacity(double opacity) => _layers.Push(new(to => to.PushOpacity(opacity)));
-        public void PushTransform(RotateTransform turn) => _layers.Push(new(to => to.PushTransform(turn.Here)));
-        public void PushOpacityMask(Brush mask, Rect area) => _layers.Push(new(to => to.PushOpacityMask(mask.Here, area.Here)));
+        public void PushClip(RectangleGeometry area) => _layers.Push(new((to, _) => to.PushClip(area.Area.Here)));
+        public void PushOpacity(double opacity) => _layers.Push(new((to, _) => to.PushOpacity(opacity)));
+        public void PushTransform(RotateTransform turn) => _layers.Push(new((to, _) => to.PushTransform(turn.Here)));
+        public void PushOpacityMask(Brush mask, Rect area) => _layers.Push(new((to, covers) => to.PushOpacityMask(mask.Here, covers == default ? area.Here : covers)));
 
         public void Pop()
         {
             var layer = _layers.Pop();
-            Add(to => { using (layer.Begin(to)) foreach (var step in layer.Steps) step(to); });
+            Add(to => { using (layer.Begin(to, layer.Covers)) foreach (var step in layer.Steps) step(to); });
         }
 
-        public void DrawRectangle(Brush? fill, Pen? line, Rect area) => Add(to => to.DrawRectangle(fill?.Here, line?.Here, area.Here));
+        public void DrawRectangle(Brush? fill, Pen? line, Rect area) => Add(to => to.DrawRectangle(fill?.Here, line?.Here, area.Here), area.Here);
         public void DrawEllipse(Brush? fill, Pen? line, Point center, double x, double y) => Add(to => to.DrawEllipse(fill?.Here, line?.Here, center.Here, x, y));
         public void DrawGeometry(Brush? fill, Pen? line, Geometry shape) => Add(to => to.DrawGeometry(fill?.Here, line?.Here, shape.Here));
-        public void DrawLine(Pen pen, Point from, Point end) => Add(to => to.DrawLine(pen.Here, from.Here, end.Here));
+        public void DrawLine(Pen pen, Point from, Point end) =>
+            Add(to => to.DrawLine(pen.Here, from.Here, end.Here), new A.Rect(from.Here, end.Here).Normalize().Inflate(pen.Thickness / 2));
 
         public void Dispose() { while (_layers.Count > 0) Pop(); }
     }
