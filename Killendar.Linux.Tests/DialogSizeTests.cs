@@ -133,6 +133,51 @@ namespace Killendar.Linux.Tests
             finally { WorkAreaFit.Monitors = monitors; DialogScale.SetAppSize(real.Window, before); }
         });
 
+        /// <summary>A tooltip is a window of its own as well, and is drawn at the app's size.</summary>
+        [Fact]
+        public Task ATooltipFollowsTheAppSize() => RealWindow.Run(async real =>
+        {
+            var owner = real.Named<Button>("KillendarsButton");
+            object? kept = ToolTip.GetTip(owner);
+            var monitors = WorkAreaFit.Monitors;
+            ToolTip? shown = null;
+            using var seen = Control.LoadedEvent.AddClassHandler<ToolTip>((tip, _) => shown = tip);
+            try
+            {
+                WorkAreaFit.Monitors = _ => [new(new PixelRect(0, 0, 1920, 1080), new PixelRect(0, 0, 1920, 1040), 1)];
+                Size plain = await Tip("Delete the calendar"), again = await Tip("Delete the calendar");
+                Assert.Equal(plain, again);
+                foreach (double scale in new[] { 1.5, 2.5 })
+                {
+                    DialogScale.SetAppSize(real.Window, scale);
+                    foreach (string _ in new[] { "first", "opened again" })
+                    {
+                        Size large = await Tip("Delete the calendar");
+                        Assert.True(Math.Abs(large.Width - plain.Width * scale) < 3 && Math.Abs(large.Height - plain.Height * scale) < 3, $"{large} at {scale}, {plain} at 100%");
+                    }
+                }
+                Size most = await Tip(string.Join(" ", Enumerable.Repeat("Every appointment in it goes too.", 45)));
+                Assert.True(most.Height <= 1040 && most.Width <= 1920, $"{most} doesn't fit the screen");
+                DialogScale.SetAppSize(real.Window, 1);
+                Assert.Equal(plain, await Tip("Delete the calendar"));
+            }
+            finally { WorkAreaFit.Monitors = monitors; ToolTip.SetIsOpen(owner, false); ToolTip.SetTip(owner, kept); }
+
+            async Task<Size> Tip(string text)
+            {
+                shown = null;
+                ToolTip.SetTip(owner, text);
+                ToolTip.SetIsOpen(owner, true);
+                await RealWindow.Until(() => shown != null, "the tooltip");
+                for (int i = 0; i < 6; i++) { RealWindow.Settle(); await Task.Delay(20); }
+                Size size = shown!.Bounds.Size;
+                RealWindow.Settle();
+                ToolTip.SetIsOpen(owner, false);
+                RealWindow.Settle();
+                return size;
+            }
+        });
+
         private static double Number(string key) => Math.Round(double.Parse(ThemeManager.GetSetting(key)!, CultureInfo.InvariantCulture));
 
         private static ConfirmDialog Question(RealWindow real)
