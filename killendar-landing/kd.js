@@ -561,10 +561,9 @@
     var title = root.getAttribute('data-en-title');
     var page = location.pathname.split('/').pop();
     if (l !== 'en') {
-      if (/^about/.test(page) && dict.navAbout) title = plain(dict.navAbout) + ' - Killendar';
-      else if (/^technical/.test(page) && dict.navTech) title = plain(dict.navTech) + ' - Killendar';
-      else if (/^privacy/.test(page) && dict.pp_h) title = plain(dict.pp_h) + ' - Killendar';
-      else if (!/^mcp/.test(page) && dict.tag) title = 'Killendar - ' + plain(dict.tag);
+      var words = /^about/.test(page) ? dict.navAbout : /^technical/.test(page) ? dict.navTech :
+        /^privacy/.test(page) ? dict.title_privacy : /^mcp/.test(page) ? '' : dict.title_home;
+      if (words) title = 'Killendar | ' + plain(words);
     }
     document.title = title;
   }

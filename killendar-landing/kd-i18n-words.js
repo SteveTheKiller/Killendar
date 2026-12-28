@@ -204,4 +204,40 @@
     if (words.app_p1) words.app_p1 = words.app_p1.replace(own[5], "");
     if (words.app_p2) words.app_p2 = words.app_p2.replace(own[6], own[7]);
   });
+
+  // What stands after "Killendar | " in the title of the front page and of the privacy page. The other pages use their menu words.
+  var titles = {
+    "es": ["Calendario cifrado gratuito", "Privacidad"],
+    "fr": ["Calendrier chiffré gratuit", "Confidentialité"],
+    "de": ["Kostenloser verschlüsselter Kalender", "Datenschutz"],
+    "it": ["Calendario cifrato gratuito", "Privacy"],
+    "pt": ["Calendário criptografado gratuito", "Privacidade"],
+    "nb": ["Gratis kryptert kalender", "Personvern"],
+    "sv": ["Gratis krypterad kalender", "Integritet"],
+    "pl": ["Darmowy szyfrowany kalendarz", "Prywatność"],
+    "cs": ["Bezplatný šifrovaný kalendář", "Soukromí"],
+    "hu": ["Ingyenes titkosított naptár", "Adatvédelem"],
+    "sl": ["Brezplačen šifriran koledar", "Zasebnost"],
+    "tr": ["Ücretsiz şifreli takvim", "Gizlilik"],
+    "ru": ["Бесплатный зашифрованный календарь", "Конфиденциальность"],
+    "uk": ["Безкоштовний зашифрований календар", "Конфіденційність"],
+    "kk": ["Тегін шифрланған күнтізбе", "Құпиялық"],
+    "vi": ["Lịch mã hóa miễn phí", "Quyền riêng tư"],
+    "id": ["Kalender terenkripsi gratis", "Privasi"],
+    "ja": ["無料の暗号化カレンダー", "プライバシー"],
+    "ko": ["무료 암호화 캘린더", "개인정보"],
+    "zh-CN": ["免费加密日历", "隐私"],
+    "zh-TW": ["免費加密行事曆", "隱私權"],
+    "bn": ["বিনামূল্যের এনক্রিপ্টেড ক্যালেন্ডার", "গোপনীয়তা"],
+    "hi": ["मुफ़्त एन्क्रिप्टेड कैलेंडर", "गोपनीयता"],
+    "ar": ["تقويم مشفّر مجاني", "الخصوصية"],
+    "he": ["לוח שנה מוצפן בחינם", "פרטיות"],
+    "fa": ["تقویم رمزگذاری‌شده‌ی رایگان", "حریم خصوصی"],
+    "ur": ["مفت انکرپٹڈ کیلنڈر", "رازداری"]
+  };
+  Object.keys(titles).forEach(function (locale) {
+    if (!I18N[locale]) return;
+    I18N[locale].title_home = titles[locale][0];
+    I18N[locale].title_privacy = titles[locale][1];
+  });
 }());
