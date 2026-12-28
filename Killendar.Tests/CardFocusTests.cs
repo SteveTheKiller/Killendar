@@ -4,7 +4,9 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Input;
+using Killendar.Features;
 using Killendar.Shell;
+using Killendar.Views;
 using Xunit;
 
 namespace Killendar.Tests
@@ -18,10 +20,58 @@ namespace Killendar.Tests
         [InlineData("CardFocusF1")]
         [InlineData("CardFocusF12")]
         public void AClosedCardLeavesNoFocusRing(string mode) => ScratchUiProcess.Run(typeof(HandPanFixture), mode);
+
+        // Tab goes through each view. What it reaches has the ring, but nothing as large as a list or a day's column does.
+        [Fact]
+        public void NoPaneHasAFocusRing() => ScratchUiProcess.Run(typeof(HandPanFixture), "PaneFocus");
     }
 
     public sealed partial class HandPanFixture
     {
+        private static void PaneFocus(MainWindow window, CalendarController calendar)
+        {
+            window.Activate();
+            foreach (string name in new[] { "Month", "Week", "Day", "Agenda", "Year" })
+            {
+                calendar.SelectView(name);
+                calendar.GoTo(new DateTime(2026, 12, 23));
+                Settle();
+                var reached = new System.Collections.Generic.HashSet<string>();
+                bool column = false;
+                int ringed = 0;
+                for (int press = 0; press < 80; press++)
+                {
+                    SendKey(window, Key.Tab, down: true);
+                    SendKey(window, Key.Tab, down: false);
+                    Settle();
+                    if (Keyboard.FocusedElement is not FrameworkElement at) continue;
+                    reached.Add(at.GetType().Name);
+                    var rings = Descendants(window).OfType<KillerFamily.Accessibility.FocusRing>().Where(ring => ring.IsVisible && !ring.ContrastOnly).ToList();
+                    ringed += rings.Count;
+                    foreach (var ring in rings)
+                        Assert.True(ring.ActualHeight < 300, $"{name}: a frame {ring.ActualWidth:0} by {ring.ActualHeight:0} around {at.GetType().Name}");
+                    if (at is not CalendarKeyboard.SlotCanvas || column) continue;
+                    column = true;
+                    Picture(window, "pane-focus-" + name);
+                }
+                Assert.True(ringed > 30,$"{name}: Tab showed {ringed} rings on {string.Join(", ", reached)}");
+                Assert.Equal(name is "Week" or "Day", column);
+            }
+        }
+
+        private static void Picture(Window window, string name)
+        {
+            if (Environment.GetEnvironmentVariable("KILLENDAR_SNAPSHOTS") is not { Length: > 0 } folder) return;
+            // The rings lie in the window's own layer, beside its content.
+            var all = (FrameworkElement)System.Windows.Media.VisualTreeHelper.GetChild(window, 0);
+            var drawn = new System.Windows.Media.Imaging.RenderTargetBitmap((int)all.ActualWidth, (int)all.ActualHeight, 96, 96, System.Windows.Media.PixelFormats.Pbgra32);
+            drawn.Render(all);
+            var png = new System.Windows.Media.Imaging.PngBitmapEncoder();
+            png.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(drawn));
+            using var file = System.IO.File.Create(System.IO.Path.Combine(folder, name + ".png"));
+            png.Save(file);
+        }
+
         private static void CardFocus(MainWindow window, Key key)
         {
             var card = (UIElement)window.FindName(key == Key.F1 ? "ShortcutsOverlay" : "AboutOverlay");

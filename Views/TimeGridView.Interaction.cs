@@ -165,7 +165,8 @@ namespace Killendar.Views
                 canvas.BringIntoView(new Rect(0, y, 1, slot));
                 canvas.Announce();
             }
-            canvas.FocusVisualStyle = AccessibleControls.FocusStyleFor(canvas);
+            // The band shows where the keyboard is, so the column has no frame of its own.
+            canvas.FocusVisualStyle = AccessibleControls.PaneFocusStyle;
             canvas.GotKeyboardFocus += (s, e) =>
             {
                 if (e.OriginalSource != canvas) return;

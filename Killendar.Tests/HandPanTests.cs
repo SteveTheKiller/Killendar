@@ -106,6 +106,7 @@ namespace Killendar.Tests
 
             RuntimeHelpers.RunClassConstructor(typeof(App).TypeHandle);   // what App sets up before anything else
             KillerFamily.Controls.WheelScroll.Register();   // as App does when it starts
+            KillerFamily.Accessibility.AccessibleControls.Initialize();
             var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
             foreach (string resource in new[] { "Themes/Dark.xaml", "Controls/Controls.xaml", "Controls/AppStyles.xaml", "Strings/en-US.xaml" })
                 app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/Killendar;component/" + resource, UriKind.Relative) });
@@ -144,6 +145,7 @@ namespace Killendar.Tests
                     case "NoIdleShadow": NoIdleShadow(window, calendar); break;
                     case "CardFocusF1": CardFocus(window, System.Windows.Input.Key.F1); break;
                     case "CardFocusF12": CardFocus(window, System.Windows.Input.Key.F12); break;
+                    case "PaneFocus": PaneFocus(window, calendar); break;
                     case var _ when wheel: Wheel(window, calendar, mode); break;
                     default: ArrowsPointOutward(window, calendar); Pointer(window, calendar, label); break;
                 }
