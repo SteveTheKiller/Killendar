@@ -35,6 +35,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, a turn of the mouse wheel moves the calendar, lists and dialogs as far as on Windows. A drop-down list opens again on the first click after you've picked something and shows its choice in the new language after you change it, and a group of options is one Tab stop with arrow keys to move through it.
 - On Windows, the file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept the list empty for 8 seconds and then left most of it out. On Linux, folders bookmarked in KDE, network drives and shares opened in the file manager are listed too.
 - A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again. So does a second right-click beside the sidebar's icons.
+- On Linux, a double-click opens a folder in the file picker and picks from the lists in dialogs. It did nothing there.
 - On Windows, a click on the page right under the title bar no longer takes hold of the window.
 - On Windows and Linux, closing Killendar in the Trash Polka theme also ends the copy of it that draws the theme's pictures, instead of leaving it running without a window until it's done.
 - The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.
@@ -57,7 +58,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Windows and Linux, the view tabs in the title bar are all one width and use the room it has. The 98SE theme has them there too, and at every width its open tab is one gray surface with the toolbar, under Windows 98's raised edge. In every theme, the title bar and the footer grow and shrink with the app size, with everything in them, and the 98SE theme's buttons fill the bar and are drawn sharp at every size.
 - The app icon is redrawn, a little larger and with thicker red drips, and sharp at every size. Calendar files have an icon of their own.
 - On Windows and Linux, the password box looks like the app's other text boxes, white in the 98SE theme.
-- On Windows and Linux, Date settings, Rename, Duplicate, Categories, Delete, Portable folder and Rolling weeks have icons that show what they do.
+- On Windows and Linux, Date settings, Rename, Duplicate, Categories, Delete, Portable folder and Rolling weeks have icons that show what they do. On Linux, more than 100 icons are now the same pictures as on Windows.
 
 ### Added
 
