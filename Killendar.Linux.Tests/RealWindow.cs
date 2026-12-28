@@ -48,6 +48,8 @@ namespace Killendar.Linux.Tests
                 Settle();
                 _shared = real;
             }
+            // A dialog without an owner takes the size the app said last, which can be from the test before.
+            KillerFamily.Windowing.DialogScale.SetAppSize(real.Window, 1);
             await test(real);
             return true;
         }, CancellationToken.None);
