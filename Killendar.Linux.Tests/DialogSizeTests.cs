@@ -1,0 +1,139 @@
+using System.Globalization;
+using System.Reflection;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using Killendar.Controls;
+using Killendar.Services;
+using Killendar.Shell;
+using KillerFamily.Windowing;
+using Xunit;
+
+namespace Killendar.Linux.Tests
+{
+    /// <summary>The shared dialogs are drawn at the app's size on Linux too. Killendar.Tests asks the same on Windows.</summary>
+    public sealed class DialogSizeTests
+    {
+        [Fact]
+        public Task TheQuestionBoxAndTheFilePickerFollowTheAppSize() => RealWindow.Run(async real =>
+        {
+            double before = DialogScale.Of(real.Window);
+            string? wide = ThemeManager.GetSetting("FileDlgW"), high = ThemeManager.GetSetting("FileDlgH");
+            try
+            {
+                DialogScale.SetAppSize(real.Window, 1);
+                Size asked = await Closed(Question(real), "dialog-question-100");
+                DialogScale.SetAppSize(real.Window, 1.5);
+                Size grown = await Closed(Question(real), "dialog-question-150");
+                Assert.InRange(grown.Height / asked.Height, 1.45, 1.52);
+                Assert.InRange(grown.Width / asked.Width, 1.45, 1.52);
+
+                ThemeManager.SetSetting("FileDlgW", "720"); ThemeManager.SetSetting("FileDlgH", "520");
+                // Twice, because a size kept as it was drawn would grow at every opening.
+                for (int i = 0; i < 2; i++)
+                {
+                    DialogScale.SetAppSize(real.Window, 1.25);
+                    Size opened = await Closed(Picker(real), i == 0 ? "dialog-picker-125" : "");
+                    Assert.Equal((900, 650), (Math.Round(opened.Width), Math.Round(opened.Height)));
+                    Assert.Equal((720, 520), (Number("FileDlgW"), Number("FileDlgH")));
+                }
+            }
+            finally
+            {
+                DialogScale.SetAppSize(real.Window, before);
+                ThemeManager.SetSetting("FileDlgW", wide ?? ""); ThemeManager.SetSetting("FileDlgH", high ?? "");
+            }
+        });
+
+        /// <summary>Killendar's own windows, each opened by the app itself.</summary>
+        [Theory]
+        [InlineData("ShowAppSettings")]
+        [InlineData("OpenCategoriesDialog")]
+        [InlineData("OpenSearch")]
+        [InlineData("OpenQuickAdd")]
+        [InlineData("OpenFreeTime")]
+        [InlineData("ShowKillendars")]
+        [InlineData("ToggleLock")]
+        [InlineData("NewColorSwatch_Click")]
+        [InlineData("ReminderWindow")]
+        public Task EveryWindowFollowsTheAppSize(string opens) => RealWindow.Run(async real =>
+        {
+            const BindingFlags inside = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+            double before = DialogScale.Of(real.Window);
+            async Task<Size> At(double scale)
+            {
+                DialogScale.SetAppSize(real.Window, scale);
+                Exception? wrong = null; Size size = default; bool done = false; object? made = null;
+                object from = opens is "ShowKillendars" or "ToggleLock" ? typeof(MainWindow).GetField("_security", inside)!.GetValue(real.Window)! : real.Window;
+                CategoriesDialog? under = null;
+                if (opens == "NewColorSwatch_Click")
+                {
+                    from = under = new CategoriesDialog((Killendar.Services.EventStore)typeof(MainWindow).GetField("_store", inside)!.GetValue(real.Window)!) { Owner = real.Window };
+                    under.Show(real.Window); RealWindow.Settle();
+                }
+                Dispatcher.UIThread.Post(async () =>
+                {
+                    Window? open = null;
+                    try
+                    {
+                        Window owner = under ?? (Window)real.Window;
+                        // The reminders have no owner, because they come while the app is in the tray too.
+                        await RealWindow.Until(() => (open = made as RemindersWindow ?? owner.OwnedWindows.FirstOrDefault(w => w.IsVisible)) != null, opens);
+                        for (int i = 0; i < 12; i++) { RealWindow.Settle(); await Task.Delay(50); }
+                        size = open!.ClientSize;
+                        Assert.Equal(scale, DialogScale.Drawn((KillerFamily.Compat.Window)open));
+                        RealWindow.Shoot(open, $"size-{opens}-{scale * 100}");
+                    }
+                    catch (Exception ex) { wrong = ex; }
+                    open?.Close(); done = true;
+                });
+                var method = from.GetType().GetMethods(inside).First(m => m.Name == opens && m.GetParameters().Length == (opens == "NewColorSwatch_Click" ? 2 : 0));
+                made = method.Invoke(from, method.GetParameters().Length == 2 ? [from, null] : []);
+                await RealWindow.Until(() => done, "it to be measured");
+                under?.Close();
+                // They fade out, and the next one mustn't be taken for this.
+                await RealWindow.Until(() => made is not RemindersWindow { IsVisible: true } && !real.Window.OwnedWindows.Any(w => w.IsVisible), "all of them to be gone");
+                if (wrong != null) throw new InvalidOperationException(wrong.Message, wrong);
+                return size;
+            }
+            try
+            {
+                Size plain = await At(1), large = await At(1.5);
+                Assert.Equal(plain.Width * 1.5, large.Width, 2.0);
+                Assert.Equal(plain.Height * 1.5, large.Height, 3.0);
+            }
+            finally { DialogScale.SetAppSize(real.Window, before); }
+        });
+
+        private static double Number(string key) => Math.Round(double.Parse(ThemeManager.GetSetting(key)!, CultureInfo.InvariantCulture));
+
+        private static ConfirmDialog Question(RealWindow real)
+        {
+            var dialog = new ConfirmDialog("Delete this calendar?", "It has 12 appointments. They can't be brought back.", "Delete") { Owner = real.Window };
+            dialog.FitAppSize();
+            return dialog;
+        }
+
+        private static FileDialog Picker(RealWindow real)
+        {
+            var dialog = new FileDialog(FileDialogMode.Save) { InitialDirectory = Path.GetTempPath(), FileName = "week.ics", Filter = "Calendar|*.ics", Owner = real.Window };
+            dialog.Prepare();
+            return dialog;
+        }
+
+        private static async Task<Size> Closed(Window dialog, string picture)
+        {
+            dialog.Show();
+            for (int i = 0; i < 12; i++) { RealWindow.Settle(); await Task.Delay(50); }
+            Size size = dialog.ClientSize;
+            // Everything in it is inside it, the buttons too.
+            foreach (var button in dialog.GetVisualDescendants().OfType<Button>().Where(b => b.IsEffectivelyVisible && b.Bounds.Width > 0))
+                Assert.True(new Rect(size).Inflate(1).Contains(button.Bounds.TransformToAABB(((Visual)button.GetVisualParent()!).TransformToVisual(dialog)!.Value)), $"{button.Name} is outside at {size}");
+            if (picture.Length > 0) RealWindow.Shoot(dialog, picture);
+            dialog.Close();
+            await RealWindow.Until(() => !dialog.IsVisible, "it to close");
+            return size;
+        }
+    }
+}

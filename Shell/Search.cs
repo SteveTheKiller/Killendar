@@ -15,6 +15,7 @@ namespace Killendar.Shell
         {
             if (!_store.IsOpen || _security.IsLocked) return;
             var dlg = new SearchDialog(_store) { Owner = this };
+            KillerFamily.Windowing.DialogScale.Apply(dlg);
             dlg.ShowDialog();
             if (dlg.GoTo is System.DateTime day)
             {

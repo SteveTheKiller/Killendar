@@ -51,6 +51,7 @@ namespace Killendar.Shell
             try
             {
                 FillAppSettings();
+                KillerFamily.Windowing.DialogScale.Apply(dlg);
                 dlg.ShowDialog();
             }
             finally { _appSettings = null; }

@@ -136,8 +136,17 @@ namespace Killendar.Shell
             // From the start of its fade it's no longer the one, so a reminder that comes due then gets a new window.
             window.Closing += (_, _) => { if (_remindersWindow == window) _remindersWindow = null; };
             _remindersWindow = window;
+            FitReminders();
             window.Show();
             return window;
+        }
+
+        /// <summary>Draws the reminders at the app's size. The window has no owner to take it from, and it can be open while the
+        /// size changes.</summary>
+        private void FitReminders()
+        {
+            if (_remindersWindow is { } window)
+                KillerFamily.Windowing.DialogScale.Apply(window, window.RootBorder, KillerFamily.Windowing.DialogScale.Of(this));
         }
 
         /// <summary>The window stays above all others on Windows and X11. Wayland has no such thing, so there one that was already

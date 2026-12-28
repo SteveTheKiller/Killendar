@@ -181,6 +181,7 @@ namespace Killendar.Features
                     string.Format(_host.Loc("Str_Pw_Protected"), Path.GetFileName(EventStore.ActivePath)),
                     _host.Loc("Str_Btn_Unlock"),
                     extraText: _host.Loc("Str_Pw_NewKcalBtn")) { Owner = _host.Window };
+                KillerFamily.Windowing.DialogScale.Apply(dlg);
                 dlg.ShowDialog();
 
                 if (dlg.ExtraClicked)
@@ -238,6 +239,7 @@ namespace Killendar.Features
         internal void ShowKillendars() => ShowKillendars(() =>
         {
             var dlg = new KillendarsDialog { Owner = _host.Window, LockedFile = IsLocked ? EventStore.ActiveFile : null };
+            KillerFamily.Windowing.DialogScale.Apply(dlg);
             dlg.ShowDialog();
             return dlg.Selected;
         });
@@ -523,6 +525,7 @@ namespace Killendar.Features
                         _host.Loc("Str_Pw_SetBody"),
                         _host.Loc("Str_Btn_Encrypt"),
                         showConfirm: true, showHint: true) { Owner = _host.Window };
+                    KillerFamily.Windowing.DialogScale.Apply(dlg);
                     dlg.ShowDialog();
                     if (!dlg.Confirmed || string.IsNullOrEmpty(dlg.Password)) return;
                     if (dlg.Password != dlg.PasswordConfirm)
@@ -544,6 +547,7 @@ namespace Killendar.Features
                         _host.Loc("Str_Pw_ChangeBody"),
                         _host.Loc("Str_Btn_Apply"),
                         showConfirm: true, showHint: true) { Owner = _host.Window };
+                    KillerFamily.Windowing.DialogScale.Apply(dlg);
                     dlg.ShowDialog();
                     if (!dlg.Confirmed) return;
                     if (dlg.Password != dlg.PasswordConfirm)

@@ -21,6 +21,7 @@ namespace Killendar.Shell
             var dlg = new PasswordDialog(Loc("Str_Pw_UnlockHead"),
                 string.Format(Loc("Str_Pw_Protected"), ShownCalendars.DisplayName(name)),
                 Loc("Str_Shown_Unlock")) { Owner = this };
+            KillerFamily.Windowing.DialogScale.Apply(dlg);
             dlg.ShowDialog();
             if (!dlg.Confirmed || string.IsNullOrEmpty(dlg.Password)) return;
             if (!Holidays.Unlock(dlg.Password)) StatusText.Text = Loc("Str_Pw_WrongPw");

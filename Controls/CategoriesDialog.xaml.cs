@@ -167,6 +167,7 @@ namespace Killendar.Controls
         private void NewColorSwatch_Click(object sender, RoutedEventArgs e)
         {
             var dlg = new ColorPickerDialog(this, ColorFromHex(_newColor)) { Owner = this };
+            KillerFamily.Windowing.DialogScale.Apply(dlg);
             if (dlg.ShowDialog() == true)
             {
                 _newColor = HexFromColor(dlg.SelectedColor);
@@ -205,6 +206,7 @@ namespace Killendar.Controls
                 .Where(c => string.Equals(c.Name, name, StringComparison.OrdinalIgnoreCase))
                 .Select(c => c.Color).FirstOrDefault() ?? "#50AEE8";
             var dlg = new ColorPickerDialog(this, ColorFromHex(cur)) { Owner = this };
+            KillerFamily.Windowing.DialogScale.Apply(dlg);
             // Live preview, the way KillerNotes previews a group title color: every drag of the
             // picker repaints this dialog's swatch AND the appointments on the calendar behind it.
             // Nothing is written until OK, and Cancel puts the original color back.

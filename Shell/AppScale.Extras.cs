@@ -54,6 +54,7 @@ namespace Killendar.Shell
             GrowTitleBar();
             SizeFooter();
             QueueTitleBarSize();
+            FitReminders();
 
             (MinWidth, MinHeight) = ClampMinSize(_sidebarOpen ? OpenMinWidth : ClosedMinWidth,
                 (ChromeHeight + BaseContentMinHeight) * scale, CurrentWorkArea());

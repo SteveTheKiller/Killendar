@@ -40,6 +40,7 @@ namespace Killendar.Shell
             // category, so its chips are rebuilt from what is now defined. Selections survive
             // by name; a renamed one falls back to the orphan path below rather than vanishing.
             dlg.CategoriesChanged += () => BuildCategoryChips(ReadCategoryChips());
+            KillerFamily.Windowing.DialogScale.Apply(dlg);
             dlg.ShowDialog();
         }
 

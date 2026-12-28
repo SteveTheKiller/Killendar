@@ -16,6 +16,7 @@ namespace Killendar.Shell
             // question that comes after it.
             if (!_appointments.ConfirmReplace()) return;
             var dlg = new QuickAddDialog { Owner = this };
+            KillerFamily.Windowing.DialogScale.Apply(dlg);
             dlg.ShowDialog();
             if (dlg.Result is QuickAddResult line && _appointments.NewFromQuickAdd(line))
                 _calendar.GoTo(line.Start.Date);
