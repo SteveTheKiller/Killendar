@@ -10,7 +10,7 @@ using Xunit;
 
 namespace Killendar.Screens.Tests
 {
-    /// <summary>A question that deletes: a wide red button with its word at the end of the card, and Cancel at its start.</summary>
+    /// <summary>A question that deletes or discards: a red trash can alone at the start of the card, and the others at its end.</summary>
     public sealed class DeleteQuestionTests
     {
         private static void Busy() => Phone.Calendar("Family", null, Phone.At(13, 15, "Show", category: "Blue"));
@@ -21,28 +21,24 @@ namespace Killendar.Screens.Tests
         private static Color IconOf(Phone phone, string name) =>
             ((ISolidColorBrush)phone.Find(name).GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().First().Stroke!).Color;
 
-        // The reds of the Windows app's DangerButton (Controls/MarkerStroke.cs). 98SE's button is gray there, with red words.
+        // The red the Windows app's themes write words in.
         [Theory]
-        [InlineData("Dark", "#D93A3A", "#FFFFFF")]
-        [InlineData("Light", "#A81C1C", "#FFFFFF")]
-        [InlineData("98SE", "#C0C0C0", "#A81C1C")]
-        [InlineData("Black", "#D93A3A", "#FFFFFF")]
-        [InlineData("TrashPolka", "#D93A3A", "#FFFFFF")]
-        [InlineData("Mourning", "#D93A3A", "#FFFFFF")]
-        public Task TheAnswerThatDeletesIsRed(string theme, string face, string ink) => Phone.Run(phone =>
+        [InlineData("Dark", "#FF6666")]
+        [InlineData("Light", "#A81C1C")]
+        [InlineData("98SE", "#A81C1C")]
+        [InlineData("Black", "#E04444")]
+        [InlineData("TrashPolka", "#E04444")]
+        [InlineData("Mourning", "#FF8A8A")]
+        public Task TheAnswerThatDeletesIsRed(string theme, string ink) => Phone.Run(phone =>
         {
             var w = phone.App.Kit.W;
             var answer = Dialogs.Ask(phone.App, w.Of("Cat_DeleteHead", "Blue"), w["Cat_DeleteBody"], "trash", w["Btn_Delete"]);
             phone.Settle();
             phone.Picture($"delete-{theme}");
-            Assert.Equal(Color.Parse(face), FaceOf(phone, w["Btn_Delete"]));
             Assert.Equal(Color.Parse(ink), IconOf(phone, w["Btn_Delete"]));
-            Assert.Equal(Color.Parse(ink), ((ISolidColorBrush)phone.Find(w["Btn_Delete"]).GetVisualDescendants().OfType<TextBlock>().Single().Foreground!).Color);
+            Assert.Null(FaceOf(phone, w["Btn_Delete"]));
             Assert.Null(FaceOf(phone, w["Btn_Cancel"]));
-            // Light above and on the left, dark below and on the right.
-            string[] edges = theme == "98SE" ? ["#FFFFFF", "#000000", "#DFDFDF", "#808080"] : [];
-            Assert.Equal(edges.Select(Color.Parse), phone.Find(w["Btn_Delete"]).GetVisualDescendants().OfType<Border>()
-                .Where(b => b.BorderThickness != default).Select(b => ((ISolidColorBrush)b.BorderBrush!).Color));
+            Assert.Empty(phone.Find(w["Btn_Delete"]).GetVisualDescendants().OfType<TextBlock>());
             // The Windows app's cards cast no shadow in 98SE.
             Assert.Equal(theme != "98SE", ((Dialog)phone.App.Front!).Card.BoxShadow.Count > 0);
 
@@ -119,7 +115,7 @@ namespace Killendar.Screens.Tests
             Assert.True(wrong == "", wrong);
         }, () => { Busy(); Options.Set("FullScreen", true); Settings.Set("Theme", "Light"); Settings.Set("Locale", language); }, 640, 360);
 
-        // A thumb that means one of the two answers can't reach the other, and every language's word fits on its line.
+        // A thumb that means one of the two answers can't reach the other, in every language.
         [Fact]
         public async Task CancelIsFarFromTheAnswerThatDeletesInEveryLanguage()
         {
@@ -134,13 +130,32 @@ namespace Killendar.Screens.Tests
                     Rect all = On(((Dialog)phone.App.Front!).Card), no = On(phone.Find(w["Btn_Cancel"])), yes = On(phone.Find(w["Btn_Delete"]));
                     string where = $"{language}: {no} {yes} in {all}";
                     bool turned = phone.App.FlowDirection == FlowDirection.RightToLeft;
-                    Assert.True(no.Width >= 48 && no.Height >= 48 && yes.Width >= 140 && yes.Height >= 48, where);
-                    Assert.True(turned ? all.Right - no.Right < 24 && yes.X - all.X < 24 : no.X - all.X < 24 && all.Right - yes.Right < 24, where);
-                    Assert.True((turned ? no.X - yes.Right : yes.X - no.Right) >= 24, where);
-                    var word = phone.Find(w["Btn_Delete"]).GetVisualDescendants().OfType<TextBlock>().Single();
-                    Assert.True(word.TextLayout.TextLines.Count == 1 && !word.TextLayout.TextLines[0].HasOverflowed && yes.Contains(On(word)), where + " " + On(word));
+                    Assert.True(no.Width >= 48 && no.Height >= 48 && yes.Width >= 48 && yes.Height >= 48, where);
+                    Assert.True(turned ? all.Right - yes.Right < 24 && no.X - all.X < 24 : yes.X - all.X < 24 && all.Right - no.Right < 24, where);
+                    Assert.True((turned ? yes.X - no.Right : no.X - yes.Right) >= 100, where);
                     if (turned) phone.Picture($"delete-{language}");
                 }, () => { Busy(); Settings.Set("Theme", "Light"); Settings.Set("Locale", language); });
         }
+
+        // An appointment left with changes: Discard alone, then Keep editing and Save.
+        [Theory]
+        [InlineData("Dark", "EnUS")]
+        [InlineData("98SE", "De")]
+        [InlineData("Light", "Ar")]
+        public Task DiscardStandsAloneInTheQuestionAboutChanges(string theme, string language) => Phone.Run(phone =>
+        {
+            var w = phone.App.Kit.W;
+            var page = new EditorPage(phone.App, Draft.New(phone.App.Store, new DateTime(2026, 12, 14, 9, 0, 0)));
+            phone.App.Show(page);
+            page.Draft.Title = "Another title";
+            page.Leave();
+            phone.Settle();
+            phone.Picture($"discard-{theme}-{language}");
+            double X(string key) => phone.Find(w[key]).TranslatePoint(new(phone.Find(w[key]).Bounds.Width / 2, 0), phone.Window)!.Value.X;
+            double[] at = [X("Btn_Discard"), X("Btn_KeepEditing"), X("Btn_Save")];
+            if (language == "Ar") at = [.. at.Select(x => 1000 - x)];
+            Assert.True(at[1] - at[0] >= 100 && at[2] > at[1], string.Join(", ", at));
+            Assert.Equal(phone.App.Kit.P.DangerWords, IconOf(phone, w["Btn_Discard"]));
+        }, () => { Busy(); Settings.Set("Theme", theme); Settings.Set("Locale", language); });
     }
 }

@@ -2,11 +2,8 @@ using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
-using Avalonia.Controls.Shapes;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Avalonia.VisualTree;
 using Killendar.Services;
 
 // The app's half of the kit's Kit/Dialogs.cs.
@@ -114,67 +111,8 @@ namespace Killendar.Screens
             dialog = Custom(app, k.W["TT_Language"], all);
         }
 
-        /// <summary>The themes by name and, for those that have them, the accents as pills below each other
-        /// at the end, as in the Windows app.</summary>
-        internal static void Theme(AppView app)
-        {
-            var (k, w) = (app.Kit, app.Kit.W);
-            Dialog dialog = null!;
-            void Again(string theme, string? accent)
-            {
-                Settings.Set("Theme", theme);
-                if (accent != null) Settings.Set(Palette.AccentSetting(theme), accent);
-                app.Close(dialog);
-                app.Restyle();
-                if (Palette.HasAccents(theme)) Theme(app);
-            }
-            UniformGrid? pills = null;
-            if (Palette.HasAccents(k.P.Theme))
-            {
-                pills = new UniformGrid { Columns = 1, RowSpacing = 8, Width = 42 };
-                foreach (string accent in Palette.Accents)
-                {
-                    bool chosen = accent == k.P.Accent;
-                    // Each shows its accent the way a selection does.
-                    var face = new Palette(k.P.Theme, accent)["SelectionBg"];
-                    var pill = k.Button(new Control(), w["Color_" + accent], () => Again(k.P.Theme, accent), 42);
-                    (pill.HorizontalAlignment, pill.VerticalAlignment) = (HorizontalAlignment.Stretch, VerticalAlignment.Stretch);
-                    (pill.CornerRadius, pill.BorderThickness) = (new(k.P.Theme == "98SE" ? 0 : 14), new(3));
-                    pill.BorderBrush = chosen ? k.P.Flat("TextBrush") : Brushes.Transparent;
-                    pill.Colors(face, face);
-                    if (chosen) AutomationProperties.SetItemStatus(pill, w["Kc_FlagActive"]);
-                    pills.Children.Add(pill);
-                }
-                // They fill the height of the card, and scroll where that is too low for them.
-                pills.Loaded += (_, _) =>
-                {
-                    if (pills.FindAncestorOfType<Scroller>() is not { } scroll) return;
-                    void Fit() => pills.MinHeight = Math.Max(0, scroll.Viewport.Height - scroll.Room);
-                    scroll.SizeChanged += (_, _) => Fit();
-                    Fit();
-                };
-            }
-            var all = new StackPanel();
-            foreach (string theme in Palette.Themes)
-            {
-                var colors = new Palette(theme, Settings.Get(Palette.AccentSetting(theme)) ?? Palette.FirstAccent(theme));
-                var sample = new Border
-                {
-                    Width = 28, Height = 28, CornerRadius = new(14), Background = colors.Flat("PaneBrush"), BorderBrush = k.P.Flat("DimTextBrush"), BorderThickness = new(1),
-                    Child = new Ellipse { Width = 12, Height = 12, Fill = colors.Fill },
-                };
-                var row = k.Row(w["Theme_" + theme], () => Again(theme, null), isChosen: theme == k.P.Theme, before: sample);
-                row.Padding = new(8, 4, 28, 4);   // a little room between the names and the accents
-                if (theme == k.P.Theme) row.Loaded += (_, _) => row.BringIntoView();
-                all.Children.Add(row);
-            }
-            string name = w["Theme_FilmGrain"];
-            var grain = k.Switch(Grain.IsOn, name, on => { Options.Set(Grain.Setting, on); Grain.Turn(app, on); });
-            Grid.SetColumn(grain, 1);
-            var line = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 14, Margin = new(8, 0, 4, 0), Children = { k.Text(name), grain } };
-            dialog = Custom(app, w["TT_Theme"], all, beside: pills, below: line);
-            // Only as wide as the names and accents need, with no empty middle.
-            dialog.Card.HorizontalAlignment = HorizontalAlignment.Center;
-        }
+        // Where the kit's theme card reads and keeps what was chosen.
+        private static string? Kept(AppView app, string setting) => Settings.Get(setting);
+        private static void Keep(AppView app, string setting, string value) => Settings.Set(setting, value);
     }
 }

@@ -26,11 +26,12 @@ namespace Killendar.Screens.Tests
         public Task TheAccentsAreTallPillsThatFillTheMenu() => Phone.Run(phone =>
         {
             Open(phone, "TT_Theme");
-            var pills = Palette.Accents.Select(a => phone.Find(phone.App.Kit.W["Color_" + a])).ToList();
+            var k = phone.App.Kit;
+            var pills = Palette.Accents.Select(a => phone.Find(a == k.P.Accent ? k.Chosen(k.W["Color_" + a]) : k.W["Color_" + a])).ToList();
             Assert.All(pills, p => Assert.True(p.Bounds.Width >= 36 && p.Bounds.Height >= 60, p.Bounds.ToString()));
             phone.Tap("Purple");
             Assert.Equal("Purple", phone.App.Kit.P.Accent);
-            Assert.Equal(phone.App.Kit.W["Kc_FlagActive"],AutomationProperties.GetItemStatus(phone.Find("Purple")));
+            Assert.Equal(phone.App.Kit.W["Kc_FlagActive"], AutomationProperties.GetItemStatus(phone.Find(phone.App.Kit.Chosen("Purple"))));
         }, Busy);
 
         [Fact]
