@@ -196,10 +196,11 @@ static class Program
             // The Windows faces the themes name, as their closest faces here. One that is installed keeps its name: the system also
             // picks it for scripts the app's own faces lack, and a stand-in without those letters would leave the text blank.
             var installed = SkiaSharp.SKFontManager.Default.GetFontFamilies().ToHashSet(StringComparer.OrdinalIgnoreCase);
+            string code = KillerFamily.Controls.CodeFont.Pick(installed);
             foreach (var (name, face) in new[]
             {
                 ("Segoe UI", "avares://Killendar/Fonts/#Killer Sans UI"),
-                ("Microsoft Sans Serif", "Liberation Sans"), ("Consolas", "Liberation Mono"), ("Courier New", "Liberation Mono"),
+                ("Microsoft Sans Serif", "Liberation Sans"), ("Consolas", code), ("Courier New", code),
             })
                 if (!installed.Contains(name)) faces[name] = new(face);
             return new() { DefaultFamilyName = "avares://Killendar/Fonts/#Killer Sans UI", FontFamilyMappings = faces };
