@@ -457,6 +457,7 @@ namespace Killendar.Shell
         private void SizeTitleBar()
         {
             SizeToolbarEdge();
+            SizeFooter();   // Footer.cs
             double h = GrowTitleBar();
             if (h == _titleBarHeight) return;
             _titleBarHeight = h;

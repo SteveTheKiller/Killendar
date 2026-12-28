@@ -15,7 +15,7 @@ namespace Killendar.Shell
     public partial class MainWindow
     {
         private const double BaseContentMinHeight = 400;
-        private const double FixedChromeHeight = 60;   // 36 title + 24 footer
+        private const double ChromeHeight = 60;   // 36 title + 24 footer, which grow with the page
 
         partial void ConfigureAppScale(ref double min, ref double max, ref double step, ref bool smoothText)
         {
@@ -50,12 +50,13 @@ namespace Killendar.Shell
             ScaleHost.UseLayoutRounding = scale == 1.0;
             TextOptions.SetTextFormattingMode(ScaleHost,
                 scale == 1.0 ? TextFormattingMode.Display : TextFormattingMode.Ideal);
-            // The title bar is outside ScaleHost. It and the tabs in it grow too (TitleBarToolbar.cs).
+            // The title bar and the footer are outside ScaleHost. They grow too, with the tabs in the bar (TitleBarToolbar.cs, Footer.cs).
             GrowTitleBar();
+            SizeFooter();
             QueueTitleBarSize();
 
             (MinWidth, MinHeight) = ClampMinSize(_sidebarOpen ? OpenMinWidth : ClosedMinWidth,
-                FixedChromeHeight + BaseContentMinHeight * scale, CurrentWorkArea());
+                (ChromeHeight + BaseContentMinHeight) * scale, CurrentWorkArea());
 
             if (WindowState == WindowState.Normal)
             {

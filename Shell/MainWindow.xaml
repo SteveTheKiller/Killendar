@@ -37,7 +37,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="{DynamicResource TitleBarGridLength}"/>   <!-- title bar -->
             <RowDefinition Height="*"/>    <!-- calendar + appointment sidebar -->
-            <RowDefinition Height="24"/>   <!-- footer -->
+            <RowDefinition Height="24"/>   <!-- footer: 24 at 100% (Footer.cs SizeFooter) -->
         </Grid.RowDefinitions>
 
         <!-- ================= TITLE BAR ================= -->
@@ -910,7 +910,7 @@
                     </Thumb>
         </Grid>
 
-        <!-- ================= FOOTER (24px) =================
+        <!-- ================= FOOTER (24px at 100%, and it grows with the app size) =================
              Panel.ZIndex -1 so the calendar card's downward shadow lands ON the footer. Root-grid
              children all default to ZIndex 0 and ties break on declaration order, so the footer -
              declared after the calendar row - used to paint over the shadow and swallow it
@@ -919,18 +919,19 @@
         <Border Grid.Row="2" Panel.ZIndex="-1" Background="{DynamicResource FooterBackgroundBrush}"
                 icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="FooterBackgroundBrush">
             <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <Border Grid.ColumnSpan="3" IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}">
+                <Border IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}">
                     <Border.Background>
                         <ImageBrush x:Name="StatusGrainBrush" TileMode="Tile" ViewportUnits="Absolute"
                                     Viewport="0,0,256,256" Stretch="None"/>
                     </Border.Background>
                 </Border>
 
+                <!-- Everything that takes the app size, as one piece (Footer.cs). -->
+                <Grid x:Name="FooterParts">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
                 <Grid Grid.Column="0" Margin="{DynamicResource FooterCellMargin}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -951,19 +952,18 @@
                             <CornerRadius x:Key="ControlCornerRadius">0</CornerRadius>
                         </Button.Resources>
                     </Button>
-                    <Border Grid.ColumnSpan="2" IsHitTestVisible="False" BorderBrush="{DynamicResource FooterBevelDarkBrush}"
-                            BorderThickness="{DynamicResource FooterCellLightThickness}"/>
-                    <Border Grid.ColumnSpan="2" IsHitTestVisible="False" BorderBrush="{DynamicResource FooterBevelLightBrush}"
-                            BorderThickness="{DynamicResource FooterCellDarkThickness}"/>
+                    <kfc:FooterSunken Grid.ColumnSpan="2"/>
                 </Grid>
 
                 <!-- The version, PORTABLE and the copyright (Controls/FooterCorner.cs), wired in Footer.cs. -->
-                <kfc:FooterCorner x:Name="FooterCell" Grid.Column="2"/>
+                <kfc:FooterCorner x:Name="FooterCell" Grid.Column="1"/>
+                </Grid>
             </Grid>
         </Border>
 
-        <!-- Resize grip: six 2x2 dots, always visible. Chrome.cs no-ops the drag when maximized. -->
-        <Canvas x:Name="ResizeGripDots" Grid.Row="2" Width="13" Height="13" Panel.ZIndex="50"
+        <!-- Resize grip: six 2x2 dots, always visible. Chrome.cs no-ops the drag when maximized. It grows with the footer. -->
+        <Grid x:Name="FooterGrip" Grid.Row="2" Panel.ZIndex="50">
+        <Canvas x:Name="ResizeGripDots" Width="13" Height="13"
                 Visibility="{DynamicResource GripDotsVisibility}"
                 HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,4,4"
                 Background="Transparent" Cursor="SizeNWSE"
@@ -975,7 +975,7 @@
             <Rectangle Canvas.Left="6"  Canvas.Top="10" Width="2" Height="2" Fill="{DynamicResource DimTextBrush}"/>
             <Rectangle Canvas.Left="10" Canvas.Top="10" Width="2" Height="2" Fill="{DynamicResource DimTextBrush}"/>
         </Canvas>
-        <Canvas x:Name="ResizeGripLines" Grid.Row="2" Width="14" Height="14" Panel.ZIndex="51"
+        <Canvas x:Name="ResizeGripLines" Width="14" Height="14"
                 Visibility="{DynamicResource GripLinesVisibility}"
                 HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,3,3"
                 Background="Transparent" Cursor="SizeNWSE" MouseLeftButtonDown="ResizeGrip_MouseDown">
@@ -984,6 +984,7 @@
             <Line X1="12" Y1="7" X2="7" Y2="12" Stroke="{DynamicResource BevelDarkBrush}"/>
             <Line X1="13" Y1="8" X2="8" Y2="13" Stroke="{DynamicResource BevelLightBrush}"/>
         </Canvas>
+        </Grid>
 
         <!-- ================= SHORTCUTS OVERLAY (F1) =================
              Declared BEFORE AboutOverlay so About still wins the z-order tie, the same reason the

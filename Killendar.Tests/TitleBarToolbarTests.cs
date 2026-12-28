@@ -248,7 +248,8 @@ namespace Killendar.Tests
                     return part.TransformToAncestor(window).TransformBounds(new Rect(part.RenderSize)).Height;
                 }
                 string mark = se98 ? "PlainTitleIcon" : "WordmarkTitleIcon";
-                double caption = Tall("CloseBtn"), icon = Tall(mark);
+                string gripName = se98 ? "ResizeGripLines" : "ResizeGripDots";
+                double caption = Tall("CloseBtn"), icon = Tall(mark), status = Tall("StatusText"), grip = Tall(gripName);
                 foreach (double size in new[] { 1.25, 1.5 })
                 {
                     apply.Invoke(window, new object[] { size, false });
@@ -258,6 +259,10 @@ namespace Killendar.Tests
                     if (se98) Assert.Equal(barRow.ActualHeight - 2 * Math.Floor(2 * size + 0.5), Tall("CloseBtn"), 1);
                     else Assert.Equal(caption * size, Tall("CloseBtn"), 1);
                     Assert.Equal(icon * size, Tall(mark), 1);
+                    // The footer grows as much.
+                    Assert.Equal(24 * size, rootGrid.RowDefinitions[2].ActualHeight, 1);
+                    Assert.InRange(Tall("StatusText"), status * size - 0.8, status * size + 0.8);
+                    Assert.Equal(grip * size, Tall(gripName), 1);
                     if (!se98) continue;
                     foreach (var view in Views)
                     {

@@ -262,6 +262,47 @@ namespace Killendar.Linux.Tests
             finally { real.Window.SetRenderScaling(1); ThemeManager.Apply(before); RealWindow.Settle(); }
         });
 
+        /// <summary>The footer grows and shrinks with the app too, as the title bar does: its height, every text in it and the grip, which
+        /// stays in its corner.</summary>
+        [Fact]
+        public Task TheFooterGrowsWithTheApp() => RealWindow.Run(async real =>
+        {
+            const BindingFlags inside = BindingFlags.Instance | BindingFlags.NonPublic;
+            var before = ThemeManager.Current; double scale = (double)typeof(MainWindow).GetField("_appScale", inside)!.GetValue(real.Window)!;
+            async Task Size(double to) { typeof(MainWindow).GetMethod("ApplyAppScale", inside)!.Invoke(real.Window, [to, false]); for (int i = 0; i < 10; i++) { await Task.Delay(30); RealWindow.Settle(); } }
+            Rect On(Control part) => new(Avalonia.VisualExtensions.TranslatePoint(part, default, real.Window)!.Value,
+                Avalonia.VisualExtensions.TranslatePoint(part, new Point(part.Bounds.Width, part.Bounds.Height), real.Window)!.Value);
+            var root = real.Named<Grid>("RootGrid");
+            try
+            {
+                real.Window.Width = 1700;
+                foreach (var theme in new[] { Theme.SE98, Theme.Dark, Theme.Light })
+                {
+                    ThemeManager.Apply(theme); await Size(1);
+                    var corner = real.Named<KillerFamily.Controls.FooterCorner>("FooterCell");
+                    Control grip = real.Named<Canvas>(theme == Theme.SE98 ? "ResizeGripLines" : "ResizeGripDots");
+                    Control[] texts = [real.Named<TextBlock>("StatusText"), corner.VersionText, corner.Copyright];
+                    double End() => On(root).Bottom;
+                    var first = texts.Select(On).ToArray(); var held = On(grip); double end = End();
+                    Assert.Equal(24, root.RowDefinitions[2].ActualHeight);
+                    foreach (double size in new[] { 0.8, 1.25, 1.5, 1 })
+                    {
+                        await Size(size);
+                        real.Shoot($"footer-{theme}-{size * 100:0}");
+                        Assert.Equal(24 * size, root.RowDefinitions[2].ActualHeight, 0.5);
+                        for (int i = 0; i < texts.Length; i++) Assert.Equal(first[i].Height * size, On(texts[i]).Height, 1.1);
+                        Assert.Equal(held.Width * size, On(grip).Width, 0.1);
+                        Assert.Equal((end - held.Bottom) * size, End() - On(grip).Bottom, 0.6);
+                        Assert.Equal((On(root).Right - held.Right) * size, On(root).Right - On(grip).Right, 0.6);
+                        // The copyright stays 8 clear of the grip's dots.
+                        Assert.InRange(On(grip).Left - On(texts[2]).Right, 6 * size, 10 * size);
+                    }
+                    Assert.Equal(first, texts.Select(On));
+                }
+            }
+            finally { await Size(scale); real.Window.Width = 1200; ThemeManager.Apply(before); RealWindow.Settle(); }
+        });
+
         /// <summary>98SE has the view tabs in the title bar and the toolbar on the card too, at every app size.</summary>
         [Fact]
         public Task The98SETabsRideInTheTitleBar() => RealWindow.Run(async real =>
