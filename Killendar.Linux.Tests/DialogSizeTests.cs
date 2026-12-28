@@ -107,6 +107,32 @@ namespace Killendar.Linux.Tests
             finally { DialogScale.SetAppSize(real.Window, before); }
         });
 
+        /// <summary>One that is too tall for the screen is drawn smaller than the app. It is as wide as that size says and in the middle of its owner.</summary>
+        [Fact]
+        public Task ADialogThatIsTooTallIsAsWideAsItsSizeSays() =>RealWindow.Run(async real =>
+        {
+            double before = DialogScale.Of(real.Window);
+            var monitors = WorkAreaFit.Monitors;
+            try
+            {
+                WorkAreaFit.Monitors = _ => [new(new PixelRect(0, 0, 1920, 1080), new PixelRect(0, 0, 1920, 1040), 1)];
+                DialogScale.SetAppSize(real.Window, 2.5);
+                var page = new KillerFamily.Compat.Grid();
+                page.Children.Add(new Border { Height = 492 });   // 520 with room for a frame: twice that fills the screen
+                var dialog = new KillerFamily.Compat.Window
+                {
+                    Width = 440, SizeToContent = SizeToContent.Height, Content = page, Owner = real.Window, WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                };
+                DialogScale.Apply(dialog);
+                PixelPoint at = default;
+                dialog.PositionChanged += (_, e) => at = e.Point;
+                Size size = await Closed(dialog, "");
+                Assert.Equal((2.0, 880.0, 984.0), (DialogScale.Drawn(dialog), Math.Round(size.Width), Math.Round(size.Height)));
+                Assert.Equal(real.Window.Position.X + real.Window.ClientSize.Width / 2, at.X + size.Width / 2, 2.0);
+            }
+            finally { WorkAreaFit.Monitors = monitors; DialogScale.SetAppSize(real.Window, before); }
+        });
+
         private static double Number(string key) => Math.Round(double.Parse(ThemeManager.GetSetting(key)!, CultureInfo.InvariantCulture));
 
         private static ConfirmDialog Question(RealWindow real)
