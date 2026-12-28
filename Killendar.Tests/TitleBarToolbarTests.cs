@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Windows;
@@ -386,6 +387,12 @@ namespace Killendar.Tests
             Settle();
             var rows = Named<StackPanel>(window, "KsListHost");
             Assert.Equal(18, list.ActualHeight - rows.TranslatePoint(new Point(0, rows.ActualHeight), list).Y, 1);
+
+            // The keyboard map beside it: a key that takes the keyboard has the family's focus ring.
+            typeof(MainWindow).GetMethod("BuildKeyboardMap", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(window, null);
+            var keys = Named<StackPanel>(window, "KsMapRows").Children.OfType<Panel>().SelectMany(row => row.Children.OfType<FrameworkElement>()).Where(key => key.Focusable).ToList();
+            Assert.True(keys.Count > 5, $"Only {keys.Count} keys take the keyboard.");
+            Assert.All(keys, key => Assert.Same(KillerFamily.Accessibility.AccessibleControls.FocusStyleFor(key), key.FocusVisualStyle));
             Toggle();
             Settle();
             Named<Grid>(window, "ShortcutsOverlay").Visibility = Visibility.Collapsed;
