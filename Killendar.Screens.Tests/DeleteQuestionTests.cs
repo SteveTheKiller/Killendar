@@ -88,6 +88,37 @@ namespace Killendar.Screens.Tests
             }
         }, () => { Busy(); Settings.Set("Theme", "Black"); }, 720, 360);
 
+        // A phone on its side has its camera on the left or on the right, whichever way the text runs.
+        [Theory]
+        [InlineData("EnUS", 48, 0)]
+        [InlineData("EnUS", 0, 48)]
+        [InlineData("Ar", 48, 0)]
+        [InlineData("Ar", 0, 48)]
+        public Task PagesAndCardsStayClearOfACameraAtTheSide(string language, int left, int right) => Phone.Run(phone =>
+        {
+            var w = phone.App.Kit.W;
+            phone.Host.Edges = new(left, 0, right, 0);
+            phone.App.ApplyFullScreen();
+            phone.Settle();
+            var clear = new Rect(left, 0, phone.Window.Width - left - right, phone.Window.Height);
+            string wrong = "";
+            void Look(string what, Control c)
+            {
+                var at = new Rect(c.TranslatePoint(default, phone.Window)!.Value, c.TranslatePoint(new(c.Bounds.Width, c.Bounds.Height), phone.Window)!.Value).Normalize();
+                if (!clear.Contains(at)) wrong += $"{what} is at {at}, outside {clear}\n";
+            }
+            phone.App.Show(new SettingsPage(phone.App));
+            phone.Settle();
+            phone.Picture($"camera-page-{language}-{left}");
+            Look("The way back", phone.Find(w["Phone_Back"]));
+            phone.App.CloseAll();
+            _ = Dialogs.Ask(phone.App, w.Of("Cat_DeleteHead", "Blue"), w["Cat_DeleteBody"], "trash", w["Btn_Delete"]);
+            phone.Settle();
+            phone.Picture($"camera-card-{language}-{left}");
+            Look("The card", ((Dialog)phone.App.Front!).Card);
+            Assert.True(wrong == "", wrong);
+        }, () => { Busy(); Options.Set("FullScreen", true); Settings.Set("Theme", "Light"); Settings.Set("Locale", language); }, 640, 360);
+
         // A thumb that means one of the two answers can't reach the other, and every language's word fits on its line.
         [Fact]
         public async Task CancelIsFarFromTheAnswerThatDeletesInEveryLanguage()
