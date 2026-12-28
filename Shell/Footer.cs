@@ -13,7 +13,6 @@ namespace Killendar.Shell
         private void InitFooter()
         {
             VersionLabel.Text = "v" + Services.AppInfo.Version;
-            VersionLabel.Opacity = 1;
             // Not FooterCorner's own VersionClick: that one is only the mouse, and Enter and Space open About too.
             FooterLink.AddClickHandler(VersionLabel, VersionLabel_Click);
             FooterLink.AddClickHandler(PortableBadge, Install_Click);

@@ -23,6 +23,24 @@ namespace Killendar.Linux.Tests
             finally { LocaleManager.ExternalFile = before; }
         });
 
+        [Theory]
+        [InlineData(Theme.Dark, 0.75)]
+        [InlineData(Theme.Light, 0.75)]
+        [InlineData(Theme.SE98, 1)]
+        public Task TheFootersTextsAreAllOneStrength(Theme theme, double strength) => RealWindow.Run(real =>
+        {
+            var before = ThemeManager.Current;
+            try
+            {
+                ThemeManager.Apply(theme);
+                RealWindow.Settle();
+                real.Shoot("footer-" + theme);
+                var footer = Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(real.Window).OfType<KillerFamily.Controls.FooterCorner>().Single();
+                Assert.Equal([strength, strength, strength], new[] { footer.VersionText.Opacity, footer.PortableText.Opacity, footer.Copyright.Opacity });
+            }
+            finally { ThemeManager.Apply(before); }
+        });
+
         /// <summary>A Linux account has a limited number of file watchers, 128 on many systems. With all of them taken, a
         /// translation file still loads and the app starts. Windows has no such limit, so there is nothing to try there.</summary>
         [Fact]
