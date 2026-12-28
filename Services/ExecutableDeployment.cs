@@ -109,17 +109,22 @@ namespace Killendar.Services
             IntPtr module = GetModuleHandleW(IntPtr.Zero);
             if (module == IntPtr.Zero) throw new Win32Exception(Marshal.GetLastWin32Error());
             string mapped = MappedName(module);
-            var handle = CreateFileW(@"\\?\GLOBALROOT" + mapped, 0x80000000 /* GENERIC_READ */, 1 /* FILE_SHARE_READ */,
+            // The handle is closed on every path except the one that hands it to the stream.
+            SafeFileHandle? handle = CreateFileW(@"\\?\GLOBALROOT" + mapped, 0x80000000 /* GENERIC_READ */, 1 /* FILE_SHARE_READ */,
                 IntPtr.Zero, 3 /* OPEN_EXISTING */, 0, IntPtr.Zero);
-            if (handle.IsInvalid) { int code = Marshal.GetLastWin32Error(); handle.Dispose(); throw new Win32Exception(code); }
             try
             {
-                // The mapped name can retain an 8.3 alias. Compare the files, not their path text.
+                if (handle.IsInvalid) throw new Win32Exception(Marshal.GetLastWin32Error());
+                // Compare file identities, never path strings. The mapped name keeps the form the exe
+                // was started through, 8.3 short names included (winget runs installers from a short
+                // TEMP such as C:\Users\ADMINI~1\...), while a final path is always the long one.
                 if (!SameFile(handle, @"\\?\GLOBALROOT" + MappedName(module)))
                     throw new SecurityException("The running image changed while it was being opened.");
-                return new FileStream(handle, FileAccess.Read);
+                var stream = new FileStream(handle, FileAccess.Read);
+                handle = null;
+                return stream;
             }
-            catch { handle.Dispose(); throw; }
+            finally { handle?.Dispose(); }
         }
 
         private static string FinalNtPath(SafeFileHandle handle)
@@ -140,6 +145,9 @@ namespace Killendar.Services
             return handle.IsInvalid ? null : FinalNtPath(handle);
         }
 
+        /// <summary>True when <paramref name="path"/> names the file <paramref name="held"/> has open,
+        /// matched by volume serial and file id, so short names, case and links never matter. The
+        /// path is opened for attributes only, which never conflicts with the held handle.</summary>
         private static bool SameFile(SafeFileHandle held, string path)
         {
             using var other = CreateFileW(path, 0x80 /* FILE_READ_ATTRIBUTES */, 7 /* share read, write, delete */,
@@ -152,16 +160,11 @@ namespace Killendar.Services
 
         private static byte[] FileId(SafeFileHandle handle)
         {
-            var info = new byte[24]; // FILE_ID_INFO: 8-byte volume serial followed by the 16-byte file ID.
+            var info = new byte[24]; // FILE_ID_INFO: 8-byte volume serial number, then the 16-byte file id
             if (!GetFileInformationByHandleEx(handle, 18 /* FileIdInfo */, info, (uint)info.Length))
                 throw new Win32Exception(Marshal.GetLastWin32Error());
             return info;
         }
-
-        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
-        [DllImport("kernel32.dll", SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        private static extern bool GetFileInformationByHandleEx(SafeFileHandle file, int infoClass, [Out] byte[] info, uint size);
 
         private static string MappedName(IntPtr module)
         {
@@ -191,6 +194,11 @@ namespace Killendar.Services
         [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
         private static extern uint GetFinalPathNameByHandleW(SafeFileHandle file, [Out] char[] path, uint size, uint flags);
+
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool GetFileInformationByHandleEx(SafeFileHandle file, int infoClass, [Out] byte[] info, uint size);
 
         /// <summary>
         /// Deletes the backups earlier publications left beside <paramref name="destination"/>. Replacing
