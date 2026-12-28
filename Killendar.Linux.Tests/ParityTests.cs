@@ -177,7 +177,7 @@ namespace Killendar.Linux.Tests
                 Assert.InRange(Bar(), bar * size - 0.6, bar * size + 1);
                 foreach (var (name, was) in from)
                 {
-                    // A tab fits the bar, which is a whole number of pixels tall, and 98SE's buttons are too, with whole pixels around them.
+                    // A tab fits the bar, which is a whole number of pixels tall, and 98SE's buttons are too.
                     bool whole = bar == 27 && name.EndsWith("Btn") || bar == 27 && name.EndsWith("Button");
                     Assert.Equal(was.Height * size, Drawn(name).Height, name == "TabMonth" ? 0.6 : whole ? 0.8 : 0.1);
                     // The tabs share the room, and a name's letters don't grow to the exact pixel.
@@ -192,7 +192,9 @@ namespace Killendar.Linux.Tests
                 Grown(1, light, 29);
                 await Pick(Theme.SE98);
                 var at100 = parts.Append("PlainTitleIcon").ToDictionary(name => name, Drawn); double page = Drawn("NewEventBtn").Height;
-                Assert.Equal(new Size(25, 23), at100["CloseBtn"]);
+                // The theme's own size, also in a bar that the tabs make taller. They never fill it.
+                foreach (string button in new[] { "MinimizeBtn", "MaximizeBtn", "CloseBtn" }) Assert.Equal(new Size(20, 18), at100[button]);
+                real.Shoot("98-bar-100");
                 Grown(1, at100, 27);
                 foreach (double size in new[] { 0.8, 1.1, 1.25, 1.3, 1.5 })
                 {
