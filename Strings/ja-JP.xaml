@@ -917,6 +917,7 @@
     <sys:String x:Key="Str_Sync_OfferHead">{0} をこのデバイスに追加しますか?</sys:String>
     <sys:String x:Key="Str_Sync_OfferFrom">{0} から、予定: {1}</sys:String>
     <sys:String x:Key="Str_Sync_OfferText">その内容はまだこのデバイスにありません。ここでは別の Killendar になります。</sys:String>
+    <sys:String x:Key="Str_Sync_Backups">バックアップ</sys:String>
     <sys:String x:Key="Str_Sync_OfferOver">この確認は終了しました。</sys:String>
     <sys:String x:Key="Str_Sync_RemoveAlso">次のものも使えなくなります: {0}</sys:String>
 </ResourceDictionary>

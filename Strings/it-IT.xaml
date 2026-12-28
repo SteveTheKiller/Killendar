@@ -896,6 +896,7 @@
     <sys:String x:Key="Str_Sync_OfferHead">Aggiungere {0} a questo dispositivo?</sys:String>
     <sys:String x:Key="Str_Sync_OfferFrom">Da {0}, appuntamenti: {1}</sys:String>
     <sys:String x:Key="Str_Sync_OfferText">Su questo dispositivo non c'è ancora niente. Qui diventa un Killendar a sé.</sys:String>
+    <sys:String x:Key="Str_Sync_Backups">Backup</sys:String>
     <sys:String x:Key="Str_Sync_OfferOver">Questa offerta è terminata.</sys:String>
     <sys:String x:Key="Str_Sync_RemoveAlso">Perde anche: {0}</sys:String>
 </ResourceDictionary>

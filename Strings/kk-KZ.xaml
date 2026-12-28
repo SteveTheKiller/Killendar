@@ -943,6 +943,7 @@
     <sys:String x:Key="Str_Sync_OfferHead">Осы құрылғыға {0} қосылсын ба?</sys:String>
     <sys:String x:Key="Str_Sync_OfferFrom">{0} құрылғысынан, кездесулер: {1}</sys:String>
     <sys:String x:Key="Str_Sync_OfferText">Одан бұл құрылғыда әзірге ештеңе жоқ. Мұнда ол жеке Killendar болады.</sys:String>
+    <sys:String x:Key="Str_Sync_Backups">Сақтық көшірмелер</sys:String>
     <sys:String x:Key="Str_Sync_OfferOver">Бұл ұсыныс аяқталды.</sys:String>
     <sys:String x:Key="Str_Sync_RemoveAlso">Ол мыналардан да айырылады: {0}</sys:String>
 </ResourceDictionary>

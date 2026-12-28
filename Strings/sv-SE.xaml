@@ -942,6 +942,7 @@
     <sys:String x:Key="Str_Sync_OfferHead">Lägga till {0} på den här enheten?</sys:String>
     <sys:String x:Key="Str_Sync_OfferFrom">Från {0}, händelser: {1}</sys:String>
     <sys:String x:Key="Str_Sync_OfferText">Inget av den finns på den här enheten än. Här blir den en egen Killendar.</sys:String>
+    <sys:String x:Key="Str_Sync_Backups">Säkerhetskopior</sys:String>
     <sys:String x:Key="Str_Sync_OfferOver">Det här erbjudandet har upphört.</sys:String>
     <sys:String x:Key="Str_Sync_RemoveAlso">Den förlorar också: {0}</sys:String>
 </ResourceDictionary>

@@ -909,6 +909,7 @@
     <sys:String x:Key="Str_Sync_OfferHead">Thêm {0} vào thiết bị này?</sys:String>
     <sys:String x:Key="Str_Sync_OfferFrom">Từ {0}, cuộc hẹn: {1}</sys:String>
     <sys:String x:Key="Str_Sync_OfferText">Chưa có gì của nó trên thiết bị này. Ở đây nó sẽ là một Killendar riêng.</sys:String>
+    <sys:String x:Key="Str_Sync_Backups">Bản sao lưu</sys:String>
     <sys:String x:Key="Str_Sync_OfferOver">Lời đề nghị này đã kết thúc.</sys:String>
     <sys:String x:Key="Str_Sync_RemoveAlso">Thiết bị đó cũng mất: {0}</sys:String>
 </ResourceDictionary>

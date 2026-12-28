@@ -942,6 +942,7 @@
     <sys:String x:Key="Str_Sync_OfferHead">להוסיף את {0} למכשיר הזה?</sys:String>
     <sys:String x:Key="Str_Sync_OfferFrom">מהמכשיר {0}, פגישות: {1}</sys:String>
     <sys:String x:Key="Str_Sync_OfferText">עדיין אין ממנו כלום במכשיר הזה. כאן הוא יהיה Killendar נפרד.</sys:String>
+    <sys:String x:Key="Str_Sync_Backups">גיבויים</sys:String>
     <sys:String x:Key="Str_Sync_OfferOver">ההצעה הזאת הסתיימה.</sys:String>
     <sys:String x:Key="Str_Sync_RemoveAlso">הוא מאבד גם את: {0}</sys:String>
 </ResourceDictionary>

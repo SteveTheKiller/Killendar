@@ -942,6 +942,7 @@
     <sys:String x:Key="Str_Sync_OfferHead">إضافة {0} إلى هذا الجهاز؟</sys:String>
     <sys:String x:Key="Str_Sync_OfferFrom">من {0}، المواعيد: {1}</sys:String>
     <sys:String x:Key="Str_Sync_OfferText">لا يوجد منه شيء على هذا الجهاز بعد. سيصبح هنا Killendar مستقلًا.</sys:String>
+    <sys:String x:Key="Str_Sync_Backups">النسخ الاحتياطية</sys:String>
     <sys:String x:Key="Str_Sync_OfferOver">انتهى هذا العرض.</sys:String>
     <sys:String x:Key="Str_Sync_RemoveAlso">سيفقد الجهاز أيضًا: {0}</sys:String>
 </ResourceDictionary>

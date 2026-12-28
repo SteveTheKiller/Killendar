@@ -864,6 +864,7 @@
     <sys:String x:Key="Str_Sync_OfferHead">Dodam {0} v to napravo?</sys:String>
     <sys:String x:Key="Str_Sync_OfferFrom">Iz naprave {0}, dogodki: {1}</sys:String>
     <sys:String x:Key="Str_Sync_OfferText">V tej napravi iz njega še ni ničesar. Tu bo samostojen Killendar.</sys:String>
+    <sys:String x:Key="Str_Sync_Backups">Varnostne kopije</sys:String>
     <sys:String x:Key="Str_Sync_OfferOver">Ta ponudba je potekla.</sys:String>
     <sys:String x:Key="Str_Sync_RemoveAlso">Izgubi tudi: {0}</sys:String>
 </ResourceDictionary>

@@ -943,6 +943,7 @@
     <sys:String x:Key="Str_Sync_OfferHead">Додати {0} на цей пристрій?</sys:String>
     <sys:String x:Key="Str_Sync_OfferFrom">З пристрою {0}, зустрічі: {1}</sys:String>
     <sys:String x:Key="Str_Sync_OfferText">На цьому пристрої з нього ще нічого немає. Тут це буде окремий Killendar.</sys:String>
+    <sys:String x:Key="Str_Sync_Backups">Резервні копії</sys:String>
     <sys:String x:Key="Str_Sync_OfferOver">Ця пропозиція вже не діє.</sys:String>
     <sys:String x:Key="Str_Sync_RemoveAlso">Він також втратить: {0}</sys:String>
 </ResourceDictionary>

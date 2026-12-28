@@ -942,6 +942,7 @@
     <sys:String x:Key="Str_Sync_OfferHead">{0} به این دستگاه اضافه شود؟</sys:String>
     <sys:String x:Key="Str_Sync_OfferFrom">از {0}، قرارهای ملاقات: {1}</sys:String>
     <sys:String x:Key="Str_Sync_OfferText">هنوز چیزی از آن روی این دستگاه نیست. اینجا یک Killendar جداگانه می‌شود.</sys:String>
+    <sys:String x:Key="Str_Sync_Backups">پشتیبان‌ها</sys:String>
     <sys:String x:Key="Str_Sync_OfferOver">این پیشنهاد به پایان رسیده است.</sys:String>
     <sys:String x:Key="Str_Sync_RemoveAlso">این‌ها را هم از دست می‌دهد: {0}</sys:String>
 </ResourceDictionary>

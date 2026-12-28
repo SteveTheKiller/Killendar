@@ -52,7 +52,7 @@ namespace Killendar.Tests
                     else if (Enumerable.Range(0, 4).Any(i => text.Contains("{" + i + "}") != i < with)) wrong.Add($"{language}: {key}: {text}");
             }
             // "Turn off" and "Close" are the same word in some languages, and both are on the status page.
-            string[] buttons = ["Str_Sys_Close", "Str_Ctx_RestoreBackup", .. new[] { "TurnOff", "AddDevice", "NewCode", "RemoveDevice", "EnterCode", "ActDecide", "ActPutBack", "ActKeep", "ActShow", "ActStop", "ActAgain" }.Select(b => "Str_Sync_" + b)];
+            string[] buttons = ["Str_Sys_Close", .. new[] { "Backups", "TurnOff", "AddDevice", "NewCode", "RemoveDevice", "EnterCode", "ActDecide", "ActPutBack", "ActKeep", "ActShow", "ActStop", "ActAgain" }.Select(b => "Str_Sync_" + b)];
             foreach (string file in files)
                 foreach (var same in XDocument.Load(file).Root!.Elements().Where(e => buttons.Contains(e.Attributes().FirstOrDefault(a => a.Name.LocalName == "Key")?.Value)).GroupBy(e => e.Value.Trim()).Where(g => g.Count() > 1))
                     wrong.Add($"{Path.GetFileNameWithoutExtension(file)}: more than one button says \"{same.Key}\"");
@@ -106,7 +106,7 @@ namespace Killendar.Tests
             internal void Sit()
             {
                 Desk = Sync.Desk(_name); IsClosed = false; Desk.NewFile = title => { Open(title); return Task.FromResult(true); }; var app = new SyncDialogApp(new SyncWriter(LocaleManager.Loc, (d, time) => time ? DateFormatManager.Format(d) + " " + DateFormatManager.Time(d) : DateFormatManager.Format(d), SyncWriter.InBytes))
-                { Unprotected = () => Bare == null ? null : (T("Str_Sync_NoPassword"), T("Str_Btn_Encrypt"), Bare), Places = [(LocaleManager.Loc("Str_Ctx_RestoreBackup"), () => Opened = "backups")], Update = () => Opened = "update" };
+                { Unprotected = () => Bare == null ? null : (T("Str_Sync_NoPassword"), T("Str_Btn_Encrypt"), Bare), Places = [(LocaleManager.Loc("Str_Sync_Backups"), () => Opened = "backups")], Update = () => Opened = "update" };
                 Window = new SyncDialog(null, Sync.Host, Desk, app); Window.Closed += (_, _) => IsClosed = true;
             }
             internal void Open(string title) { Store.Close(); File = Path.Combine(Path.GetDirectoryName(File)!, title + ".kcal"); Store.Open(File, null); }
@@ -189,7 +189,7 @@ namespace Killendar.Tests
             Until(() => laptop.Sync.Host.Say().Headline.Key == "Str_Sync_RemovedBy", () => laptop.Says); Wait(); Draw(laptop, "setup-9c-removed"); Press(laptop, "Str_Sync_TurnOff"); On(laptop, SyncPage.TurnOff); Press(laptop, "Str_Sync_TurnOff"); On(laptop, SyncPage.Off); Assert.Equal("one three two", laptop.Titles);
 
             // Leaving the window, and what belongs to the app.
-            Press(pc, "Str_Ctx_RestoreBackup"); Assert.True(pc.IsClosed); Assert.Equal("backups", pc.Opened); pc.Sit(); Press(pc, "Str_Sys_Close"); Assert.True(pc.IsClosed); pc.Sit(); pc.Store.Close(); Until(() => pc.IsClosed, () => "a closed calendar has no sync window");
+            Press(pc, "Str_Sync_Backups"); Assert.True(pc.IsClosed); Assert.Equal("backups", pc.Opened); pc.Sit(); Press(pc, "Str_Sys_Close"); Assert.True(pc.IsClosed); pc.Sit(); pc.Store.Close(); Until(() => pc.IsClosed, () => "a closed calendar has no sync window");
         }
 
         private void Both()

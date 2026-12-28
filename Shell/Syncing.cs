@@ -107,7 +107,7 @@ namespace Killendar.Shell
             var app = new SyncDialogApp(SyncWords)
             {
                 Unprotected = () => _store.HasPassword ? null : (Loc("Str_Sync_NoPassword"), Loc("Str_Btn_Encrypt"), _security.ToggleLock),
-                Places = new List<(string, Action)> { (Loc("Str_Ctx_RestoreBackup"), () => KillendarsButton_Click(this, new RoutedEventArgs())) },
+                Places = new List<(string, Action)> { (Loc("Str_Sync_Backups"),() => KillendarsButton_Click(this, new RoutedEventArgs())) },
                 Update = ShowAboutOverlay,   // looks for the newer version by itself
             };
             new SyncDialog(this, sync.Host, desk, app).ShowDialog();

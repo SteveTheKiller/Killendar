@@ -917,6 +917,7 @@
     <sys:String x:Key="Str_Sync_OfferHead">要將 {0} 新增到這部裝置嗎？</sys:String>
     <sys:String x:Key="Str_Sync_OfferFrom">來自 {0}，約會: {1}</sys:String>
     <sys:String x:Key="Str_Sync_OfferText">這部裝置上還沒有它的任何內容。它會在這裡成為一個獨立的 Killendar。</sys:String>
+    <sys:String x:Key="Str_Sync_Backups">備份</sys:String>
     <sys:String x:Key="Str_Sync_OfferOver">此邀請已結束。</sys:String>
     <sys:String x:Key="Str_Sync_RemoveAlso">它還會失去: {0}</sys:String>
 </ResourceDictionary>

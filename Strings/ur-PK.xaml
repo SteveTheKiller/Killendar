@@ -942,6 +942,7 @@
     <sys:String x:Key="Str_Sync_OfferHead">اس ڈیوائس میں {0} شامل کریں؟</sys:String>
     <sys:String x:Key="Str_Sync_OfferFrom">{0} سے، اپائنٹمنٹس: {1}</sys:String>
     <sys:String x:Key="Str_Sync_OfferText">اس میں سے ابھی کچھ بھی اس ڈیوائس پر نہیں ہے۔ یہاں یہ ایک الگ Killendar بنے گا۔</sys:String>
+    <sys:String x:Key="Str_Sync_Backups">بیک اپس</sys:String>
     <sys:String x:Key="Str_Sync_OfferOver">یہ پیشکش ختم ہو چکی ہے۔</sys:String>
     <sys:String x:Key="Str_Sync_RemoveAlso">اس ڈیوائس سے یہ بھی چلا جائے گا: {0}</sys:String>
 </ResourceDictionary>

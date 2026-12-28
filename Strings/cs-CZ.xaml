@@ -917,6 +917,7 @@
     <sys:String x:Key="Str_Sync_OfferHead">Přidat {0} do tohoto zařízení?</sys:String>
     <sys:String x:Key="Str_Sync_OfferFrom">Ze zařízení {0}, schůzky: {1}</sys:String>
     <sys:String x:Key="Str_Sync_OfferText">V tomto zařízení z něj zatím nic není. Bude tu jako samostatný Killendar.</sys:String>
+    <sys:String x:Key="Str_Sync_Backups">Zálohy</sys:String>
     <sys:String x:Key="Str_Sync_OfferOver">Tato nabídka skončila.</sys:String>
     <sys:String x:Key="Str_Sync_RemoveAlso">Přijde také o: {0}</sys:String>
 </ResourceDictionary>

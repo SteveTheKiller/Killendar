@@ -97,7 +97,7 @@ namespace Killendar.Linux.Tests
             foreach (var menu in open.Where(m => m.IsOpen).ToList()) menu.IsOpen = false;
         }
 
-        /// <summary>Restore a backup and Update close the sync window. What they open comes up once that has faded, and has the keyboard.</summary>
+        /// <summary>Backups and Update close the sync window. What they open comes up once that has faded, and has the keyboard.</summary>
         [Theory]
         [InlineData(true)]
         [InlineData(false)]
@@ -120,6 +120,7 @@ namespace Killendar.Linux.Tests
                 {
                     sync = box;
                     var app = (SyncDialogApp)typeof(SyncDialog).GetField("_app", Inside)!.GetValue(box)!;
+                    Assert.Equal("Backups", app.Places[0].Button);
                     typeof(SyncDialog).GetMethod("CloseThen", Inside)!.Invoke(box, [backup ? app.Places[0].Open : app.Update]);
                     return Task.CompletedTask;
                 });

@@ -942,6 +942,7 @@
     <sys:String x:Key="Str_Sync_OfferHead">이 기기에 {0} 캘린더를 추가하시겠습니까?</sys:String>
     <sys:String x:Key="Str_Sync_OfferFrom">{0}에서 보냄, 일정: {1}</sys:String>
     <sys:String x:Key="Str_Sync_OfferText">아직 이 기기에는 그 내용이 없습니다. 여기에서 별도의 Killendar가 됩니다.</sys:String>
+    <sys:String x:Key="Str_Sync_Backups">백업</sys:String>
     <sys:String x:Key="Str_Sync_OfferOver">이 제안은 종료되었습니다.</sys:String>
     <sys:String x:Key="Str_Sync_RemoveAlso">다음도 함께 잃게 됩니다: {0}</sys:String>
 </ResourceDictionary>

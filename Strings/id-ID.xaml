@@ -942,6 +942,7 @@
     <sys:String x:Key="Str_Sync_OfferHead">Tambahkan {0} ke perangkat ini?</sys:String>
     <sys:String x:Key="Str_Sync_OfferFrom">Dari {0}, janji temu: {1}</sys:String>
     <sys:String x:Key="Str_Sync_OfferText">Belum ada isinya di perangkat ini. Di sini ia menjadi Killendar tersendiri.</sys:String>
+    <sys:String x:Key="Str_Sync_Backups">Cadangan</sys:String>
     <sys:String x:Key="Str_Sync_OfferOver">Tawaran ini sudah berakhir.</sys:String>
     <sys:String x:Key="Str_Sync_RemoveAlso">Perangkat itu juga kehilangan: {0}</sys:String>
 </ResourceDictionary>
