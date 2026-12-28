@@ -83,6 +83,7 @@ namespace Killendar.Linux.Tests
                         for (int i = 0; i < 12; i++) { RealWindow.Settle(); await Task.Delay(50); }
                         size = open!.ClientSize;
                         Assert.Equal(scale, DialogScale.Drawn((KillerFamily.Compat.Window)open));
+                        InItsOwnColors(open);
                         RealWindow.Shoot(open, $"size-{opens}-{scale * 100}");
                     }
                     catch (Exception ex) { wrong = ex; }
@@ -122,6 +123,15 @@ namespace Killendar.Linux.Tests
             return dialog;
         }
 
+        /// <summary>Text that was measured before it was in a window would be drawn black.</summary>
+        private static void InItsOwnColors(Window dialog)
+        {
+            var wrong = dialog.GetVisualDescendants().OfType<TextBlock>().Where(t => t.IsEffectivelyVisible && t.Text is { Length: > 0 } && t.TextLayout.TextLines.Count > 0)
+                .Where(t => t.TextLayout.TextLines[0].TextRuns.FirstOrDefault()?.Properties?.ForegroundBrush is Avalonia.Media.ISolidColorBrush ink
+                    && t.Foreground is Avalonia.Media.ISolidColorBrush own && ink.Color != own.Color).Select(t => t.Text).ToList();
+            Assert.True(wrong.Count == 0, "In the wrong color: " + string.Join(", ", wrong));
+        }
+
         private static async Task<Size> Closed(Window dialog, string picture)
         {
             dialog.Show();
@@ -130,6 +140,7 @@ namespace Killendar.Linux.Tests
             // Everything in it is inside it, the buttons too.
             foreach (var button in dialog.GetVisualDescendants().OfType<Button>().Where(b => b.IsEffectivelyVisible && b.Bounds.Width > 0))
                 Assert.True(new Rect(size).Inflate(1).Contains(button.Bounds.TransformToAABB(((Visual)button.GetVisualParent()!).TransformToVisual(dialog)!.Value)), $"{button.Name} is outside at {size}");
+            InItsOwnColors(dialog);
             if (picture.Length > 0) RealWindow.Shoot(dialog, picture);
             dialog.Close();
             await RealWindow.Until(() => !dialog.IsVisible, "it to close");
