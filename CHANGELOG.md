@@ -14,6 +14,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Changed
 
+- On Windows and Linux, right-click cards and menus grow with the app size.
 - On Windows and Linux, About shows the SHA-256 in one line.
 
 ## [2.0.2] - 2026-12-28
