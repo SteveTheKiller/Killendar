@@ -55,6 +55,50 @@ namespace Killendar.Tests
             Assert.Single(laptop.Store.ListDeleted());
         }
 
+        /// <summary>Taking it would leave no count for anybody's next change, so nobody could sync that calendar again.</summary>
+        [Theory]
+        [InlineData(1L << 53)]
+        [InlineData((1L << 53) - 1)]
+        public void ACountThatCantBeRealIsRefusedAndSyncGoesOn(long count)
+        {
+            using var them = new SyncedCalendars(server: true);
+            var (pc, laptop) = them.Two(s => s.Add(Dentist));
+            var name = new ItemName("event", SyncId.Parse(laptop.Find("Dentist").Id.ToString("N")));
+            laptop.In(() =>
+            {
+                var store = (ISyncStore)laptop.App; var had = store.Get(name)!;
+                store.Put(new SyncEntry(had.State!.Write(laptop.Me.Keys.Id, count, [new PartChange("pin", PartType.Last, PartValue.Of([1]))]), null, SyncWay.Server)); return 0;
+            });
+            laptop.Sync();
+            pc.Sync();
+            Assert.Equal(["Laptop"], pc.Loop.Status!.Wrong);
+            Assert.Equal(["Dentist"], pc.Titles);
+
+            pc.Store.Add(Standup);
+            pc.Sync();
+            Assert.Equal((SyncStop.None, 0), (pc.Loop.Status!.Stopped, pc.Loop.Status.ToSend));
+            Assert.True(pc.In(() => ((ISyncStore)pc.App).Count) < 1000);
+        }
+
+        /// <summary>What a calendar looks like that took such a count with 2.0.2. The appointments stay, and sync says that it can't go on.</summary>
+        [Theory]
+        [InlineData(1L << 53)]
+        [InlineData((1L << 53) - 1)]
+        public void ACalendarThatTookSuchACountKeepsItsAppointments(long count)
+        {
+            using var them = new SyncedCalendars(server: true);
+            var (pc, _) = them.Two(s => s.Add(Dentist));
+            pc.In(() => ((ISyncStore)pc.App).Count = count);
+
+            pc.Store.Add(Standup);
+            pc.Sync();
+            Assert.Equal(SyncStop.UsedUp, pc.Loop.Status!.Stopped);
+            pc.Restart();
+            pc.Sync();
+            Assert.Equal(SyncStop.UsedUp, pc.Loop.Status!.Stopped);
+            Assert.Equal(["Dentist", "Standup"], pc.Titles);
+        }
+
         [Fact]
         public void TwoChangesToDifferentThingsAreBothThere()
         {

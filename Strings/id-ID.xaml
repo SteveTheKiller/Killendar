@@ -818,6 +818,9 @@
     <sys:String x:Key="Str_Sync_NewerOn">Perangkat {0} memakai versi yang lebih baru. Perbarui perangkat ini untuk terus menyinkronkan.</sys:String>
     <sys:String x:Key="Str_Sync_Gone">Salinan di server sudah dihapus. Janji temu Anda masih ada di sini.</sys:String>
     <sys:String x:Key="Str_Sync_Forked">Dua perangkat mengubah daftar perangkat pada saat yang sama. Untuk terus menyinkronkan, tambahkan perangkat ini lagi.</sys:String>
+    <sys:String x:Key="Str_Sync_Twin">Perangkat ini disinkronkan dua kali, misalnya karena disknya disalin. Janji temu Anda masih ada di sini. Tambahkan yang ini sebagai perangkat baru.</sys:String>
+    <sys:String x:Key="Str_Sync_UsedUp">Sinkronisasi tidak dapat dilanjutkan di sini, karena perangkat lain mengirim sesuatu yang tidak mungkin benar. Janji temu Anda masih ada di sini. Aktifkan lagi sinkronisasi, atau tambahkan perangkat ini lagi.</sys:String>
+    <sys:String x:Key="Str_Sync_Wrong">Perangkat {0} mengirim sesuatu yang tidak mungkin benar. Keluarkan perangkat itu.</sys:String>
     <sys:String x:Key="Str_Sync_Removed">Perangkat ini dikeluarkan dari sinkronisasi pada tanggal {0}. Janji temu Anda masih ada di sini.</sys:String>
     <sys:String x:Key="Str_Sync_RemovedBy">Perangkat {0} mengeluarkan perangkat ini dari sinkronisasi pada tanggal {1}. Janji temu Anda masih ada di sini.</sys:String>
     <sys:String x:Key="Str_Sync_Joining">Ada janji temu di sini dan di perangkat lain. Tidak ada yang digabungkan sebelum Anda menyetujuinya.</sys:String>

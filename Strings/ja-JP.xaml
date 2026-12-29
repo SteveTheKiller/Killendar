@@ -793,6 +793,9 @@
     <sys:String x:Key="Str_Sync_NewerOn">{0} では新しいバージョンが使われています。同期を続けるには、このデバイスを更新してください。</sys:String>
     <sys:String x:Key="Str_Sync_Gone">サーバー上のコピーは削除されました。予定はこのデバイスに残っています。</sys:String>
     <sys:String x:Key="Str_Sync_Forked">2 台のデバイスが同時にデバイス一覧を変更しました。同期を続けるには、このデバイスをもう一度追加してください。</sys:String>
+    <sys:String x:Key="Str_Sync_Twin">ディスクがコピーされたなどの理由で、このデバイスが二重に同期されています。予定はこのデバイスに残っています。こちらを新しいデバイスとして追加してください。</sys:String>
+    <sys:String x:Key="Str_Sync_UsedUp">別のデバイスから正しいはずのない内容が送られたため、ここでは同期を続けられません。予定はこのデバイスに残っています。同期をもう一度オンにするか、このデバイスをもう一度追加してください。</sys:String>
+    <sys:String x:Key="Str_Sync_Wrong">{0} から正しいはずのない内容が送られました。そのデバイスを削除してください。</sys:String>
     <sys:String x:Key="Str_Sync_Removed">このデバイスは {0} に同期から削除されました。予定はこのデバイスに残っています。</sys:String>
     <sys:String x:Key="Str_Sync_RemovedBy">{1} に、{0} がこのデバイスを同期から削除しました。予定はこのデバイスに残っています。</sys:String>
     <sys:String x:Key="Str_Sync_Joining">このデバイスにも、ほかのデバイスにも予定があります。あなたが許可するまで、予定はまとめられません。</sys:String>

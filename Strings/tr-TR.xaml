@@ -793,6 +793,9 @@
     <sys:String x:Key="Str_Sync_NewerOn">{0} adlı cihaz daha yeni bir sürüm kullanıyor. Senkronizasyona devam etmek için bu cihazı güncelleyin.</sys:String>
     <sys:String x:Key="Str_Sync_Gone">Sunucudaki kopya silindi. Randevularınız hâlâ burada.</sys:String>
     <sys:String x:Key="Str_Sync_Forked">İki cihaz, cihaz listesini aynı anda değiştirdi. Senkronizasyona devam etmek için bu cihazı yeniden ekleyin.</sys:String>
+    <sys:String x:Key="Str_Sync_Twin">Bu cihaz iki kez senkronize ediliyor, örneğin diski kopyalandığı için. Randevularınız hâlâ burada. Bunu yeni bir cihaz olarak ekleyin.</sys:String>
+    <sys:String x:Key="Str_Sync_UsedUp">Başka bir cihaz doğru olması mümkün olmayan bir şey gönderdiği için senkronizasyon burada devam edemiyor. Randevularınız hâlâ burada. Senkronizasyonu yeniden açın veya bu cihazı yeniden ekleyin.</sys:String>
+    <sys:String x:Key="Str_Sync_Wrong">{0} adlı cihaz doğru olması mümkün olmayan bir şey gönderdi. O cihazı çıkarın.</sys:String>
     <sys:String x:Key="Str_Sync_Removed">Bu cihaz {0} tarihinde senkronizasyondan çıkarıldı. Randevularınız hâlâ burada.</sys:String>
     <sys:String x:Key="Str_Sync_RemovedBy">{0} adlı cihaz, bu cihazı {1} tarihinde senkronizasyondan çıkardı. Randevularınız hâlâ burada.</sys:String>
     <sys:String x:Key="Str_Sync_Joining">Hem burada hem diğer cihazlarda randevular var. Siz onaylamadan hiçbir şey birleştirilmez.</sys:String>

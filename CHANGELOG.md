@@ -8,6 +8,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Fixed
 
+- A PC whose disk was copied no longer syncs twice as the same device, where one of two changes could be lost without a word. One of them stops, says so and can be added as a new device.
+- Damaged data from one device no longer stops sync on the others, and the Sync window names that device.
+- On Linux, the sync keys stay protected when the key ring isn't available for a moment.
 - On Linux, Copy file in the Killendars window says so when the file couldn't be copied.
 - On Windows, a window that opens maximized shows the Restore button right away.
 - On Linux, the Killendars window says "Show in folder" instead of "Show in Explorer".

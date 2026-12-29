@@ -171,7 +171,7 @@ namespace Killendar.Tests
         {
             var pairs = new (string Button, string[] Sentences)[]
             {
-                ("Str_Sync_EnterCode", ["Copy", "NotThisDevice", "RemovedBy", "Removed", "Forked"]), ("Str_Sync_ActAgain", ["KeysClosed"]), ("Str_Btn_Update", ["Newer", "NewerOn"]), ("Str_Sync_ActPutBack", ["Gone"]),
+                ("Str_Sync_EnterCode", ["Copy", "NotThisDevice", "RemovedBy", "Removed", "Forked", "Twin", "UsedUp"]), ("Str_Sync_ActAgain", ["KeysClosed"]), ("Str_Btn_Update", ["Newer", "NewerOn"]), ("Str_Sync_ActPutBack", ["Gone"]),
                 ("Str_Sync_ActDecide", ["Joining", "Backup", "Vanished", "VanishedBy", "Offer"]), ("Str_Sync_ActKeep", ["CopyEnds"]), ("Str_Sync_ActStop", ["CodeWaits"]), ("Str_Sync_ActShow", ["CodeNotSaved"]), ("Str_Sync_NewCode", ["CodeMissing"]), ("Str_Btn_OK", ["LeftOut"]),
             };
             // These never come first, and only the first sentence has the larger letters.

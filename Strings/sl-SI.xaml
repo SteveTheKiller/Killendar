@@ -740,6 +740,9 @@
     <sys:String x:Key="Str_Sync_NewerOn">Naprava {0} uporablja novejšo različico. Če želiš še naprej sinhronizirati, posodobi aplikacijo v tej napravi.</sys:String>
     <sys:String x:Key="Str_Sync_Gone">Kopija v strežniku je bila izbrisana. Tvoji dogodki so še vedno tukaj.</sys:String>
     <sys:String x:Key="Str_Sync_Forked">Dve napravi sta hkrati spremenili seznam naprav. Če želiš še naprej sinhronizirati, to napravo znova dodaj.</sys:String>
+    <sys:String x:Key="Str_Sync_Twin">Ta naprava se sinhronizira dvakrat, na primer zato, ker je bil njen disk kopiran. Tvoji dogodki so še vedno tukaj. Dodaj to napravo kot novo.</sys:String>
+    <sys:String x:Key="Str_Sync_UsedUp">Sinhronizacija se tukaj ne more nadaljevati, ker je druga naprava poslala nekaj, kar ne more biti pravilno. Tvoji dogodki so še vedno tukaj. Znova vklopi sinhronizacijo ali znova dodaj to napravo.</sys:String>
+    <sys:String x:Key="Str_Sync_Wrong">Naprava {0} je poslala nekaj, kar ne more biti pravilno. Odstrani to napravo.</sys:String>
     <sys:String x:Key="Str_Sync_Removed">Ta naprava je bila dne {0} odstranjena iz sinhronizacije. Tvoji dogodki so še vedno tukaj.</sys:String>
     <sys:String x:Key="Str_Sync_RemovedBy">Naprava {0} je dne {1} to napravo odstranila iz sinhronizacije. Tvoji dogodki so še vedno tukaj.</sys:String>
     <sys:String x:Key="Str_Sync_Joining">Dogodki so tukaj in v drugih napravah. Dokler tega ne potrdiš, se nič ne združi.</sys:String>
