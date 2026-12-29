@@ -6,6 +6,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.0.3] - Unreleased
 
+### Fixed
+
+- On Windows, a window that opens maximized shows the Restore button right away.
+
 ### Changed
 
 - On Windows and Linux, About shows the SHA-256 in one line.
