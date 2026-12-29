@@ -205,6 +205,38 @@
     if (words.app_p2) words.app_p2 = words.app_p2.replace(own[6], own[7]);
   });
 
+  // The first picture on the front page: the window with three phones in front of it.
+  var together = {
+    "es": "El mismo calendario en el ordenador y en tres teléfonos: mes, agenda y sincronización",
+    "fr": "Le même calendrier sur l'ordinateur et sur trois téléphones : mois, agenda et synchronisation",
+    "de": "Derselbe Kalender auf dem Computer und auf drei Handys: Monat, Agenda und Synchronisierung",
+    "it": "Lo stesso calendario sul computer e su tre telefoni: mese, agenda e sincronizzazione",
+    "pt": "O mesmo calendário no computador e em três celulares: mês, agenda e sincronização",
+    "nb": "Den samme kalenderen på datamaskinen og på tre telefoner: måned, agenda og synkronisering",
+    "sv": "Samma kalender på datorn och på tre mobiler: månad, agenda och synkronisering",
+    "pl": "Ten sam kalendarz na komputerze i na trzech telefonach: miesiąc, agenda i synchronizacja",
+    "cs": "Tentýž kalendář v počítači a na třech telefonech: měsíc, agenda a synchronizace",
+    "hu": "Ugyanaz a naptár a számítógépen és három telefonon: hónap, napirend és szinkronizálás",
+    "sl": "Isti koledar v računalniku in na treh telefonih: mesec, dnevni red in sinhronizacija",
+    "tr": "Aynı takvim bilgisayarda ve üç telefonda: ay, ajanda ve senkronizasyon",
+    "ru": "Один и тот же календарь на компьютере и на трёх телефонах: месяц, повестка и синхронизация",
+    "uk": "Той самий календар на комп'ютері й на трьох телефонах: місяць, порядок денний і синхронізація",
+    "kk": "Компьютердегі және үш телефондағы бір күнтізбе: ай, күн тәртібі және синхрондау",
+    "vi": "Cùng một lịch trên máy tính và trên ba điện thoại: tháng, lịch trình và đồng bộ",
+    "id": "Kalender yang sama di komputer dan di tiga ponsel: bulan, agenda, dan sinkronisasi",
+    "ja": "パソコンと3台のスマートフォンに表示された同じカレンダー：月、予定一覧、同期",
+    "ko": "컴퓨터와 휴대폰 세 대에 표시된 같은 캘린더: 월, 일정 목록, 동기화",
+    "zh-CN": "电脑和三部手机上的同一个日历：月、日程和同步",
+    "zh-TW": "電腦和三支手機上的同一個行事曆：月、行程和同步",
+    "bn": "কম্পিউটারে ও তিনটি ফোনে একই ক্যালেন্ডার: মাস, এজেন্ডা ও সিঙ্ক",
+    "hi": "कंप्यूटर और तीन फ़ोन पर वही कैलेंडर: माह, एजेंडा और सिंक",
+    "ar": "التقويم نفسه على الكمبيوتر وعلى ثلاثة هواتف: الشهر وجدول الأعمال والمزامنة",
+    "he": "אותו לוח שנה במחשב ובשלושה טלפונים: חודש, יומן פגישות וסנכרון",
+    "fa": "همان تقویم روی رایانه و سه گوشی: ماه، دستور کار و همگام‌سازی",
+    "ur": "وہی کیلنڈر کمپیوٹر پر اور تین فونوں پر: مہینہ، ایجنڈا اور مطابقت پذیری"
+  };
+  Object.keys(together).forEach(function (locale) { if (I18N[locale]) I18N[locale].kd_shot_20 = together[locale]; });
+
   // What stands after "Killendar | " in the title of the front page and of the privacy page. The other pages use their menu words.
   var titles = {
     "es": ["Calendario cifrado gratuito", "Privacidad"],

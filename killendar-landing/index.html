@@ -103,7 +103,12 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 .package-commands code { font: 13px/1.6 Consolas, 'Courier New', monospace; white-space: pre; user-select: all; }
 .package-commands .manager { color: var(--accent); font-weight: 700; }
 .package-commands .verb { color: var(--text2); }
-.shotfade { --shot-ratio: 1100 / 790; }
+/* As tall as the first picture, so the page never moves when the pictures change. The lower ones stand in its middle.
+   The first one has a clear background and its own shadows. */
+.shotfade { --shot-ratio: 1320 / 1220; }
+.hero2 .shotfade img { object-position: 50% 50%; }
+.hero2 .shotfade img.clear { filter: none; }
+.lightbox img[src$="/sync.webp"] { border: 0; box-shadow: none; }
 /* Linux tab: the files on the left, the repository on the right. */
 .lin { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; }
 .lin > div { min-width: 0; }
@@ -263,7 +268,8 @@ html[dir="rtl"] .lin-pkg b { text-align: right; }
 </div>
 <div class="hero2-shots">
 <button class="shotfade" type="button">
-<img class="on" src="screenshots/02.png" data-idx="2" alt="" width="1080" height="700">
+<img class="on clear" src="screenshots/sync.webp" data-idx="20" alt="" width="1320" height="1220">
+<img src="screenshots/02.png" data-idx="2" alt="" width="1080" height="700">
 <img src="screenshots/13.png" data-idx="13" alt="" width="1100" height="780">
 <img src="screenshots/15.png" data-idx="15" alt="" width="1060" height="800">
 <img src="screenshots/03.png" data-idx="3" alt="" width="1100" height="860">
@@ -277,6 +283,7 @@ html[dir="rtl"] .lin-pkg b { text-align: right; }
 <button class="feature-tab" type="button" role="tab" aria-selected="false">4</button>
 <button class="feature-tab" type="button" role="tab" aria-selected="false">5</button>
 <button class="feature-tab" type="button" role="tab" aria-selected="false">6</button>
+<button class="feature-tab" type="button" role="tab" aria-selected="false">7</button>
 </div>
 </div>
 </section>
@@ -489,10 +496,10 @@ shortcuts that stand down while you are typing in a field. The theme menu can tu
 <script src="kd-i18n-linux.js?v=6"></script>
 <script src="kd-i18n-201.js?v=1"></script>
 <script src="kd-i18n-sync.js?v=1"></script>
-<script src="kd-i18n-words.js?v=1"></script>
+<script src="kd-i18n-words.js?v=2"></script>
 <script src="killersetup.js?v=2" data-app="Killendar"></script>
 <script src="trash-polka.js?v=2"></script>
-<script src="kd.js?v=31"></script>
+<script src="kd.js?v=32"></script>
 <script src="brand-layout.js?v=2"></script>
 <script>
 // Linux tab: one set of repository commands per distribution, and a button that copies the one showing.
