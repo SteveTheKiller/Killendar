@@ -740,9 +740,16 @@
     <sys:String x:Key="Str_Sync_NewerOn">Naprava {0} uporablja novejšo različico. Če želiš še naprej sinhronizirati, posodobi aplikacijo v tej napravi.</sys:String>
     <sys:String x:Key="Str_Sync_Gone">Kopija v strežniku je bila izbrisana. Tvoji dogodki so še vedno tukaj.</sys:String>
     <sys:String x:Key="Str_Sync_Forked">Dve napravi sta hkrati spremenili seznam naprav. Če želiš še naprej sinhronizirati, to napravo znova dodaj.</sys:String>
-    <sys:String x:Key="Str_Sync_Twin">Ta naprava se sinhronizira dvakrat, na primer zato, ker je bil njen disk kopiran. Tvoji dogodki so še vedno tukaj. Dodaj to napravo kot novo.</sys:String>
-    <sys:String x:Key="Str_Sync_UsedUp">Sinhronizacija se tukaj ne more nadaljevati, ker je druga naprava poslala nekaj, kar ne more biti pravilno. Tvoji dogodki so še vedno tukaj. Znova vklopi sinhronizacijo ali znova dodaj to napravo.</sys:String>
-    <sys:String x:Key="Str_Sync_Wrong">Naprava {0} je poslala nekaj, kar ne more biti pravilno. Odstrani to napravo.</sys:String>
+    <sys:String x:Key="Str_Sync_Twin" xml:space="preserve">Dva računalnika se sinhronizirata kot ta ena naprava, na primer po kopiranju diska.
+Tvoji dogodki so še vedno tukaj.
+Dodaj ta računalnik kot novo napravo.</sys:String>
+    <sys:String x:Key="Str_Sync_UsedUp" xml:space="preserve">Druga naprava je poslala spremembo, ki ne more biti pravilna, zato se je sinhronizacija tukaj ustavila.
+Tvoji dogodki so še vedno tukaj.
+Druge tvoje naprave obdržijo svoje.
+V eni napravi izberi »{0}«, nato v drugih »{1}«.</sys:String>
+    <sys:String x:Key="Str_Sync_Wrong" xml:space="preserve">Naprava {0} je poslala spremembo, ki ne more biti pravilna, zato ni bila upoštevana.
+Vse drugo se sinhronizira naprej.
+Če se to znova pojavi, odstrani to napravo in jo znova dodaj.</sys:String>
     <sys:String x:Key="Str_Sync_Removed">Ta naprava je bila dne {0} odstranjena iz sinhronizacije. Tvoji dogodki so še vedno tukaj.</sys:String>
     <sys:String x:Key="Str_Sync_RemovedBy">Naprava {0} je dne {1} to napravo odstranila iz sinhronizacije. Tvoji dogodki so še vedno tukaj.</sys:String>
     <sys:String x:Key="Str_Sync_Joining">Dogodki so tukaj in v drugih napravah. Dokler tega ne potrdiš, se nič ne združi.</sys:String>
