@@ -103,7 +103,7 @@ public partial class App : Application
         // File window icons are read for the screen's own pixels, as Windows hands them out for its scale.
         window.Opened += (_, _) => IconTheme.Scale = window.RenderScaling;
         window.ScalingChanged += (_, _) => IconTheme.Scale = window.RenderScaling;
-        if (Args.Contains(KillerFamily.Deployment.StartupRegistration.MinimizedArgument)) StartMinimized(window);
+        if (Args.Contains(KillerFamily.Deployment.StartupRegistration.MinimizedArgument)) KillerFamily.Windowing.MinimizedStart.StartMinimized(window, OnWayland);
         Instance.Forwarded += path => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
         {
             if (path == Program.Exit) { window.ExitForGood(); return; }
@@ -116,29 +116,6 @@ public partial class App : Application
         CalendarCommandPipe.Start(Avalonia.Threading.Dispatcher.UIThread, window.HandleCalendarCommand);
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop) desktop.MainWindow = window;
         base.OnFrameworkInitializationCompleted();
-    }
-
-    /// <summary>Starts the window minimized without showing it first. Wayland has no window to put away before it is
-    /// shown, so there it is asked once more after opening. A window last closed maximized is maximized again at its
-    /// first restore.</summary>
-    internal static void StartMinimized(Avalonia.Controls.Window window)
-    {
-        bool maximized = window.WindowState == WindowState.Maximized, restored = false, opening = OnWayland;
-        window.WindowState = WindowState.Minimized;
-        window.Opened += (_, _) => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
-        {
-            opening = false;
-            if (window.WindowState != WindowState.Minimized && !restored) window.WindowState = WindowState.Minimized;
-        });
-        void Changed(object? sender, AvaloniaPropertyChangedEventArgs e)
-        {
-            if (e.Property != Avalonia.Controls.Window.WindowStateProperty || window.WindowState == WindowState.Minimized) return;
-            if (!window.IsVisible || opening) return;   // the desktop's own first show, or its maximizing under Wayland, not a restore
-            restored = true;
-            window.PropertyChanged -= Changed;
-            if (maximized && window.WindowState == WindowState.Normal) window.WindowState = WindowState.Maximized;
-        }
-        window.PropertyChanged += Changed;
     }
 
     /// <summary>Does something once, when the window has been in front for half a second. A window that starts minimized on

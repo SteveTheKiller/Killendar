@@ -214,7 +214,7 @@ namespace Killendar.Linux.Tests
             {
                 window.WindowState = WindowState.Normal;   // what is left of it before the window is there
                 window.Opened += (_, _) => window.WindowState = WindowState.Normal;
-                if (minimized) App.StartMinimized(window);
+                if (minimized) KillerFamily.Windowing.MinimizedStart.StartMinimized(window, App.OnWayland);
                 window.Show();
                 RealWindow.Settle();
                 if (minimized)

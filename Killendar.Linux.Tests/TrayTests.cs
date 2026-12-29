@@ -152,7 +152,7 @@ namespace Killendar.Linux.Tests
         public Task ItIsMinimizedBeforeItShowsAndComesBackMaximized() => RealWindow.Run(_ =>
         {
             var window = new CompatWindow { Width = 200, Height = 100, WindowState = WindowState.Maximized };
-            App.StartMinimized(window);
+            KillerFamily.Windowing.MinimizedStart.StartMinimized(window, App.OnWayland);
             Assert.Equal(WindowState.Minimized, window.WindowState);
             window.Show();
             Dispatcher.UIThread.RunJobs();
@@ -206,7 +206,7 @@ namespace Killendar.Linux.Tests
         {
             var window = new CompatWindow { Width = 200, Height = 100, WindowState = WindowState.Maximized };
             var tray = Attach(window);
-            App.StartMinimized(window);
+            KillerFamily.Windowing.MinimizedStart.StartMinimized(window, App.OnWayland);
             window.Show();
             Dispatcher.UIThread.RunJobs();
             Assert.Equal(WindowState.Minimized, window.WindowState);
