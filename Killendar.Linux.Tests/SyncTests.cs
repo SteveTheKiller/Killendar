@@ -221,6 +221,9 @@ namespace Killendar.Linux.Tests
             {
                 await Sees(box, T("Str_Sync_OffHead")); RealWindow.Shoot(box, "sync-1-off");
                 Assert.Equal(Environment.MachineName, box.GetVisualDescendants().OfType<TextBox>().Single().Text);
+                // Its headings are in Killer Sans, as on the phone. Only the app's name on top is lettered by hand.
+                var head = box.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Text == T("Str_Sync_OffHead"));
+                Assert.StartsWith("Killer Sans", head.FontFamily.FamilyNames.PrimaryFamilyName);
             });
         });
 
