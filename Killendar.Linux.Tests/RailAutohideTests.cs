@@ -34,7 +34,7 @@ namespace Killendar.Linux.Tests
             await Wait(900);
             Assert.True(Shown(window), "resting at the edge didn't bring the rail");
             var rail = Place(window, "RailHost");
-            Assert.Equal(24 * scale, rail.Width, 1.0);
+            Assert.Equal(32 * scale, rail.Width, 1.0);
             Assert.Equal(side == "Left" ? 0 : window.Width, side == "Left" ? rail.Left : rail.Right, 1.5);
             Assert.Equal(folded, Place(window, "ContentPane"));
 
@@ -82,7 +82,7 @@ namespace Killendar.Linux.Tests
             await Pick(window, 2); await Wait(1500);
             Assert.Equal("1", Settings.Get(Setting));
             Assert.False(Shown(window));
-            Assert.Equal(20, usual.Left - Place(window, "ContentPane").Left, 1.0);   // 24 for the rail, less the 4 beside the window's edge
+            Assert.Equal(28, usual.Left - Place(window, "ContentPane").Left, 1.0);   // 32 for the rail, less the 4 beside the window's edge
 
             await Pick(window, 1); await Wait(1500);
             Assert.Equal("Right", Settings.Get("SidebarSide"));
@@ -126,6 +126,7 @@ namespace Killendar.Linux.Tests
         [InlineData("SE98", "Left", 1.0)]
         [InlineData("TrashPolka", "Left", 1.0)]
         [InlineData("TrashPolka", "Left", 1.25)]
+        [InlineData("Dark", "Left", 1.5)]
         public Task ItIsDrawnInTheThemesOwnSurface(string theme, string side, double scale) => On(side, scale, true, async (real, window) =>
         {
             ThemeManager.Apply((Theme)Enum.Parse(typeof(Theme), theme)); await Wait(400);

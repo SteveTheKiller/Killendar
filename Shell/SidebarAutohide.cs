@@ -10,7 +10,7 @@ namespace Killendar.Shell
         private const string RailAutohideKey = "SidebarRailAutohide";
 
         /// <summary>The rail's width, in the units of ScaleHost, which the app size scales as a whole.</summary>
-        private const double RailWidth = 24;
+        private const double RailWidth = 32;
 
         private RailAutohide? _railAutohide;
         private RailAutohide Autohide => _railAutohide ??=

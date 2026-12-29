@@ -103,7 +103,7 @@ namespace Killendar.Shell
                             Content = ((char)0xE785).ToString(), FontFamily = new FontFamily("Segoe MDL2 Assets"),
                             FontSize = 12, Margin = new Thickness(6, 0, 0, 0), ToolTip = Loc("Str_Shown_Unlock"),
                         };
-                        unlock.SetResourceReference(StyleProperty, "RailButton");
+                        unlock.SetResourceReference(StyleProperty, "SmallGlyphButton");
                         System.Windows.Automation.AutomationProperties.SetName(unlock, Loc("Str_Shown_Unlock"));
                         unlock.Click += (_, _) => UnlockShown(item);
                         row.Children.Add(unlock);

@@ -176,7 +176,7 @@ namespace Killendar.Shell
                 VerticalAlignment = VerticalAlignment.Center,
                 ToolTip           = Loc("Str_Btn_Edit")
             };
-            edit.SetResourceReference(StyleProperty, "RailButton");
+            edit.SetResourceReference(StyleProperty, "SmallGlyphButton");
             // Load switches the panel to editor mode itself (IAppointmentView.OpenPanel);
             // _agendaDay stays set, so Save/Cancel land back on this day's list.
             edit.Click += (_, _) => { _agendaHighlight = ev.Id; _appointments.Load(CurrentRow(LookupCurrent, ev)); };
