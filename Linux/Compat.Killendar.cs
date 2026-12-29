@@ -53,12 +53,13 @@ namespace KillerFamily.Compat
             Paint();
         }
     }
-    /// <summary>Puts a file on the clipboard, so a file manager or a mail program can paste it.</summary>
+    /// <summary>Puts a file on the clipboard, so a file manager or a mail program can paste it. It fails with a reason when it can't.</summary>
     internal static class FileClipboard
     {
-        internal static async void Set(Avalonia.Controls.Window from, string path)
+        internal static async Task Set(Avalonia.Controls.Window from, string path)
         {
-            if (from.Clipboard is not { } board || await from.StorageProvider.TryGetFileFromPathAsync(new Uri(path)) is not { } file) return;
+            if (from.Clipboard is not { } board) throw new InvalidOperationException(Killendar.Services.LocaleManager.Loc("Str_About_DiagnosticsFailed"));
+            if (await from.StorageProvider.TryGetFileFromPathAsync(new Uri(path)) is not { } file) throw new FileNotFoundException();
             await Avalonia.Input.Platform.ClipboardExtensions.SetFileAsync(board, file);
         }
     }

@@ -8,7 +8,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Fixed
 
+- On Linux, Copy file in the Killendars window says so when the file couldn't be copied.
 - On Windows, a window that opens maximized shows the Restore button right away.
+- On Linux, the Killendars window says "Show in folder" instead of "Show in Explorer".
 
 ### Changed
 

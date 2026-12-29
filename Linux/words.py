@@ -70,6 +70,39 @@ RUNNING={
  'zh-TW':('關閉後繼續執行','關閉視窗後應用程式會繼續執行，提醒仍會送達。再次開啟應用程式即可恢復視窗。'),
 }
 
+# Every desktop has its own file manager, so the Killendars window's card names none.
+FOLDER_KEYS=('Str_Ctx_Reveal','Str_Card_ShownExplorer','Str_TT_CopyFile')
+FOLDER={
+ 'ar':('إظهار في المجلد','المجلد','وضع الملف في الحافظة، جاهزًا للصقه في مجلد أو في رسالة بريد'),
+ 'bn':('ফোল্ডারে দেখান','ফোল্ডার','ফাইলটি ক্লিপবোর্ডে রাখে, কোনো ফোল্ডার বা ইমেলে পেস্ট করার জন্য তৈরি'),
+ 'cs-CZ':('Zobrazit ve složce','Složka','Vloží soubor do schránky, připravený vložit do složky nebo e-mailu'),
+ 'de-DE':('Im Ordner anzeigen','Ordner','Legt die Datei in die Zwischenablage, bereit zum Einfügen in einen Ordner oder eine E-Mail'),
+ 'en-US':('Show in folder','Folder','Put the file on the clipboard, ready to paste into a folder or an email'),
+ 'es':('Mostrar en la carpeta','Carpeta','Copia el archivo al portapapeles, listo para pegar en una carpeta o en un correo'),
+ 'fa-IR':('نمایش در پوشه','پوشه','فایل را در کلیپ‌بورد قرار دهید تا در یک پوشه یا یک ایمیل جای‌گذاری شود'),
+ 'fr-FR':('Afficher dans le dossier','Dossier','Place le fichier dans le presse-papiers, prêt à coller dans un dossier ou un e-mail'),
+ 'he-IL':('הצגה בתיקייה','תיקייה','הצבת הקובץ בלוח, מוכן להדבקה בתיקייה או בהודעת דוא״ל'),
+ 'hi-IN':('फोल्डर में दिखाएँ','फोल्डर','फ़ाइल को क्लिपबोर्ड पर रखें, किसी फोल्डर या ईमेल में पेस्ट करने के लिए तैयार'),
+ 'hu-HU':('Megjelenítés a mappában','Mappa','A fájlt a vágólapra teszi, hogy beilleszthesse egy mappába vagy egy e-mailbe'),
+ 'id-ID':('Tampilkan di folder','Folder','Taruh berkas di clipboard, siap ditempel ke folder atau email'),
+ 'it-IT':('Mostra nella cartella','Cartella','Metti il file negli appunti, pronto da incollare in una cartella o in una email'),
+ 'ja-JP':('フォルダーで表示','フォルダー','ファイルをクリップボードに入れ、フォルダーやメールに貼り付けられるようにします'),
+ 'kk-KZ':('Қалтада көрсету','Қалта','Файлды алмасу буферіне салу, қалтаға немесе хатқа қоюға дайын'),
+ 'ko-KR':('폴더에서 보기','폴더','폴더나 전자 메일에 붙여넣을 수 있도록 파일을 클립보드에 복사'),
+ 'nb-NO':('Vis i mappen','Mappe','Legg filen på utklippstavlen, klar til å limes inn i en mappe eller en e-post'),
+ 'pl-PL':('Pokaż w folderze','Folder','Umieść plik w schowku, aby wkleić go do folderu lub wiadomości e-mail'),
+ 'pt-BR':('Mostrar na pasta','Pasta','Coloca o arquivo na área de transferência, pronto para colar em uma pasta ou em um email'),
+ 'ru-RU':('Показать в папке','Папка','Положить файл в буфер обмена, готовый к вставке в папку или в письмо'),
+ 'sl-SI':('Prikaži v mapi','Mapa','Kopiraj datoteko v odložišče za lepljenje v mapo ali e-poštno sporočilo'),
+ 'sv-SE':('Visa i mappen','Mapp','Lägg filen i Urklipp, redo att klistras in i en mapp eller ett e-postmeddelande'),
+ 'tr-TR':('Klasörde göster','Klasör','Dosyayı panoya koyar; bir klasöre veya bir e-postaya yapıştırmaya hazır'),
+ 'uk-UA':('Показати в папці','Папка','Помістити файл у буфер обміну, щоб вставити його в папку або лист'),
+ 'ur-PK':('فولڈر میں دکھائیں','فولڈر','فائل کو کلپ بورڈ پر رکھیں، کسی فولڈر یا ای میل میں چسپاں کرنے کے لیے تیار'),
+ 'vi-VN':('Hiển thị trong thư mục','Thư mục','Đặt tệp vào bảng tạm để dán vào một thư mục hoặc email'),
+ 'zh-CN':('在文件夹中显示','文件夹','把文件放到剪贴板，可直接粘贴到文件夹或邮件中'),
+ 'zh-TW':('在資料夾中顯示','資料夾','把檔案放到剪貼簿，可直接貼到資料夾或電子郵件中'),
+}
+
 def said(language,s):
     def put(key,change):
         nonlocal s
@@ -77,5 +110,6 @@ def said(language,s):
         if n!=1: raise SystemExit('words: %s has %s %d times'%(language,key,n))
     for key,text in zip(KEYS,SAID[language]): put(key,lambda _,t=text:t)
     for key,text in zip(RUNNING_KEYS,RUNNING[language]): put(key,lambda _,t=text:t)
+    for key,text in zip(FOLDER_KEYS,FOLDER[language]): put(key,lambda _,t=text:t)
     for key in NAMED: put(key,lambda t:t.replace('a Windowst','a Linuxot').replace('Windows','Linux'))
     return s

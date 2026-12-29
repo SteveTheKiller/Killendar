@@ -414,7 +414,11 @@ namespace Killendar.Controls
 
         /// <summary>Puts the .kcal on the clipboard as a real file drop, so pasting into Explorer,
         /// Teams or an email copies or attaches the file itself.</summary>
+#if NET48
         private void CopyFileMenu_Click(object sender, RoutedEventArgs e)
+#else
+        private async void CopyFileMenu_Click(object sender, RoutedEventArgs e)
+#endif
         {
             if (SelectedFile is not string name) { DlgStatus.Text = Loc("Str_Kc_SelectFirst"); return; }
             try
@@ -424,7 +428,7 @@ namespace Killendar.Controls
                     { Path.Combine(EventStore.DataDir, name) };
                 Clipboard.SetFileDropList(files);
 #else
-                KillerFamily.Compat.FileClipboard.Set(this, Path.Combine(EventStore.DataDir, name));
+                await KillerFamily.Compat.FileClipboard.Set(this, Path.Combine(EventStore.DataDir, name));
 #endif
                 DlgStatus.Text = string.Format(Loc("Str_Kc_Copied"), name);
             }
