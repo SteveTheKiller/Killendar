@@ -46,6 +46,7 @@ namespace Killendar.Linux.Tests
         {
             Assert.Equal("Show in folder", LocaleManager.Loc("Str_Ctx_Reveal"));
             Assert.Equal("Put the file on the clipboard, ready to paste into a folder or an email", LocaleManager.Loc("Str_TT_CopyFile"));
+            Assert.Equal("Use the folder beside Killendar", LocaleManager.Loc("Str_Menu_PortableDataFolder"));   // the storage card's hint
             var list = dialog.GetVisualDescendants().OfType<ListBox>().First();
             var card = list.ContextMenu!;
             card.Open(list);

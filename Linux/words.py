@@ -5,6 +5,9 @@ import re
 # Only the system's name changes in these.
 NAMED=('Str_Imp_PvZone','Str_Status_ImportZone','Str_About_DiagnosticsHint')
 
+# The program's file has no .exe here.
+PROGRAM=('Str_Menu_PortableDataFolder','Str_TT_PortableFolder')
+
 KEYS=('Str_Date_FollowWindows','Str_Card_ShownWithWindows','Str_Lock_WithWindows','Str_About_StartWithWindows')
 SAID={
  'ar':('اتباع النظام','مع الشاشة','القفل عند قفل الشاشة','التشغيل عند تسجيل الدخول'),
@@ -111,5 +114,6 @@ def said(language,s):
     for key,text in zip(KEYS,SAID[language]): put(key,lambda _,t=text:t)
     for key,text in zip(RUNNING_KEYS,RUNNING[language]): put(key,lambda _,t=text:t)
     for key,text in zip(FOLDER_KEYS,FOLDER[language]): put(key,lambda _,t=text:t)
+    for key in PROGRAM: put(key,lambda t:t.replace('Killendar.exe','Killendar'))
     for key in NAMED: put(key,lambda t:t.replace('a Windowst','a Linuxot').replace('Windows','Linux'))
     return s
