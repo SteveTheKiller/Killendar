@@ -188,6 +188,7 @@ namespace Killendar.Tests
                 Call(s.Window, "FillAppSettings");
                 dialog.StartupUpdateCheckBox.IsChecked = Field<CheckBox>(s.Window, "AboutStartupUpdateCheck").IsChecked;
                 dialog.WhatsNewBox.IsChecked = Field<CheckBox>(s.Window, "AboutWhatsNewCheck").IsChecked;
+                dialog.AnimationsBox.IsChecked = AnimationSwitch.On;
                 SetField(s.Window, "_appSettings", null);
                 s.Overlays.Add((ShowAside(dialog), size => Centered(s, size)));
             }, Labels: "Under", SidebarRight: true),
