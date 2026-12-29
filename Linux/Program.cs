@@ -266,9 +266,8 @@ static class Program
         App.OnWayland = OperatingSystem.IsLinux() && Environment.GetEnvironmentVariable("WAYLAND_DISPLAY") is { Length: > 0 } && !args.Contains("--x11");
         if (OperatingSystem.IsLinux())
             app = App.OnWayland
-#pragma warning disable AVALONIA_WAYLAND_FORCE_CSD   // Avalonia may still rename it. A build with a newer Avalonia says so.
+                // Avalonia calls this one experimental, and the build says so. Without it KDE draws a second title bar.
                 ? app.With(new WaylandPlatformOptions { GlProfiles = [], ForceDrawnDecorations = true, AppId = "Killendar" }).UseWayland()
-#pragma warning restore AVALONIA_WAYLAND_FORCE_CSD
                 : app.With(new X11PlatformOptions { RenderingMode = [X11RenderingMode.Software] });
         int exit = app.StartWithClassicDesktopLifetime(args);
         App.Instance.Dispose();
