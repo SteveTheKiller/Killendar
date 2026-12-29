@@ -62,7 +62,7 @@ public partial class App : Application
         KillerFamily.Controls.WheelNotch.Register();   // the wheel moves every view as far as on Windows
         // An AppImage copy updates itself from this release asset; build/package-linux.ps1 gives it that name.
         LinuxUpdate.AppImageAsset = "Killendar-x86_64.AppImage";
-        Features.IdleClock.Watch();
+        KillerFamily.Security.IdleClock.Watch();
         // A tooltip sits inside a margin that holds its shadow, so it moves back by that margin.
         ToolTip.HorizontalOffsetProperty.OverrideDefaultValue<Control>(-8);
         ToolTip.VerticalOffsetProperty.OverrideDefaultValue<Control>(14);

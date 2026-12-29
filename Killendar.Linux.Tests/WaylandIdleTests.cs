@@ -1,7 +1,7 @@
 using System.Buffers.Binary;
 using System.Net.Sockets;
 using System.Text;
-using Killendar.Features;
+using KillerFamily.Security;
 using Xunit;
 
 namespace Killendar.Linux.Tests

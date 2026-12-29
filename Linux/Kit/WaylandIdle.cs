@@ -2,10 +2,10 @@ using System.Buffers.Binary;
 using System.Net.Sockets;
 using System.Text;
 
-namespace Killendar.Features;
+namespace KillerFamily.Security;
 
 /// <summary>How long a Wayland desktop has had no input, from its ext_idle_notifier_v1, which KDE and the wlroots desktops
-/// have. It is asked over a connection of its own in Wayland's wire format, because Avalonia's is an X11 one: every
+/// have. It is asked over a connection of its own in Wayland's wire format, because Avalonia's may be an X11 one: every
 /// message is an object's number, a word of size and opcode, then its arguments, all in 32-bit words.</summary>
 internal sealed class WaylandIdle(TimeSpan after)
 {

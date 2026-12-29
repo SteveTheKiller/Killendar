@@ -2,12 +2,13 @@ using System.Runtime.InteropServices;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Tmds.DBus.Protocol;
+using Killendar.Services;
 
-namespace Killendar.Features;
+namespace KillerFamily.Security;
 
-/// <summary>How long the computer has been idle, for the idle lock, as Windows counts it: input anywhere counts. The
+/// <summary>How long the computer has been idle, for an idle lock, as Windows counts it: input anywhere counts. The
 /// desktop is asked every few seconds, by GNOME's idle monitor, the Wayland idle protocol (KDE and others) or X11's
-/// screen saver extension. A desktop that answers none of them leaves the time since input in Killendar.
+/// screen saver extension. A desktop that answers none of them leaves the time since input in the app.
 /// org.freedesktop.ScreenSaver isn't asked: KDE answers it in milliseconds where the interface says seconds, and not at
 /// all on Wayland.</summary>
 internal static class IdleClock
@@ -25,7 +26,7 @@ internal static class IdleClock
     private static readonly SleepClock Sleep = new(() => Clock(7), () => Clock(1));   // CLOCK_BOOTTIME, CLOCK_MONOTONIC
 
     /// <summary>The first reading after the computer wakes includes the time it slept, so a long sleep locks even when
-    /// the key that woke it has already started the clocks again.</summary>
+    /// the key that woke it has already started the clocks again. Only the lock's own timer may read this.</summary>
     internal static TimeSpan Elapsed
     {
         get
@@ -35,18 +36,19 @@ internal static class IdleClock
         }
     }
 
-    /// <summary>The idle time from Killendar's own clock and the desktop's, which is null when it can't say. Input in
-    /// Killendar is input on the computer, so the shorter one is right.</summary>
+    /// <summary>The idle time from the app's own clock and the desktop's, which is null when it can't say. Input in the app
+    /// is input on the computer, so the shorter one is right.</summary>
     internal static TimeSpan Of(TimeSpan app, TimeSpan? desktop) => desktop is { } d && d < app ? d : app;
 
-    /// <summary>Called once at startup. Handled input counts too.</summary>
-    internal static void Watch()
+    /// <summary>Called once at startup. Handled input counts too. Without <paramref name="desktop"/> only input in the app
+    /// counts.</summary>
+    internal static void Watch(bool desktop = true)
     {
         InputElement.KeyDownEvent.AddClassHandler<Avalonia.Controls.TopLevel>((_, _) => Since.Restart(), RoutingStrategies.Tunnel, true);
         InputElement.PointerPressedEvent.AddClassHandler<Avalonia.Controls.TopLevel>((_, _) => Since.Restart(), RoutingStrategies.Tunnel, true);
         InputElement.PointerMovedEvent.AddClassHandler<Avalonia.Controls.TopLevel>((_, _) => Since.Restart(), RoutingStrategies.Tunnel, true);
         InputElement.PointerWheelChangedEvent.AddClassHandler<Avalonia.Controls.TopLevel>((_, _) => Since.Restart(), RoutingStrategies.Tunnel, true);
-        if (_asking) return;
+        if (_asking || !desktop) return;
         _asking = true;
         _ = Task.Run(Ask);
     }
@@ -59,10 +61,10 @@ internal static class IdleClock
             bus = DBusConnection.Session;
             await bus.ConnectAsync();
         }
-        catch { bus = null; }   // no session bus: X11 alone, or Killendar's own clock
+        catch { bus = null; }   // no session bus: X11 alone, or the app's own clock
         string? wayland = WaylandIdle.Socket();
         bool x11 = string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY")) && !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DISPLAY"));
-        // The bus is connected once; if it restarts, its sources go quiet and X11 or Killendar's own clock is used.
+        // The bus is connected once; if it restarts, its sources go quiet and X11 or the app's own clock is used.
         var sources = new List<Func<Task<TimeSpan?>>>();
         if (bus != null)
         {
@@ -80,7 +82,7 @@ internal static class IdleClock
     }
 
     /// <summary>What a round of asking heard. A round that heard nothing keeps the last answer, which Elapsed stops
-    /// trusting once it is three rounds old, so one dropped call can't hand the lock Killendar's own clock while the
+    /// trusting once it is three rounds old, so one dropped call can't hand the lock the app's own clock while the
     /// person works in another program.</summary>
     internal static void Heard(TimeSpan? idle)
     {
@@ -89,7 +91,7 @@ internal static class IdleClock
 
     /// <summary>
     /// Asks the sources in order every round, and the first that answers counts. None is ever given up on: at login the
-    /// desktop's idle monitor can come up after Killendar. A round that hears nothing reports null and waits twice as
+    /// desktop's idle monitor can come up after the app. A round that hears nothing reports null and waits twice as
     /// long as the last, up to five minutes; an answer brings back the ten-second pace.
     /// </summary>
     internal static async Task Poll(IReadOnlyList<Func<Task<TimeSpan?>>> sources, Action<TimeSpan?> report, Func<TimeSpan, Task> wait, CancellationToken stop)

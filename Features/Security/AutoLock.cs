@@ -1,5 +1,6 @@
 using System;
 using System.Runtime.InteropServices;
+using Killendar.Services;
 
 namespace Killendar.Features
 {
@@ -24,7 +25,7 @@ namespace Killendar.Features
         internal static TimeSpan Away(TimeSpan sinceInput, TimeSpan slept) => slept > sinceInput ? slept : sinceInput;
 
 #if !NET48
-        internal static TimeSpan IdleTime() => IdleClock.Elapsed;
+        internal static TimeSpan IdleTime() => KillerFamily.Security.IdleClock.Elapsed;
 #else
         // The first runs on while the computer sleeps, the second stops.
         private static readonly SleepClock Sleep = new(

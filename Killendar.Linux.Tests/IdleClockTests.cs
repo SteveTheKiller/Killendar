@@ -2,7 +2,8 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Input;
-using Killendar.Features;
+using Killendar.Services;
+using KillerFamily.Security;
 using Xunit;
 
 namespace Killendar.Linux.Tests
