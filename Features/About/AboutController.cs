@@ -34,6 +34,10 @@ namespace Killendar.Features.About
         /// Microsoft Store build).</summary>
         partial void SkipCardCheck(ref bool skip);
 
+        /// <summary>App hook: the question before an update, right before it shows, so the app can add a line about what
+        /// closing it would end (KillerShell names the programs in its terminals).</summary>
+        partial void UpdateQuestion(ConfirmDialog question);
+
         /// <summary>App hook: hold the update back, checked before the download starts and again
         /// once it is verified (KillerBench holds it while a repair is running). A held download
         /// is discarded and the update button comes back.</summary>
@@ -145,6 +149,7 @@ namespace Killendar.Features.About
                 _host.Loc("Str_About_StartupUpdateDetail"),
                 _host.Loc("Str_About_UpdateNow"), _host.Loc("Str_About_NotNow"),
                 _host.Loc("Str_About_AlwaysCheckOnStartup"), StartupCheckEnabled) { Owner = _host.Window };
+            UpdateQuestion(dlg);
             dlg.ShowDialog();
             SetStartupCheck(dlg.Check1Checked);
             if (dlg.Confirmed) await InstallAsync(tag);
@@ -195,7 +200,7 @@ namespace Killendar.Features.About
                 {
                     string shown = hash;
                     ShownValue(ref shown);
-                    _host.Sha256 = InTwoLines(shown);
+                    _host.Sha256 = shown;
                 }));
             });
 
@@ -223,11 +228,6 @@ namespace Killendar.Features.About
             _host.Thumbprint = shownThumb;
 #endif
         }
-
-        /// <summary>A SHA-256 as two lines of the same length, which are easier to compare than one
-        /// long one. Anything else stays as it is.</summary>
-        internal static string InTwoLines(string hash) =>
-            hash.Length == 64 ? hash.Substring(0, 32) + "\n" + hash.Substring(32) : hash;
 
         /// <summary>Opens the release page for the running version.</summary>
         internal void OpenReleaseNotes() => WebLink.Open(UpdateService.ReleaseUrl(AppInfo.Version));
@@ -277,6 +277,7 @@ namespace Killendar.Features.About
                 _host.Loc("Str_About_UpdateDetail"),
                 _host.Loc("Str_About_UpdateNow"),
                 _host.Loc("Str_Btn_Cancel")) { Owner = _host.Window };
+            UpdateQuestion(dlg);
             dlg.ShowDialog();
             if (!dlg.Confirmed) return;
             await InstallAsync(tag!);

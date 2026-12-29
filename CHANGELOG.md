@@ -6,6 +6,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.0.3] - Unreleased
 
+### Changed
+
+- On Windows and Linux, About shows the SHA-256 in one line.
+
 ## [2.0.2] - 2026-12-28
 
 2.0.2 adds encrypted sync between your computers and phones without an account, keeps repeating appointments right in other time zones, and makes Killendar on Linux work with screen readers.
