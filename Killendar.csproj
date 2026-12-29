@@ -14,12 +14,12 @@
     <ApplicationIcon>Resources\kd-icon.ico</ApplicationIcon>
     <!-- Per-monitor DPI (2.0.0); same manifest as KillerPDF. -->
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>2.0.2</Version>
-    <FileVersion>2.0.2.0</FileVersion>
-    <AssemblyVersion>2.0.2.0</AssemblyVersion>
+    <Version>2.0.3</Version>
+    <FileVersion>2.0.3.0</FileVersion>
+    <AssemblyVersion>2.0.3.0</AssemblyVersion>
     <Authors>Steve the Killer</Authors>
     <Copyright>Copyright (c) 2026 Steve the Killer</Copyright>
-    <InformationalVersion>2.0.2</InformationalVersion>
+    <InformationalVersion>2.0.3</InformationalVersion>
     <AssemblyTitle>Killendar</AssemblyTitle>
     <Product>Killendar</Product>
     <RootNamespace>Killendar</RootNamespace>

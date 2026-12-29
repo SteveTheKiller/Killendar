@@ -4,6 +4,8 @@ All notable changes to Killendar are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.3] - Unreleased
+
 ## [2.0.2] - 2026-12-28
 
 2.0.2 adds encrypted sync between your computers and phones without an account, keeps repeating appointments right in other time zones, and makes Killendar on Linux work with screen readers.
