@@ -450,7 +450,7 @@ namespace Killendar.Controls
             }
             catch { /* best-effort */ }
 #else
-            FolderView.Show(Path.Combine(EventStore.DataDir, name));
+            _ = KillerFamily.Shell.FolderView.Show(Path.Combine(EventStore.DataDir, name));
 #endif
         }
 
@@ -463,7 +463,7 @@ namespace Killendar.Controls
                 System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(
                     "explorer.exe", EventStore.DataDir) { UseShellExecute = true });
 #else
-                FolderView.Show(EventStore.DataDir);
+                _ = KillerFamily.Shell.FolderView.Show(EventStore.DataDir);
 #endif
             }
             catch { /* best-effort */ }

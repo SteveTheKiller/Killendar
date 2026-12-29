@@ -277,8 +277,8 @@ namespace Killendar.Linux.Tests
         public void AFolderIsOpenedAndAFileIsSelectedInItsFolder()
         {
             string folder = Path.GetFullPath(AppContext.BaseDirectory).TrimEnd(Path.DirectorySeparatorChar);
-            Assert.Equal(("ShowFolders", folder), FolderView.Request(folder));
-            Assert.Equal(("ShowItems", folder), FolderView.Request(Path.Combine(folder, "my calendar.kcal")));
+            Assert.Equal(("ShowFolders", folder), KillerFamily.Shell.FolderView.Request(folder));
+            Assert.Equal(("ShowItems", folder), KillerFamily.Shell.FolderView.Request(Path.Combine(folder, "my calendar.kcal")));
         }
 
         [Fact]
