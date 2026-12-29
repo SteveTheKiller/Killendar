@@ -5,28 +5,61 @@
   </picture></a>
 </p>
 
-Free and open-source calendar for Windows, Linux, and Android, with optional encryption and sync.
-
-[Website](https://killendar.net) · [Guide](docs/guide.md) · [Technical](https://killendar.net/technical.html) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
-
-<p align="center">
-  <a href="killendar-landing/screenshots/01.png"><img src="killendar-landing/screenshots/01.png" width="80%" alt="A month in the Dark theme, with appointments in their category colors and holidays named on their days"></a>
-</p>
+Killendar is a free, open-source calendar for Windows, Linux, and Android. Each calendar is a single file you own, with encryption and sync when you want them.
 
 ## Features
 
-- See your month, week, day, agenda, or year
-- Type "lunch with Dave fri 12:30" to start an appointment
-- Set repeats, reminders, and color categories
-- Find open time across your calendars
+- Month, week, day, agenda, and year views
+- Sync between your computers and phones, encrypted before it leaves the device
+- Pair a device with a code, and get everything back with a recovery code
 - Lock a calendar with a password and AES-256 encryption
-- Sync computers and phones, encrypted before anything leaves the device
-- Import and export iCalendar and CSV files
-- 14 themes and 28 languages
+- Lock it automatically when you step away
+- Type "lunch with Dave fri 12:30 at Mel's" to start an appointment
+- Find open time across your calendars and book it
+- Repeat appointments by day, week, month, or year
+- Change one date, the ones after it, or the whole series
+- Move repeats off weekends and holidays, or add extra dates
+- Get reminders you can snooze, even from the tray
+- Keep separate calendars for work, family, and on-call
+- Show several calendars side by side, each in its own color
+- Edit in a side panel, with location, notes, and attendees
+- Drag appointments to another time or day, or move them by keyboard
+- See overlapping appointments side by side
+- Sort appointments into your own color categories
+- Duplicate appointments and save templates
+- Set your work days and hours, and shade time off
+- Trim week and day to your work hours, down to quarter-hour rows
+- Show one to six weeks at once in the month view
+- See how busy each day is in the year view
+- Hold Space and drag to move through any view
+- See holidays named on their days
+- Give appointments a time zone, and show a second zone's hours
+- Search every appointment
+- Undo changes and restore deleted appointments for 30 days
+- Go back to a daily backup
+- Import and export iCalendar and Outlook CSV files
+- Import email invites
+- Export your calendar as a web page, ready to print
+- Run it portable or install it, for yourself or everyone
+- Use it by keyboard, with a shortcut map on F1
+- Use it with a screen reader
+- Add and list appointments from the command line
+- Check the app's signature and look for updates from the app
+- Copy a support report without your appointments in it
+- 14 themes with accent colors, Killer file icons, and animations you can turn off
+- 28 languages, including right-to-left ones
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Killendar month view with holidays named and a second calendar shown beside the open one](docs/month-view.png)<br>**Month view** - Holidays named on their day, and a Family calendar shown beside the open one in its own color, on the Dark theme with the red accent. | ![Killendar week view with Tokyo hours beside local hours](docs/week-view.png)<br>**Week view** - A second time zone's hours beside your own, and Thanksgiving named in the day header, on the Decay theme. |
+| ![Killendar day view editing a monthly repeat](docs/day-view-editor.png)<br>**Repeats** - A monthly repeat on the second Tuesday that moves to the next workday, plus one extra date, on the 98SE theme. | ![Killendar reminders card with snooze and dismiss](docs/reminders.png)<br>**Reminders** - Snooze or dismiss each one as it comes due, on the Mourning theme. |
+| ![Killendar list of calendar files with the last automatic backup](docs/killendars-backups.png)<br>**Killendars** - Every calendar file in the folder, with its last automatic backup, on the Sepulchre theme. | ![A printed Killendar month with category colors and a color key](docs/printed-month.png)<br>**Printing** - A printed month, appointments in their category colors with the color key at the top. |
 
 ## Install
 
-**Windows 10 or 11, x64**
+**Windows 10 or 11:** get it from [killendar.net](https://killendar.net), the [Microsoft Store](https://apps.microsoft.com/detail/XP9B15HXZ5L7G5), or a terminal:
 
 ```powershell
 winget install killendar
@@ -36,18 +69,12 @@ winget install killendar
 choco install killendar
 ```
 
-Or get it from the [Microsoft Store](https://apps.microsoft.com/detail/XP9B15HXZ5L7G5) or the [latest release](https://github.com/SteveTheKiller/Killendar/releases/latest).
+**Linux:** install it with [KillerSetup](https://killertools.net/setup#linux), or download the .deb, .rpm, AppImage, or .tar.gz from the [latest release](https://github.com/SteveTheKiller/Killendar/releases/latest).
 
-**Linux, 64-bit**
+**Android 10 or newer:** download [Killendar.apk](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar.apk).
 
-[Install it with KillerSetup](https://killertools.net/setup#linux), or download the `.deb`, `.rpm`, AppImage, or `.tar.gz` from the [latest release](https://github.com/SteveTheKiller/Killendar/releases/latest).
-
-**Android 10 or newer, 64-bit**
-
-Download [Killendar.apk](https://github.com/SteveTheKiller/Killendar/releases/latest/download/Killendar.apk).
+The [user guide](docs/guide.md) covers everything else. To build Killendar or help out, start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[GPLv3](LICENSE) · [Source of this release](https://github.com/SteveTheKiller/Killendar/releases/download/v2.0.2/Killendar-2.0.2-src.zip)
-
-Part of [killertools.net](https://killertools.net).
+Killendar is licensed under the [GPLv3](LICENSE). Here's the [source code of this release](https://github.com/SteveTheKiller/Killendar/releases/download/v2.0.2/Killendar-2.0.2-src.zip).

@@ -26,6 +26,20 @@ Preserve behavior outside the approved scope. Reuse the existing architecture, c
 
 Do not bump versions, change release dates, prepare packages, or rewrite release notes unless the contribution is specifically approved release work. Ask which branch to target before starting an approved feature.
 
+## Building from source
+
+You need the .NET 10 SDK and the .NET Framework 4.8 developer pack.
+
+```powershell
+git clone https://github.com/SteveTheKiller/Killendar.git
+cd Killendar
+dotnet build Killendar.csproj -c Release
+```
+
+The artwork that the app uses is in `Resources/`, so a fresh clone builds as it is. The `brand/` folder it's generated from isn't tracked.
+
+`./test.ps1` builds the app and runs the whole test suite. It saves the results outside the checkout.
+
 ## Testing
 
 Follow the repository's build and test instructions. Add a focused regression test for a reproducible bug when there is a useful test boundary.
