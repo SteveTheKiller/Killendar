@@ -118,6 +118,28 @@ namespace Killendar.Linux.Tests
             Assert.EndsWith(",1", Settings.Get("WindowPlacement"));
         });
 
+        /// <summary>The mark says what the button does: Restore on a window that opens maximized, before anyone has changed its state.</summary>
+        [Theory]
+        [InlineData(false, 1, "\uE923")]
+        [InlineData(true, 1, "\uE923")]
+        [InlineData(false, 0, "\uE922")]
+        public Task TheMaximizeButtonHasTheRightMarkAtOnce(bool wayland, int maximized, string mark) => RealWindow.Run(async _ =>
+        {
+            Settings.Set("WindowPlacement", "10,20,1010,710," + maximized);
+            App.OnWayland = wayland;
+            var window = new MainWindow();
+            try
+            {
+                window.Show();
+                RealWindow.Settle();
+                RealWindow.Shoot(window, $"opens-{(maximized == 1 ? "maximized" : "normal")}{(wayland ? "-wayland" : "")}");
+                var button = window.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "MaximizeBtn");
+                Assert.Equal(maximized == 1 ? WindowState.Maximized : WindowState.Normal, window.WindowState);
+                Assert.Equal(mark, button.Content);
+            }
+            finally { App.OnWayland = false; await CloseForGood(window); }
+        });
+
         [Fact]
         public Task AWindowMinimizedFromMaximizedComesBackMaximized() => RealWindow.Run(real =>
         {
