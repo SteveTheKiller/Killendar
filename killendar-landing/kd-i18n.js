@@ -5564,7 +5564,7 @@ I18N.sl = {
   "f5h": "Uvoz in izvoz iCalendar",
   "f5p": "Uvoz in izvoz sta napisana neposredno po RFC 5545 z Killendarjevim lastnim razčlenjevalnikom. Kategorije se\nv obeh smereh prenašajo skupaj z dogodkom. Uvoz in izvoz <code>.ics</code>",
   "f6h": "Štirinajst tem, dvaindvajset jezikov",
-  "f6p": "Vse teme lahko zamenjaš med delovanjem. Temna, Svetla, Črna, 98SE in Trash Polka ponujajo po osem poudarjenih barv, skupaj torej 49 videzov. Bližnjice z eno tipko\nmed vnosom besedila ne delujejo. V meniju tem lahko vklopiš ali izklopiš filmsko zrno.",
+  "f6p": "Vse teme lahko zamenjaš med delovanjem. Temna, Svetla, Črna, 98SE in Trash Polka ponujajo po osem poudarjenih barv, skupaj torej 49 videzov. Bližnjice z eno tipko\nmed vnosom besedila ne delujejo. V meniju tem lahko vklopiš ali izklopiš filmsko zrnatost.",
   "f7h": "Prenosen ali nameščen",
   "f7p": "Zaženi ga s ključka USB ali ga namesti za svoj račun oziroma vse uporabnike računalnika.\nKoledar lahko hraniš ob izvršljivi datoteki za samostojno prenosno kopijo. Podprta je tiha namestitev za winget, Chocolatey in RMM.",
   "f8h": "Podpisan in preverljiv",
