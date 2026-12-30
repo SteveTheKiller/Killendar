@@ -19,7 +19,7 @@ var bg={dark:'#1c1c1c',light:'#cccccc',black:'#000000',blood:'#240c0d',greed:'#0
 <meta name="twitter:card" content="summary_large_image">
 <script defer src="https://koya.thekiller.net/script.js" data-website-id="158a903b-5f16-45b9-98c6-9c8eab4a519f"></script>
 <script>/* landing-tabs.js turns the page into tabs at the end of body; hold the paint until then (or 2.5 s). */(function(){var d=document.documentElement;d.classList.add('kp-tabs-pending');setTimeout(function(){d.classList.remove('kp-tabs-pending');},2500);})();</script>
-<link rel="stylesheet" href="kd.css?v=42">
+<link rel="stylesheet" href="kd.css?v=43">
 <link rel="stylesheet" href="landing-scale.css?v=2">
 <link rel="stylesheet" href="landing-bar.css?v=1">
 <link rel="stylesheet" href="landing-phone.css?v=1">
@@ -141,7 +141,7 @@ html[data-theme="light"] .also-wm.light { display: block; }
 
 <section class="page-hero">
 <span class="page-title" data-i18n="about_kicker">About</span>
-<img class="wm-logo" src="brand/killendar-logo-dark-red.svg" alt="The Killendar">
+<div class="about-brand"><img class="about-icon" src="brand/kd-icon.png" alt="" width="1024" height="1024"><img class="wm-logo" src="brand/killendar-logo-dark-red.svg" alt="The Killendar"></div>
 <p data-i18n="about_sub">The story behind the calendar, and the field tech who built it.</p>
 </section>
 
@@ -155,15 +155,32 @@ html[data-theme="light"] .also-wm.light { display: block; }
 
 <div class="about-card" id="app">
 <h2 data-i18n="app_h">The app</h2>
+<div class="shot-pairs">
+<div>
+<a class="fx-shot" href="screenshots/06.png" target="_blank"><img src="screenshots/06.png" data-idx="6" alt="" width="1440" height="900" loading="lazy"></a>
 <p data-i18n="app_p1"><b>Killendar</b> is a native calendar for Windows, Linux, and Android. On Windows it ships as a single self-contained executable: install it or run it portable. On Linux it installs from a 64-bit .deb or .rpm package, or runs from an AppImage or an unpacked .tar.gz. Hand someone the .exe and they have a calendar.</p>
+</div>
+<div>
+<a class="fx-shot" href="screenshots/10.png" target="_blank"><img src="screenshots/10.png" data-idx="10" alt="" width="1440" height="900" loading="lazy"></a>
 <p data-i18n="app_p2">Unencrypted .kcal files can be opened with SQLite tools. Encrypted files require SQLCipher and the password. App data is processed locally. Update checks, downloads and network features you choose to use make external connections.</p>
 <p data-i18n="app_sync">If you turn on sync, your appointments are uploaded too, encrypted on your device first.</p>
+</div>
+<div>
+<a class="fx-shot" href="screenshots/16.png" target="_blank"><img src="screenshots/16.png" data-idx="16" alt="" width="1100" height="720" loading="lazy"></a>
 <p data-i18n="app_p3">It does month, week, day, agenda and year views, color categories you define yourself, and iCalendar import and export so whatever you put in can come back out. Fourteen themes, 30 languages, and a keyboard shortcut for everything, because a tool you have to go looking for with the mouse costs you the time it was meant to save.</p>
+</div>
+<div>
+<a class="fx-shot" href="screenshots/05.png" target="_blank"><img src="screenshots/05.png" data-idx="5" alt="" width="1320" height="860" loading="lazy"></a>
 <p data-i18n="app_p4">Much of what it does next will be driven by what people ask for. The <a href="https://github.com/SteveTheKiller/Killendar/issues" target="_blank" rel="noopener">GitHub issues</a> page is open to anyone, and suggestions genuinely shape where it goes. Killendar is free software under the <b>GPL-3.0</b> license, and the <a href="technical.html">Technical</a> page has the deep details.</p>
+</div>
+</div>
 </div>
 
 <div class="about-card" id="contact">
 <h2 data-i18n="contact_h">Contact &amp; links</h2>
+<div class="shot-row">
+<a class="fx-shot" href="screenshots/07.png" target="_blank"><img src="screenshots/07.png" data-idx="7" alt="" width="1366" height="860" loading="lazy"></a>
+<div>
 <p data-i18n="contact_p">Find me, file a bug, or just say hi:</p>
 <div class="contact-grid">
 <a href="https://thekiller.net" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 8h-3a16 16 0 00-1-4.2A8 8 0 0118.9 10zM12 4c.8 0 2 1.7 2.5 4.5h-5C10 5.7 11.2 4 12 4zM4.6 14a8 8 0 010-4h3.2a18 18 0 000 4H4.6zm.5 2h3a16 16 0 001 4.2A8 8 0 015.1 16zM7.8 10H4.6a8 8 0 013.2-4.2 16 16 0 00-1 4.2zM12 20c-.8 0-2-1.7-2.5-4.5h5C14 18.3 12.8 20 12 20zm3.7-3.8a16 16 0 001-4.2h3.2a8 8 0 01-4.2 4.2z"/></svg><span>Steve the Killer<span class="sub">thekiller.net</span></span></a>
@@ -175,6 +192,8 @@ html[data-theme="light"] .also-wm.light { display: block; }
 <a href="mailto:steve@thekiller.net" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm0 2v.4l8 5 8-5V6H4zm16 2.8l-8 5-8-5V18h16V8.8z"/></svg><span>Email<span class="sub">steve<wbr>@thekiller.net</span></span></a>
 <a href="https://buymeacoffee.com/StevetheKiller" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20 3H4v10a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-3h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 5h-2V5h2v3zM4 19h12v2H4z"/></svg><span>Buy me a coffee<span class="sub">buymeacoffee<wbr>.com</span></span></a>
 <a href="https://t.me/KillerSupDev" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg><span>Telegram<span class="sub">@KillerSupDev</span></span></a>
+</div>
+</div>
 </div>
 </div>
 

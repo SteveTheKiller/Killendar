@@ -1026,3 +1026,33 @@ html[dir="rtl"] .acc-pop .acc-pop-label { margin-right: 0; margin-left: 1px; }
 .sums-close:hover { background: var(--accent); color: var(--accent-text); }
 .sums-close:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--accent); }
 html[dir="rtl"] .sum .hash, html[dir="rtl"] .sum-file { direction: ltr; text-align: right; }
+
+/* A picture beside the text it shows, as on KillerPDF's Linux tab: every picture is the same width, and a text
+   shorter than its picture sits at its middle. One row per picture. On a narrow page the picture comes first. */
+.shot-row { display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); align-items: center; gap: 20px 30px; }
+.shot-row > .fx-shot { float: none; width: auto; margin: 0; }
+/* Short texts: two pictures side by side, each with its own text under it. */
+.shot-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 28px 30px; }
+.shot-pairs > div > .fx-shot { float: none; width: 100%; margin: 0 0 14px; }
+.kp-tabbed #contact .shot-row .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shot-row .contact-grid a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.mcp-page .shot-row .mcp-facts { grid-template-columns: minmax(0, 1fr); }
+.shot-row > div > div + div[id] { margin-top: 18px; }
+.shot-row + .mcp-note { margin-top: 28px; }
+@container page (max-width: 900px) {
+  .shot-row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .shot-pairs { grid-template-columns: minmax(0, 1fr); }
+  .kp-tabbed #contact .shot-row .contact-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* About: the icon and the name are centered as one block. Everything follows --wm, the height of the name's file
+   (1860 units, with empty space under the drips). The icon's top is level with the top of "About" and its foot
+   with the drips. The row is up to 6.23 times --wm wide, so the name gets smaller before the window is too narrow. */
+.page-hero { container: hero / inline-size; }
+.page-hero .about-brand { --wm: clamp(99.9px, 13vw / var(--ui-scale, 1), 165.3px); display: flex; align-items: flex-end; justify-content: center; gap: 20px; height: var(--wm); direction: ltr; margin: 0 auto 8px; }
+.page-hero .about-icon { flex: none; width: calc(var(--wm) * 1.1153); height: calc(var(--wm) * 1.1153); margin: 0 0 calc(var(--wm) * .1732); }
+.page-hero .about-brand .wm-logo { flex: none; height: var(--wm); margin: 0; }
+/* On a phone both shrink together to fit beside each other. cqi stays inside this query: Safari applies the page's scale to it twice. */
+@media (max-width: 765px) {
+  .page-hero .about-brand { --wm: min(clamp(99.9px, 17.256vw, 165.3px), (100cqi - 10px) / 6.23); gap: 10px; }
+}

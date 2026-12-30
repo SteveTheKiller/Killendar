@@ -210,7 +210,8 @@
       { src: 'screenshots/android-1.jpg', desc: 'Month view on the phone, Black theme with the blue accent - the day\'s appointments filled with their category colors' },
       { src: 'screenshots/android-2.jpg', desc: 'The sidebar on the phone, Trash Polka theme - every view, plus import, export, categories, language, theme and settings' },
       { src: 'screenshots/android-3.jpg', desc: 'Editing an appointment on the phone, Cyanotic theme - date, time, place and categories' },
-      { src: 'screenshots/sync.webp', desc: 'The same calendar on the computer and on three phones - month, agenda and sync' }
+      { src: 'screenshots/sync.webp', desc: 'The same calendar on the computer and on three phones - month, agenda and sync' },
+      { src: 'screenshots/linux.webp', desc: 'Month view on Linux, Ectoplasm theme' }
     ];
     all('.shotfade img[data-idx], .fx-shot img[data-idx]').forEach(function (img) {
       var shot = SHOTS[+img.getAttribute('data-idx') - 1];
