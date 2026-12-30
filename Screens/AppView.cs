@@ -224,6 +224,16 @@ namespace Killendar.Screens
         /// text begins. Null where that line stays under whatever is at the top.</summary>
         internal Rect? Hole { get; private set; }
 
+        /// <summary>How far something between these two heights has to stay from the edge where the text begins. Nothing
+        /// where only a camera above or below it covers that side, as on a phone on its side.</summary>
+        internal double StartBeside(double top, double bottom)
+        {
+            bool right = FlowDirection == FlowDirection.RightToLeft;
+            if (Safe.Left <= 0 || Host.SideCamera(TopLevel.GetTopLevel(this)?.RenderScaling ?? 1, right) is not { } camera) return Safe.Left;
+            double strip = right ? Bounds.Width - camera.Left : camera.Right;
+            return (camera.Top >= bottom || camera.Bottom <= top) && strip >= Safe.Left - 1 ? 0 : Safe.Left;   // a wider strip has navigation buttons in it
+        }
+
         /// <summary>Where the line at the top begins.</summary>
         internal double HeadTop => Hole == null ? Safe.Top : 0;
 
@@ -641,7 +651,9 @@ namespace Killendar.Screens
 
         internal bool IsWide => Bounds.Width >= TabletWidth && Bounds.Height + _keyboard >= TabletHeight;
         /// <summary>A phone on its side, or half of a screen.</summary>
-        internal bool IsLow => Bounds.Height + _keyboard < TabletHeight;
+        internal bool IsLow => Room < TabletHeight;
+        /// <summary>The height of the screen, also while a keyboard covers a part of it.</summary>
+        internal double Room => Bounds.Height + _keyboard;
         internal bool IsPanelOpen => _panelOpen;
 
         private double Wide => Math.Min(Math.Min(PanelWidth + Safe.Left, Math.Max(300, Bounds.Width * 0.85)), Math.Max(0, Bounds.Width - 44));

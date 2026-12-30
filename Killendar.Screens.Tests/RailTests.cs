@@ -10,7 +10,7 @@ namespace Killendar.Screens.Tests
     /// <summary>The icons of the side panel, measured by the lines somebody sees and not by the box around them.</summary>
     public sealed class RailTests
     {
-        private static readonly string[] Rail = ["Import appointments", "Export appointments", "Categories", "Language", "Theme", "App Settings"];
+        private static readonly string[] Rail = ["Killendars", "Encrypt this Killendar", "Import appointments", "Export appointments", "Categories", "Language", "Theme", "App Settings"];
 
         // The screen of a Pixel 8a, in the app's units.
         private const double Short = 485, Long = 1079;
@@ -50,9 +50,10 @@ namespace Killendar.Screens.Tests
             }
         }, () => Phone.Calendar("Killendar", null), Short, Long);
 
-        // The lowest screen that still has them apart, and a phone on its side.
+        // The lowest screen that still has them apart, one just under it, and a phone on its side.
         [Theory]
-        [InlineData(360, 560)]
+        [InlineData(360, 622)]
+        [InlineData(360, 619)]
         [InlineData(Long, Short)]
         public Task TheUppermostKeepsClearOfTheArrow(double width, double height) => Phone.Run(phone =>
         {

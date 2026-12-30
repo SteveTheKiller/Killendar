@@ -80,6 +80,10 @@ namespace Killendar.Screens
         /// <summary>The camera in the top edge of the screen, measured from the top left. Null where there is none.</summary>
         internal virtual Avalonia.Rect? CameraHole(double scale) => null;
 
+        /// <summary>The camera in the left or the right edge, where a phone on its side has it, measured from the
+        /// top left. Null where there is none.</summary>
+        internal virtual Avalonia.Rect? SideCamera(double scale, bool right) => null;
+
         /// <summary>Keeps the picture of the app in the list of open apps empty.</summary>
         internal virtual void HideFromSwitcher(bool hide) { }
 

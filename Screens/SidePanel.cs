@@ -11,12 +11,14 @@ namespace Killendar.Screens
     /// <summary>The app's name, the file, the views and the icon rail on the inner edge.</summary>
     internal sealed class SidePanel(AppView app) : Surface
     {
-        private const double RailWidth = 50, Tool = 46;
-        // A chevron leaves a third of its box empty and a gear a sixth, so it takes more to look as large.
-        private const double RailIcon = 40, HeadIcon = 36, Arrow = 48;
+        private const double RailWidth = 50, HeadHeight = 52;
+        // Each looks as large as a gear at 40, which is 33 long: some leave more of their box empty, a chevron most.
+        private const double RailIcon = 40, BooksIcon = 44, Arrow = 50;
         private const double Apart = 60, Together = 46;
-        private Tap? _lock, _books, _sign;
+        private Tap? _sign, _about, _close;
         private StackPanel? _rail;
+        private Border? _head;
+        private Control? _line, _list, _railView;
         private (string, SyncTone)? _signed;
 
         private Kit K => app.Kit;
@@ -30,32 +32,32 @@ namespace Killendar.Screens
             Cover(K.P);
             Cut.SetIsOn(this, K.P.Theme != "98SE");
 
-            // On a narrow screen it gets smaller, never cut off.
+            // The name has the line at the top to itself, so that it keeps its full size. On a narrow screen, or where a
+            // camera limits its width, it gets smaller, never cut off.
             var brand = new Viewbox
             {
                 StretchDirection = StretchDirection.DownOnly,
-                Child = K.Brand(40, 20, 9),
+                HorizontalAlignment = HorizontalAlignment.Left,
+                Child = K.Brand(48, 20, 9),
             };
-            var about = K.Button(brand, W["TT_About"], () => app.Show(new AboutPage(app)));
-            about.HorizontalAlignment = HorizontalAlignment.Left;
-            about.Padding = new(2, 0);
-            bool has = app.Store.HasPassword;
-            var head = new DockPanel { Margin = new(10, 0, 0, 0) };
-            foreach (var tool in new[]
-            {
-                _lock = K.IconButton(has ? "lock" : "unlock", W[has ? "Lock_Change" : "Pw_SetHead"], () => app.Show(new PasswordPage(app)), HeadIcon, Tool),
-                _books = K.IconButton("books", W["TT_Killendars"], () => app.Show(new FilesPage(app)), HeadIcon, Tool),
-            }) { DockPanel.SetDock(tool, Dock.Right); head.Children.Add(tool); }
-            head.Children.Add(about);
+            var about = _about = K.Button(brand, W["TT_About"], () => app.Show(new AboutPage(app)));
+            (about.HorizontalAlignment, about.HorizontalContentAlignment) = (HorizontalAlignment.Left, HorizontalAlignment.Left);
+            (about.Padding, about.Margin) = (new(2, 0), new(0, 0, 6, 0));
+            _head = new Border { Child = about };
 
-            var file = K.Text(app.Store.DisplayName, 14, "MutedTextBrush", TextWrapping.NoWrap);
-            file.Margin = new(8, 4, 8, 8);
+            // Under it the calendar that is open.
             _signed = null;
             _sign = K.IconButton("sync", "", () => SyncingPage.Show(app), 17, 44);
-            _sign.Margin = new(0, -10, 0, -8);   // more for the finger, and the line stays as high as it is
+            var line = new DockPanel { Height = 34 };
+            _sign.Margin = new(0, -5);   // more for the finger, and the line stays as high as it is
             DockPanel.SetDock(_sign, Dock.Right);
+            line.Children.Add(_sign);
+            var file = K.Text(app.Store.DisplayName, 15, "MutedTextBrush", TextWrapping.NoWrap);
+            (file.Margin, file.VerticalAlignment) = (new(14, 0, 4, 0), VerticalAlignment.Center);
+            line.Children.Add(file);
+            _line = line;
             ShowSync();
-            var list = new StackPanel { Margin = new(12, 0, 4, 0), Spacing = Cut.GetIsOn(this) ? 6 : 2, Children = { new DockPanel { Children = { _sign, file } } } };
+            var list = new StackPanel { Margin = new(12, 4, 4, 0), Spacing = Cut.GetIsOn(this) ? 6 : 2 };
             var add = K.Primary("plus", W["Side_New"], () =>
             {
                 if (!app.IsWide) app.ClosePanel();
@@ -65,9 +67,12 @@ namespace Killendar.Screens
             list.Children.Add(add);
             foreach (var kind in Enum.GetValues<ViewKind>()) list.Children.Add(View(kind));
 
+            bool has = app.Store.HasPassword;
             var rail = _rail = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom };
             foreach (var (icon, name, action) in new (string, string, Action)[]
             {
+                ("books", W["TT_Killendars"], () => app.Show(new FilesPage(app))),
+                (has ? "lock" : "unlock", W[has ? "Lock_Change" : "Pw_SetHead"], () => app.Show(new PasswordPage(app))),
                 ("import", W["Dlg_ImportTitle"], () => _ = Transfer.Pick(app)),
                 ("out", W["Dlg_ExportTitle"], () =>
                 {
@@ -79,16 +84,18 @@ namespace Killendar.Screens
                 ("language", W["TT_Language"], () => Dialogs.Language(app)),
                 ("theme", W["TT_Theme"], () => Dialogs.Theme(app)),
                 ("settings", W["Settings_Title"], () => app.Show(new SettingsPage(app))),
-            }) rail.Children.Add(K.IconButton(icon, name, action, RailIcon, Together));
+            }) rail.Children.Add(K.IconButton(icon, name, action, icon == "books" ? BooksIcon : RailIcon, Together));
 
-            var all = new Grid { ColumnDefinitions = new("*," + RailWidth.ToString(CultureInfo.InvariantCulture)), RowDefinitions = new("52,*") };
-            void Put(Control control, int row, int column) { Grid.SetRow(control, row); Grid.SetColumn(control, column); all.Children.Add(control); }
-            Put(head, 0, 0);
-            var close = K.IconButton("left", W["TT_PanelHide"], () => app.ClosePanel(), Arrow);
-            foreach (Control edge in new Control[] { close, rail }) Cut.SetInset(edge, new(3));   // at the panel's edge
+            var all = new Grid { ColumnDefinitions = new("*," + RailWidth.ToString(CultureInfo.InvariantCulture)), RowDefinitions = new("Auto,Auto,*") };
+            void Put(Control control, int row, int column, int rows = 1) { Grid.SetRow(control, row); Grid.SetColumn(control, column); Grid.SetRowSpan(control, rows); all.Children.Add(control); }
+            Put(_head, 0, 0);
+            Put(line, 1, 0);
+            var close = _close = K.IconButton("left", W["TT_PanelHide"], () => app.ClosePanel(), Arrow);
+            close.VerticalAlignment = VerticalAlignment.Top;
+            foreach (Control edge in new Control[] { close, rail, line }) Cut.SetInset(edge, new(3));   // at the panel's edge, or touching each other
             Put(close, 0, 1);
-            Put(Dialogs.Scroll(list), 1, 0);
-            Put(new Scroller(rail) { Fades = true, VerticalAlignment = VerticalAlignment.Bottom }, 1, 1);
+            Put(_list = Dialogs.Scroll(list), 2, 0);
+            Put(_railView = new Scroller(rail) { Fades = true, VerticalAlignment = VerticalAlignment.Bottom }, 0, 1, 3);
             Child = all;
             Place();
         }
@@ -129,13 +136,27 @@ namespace Killendar.Screens
 
         internal void Place()
         {
-            Padding = new(app.Safe.Left, app.HeadTop, 0, app.Safe.Bottom);
+            if (_head == null) return;
+            var safe = app.Safe;
+            Padding = new(0, 0, 0, safe.Bottom);
+            // In full screen the name goes up beside the camera and ends before it. A camera over the arrow leaves no room, so
+            // the line stays down. What a camera takes at the side of a phone on its side comes on top of the panel's own width.
+            double end = Width - 1 - RailWidth, top = app.HeadTop;
+            if (app.Hole is { } hole && hole.Left < end + RailWidth && hole.Right > end) top = safe.Top;
+            _head.Height = Math.Max(HeadHeight, top == safe.Top ? 0 : app.Hole?.Bottom ?? 0);
+            // At the very top of the screen it keeps clear of the round corner.
+            double start = app.StartBeside(0, top + _head.Height) + (top < 8 ? 20 : 12);
+            _head.Margin = new(start, top, 0, 0);
+            _about!.MaxWidth = top != safe.Top && app.Hole is { } camera ? Math.Max(0, camera.Left - start - 4) : double.PositiveInfinity;
+            _close!.Margin = new(0, top + 3, 0, 0);
+            _line!.Margin = _list!.Margin = new(safe.Left, 0, 0, 0);
+            // The 12 keep the uppermost icon as far from the arrow as from the next one, also where the rail scrolls.
+            double over = top + _head.Height + 12;
+            _railView!.Margin = new(0, over, 0, 0);
             // The buttons grow and not the gaps, so that a finger never lands between two of them.
-            foreach (var tool in _rail?.Children ?? []) tool.MinHeight = app.IsLow ? Together : Apart;
-            // A camera in the line goes between its two tools.
-            if (_books != null) _books.Margin = new(0, 0, app.Hole is { } hole ? Math.Max(0, Width - RailWidth - Tool - hole.Left) : 0, 0);
-            // The lock is drawn further from it where it would touch it, as far as the arrow leaves room.
-            if (_lock?.Content is Control sign) sign.RenderTransform = new TranslateTransform(app.Hole is { } camera ? Math.Clamp(camera.Right - (Width - RailWidth - Tool), 0, 10) : 0, 0);
+            var tools = _rail!.Children;
+            double tall = tools.Count * Apart + over + safe.Bottom <= app.Room ? Apart : Together;
+            foreach (var tool in tools) tool.MinHeight = tall;
         }
     }
 }

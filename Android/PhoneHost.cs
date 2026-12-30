@@ -109,9 +109,14 @@ namespace Killendar.Phone
                 ? new(cut.SafeInsetLeft / scale, cut.SafeInsetTop / scale, cut.SafeInsetRight / scale, Math.Max(shown, cut.SafeInsetBottom) / scale) : new(0, 0, 0, shown / scale);
         }
 
-        internal override Avalonia.Rect? CameraHole(double scale) =>
-            activity.Window?.DecorView.RootWindowInsets?.DisplayCutout?.BoundingRectTop is { IsEmpty: false } hole
-                ? new(hole.Left / scale, hole.Top / scale, hole.Width() / scale, hole.Height() / scale) : null;
+        internal override Avalonia.Rect? CameraHole(double scale) => Place(Cutout?.BoundingRectTop, scale);
+
+        internal override Avalonia.Rect? SideCamera(double scale, bool right) => Place(right ? Cutout?.BoundingRectRight : Cutout?.BoundingRectLeft, scale);
+
+        private Android.Views.DisplayCutout? Cutout => activity.Window?.DecorView.RootWindowInsets?.DisplayCutout;
+
+        private static Avalonia.Rect? Place(Android.Graphics.Rect? hole, double scale) => hole is { IsEmpty: false }
+            ? new(hole.Left / scale, hole.Top / scale, hole.Width() / scale, hole.Height() / scale) : null;
 
         internal override void HideFromSwitcher(bool hide)
         {
