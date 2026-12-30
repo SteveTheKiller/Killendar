@@ -85,8 +85,7 @@ namespace Killendar.Screens
             Put(head, 0, 0);
             Put(K.IconButton("left", W["TT_PanelHide"], () => app.ClosePanel(), Arrow), 0, 1);
             Put(Dialogs.Scroll(list), 1, 0);
-            Put(Dialogs.Scroll(rail), 1, 1);
-            ((ScrollViewer)all.Children[^1]).VerticalAlignment = VerticalAlignment.Bottom;
+            Put(new Scroller(rail) { Fades = true, VerticalAlignment = VerticalAlignment.Bottom }, 1, 1);
             Child = all;
             Place();
         }

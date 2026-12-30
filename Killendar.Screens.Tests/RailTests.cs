@@ -90,6 +90,35 @@ namespace Killendar.Screens.Tests
             Assert.All(Steps(phone), step => Assert.Equal(60, step));
         }, () => Phone.Calendar("Killendar", null), 1280, 800);
 
+        // 360 high without the bars at the top and bottom, as on a small phone on its side.
+        [Theory]
+        [InlineData("Dark", true)]
+        [InlineData("98SE", false)]
+        public Task ARailThatDoesNotFitScrollsOnItsOwnAndFadesWhereItGoesOn(string theme, bool fades) => Phone.Run(phone =>
+        {
+            phone.OpenPanel();
+            var rail = phone.Find("Theme").FindAncestorOfType<Scroller>()!;
+            var list = phone.Find("Month").FindAncestorOfType<Scroller>()!;
+            Assert.True(rail.Extent.Height > rail.Viewport.Height);
+            Assert.Equal(fades ? (false, true) : (false, false), Faded(rail));
+            rail.ScrollToEnd();
+            phone.Settle();
+            Assert.Equal(fades ? (true, false) : (false, false), Faded(rail));
+            Assert.Equal((0, 0), (rail.ShadowAbove, rail.ShadowBelow));
+            Assert.Equal(0, list.Offset.Y);
+        }, () => { Phone.Calendar("Killendar", null); Settings.Set("Theme", theme); }, 640, 312);
+
+        [Fact]
+        public Task ARailThatFitsHasNoFade() => Phone.Run(phone =>
+        {
+            phone.OpenPanel();
+            Assert.Equal((false, false), Faded(phone.Find("Theme").FindAncestorOfType<Scroller>()!));
+        }, () => Phone.Calendar("Killendar", null), Short, Long);
+
+        /// <summary>Whether what scrolls is gone at the upper and at the lower edge.</summary>
+        private static (bool, bool) Faded(Scroller rail) => rail.OpacityMask is Avalonia.Media.IGradientBrush mask
+            ? (mask.GradientStops[0].Color.A < 128, mask.GradientStops[^1].Color.A < 128) : (false, false);
+
         [Theory]
         [InlineData(Short, Long)]
         [InlineData(Long, Short)]
