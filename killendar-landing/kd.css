@@ -1044,15 +1044,3 @@ html[dir="rtl"] .sum .hash, html[dir="rtl"] .sum-file { direction: ltr; text-ali
   .shot-pairs { grid-template-columns: minmax(0, 1fr); }
   .kp-tabbed #contact .shot-row .contact-grid { grid-template-columns: minmax(0, 1fr); }
 }
-
-/* About: the icon and the name are centered as one block. Everything follows --wm, the height of the name's file
-   (1860 units, with empty space under the drips). The icon's top is level with the top of "About" and its foot
-   with the drips. The row is up to 6.23 times --wm wide, so the name gets smaller before the window is too narrow. */
-.page-hero { container: hero / inline-size; }
-.page-hero .about-brand { --wm: clamp(99.9px, 13vw / var(--ui-scale, 1), 165.3px); display: flex; align-items: flex-end; justify-content: center; gap: 20px; height: var(--wm); direction: ltr; margin: 0 auto 8px; }
-.page-hero .about-icon { flex: none; width: calc(var(--wm) * 1.1153); height: calc(var(--wm) * 1.1153); margin: 0 0 calc(var(--wm) * .1732); }
-.page-hero .about-brand .wm-logo { flex: none; height: var(--wm); margin: 0; }
-/* On a phone both shrink together to fit beside each other. cqi stays inside this query: Safari applies the page's scale to it twice. */
-@media (max-width: 765px) {
-  .page-hero .about-brand { --wm: min(clamp(99.9px, 17.256vw, 165.3px), (100cqi - 10px) / 6.23); gap: 10px; }
-}
