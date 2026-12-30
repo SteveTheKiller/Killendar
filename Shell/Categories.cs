@@ -205,7 +205,7 @@ namespace Killendar.Shell
 #if NET48
             var ring = new FrameworkElementFactory(typeof(Border), "ring");
             ring.SetValue(UIElement.IsHitTestVisibleProperty, false);
-            ring.SetValue(Border.CornerRadiusProperty, new CornerRadius(radius + 1));
+            if (Services.ThemeManager.Current == Services.Theme.SE98) ring.SetValue(Border.CornerRadiusProperty, new CornerRadius(radius + 1));
             ring.SetValue(Border.BorderThicknessProperty, new Thickness(1));
             ring.SetValue(FrameworkElement.MarginProperty, new Thickness(-2));
             ring.SetResourceReference(Border.BorderBrushProperty, "TextBrush");

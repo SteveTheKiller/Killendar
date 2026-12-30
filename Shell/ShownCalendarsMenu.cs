@@ -76,9 +76,10 @@ namespace Killendar.Shell
                 row.Children.Add(tick);
                 if (on && item != null)
                 {
+                    double round = ThemeManager.Current == Services.Theme.SE98 ? 2 : 0;
                     var swatch = new Rectangle
                     {
-                        Width = 10, Height = 10, Margin = new Thickness(8, 0, 0, 0), RadiusX = 2, RadiusY = 2,
+                        Width = 10, Height = 10, Margin = new Thickness(8, 0, 0, 0), RadiusX = round, RadiusY = round,
                         Fill = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.Color)),
                         VerticalAlignment = VerticalAlignment.Center,
                     };

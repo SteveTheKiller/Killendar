@@ -186,7 +186,8 @@ namespace Killendar.Controls
             svGrid.Children.Add(_svHue); svGrid.Children.Add(svWhite); svGrid.Children.Add(svBlack); svGrid.Children.Add(_svThumb);
             svGrid.SizeChanged += (_, _) => SyncFromHsv();
             // ClipToBounds off so the indicator dot shows fully when it sits at an edge/corner.
-            _svArea = new Border { Height = SvH + 2, CornerRadius = new CornerRadius(3), ClipToBounds = false,
+            var corners = new CornerRadius(Services.ThemeManager.Current == Services.Theme.SE98 ? 3 : 0);
+            _svArea = new Border { Height = SvH + 2, CornerRadius = corners, ClipToBounds = false,
                 BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1), Child = svGrid, Cursor = Cursors.Cross };
             _svArea.MouseLeftButtonDown += (s, e) => { _svArea.Focus(); _svArea.CaptureMouse(); SvPick(e.GetPosition(svGrid)); };
             _svArea.MouseMove += (s, e) => { if (e.LeftButton == MouseButtonState.Pressed) SvPick(e.GetPosition(svGrid)); };
@@ -210,7 +211,7 @@ namespace Killendar.Controls
             var hueGrid = new Grid();
             hueGrid.Children.Add(hueRect); hueGrid.Children.Add(hueCanvas);
             // The gap sits outside the border so the outline hugs the strip.
-            var hueArea = new Border { Child = hueGrid, Cursor = Cursors.SizeNS, CornerRadius = new CornerRadius(3),
+            var hueArea = new Border { Child = hueGrid, Cursor = Cursors.SizeNS, CornerRadius = corners,
                 BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1), Margin = new Thickness(8, 0, 0, 0) };
             hueArea.MouseLeftButtonDown += (s, e) => { hueArea.Focus(); hueArea.CaptureMouse(); HuePick(e.GetPosition(hueRect)); };
             hueArea.MouseMove += (s, e) => { if (e.LeftButton == MouseButtonState.Pressed) HuePick(e.GetPosition(hueRect)); };
@@ -497,9 +498,9 @@ namespace Killendar.Controls
         private static FrameworkElement SliderThumbHandle(double width, double height)
         {
             var handle = new Grid { Width = width, Height = height, IsHitTestVisible = false };
-            var modern = new Border { Padding = new Thickness(1.5), CornerRadius = new CornerRadius(2) };
+            var modern = new Border { Padding = new Thickness(1.5) };
             modern.SetResourceReference(Border.BackgroundProperty, "RadioAccent");
-            var inner = new Border { CornerRadius = new CornerRadius(0.5) };
+            var inner = new Border();
             inner.SetResourceReference(Border.BackgroundProperty, "ScrollThumbHoverBrush");
             modern.Child = inner;
             var classic = new Grid();

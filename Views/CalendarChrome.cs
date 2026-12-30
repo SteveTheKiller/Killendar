@@ -155,8 +155,6 @@ namespace Killendar.Views
             string untitled = string.IsNullOrWhiteSpace(ev.Title) ? Services.LocaleManager.Loc("Str_Cal_NoTitle") : "";
             var chip = new ChipBorder(() => onClick(ev))
             {
-                CornerRadius    = Services.ThemeManager.Current == Services.Theme.SE98
-                                    ? new CornerRadius(0) : new CornerRadius(2),
                 Margin          = new Thickness(0, 1, 0, 1),
                 Padding         = compact ? new Thickness(4, 1, 4, 1) : new Thickness(6, 3, 6, 3),
                 BorderThickness = new Thickness(2, 0, 0, 0),
