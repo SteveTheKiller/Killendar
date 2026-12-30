@@ -22,6 +22,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Windows, the lines around buttons and windows stay sharp when the display scaling changes while a window is open.
 - In the Killendars window, F2, Enter and Delete work on the highlighted calendar right away, without a click first.
 - On Linux, the Killendars window says "Show in folder" instead of "Show in Explorer".
+- On Windows, Chinese, Japanese, Korean, Arabic, Hebrew, Persian, Hindi, Bengali and Thai no longer look oversized in the toolbar and the footer, in every theme but 98SE.
 
 ### Changed
 

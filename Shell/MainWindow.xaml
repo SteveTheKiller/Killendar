@@ -936,7 +936,7 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock x:Name="StatusText" Text="{DynamicResource Str_Status_Ready}"
                                Foreground="{DynamicResource TextFooter}"
-                               FontFamily="{DynamicResource BrandSansFont}"
+                               FontFamily="{DynamicResource FooterFont}"
                                FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center"
                                Margin="{DynamicResource FooterStatusInset}" Padding="{DynamicResource FooterCellPadding}"/>
                     <!-- Shown for a few seconds after a template is deleted (Templates.cs). -->

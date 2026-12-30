@@ -109,7 +109,7 @@ namespace Killendar.Shell
         // The caption sizes are theme resources, so they follow the interface language (#490).
         private const string CaptionBeside = "ToolbarCaptionFontSize";
         private const string CaptionUnder = "ToolbarCaptionUnderFontSize";
-        private const string CaptionUnderMargin = "ToolbarCaptionUnderMargin";
+        private const string CaptionUnderMargin = "ToolbarCaptionTopMargin";
         private const double CaptionUnderMaxWidth = 96;
 
         // ---- app hooks ----
@@ -274,7 +274,7 @@ namespace Killendar.Shell
         private static TextBlock ToolbarCaption(string label, string sizeKey)
         {
             var text = new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center };
-            text.SetResourceReference(TextBlock.FontFamilyProperty, "BrandSansFont");
+            text.SetResourceReference(TextBlock.FontFamilyProperty, "ToolbarCaptionFont");
             text.SetResourceReference(TextBlock.FontSizeProperty, sizeKey);
             return text;
         }
