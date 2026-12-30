@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.VisualTree;
 using Killendar.Services;
 using Xunit;
@@ -28,11 +29,41 @@ namespace Killendar.Screens.Tests
         public Task TheIconsBesideTheListFillTheRailAndStandApart() => Phone.Run(phone =>
         {
             phone.OpenPanel();
-            Assert.All(Steps(phone), step => Assert.Equal(56, step));
+            Assert.All(Steps(phone), step => Assert.Equal(60, step));
             Assert.InRange(Drawn(phone, "App Settings"), 31, 34);
-            // The finger has the whole width of the rail, and no gap between two buttons.
-            Assert.All(Rail, name => Assert.True(phone.Find(name).Bounds is { Width: >= 46, Height: 56 }));
         }, () => Phone.Calendar("Killendar", null), Short, Long);
+
+        [Fact]
+        public Task AFingerNeverLandsBetweenTwoOfThem() => Phone.Run(phone =>
+        {
+            phone.OpenPanel();
+            foreach (string name in Rail)
+            {
+                var button = phone.Find(name);
+                var middle = phone.Middle(button);
+                foreach (double off in new double[] { -29, -24, 0, 24, 29 })
+                    foreach (double side in new double[] { -22, 0, 22 })
+                    {
+                        var hit = phone.Window.InputHitTest(new Point(middle.X + side, middle.Y + off)) as Visual;
+                        Assert.True(hit != null && hit.GetSelfAndVisualAncestors().Contains(button), $"{name} at {side}, {off}");
+                    }
+            }
+        }, () => Phone.Calendar("Killendar", null), Short, Long);
+
+        // The lowest screen that still has them apart, and a phone on its side.
+        [Theory]
+        [InlineData(360, 560)]
+        [InlineData(Long, Short)]
+        public Task TheUppermostKeepsClearOfTheArrow(double width, double height) => Phone.Run(phone =>
+        {
+            phone.Host.Edges = new(0, 54, 0, 24);
+            phone.App.ApplyFullScreen();
+            phone.Settle();
+            phone.OpenPanel();
+            double arrow = phone.Middle(phone.Find("Hide appointment panel")).Y + 31 / 2d;
+            double icon = phone.Middle(phone.Find(Rail[0])).Y - 33 / 2d;
+            Assert.True(icon - arrow >= 27, $"{icon - arrow}");   // as much as between two of the icons
+        }, () => { Phone.Calendar("Killendar", null); Options.Set("FullScreen", true); }, width, height);
 
         [Fact]
         public Task OnAPhoneOnItsSideTheyMoveTogether() => Phone.Run(phone =>
@@ -41,7 +72,7 @@ namespace Killendar.Screens.Tests
             Assert.All(Steps(phone), step => Assert.Equal(46, step));
             (phone.Window.Width, phone.Window.Height) = (Short, Long);
             phone.Settle();
-            Assert.All(Steps(phone), step => Assert.Equal(56, step));
+            Assert.All(Steps(phone), step => Assert.Equal(60, step));
         }, () => Phone.Calendar("Killendar", null), Long, Short);
 
         [Fact]
@@ -56,7 +87,7 @@ namespace Killendar.Screens.Tests
         {
             phone.App.OpenPanel();
             phone.Settle();
-            Assert.All(Steps(phone), step => Assert.Equal(56, step));
+            Assert.All(Steps(phone), step => Assert.Equal(60, step));
         }, () => Phone.Calendar("Killendar", null), 1280, 800);
 
         [Theory]

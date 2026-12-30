@@ -14,7 +14,7 @@ namespace Killendar.Screens
         private const double RailWidth = 50, Tool = 46;
         // A chevron leaves a third of its box empty and a gear a sixth, so it takes more to look as large.
         private const double RailIcon = 40, HeadIcon = 36, Arrow = 48;
-        private const double Apart = 56, Together = 46;
+        private const double Apart = 60, Together = 46;
         private Tap? _lock, _books, _sign;
         private StackPanel? _rail;
         private (string, SyncTone)? _signed;
