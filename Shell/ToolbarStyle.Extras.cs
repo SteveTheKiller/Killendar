@@ -101,8 +101,10 @@ namespace Killendar.Shell
 
         private void BuildViewTabs()
         {
+            int place = 0;
             foreach (var (tab, glyph, key) in ViewTabItems())
             {
+                Controls.CutTab.SetPlace(tab, place++);   // which of the kit's cuts it has while it is open
                 // KillerScan's tab body: the icon at the left edge and the name centered in the tab. On the
                 // bar the tab is only as wide as both, so this reads as icon then name; in the tabs' own
                 // row FitViewTabs widens the tab and evens the name's margins (TitleBarToolbar.cs).
@@ -141,11 +143,16 @@ namespace Killendar.Shell
             }
         }
 
-        /// <summary>Only the open tab's name has the marker stroke behind it.</summary>
+        /// <summary>Only the open tab's name has the marker stroke behind it, and letters that can be read on it. The icon
+        /// beside it stands on the tab itself and keeps the tab's color.</summary>
         private static void MarkViewTab(Button tab)
         {
-            if (tab.Content is Grid row && row.Children.Count > 1 && row.Children[1] is Grid name)
-                name.Children[0].Visibility = Equals(tab.CommandParameter, "selected") ? Visibility.Visible : Visibility.Collapsed;
+            if (tab.Content is not Grid row || row.Children.Count < 2 || row.Children[1] is not Grid name) return;
+            bool open = Equals(tab.CommandParameter, "selected");
+            name.Children[0].Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+            if (name.Children[1] is not TextBlock label) return;
+            if (open) label.SetResourceReference(TextBlock.ForegroundProperty, "TabMarkerTextBrush");
+            else label.ClearValue(TextBlock.ForegroundProperty);
         }
 
         partial void OnToolbarStyleApplied()

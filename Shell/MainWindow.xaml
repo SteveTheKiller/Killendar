@@ -459,7 +459,7 @@
                                      standard - not a Segoe MDL2 glyph. Same overlay as F1. -->
                                 <Button x:Name="ShortcutsButton" Style="{StaticResource RailButton}"
                                         Click="ShortcutsButton_Click" Content="?" FontFamily="Consolas"
-                                        FontSize="22" Margin="0,0,0,10"
+                                        FontSize="{DynamicResource RailTextGlyphSize}" Margin="0,0,0,10"
                                         ToolTip="{DynamicResource Str_TT_Shortcuts}"/>
                                 <Button x:Name="LangButton" Style="{StaticResource RailButton}"
                                         Click="LangButton_Click" Content="&#xF2B7;" Margin="0,0,0,10"
@@ -604,7 +604,7 @@
                                              marker while you type: the date picks the day cell in
                                              Month, and the time picks the half-hour band in Week
                                              and Day. (2026-07-30) -->
-                                        <Border Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource DateFieldShell}">
+                                        <icons:CutFace Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource DateFieldShell}">
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="96"/>
@@ -618,7 +618,7 @@
                                                         FontFamily="Segoe MDL2 Assets" FontSize="12" Padding="0"
                                                         ToolTip="{DynamicResource Str_TT_ChooseDate}"/>
                                             </Grid>
-                                        </Border>
+                                        </icons:CutFace>
                                         <TextBox x:Name="FieldStartTime" Grid.Column="3" Style="{StaticResource DarkTextBox}" AutomationProperties.Name="{DynamicResource Str_A11y_StartTime}" FontFamily="{DynamicResource UiFont}" FontSize="12" Padding="4,0"
                                                  TextChanged="FieldStart_TextChanged" ToolTip="{DynamicResource Str_Hint_Time}"/>
                                     </Grid>
@@ -631,7 +631,7 @@
                                             <ColumnDefinition Width="3"/>
                                             <ColumnDefinition Width="78"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource DateFieldShell}">
+                                        <icons:CutFace Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource DateFieldShell}">
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="96"/>
@@ -645,7 +645,7 @@
                                                         FontFamily="Segoe MDL2 Assets" FontSize="12" Padding="0"
                                                         ToolTip="{DynamicResource Str_TT_ChooseDate}"/>
                                             </Grid>
-                                        </Border>
+                                        </icons:CutFace>
                                         <TextBox x:Name="FieldEndTime" Grid.Column="3" Style="{StaticResource DarkTextBox}" AutomationProperties.Name="{DynamicResource Str_A11y_EndTime}" FontFamily="{DynamicResource UiFont}" FontSize="12" Padding="4,0" ToolTip="{DynamicResource Str_Hint_Time}"/>
                                     </Grid>
 
@@ -990,36 +990,9 @@
         <Grid x:Name="ShortcutsOverlay" Grid.RowSpan="3" Panel.ZIndex="8900" Visibility="Collapsed"
               Background="#88000000" MouseLeftButtonDown="ShortcutsOverlay_Click">
             <Grid.Resources>
-                <!-- Segmented toggle: accent outline at rest, filled when Tag="on". Same rule as
-                     the rail's toggles, so "this one is active" reads identically everywhere. -->
-                <Style x:Key="KsToggle" TargetType="Button">
-                    <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
-                    <Setter Property="FontSize" Value="11"/>
+                <!-- The kit's switch, a little wider. Tag="on" marks the one that is active. -->
+                <Style x:Key="KsSwitch" TargetType="Button" BasedOn="{StaticResource KsToggle}">
                     <Setter Property="Padding" Value="10,3"/>
-                    <Setter Property="Margin" Value="0,0,6,0"/>
-                    <Setter Property="Cursor" Value="Hand"/>
-                    <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
-                    <Setter Property="Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="Button">
-                                <Border x:Name="bg" Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}"
-                                        BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
-                                        Padding="{TemplateBinding Padding}">
-                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                </Border>
-                                <ControlTemplate.Triggers>
-                                    <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter TargetName="bg" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
-                                        <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
-                                    </Trigger>
-                                    <Trigger Property="Tag" Value="on">
-                                        <Setter TargetName="bg" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
-                                        <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
-                                    </Trigger>
-                                </ControlTemplate.Triggers>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
                 </Style>
             </Grid.Resources>
 
@@ -1078,9 +1051,9 @@
                                            Visibility="{DynamicResource ShortcutModernHeaderVisibility}"
                                            FontFamily="{DynamicResource UiFont}" FontSize="14" FontWeight="Bold" VerticalAlignment="Center" TextWrapping="Wrap"/>
                                 <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12,0">
-                                    <Button x:Name="KsViewList" Style="{StaticResource KsToggle}" Tag="on"
+                                    <Button x:Name="KsViewList" Style="{StaticResource KsSwitch}" Tag="on"
                                             Content="{DynamicResource Str_KS_ViewList}" Click="KsViewList_Click"/>
-                                    <Button x:Name="KsViewKeyboard" Style="{StaticResource KsToggle}"
+                                    <Button x:Name="KsViewKeyboard" Style="{StaticResource KsSwitch}"
                                             Content="{DynamicResource Str_KS_ViewMap}" Click="KsViewKeyboard_Click"/>
                                 </StackPanel>
                                 <TextBlock Grid.Column="2" FontSize="11" MaxWidth="210" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0,24,0">
@@ -1101,7 +1074,7 @@
                                           Style="{StaticResource OverlayScrollViewer}" Margin="-24,0,-24,-18" Padding="24,0"
                                           BorderThickness="0,1,0,0">
                                 <ScrollViewer.Resources>
-                                    <CornerRadius x:Key="ScrollCueCorners">0,0,5,5</CornerRadius>
+                                    <CornerRadius x:Key="ScrollCueCorners">0,0,1,1</CornerRadius>
                                 </ScrollViewer.Resources>
                                 <StackPanel x:Name="KsListHost" Margin="0,0,0,18"/>
                             </ScrollViewer>
@@ -1113,15 +1086,15 @@
                                     <RowDefinition Height="*"/>
                                 </Grid.RowDefinitions>
                                 <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
-                                    <Button x:Name="KsLayerBase" Style="{StaticResource KsToggle}" Tag="on"
+                                    <Button x:Name="KsLayerBase" Style="{StaticResource KsSwitch}" Tag="on"
                                             Content="BASE" Click="KsLayerBase_Click"/>
-                                    <Button x:Name="KsLayerCtrl" Style="{StaticResource KsToggle}"
+                                    <Button x:Name="KsLayerCtrl" Style="{StaticResource KsSwitch}"
                                             Content="CTRL" Click="KsLayerCtrl_Click"/>
-                                    <Button x:Name="KsLayerAlt" Style="{StaticResource KsToggle}"
+                                    <Button x:Name="KsLayerAlt" Style="{StaticResource KsSwitch}"
                                             Content="ALT" Click="KsLayerAlt_Click"/>
-                                    <Button x:Name="KsLayerCtrlShift" Style="{StaticResource KsToggle}"
+                                    <Button x:Name="KsLayerCtrlShift" Style="{StaticResource KsSwitch}"
                                             Content="CTRL+SHIFT" Click="KsLayerCtrlShift_Click"/>
-                                    <Button x:Name="KsLayerAltShift" Style="{StaticResource KsToggle}"
+                                    <Button x:Name="KsLayerAltShift" Style="{StaticResource KsSwitch}"
                                             Content="ALT+SHIFT" Click="KsLayerAltShift_Click"/>
                                 </StackPanel>
                                 <!-- The keyboard map is drawn at a FIXED unit size (KbUnit), so a
@@ -1302,13 +1275,18 @@
                                     HorizontalAlignment="Left" Cursor="Hand" Click="AboutUpdateButton_Click">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
-                                        <Border x:Name="ub" Background="Transparent" BorderBrush="{DynamicResource PrimaryBrush}"
+                                        <!-- It keeps its outline and no fill, because its words are in the accent. -->
+                                        <icons:CutFace x:Name="ub" Background="Transparent" BorderBrush="{DynamicResource PrimaryBrush}"
                                                 BorderThickness="1" CornerRadius="{DynamicResource ControlCornerRadius}" Padding="14,7">
                                             <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                                        </Border>
+                                        </icons:CutFace>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
                                                 <Setter TargetName="ub" Property="Background" Value="{DynamicResource RowSelectedBrush}"/>
+                                                <Setter TargetName="ub" Property="Lifted" Value="True"/>
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter TargetName="ub" Property="Lifted" Value="False"/>
                                             </Trigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>

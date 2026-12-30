@@ -37,11 +37,14 @@
                                FontSize="11" TextWrapping="Wrap" Margin="0,0,0,8"/>
                     <Grid>
                         <Border IsHitTestVisible="False" Background="{DynamicResource PaneBrush}"
-                                CornerRadius="{DynamicResource ControlCornerRadius}"
+                                CornerRadius="{DynamicResource PanelCornerRadius}"
                                 Effect="{DynamicResource PaneShadowEffect}"/>
                         <Border Background="{DynamicResource PaneBrush}"
-                                BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource ControlCornerRadius}">
+                                BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource PanelCornerRadius}">
                             <Grid>
+                        <!-- The pane's grain lies under the rows: what can be clicked has none. -->
+                        <Border IsHitTestVisible="False" CornerRadius="{DynamicResource PanelCornerRadius}"
+                                Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                         <ListBox x:Name="CategoryList" Height="200" Background="Transparent" BorderThickness="0"
                                  HorizontalContentAlignment="Stretch" Margin="4"
                                  PreviewKeyDown="CategoryList_PreviewKeyDown">
@@ -52,10 +55,10 @@
                                     <Setter Property="Template">
                                         <Setter.Value>
                                             <ControlTemplate TargetType="ListBoxItem">
-                                                <Border x:Name="bg" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}"
+                                                <kui:CutFace x:Name="bg" InRows="True" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}"
                                                         Padding="{TemplateBinding Padding}">
                                                     <ContentPresenter/>
-                                                </Border>
+                                                </kui:CutFace>
                                                 <ControlTemplate.Triggers>
                                                     <Trigger Property="IsMouseOver" Value="True">
                                                         <Setter TargetName="bg" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
@@ -79,8 +82,6 @@
                                 BorderThickness="{DynamicResource BevelLightThickness}"/>
                         <Border IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelLightBrush}"
                                 BorderThickness="{DynamicResource BevelDarkThickness}"/>
-                        <Border IsHitTestVisible="False" CornerRadius="{DynamicResource ControlCornerRadius}"
-                                Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                     </Grid>
 
                     <!-- Add row: name box + color swatch button + Add, and Done at the right end

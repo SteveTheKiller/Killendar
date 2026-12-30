@@ -43,7 +43,7 @@ namespace Killendar.Controls
         private FrameworkElement _hueThumb = null!;
         private Rectangle _svHue = null!;
         private TextBox _rBox = null!, _gBox = null!, _bBox = null!, _hexBox = null!;
-        private Border _newSwatch = null!;
+        private CutFace _newSwatch = null!;
         private UniformGrid _savedRow = null!;
         private ToggleButton _replaceBtn = null!;
         private bool _replaceArmed;            // when on, the next swatch click is overwritten, not selected
@@ -234,7 +234,7 @@ namespace Killendar.Controls
             topRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             topRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(InputGap) });
             topRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            _newSwatch = new Border { Height = SwatchRowHeight, CornerRadius = new CornerRadius(3),
+            _newSwatch = new CutFace { Height = SwatchRowHeight, CornerRadius = new CornerRadius(3),
                 BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1) };
             topRow.Children.Add(_newSwatch);
             var eyedrop = new Button
@@ -424,7 +424,7 @@ namespace Killendar.Controls
                 var c = saved[i];
                 int idx = i;
                 // Each swatch fills its ninth of the row, as KillerPDF's do.
-                var sw = new Border { Height = 22, CornerRadius = new CornerRadius(3), Margin = new Thickness(SwatchGap / 2, 0, SwatchGap / 2, 0),
+                var sw = new CutFace { Height = 22, CornerRadius = new CornerRadius(3), Margin = new Thickness(SwatchGap / 2, 0, SwatchGap / 2, 0),
                     Background = new SolidColorBrush(c), BorderThickness = new Thickness(_replaceArmed ? 2 : 1), Cursor = Cursors.Hand,
                     ToolTip = _replaceArmed
                         ? L("Str_TT_SwatchReplace", "Click to set this swatch to the current color")
@@ -577,7 +577,7 @@ namespace Killendar.Controls
 #if NET48
         private static ControlTemplate MakeTextBoxTemplate()
         {
-            var b = new FrameworkElementFactory(typeof(Border));
+            var b = new FrameworkElementFactory(typeof(CutFace));
             foreach (var pair in new[] { (Border.BackgroundProperty, "Background"), (Border.BorderBrushProperty, "BorderBrush"), (Border.BorderThicknessProperty, "BorderThickness") })
                 b.SetBinding(pair.Item1, new Binding(pair.Item2) { RelativeSource = new RelativeSource(RelativeSourceMode.TemplatedParent) });
             b.SetValue(Border.CornerRadiusProperty, new CornerRadius(3));

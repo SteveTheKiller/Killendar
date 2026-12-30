@@ -26,10 +26,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Changed
 
-- On Windows and Linux, the icons beside the calendar are larger, sharper and easier to press, and a click in the free space above them opens or closes the panel.
-- On Android, the icons in the side panel are about twice as large and stand further apart, and its buttons look cut from paper by hand.
+- On Windows and Linux, the icons beside the calendar are larger, sharper and easier to press, and a click in the free space above them opens or closes the panel. Right-click there, or press Alt+Shift+Plus or Minus, to make them small, as before, or larger still.
+- On Android, the icons in the side panel are about twice as large and stand further apart, the lock and the list of calendars are now among them, and its buttons look cut from paper by hand.
 - On Windows and Linux, right-click cards and menus grow with the app size.
-- On Windows and Linux, headings in Trash Polka stand on a highlighter stroke in a bold color, which makes them easy to read over the artwork.
+- On Windows and Linux, in every theme but 98SE, buttons, tabs and fields look cut from paper by hand, and headings and the app's name stand on a brush stroke in a bold color.
 - On Windows and Linux, the headings in the Sync window are in Killer Sans, as on Android.
 - On Windows and Linux, About shows the SHA-256 in one line.
 

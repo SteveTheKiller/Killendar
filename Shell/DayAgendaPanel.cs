@@ -217,10 +217,11 @@ namespace Killendar.Shell
         /// <summary>The row's wrapper, which carries the appointment card too: a right-click on the
         /// time line or the highlight fill around the chip used to fall through to the sidebar's
         /// dock menu, because only the chip itself had the card.</summary>
-        internal static Border AgendaRowShell(FrameworkElement row, CalendarEvent ev, Action<CalendarEvent> pick)
+        internal static Controls.CutFace AgendaRowShell(FrameworkElement row, CalendarEvent ev, Action<CalendarEvent> pick)
         {
-            var wrap = new Border
+            var wrap = new Controls.CutFace
             {
+                InRows       = true,
                 Child        = row,
                 CornerRadius = new CornerRadius(3),
                 Padding      = new Thickness(3, 2, 3, 2),

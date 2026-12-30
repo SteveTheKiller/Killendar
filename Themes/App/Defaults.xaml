@@ -18,7 +18,6 @@
     <Thickness x:Key="ContentPaneOutlineThickness">1,1,1,1</Thickness>
     <Thickness x:Key="DialogCaptionCloseMargin">0,0,0,0</Thickness>
     <sys:Double x:Key="DialogShadowOpacity">0.72</sys:Double>
-    <CornerRadius x:Key="DialogTitleCornerRadius">6,6,0,0</CornerRadius>
     <Thickness x:Key="DialogTitleTextMargin">14,0,0,0</Thickness>
     <SolidColorBrush x:Key="DropdownArrowBrush" Color="#00FFFFFF" po:Freeze="True"/>
     <SolidColorBrush x:Key="EditorPaneBrush" Color="#00FFFFFF" po:Freeze="True"/>

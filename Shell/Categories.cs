@@ -211,7 +211,7 @@ namespace Killendar.Shell
             ring.SetResourceReference(Border.BorderBrushProperty, "TextBrush");
             ring.SetValue(UIElement.VisibilityProperty, Visibility.Collapsed);
 
-            var border = new FrameworkElementFactory(typeof(Border), "border");
+            var border = new FrameworkElementFactory(typeof(CutFace), "border");
             border.SetValue(Border.CornerRadiusProperty, new CornerRadius(radius));
             border.SetValue(Border.BackgroundProperty, new TemplateBindingExtension(Control.BackgroundProperty));
             border.SetValue(Border.BorderBrushProperty, new TemplateBindingExtension(Control.BorderBrushProperty));

@@ -1,4 +1,4 @@
-// The technical page's app size keys, in the app's own wording (Str_KS_AppSize), in every language.
+// The technical page's app size and rail icon size keys, in the app's own wording (Str_KS_AppSize, Str_KS_RailSize), in every language.
 // Load after the other kd-i18n files and before kd.js.
 Object.entries({
  "en": "Zoom the whole app (accessibility)",
@@ -30,3 +30,35 @@ Object.entries({
  "zh-CN": "缩放整个应用（无障碍）",
  "zh-TW": "縮放整個應用程式（無障礙）"
 }).forEach(([lang, text]) => { if (I18N[lang]) I18N[lang].tk_app_size = text; });
+Object.entries({
+ "en": "Sidebar icon size",
+ "ar": "حجم أيقونات الشريط الجانبي",
+ "bn": "সাইডবারের আইকনের আকার",
+ "cs": "Velikost ikon postranního panelu",
+ "de": "Größe der Symbole in der Seitenleiste",
+ "es": "Tamaño de los iconos de la barra lateral",
+ "fa": "اندازهٔ نمادهای نوار کناری",
+ "fr": "Taille des icônes du panneau latéral",
+ "he": "גודל הסמלים בסרגל הצד",
+ "hi": "साइडबार के आइकन का आकार",
+ "hu": "Az oldalsáv ikonjainak mérete",
+ "id": "Ukuran ikon bilah sisi",
+ "it": "Dimensione delle icone della barra laterale",
+ "ja": "サイドバーのアイコンのサイズ",
+ "kk": "Бүйірлік панель белгішелерінің өлшемі",
+ "ko": "사이드바 아이콘 크기",
+ "nb": "Størrelse på ikonene i sidepanelet",
+ "nl": "Grootte van de pictogrammen in de zijbalk",
+ "pl": "Rozmiar ikon na pasku bocznym",
+ "pt": "Tamanho dos ícones da barra lateral",
+ "ru": "Размер значков боковой панели",
+ "sl": "Velikost ikon v stranski vrstici",
+ "sv": "Storlek på ikonerna i sidofältet",
+ "th": "ขนาดไอคอนในแถบด้านข้าง",
+ "tr": "Kenar çubuğu simgelerinin boyutu",
+ "uk": "Розмір піктограм бічної панелі",
+ "ur": "سائیڈ بار کے آئیکنز کا سائز",
+ "vi": "Kích thước biểu tượng trên thanh bên",
+ "zh-CN": "侧边栏图标大小",
+ "zh-TW": "側邊欄圖示大小"
+}).forEach(([lang, text]) => { if (I18N[lang]) I18N[lang].tk_rail_size = text; });

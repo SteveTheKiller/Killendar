@@ -146,7 +146,8 @@ namespace Killendar.Linux.Tests
                     double end = tabs[0].Bounds.Width - From(mark, mark.Bounds.Width, tabs[0]), gap = From(mark, 0, tabs[0]) - From(name, name.Bounds.Width, tabs[0]);
                     string lies = $"{all}: icon {month.Icon} and {week.Icon}, name {month.Middle} and {week.Middle}, arrow {end} from the side, {gap} after the name";
                     Assert.True(Math.Abs(month.Icon - week.Icon) < 0.6 && Math.Abs(end - month.Icon) < 1.6 && gap > 2, lies);
-                    Assert.True(Math.Abs(month.Middle - week.Middle) < 0.6 || gap < 5.1, lies);
+                    // Month's name leaves the middle only to clear the arrow, and outside 98SE the stroke behind it has to clear it too.
+                    Assert.True(Math.Abs(month.Middle - week.Middle) < 0.6 || gap < (theme == Theme.SE98 ? 5.1 : 11.6), lies);
                     if (wide == 1300) { if (was > 0) Assert.Equal(was, widths[0], 0.6); was = widths[0]; }
                 }
             }

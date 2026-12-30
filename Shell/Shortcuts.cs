@@ -83,6 +83,8 @@ namespace Killendar.Shell
                 e.Handled = true;
                 return;
             }
+            // Alt+Shift+Plus, Minus and 0 size the icon rail, under the same conditions (RailSizes.cs).
+            if (!_riding && RailSizes.HandleKey(e)) return;
 
             if (AboutOverlay.Visibility == Visibility.Visible || ShortcutsOverlay.Visibility == Visibility.Visible)
             {

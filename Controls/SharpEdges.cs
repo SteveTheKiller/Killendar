@@ -1,3 +1,4 @@
+#if NET48 || WINDOWS   // the fault is WPF's own
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -37,3 +38,4 @@ namespace Killendar.Controls
         }
     }
 }
+#endif

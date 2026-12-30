@@ -32,7 +32,7 @@ namespace KillerFamily.Compat
             ring.Bind(Visual.IsVisibleProperty, owner.GetObservable(InputElement.IsFocusedProperty));
             var shown = new ContentPresenter { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             shown.Bind(ContentPresenter.ContentProperty, owner.GetObservable(ContentControl.ContentProperty));
-            var face = new Border { CornerRadius = new(radius), Child = shown };
+            var face = new Killendar.Controls.CutFace { CornerRadius = new(radius), Child = shown };
             face.Bind(Border.BackgroundProperty, owner.GetObservable(TemplatedControl.BackgroundProperty));
             face.Bind(Border.BorderBrushProperty, owner.GetObservable(TemplatedControl.BorderBrushProperty));
             face.Bind(Border.BorderThicknessProperty, owner.GetObservable(TemplatedControl.BorderThicknessProperty));

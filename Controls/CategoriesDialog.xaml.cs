@@ -70,7 +70,7 @@ namespace Killendar.Controls
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
-            var swatch = new Border
+            var swatch = new CutFace
             {
                 Width = 14, Height = 14, CornerRadius = new CornerRadius(3),
                 Background = BrushFromHex(colorHex), VerticalAlignment = VerticalAlignment.Center,

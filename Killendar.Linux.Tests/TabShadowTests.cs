@@ -49,7 +49,10 @@ namespace Killendar.Linux.Tests
                     var card = real.Named<Control>("ContentPane");
                     Rect tab = Place(face, real.Window), page = Place(card, real.Window);
                     double middle = tab.Top + tab.Height * 0.5;
-                    int left = Dark(tab.Left - 3, middle), right = Dark(tab.Right + 2, middle), over = Dark(tab.Center.X, middle);
+                    // The tab is cut by hand, so its sides lean. These are where they stand halfway up. The last one reaches almost to
+                    // the window's edge in a narrow window.
+                    double[] cut = [.. CutTab.Corners(((IOpenTab)face).Face)!.Select(corner => face.TranslatePoint(corner, real.Window)!.Value.X)];
+                    int left = Dark((cut[0] + cut[1]) / 2 - 3, middle), right = Dark(Math.Min((cut[2] + cut[3]) / 2 + 2, real.Window.Bounds.Width - 1), middle), over = Dark(tab.Center.X, middle);
                     bool apart = Math.Abs(tab.Left - page.Left) > 12;   // else it runs straight down into the card's side
                     if (view == "Month" && panel && !(tab.Left < page.Left - 24)) faults.Add($"{view}: with the panel open its tab starts left of the card. It starts at {tab.Left:0}, the card at {page.Left:0}");
                     if (page.Left - tab.Left > 24)

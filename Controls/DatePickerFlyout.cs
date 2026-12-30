@@ -249,7 +249,7 @@ namespace Killendar.Controls
 
         private static void PrepareButton(ButtonBase button)
         {
-            var border = new FrameworkElementFactory(typeof(Border));
+            var border = new FrameworkElementFactory(typeof(CutFace));
             border.SetValue(Border.CornerRadiusProperty, new CornerRadius(3));
             border.SetValue(Border.BackgroundProperty, new TemplateBindingExtension(Control.BackgroundProperty));
             var content = new FrameworkElementFactory(typeof(ContentPresenter));

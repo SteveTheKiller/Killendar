@@ -717,6 +717,7 @@
     <sys:String x:Key="Str_MonthMode_Calendar">เดือนตามปฏิทิน</sys:String>
     <sys:String x:Key="Str_MonthMode_Rolling">สัปดาห์&#8203;ต่อ&#8203;เนื่อง</sys:String>
     <sys:String x:Key="Str_KS_AppSize">ซูมทั้งแอป (การ&#8203;ช่วย&#8203;สำหรับ&#8203;การ&#8203;เข้าถึง)</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">ขนาด&#8203;ไอคอน&#8203;ใน&#8203;แถบด้านข้าง</sys:String>
     <sys:String x:Key="Str_KS_MonthMode">สลับ&#8203;มุมมอง&#8203;เดือน&#8203;ระหว่าง&#8203;เดือน&#8203;ตาม&#8203;ปฏิทิน&#8203;กับ&#8203;สัปดาห์&#8203;ต่อ&#8203;เนื่อง</sys:String>
     <sys:String x:Key="Str_TT_MonthMode">โหมดมุมมองเดือน (R)</sys:String>
     <sys:String x:Key="Str_KS_SaveAppt">บันทึก&#8203;นัดหมาย&#8203;ที่&#8203;กำลัง&#8203;แก้ไข</sys:String>

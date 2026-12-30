@@ -13,34 +13,6 @@ namespace Killendar.Views
 {
     public partial class MonthView : UserControl, ICalendarView
     {
-        /// <summary>The grain tile shifted so it continues the month's own grain instead of
-        /// restarting at the hovered cell's corner, which made the texture jump on hover.</summary>
-        private Brush? AlignedGrain(FrameworkElement target)
-        {
-            if (TryFindResource("GrainTileBrush") is not ImageBrush tile) return null;
-            var origin = target.TranslatePoint(new Point(0, 0), MonthSilhouetteGrain);
-            double w = tile.Viewport.Width > 0 ? tile.Viewport.Width : 256, h = tile.Viewport.Height > 0 ? tile.Viewport.Height : 256;
-            // Whole device pixels: a fractional shift resamples the tile and softens the grain.
-            double scale = VisualTreeHelper.GetDpi(target).DpiScaleX;
-            double dx = Math.Round((origin.X % w) * scale) / scale, dy = Math.Round((origin.Y % h) * scale) / scale;
-            // One frozen brush per tile and shift: hovering a cell again, or another cell the same
-            // distance into the tile, reuses it instead of cloning and freezing a new one.
-            var key = (tile, dx, dy);
-            if (_grainBrushes.TryGetValue(key, out var cached)) return cached;
-#if NET48
-            var aligned = tile.CloneCurrentValue();
-            aligned.Transform = new TranslateTransform(-dx, -dy);
-#else
-            var aligned = new ImageBrush(tile.Source) { TileMode = tile.TileMode, Stretch = tile.Stretch, Opacity = tile.Opacity,
-                DestinationRect = new RelativeRect(new Rect(-dx, -dy, w, h), RelativeUnit.Absolute) };
-#endif
-            aligned.Freeze();
-            _grainBrushes[key] = aligned;
-            return aligned;
-        }
-
-        private readonly System.Collections.Generic.Dictionary<(ImageBrush Tile, double X, double Y), Brush> _grainBrushes = [];
-
         private EventStore? _store;
         private Dictionary<DateTime, List<CalendarEvent>> _gridDays = [];
         private DateTime _anchor = DateTime.Today;
@@ -367,7 +339,6 @@ namespace Killendar.Views
             for (int r = 0; r < rows; r++)
                 CalGrid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
 
-            _grainBrushes.Clear();   // cells are new, and a theme change may have replaced the tile
             BuildWeeks(0, rows);
             UpdateMonthSilhouette();
         }
@@ -676,13 +647,6 @@ namespace Killendar.Views
 
             var layers = new Grid();
             layers.Children.Add(content);
-            var hoverGrain = new Border
-            {
-                IsHitTestVisible = false,
-                Visibility = Visibility.Collapsed,
-            };
-            hoverGrain.SetResourceReference(OpacityProperty, "GrainOpacity");
-            layers.Children.Add(hoverGrain);
             layers.Children.Add(ring);
             cell.Child = layers;
 
@@ -695,17 +659,9 @@ namespace Killendar.Views
                 ApplyPointerState(cell, dayNum, day.InMonth, background ??
                     (day.RestBrush == "CalendarWeekendBrush" ? "CalendarWeekendHoverBrush" : "CalendarDayHoverBrush"));
             }
-            cell.MouseEnter += (_, _) =>
-            {
-                Point();
-                hoverGrain.Background = AlignedGrain(hoverGrain);
-                hoverGrain.Visibility = Visibility.Visible;
-            };
-            cell.MouseLeave += (_, _) =>
-            {
-                hoverGrain.Visibility = Visibility.Collapsed;
-                RepaintDay(date);
-            };
+            // The day under the pointer is one clean color: what can be clicked has no film grain.
+            cell.MouseEnter += (_, _) => Point();
+            cell.MouseLeave += (_, _) => RepaintDay(date);
 
             // Clicking a day opens that day's agenda in the sidebar - viewing first, editing
             // behind an Edit action. The context menu below still offers the explicit create.

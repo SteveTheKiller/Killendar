@@ -130,7 +130,7 @@ namespace Killendar.Linux.Tests
                 Assert.Equal(card.Bounds.Height - 1, At(foot, 0, foot.Bounds.Height).Y, 0.6);
                 Assert.Equal(strength, foot.Opacity);
                 Assert.Equal(0x50, Assert.IsAssignableFrom<Avalonia.Media.IGradientBrush>(foot.Background).GradientStops[^1].Color.A);
-                Assert.Equal(new Avalonia.CornerRadius(0, 0, 5, 5), foot.CornerRadius);
+                Assert.Equal(new Avalonia.CornerRadius(0, 0, 1, 1), foot.CornerRadius);
                 list.ScrollToEnd();
                 RealWindow.Settle();
                 var rows = real.Named<StackPanel>("KsListHost");

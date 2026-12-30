@@ -12,7 +12,7 @@ using System.Windows.Media;
 //
 // Alt+Shift+Left or Right docks the panel to that side, the family keys for a movable pane, and
 // the arrow of the side it is already on opens or closes it, as B does. The rail's right-click
-// menu offers the two sides with those keys beside them, and Autohide rail (SidebarAutohide.cs).
+// menu offers the two sides with those keys beside them, Autohide rail (SidebarAutohide.cs) and the rail's size (RailSizes.cs).
 namespace Killendar.Shell
 {
     public partial class MainWindow
@@ -96,7 +96,8 @@ namespace Killendar.Shell
             e.Handled = true;
         }
 
-        /// <summary>The Sidebar card: Left and Right as checked tiles, with their Alt+Shift keys, and Autohide rail.</summary>
+        /// <summary>The Sidebar card: Left and Right as checked tiles, with their Alt+Shift keys, Autohide rail, and the rail's
+        /// three sizes.</summary>
         private ContextMenu BuildSidebarDockMenu()
         {
             var menu = Controls.KillendarCards.Menu();
@@ -117,11 +118,12 @@ namespace Killendar.Shell
                     () => SelectSidebarSide(side)) { Checked = right == _sidebarRight });
             }
             tiles.Add(new KillerFamily.Controls.CardTile("\uE77A", Loc("Str_Sidebar_AutohideRail"), null, ToggleRailAutohide) { Checked = RailAutohides });
-            menu.Items.Add(Controls.KillendarCards.Grid(menu, tiles));
+            menu.Items.Add(Controls.KillendarCards.Grid(menu, tiles, RailSizes.Tiles(Loc)));
             var altShift = ModifierKeys.Alt | ModifierKeys.Shift;
             Controls.KillendarCards.Keys(menu,
                 (Services.MirroredKeys.Logical(Key.Left, FlowDirection), altShift, () => SelectSidebarSide(false)),
                 (Services.MirroredKeys.Logical(Key.Right, FlowDirection), altShift, () => SelectSidebarSide(true)));
+            menu.PreviewKeyDown += (_, e) => { if (RailSizes.HandleKey(e)) menu.IsOpen = false; };
             return menu;
         }
 

@@ -370,12 +370,18 @@ namespace Killendar.Shell
             icon.HorizontalAlignment = show ? HorizontalAlignment.Left : HorizontalAlignment.Center;
             label.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
             // On a narrow bar the name is centered in what the icon leaves. Month's is too, as long as it stays clear of its arrow.
-            double after = evenMargins ? ViewTabLabelInset : ReferenceEquals(tab, TabMonth) ? Math.Max(0, MonthArrowRoom - monthSpare) : 0;
+            // Half of what the margin leaves lands on that side as well, so twice the wanted room less all there is does it.
+            double room = MonthArrowRoom + monthSpare;
+            double after = evenMargins ? ViewTabLabelInset : ReferenceEquals(tab, TabMonth) ? Math.Min(room, Math.Max(0, 2 * MonthStrokeRoom - room)) : 0;
             label.Margin = new Thickness(ViewTabLabelInset, 0, after, 0);
         }
 
         /// <summary>What the Month arrow and a gap before it take of the tab's body. In 98SE the body ends farther from the tab's side.</summary>
         private static double MonthArrowRoom => IsRetro ? 16 : 10;
+
+        /// <summary>The room Month's name keeps on the arrow's side where the tab has it to spare, so the stroke behind the name ends
+        /// before the arrow. It isn't part of the tab's own width, or Month would set the width of every tab. 98SE has no stroke.</summary>
+        private static double MonthStrokeRoom => IsRetro ? 16 : 18;
 
         /// <summary>The Month arrow ends as far from the tab's side as the icon starts from the other one.</summary>
         private void PlaceMonthArrow()

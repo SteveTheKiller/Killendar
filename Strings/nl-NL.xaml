@@ -717,6 +717,7 @@
     <sys:String x:Key="Str_MonthMode_Calendar">Kalendermaand</sys:String>
     <sys:String x:Key="Str_MonthMode_Rolling">Doorlopende weken</sys:String>
     <sys:String x:Key="Str_KS_AppSize">De hele app zoomen (toegankelijkheid)</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Grootte van de pictogrammen in de zijbalk</sys:String>
     <sys:String x:Key="Str_KS_MonthMode">Maandweergave wisselen tussen kalendermaand en doorlopende weken</sys:String>
     <sys:String x:Key="Str_TT_MonthMode">Soort maandweergave (R)</sys:String>
     <sys:String x:Key="Str_KS_SaveAppt">De afspraak die je bewerkt opslaan</sys:String>
