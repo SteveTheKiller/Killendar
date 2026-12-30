@@ -77,7 +77,7 @@ namespace Killendar.Tests
 
             public Task Drop(IReadOnlyList<byte[]> items, CancellationToken stop) => Task.CompletedTask;
             public Task<IReadOnlyList<SyncFileThere>> FilesThere(IReadOnlyList<byte[]> files, CancellationToken stop) => There.FilesThere(files, stop);
-            public Task<byte[]?> LoadPart(byte[] file, int part, CancellationToken stop) => There.LoadPart(file, part, stop);
+            public Task<byte[]?> LoadPart(byte[] file, int part, CancellationToken stop, Func<byte[], bool>? opens = null) => There.LoadPart(file, part, stop, opens);
             public Task SavePart(byte[] file, int part, int parts, byte[] bytes, CancellationToken stop) => There.SavePart(file, part, parts, bytes, stop);
             public Task Forget(IReadOnlyList<byte[]> files, CancellationToken stop) => There.Forget(files, stop);
             public Task<IReadOnlyList<SyncListStep>> Steps(byte[]? since, CancellationToken stop)

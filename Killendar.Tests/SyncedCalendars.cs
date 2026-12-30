@@ -155,7 +155,7 @@ namespace Killendar.Tests
             internal bool Slow { get; set { field = value; if (value) { double time = 0; Loop.Spent = () => TimeSpan.FromSeconds(time++); } } }
             private IEnumerable<ISyncPlace> Ways(SyncDoor door)
             {
-                var folder = new SyncFolder(_them._shelf, door.Copy, door.Device) { Now = () => _time, Pause = TimeSpan.Zero };
+                var folder = new SyncFolder(_them._shelf, door) { Now = () => _time, Pause = TimeSpan.Zero };
                 return [_them._server?.For(folder) ?? folder];
             }
             /// <param name="from">If it was open all the way from there, and hasn't noticed yet that it's here now.</param>

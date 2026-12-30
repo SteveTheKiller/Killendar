@@ -60,7 +60,7 @@ namespace Killendar.Tests
             internal Pc(string root, string name, string? password, Action<EventStore>? before)
             {
                 _password = password; File = Path.Combine(root, name, "Work.kcal"); string shared = Path.Combine(root, "shared");
-                var means = new SyncMeans(_secrets, door => { Interlocked.Increment(ref Asked); return [new SyncFolder(new SyncDisk(shared), door.Copy, door.Device) { Pause = TimeSpan.FromMilliseconds(100) }]; },
+                var means = new SyncMeans(_secrets, door => { Interlocked.Increment(ref Asked); return [new SyncFolder(new SyncDisk(shared), door) { Pause = TimeSpan.FromMilliseconds(100) }]; },
                     _ => { Interlocked.Increment(ref Asked); return SyncFolder.ForBoxes(new SyncDisk(shared)); });
                 Sync = Window.Ask(() => new CalendarSync(Store, means, (work, stop) => { stop.ThrowIfCancellationRequested(); return Window.Do(() => { work(); return Task.CompletedTask; }); }) { IsBeingEdited = Edited.Contains });
                 // Twenty times faster than in the app.

@@ -100,7 +100,7 @@ namespace Killendar.Tests
                     lock (servers) { if (!servers.TryGetValue(copy, out var one)) servers[copy] = one = new PretendServer(); return one.For(folder); }
                 }
                 _name = name; File = Path.Combine(root, name, "Work.kcal"); string shared = Path.Combine(root, "shared"); var window = Dispatcher.CurrentDispatcher;
-                var means = new SyncMeans(secrets, door => [Way(door, new SyncFolder(new SyncDisk(shared), door.Copy, door.Device) { Pause = TimeSpan.FromMilliseconds(100) })], _ => SyncFolder.ForBoxes(new SyncDisk(shared))) { TakesOffers = true };
+                var means = new SyncMeans(secrets, door => [Way(door, new SyncFolder(new SyncDisk(shared), door) { Pause = TimeSpan.FromMilliseconds(100) })], _ => SyncFolder.ForBoxes(new SyncDisk(shared))) { TakesOffers = true };
                 Sync = new CalendarSync(Store, means, (work, stop) => window.InvokeAsync(work, DispatcherPriority.Normal, stop).Task);
                 var clock = Stopwatch.StartNew(); Sync.Host.Pause = (time, stop) => Task.Delay(TimeSpan.FromTicks(time.Ticks / 20), stop);
                 Sync.Host.Opening = l => { l.Pause = Sync.Host.Pause; l.Clock = () => TimeSpan.FromTicks(clock.Elapsed.Ticks * 20); };

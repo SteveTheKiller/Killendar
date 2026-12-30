@@ -69,7 +69,7 @@ namespace Killendar.Screens.Tests
             door =>
             {
                 asked();
-                var folder = new SyncFolder(new SyncDisk(Shared), door.Copy, door.Device) { Pause = TimeSpan.FromSeconds(0.1) };
+                var folder = new SyncFolder(new SyncDisk(Shared), door) { Pause = TimeSpan.FromSeconds(0.1) };
                 var way = Server == null ? folder : ServerOf(door.Copy).For(folder);
                 return [around?.Invoke(way) ?? way];
             },

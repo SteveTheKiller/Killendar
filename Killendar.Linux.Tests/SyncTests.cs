@@ -33,7 +33,7 @@ namespace Killendar.Linux.Tests
             public byte[]? Load(string name) => _kept.GetValueOrDefault(name);
             public void Save(string name, byte[]? secret) { if (secret == null) _kept.Remove(name); else _kept[name] = secret; }
         }
-        private static SyncMeans Over(string folder) => new(new Secrets(), door => [new SyncFolder(new SyncDisk(folder), door.Copy, door.Device) { Pause = TimeSpan.FromMilliseconds(100) }], _ => SyncFolder.ForBoxes(new SyncDisk(folder)));
+        private static SyncMeans Over(string folder) => new(new Secrets(), door => [new SyncFolder(new SyncDisk(folder), door) { Pause = TimeSpan.FromMilliseconds(100) }], _ => SyncFolder.ForBoxes(new SyncDisk(folder)));
         /// <summary>Twenty times faster than in the app.</summary>
         private static void Hurry(CalendarSync sync)
         {
