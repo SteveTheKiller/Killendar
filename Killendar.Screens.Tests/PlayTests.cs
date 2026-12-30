@@ -55,7 +55,7 @@ namespace Killendar.Screens.Tests
         [InlineData("2.0.2", "-p:ForRelease=true", "2000200")]
         [InlineData("2.0.2", "-p:ForPlay=true -p:PlayUpload=1", "2000201")]
         [InlineData("2.0.2", "-p:ForPlay=true -p:PlayUpload=99", "2000299")]
-        [InlineData("2.0.3", "-p:ForRelease=true", "2000300")]
+        [InlineData("2.1.0", "-p:ForRelease=true", "2010000")]
         [InlineData("2.10.0", "-p:ForRelease=true", "2100000")]
         public void TheApkAndThePlayCopyCanUpdateEachOther(string version, string build, string code) =>
             Assert.Equal(code, OfTheBuild("ApplicationVersion", $"-p:AppVersion={version} {build}"));
