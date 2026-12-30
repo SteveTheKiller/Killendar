@@ -104,7 +104,7 @@ namespace Killendar.Tests
             public Task Push(byte[]? address, CancellationToken stop) => Task.CompletedTask;
             private void LetIn(byte[] device, bool isCode) { _ = There; lock (server._in) server._in[BitConverter.ToString(device)] = new(device, isCode, DateTime.UtcNow, null); }
 
-            public Task<byte[]?> ReadBox(byte[] number, CancellationToken stop) => There.ReadBox(number, stop);
+            public Task<byte[]?> ReadBox(byte[] number, CancellationToken stop, Func<byte[], bool>? opens = null) => There.ReadBox(number, stop, opens);
             public Task WriteBox(byte[] number, byte[]? bytes, TimeSpan keep, CancellationToken stop) => There.WriteBox(number, bytes, keep, stop);
         }
     }

@@ -293,7 +293,7 @@ namespace Killendar.Tests
                 }
                 return Task.FromResult<IReadOnlyList<SyncListed>>([.. found.Values]);
             }
-            public Task<byte[]?> Read(string file, CancellationToken stop) => Task.FromResult(Files.TryGetValue(file, out var b) ? b : null);
+            public Task<byte[]?> Read(string file, int most, CancellationToken stop) => Task.FromResult(Files.TryGetValue(file, out var b) ? b.Length > most ? [] : b : null);
             public Task Write(string file, byte[] bytes, CancellationToken stop) { Files[file] = bytes; Changes++; return Task.CompletedTask; }
             public Task Delete(string file, CancellationToken stop) { if (Files.Remove(file)) Changes++; return Task.CompletedTask; }
         }
