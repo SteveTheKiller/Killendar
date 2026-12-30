@@ -411,7 +411,7 @@ namespace Killendar.Screens
             Add(new Border
             {
                 Child = numbers, Margin = new(0, 12), Padding = new(14, 10), Background = K.P["InputFieldBrush"],
-                BorderBrush = K.P["InputBorderBrush"], BorderThickness = new(1), CornerRadius = K.P.Corner("PanelCornerRadius"),
+                BorderBrush = K.P["InputBorderBrush"], BorderThickness = new(1),
             });
             if (joins)
             {

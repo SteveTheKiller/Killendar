@@ -624,7 +624,6 @@ namespace Killendar.Screens
                 Background = Kit.Ground("MenuBackgroundBrush"),
                 BorderBrush = Kit.P["MenuBorderBrush"],
                 BorderThickness = new(1),
-                CornerRadius = new(8),
                 Padding = new(16, 10),
                 Margin = new(24, 0, 24, 24 + Safe.Bottom),
                 MaxWidth = 480,

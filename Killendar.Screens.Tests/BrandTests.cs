@@ -3,6 +3,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media.Imaging;
 using Avalonia.VisualTree;
+using Killendar.Services;
 using Xunit;
 
 namespace Killendar.Screens.Tests
@@ -19,7 +20,7 @@ namespace Killendar.Screens.Tests
             phone.OpenPanel();
             phone.Picture("brand-panel");
             Check(phone.Find(phone.App.Kit.W["TT_About"]));
-        }, () => Phone.Calendar("Home", null));
+        }, WithoutAStroke);
 
         [Fact]
         public Task TheNameStandsLevelWithTheIconInAbout() => Phone.Run(phone =>
@@ -28,14 +29,34 @@ namespace Killendar.Screens.Tests
             phone.Settle();
             phone.Picture("brand-about");
             Check(phone.App.Front!);
-        }, () => Phone.Calendar("Home", null));
+        }, WithoutAStroke);
 
-        // Drawn alone on nothing, so every pixel that is not clear is the icon or a letter.
-        private static void Check(Visual within)
+        // 98SE has the name in the same place and no brush stroke behind it, so what is drawn there is the letters.
+        private static void WithoutAStroke()
         {
-            var name = within.GetVisualDescendants().OfType<TextBlock>().First(t => t.Inlines is { Count: 2 });
+            Phone.Calendar("Home", null);
+            Settings.Set("Theme", "98SE");
+        }
+
+        [Theory]
+        [InlineData("Dark", true)]
+        [InlineData("Light", true)]
+        [InlineData("TrashPolka", true)]
+        [InlineData("98SE", false)]
+        public Task TheNameStandsOnAWholeBrushStroke(string theme, bool isThere) => Phone.Run(phone =>
+        {
+            phone.App.Show(new AboutPage(phone.App));
+            phone.Settle();
+            var name = phone.App.Front!.GetVisualDescendants().OfType<TextBlock>().First(t => t.Inlines is { Count: 2 });
             var brand = (StackPanel)name.Parent!;
-            var icon = brand.Children.OfType<Image>().Single();
+            var (bytes, size) = Drawn(brand);
+            bool Any(double from, double to) => Enumerable.Range(0, size.Height).Any(y => Enumerable.Range((int)from, Math.Max(0, (int)to - (int)from)).Any(x => bytes[(y * size.Width + x) * 4 + 3] > 60));
+            Assert.Equal(isThere, Any(name.Bounds.Right * Scale + 4, size.Width));   // it reaches past the last letter
+            Assert.False(Any(size.Width - 2, size.Width), "the end of the stroke is cut off");
+        }, () => { Phone.Calendar("Home", null); Settings.Set("Theme", theme); });
+
+        private static (byte[] Bytes, PixelSize Size) Drawn(StackPanel brand)
+        {
             var size = new PixelSize((int)(brand.Bounds.Width * Scale), (int)(brand.Bounds.Height * Scale));
             using var bitmap = new RenderTargetBitmap(size, new Vector(96 * Scale, 96 * Scale));
             bitmap.Render(brand);
@@ -43,6 +64,16 @@ namespace Killendar.Screens.Tests
             var pin = GCHandle.Alloc(bytes, GCHandleType.Pinned);
             try { bitmap.CopyPixels(new PixelRect(size), pin.AddrOfPinnedObject(), bytes.Length, size.Width * 4); }
             finally { pin.Free(); }
+            return (bytes, size);
+        }
+
+        // Drawn alone on nothing, so every pixel that is not clear is the icon or a letter.
+        private static void Check(Visual within)
+        {
+            var name = within.GetVisualDescendants().OfType<TextBlock>().First(t => t.Inlines is { Count: 2 });
+            var brand = (StackPanel)name.Parent!;
+            var icon = brand.Children.OfType<Image>().Single();
+            var (bytes, size) = Drawn(brand);
 
             int edge = (int)((icon.Bounds.Right + name.Bounds.Left) / 2 * Scale);
             var (iconTop, iconBottom) = Rows(0, edge, 160);   // its shadow is fainter than that

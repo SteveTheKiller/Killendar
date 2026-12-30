@@ -63,7 +63,7 @@ namespace Killendar.Screens
                 Width = Ring, Height = Ring,
                 Children = { new Ellipse { Stroke = Brushes.Black, StrokeThickness = 4, Opacity = 0.55 }, new Ellipse { Stroke = Brushes.White, StrokeThickness = 2, Margin = new(1) } },
             };
-            var bar = new Border { Width = StripWidth + 6, Height = 12, CornerRadius = k.P.Corner(), BorderBrush = Brushes.Black, BorderThickness = new(1), Child = new Border { BorderBrush = Brushes.White, BorderThickness = new(2), CornerRadius = k.P.Corner() } };
+            var bar = new Border { Width = StripWidth + 6, Height = 12, BorderBrush = Brushes.Black, BorderThickness = new(1), Child = new Border { BorderBrush = Brushes.White, BorderThickness = new(2) } };
             Border Area(string name, double width, Control mark, params Control[] layers)
             {
                 var over = new Canvas { Children = { mark } };
@@ -80,7 +80,7 @@ namespace Killendar.Screens
             var number = k.Box("#RRGGBB");
             AutomationProperties.SetName(number, w["Color_Hex"]);
             (number.MaxLength, number.FlowDirection) = (7, FlowDirection.LeftToRight);
-            var sample = new Border { CornerRadius = k.P.Corner(), BorderBrush = k.P["InputBorderBrush"], BorderThickness = new(1), MinHeight = 50 };
+            var sample = new Border { BorderBrush = k.P["InputBorderBrush"], BorderThickness = new(1), MinHeight = 50 };
 
             void Sync(bool typed = false)
             {
@@ -146,7 +146,7 @@ namespace Killendar.Screens
                     }, 40);
                     tap.HorizontalAlignment = HorizontalAlignment.Stretch;
                     (tap.BorderBrush, tap.BorderThickness) = (replaces ? k.P["PrimaryBrush"] : k.P["InputBorderBrush"], new(replaces ? 2 : 1));
-                    tap.Colors(new SolidColorBrush(color), new SolidColorBrush(color, 0.7));
+                    tap.Colors(new SolidColorBrush(color), k.Over(color, 0.7));
                     kept.Children.Add(tap);
                 }
                 // Puts the color of now in the place that is tapped next.

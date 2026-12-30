@@ -146,7 +146,8 @@ namespace Killendar.Screens
             var dots = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3, Height = 6, HorizontalAlignment = HorizontalAlignment.Center };
             foreach (var one in On(day).Take(4)) dots.Children.Add(new Ellipse { Width = 6, Height = 6, Fill = chosen ? K.P.Flat("SelectionFg") : Pane.ColorOf(one) });
             var all = new Panel { Children = { new StackPanel { Spacing = 4, VerticalAlignment = VerticalAlignment.Center, Children = { number, dots } } } };
-            if (chosen || !inMonth) all.Children.Insert(0, new Grain(K.P));   // its color covers what is behind the month
+            // Its color covers the grain of the month. The chosen day and the one under a finger are clean, as everything that is tapped.
+            if (!chosen && !inMonth) all.Children.Insert(0, new Grain(K.P) { [!IsVisibleProperty] = cell.GetObservable(Button.IsPressedProperty, isPressed => !isPressed).ToBinding() });
             cell.Content = all;
             cell.BorderBrush = K.P["PrimaryBrush"];
             cell.BorderThickness = new(today && !chosen ? 1 : 0);

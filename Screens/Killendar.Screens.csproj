@@ -38,6 +38,11 @@
     <Compile Include="..\Controls\GrainTexture.cs" Link="GrainTexture.cs" />
   </ItemGroup>
 
+  <!-- The brush stroke behind the app's name, the same way (AppName.cs). -->
+  <ItemGroup>
+    <Compile Include="..\Controls\MarkerStroke.cs" Link="MarkerStroke.cs" />
+  </ItemGroup>
+
   <!-- The Windows app's own themes and texts, read as plain XML (Palette.cs, Words.cs), so that there
        is one copy of each. Texts only a phone needs are in Strings here. -->
   <ItemGroup>

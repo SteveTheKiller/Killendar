@@ -67,7 +67,6 @@ namespace Killendar.Screens
             string heard = day.ToString("D", culture);
             var row = K.Button(words, heard, () => Pane.Show(ViewKind.Day, day), 40);
             (row.HorizontalAlignment, row.HorizontalContentAlignment) = (HorizontalAlignment.Stretch, HorizontalAlignment.Left);
-            row.CornerRadius = default;
             row.BorderBrush = K.P.Flat("CardBorderBrush");
             row.BorderThickness = new(0, 0, 0, 1);
             AutomationProperties.SetHeadingLevel(row, 2);

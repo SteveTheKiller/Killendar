@@ -78,15 +78,14 @@ namespace Killendar.Screens
                 Write(culture.DateTimeFormat.ShortestDayNames[((int)WeekStartManager.FirstDay + i) % 7], i, 0, colors.Flat("DimTextBrush"), face);
             int lead = ((int)month.DayOfWeek - (int)WeekStartManager.FirstDay + 7) % 7;
             Color pane = colors.Color("PaneBrush"), accent = colors.FillColor, text = colors.Color("TextBrush");
-            double round = Math.Min(3, colors.Corner().TopLeft);
             for (int day = 1; day <= DateTime.DaysInMonth(month.Year, month.Month); day++)
             {
                 int cell = lead + day - 1, column = cell % 7, row = cell / 7 + 1, level = LevelOf(day);
                 var place = new Rect(column * width, row * height, width, height).Deflate(0.5);
                 var fill = level == 0 ? pane : Palette.Mix(pane, accent, 0.18 + 0.18 * level);
-                if (level > 0) drawing.DrawRectangle(new SolidColorBrush(fill), null, place, round, round);
+                if (level > 0) drawing.DrawRectangle(new SolidColorBrush(fill), null, place);
                 bool isToday = month.AddDays(day - 1) == today;
-                if (isToday) drawing.DrawRectangle(null, new Pen(colors.Flat("PrimaryBrush"), 1.5), place.Deflate(0.5), round, round);
+                if (isToday) drawing.DrawRectangle(null, new Pen(colors.Flat("PrimaryBrush"), 1.5), place.Deflate(0.5));
                 var color = Palette.Contrast(text, fill) >= 4.5 ? text : Palette.On(fill);
                 Write(day.ToString(culture), column, row, new SolidColorBrush(color), isToday ? new Typeface(Kit.Sans, weight: FontWeight.Bold) : face);
             }

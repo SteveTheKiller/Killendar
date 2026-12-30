@@ -192,8 +192,8 @@ namespace Killendar.Screens
             // The ring tells its arrow from the two that change the period.
             _panelButton = K.IconButton("right", W["TT_PanelShow"], App.OpenPanel, 15, 42);
             (_panelButton.Width, _panelButton.Height, _panelButton.Margin) = (42, 42, new((Kit.Finger - 42) / 2));
-            (_panelButton.CornerRadius, _panelButton.BorderThickness, _panelButton.BorderBrush) = (new(21), new(1), K.Veil(0.3));
-            _panelButton.Colors(K.Veil(0.09), K.P.Flat("RowHoverBrush"));
+            (_panelButton.CornerRadius, _panelButton.BorderThickness, _panelButton.BorderBrush) = (K.Round(21), new(1), K.Veil(0.3));
+            _panelButton.Colors(K.Over(K.P.Color("TextBrush"), 0.09), K.P.Flat("RowHoverBrush"));
             Put(_panelButton, Dock.Left);
             PlaceButton();
             Put(K.IconButton("left", _view.Steps.Back, () => Turn(-1), 17), Dock.Left);
@@ -248,7 +248,7 @@ namespace Killendar.Screens
             IBrush text = own is { } fill ? new SolidColorBrush(Palette.On(fill)) : K.P.Flat("TextBrush");
             var chip = new Tap
             {
-                Content = content(text, own == null ? K.P.Flat("MutedTextBrush") : text), CornerRadius = K.P.Corner(), ClipToBounds = true,
+                Content = content(text, own == null ? K.P.Flat("MutedTextBrush") : text), ClipToBounds = true,
                 BorderBrush = ColorOf(one), BorderThickness = new(edge, 0, 0, 0),
                 HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch,
             };

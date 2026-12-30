@@ -20,22 +20,9 @@ namespace Killendar.Screens
         /// <summary>The app's name as its sign, in the two typefaces and the proportion of the Windows app.</summary>
         // One line of two runs, so both words stand on the same baseline. Two blocks centered on each other
         // drop the bigger word below the smaller one.
-        internal TextBlock Wordmark(double size)
-        {
-            var mark = new TextBlock
-            {
-                FlowDirection = FlowDirection.LeftToRight,
-                VerticalAlignment = VerticalAlignment.Center,
-                TextWrapping = TextWrapping.NoWrap,
-                ClipToBounds = false,   // a letter that hangs out of the line is not cut off
-            };
-            mark.Inlines = new Avalonia.Controls.Documents.InlineCollection
-            {
-                new Avalonia.Controls.Documents.Run("The ") { FontFamily = Punktype, FontSize = size, Foreground = P.Flat("TextBrush") },
-                new Avalonia.Controls.Documents.Run("Killendar") { FontFamily = Lacquer, FontSize = size * 1.3, Foreground = P.Flat("AccentLogo") },
-            };
-            return mark;
-        }
+        internal AppName Wordmark(double size) => new(P,
+            new Avalonia.Controls.Documents.Run("The ") { FontFamily = Punktype, FontSize = size, Foreground = P.Flat("TextBrush") },
+            new Avalonia.Controls.Documents.Run("Killendar") { FontFamily = Lacquer, FontSize = size * 1.3, Foreground = P.Flat("AccentLogo") });
 
         /// <summary>The icon with the name beside it, the middle of its letters level with the middle of the icon.
         /// Both typefaces keep more room above their letters than below, so a centered line looks low.</summary>
@@ -49,7 +36,7 @@ namespace Killendar.Screens
             var shown = mark.TextLayout.TextLines[0];
             double low = line.BuildGeometry(default)!.Bounds.Center.Y - line.Baseline + shown.Baseline - shown.Height / 2;
             low += icon * 1.75 / 128;   // kd-icon.png is drawn 1.75 of its 128 pixels above its own middle, because of its shadow
-            mark.Margin = new(0, -low, 0, low);
+            mark.Margin = new(0, -low, mark.Past, low);
             return new StackPanel { Orientation = Orientation.Horizontal, Spacing = gap, Children = { AppIcon(icon), mark } };
         }
 

@@ -25,7 +25,7 @@ namespace Killendar.Screens
         // every block keep measuring from midnight.
         private readonly Grid _hours = new() { Height = 24 * HourHeight, VerticalAlignment = VerticalAlignment.Top };
         private readonly Border _clip;
-        private readonly Button _workHours;
+        private readonly Tap _workHours;
         private readonly ScrollViewer _scroll;
         private (int First, int Last) _shown = (0, 24);
         private bool _placed;
@@ -116,9 +116,7 @@ namespace Killendar.Screens
             _hours.Margin = new(0, -_shown.First * HourHeight, 0, 0);
             _clip.Height = (_shown.Last - _shown.First) * HourHeight;
             ((TextBlock)_workHours.Content!).Text = WorkSchedule.RangeLabel(CultureInfo.CurrentCulture);
-            ((TextBlock)_workHours.Content!).Foreground = K.P[IsWorkHours ? "PrimaryBrush" : "MutedTextBrush"];
-            _workHours.Background = K.P.Flat("PaneBrush");
-            _workHours.BorderBrush = IsWorkHours ? K.P["PrimaryBrush"] : K.P["InputBorderBrush"];
+            Lit(_workHours, (TextBlock)_workHours.Content!, IsWorkHours);
             AutomationProperties.SetItemStatus(_workHours, IsWorkHours ? W["Kc_FlagActive"] : "");
 
             var gutter = new Canvas();
@@ -170,17 +168,27 @@ namespace Killendar.Screens
                 Grid.SetColumn(tap, i);
                 days.Children.Add(tap);
             }
-            // As in the Windows app, over the hours: outlined in the accent while it is on.
-            var five = K.Button(new Viewbox { StretchDirection = StretchDirection.DownOnly, Child = K.Text(W["Btn_WorkWeek"], 11.5, IsWorkWeek ? "PrimaryBrush" : "MutedTextBrush", TextWrapping.NoWrap) }, W["TT_WorkWeek"], () =>
+            // As in the Windows app, over the hours.
+            var label = K.Text(W["Btn_WorkWeek"], 11.5, wrap: TextWrapping.NoWrap);
+            var five = K.Button(new Viewbox { StretchDirection = StretchDirection.DownOnly, Child = label }, W["TT_WorkWeek"], () =>
             {
                 Options.Set(WorkWeekSetting, !IsWorkWeek);
                 Pane.Refresh();
             }, 0);
             (five.Height, five.Margin, five.Padding, five.BorderThickness) = (34, new(2, 0, 4, 0), new(3, 0), new(1));
             five.HorizontalAlignment = HorizontalAlignment.Stretch;
-            five.BorderBrush = IsWorkWeek ? K.P["PrimaryBrush"] : K.P["InputBorderBrush"];
+            Lit(five, label, IsWorkWeek);
             AutomationProperties.SetItemStatus(five, IsWorkWeek ? W["Kc_FlagActive"] : "");
             return Beside(five, days);
+        }
+
+        // One of the two buttons beside the hours: filled as a selection while it is on. In 98SE it has the accent as its line.
+        private void Lit(Tap tap, TextBlock words, bool isOn)
+        {
+            bool isFilled = isOn && K.P.Theme != "98SE";
+            words.Foreground = K.P.Flat(isFilled ? K.OnPicked : isOn ? "PrimaryBrush" : "MutedTextBrush");
+            tap.BorderBrush = isFilled ? Brushes.Transparent : K.P[isOn ? "PrimaryBrush" : "InputBorderBrush"];
+            if (isFilled) K.MakePicked(tap); else tap.Colors(K.P.Flat("PaneBrush"), K.Held);
         }
 
         // The bars over the hours. Many of them scroll, so that they never take the hours' place.

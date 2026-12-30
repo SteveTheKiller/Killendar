@@ -28,7 +28,7 @@ namespace Killendar.Screens
                 var row = K.Button(words, name, () => CategoryCard.Show(App, (name, color), _ => { App.Calendar.Refresh(); Fill(); }), 50);
                 Kit.Stretch(row);
                 row.Padding = new(14, 4);
-                row.Colors(new SolidColorBrush(color), new SolidColorBrush(color, 0.7));
+                row.Colors(new SolidColorBrush(color), K.Over(color, 0.7));
                 all.Children.Add(row);
             }
             Child = Titled(W["Cat_Title"], all, K.IconButton("plus", W["Phone_NewCategory"], () => CategoryCard.Show(App, null, _ => Fill())));
