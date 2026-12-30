@@ -12,6 +12,7 @@ The killendar.net site. There is no build step: the folder is deployed as it sta
 | `mcp.html` | Killendar through KillerMCP. |
 | `kd.css`, `kd.js` | This site's styles and script. `SHOTS` in `kd.js` holds the English screenshot captions. |
 | `kd-i18n.js` | Every string in 28 languages, including the captions as `kd_shot_<n>`. Later blocks win over earlier ones. |
+| `kd-i18n-nl.js`, `kd-i18n-th.js` | Dutch and Thai, each with every string in one file. |
 | `landing-tabs.css`, `landing-tabs.js` | The tabs and hero. Family files, identical in every site that has them. |
 | `trash-polka.js` | Draws the Trash Polka ink. Its pictures are `blob:` URLs, so `img-src` in `_headers` has to allow `blob:`. |
 | `screenshots/` | `01.png` to `16.png`. The front page picks one with `data-idx`, and its `width` and `height` must match the file. |
