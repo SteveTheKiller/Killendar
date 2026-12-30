@@ -120,6 +120,23 @@ namespace Killendar.Screens.Tests
             ? (mask.GradientStops[0].Color.A < 128, mask.GradientStops[^1].Color.A < 128) : (false, false);
 
         [Theory]
+        [InlineData("Dark", true)]
+        [InlineData("TrashPolka", true)]
+        [InlineData("98SE", false)]
+        public Task EveryButtonInThePanelIsCutFromPaper(string theme, bool isCut) => Phone.Run(phone =>
+        {
+            phone.OpenPanel();
+            foreach (string name in Rail.Concat(["Month", "Week", "New appointment", "Hide appointment panel"]))
+                Assert.Equal(isCut, phone.Find(name).GetVisualDescendants().OfType<Cut>().Any());
+            Assert.DoesNotContain(phone.App.Calendar.GetVisualDescendants(), one => one is Cut);
+            // The row that is shown answers a finger too.
+            var shown = (Tap)phone.Find("Month");
+            var rest = shown.Background;
+            shown.IsMarked = true;
+            Assert.Equal(isCut, !ReferenceEquals(rest, shown.Background));
+        }, () => { Phone.Calendar("Killendar", null); Settings.Set("Theme", theme); }, Short, Long);
+
+        [Theory]
         [InlineData(Short, Long)]
         [InlineData(Long, Short)]
         [InlineData(360, 720)]

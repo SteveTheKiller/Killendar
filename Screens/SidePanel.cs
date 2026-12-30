@@ -28,6 +28,7 @@ namespace Killendar.Screens
             BorderBrush = K.P.Flat("PaneBorderBrush");
             BorderThickness = new(0, 0, 1, 0);
             Cover(K.P);
+            Cut.SetIsOn(this, K.P.Theme != "98SE");
 
             // On a narrow screen it gets smaller, never cut off.
             var brand = new Viewbox
@@ -54,7 +55,7 @@ namespace Killendar.Screens
             _sign.Margin = new(0, -10, 0, -8);   // more for the finger, and the line stays as high as it is
             DockPanel.SetDock(_sign, Dock.Right);
             ShowSync();
-            var list = new StackPanel { Margin = new(12, 0, 4, 0), Spacing = 2, Children = { new DockPanel { Children = { _sign, file } } } };
+            var list = new StackPanel { Margin = new(12, 0, 4, 0), Spacing = Cut.GetIsOn(this) ? 6 : 2, Children = { new DockPanel { Children = { _sign, file } } } };
             var add = K.Primary("plus", W["Side_New"], () =>
             {
                 if (!app.IsWide) app.ClosePanel();
@@ -83,7 +84,9 @@ namespace Killendar.Screens
             var all = new Grid { ColumnDefinitions = new("*," + RailWidth.ToString(CultureInfo.InvariantCulture)), RowDefinitions = new("52,*") };
             void Put(Control control, int row, int column) { Grid.SetRow(control, row); Grid.SetColumn(control, column); all.Children.Add(control); }
             Put(head, 0, 0);
-            Put(K.IconButton("left", W["TT_PanelHide"], () => app.ClosePanel(), Arrow), 0, 1);
+            var close = K.IconButton("left", W["TT_PanelHide"], () => app.ClosePanel(), Arrow);
+            foreach (Control edge in new Control[] { close, rail }) Cut.SetInset(edge, new(3));   // at the panel's edge
+            Put(close, 0, 1);
             Put(Dialogs.Scroll(list), 1, 0);
             Put(new Scroller(rail) { Fades = true, VerticalAlignment = VerticalAlignment.Bottom }, 1, 1);
             Child = all;
@@ -109,7 +112,7 @@ namespace Killendar.Screens
         {
             bool isShown = kind == app.Calendar.Kind;
             var row = Row(kind.ToString().ToLowerInvariant(), W["View_" + kind], () => app.Calendar.Show(kind), isShown ? "SelectionFg" : "TextBrush");
-            if (isShown) { row.Colors(K.P["SelectionBg"], K.P["SelectionBg"]); AutomationProperties.SetItemStatus(row, W["Kc_FlagActive"]); }
+            if (isShown) { row.Colors(K.P["SelectionBg"], Cut.GetIsOn(this) ? K.Pressed(K.P["SelectionBg"]) : K.P["SelectionBg"]); AutomationProperties.SetItemStatus(row, W["Kc_FlagActive"]); }
             return row;
         }
 
