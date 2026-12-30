@@ -1073,6 +1073,6 @@ namespace Killendar.Linux.Tests
         [InlineData("/opt/Killendar/Killendar (deleted)", false, false)]   // it was removed, and there's nothing to open again
         [InlineData(null, true, false)]
         public void AnUpgradeUnderARunningCopyIsNoticed(string? link, bool isThere, bool isReplaced) =>
-            Assert.Equal(isReplaced, RunningCopy.IsReplaced(link, path => isThere && path == "/opt/Killendar/Killendar"));
+            Assert.Equal(isReplaced, LinuxUpdateRules.IsReplaced(link, path => isThere && path == "/opt/Killendar/Killendar"));
     }
 }

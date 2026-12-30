@@ -112,7 +112,11 @@ namespace KillerFamily.Deployment
             // descriptor another local user could create the machine-wide name first, or open it, and
             // hold it to block every install.
             var security = InstallMutexSecurity();
+#if NET8_0_OR_GREATER
+            var mutex = System.Threading.MutexAcl.Create(false, @"Global\KillerTools-Install-" + product, out _, security);
+#else
             var mutex = new Mutex(false, @"Global\KillerTools-Install-" + product, out _, security);
+#endif
             bool owned;
             try
             {
