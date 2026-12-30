@@ -8,4 +8,4 @@ Include the Killendar version, your Windows, Linux or Android version, and the s
 
 ## Supported versions
 
-Only the latest release gets security fixes. Killendar checks for updates itself, so staying current is the fix path.
+Only the latest release gets security fixes.
