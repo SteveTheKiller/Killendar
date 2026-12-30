@@ -109,10 +109,7 @@ namespace Killendar.Screens
                 FillRepeat();   // the weekday it repeats on may be another one now
             }
             var row = new Grid { ColumnDefinitions = new(Draft.AllDay ? "*" : "*,Auto"), ColumnSpacing = 8 };
-            // Beside a weekday in Arabic letters, the parts of 2026-12-13 would change places. The two signs
-            // around it keep it in one piece.
-            string shown = W.IsRightToLeft ? "⁦" + date + "⁩" : date;
-            row.Children.Add(Choose(name, CultureInfo.CurrentCulture.DateTimeFormat.GetAbbreviatedDayName(value.DayOfWeek) + ", " + shown,
+            row.Children.Add(Choose(name, CultureInfo.CurrentCulture.DateTimeFormat.GetAbbreviatedDayName(value.DayOfWeek) + ", " + W.Day(value),
                 () => Pickers.Date(App, name, value.Date, day => Change(day + value.TimeOfDay)), date));
             if (!Draft.AllDay)
             {

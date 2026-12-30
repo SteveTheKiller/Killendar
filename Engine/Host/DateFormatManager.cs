@@ -130,9 +130,10 @@ namespace Killendar.Services
         /// <summary>
         /// A time written left to right (an English "8 AM") inside a right-to-left interface opens
         /// with a left-to-right mark. Without it the line's direction puts the number after the AM.
+        /// Urdu needs it too: its region reads right to left and still writes AM and PM.
         /// </summary>
         private static string InOrder(string time, CultureInfo culture) =>
-            InterfaceIsRightToLeft() && !culture.TextInfo.IsRightToLeft
+            InterfaceIsRightToLeft() && (!culture.TextInfo.IsRightToLeft || Array.Exists(time.ToCharArray(), c => c is >= 'A' and <= 'Z'))
                 ? "‎" + time
                 : time;
 

@@ -88,7 +88,7 @@ namespace Killendar.Screens
             await App.Work(() => ready = new CalendarExport(App.Store, Text).Prepare(_format, _from, end, _whole), () => { }, Failed);
             if (ready == null || !App.Store.IsOpen) return;
             if (ready.Rows.Count == 0) { App.Toast(W["Status_NothingToExport"]); return; }
-            if (ready.EndlessUntil is { } last && !await Ask(W.Of("Exp_ForeverRange", DateFormatManager.Format(ready.From), DateFormatManager.Format(last)))) return;
+            if (ready.EndlessUntil is { } last && !await Ask(W.Of("Exp_ForeverRange", W.Day(ready.From), W.Day(last)))) return;
             if (ready.MarksFormulas && !await Ask(W["Exp_CsvSafety"])) return;
 
             string path = Transfer.ToShare(App, CalendarExport.SuggestedName(App.Today, _format));

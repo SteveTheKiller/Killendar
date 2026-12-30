@@ -155,6 +155,13 @@ namespace Killendar.Tests
                 CultureInfo.CurrentCulture = new CultureInfo("ar-SA");
                 // Ordinal: a culture-aware search ignores the mark and "finds" it everywhere.
                 Assert.Equal(-1, DateFormatManager.HourLabel(8).IndexOf('‎'));
+
+                // Urdu's region reads right to left too, and still writes AM.
+                var urdu = new CultureInfo("ur-PK");
+                (urdu.DateTimeFormat.AMDesignator, urdu.DateTimeFormat.PMDesignator) = ("AM", "PM");
+                CultureInfo.CurrentCulture = urdu;
+                Assert.Equal("\u200E8 AM", DateFormatManager.HourLabel(8));
+                Assert.Equal("\u200E8:30 AM", DateFormatManager.Time(at));
             }
             finally
             {

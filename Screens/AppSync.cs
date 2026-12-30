@@ -301,7 +301,7 @@ namespace Killendar.Screens
             Sync?.Host is { IsOpen: false, Arrived: > 0 and var count } ? string.Format(CultureInfo.CurrentCulture, Kit.W["Sync_Locked"], count) : null;
 
         internal SyncWriter SyncWriter => new(Kit.W.Whole,
-            (at, time) => DateFormatManager.Format(at) + (time ? " " + DateFormatManager.Time(at) : ""),
-            SyncWriter.InBytes);
+            (at, time) => time ? Kit.W.DayAndTime(at) : Kit.W.Day(at),
+            size => Kit.W.InOrder(SyncWriter.InBytes(size)));
     }
 }

@@ -1,12 +1,13 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
+using Killendar.Services;
 
 namespace Killendar.Screens
 {
     /// <summary>The app's texts in one language: the Windows app's own, then those only a phone needs.
     /// What a language leaves out is in English.</summary>
-    internal sealed class Words
+    internal sealed partial class Words
     {
         /// <summary>The name a language is saved under (the Windows app's Locale), and its file.</summary>
         internal static readonly (string Name, string File)[] Languages =
@@ -95,8 +96,39 @@ namespace Killendar.Screens
             {
                 if ((string?)element.Attribute(X + "Key") is not { } key || element.Name.LocalName != "String") continue;
                 bool whole = (string?)element.Attribute(XNamespace.Xml + "space") == "preserve";
-                to[key] = whole ? element.Value : Regex.Replace(element.Value.Trim(), @"[ \t\r\n]*\r?\n[ \t\r\n]*", " ");
+                string text = whole ? element.Value : Regex.Replace(element.Value.Trim(), @"[ \t\r\n]*\r?\n[ \t\r\n]*", " ");
+                to[key] = string.Join('\n', text.Split('\n').Select(Ended));
             }
+        }
+
+        /// <summary>
+        /// Avalonia puts the sign that ends a right-to-left line on the right of a name or a number that's filled in. A mark in front of
+        /// it that nobody sees brings it to the left. The Linux app does the same (Ended in Linux/Kit/Compat/SystemWindows.cs).
+        /// </summary>
+        private static string Ended(string line)
+        {
+            int end = line.TrimEnd('.', '\u2026', ':', ';', ',', '!', '?', '"', '\'', '\u201D', '\u2019', '\u00BB').Length, last = end - 1;
+            while (last >= 0 && line[last] != '}' && char.IsPunctuation(line[last])) last--;
+            return last >= 0 && end < line.Length && (line[last] == '}' || char.IsAsciiLetterOrDigit(line[last])) && RightToLeft().IsMatch(line) ? line.Insert(end, "\u200F") : line;
+        }
+        /// <summary>A Hebrew or Arabic letter, or the mark that stands for one.</summary>
+        [GeneratedRegex("[\u0590-\u08FF\u200F\uFB1D-\uFDFF\uFE70-\uFEFC]")]
+        private static partial Regex RightToLeft();
+
+        /// <summary>
+        /// A date, a time or a size without a Hebrew or Arabic letter, such as 2026-12-30 or 4:26 AM. In a right-to-left text its parts
+        /// would change places, so two signs that nobody sees keep it in one piece.
+        /// </summary>
+        internal string InOrder(string text) => IsRightToLeft && !RightToLeft().IsMatch(text) ? "\u2066" + text + "\u2069" : text;
+
+        /// <summary>A date in the chosen style, inside of a text.</summary>
+        internal string Day(DateTime day) => InOrder(DateFormatManager.Format(day));
+
+        /// <summary>The same with the time. An Arabic one follows the date from right to left, and an English one stays in one piece with it.</summary>
+        internal string DayAndTime(DateTime at)
+        {
+            string time = DateFormatManager.Time(at);
+            return RightToLeft().IsMatch(time) ? Day(at) + " " + time : InOrder(DateFormatManager.Format(at) + " " + time);
         }
     }
 }

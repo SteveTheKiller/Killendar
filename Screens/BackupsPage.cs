@@ -55,7 +55,7 @@ namespace Killendar.Screens
         {
             var w = app.Kit.W;
             if (string.IsNullOrEmpty(Settings.Get(PhoneBackup.FolderSetting))) return w["Phone_BkNoFolder"];
-            return Last(EventStore.ActiveFile) is { } last ? w.Of("Kc_LastBackup", last.ToLocalTime().ToString("g", CultureInfo.CurrentCulture)) : w["Kc_NoBackups"];
+            return Last(EventStore.ActiveFile) is { } last ? w.Of("Kc_LastBackup", w.InOrder(last.ToLocalTime().ToString("g", CultureInfo.CurrentCulture))) : w["Kc_NoBackups"];
         }
 
         private void Fill()
