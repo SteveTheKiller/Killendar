@@ -60,6 +60,7 @@
     <sys:String x:Key="Str_Chk_AllDayOn">[x] ganztägig</sys:String>
     <sys:String x:Key="Str_Btn_Save">Speichern</sys:String>
     <sys:String x:Key="Str_Btn_Cancel">Abbrechen</sys:String>
+    <sys:String x:Key="Str_Btn_Browse">Durchsuchen...</sys:String>
     <sys:String x:Key="Str_Btn_Delete">Löschen</sys:String>
 
     <sys:String x:Key="Str_Err_NoTitle">Gib ihm einen Titel.</sys:String>
@@ -905,7 +906,9 @@ Wenn das wieder erscheint, entfernen Sie dieses Gerät und fügen Sie es neu hin
     <sys:String x:Key="Str_Sync_DeleteToo">Auch hier löschen</sys:String>
     <sys:String x:Key="Str_Sync_BringBack">Überall zurückholen</sys:String>
     <sys:String x:Key="Str_Sync_RemoveHead">{0} aussperren?</sys:String>
-    <sys:String x:Key="Str_Sync_RemoveText">Das Gerät bekommt ab jetzt nichts Neues mehr. Ein Telefon löscht seine Kopie beim nächsten Synchronisieren. Was schon auf einem Computer ist, lässt sich von hier aus nicht zurückholen.</sys:String>
+    <sys:String x:Key="Str_Sync_RemoveText" xml:space="preserve">Das Gerät bekommt ab jetzt nichts Neues mehr
+Ein Telefon löscht seine Kopie beim nächsten Synchronisieren
+Ein Computer behält, was er schon hat</sys:String>
     <sys:String x:Key="Str_Sync_LockOut">Aussperren</sys:String>
     <sys:String x:Key="Str_Sync_NewCodeText">Mit dem alten Code gilt der neue sofort. Ohne ihn gilt der neue nach 7 Tagen, und bis dahin kann jedes Ihrer Geräte ihn stoppen.</sys:String>
     <sys:String x:Key="Str_Sync_HaveCode">Wiederherstellungscode, falls vorhanden</sys:String>
@@ -930,4 +933,60 @@ Wenn das wieder erscheint, entfernen Sie dieses Gerät und fügen Sie es neu hin
     <sys:String x:Key="Str_Sync_Backups">Sicherungen</sys:String>
     <sys:String x:Key="Str_Sync_OfferOver">Dieses Angebot ist abgelaufen.</sys:String>
     <sys:String x:Key="Str_Sync_RemoveAlso">Das Gerät verliert auch: {0}</sys:String>
+    <!-- Sync through a folder. Two lines of a sentence each stand below each other, and lines without a period are a list. -->
+    <sys:String x:Key="Str_Sync_WayGoes">Wohin die verschlüsselte Kopie kommt</sys:String>
+    <sys:String x:Key="Str_Sync_WayIs">Wo die verschlüsselte Kopie liegt</sys:String>
+    <sys:String x:Key="Str_Sync_WayServer">Auf meinem Synchronisierungsserver „{0}“</sys:String>
+    <sys:String x:Key="Str_Sync_WayFolder">In einem eigenen Ordner</sys:String>
+    <sys:String x:Key="Str_Sync_FolderText" xml:space="preserve">Wählen Sie einen Ordner, den alle Ihre Geräte erreichen, etwa ein Netzlaufwerk oder einen Cloud-Ordner
+Ihre Termine liegen dort verschlüsselt, und nur Ihre Geräte und Ihr Wiederherstellungscode können sie lesen
+Nichts geht an meinen Server</sys:String>
+    <sys:String x:Key="Str_Sync_FolderNoPassword" xml:space="preserve">Dieser Killendar hat kein Kennwort.
+Wer an seine Datei kommt, kann Ihre synchronisierten Termine lesen.</sys:String>
+    <sys:String x:Key="Str_Sync_FolderLabel">Synchronisierungsordner</sys:String>
+    <sys:String x:Key="Str_Sync_FolderIs">Ordner: {0}</sys:String>
+    <sys:String x:Key="Str_Sync_FolderHasFile" xml:space="preserve">Die Datei dieses Killendars liegt in diesem Ordner.
+Wählen Sie einen anderen Ordner zum Synchronisieren.</sys:String>
+    <sys:String x:Key="Str_Sync_FolderNothing" xml:space="preserve">In diesem Ordner gibt es nichts zu diesem Code.
+Prüfen Sie den Code und den Ordner, oder warten Sie, bis die Dateien da sind.</sys:String>
+    <sys:String x:Key="Str_Sync_FolderBehind" xml:space="preserve">Der Synchronisierungsordner ist noch nicht auf dem neuesten Stand.
+Ihre Änderungen sind hier sicher und werden später gesendet.</sys:String>
+    <sys:String x:Key="Str_Sync_FolderEmpty" xml:space="preserve">Der Synchronisierungsordner ist leer oder nicht verbunden.
+Prüfen Sie, ob sein Laufwerk oder das Netzwerk verbunden ist.</sys:String>
+    <sys:String x:Key="Str_Sync_FolderRefill">Wenn die Dateien gelöscht wurden, kann dieses Gerät sie zurücklegen.</sys:String>
+    <sys:String x:Key="Str_Sync_ActRefill">Zurücklegen</sys:String>
+    <sys:String x:Key="Str_Sync_FilesDamaged" xml:space="preserve">Einige Dateien von {0} sind beschädigt.
+Öffnen Sie Killendar dort, damit sie noch einmal gesendet werden.</sys:String>
+    <sys:String x:Key="Str_Sync_CantRead" xml:space="preserve">Dieses Gerät kann die Änderungen von {0} nicht lesen.
+Fügen Sie {0} noch einmal hinzu, um das zu beheben.</sys:String>
+    <sys:String x:Key="Str_Sync_InviteFolder">Wählen Sie dann auf dem anderen Gerät denselben Ordner</sys:String>
+    <sys:String x:Key="Str_Sync_OfferFolder" xml:space="preserve">Hier wird daraus ein eigener Killendar
+Wählen Sie denselben Synchronisierungsordner, den {0} verwendet</sys:String>
+    <sys:String x:Key="Str_Sync_RemoveFolder">Nehmen Sie ihm auch den Zugriff auf den Ordner</sys:String>
+    <sys:String x:Key="Str_Sync_TurnOffFolder" xml:space="preserve">Die verschlüsselten Dateien bleiben im Ordner
+Sie können sie löschen, sobald die Synchronisierung auf allen Ihren Geräten aus ist</sys:String>
+    <sys:String x:Key="Str_Sync_SheetFolder">Die verschlüsselte Kopie liegt im Ordner {0}</sys:String>
+    <sys:String x:Key="Str_Sync_MineHead">Sind das Ihre Geräte?</sys:String>
+    <sys:String x:Key="Str_Sync_MineText" xml:space="preserve">Sie synchronisieren diesen Killendar schon
+Wenn eines fehlt oder nicht Ihnen gehört, gehen Sie zurück und prüfen Sie den Ordner</sys:String>
+    <sys:String x:Key="Str_Sync_Lists" xml:space="preserve">Ihre Geräte sind sich nicht einig, welche Geräte synchronisieren.
+Die Synchronisierung pausiert, bis Sie die richtige Liste wählen.</sys:String>
+    <sys:String x:Key="Str_Sync_ActChoose">Wählen</sys:String>
+    <sys:String x:Key="Str_Sync_ListsHead">Welche Geräteliste stimmt?</sys:String>
+    <sys:String x:Key="Str_Sync_ListsText">Die Synchronisierung pausiert, bis Sie wählen</sys:String>
+    <sys:String x:Key="Str_Sync_ListRemoved">{0} hat {1} entfernt</sys:String>
+    <sys:String x:Key="Str_Sync_ListAdded">{0} hat {1} hinzugefügt</sys:String>
+    <sys:String x:Key="Str_Sync_ListCode">{0} hat einen neuen Wiederherstellungscode erstellt</sys:String>
+    <sys:String x:Key="Str_Sync_ByCode">Ihr Wiederherstellungscode</sys:String>
+    <sys:String x:Key="Str_Sync_ListUse">Diese nehmen</sys:String>
+    <sys:String x:Key="Str_Sync_ListNotMine">Wenn eine dieser Änderungen nicht von Ihnen ist, wählen Sie die andere</sys:String>
+    <sys:String x:Key="Str_Sync_RenewCode" xml:space="preserve">Ein Gerät wurde entfernt.
+Erstellen Sie auch einen neuen Wiederherstellungscode.</sys:String>
+    <sys:String x:Key="Str_Sync_NewCodeFolder" xml:space="preserve">Ihr neuer Wiederherstellungscode funktioniert jetzt.
+Wer den alten hat, kann Ihre Termine vielleicht immer noch lesen.
+Wenn ihn jemand anderes hat, schalten Sie die Synchronisierung auf allen Ihren Geräten aus und fangen Sie in einem neuen Ordner neu an.</sys:String>
+    <sys:String x:Key="Str_Sync_CodeHolds" xml:space="preserve">Ein neuer Wiederherstellungscode funktioniert ab {0}.
+Bis dahin bleiben Ihre Änderungen auf diesem Gerät.</sys:String>
+    <sys:String x:Key="Str_Sync_CodeFileGone" xml:space="preserve">Ihr Wiederherstellungscode funktioniert gerade nicht.
+Prüfen Sie, ob der Synchronisierungsordner voll oder schreibgeschützt ist.</sys:String>
 </ResourceDictionary>

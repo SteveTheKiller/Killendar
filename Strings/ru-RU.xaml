@@ -108,6 +108,7 @@
     <sys:String x:Key="Str_Chk_AllDayOn">[x] весь день</sys:String>
     <sys:String x:Key="Str_Btn_Save">Сохранить</sys:String>
     <sys:String x:Key="Str_Btn_Cancel">Отмена</sys:String>
+    <sys:String x:Key="Str_Btn_Browse">Обзор...</sys:String>
     <sys:String x:Key="Str_Btn_Delete">Удалить</sys:String>
 
     <!-- Validation -->
@@ -932,7 +933,9 @@
     <sys:String x:Key="Str_Sync_DeleteToo">Удалить и здесь</sys:String>
     <sys:String x:Key="Str_Sync_BringBack">Вернуть их везде</sys:String>
     <sys:String x:Key="Str_Sync_RemoveHead">Заблокировать устройство {0}?</sys:String>
-    <sys:String x:Key="Str_Sync_RemoveText">С этого момента оно не получит ничего нового. Телефон удалит свою копию при следующей синхронизации. То, что уже есть на компьютере, отсюда забрать нельзя.</sys:String>
+    <sys:String x:Key="Str_Sync_RemoveText" xml:space="preserve">С этого момента оно не получит ничего нового
+Телефон удалит свою копию при следующей синхронизации
+На компьютере останется то, что на нём уже есть</sys:String>
     <sys:String x:Key="Str_Sync_LockOut">Заблокировать</sys:String>
     <sys:String x:Key="Str_Sync_NewCodeText">Со старым кодом новый начинает действовать сразу. Без него новый начинает действовать через 7 дней, и до этого любое из ваших устройств может это остановить.</sys:String>
     <sys:String x:Key="Str_Sync_HaveCode">Код восстановления, если он у вас есть</sys:String>
@@ -957,4 +960,60 @@
     <sys:String x:Key="Str_Sync_Backups">Резервные копии</sys:String>
     <sys:String x:Key="Str_Sync_OfferOver">Это предложение больше не действует.</sys:String>
     <sys:String x:Key="Str_Sync_RemoveAlso">Оно также потеряет: {0}</sys:String>
+    <!-- Sync through a folder. Two lines of a sentence each stand below each other, and lines without a period are a list. -->
+    <sys:String x:Key="Str_Sync_WayGoes">Куда отправляется зашифрованная копия</sys:String>
+    <sys:String x:Key="Str_Sync_WayIs">Где находится зашифрованная копия</sys:String>
+    <sys:String x:Key="Str_Sync_WayServer">На моём сервере синхронизации «{0}»</sys:String>
+    <sys:String x:Key="Str_Sync_WayFolder">В вашей собственной папке</sys:String>
+    <sys:String x:Key="Str_Sync_FolderText" xml:space="preserve">Выберите папку, доступную всем вашим устройствам, например сетевой диск или облачную папку
+Ваши встречи в ней зашифрованы, и прочитать их могут только ваши устройства и ваш код восстановления
+На мой сервер ничего не отправляется</sys:String>
+    <sys:String x:Key="Str_Sync_FolderNoPassword" xml:space="preserve">У этого Killendar нет пароля.
+Любой, кто получит его файл, сможет прочитать ваши синхронизированные встречи.</sys:String>
+    <sys:String x:Key="Str_Sync_FolderLabel">Папка синхронизации</sys:String>
+    <sys:String x:Key="Str_Sync_FolderIs">Папка: {0}</sys:String>
+    <sys:String x:Key="Str_Sync_FolderHasFile" xml:space="preserve">Файл этого Killendar находится в этой папке.
+Выберите для синхронизации другую папку.</sys:String>
+    <sys:String x:Key="Str_Sync_FolderNothing" xml:space="preserve">По этому коду в папке ничего нет.
+Проверьте код и папку или подождите, пока появятся файлы.</sys:String>
+    <sys:String x:Key="Str_Sync_FolderBehind" xml:space="preserve">Папка синхронизации ещё не обновилась.
+Ваши изменения здесь в сохранности и будут отправлены позже.</sys:String>
+    <sys:String x:Key="Str_Sync_FolderEmpty" xml:space="preserve">Папка синхронизации пуста или не подключена.
+Проверьте, подключены ли её диск или сеть.</sys:String>
+    <sys:String x:Key="Str_Sync_FolderRefill">Если файлы были удалены, это устройство может вернуть их на место.</sys:String>
+    <sys:String x:Key="Str_Sync_ActRefill">Вернуть их</sys:String>
+    <sys:String x:Key="Str_Sync_FilesDamaged" xml:space="preserve">Некоторые файлы с устройства {0} повреждены.
+Откройте там Killendar, чтобы они отправились снова.</sys:String>
+    <sys:String x:Key="Str_Sync_CantRead" xml:space="preserve">Это устройство не может прочитать изменения с устройства {0}.
+Чтобы это исправить, добавьте устройство {0} заново.</sys:String>
+    <sys:String x:Key="Str_Sync_InviteFolder">Затем выберите эту же папку на другом устройстве</sys:String>
+    <sys:String x:Key="Str_Sync_OfferFolder" xml:space="preserve">Здесь это будет отдельный Killendar
+Выберите ту же папку синхронизации, которую использует {0}</sys:String>
+    <sys:String x:Key="Str_Sync_RemoveFolder">Закройте ему и доступ к папке</sys:String>
+    <sys:String x:Key="Str_Sync_TurnOffFolder" xml:space="preserve">Зашифрованные файлы остаются в папке
+Их можно удалить, когда синхронизация будет выключена на всех ваших устройствах</sys:String>
+    <sys:String x:Key="Str_Sync_SheetFolder">Зашифрованная копия находится в папке {0}</sys:String>
+    <sys:String x:Key="Str_Sync_MineHead">Это ваши устройства?</sys:String>
+    <sys:String x:Key="Str_Sync_MineText" xml:space="preserve">Они уже синхронизируют этот Killendar
+Если какого-то нет или какое-то не ваше, вернитесь и проверьте папку</sys:String>
+    <sys:String x:Key="Str_Sync_Lists" xml:space="preserve">На ваших устройствах разные списки синхронизируемых устройств.
+Синхронизация приостановлена, пока вы не выберете правильный список.</sys:String>
+    <sys:String x:Key="Str_Sync_ActChoose">Выбрать</sys:String>
+    <sys:String x:Key="Str_Sync_ListsHead">Какой список устройств правильный?</sys:String>
+    <sys:String x:Key="Str_Sync_ListsText">Синхронизация приостановлена, пока вы не выберете</sys:String>
+    <sys:String x:Key="Str_Sync_ListRemoved">{0}: удалено устройство {1}</sys:String>
+    <sys:String x:Key="Str_Sync_ListAdded">{0}: добавлено устройство {1}</sys:String>
+    <sys:String x:Key="Str_Sync_ListCode">{0}: создан новый код восстановления</sys:String>
+    <sys:String x:Key="Str_Sync_ByCode">Ваш код восстановления</sys:String>
+    <sys:String x:Key="Str_Sync_ListUse">Взять этот</sys:String>
+    <sys:String x:Key="Str_Sync_ListNotMine">Если одно из этих изменений сделали не вы, выберите другой список</sys:String>
+    <sys:String x:Key="Str_Sync_RenewCode" xml:space="preserve">Устройство было удалено.
+Создайте и новый код восстановления.</sys:String>
+    <sys:String x:Key="Str_Sync_NewCodeFolder" xml:space="preserve">Ваш новый код восстановления теперь работает.
+Тот, у кого есть старый, возможно, всё ещё может читать ваши встречи.
+Если он есть у кого-то другого, выключите синхронизацию на всех своих устройствах и начните заново в новой папке.</sys:String>
+    <sys:String x:Key="Str_Sync_CodeHolds" xml:space="preserve">Новый код восстановления начнёт работать {0}.
+До тех пор ваши изменения остаются на этом устройстве.</sys:String>
+    <sys:String x:Key="Str_Sync_CodeFileGone" xml:space="preserve">Ваш код восстановления сейчас не работает.
+Проверьте, не заполнена ли папка синхронизации и доступна ли она для записи.</sys:String>
 </ResourceDictionary>
