@@ -81,7 +81,7 @@ Homepage: https://killendar.net
 Installed-Size: $(du -sk "$root/opt" "$root/usr" | awk '{ total += $1 } END { print total }')
 Depends: libc6 (>= $glibc), libgcc-s1, libstdc++6, ca-certificates, tzdata, libfontconfig1, libicu78 | libicu77 | libicu76 | libicu74 | libicu72 | libicu70, libssl3t64 | libssl3, libx11-6, libice6, libsm6, libxcursor1, libxext6, libxfixes3, libxi6, libxrandr2, libxkbcommon0, libwayland-client0, libwayland-cursor0
 Recommends: fonts-liberation, fonts-noto-core, fonts-noto-cjk, xdg-utils
-Description: Calendar with no account, kept on this computer
+Description: Calendar kept on this computer
  Killendar has month, week, day, agenda and year views, repeating
  appointments, color categories, reminders and search. It reads and writes
  iCalendar and CSV files.
@@ -107,7 +107,7 @@ cat > "$rpmtop/SPECS/killendar.spec" <<EOF
 Name: killendar
 Version: $version
 Release: 1
-Summary: Calendar with no account, kept on this computer
+Summary: Calendar kept on this computer
 License: GPL-3.0-only
 URL: https://killendar.net
 ExclusiveArch: x86_64

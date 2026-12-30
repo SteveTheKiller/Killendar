@@ -279,7 +279,7 @@
     <sys:String x:Key="Str_About_UpdateNow">更新</sys:String>
     <sys:String x:Key="Str_About_NotNow">後で</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">起動時に常に更新を確認する</sys:String>
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">アカウントなし、テレメトリなしのカレンダー。予定は自分のマシンにある一つのファイルに収まり、望むなら暗号化され、同期は自分でオンにした場合にだけ行われます。GPLv3 の </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">暗号化を選べて、デバイス間の同期も暗号化されるカレンダー。予定は自分のマシンにある一つのファイルに収まり、望むなら暗号化され、同期は自分でオンにした場合にだけ行われます。GPLv3 の </sys:String>
     <sys:String x:Key="Str_About_DescB" xml:space="preserve"> ユーティリティです。</sys:String>
 
     <sys:String x:Key="Str_About_UpdateHeading">{0} {1} をダウンロードしてインストールしますか?</sys:String>

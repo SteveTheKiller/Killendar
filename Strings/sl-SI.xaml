@@ -303,7 +303,7 @@
     <sys:String x:Key="Str_About_UpdateNow">Posodobi</sys:String>
     <sys:String x:Key="Str_About_NotNow">Ne zdaj</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Vedno preveri ob zagonu</sys:String>
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Koledar brez računa in telemetrije. Tvoji dogodki so v eni datoteki na tvojem računalniku, po želji šifrirani, sinhronizirajo pa se le, če to vklopiš. Z licenco GPLv3 je na voljo v zbirki </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Koledar z izbirnim šifriranjem in šifrirano sinhronizacijo med tvojimi napravami. Tvoji dogodki so v eni datoteki na tvojem računalniku, po želji šifrirani, sinhronizirajo pa se le, če to vklopiš. Z licenco GPLv3 je na voljo v zbirki </sys:String>
     <sys:String x:Key="Str_About_DescB" xml:space="preserve">.</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">Prenesem in namestim {0} {1}?</sys:String>
     <sys:String x:Key="Str_About_UpdateDetail">Program se bo samodejno zaprl in ponovno odprl.</sys:String>

@@ -6,10 +6,10 @@ using System.Windows;
 // The map button beside the appointment's LOCATION field.
 //
 // This is deliberately the DUMBEST possible version of "look up an address", and that is the
-// feature, not a shortcut. killendar.net's headline is "no account, no sync, and nothing
-// phoning home" and the About card says appointments never leave your machine. A geocoder
-// type-ahead would send every keystroke in this box to a third party for every appointment the
-// user edits, quietly contradicting all of that.
+// feature, not a shortcut. killendar.net says the app's data is processed locally, and the About
+// card says appointments live in one file on your own machine. A geocoder type-ahead would send
+// every keystroke in this box to a third party for every appointment the user edits, quietly
+// contradicting all of that.
 //
 // So: no API key, no dependency, no request. The text is handed to the user's default browser
 // as a maps search URL and the app's involvement ends there. Nothing leaves the machine until

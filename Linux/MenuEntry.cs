@@ -131,7 +131,7 @@ internal static class MenuEntry
         packaged = packaged.Replace("\r\n", "\n");
         string actions = packaged.Split('\n').First(line => line.StartsWith("Actions=", StringComparison.Ordinal));
         string list = packaged[packaged.IndexOf("\n[Desktop Action ", StringComparison.Ordinal)..].Replace("Exec=" + Packaged, "Exec=" + exec);
-        string text = "[Desktop Entry]\nType=Application\nName=Killendar\nComment=A calendar with no account, kept on this computer\n" +
+        string text = "[Desktop Entry]\nType=Application\nName=Killendar\nComment=A calendar kept on this computer\n" +
             $"Exec={exec} %f\nIcon=killendar\nCategories=Office;Calendar;\nMimeType=application/x-killendar;{(offersIcs ? Ics + ";" : "")}\n" +
             $"StartupWMClass=Killendar\nNoDisplay=true\n{actions}\n{sums}";
         return $"{text}{Check}{Sum(text + list)}\n{list}";

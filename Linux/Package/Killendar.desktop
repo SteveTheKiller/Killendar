@@ -2,7 +2,7 @@
 Type=Application
 Name=Killendar
 GenericName=Calendar
-Comment=A calendar with no account, kept on this computer
+Comment=A calendar kept on this computer
 Exec=/opt/Killendar/Killendar %f
 Icon=killendar
 Terminal=false

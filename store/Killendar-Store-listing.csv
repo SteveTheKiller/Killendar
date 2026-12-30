@@ -1,8 +1,8 @@
 ﻿Field,Type,English,Bangla,Czech,German,Spanish,French,Hungarian,Italian,Japanese,Kazakh,Norwegian (Bokmål),Polish,Portuguese (Brazil),Russian,Turkish,Ukrainian,Vietnamese,Chinese (Simplified),Chinese (Traditional),Slovenian,Swedish,Korean,Arabic,Hebrew,Persian,Urdu,Hindi,Indonesian,Dutch,Thai
 ProductName,Text,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar,Killendar
-Description,Text,"A calendar with optional encryption and encrypted sync, and no account.
+Description,Text,"A calendar with optional encryption and encrypted sync between your devices.
 
-Install or run portable. Free, open source, GPLv3. No account and no subscription, also for sync. No telemetry is sent and no ads... ever.
+Install or run portable. Free, open source, GPLv3. No subscription, also for sync. No ads... ever.
 
 Month, week, day, agenda, year
 Overlapping appointments lay out side by side in lanes, so a double-booked hour shows both. All-day entries get their own strip above the hour grid. Month view zooms from one to six weeks and keeps multi-day runs connected.
@@ -23,9 +23,9 @@ Signed, and checkable
 The About card shows the publisher, the certificate thumbprint and the running exe's SHA-256, validated with WinVerifyTrust rather than just read off the file.
 
 Fourteen themes, thirty languages
-Every theme switchable while it runs. Dark, Light, Black, 98SE and Trash Polka each take eight accent hues, so there are 49 looks in all. Single-key shortcuts that stand down while you are typing in a field. The theme menu can turn Film Grain on or off.","ঐচ্ছিক এনক্রিপশন ও এনক্রিপ্ট করা সিঙ্কসহ ক্যালেন্ডার, অ্যাকাউন্ট ছাড়াই।
+Every theme switchable while it runs. Dark, Light, Black, 98SE and Trash Polka each take eight accent hues, so there are 49 looks in all. Single-key shortcuts that stand down while you are typing in a field. The theme menu can turn Film Grain on or off.","ঐচ্ছিক এনক্রিপশন এবং আপনার ডিভাইসগুলোর মধ্যে এনক্রিপ্ট করা সিঙ্কসহ একটি ক্যালেন্ডার।
 
-ইনস্টল করুন বা পোর্টেবল চালান। ফ্রি, ওপেন সোর্স, GPLv3। অ্যাকাউন্ট নেই, সাবস্ক্রিপশনও নেই, সিঙ্কের জন্যও না। কোনো টেলিমেট্রি পাঠানো হয় না, বিজ্ঞাপনও নেই... কখনও না।
+ইনস্টল করুন বা পোর্টেবল চালান। ফ্রি, ওপেন সোর্স, GPLv3। সাবস্ক্রিপশন নেই, সিঙ্কের জন্যও না। কোনো বিজ্ঞাপন দেখানো হয় না... কখনও না।
 
 মাস, সপ্তাহ, দিন, সূচি, বছর
 ওভারল্যাপ অ্যাপয়েন্টমেন্ট লেনে পাশাপাশি বসে, তাই ডাবল-বুক করা ঘন্টায় দুটোই দেখা যায়। সারাদিনের অ্যাপয়েন্টমেন্ট ঘন্টার গ্রিডের উপরে নিজস্ব স্ট্রিপ পায়।
@@ -46,9 +46,9 @@ iCalendar আসা-যাওয়া
 সম্পর্কে কার্ডে প্রকাশক, সার্টিফিকেটের থাম্বপ্রিন্ট ও চলন্ত exe-এর SHA-256 দেখায়, শুধু ফাইল থেকে পড়ে নয়, WinVerifyTrust দিয়ে যাচাই করে।
 
 চোদ্দটি থিম, ৩০টি ভাষা
-প্রতিটি থিম চলন্ত অবস্থায় বদলানো যায়, পাঁচটিতে (গাঢ়, হালকা, কালো, 98SE ও আবর্জনা পোলকা) আটটি অ্যাকসেন্ট রঙ। এক-কী শর্টকাট, যা ফিল্ডে টাইপ করার সময় সরে দাঁড়ায়। থিম মেনু থেকে ফিল্ম গ্রেইন চালু বা বন্ধ করা যায়।","Kalendář s volitelným šifrováním a šifrovanou synchronizací, bez účtu.
+প্রতিটি থিম চলন্ত অবস্থায় বদলানো যায়, পাঁচটিতে (গাঢ়, হালকা, কালো, 98SE ও আবর্জনা পোলকা) আটটি অ্যাকসেন্ট রঙ। এক-কী শর্টকাট, যা ফিল্ডে টাইপ করার সময় সরে দাঁড়ায়। থিম মেনু থেকে ফিল্ম গ্রেইন চালু বা বন্ধ করা যায়।","Kalendář s volitelným šifrováním a šifrovanou synchronizací mezi vašimi zařízeními.
 
-Nainstalujte, nebo používejte přenosně. Zdarma, open source, GPLv3. Bez účtu a bez předplatného, ani pro synchronizaci. Žádná telemetrie, žádné reklamy... nikdy.
+Nainstalujte, nebo používejte přenosně. Zdarma, open source, GPLv3. Bez předplatného, ani pro synchronizaci. Žádné reklamy... nikdy.
 
 Měsíc, týden, den, agenda, rok
 Překrývající se schůzky leží vedle sebe v pruzích, dvojitě obsazená hodina ukáže obě. Celodenní záznamy mají vlastní pruh nad hodinovou mřížkou.
@@ -69,9 +69,9 @@ Podepsaný a ověřitelný
 Karta O aplikaci ukazuje vydavatele, otisk certifikátu a SHA-256 běžícího exe, ověřené přes WinVerifyTrust, ne jen přečtené ze souboru.
 
 Čtrnáct motivů, 30 jazyků
-Každý motiv lze přepnout za běhu. Tmavý, Světlý, Černý, 98SE a Odpadková polka mají po osmi akcentových barvách, celkem 49 vzhledů. Jednoklávesové zkratky, které se odmlčí, když píšete do pole. Nabídka motivů umožňuje zapnout nebo vypnout filmové zrno.","Ein Kalender mit optionaler Verschlüsselung und verschlüsselter Synchronisierung, ohne Konto.
+Každý motiv lze přepnout za běhu. Tmavý, Světlý, Černý, 98SE a Odpadková polka mají po osmi akcentových barvách, celkem 49 vzhledů. Jednoklávesové zkratky, které se odmlčí, když píšete do pole. Nabídka motivů umožňuje zapnout nebo vypnout filmové zrno.","Ein Kalender mit optionaler Verschlüsselung und verschlüsselter Synchronisierung zwischen deinen Geräten.
 
-Installieren oder portabel nutzen. Kostenlos, Open Source, GPLv3. Kein Konto und kein Abo, auch nicht für die Synchronisierung. Keine Telemetrie und keine Werbung... niemals.
+Installieren oder portabel nutzen. Kostenlos, Open Source, GPLv3. Kein Abo, auch nicht für die Synchronisierung. Keine Werbung... niemals.
 
 Monat, Woche, Tag, Agenda, Jahr
 Überlappende Termine liegen in Spuren nebeneinander, eine doppelt belegte Stunde zeigt beide. Ganztägige Einträge bekommen ihren eigenen Streifen über dem Stundenraster.
@@ -92,9 +92,9 @@ Signiert und nachprüfbar
 Die Info-Karte zeigt Herausgeber, Zertifikat-Fingerabdruck und den SHA-256 der laufenden Exe, validiert mit WinVerifyTrust statt nur aus der Datei gelesen.
 
 Vierzehn Designs, 30 Sprachen
-Jedes Design zur Laufzeit wechselbar. Dunkel, Hell, Schwarz, 98SE und Müllpolka tragen je acht Akzentfarben, also 49 Looks insgesamt. Einzeltasten-Kürzel, die pausieren, während Sie in ein Feld tippen. Im Themenmenü lässt sich Filmkorn ein- oder ausschalten.","Un calendario con cifrado opcional y sincronización cifrada, sin cuenta.
+Jedes Design zur Laufzeit wechselbar. Dunkel, Hell, Schwarz, 98SE und Müllpolka tragen je acht Akzentfarben, also 49 Looks insgesamt. Einzeltasten-Kürzel, die pausieren, während Sie in ein Feld tippen. Im Themenmenü lässt sich Filmkorn ein- oder ausschalten.","Un calendario con cifrado opcional y sincronización cifrada entre tus dispositivos.
 
-Instálalo o úsalo portátil. Gratis, código abierto, GPLv3. Sin cuenta y sin suscripción, tampoco para la sincronización. No se envía telemetría y no hay anuncios... nunca.
+Instálalo o úsalo portátil. Gratis, código abierto, GPLv3. Sin suscripción, tampoco para la sincronización. No hay anuncios... nunca.
 
 Mes, semana, día, agenda, año
 Las citas solapadas se colocan lado a lado en carriles, así una hora con dos reuniones muestra ambas. Las citas de día completo tienen su propia franja sobre la cuadrícula horaria.
@@ -115,9 +115,9 @@ Firmado y comprobable
 La tarjeta Acerca de muestra el editor, la huella del certificado y el SHA-256 del exe en ejecución, validado con WinVerifyTrust en lugar de solo leerlo del archivo.
 
 Catorce temas, 30 idiomas
-Cada tema se cambia en marcha. Oscuro, Claro, Negro, 98SE y Polca basura admiten ocho acentos cada uno, 49 aspectos en total. Atajos de una tecla que se apartan mientras escribes en un campo. El menú de temas permite activar o desactivar Grano de película.","Un calendrier avec chiffrement facultatif et synchronisation chiffrée, sans compte.
+Cada tema se cambia en marcha. Oscuro, Claro, Negro, 98SE y Polca basura admiten ocho acentos cada uno, 49 aspectos en total. Atajos de una tecla que se apartan mientras escribes en un campo. El menú de temas permite activar o desactivar Grano de película.","Un calendrier avec chiffrement facultatif et synchronisation chiffrée entre vos appareils.
 
-Installez-le ou utilisez-le portable. Gratuit, open source, GPLv3. Sans compte ni abonnement, même pour la synchronisation. Aucune télémétrie envoyée et aucune pub... jamais.
+Installez-le ou utilisez-le portable. Gratuit, open source, GPLv3. Sans abonnement, même pour la synchronisation. Aucune pub... jamais.
 
 Mois, semaine, jour, agenda, année
 Les rendez-vous qui se chevauchent s'affichent côte à côte en couloirs : une heure double affiche les deux. Les entrées sur toute la journée ont leur propre bande au-dessus de la grille horaire.
@@ -138,9 +138,9 @@ Signé, et vérifiable
 La carte À propos montre l'éditeur, l'empreinte du certificat et le SHA-256 de l'exe en cours, validé avec WinVerifyTrust plutôt que simplement lu dans le fichier.
 
 Quatorze thèmes, 30 langues
-Chaque thème se change en cours d'exécution. Sombre, Clair, Noir, 98SE et Polka poubelle prennent chacun huit accents, soit 49 apparences en tout. Des raccourcis à une touche qui s'effacent pendant que vous tapez dans un champ. Le menu des thèmes permet d'activer ou de désactiver le grain de film.","Naptár választható titkosítással és titkosított szinkronizálással, fiók nélkül.
+Chaque thème se change en cours d'exécution. Sombre, Clair, Noir, 98SE et Polka poubelle prennent chacun huit accents, soit 49 apparences en tout. Des raccourcis à une touche qui s'effacent pendant que vous tapez dans un champ. Le menu des thèmes permet d'activer ou de désactiver le grain de film.","Naptár választható titkosítással és titkosított szinkronizálással az eszközei között.
 
-Telepítse vagy futtassa a hordozható eszközt. Ingyenes, nyílt forráskódú, GPLv3. Nincs fiók és nincs előfizetés, a szinkronizáláshoz sem. Nem küldenek telemetriát és nincsenek hirdetések... soha.
+Telepítse vagy futtassa a hordozható eszközt. Ingyenes, nyílt forráskódú, GPLv3. Nincs előfizetés, a szinkronizáláshoz sem. Nincsenek hirdetések... soha.
 
 Hónap, hét, nap, napirend, év
 Az egymást átfedő időpontok sávokban egymás mellett helyezkednek el, így a dupla lefoglalt óra mindkettőt mutatja. Az egész napos bejegyzések saját sávot kapnak az órarács felett. A havi nézet egy hétről hat hétre nagyít, és többnapos futásokat is összeköt.
@@ -161,9 +161,9 @@ Aláírva, ellenőrizhető
 A Névjegy kártya a kiadót, a tanúsítvány ujjlenyomatát és a futó exe-ket mutatja SHA-256, a WinVerifyTrust segítségével érvényesítve, nem csak a fájlt olvasva.
 
 Tizennégy téma, 30 nyelv
-Minden téma váltható futás közben. A Sötét, Világos, Fekete, a 98SE és a Szemétpolka mindegyik nyolc hangsúlyos árnyalattal rendelkezik, így összesen 49 megjelenés érhető el. Egygombos parancsikonok, amelyek leállnak a mezőbe való beírás közben. A témamenüben be- és kikapcsolható a filmszemcsézettség.","Un calendario con cifratura facoltativa e sincronizzazione cifrata, senza account.
+Minden téma váltható futás közben. A Sötét, Világos, Fekete, a 98SE és a Szemétpolka mindegyik nyolc hangsúlyos árnyalattal rendelkezik, így összesen 49 megjelenés érhető el. Egygombos parancsikonok, amelyek leállnak a mezőbe való beírás közben. A témamenüben be- és kikapcsolható a filmszemcsézettség.","Un calendario con cifratura facoltativa e sincronizzazione cifrata tra i tuoi dispositivi.
 
-Installalo o usalo portatile. Gratuito, open source, GPLv3. Nessun account e nessun abbonamento, nemmeno per la sincronizzazione. Nessuna telemetria inviata e nessuna pubblicità... mai.
+Installalo o usalo portatile. Gratuito, open source, GPLv3. Nessun abbonamento, nemmeno per la sincronizzazione. Nessuna pubblicità... mai.
 
 Mese, settimana, giorno, agenda, anno
 Gli appuntamenti sovrapposti si dispongono fianco a fianco in corsie, così un'ora con doppia prenotazione li mostra entrambi. Le voci di un giorno intero hanno la loro striscia sopra la griglia oraria. La vista mese va da una a sei settimane e tiene collegati gli intervalli di più giorni.
@@ -184,9 +184,9 @@ Firmato, e verificabile
 La scheda Informazioni mostra l'editore, l'impronta del certificato e lo SHA-256 dell'exe in esecuzione, convalidati con WinVerifyTrust invece che semplicemente letti dal file.
 
 Quattordici temi, 30 lingue
-Ogni tema si cambia mentre l'app è in esecuzione. Scuro, Chiaro, Nero, 98SE e Polka spazzatura prendono ciascuno otto tinte di accento, quindi 49 aspetti in tutto. Scorciatoie a tasto singolo che si fermano mentre scrivi in un campo. Il menu dei temi permette di attivare o disattivare la grana della pellicola.","暗号化を選べて、同期も暗号化されるカレンダー。アカウントは不要です。
+Ogni tema si cambia mentre l'app è in esecuzione. Scuro, Chiaro, Nero, 98SE e Polka spazzatura prendono ciascuno otto tinte di accento, quindi 49 aspetti in tutto. Scorciatoie a tasto singolo che si fermano mentre scrivi in un campo. Il menu dei temi permette di attivare o disattivare la grana della pellicola.","暗号化を選べて、デバイス間の同期も暗号化されるカレンダー。
 
-インストールしてもポータブルでも。無料、オープンソース、GPLv3。アカウントもサブスクも不要、同期でも同じです。テレメトリは送信せず、広告も... 永遠になし。
+インストールしてもポータブルでも。無料、オープンソース、GPLv3。サブスクは不要、同期でも同じです。広告は... 永遠になし。
 
 月・週・日・予定一覧・年
 重なる予定はレーンで横に並び、ダブルブッキングの時間も両方見えます。終日の予定は時間グリッドの上に専用の帯を持ちます。
@@ -207,9 +207,9 @@ iCalendar の出入り
 バージョン情報カードは発行元、証明書の拇印、実行中の exe の SHA-256 を表示し、ファイルから読むだけでなく WinVerifyTrust で検証します。
 
 テーマ十四種、30 か国語
-どのテーマも実行中に切り替え可能。ダーク、ライト、ブラック、98SE、トラッシュポルカはそれぞれ八色のアクセントを持ち、合計 49 通り。入力中は遠慮するワンキーショートカット。 テーマメニューでフィルムグレインをオンまたはオフにできます。","Қосымша шифрлауы және шифрланған синхрондауы бар, тіркелгісіз күнтізбе.
+どのテーマも実行中に切り替え可能。ダーク、ライト、ブラック、98SE、トラッシュポルカはそれぞれ八色のアクセントを持ち、合計 49 通り。入力中は遠慮するワンキーショートカット。 テーマメニューでフィルムグレインをオンまたはオフにできます。","Қосымша шифрлауы және құрылғыларыңыз арасында шифрланған синхрондауы бар күнтізбе.
 
-Орнатыңыз немесе портативті түрде іске қосыңыз. Тегін, ашық бастапқы код, GPLv3. Тіркелгі де, жазылым да жоқ, синхрондау үшін де. Ешқандай телеметрия жіберілмейді және жарнама жоқ... ешқашан.
+Орнатыңыз немесе портативті түрде іске қосыңыз. Тегін, ашық бастапқы код, GPLv3. Жазылым жоқ, синхрондау үшін де. Жарнама жоқ... ешқашан.
 
 Ай, апта, күн, күн тәртібі, жыл
 Қабаттасқан кездесулер жолақтарға бөлініп қатар орналасады, сондықтан екі рет жазылған сағат екеуін де көрсетеді. Күні бойы жазбалары сағаттық тордың үстінде өз жолағын алады. Ай көрінісі бір аптадан алты аптаға дейін масштабталады және бірнеше күнге созылған кездесулерді бөлмейді.
@@ -230,9 +230,9 @@ iCalendar кіріс пен шығыс
 Бағдарлама туралы карточкасы жариялаушыны, сертификат саусақ ізін және іске қосылған exe файлының SHA-256 мәнін көрсетеді, олар файлдан жай оқылмай, WinVerifyTrust арқылы тексеріледі.
 
 Он төрт тақырып, 30 тіл
-Әр тақырыпты жұмыс кезінде ауыстыруға болады. Қараңғы, Ашық, Қара, 98SE және Треш-полька сегіз акцент реңкінен алады, сондықтан барлығы 49 түр шығады. Өрісте теріп отырғанда әрекет етпейтін жалғыз пернелік тіркесімдер. Тақырыптар мәзірінде пленка түйіршігін қосуға немесе өшіруге болады.","En kalender med valgfri kryptering og kryptert synkronisering, uten konto.
+Әр тақырыпты жұмыс кезінде ауыстыруға болады. Қараңғы, Ашық, Қара, 98SE және Треш-полька сегіз акцент реңкінен алады, сондықтан барлығы 49 түр шығады. Өрісте теріп отырғанда әрекет етпейтін жалғыз пернелік тіркесімдер. Тақырыптар мәзірінде пленка түйіршігін қосуға немесе өшіруге болады.","En kalender med valgfri kryptering og kryptert synkronisering mellom enhetene dine.
 
-Installer eller kjør bærbart. Gratis, åpen kildekode, GPLv3. Ingen konto og intet abonnement, heller ikke for synkronisering. Ingen telemetri sendes og ingen reklame... aldri.
+Installer eller kjør bærbart. Gratis, åpen kildekode, GPLv3. Intet abonnement, heller ikke for synkronisering. Ingen reklame... aldri.
 
 Måned, uke, dag, agenda, år
 Overlappende avtaler legges side om side i felt, så en dobbeltbooket time viser begge. Heldagsoppføringer får sin egen stripe over timerutenettet. Månedsvisningen zoomer fra én til seks uker og holder flerdagers perioder sammenhengende.
@@ -253,9 +253,9 @@ Signert, og kan sjekkes
 Om-kortet viser utgiveren, sertifikatets avtrykk og SHA-256 for exe-filen som kjører, validert med WinVerifyTrust i stedet for bare lest fra filen.
 
 Fjorten temaer, 30 språk
-Hvert tema kan byttes mens appen kjører. Mørk, Lys, Svart, 98SE og Søppelpolka tar hver åtte aksentfarger, så det blir 49 utseender til sammen. Hurtigtaster med én tast som holder seg unna mens du skriver i et felt. Temamenyen kan slå filmkorn av eller på.","Kalendarz z opcjonalnym szyfrowaniem i szyfrowaną synchronizacją, bez konta.
+Hvert tema kan byttes mens appen kjører. Mørk, Lys, Svart, 98SE og Søppelpolka tar hver åtte aksentfarger, så det blir 49 utseender til sammen. Hurtigtaster med én tast som holder seg unna mens du skriver i et felt. Temamenyen kan slå filmkorn av eller på.","Kalendarz z opcjonalnym szyfrowaniem i szyfrowaną synchronizacją między Twoimi urządzeniami.
 
-Zainstaluj lub uruchom przenośnie. Za darmo, open source, GPLv3. Bez konta i bez subskrypcji, także przy synchronizacji. Żadna telemetria nie jest wysyłana i żadnych reklam... nigdy.
+Zainstaluj lub uruchom przenośnie. Za darmo, open source, GPLv3. Bez subskrypcji, także przy synchronizacji. Żadnych reklam... nigdy.
 
 Miesiąc, tydzień, dzień, agenda, rok
 Nakładające się spotkania układają się obok siebie w pasach, więc podwójnie zajęta godzina pokazuje oba. Wpisy całodniowe mają własny pasek nad siatką godzin.
@@ -276,9 +276,9 @@ Podpisany i sprawdzalny
 Karta O aplikacji pokazuje wydawcę, odcisk certyfikatu i SHA-256 działającego exe, zweryfikowane przez WinVerifyTrust, a nie tylko odczytane z pliku.
 
 Czternaście motywów, 30 języków
-Każdy motyw przełączysz w trakcie działania. Ciemny, Jasny, Czarny, 98SE i Śmieciowa polka mają po osiem kolorów akcentu, łącznie 49 wyglądów. Skróty jednym klawiszem, które ustępują, gdy piszesz w polu. Menu motywów pozwala włączyć lub wyłączyć ziarno filmowe.","Um calendário com criptografia opcional e sincronização criptografada, sem conta.
+Każdy motyw przełączysz w trakcie działania. Ciemny, Jasny, Czarny, 98SE i Śmieciowa polka mają po osiem kolorów akcentu, łącznie 49 wyglądów. Skróty jednym klawiszem, które ustępują, gdy piszesz w polu. Menu motywów pozwala włączyć lub wyłączyć ziarno filmowe.","Um calendário com criptografia opcional e sincronização criptografada entre seus dispositivos.
 
-Instale ou execute em modo portátil. Gratuito, código aberto, GPLv3. Sem conta e sem assinatura, também na sincronização. Nenhuma telemetria é enviada e nunca há anúncios.
+Instale ou execute em modo portátil. Gratuito, código aberto, GPLv3. Sem assinatura, também na sincronização. Nunca há anúncios.
 
 Mês, semana, dia, pauta, ano
 Compromissos sobrepostos ficam lado a lado em faixas, então uma hora com reserva dupla mostra os dois. Eventos de dia inteiro têm uma faixa própria acima da grade de horas. A visão de mês dá zoom de uma a seis semanas e mantém unidos os eventos de vários dias.
@@ -299,9 +299,9 @@ Assinado e verificável
 O cartão Sobre mostra o editor, a impressão digital do certificado e o SHA-256 do exe em execução, validados com WinVerifyTrust em vez de apenas lidos do arquivo.
 
 Catorze temas, 30 idiomas
-Todos os temas podem ser trocados com o aplicativo em uso. Escuro, Claro, Preto, 98SE e Polca lixo aceitam oito tons de destaque cada, somando 49 visuais. Atalhos de tecla única que se desativam enquanto você digita em um campo. O menu de temas permite ativar ou desativar o grão de filme.","Календарь с необязательным шифрованием и зашифрованной синхронизацией, без учётной записи.
+Todos os temas podem ser trocados com o aplicativo em uso. Escuro, Claro, Preto, 98SE e Polca lixo aceitam oito tons de destaque cada, somando 49 visuais. Atalhos de tecla única que se desativam enquanto você digita em um campo. O menu de temas permite ativar ou desativar o grão de filme.","Календарь с необязательным шифрованием и зашифрованной синхронизацией между вашими устройствами.
 
-Установите или запустите портативно. Бесплатно, открытый исходный код, GPLv3. Без учётной записи и без подписки, в том числе для синхронизации. Никакой телеметрии и никакой рекламы... никогда.
+Установите или запустите портативно. Бесплатно, открытый исходный код, GPLv3. Без подписки, в том числе для синхронизации. Никакой рекламы... никогда.
 
 Месяц, неделя, день, расписание, год
 Пересекающиеся встречи раскладываются рядом по дорожкам, поэтому час с двойной записью показывает обе. Записи на весь день получают собственную полосу над часовой сеткой. Вид месяца масштабируется от одной до шести недель и не разрывает многодневные встречи.
@@ -322,9 +322,9 @@ iCalendar на входе и на выходе
 Карточка о программе показывает издателя, отпечаток сертификата и SHA-256 запущенного exe, проверенный через WinVerifyTrust, а не просто считанный из файла.
 
 Четырнадцать тем, 30 языков
-Любую тему можно сменить на ходу. Тёмная, Светлая, Чёрная, 98SE и Треш-полька берут по восемь оттенков акцента, так что всего получается 49 видов. Сочетания из одной клавиши, которые отступают, пока вы печатаете в поле. В меню тем можно включить или выключить зернистость плёнки.","İsteğe bağlı şifrelemeli ve şifreli senkronizasyonlu, hesap gerektirmeyen bir takvim.
+Любую тему можно сменить на ходу. Тёмная, Светлая, Чёрная, 98SE и Треш-полька берут по восемь оттенков акцента, так что всего получается 49 видов. Сочетания из одной клавиши, которые отступают, пока вы печатаете в поле. В меню тем можно включить или выключить зернистость плёнки.","İsteğe bağlı şifrelemeli ve cihazlarınız arasında şifreli senkronizasyonlu bir takvim.
 
-Kurun ya da taşınabilir çalıştırın. Ücretsiz, açık kaynak, GPLv3. Hesap yok, abonelik yok, senkronizasyon için de. Telemetri gönderilmez ve reklam yok... asla.
+Kurun ya da taşınabilir çalıştırın. Ücretsiz, açık kaynak, GPLv3. Abonelik yok, senkronizasyon için de. Reklam yok... asla.
 
 Ay, hafta, gün, ajanda, yıl
 Çakışan randevular şeritler halinde yan yana durur; çift dolu bir saat ikisini de gösterir. Tüm gün kayıtları saat ızgarasının üstünde kendi şeridini alır.
@@ -345,9 +345,9 @@ iCalendar girer ve çıkar
 Hakkında kartı yayımcıyı, sertifika parmak izini ve çalışan exe'nin SHA-256'sını gösterir; dosyadan okunmak yerine WinVerifyTrust ile doğrulanır.
 
 On dört tema, 30 dil
-Her tema çalışırken değiştirilebilir; Koyu, Açık, Siyah, 98SE ve Çöp Polka sekizer vurgu rengi taşır, toplam 49 görünüm. Bir alana yazarken kenara çekilen tek tuşlu kısayollar. Tema menüsünden Film Tanesi açılıp kapatılabilir.","Календар із необов'язковим шифруванням і зашифрованою синхронізацією, без облікового запису.
+Her tema çalışırken değiştirilebilir; Koyu, Açık, Siyah, 98SE ve Çöp Polka sekizer vurgu rengi taşır, toplam 49 görünüm. Bir alana yazarken kenara çekilen tek tuşlu kısayollar. Tema menüsünden Film Tanesi açılıp kapatılabilir.","Календар із необов'язковим шифруванням і зашифрованою синхронізацією між вашими пристроями.
 
-Установіть або запустіть портативно. Безкоштовно, відкритий вихідний код, GPLv3. Без облікового запису й без підписки, зокрема й для синхронізації. Жодної телеметрії і жодної реклами... ніколи.
+Установіть або запустіть портативно. Безкоштовно, відкритий вихідний код, GPLv3. Без підписки, зокрема й для синхронізації. Жодної реклами... ніколи.
 
 Місяць, тиждень, день, розклад, рік
 Зустрічі, що перетинаються, розкладаються поруч по доріжках, тому година з подвійним записом показує обидві. Записи на весь день отримують власну смугу над годинною сіткою. Подання місяця масштабується від одного до шести тижнів і не розриває багатоденні зустрічі.
@@ -368,9 +368,9 @@ iCalendar на вході й на виході
 Картка про програму показує видавця, відбиток сертифіката та SHA-256 запущеного exe, перевірений через WinVerifyTrust, а не просто зчитаний із файлу.
 
 Чотирнадцять тем, 30 мов
-Будь-яку тему можна змінити на ходу. Темна, Світла, Чорна, 98SE та Треш-полька беруть по вісім відтінків акценту, тож загалом виходить 49 виглядів. Комбінації з однієї клавіші, які відступають, поки ви друкуєте в полі. У меню тем можна ввімкнути або вимкнути зернистість плівки.","Lịch có mã hóa tùy chọn và đồng bộ được mã hóa, không cần tài khoản.
+Будь-яку тему можна змінити на ходу. Темна, Світла, Чорна, 98SE та Треш-полька беруть по вісім відтінків акценту, тож загалом виходить 49 виглядів. Комбінації з однієї клавіші, які відступають, поки ви друкуєте в полі. У меню тем можна ввімкнути або вимкнути зернистість плівки.","Lịch có mã hóa tùy chọn và đồng bộ được mã hóa giữa các thiết bị của bạn.
 
-Cài đặt hoặc chạy bản di động. Miễn phí, mã nguồn mở, GPLv3. Không cần tài khoản và không thuê bao, kể cả khi đồng bộ. Không gửi dữ liệu đo từ xa và không có quảng cáo... mãi mãi.
+Cài đặt hoặc chạy bản di động. Miễn phí, mã nguồn mở, GPLv3. Không thuê bao, kể cả khi đồng bộ. Không có quảng cáo... mãi mãi.
 
 Tháng, tuần, ngày, lịch biểu, năm
 Các cuộc hẹn trùng giờ được xếp cạnh nhau theo từng cột, nên cả hai cuộc hẹn trong cùng một giờ đều hiện rõ. Các mục cả ngày có một dải riêng phía trên lưới giờ. Chế độ xem tháng có thể thu phóng từ một đến sáu tuần và giữ các sự kiện kéo dài nhiều ngày liền mạch.
@@ -391,9 +391,9 @@ Tính năng nhập và xuất được xây dựng theo RFC 5545. Các danh mụ
 Thẻ Giới thiệu hiển thị nhà phát hành, dấu vân tay chứng chỉ và SHA-256 của tệp exe đang chạy, được xác thực bằng WinVerifyTrust thay vì chỉ đọc thông tin từ tệp.
 
 Mười bốn giao diện, ba mươi ngôn ngữ
-Có thể chuyển đổi mọi giao diện ngay khi ứng dụng đang chạy. Tối, Sáng, Đen, 98SE và Polka rác đều có tám màu nhấn, tạo nên tổng cộng 49 diện mạo. Các phím tắt một phím sẽ tự vô hiệu hóa khi bạn đang nhập vào một trường. Menu chủ đề cho phép bật hoặc tắt hạt phim.","可选择加密的日历，同步也经过加密，不需要账户。
+Có thể chuyển đổi mọi giao diện ngay khi ứng dụng đang chạy. Tối, Sáng, Đen, 98SE và Polka rác đều có tám màu nhấn, tạo nên tổng cộng 49 diện mạo. Các phím tắt một phím sẽ tự vô hiệu hóa khi bạn đang nhập vào một trường. Menu chủ đề cho phép bật hoặc tắt hạt phim.","可选择加密的日历，设备之间的同步也经过加密。
 
-安装或便携运行。免费、开源、GPLv3。无账户、无订阅，同步也一样。不发送遥测，没有广告... 永远。
+安装或便携运行。免费、开源、GPLv3。无订阅，同步也一样。没有广告... 永远。
 
 月、周、日、日程、年
 重叠的约会分轨并排，双重预约的一小时两个都看得到。全天条目在小时网格上方有自己的一栏。
@@ -414,9 +414,9 @@ iCalendar 进出自如
 关于卡片显示发布者、证书指纹和运行中 exe 的 SHA-256，用 WinVerifyTrust 验证而不是只从文件里读。
 
 十四套主题，30 种语言
-每套主题运行中即可切换。深色、浅色、黑色、98SE 和垃圾波尔卡各有八种强调色，共 49 种外观。单键快捷键在你输入时自动避让。 主题菜单可开启或关闭胶片颗粒。","可選擇加密的行事曆，同步也經過加密，不需要帳戶。
+每套主题运行中即可切换。深色、浅色、黑色、98SE 和垃圾波尔卡各有八种强调色，共 49 种外观。单键快捷键在你输入时自动避让。 主题菜单可开启或关闭胶片颗粒。","可選擇加密的行事曆，裝置之間的同步也經過加密。
 
-安裝或隨身執行。免費、開源、GPLv3。無帳戶、無訂閱，同步也一樣。不傳送遙測，沒有廣告... 永遠。
+安裝或隨身執行。免費、開源、GPLv3。無訂閱，同步也一樣。沒有廣告... 永遠。
 
 月、週、日、行程、年
 重疊的約會分軌並排，雙重預約的一小時兩個都看得到。全天項目在小時格線上方有自己的一欄。
@@ -437,9 +437,9 @@ iCalendar 進出自如
 關於卡片顯示發行者、憑證指紋和執行中 exe 的 SHA-256，用 WinVerifyTrust 驗證而不是只從檔案裡讀。
 
 十四套主題，30 種語言
-每套主題執行中即可切換。深色、淺色、黑色、98SE 和垃圾波爾卡各有八種強調色，共 49 種外觀。單鍵快速鍵在你輸入時自動讓開。 主題選單可開啟或關閉膠片顆粒。","Koledar z izbirnim šifriranjem in šifrirano sinhronizacijo, brez računa.
+每套主題執行中即可切換。深色、淺色、黑色、98SE 和垃圾波爾卡各有八種強調色，共 49 種外觀。單鍵快速鍵在你輸入時自動讓開。 主題選單可開啟或關閉膠片顆粒。","Koledar z izbirnim šifriranjem in šifrirano sinhronizacijo med tvojimi napravami.
 
-Namesti ali zaženi v prenosnem načinu. Brezplačno, odprtokodno, GPLv3. Brez računa in naročnine, tudi za sinhronizacijo. Brez pošiljanja telemetrije in brez oglasov. Za vedno.
+Namesti ali zaženi v prenosnem načinu. Brezplačno, odprtokodno, GPLv3. Brez naročnine, tudi za sinhronizacijo. Brez oglasov. Za vedno.
 
 Mesec, teden, dan, dnevni red, leto
 Prekrivajoči se dogodki so razporejeni drug ob drugem, zato sta ob dvojni rezervaciji ure vidna oba. Celodnevni dogodki imajo svoj trak nad časovno mrežo. Mesečni pogled prikazuje od enega do šestih tednov in povezuje večdnevne dogodke.
@@ -460,9 +460,9 @@ Podpisan in preverljiv
 Kartica o programu prikaže izdajatelja, prstni odtis potrdila in SHA-256 zagnane datoteke exe. Podpis preveri z WinVerifyTrust, ne le prebere iz datoteke.
 
 Štirinajst tem, trideset jezikov
-Vse teme lahko zamenjaš med delovanjem. Temna, Svetla, Črna, 98SE in Smetna polka ponujajo po osem poudarjenih barv, skupaj torej 49 videzov. Bližnjice z eno tipko med vnosom besedila ne delujejo. V meniju tem lahko vklopiš ali izklopiš filmsko zrnatost.","En kalender med valfri kryptering och krypterad synkronisering, utan konto.
+Vse teme lahko zamenjaš med delovanjem. Temna, Svetla, Črna, 98SE in Smetna polka ponujajo po osem poudarjenih barv, skupaj torej 49 videzov. Bližnjice z eno tipko med vnosom besedila ne delujejo. V meniju tem lahko vklopiš ali izklopiš filmsko zrnatost.","En kalender med valfri kryptering och krypterad synkronisering mellan dina enheter.
 
-Installera eller kör portabelt. Gratis, öppen källkod, GPLv3. Inget konto och ingen prenumeration, inte heller för synkronisering. Ingen telemetri skickas och inga annonser... någonsin.
+Installera eller kör portabelt. Gratis, öppen källkod, GPLv3. Ingen prenumeration, inte heller för synkronisering. Inga annonser... någonsin.
 
 Månad, vecka, dag, agenda, år
 Överlappande händelser läggs sida vid sida i spår, så en dubbelbokad timme visar båda. Heldagsposter får en egen remsa ovanför timrutnätet. Månadsvyn zoomar från en till sex veckor och håller flerdagarsserier sammanhängande.
@@ -483,9 +483,9 @@ Signerad och kontrollerbar
 Om-kortet visar utgivaren, certifikatets tumavtryck och SHA-256 för den körande exe-filen, validerat med WinVerifyTrust i stället för att bara läsas från filen.
 
 Fjorton teman, trettio språk
-Varje tema kan bytas medan programmet körs. Mörkt, Ljust, Svart, 98SE och Skräppolka har åtta accentfärger vardera, så det blir 49 utseenden totalt. Enkla kortkommandon med en tangent som viker sig medan du skriver i ett fält. Temamenyn kan slå på eller av Filmkorn.","암호화를 선택할 수 있고, 동기화도 암호화되며, 계정이 필요 없는 캘린더입니다.
+Varje tema kan bytas medan programmet körs. Mörkt, Ljust, Svart, 98SE och Skräppolka har åtta accentfärger vardera, så det blir 49 utseenden totalt. Enkla kortkommandon med en tangent som viker sig medan du skriver i ett fält. Temamenyn kan slå på eller av Filmkorn.","선택적으로 암호화할 수 있고 기기 간 동기화도 암호화되는 캘린더입니다.
 
-설치해서 사용하거나 포터블로 실행하세요. 무료, 오픈 소스, GPLv3. 계정도 구독도 없으며, 동기화도 마찬가지입니다. 텔레메트리는 전송되지 않으며 광고도... 영원히 없습니다.
+설치해서 사용하거나 포터블로 실행하세요. 무료, 오픈 소스, GPLv3. 구독은 없으며, 동기화도 마찬가지입니다. 광고도... 영원히 없습니다.
 
 월, 주, 일, 일정 목록, 연
 겹치는 일정은 레인에 나란히 배치되므로 중복 예약된 시간에도 두 일정이 모두 보입니다. 종일 일정은 시간 격자 위에 별도의 띠로 표시됩니다. 월 보기는 1주에서 6주까지 확대할 수 있으며 여러 날에 걸친 일정을 이어서 보여 줍니다.
@@ -506,9 +506,9 @@ iCalendar 가져오기와 내보내기
 정보 카드에는 게시자, 인증서 지문, 실행 중인 exe의 SHA-256이 표시되며, 파일에서 읽기만 하는 것이 아니라 WinVerifyTrust로 검증합니다.
 
 14가지 테마, 30개 언어
-모든 테마는 실행 중에 전환할 수 있습니다. 어둡게, 밝게, 블랙, 98SE, 트래시 폴카는 각각 8가지 강조 색상을 지원하므로 모두 49가지 스타일이 있습니다. 필드에 입력하는 동안에는 작동을 멈추는 한 키 단축키를 지원합니다. 테마 메뉴에서 필름 그레인을 켜거나 끌 수 있습니다.","تقويم بتشفير اختياري ومزامنة مشفّرة، بلا حساب.
+모든 테마는 실행 중에 전환할 수 있습니다. 어둡게, 밝게, 블랙, 98SE, 트래시 폴카는 각각 8가지 강조 색상을 지원하므로 모두 49가지 스타일이 있습니다. 필드에 입력하는 동안에는 작동을 멈추는 한 키 단축키를 지원합니다. 테마 메뉴에서 필름 그레인을 켜거나 끌 수 있습니다.","تقويم بتشفير اختياري ومزامنة مشفّرة بين أجهزتك.
 
-ثبّته أو شغّله كنسخة محمولة. مجاني ومفتوح المصدر بترخيص GPLv3. بلا حساب وبلا اشتراك، وللمزامنة أيضًا. لا تُرسل أي بيانات قياس ولا توجد إعلانات... أبدًا.
+ثبّته أو شغّله كنسخة محمولة. مجاني ومفتوح المصدر بترخيص GPLv3. بلا اشتراك، وللمزامنة أيضًا. لا توجد إعلانات... أبدًا.
 
 شهر، أسبوع، يوم، جدول أعمال، سنة
 تُعرض المواعيد المتداخلة جنبًا إلى جنب في مسارات، فتظهر الساعة المحجوزة مرتين بكلا موعديها. للمدخلات التي تستغرق اليوم كله شريطها الخاص فوق شبكة الساعات. يتدرج عرض الشهر من أسبوع واحد إلى ستة أسابيع ويُبقي المواعيد الممتدة لعدة أيام متصلة.
@@ -529,9 +529,9 @@ iCalendar استيرادًا وتصديرًا
 تعرض بطاقة حول الناشر وبصمة الشهادة وقيمة SHA-256 للملف التنفيذي قيد التشغيل، ويجري التحقق منها عبر WinVerifyTrust لا بمجرد قراءتها من الملف.
 
 أربعة عشر سمة وثلاثون لغة
-يمكن تبديل كل سمة أثناء التشغيل. تتيح السمات داكن وفاتح وأسود و98SE وبولكا القمامة ثماني درجات تمييز لكل منها، فيبلغ مجموع المظاهر 49 مظهرًا. اختصارات بمفتاح واحد تتوقف عن العمل أثناء الكتابة في أي حقل. ويمكن من قائمة السمات تشغيل Film Grain أو إيقافه.","לוח שנה עם הצפנה אופציונלית וסנכרון מוצפן, בלי חשבון.
+يمكن تبديل كل سمة أثناء التشغيل. تتيح السمات داكن وفاتح وأسود و98SE وبولكا القمامة ثماني درجات تمييز لكل منها، فيبلغ مجموع المظاهر 49 مظهرًا. اختصارات بمفتاح واحد تتوقف عن العمل أثناء الكتابة في أي حقل. ويمكن من قائمة السمات تشغيل Film Grain أو إيقافه.","לוח שנה עם הצפנה אופציונלית וסנכרון מוצפן בין המכשירים שלכם.
 
-מתקינים או מריצים בגרסה ניידת. חינמי, קוד פתוח, GPLv3. בלי חשבון ובלי מנוי, גם לא בשביל הסנכרון. לא נשלחת טלמטריה ואין פרסומות... לעולם.
+מתקינים או מריצים בגרסה ניידת. חינמי, קוד פתוח, GPLv3. בלי מנוי, גם לא בשביל הסנכרון. אין פרסומות... לעולם.
 
 חודש, שבוע, יום, סדר יום, שנה
 פגישות חופפות מסודרות זו לצד זו במסלולים, כך ששעה שנקבעה בה כפל פגישות מציגה את שתיהן. רשומות של יום שלם מקבלות פס משלהן מעל רשת השעות. תצוגת החודש מתקרבת משבוע אחד עד שישה שבועות ומשאירה רצפים של כמה ימים מחוברים.
@@ -552,9 +552,9 @@ iCalendar פנימה והחוצה
 כרטיס אודות מציג את המפרסם, את טביעת האצבע של האישור ואת SHA-256 של קובץ ההרצה הפועל, כשהכול מאומת באמצעות WinVerifyTrust ולא רק נקרא מהקובץ.
 
 ארבע עשרה ערכות נושא, שלושים שפות
-אפשר להחליף כל ערכת נושא תוך כדי עבודה. כהה, בהיר, שחור, 98SE ופולקת אשפה מקבלות כל אחת שמונה גווני הדגשה, כך שיש 49 מראות בסך הכול. קיצורי מקש בודד שנסוגים כשאתם מקלידים בשדה. בתפריט ערכות הנושא אפשר להפעיל או לכבות את Film Grain.","تقویمی با رمزگذاری اختیاری و همگام‌سازی رمزگذاری‌شده، بدون حساب کاربری.
+אפשר להחליף כל ערכת נושא תוך כדי עבודה. כהה, בהיר, שחור, 98SE ופולקת אשפה מקבלות כל אחת שמונה גווני הדגשה, כך שיש 49 מראות בסך הכול. קיצורי מקש בודד שנסוגים כשאתם מקלידים בשדה. בתפריט ערכות הנושא אפשר להפעיל או לכבות את Film Grain.","تقویمی با رمزگذاری اختیاری و همگام‌سازی رمزگذاری‌شده بین دستگاه‌های شما.
 
-نصب کنید یا به‌صورت قابل‌حمل اجرا کنید. رایگان، متن‌باز، GPLv3. بدون حساب کاربری و بدون اشتراک، برای همگام‌سازی هم همین‌طور. هیچ داده‌ی تله‌متری ارسال نمی‌شود و هیچ تبلیغی در کار نیست... هرگز.
+نصب کنید یا به‌صورت قابل‌حمل اجرا کنید. رایگان، متن‌باز، GPLv3. بدون اشتراک، برای همگام‌سازی هم همین‌طور. هیچ تبلیغی در کار نیست... هرگز.
 
 ماه، هفته، روز، برنامه، سال
 قرارهای هم‌پوشان در ستون‌هایی کنار هم چیده می‌شوند، پس ساعتی که دو بار رزرو شده هر دو قرار را نشان می‌دهد. رویدادهای تمام‌روز نوار جداگانه‌ای بالای جدول ساعت‌ها دارند. نمای ماه از یک تا شش هفته بزرگ‌نمایی می‌شود و رویدادهای چندروزه را پیوسته نگه می‌دارد.
@@ -575,9 +575,9 @@ iCalendar، ورودی و خروجی
 کارت درباره، ناشر، اثر انگشت گواهی و SHA-256 فایل اجرایی در حال اجرا را نشان می‌دهد و با WinVerifyTrust اعتبارسنجی می‌شود، نه اینکه فقط از روی فایل خوانده شود.
 
 چهارده پوسته، سی زبان
-هر پوسته در حین اجرا قابل تعویض است. پوسته‌های تیره، روشن، سیاه، 98SE و پولکای زباله هرکدام هشت رنگ تأکیدی دارند، پس در مجموع ۴۹ ظاهر وجود دارد. میان‌برهای تک‌کلیدی که هنگام تایپ در یک فیلد کنار می‌کشند. منوی پوسته می‌تواند Film Grain را روشن یا خاموش کند.","ایک کیلنڈر جس میں انکرپشن اختیاری ہے اور مطابقت پذیری انکرپٹڈ، بغیر اکاؤنٹ کے۔
+هر پوسته در حین اجرا قابل تعویض است. پوسته‌های تیره، روشن، سیاه، 98SE و پولکای زباله هرکدام هشت رنگ تأکیدی دارند، پس در مجموع ۴۹ ظاهر وجود دارد. میان‌برهای تک‌کلیدی که هنگام تایپ در یک فیلد کنار می‌کشند. منوی پوسته می‌تواند Film Grain را روشن یا خاموش کند.","ایک کیلنڈر جس میں انکرپشن اختیاری ہے اور آپ کی ڈیوائسز کے درمیان مطابقت پذیری انکرپٹڈ۔
 
-انسٹال کریں یا پورٹیبل چلائیں۔ مفت، اوپن سورس، GPLv3۔ نہ اکاؤنٹ، نہ سبسکرپشن، مطابقت پذیری کے لیے بھی نہیں۔ کوئی ٹیلیمیٹری نہیں بھیجی جاتی اور کوئی اشتہار نہیں... کبھی نہیں۔
+انسٹال کریں یا پورٹیبل چلائیں۔ مفت، اوپن سورس، GPLv3۔ کوئی سبسکرپشن نہیں، مطابقت پذیری کے لیے بھی نہیں۔ کوئی اشتہار نہیں... کبھی نہیں۔
 
 مہینہ، ہفتہ، دن، ایجنڈا، سال
 ایک دوسرے پر چڑھنے والی ملاقاتیں قطاروں میں ساتھ ساتھ دکھائی جاتی ہیں، اس لیے دوہری بکنگ والا گھنٹہ دونوں کو دکھاتا ہے۔ پورے دن کی اندراجات کو گھنٹوں کے گرڈ کے اوپر اپنی الگ پٹی ملتی ہے۔ مہینے کا منظر ایک سے چھ ہفتوں تک زوم ہوتا ہے اور کئی دنوں پر پھیلے سلسلوں کو جڑا رکھتا ہے۔
@@ -598,9 +598,9 @@ iCalendar اندر اور باہر
 About کارڈ ناشر، سرٹیفکیٹ کا تھمب پرنٹ اور چلتی ہوئی exe کا SHA-256 دکھاتا ہے، جس کی توثیق صرف فائل سے پڑھنے کے بجائے WinVerifyTrust سے کی جاتی ہے۔
 
 چودہ تھیمز، تیس زبانیں
-ہر تھیم چلتے چلتے بدلی جا سکتی ہے۔ گہرا، ہلکا، سیاہ، 98SE اور کچرا پولکا میں سے ہر ایک آٹھ نمایاں رنگتیں لیتی ہے، یوں کل 49 انداز بنتے ہیں۔ ایک کلید والے شارٹ کٹ جو کسی خانے میں ٹائپ کرتے وقت خود رک جاتے ہیں۔ تھیم مینو سے Film Grain کو آن یا آف کیا جا سکتا ہے۔","वैकल्पिक एन्क्रिप्शन और एन्क्रिप्टेड सिंक वाला कैलेंडर, बिना अकाउंट के।
+ہر تھیم چلتے چلتے بدلی جا سکتی ہے۔ گہرا، ہلکا، سیاہ، 98SE اور کچرا پولکا میں سے ہر ایک آٹھ نمایاں رنگتیں لیتی ہے، یوں کل 49 انداز بنتے ہیں۔ ایک کلید والے شارٹ کٹ جو کسی خانے میں ٹائپ کرتے وقت خود رک جاتے ہیں۔ تھیم مینو سے Film Grain کو آن یا آف کیا جا سکتا ہے۔","वैकल्पिक एन्क्रिप्शन और आपके डिवाइसों के बीच एन्क्रिप्टेड सिंक वाला कैलेंडर।
 
-इंस्टॉल करें या पोर्टेबल चलाएँ। मुफ़्त, ओपन सोर्स, GPLv3। न अकाउंट, न सदस्यता, सिंक के लिए भी नहीं। कोई टेलीमेट्री नहीं भेजी जाती और कोई विज्ञापन नहीं... कभी नहीं।
+इंस्टॉल करें या पोर्टेबल चलाएँ। मुफ़्त, ओपन सोर्स, GPLv3। कोई सदस्यता नहीं, सिंक के लिए भी नहीं। कोई विज्ञापन नहीं... कभी नहीं।
 
 माह, सप्ताह, दिन, एजेंडा, वर्ष
 आपस में टकराने वाले अपॉइंटमेंट लेन में अगल-बगल दिखते हैं, इसलिए दोहरी बुकिंग वाला घंटा दोनों दिखाता है। पूरे दिन की प्रविष्टियों को घंटे वाले ग्रिड के ऊपर अपनी अलग पट्टी मिलती है। माह दृश्य एक से छह सप्ताह तक ज़ूम होता है और कई दिनों तक चलने वाले अपॉइंटमेंट को जुड़ा हुआ रखता है।
@@ -621,9 +621,9 @@ RFC 5545 के अनुसार लिखा गया आयात और �
 परिचय कार्ड प्रकाशक, प्रमाणपत्र का थंबप्रिंट और चल रही exe का SHA-256 दिखाता है, जिसे केवल फ़ाइल से पढ़ने के बजाय WinVerifyTrust से सत्यापित किया जाता है।
 
 चौदह थीम, 30 भाषाएँ
-हर थीम चलते समय बदली जा सकती है। गहरा, हल्का, काला, 98SE और कचरा पोल्का में से हर एक आठ एक्सेंट रंग लेती है, इसलिए कुल 49 रूप हैं। एकल कुंजी शॉर्टकट जो किसी फ़ील्ड में टाइप करते समय काम करना रोक देते हैं। थीम मेनू से Film Grain को चालू या बंद किया जा सकता है।","Kalender dengan enkripsi opsional dan sinkronisasi terenkripsi, tanpa akun.
+हर थीम चलते समय बदली जा सकती है। गहरा, हल्का, काला, 98SE और कचरा पोल्का में से हर एक आठ एक्सेंट रंग लेती है, इसलिए कुल 49 रूप हैं। एकल कुंजी शॉर्टकट जो किसी फ़ील्ड में टाइप करते समय काम करना रोक देते हैं। थीम मेनू से Film Grain को चालू या बंद किया जा सकता है।","Kalender dengan enkripsi opsional dan sinkronisasi terenkripsi antarperangkat Anda.
 
-Pasang atau jalankan secara portabel. Gratis, sumber terbuka, GPLv3. Tanpa akun dan tanpa langganan, juga untuk sinkronisasi. Tidak ada telemetri yang dikirim dan tidak ada iklan... selamanya.
+Pasang atau jalankan secara portabel. Gratis, sumber terbuka, GPLv3. Tanpa langganan, juga untuk sinkronisasi. Tidak ada iklan... selamanya.
 
 Bulan, minggu, hari, agenda, tahun
 Janji temu yang tumpang tindih ditata berdampingan dalam lajur, sehingga satu jam yang dipesan ganda menampilkan keduanya. Entri sepanjang hari mendapat strip tersendiri di atas kisi jam. Tampilan bulan dapat diperbesar dari satu hingga enam minggu dan menjaga rentang multi-hari tetap tersambung.
@@ -644,9 +644,9 @@ Tertandatangani, dan dapat diperiksa
 Kartu Tentang menampilkan penerbit, thumbprint sertifikat, dan SHA-256 dari exe yang berjalan, divalidasi dengan WinVerifyTrust, bukan sekadar dibaca dari berkas.
 
 Empat belas tema, 30 bahasa
-Setiap tema dapat diganti saat aplikasi berjalan. Gelap, Terang, Hitam, 98SE, dan Polka Sampah masing-masing memiliki delapan rona aksen, sehingga totalnya ada 49 tampilan. Pintasan satu tombol yang tidak aktif saat Anda mengetik di sebuah kolom. Menu tema dapat menyalakan atau mematikan Film Grain.","Een kalender met optionele versleuteling en versleutelde synchronisatie, zonder account.
+Setiap tema dapat diganti saat aplikasi berjalan. Gelap, Terang, Hitam, 98SE, dan Polka Sampah masing-masing memiliki delapan rona aksen, sehingga totalnya ada 49 tampilan. Pintasan satu tombol yang tidak aktif saat Anda mengetik di sebuah kolom. Menu tema dapat menyalakan atau mematikan Film Grain.","Een kalender met optionele versleuteling en versleutelde synchronisatie tussen je apparaten.
 
-Installeren of portable gebruiken. Gratis, open source, GPLv3. Geen account en geen abonnement, ook niet voor de synchronisatie. Er wordt geen telemetrie verstuurd en er zijn geen advertenties... nooit.
+Installeren of portable gebruiken. Gratis, open source, GPLv3. Geen abonnement, ook niet voor de synchronisatie. Er zijn geen advertenties... nooit.
 
 Maand, week, dag, agenda, jaar
 Afspraken die overlappen, staan in banen naast elkaar, zodat een dubbel geboekt uur ze allebei toont. Afspraken die een hele dag duren, krijgen hun eigen strook boven de uren. De maandweergave zoomt van één tot zes weken en houdt afspraken van meerdere dagen aan elkaar.
@@ -667,9 +667,9 @@ Ondertekend en te controleren
 De infokaart toont de uitgever, de vingerafdruk van het certificaat en de SHA-256 van de draaiende exe, gecontroleerd met WinVerifyTrust en niet alleen uit het bestand gelezen.
 
 Veertien thema's, dertig talen
-Elk thema wissel je terwijl de app draait. Donker, Licht, Zwart, 98SE en Trashpolka hebben elk acht accentkleuren, dus er zijn in totaal 49 uiterlijken. Sneltoetsen van één toets, die zich stilhouden terwijl je in een veld typt. In het themamenu zet je de filmkorrel aan of uit.","ปฏิทินที่เลือกเข้ารหัสได้ ซิงค์แบบเข้ารหัส และไม่ต้องมีบัญชี
+Elk thema wissel je terwijl de app draait. Donker, Licht, Zwart, 98SE en Trashpolka hebben elk acht accentkleuren, dus er zijn in totaal 49 uiterlijken. Sneltoetsen van één toets, die zich stilhouden terwijl je in een veld typt. In het themamenu zet je de filmkorrel aan of uit.","ปฏิทินที่เลือกเข้ารหัสได้ และซิงค์แบบเข้ารหัสระหว่างอุปกรณ์ของคุณ
 
-ติดตั้งหรือใช้แบบพกพาก็ได้ ฟรี โอเพนซอร์ส GPLv3 ไม่มีบัญชีและไม่มีค่าสมาชิก รวมถึงการซิงค์ด้วย ไม่ส่งข้อมูลการใช้งานและไม่มีโฆษณา... ตลอดไป
+ติดตั้งหรือใช้แบบพกพาก็ได้ ฟรี โอเพนซอร์ส GPLv3 ไม่มีค่าสมาชิก รวมถึงการซิงค์ด้วย ไม่มีโฆษณา... ตลอดไป
 
 เดือน สัปดาห์ วัน กำหนดการ ปี
 นัดหมายที่ทับซ้อนกันจะเรียงเป็นช่องข้างกัน ชั่วโมงที่นัดซ้อนจึงเห็นทั้งสองรายการ นัดหมายทั้งวันมีแถบของตัวเองเหนือตารางชั่วโมง มุมมองเดือนซูมได้ตั้งแต่หนึ่งถึงหกสัปดาห์ และแสดงนัดหมายหลายวันต่อเนื่องกัน
@@ -712,7 +712,7 @@ ProductFeatures17,Text,"Per-appointment time zones, and a second zone's hours in
 ProductFeatures18,Text,"A holiday calendar of your own, with repeats that move off your days off.","নিজের ছুটির ক্যালেন্ডার, যার পুনরাবৃত্তি আপনার ছুটির দিন এড়িয়ে সরে যায়।","Vlastní kalendář svátků s opakováním, které se posouvá mimo vaše volné dny.","Ein eigener Feiertagskalender, dessen Wiederholungen Ihren freien Tagen ausweichen.","Un calendario de festivos propio, con repeticiones que se apartan de tus días libres.","Un calendrier de jours fériés bien à vous, dont les répétitions évitent vos jours de congé.","Saját ünnepnapi naptár, amelynek ismétlései elmozdulnak a szabadnapokról.","Un calendario delle festività tutto tuo, con ripetizioni che evitano i tuoi giorni liberi.",自分だけの祝日カレンダー。繰り返しの予定は休みの日を避けて移動します。,"Өзіңіздің мереке күнтізбеңіз, қайталанулары демалыс күндеріңізден ауысады.","Din egen helligdagskalender, med repetisjoner som unngår fridagene dine.","Własny kalendarz świąt z powtórzeniami, które omijają twoje dni wolne.","Uma agenda de feriados só sua, com repetições que fogem dos seus dias de folga.","Собственный календарь праздников, повторы в котором обходят ваши выходные.","Size özel bir tatil takvimi, tekrarları izin günlerinizden kaçacak şekilde kayar.","Власний календар свят, повтори в якому обминають ваші вихідні.","Lịch ngày lễ của riêng bạn, với các lần lặp tránh những ngày nghỉ của bạn.",你自己的节假日日历，重复事件会避开你的休息日。,你自己的假日行事曆，重複事件會避開你的休息日。,"Lasten koledar praznikov s ponovitvami, ki se izogibajo tvojim prostim dnevom.","En egen helgkalender, med upprepningar som viker sig för dina lediga dagar.","나만의 공휴일 캘린더, 반복 일정은 쉬는 날을 피해 이동합니다.",تقويم عطلات خاص بك، مع تكرارات تنتقل بعيدًا عن أيام إجازتك.,"לוח חגים משלכם, עם חזרות שזזות מימי החופש שלכם.",تقویم تعطیلات مخصوص خودتان، با تکرارهایی که از روزهای تعطیل شما کنار می‌روند.,آپ کا اپنا تعطیلات کا کیلنڈر، ایسی تکرار کے ساتھ جو آپ کی چھٹی کے دنوں سے ہٹ جاتی ہے۔,"आपका अपना छुट्टियों का कैलेंडर, जिसके दोहराव आपके अवकाश के दिनों से हट जाते हैं।","Kalender hari libur milik Anda sendiri, dengan pengulangan yang menghindari hari libur Anda.","Je eigen kalender met feestdagen, met herhalingen die van je vrije dagen wegschuiven.",ปฏิทินวันหยุดของคุณเอง พร้อมนัดหมายที่ทำซ้ำซึ่งเลื่อนออกจากวันหยุดของคุณ
 ProductFeatures19,Text,"Show other Killendars beside the open one, each in its own color.","খোলা ক্যালেন্ডারের পাশে অন্য Killendar-গুলো দেখান, প্রতিটি নিজস্ব রঙে।","Zobrazte další Killendary vedle otevřeného, každý ve vlastní barvě.","Zeigen Sie weitere Killendars neben dem geöffneten an, jeden in seiner eigenen Farbe.","Muestra otros Killendars junto al abierto, cada uno con su propio color.","Affichez d'autres Killendars à côté de celui qui est ouvert, chacun dans sa propre couleur.","Jelenítsen meg más Killendarokat a megnyitott mellett, mindegyiket saját színnel.","Mostra altri Killendar accanto a quello aperto, ciascuno con il proprio colore.",開いているカレンダーの横に、ほかの Killendar を色分けして表示します。,"Басқа Killendar-ларды ашық күнтізбенің жанында көрсетіңіз, әрқайсысы өз түсімен.","Vis andre Killendarer ved siden av den åpne, hver i sin egen farge.","Pokaż inne Killendary obok otwartego, każdy we własnym kolorze.","Mostre outros Killendars ao lado do aberto, cada um com sua própria cor.","Показывайте другие Killendar рядом с открытым, каждый своим цветом.","Açık olanın yanında diğer Killendar takvimlerini gösterin, her biri kendi renginde.","Показуйте інші Killendar поруч із відкритим, кожен своїм кольором.","Hiển thị các Killendar khác bên cạnh lịch đang mở, mỗi lịch một màu riêng.",在已打开的日历旁显示其他 Killendar，各用各的颜色。,在已開啟的行事曆旁顯示其他 Killendar，各用各的顏色。,"Prikaži druge Killendarje poleg odprtega, vsakega v njegovi barvi.","Visa andra Killendar-kalendrar bredvid den öppna, var och en i sin egen färg.",열려 있는 캘린더 옆에 다른 Killendar를 각각 고유한 색으로 표시.,اعرض تقويمات Killendar أخرى بجانب المفتوح، كلٌّ بلونه.,"מציגים לוחות Killendar אחרים לצד הפתוח, כל אחד בצבע משלו.",Killendarهای دیگر را کنار تقویم باز نشان دهید، هرکدام با رنگ خودش.,کھلے ہوئے Killendar کے ساتھ دوسرے Killendar دکھائیں، ہر ایک اپنے رنگ میں۔,"खुले Killendar के बगल में अन्य Killendar दिखाएँ, हर एक अपने रंग में।","Tampilkan Killendar lain di samping yang terbuka, masing-masing dengan warnanya sendiri.","Toon andere Killendars naast de geopende, elk in een eigen kleur.",แสดง Killendar อื่นข้างรายการที่เปิดอยู่ แต่ละรายการมีสีของตัวเอง
 ProductFeatures20,Text,"Lock an encrypted calendar with Ctrl+L, after idle minutes, or when Windows locks.","এনক্রিপ্ট করা ক্যালেন্ডার Ctrl+L দিয়ে, নিষ্ক্রিয় থাকার কয়েক মিনিট পর, বা Windows লক হলে তালাবদ্ধ করুন।","Zamkněte šifrovaný kalendář pomocí Ctrl+L, po několika minutách nečinnosti nebo při zamknutí Windows.","Sperren Sie einen verschlüsselten Kalender mit Ctrl+L, nach einigen Minuten Leerlauf oder wenn Windows gesperrt wird.","Bloquea un calendario cifrado con Ctrl+L, tras unos minutos de inactividad o cuando Windows se bloquee.","Verrouillez un calendrier chiffré avec Ctrl+L, après quelques minutes d'inactivité ou quand Windows se verrouille.","Zárolja a titkosított naptárat Ctrl+L-lel, néhány perc tétlenség után vagy a Windows zárolásakor.","Blocca un calendario cifrato con Ctrl+L, dopo alcuni minuti di inattività o quando Windows si blocca.",暗号化カレンダーを Ctrl+L、無操作の数分後、または Windows のロック時にロックします。,"Шифрланған күнтізбені Ctrl+L арқылы, бірнеше минут әрекетсіздіктен кейін немесе Windows құлыпталғанда құлыптаңыз.","Lås en kryptert kalender med Ctrl+L, etter noen minutter uten aktivitet eller når Windows låses.","Zablokuj zaszyfrowany kalendarz skrótem Ctrl+L, po kilku minutach bezczynności lub gdy zablokuje się Windows.","Bloqueie uma agenda criptografada com Ctrl+L, após alguns minutos de inatividade ou quando o Windows for bloqueado.","Блокируйте зашифрованный календарь по Ctrl+L, через несколько минут бездействия или при блокировке Windows.","Şifreli bir takvimi Ctrl+L ile, birkaç dakika boşta kalınca veya Windows kilitlenince kilitleyin.","Блокуйте зашифрований календар через Ctrl+L, за кілька хвилин бездіяльності або коли блокується Windows.","Khóa lịch đã mã hóa bằng Ctrl+L, sau vài phút không hoạt động hoặc khi Windows bị khóa.",用 Ctrl+L 锁定加密日历，空闲几分钟后或 Windows 锁定时也会锁定。,用 Ctrl+L 鎖定加密行事曆，閒置幾分鐘後或 Windows 鎖定時也會鎖定。,"Zakleni šifriran koledar s Ctrl+L, po nekaj minutah nedejavnosti ali ko se Windows zaklene.","Lås en krypterad kalender med Ctrl+L, efter några minuters inaktivitet eller när Windows låser sig.","암호화된 캘린더를 Ctrl+L, 유휴 상태 몇 분 후 또는 Windows가 잠길 때 잠금.",اقفل تقويمًا مشفرًا بـ Ctrl+L أو بعد دقائق من الخمول أو عند قفل Windows.,"נעילת לוח שנה מוצפן עם Ctrl+L, אחרי דקות סרק, או כש-Windows ננעלת.",تقویم رمزگذاری‌شده را با Ctrl+L، پس از چند دقیقه بیکاری، یا هنگام قفل شدن Windows قفل کنید.,خفیہ کیلنڈر کو Ctrl+L سے، بیکار منٹوں کے بعد، یا Windows کے مقفل ہونے پر مقفل کریں۔,"एन्क्रिप्टेड कैलेंडर को Ctrl+L से, निष्क्रिय मिनटों के बाद, या Windows लॉक होने पर लॉक करें।","Kunci kalender terenkripsi dengan Ctrl+L, setelah beberapa menit tidak aktif, atau saat Windows terkunci.","Vergrendel een versleutelde kalender met Ctrl+L, na een paar minuten zonder activiteit of zodra Windows vergrendelt.",ล็อกปฏิทินที่เข้ารหัสด้วย Ctrl+L เมื่อไม่ได้ใช้งานหลายนาที หรือเมื่อ Windows ล็อก
-ShortDescription,Text,"A calendar with optional encryption and encrypted sync, and no account.","ঐচ্ছিক এনক্রিপশন ও এনক্রিপ্ট করা সিঙ্কসহ ক্যালেন্ডার, অ্যাকাউন্ট ছাড়াই।","Kalendář s volitelným šifrováním a šifrovanou synchronizací, bez účtu.","Ein Kalender mit optionaler Verschlüsselung und verschlüsselter Synchronisierung, ohne Konto.","Un calendario con cifrado opcional y sincronización cifrada, sin cuenta.","Un calendrier avec chiffrement facultatif et synchronisation chiffrée, sans compte.","Naptár választható titkosítással és titkosított szinkronizálással, fiók nélkül.","Un calendario con cifratura facoltativa e sincronizzazione cifrata, senza account.",暗号化を選べて、同期も暗号化されるカレンダー。アカウントは不要です。,"Қосымша шифрлауы және шифрланған синхрондауы бар, тіркелгісіз күнтізбе.","En kalender med valgfri kryptering og kryptert synkronisering, uten konto.","Kalendarz z opcjonalnym szyfrowaniem i szyfrowaną synchronizacją, bez konta.","Um calendário com criptografia opcional e sincronização criptografada, sem conta.","Календарь с необязательным шифрованием и зашифрованной синхронизацией, без учётной записи.","İsteğe bağlı şifrelemeli ve şifreli senkronizasyonlu, hesap gerektirmeyen bir takvim.","Календар із необов'язковим шифруванням і зашифрованою синхронізацією, без облікового запису.","Lịch có mã hóa tùy chọn và đồng bộ được mã hóa, không cần tài khoản.",可选择加密的日历，同步也经过加密，不需要账户。,可選擇加密的行事曆，同步也經過加密，不需要帳戶。,"Koledar z izbirnim šifriranjem in šifrirano sinhronizacijo, brez računa.","En kalender med valfri kryptering och krypterad synkronisering, utan konto.","암호화를 선택할 수 있고, 동기화도 암호화되며, 계정이 필요 없는 캘린더입니다.",تقويم بتشفير اختياري ومزامنة مشفّرة، بلا حساب.,"לוח שנה עם הצפנה אופציונלית וסנכרון מוצפן, בלי חשבון.",تقویمی با رمزگذاری اختیاری و همگام‌سازی رمزگذاری‌شده، بدون حساب کاربری.,ایک کیلنڈر جس میں انکرپشن اختیاری ہے اور مطابقت پذیری انکرپٹڈ، بغیر اکاؤنٹ کے۔,"वैकल्पिक एन्क्रिप्शन और एन्क्रिप्टेड सिंक वाला कैलेंडर, बिना अकाउंट के।","Kalender dengan enkripsi opsional dan sinkronisasi terenkripsi, tanpa akun.","Een kalender met optionele versleuteling en versleutelde synchronisatie, zonder account.",ปฏิทินที่เลือกเข้ารหัสได้ ซิงค์แบบเข้ารหัส และไม่ต้องมีบัญชี
+ShortDescription,Text,"A calendar with optional encryption and encrypted sync between your devices.","ঐচ্ছিক এনক্রিপশন এবং আপনার ডিভাইসগুলোর মধ্যে এনক্রিপ্ট করা সিঙ্কসহ একটি ক্যালেন্ডার।","Kalendář s volitelným šifrováním a šifrovanou synchronizací mezi vašimi zařízeními.","Ein Kalender mit optionaler Verschlüsselung und verschlüsselter Synchronisierung zwischen deinen Geräten.","Un calendario con cifrado opcional y sincronización cifrada entre tus dispositivos.","Un calendrier avec chiffrement facultatif et synchronisation chiffrée entre vos appareils.","Naptár választható titkosítással és titkosított szinkronizálással az eszközei között.","Un calendario con cifratura facoltativa e sincronizzazione cifrata tra i tuoi dispositivi.",暗号化を選べて、デバイス間の同期も暗号化されるカレンダー。,"Қосымша шифрлауы және құрылғыларыңыз арасында шифрланған синхрондауы бар күнтізбе.","En kalender med valgfri kryptering og kryptert synkronisering mellom enhetene dine.","Kalendarz z opcjonalnym szyfrowaniem i szyfrowaną synchronizacją między Twoimi urządzeniami.","Um calendário com criptografia opcional e sincronização criptografada entre seus dispositivos.","Календарь с необязательным шифрованием и зашифрованной синхронизацией между вашими устройствами.","İsteğe bağlı şifrelemeli ve cihazlarınız arasında şifreli senkronizasyonlu bir takvim.","Календар із необов'язковим шифруванням і зашифрованою синхронізацією між вашими пристроями.","Lịch có mã hóa tùy chọn và đồng bộ được mã hóa giữa các thiết bị của bạn.",可选择加密的日历，设备之间的同步也经过加密。,可選擇加密的行事曆，裝置之間的同步也經過加密。,"Koledar z izbirnim šifriranjem in šifrirano sinhronizacijo med tvojimi napravami.","En kalender med valfri kryptering och krypterad synkronisering mellan dina enheter.","선택적으로 암호화할 수 있고 기기 간 동기화도 암호화되는 캘린더입니다.",تقويم بتشفير اختياري ومزامنة مشفّرة بين أجهزتك.,"לוח שנה עם הצפנה אופציונלית וסנכרון מוצפן בין המכשירים שלכם.",تقویمی با رمزگذاری اختیاری و همگام‌سازی رمزگذاری‌شده بین دستگاه‌های شما.,ایک کیلنڈر جس میں انکرپشن اختیاری ہے اور آپ کی ڈیوائسز کے درمیان مطابقت پذیری انکرپٹڈ۔,"वैकल्पिक एन्क्रिप्शन और आपके डिवाइसों के बीच एन्क्रिप्टेड सिंक वाला कैलेंडर।","Kalender dengan enkripsi opsional dan sinkronisasi terenkripsi antarperangkat Anda.","Een kalender met optionele versleuteling en versleutelde synchronisatie tussen je apparaten.",ปฏิทินที่เลือกเข้ารหัสได้ และซิงค์แบบเข้ารหัสระหว่างอุปกรณ์ของคุณ
 SearchTerms1,Text,calendar,calendar,calendar,calendar,calendar,calendar,calendar,calendar,calendar,calendar,calendar,calendar,calendar,calendar,calendar,calendar,calendar,calendar,calendar,koledar,kalender,캘린더,calendar,calendar,calendar,calendar,calendar,calendar,kalender,ปฏิทิน
 SearchTerms2,Text,encrypted calendar,encrypted calendar,encrypted calendar,encrypted calendar,encrypted calendar,encrypted calendar,encrypted calendar,encrypted calendar,encrypted calendar,encrypted calendar,encrypted calendar,encrypted calendar,encrypted calendar,encrypted calendar,encrypted calendar,encrypted calendar,encrypted calendar,encrypted calendar,encrypted calendar,šifriran koledar,krypterad kalender,암호화 캘린더,encrypted calendar,encrypted calendar,encrypted calendar,encrypted calendar,encrypted calendar,encrypted calendar,versleutelde kalender,ปฏิทินเข้ารหัส
 SearchTerms3,Text,offline calendar,offline calendar,offline calendar,offline calendar,offline calendar,offline calendar,offline calendar,offline calendar,offline calendar,offline calendar,offline calendar,offline calendar,offline calendar,offline calendar,offline calendar,offline calendar,offline calendar,offline calendar,offline calendar,koledar brez povezave,offlinekalender,오프라인 캘린더,offline calendar,offline calendar,offline calendar,offline calendar,offline calendar,offline calendar,offline kalender,ปฏิทินออฟไลน์

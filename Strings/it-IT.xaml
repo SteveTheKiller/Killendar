@@ -318,7 +318,7 @@
     <sys:String x:Key="Str_About_UpdateNow">Aggiorna</sys:String>
     <sys:String x:Key="Str_About_NotNow">Non ora</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">All'avvio controlla sempre aggiornamenti</sys:String>
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Un calendario senza account e senza telemetria. I tuoi appuntamenti vivono in un unico file sulla tua macchina, cifrato se lo desideri, e si sincronizzano solo se lo attivi. Un'utilità GPLv3 di </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Un calendario con cifratura facoltativa e sincronizzazione cifrata tra i tuoi dispositivi. I tuoi appuntamenti vivono in un unico file sulla tua macchina, cifrato se lo desideri, e si sincronizzano solo se lo attivi. Un'utilità GPLv3 di </sys:String>
     <sys:String x:Key="Str_About_DescB" xml:space="preserve">.</sys:String>
 
     <sys:String x:Key="Str_About_UpdateHeading">Scaricare e installare {0} {1}?</sys:String>

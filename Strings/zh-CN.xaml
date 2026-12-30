@@ -279,7 +279,7 @@
     <sys:String x:Key="Str_About_UpdateNow">更新</sys:String>
     <sys:String x:Key="Str_About_NotNow">以后再说</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">启动时始终检查更新</sys:String>
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">没有账户、没有遥测的日历。你的约会保存在自己电脑上的单个文件里，需要的话还可以加密，只有在你开启同步时才会同步。一个 GPLv3 的 </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">可选择加密的日历，设备之间的同步也经过加密。你的约会保存在自己电脑上的单个文件里，需要的话还可以加密，只有在你开启同步时才会同步。一个 GPLv3 的 </sys:String>
     <sys:String x:Key="Str_About_DescB" xml:space="preserve"> 工具。</sys:String>
 
     <sys:String x:Key="Str_About_UpdateHeading">下载并安装 {0} {1}？</sys:String>

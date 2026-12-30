@@ -279,7 +279,7 @@
     <sys:String x:Key="Str_About_UpdateNow">Aktualisieren</sys:String>
     <sys:String x:Key="Str_About_NotNow">Nicht jetzt</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Beim Start immer nach Updates suchen</sys:String>
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Ein Kalender ohne Konto und ohne Telemetrie. Deine Termine liegen in einer einzigen Datei auf deinem eigenen Rechner, auf Wunsch verschlüsselt, und sie werden nur synchronisiert, wenn du das einschaltest. Ein GPLv3-Werkzeug von </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Ein Kalender mit optionaler Verschlüsselung und verschlüsselter Synchronisierung zwischen deinen Geräten. Deine Termine liegen in einer einzigen Datei auf deinem eigenen Rechner, auf Wunsch verschlüsselt, und sie werden nur synchronisiert, wenn du das einschaltest. Ein GPLv3-Werkzeug von </sys:String>
     <sys:String x:Key="Str_About_DescB" xml:space="preserve">.</sys:String>
 
     <sys:String x:Key="Str_About_UpdateHeading">{0} {1} herunterladen und installieren?</sys:String>

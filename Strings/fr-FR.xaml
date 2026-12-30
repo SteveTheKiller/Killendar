@@ -279,7 +279,7 @@
     <sys:String x:Key="Str_About_UpdateNow">Mettre à jour</sys:String>
     <sys:String x:Key="Str_About_NotNow">Pas maintenant</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Toujours rechercher les mises à jour au démarrage</sys:String>
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Un agenda sans compte et sans télémétrie. Vos rendez-vous vivent dans un seul fichier sur votre propre machine, chiffré si vous le souhaitez, et ils ne se synchronisent que si vous l'activez. Un utilitaire GPLv3 de </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Un calendrier avec chiffrement facultatif et synchronisation chiffrée entre vos appareils. Vos rendez-vous vivent dans un seul fichier sur votre propre machine, chiffré si vous le souhaitez, et ils ne se synchronisent que si vous l'activez. Un utilitaire GPLv3 de </sys:String>
     <sys:String x:Key="Str_About_DescB" xml:space="preserve">.</sys:String>
 
     <sys:String x:Key="Str_About_UpdateHeading">Télécharger et installer {0} {1} ?</sys:String>

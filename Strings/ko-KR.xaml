@@ -339,7 +339,7 @@
     <sys:String x:Key="Str_About_NotNow">나중에</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">시작할 때 항상 확인</sys:String>
     <!-- Tagline is split so the GPLv3 license and the Killer Tools link stay untranslated. -->
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">계정과 원격 분석이 없는 캘린더입니다. 일정은 내 컴퓨터의 파일 하나에 저장되며 원하면 암호화할 수 있고, 동기화는 직접 켠 경우에만 이루어집니다. GPLv3 </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">선택적으로 암호화할 수 있고 기기 간 동기화도 암호화되는 캘린더입니다. 일정은 내 컴퓨터의 파일 하나에 저장되며 원하면 암호화할 수 있고, 동기화는 직접 켠 경우에만 이루어집니다. GPLv3 </sys:String>
     <sys:String x:Key="Str_About_DescB" xml:space="preserve"> 유틸리티입니다.</sys:String>
 
     <!-- Self-update prompt -->

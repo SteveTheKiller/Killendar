@@ -339,7 +339,7 @@
     <sys:String x:Key="Str_About_NotNow">ابھی نہیں</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">شروع ہونے پر ہمیشہ جانچیں</sys:String>
     <!-- Tagline is split so the GPLv3 license and the Killer Tools link stay untranslated. -->
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">ایک کیلنڈر جس میں نہ اکاؤنٹ ہے اور نہ ٹیلی میٹری۔ آپ کی اپائنٹمنٹس آپ ہی کی مشین پر ایک فائل میں رہتی ہیں، چاہیں تو انکرپٹ بھی، اور وہ صرف تب مطابقت پذیر ہوتی ہیں جب آپ یہ سہولت آن کریں۔ ایک GPLv3 </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">ایک کیلنڈر جس میں انکرپشن اختیاری ہے اور آپ کی ڈیوائسز کے درمیان مطابقت پذیری انکرپٹڈ۔ آپ کی اپائنٹمنٹس آپ ہی کی مشین پر ایک فائل میں رہتی ہیں، چاہیں تو انکرپٹ بھی، اور وہ صرف تب مطابقت پذیر ہوتی ہیں جب آپ یہ سہولت آن کریں۔ ایک GPLv3 </sys:String>
     <sys:String x:Key="Str_About_DescB" xml:space="preserve"> یوٹیلیٹی۔</sys:String>
 
     <!-- Self-update prompt -->

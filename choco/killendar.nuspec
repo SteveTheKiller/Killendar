@@ -31,7 +31,7 @@
 - Fourteen themes and thirty languages
 - Also runs on Linux and Android
 - Installs for your account or for all users, or runs portable, as one EXE with no separate runtime to install, and uninstalling keeps your appointments
-- GPLv3, no account, no telemetry. Without sync, the only connection Killendar makes on its own is an update check, which can be turned off
+- GPLv3. Sync pairs your devices with a code, and everything is encrypted before it leaves them. Without sync, the only connection Killendar makes on its own is an update check, which can be turned off
     </description>
     <releaseNotes>https://github.com/SteveTheKiller/Killendar/releases/tag/vREPLACE_VERSION</releaseNotes>
   </metadata>

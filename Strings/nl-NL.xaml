@@ -279,7 +279,7 @@
     <sys:String x:Key="Str_About_UpdateNow">Bijwerken</sys:String>
     <sys:String x:Key="Str_About_NotNow">Niet nu</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Altijd controleren bij opstarten</sys:String>
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Een kalender zonder account en zonder telemetrie. Je afspraken staan in één bestand op je eigen computer, versleuteld als je dat wilt, en worden alleen gesynchroniseerd als je dat aanzet. Een GPLv3-programma van </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Een kalender met optionele versleuteling en versleutelde synchronisatie tussen je apparaten. Je afspraken staan in één bestand op je eigen computer, versleuteld als je dat wilt, en worden alleen gesynchroniseerd als je dat aanzet. Een GPLv3-programma van </sys:String>
     <sys:String x:Key="Str_About_DescB" xml:space="preserve">.</sys:String>
 
     <sys:String x:Key="Str_About_UpdateHeading">{0} {1} downloaden en installeren?</sys:String>
