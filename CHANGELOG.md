@@ -16,6 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, the sync keys stay protected when the key ring isn't available for a moment.
 - On Linux, Copy file in the Killendars window says so when the file couldn't be copied.
 - On Windows, a window that opens maximized shows the Restore button right away.
+- In the Killendars window, F2, Enter and Delete work on the highlighted calendar right away, without a click first.
 - On Linux, the Killendars window says "Show in folder" instead of "Show in Explorer".
 
 ### Changed

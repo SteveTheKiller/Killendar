@@ -28,6 +28,11 @@ namespace Killendar.Tests
         [InlineData("list")]
         public void TextEditingAndListShortcutsKeepTheirOwnActions(string scenario)
             => ScratchUiProcess.Run(typeof(CatalogRenameFixture), scenario);
+
+        // The highlighted row has the keyboard, so F2 works before anything is clicked, and again after a rename.
+        [Fact]
+        public void F2RenamesTheHighlightedRowWithoutAClick()
+            => ScratchUiProcess.Run(typeof(CatalogRenameFixture), "keyboard");
     }
 
     public sealed class CatalogRenameFixture : MarshalByRefObject
@@ -84,6 +89,23 @@ namespace Killendar.Tests
                 try
                 {
                     var list = (ListBox)dialog.FindName("KcList");
+                    if (scenario == "keyboard")
+                    {
+                        foreach (string name in new[] { "First", "Second" })
+                        {
+                            Press(WithTheKeyboard(dialog), Key.F2);
+                            var box = Assert.Single(((StackPanel)((ListBoxItem)list.SelectedItem).Content).Children.OfType<TextBox>());
+                            Assert.Same(box, WithTheKeyboard(dialog));
+                            box.Text = name;
+                            Press(box, Key.Enter);
+                            Assert.Equal(name + ".kcal", ((ListBoxItem)list.SelectedItem).Tag);
+                        }
+                        Press(WithTheKeyboard(dialog), Key.F2);
+                        Press(WithTheKeyboard(dialog), Key.Escape);
+                        Assert.Same(list.SelectedItem, WithTheKeyboard(dialog));
+                        Assert.True(dialog.IsVisible);
+                        return;
+                    }
                     Press(list, Key.F2);
                     var row = (StackPanel)((ListBoxItem)list.SelectedItem).Content;
                     var editor = Assert.Single(row.Children.OfType<TextBox>());
@@ -152,6 +174,9 @@ namespace Killendar.Tests
             dialog.ShowDialog();
             if (interactionFailure != null) ExceptionDispatchInfo.Capture(interactionFailure).Throw();
         }
+
+        // What a key would go to in this window, whether or not the window is the active one.
+        private static UIElement WithTheKeyboard(Window dialog) => FocusManager.GetFocusedElement(dialog) as UIElement ?? dialog;
 
         private static KeyEventArgs Press(UIElement target, Key key)
         {

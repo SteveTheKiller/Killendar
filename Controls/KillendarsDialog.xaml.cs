@@ -40,13 +40,22 @@ namespace Killendar.Controls
             LoadBtn.Content     = ((char)0xE8DA).ToString();
             StorageBtn.Content  = ((char)0xE838).ToString();
 
-            Loaded += (_, _) => Anim.FadeIn(RootBorder);
+            Loaded += (_, _) => { Anim.FadeIn(RootBorder); FocusRow(); };
             DialogFade.Attach(this);
             RefreshList();
         }
 
+        /// <summary>Gives the highlighted row the keyboard, for F2, Enter, Delete and the arrow keys.</summary>
+        private void FocusRow()
+        {
+            KcList.UpdateLayout();   // a row just added can't take the keyboard yet
+            SelectedItem?.Focus();
+        }
+
         private void RefreshList(string? select = null)
         {
+            // The new rows take the keyboard over from the old ones, but never from a button that was just clicked.
+            bool keyboard = KcList.IsKeyboardFocusWithin;
             KcList.Items.Clear();
             string active = EventStore.ActiveFile;
 
@@ -84,6 +93,7 @@ namespace Killendar.Controls
                     KcList.SelectedItem = item;
             }
             DlgStatus.Text = EventStore.DataDir;
+            if (keyboard) FocusRow();
         }
 
         // Selected rows use the SelectionBg/SelectionFg pair, matching the picker rows.
