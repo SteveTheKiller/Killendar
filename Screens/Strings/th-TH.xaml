@@ -1,0 +1,87 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Texts that only the phone and tablet app has. Everything else comes from the Windows app's
+         own files in the Strings folder of the repository. -->
+    <sys:String x:Key="Str_Phone_Back">ย้อนกลับ</sys:String>
+    <sys:String x:Key="Str_Phone_Actions">การทำงาน</sys:String>
+    <sys:String x:Key="Str_Phone_Working">รอสักครู่</sys:String>
+
+    <sys:String x:Key="Str_Phone_Name">ชื่อ</sys:String>
+    <sys:String x:Key="Str_Phone_NeedName">ใส่ชื่อก่อน</sys:String>
+    <sys:String x:Key="Str_Phone_Create">สร้าง</sys:String>
+    <sys:String x:Key="Str_Phone_OpenCopy">เปิด&#8203;สำเนา&#8203;จาก&#8203;คอมพิวเตอร์</sys:String>
+    <sys:String x:Key="Str_Phone_CopyNote">สำเนา&#8203;แยก&#8203;จาก&#8203;ต้นฉบับ สิ่ง&#8203;ที่&#8203;คุณ&#8203;เปลี่ยน&#8203;ที่นี่&#8203;จะ&#8203;ไม่&#8203;กลับ&#8203;ไป&#8203;ที่&#8203;คอมพิวเตอร์&#8203;เอง</sys:String>
+    <sys:String x:Key="Str_Phone_SaveCopy">บันทึกสำเนา</sys:String>
+    <sys:String x:Key="Str_Phone_Share">แชร์</sys:String>
+    <sys:String x:Key="Str_Phone_NoKillendar">ไฟล์นั้นไม่ใช่ Killendar</sys:String>
+    <sys:String x:Key="Str_Phone_OtherFile">ใช้ Killendar อื่น</sys:String>
+
+    <sys:String x:Key="Str_Phone_AllDay">ทั้งวัน</sys:String>
+    <sys:String x:Key="Str_Phone_NewCategory">หมวดหมู่ใหม่</sys:String>
+    <sys:String x:Key="Str_Phone_Category">หมวดหมู่</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteBefore">เร็ว&#8203;ขึ้น&#8203;หนึ่ง&#8203;นาที</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteLater">ช้าลงหนึ่งนาที</sys:String>
+    <sys:String x:Key="Str_Phone_PrevYear">ปีก่อนหน้า</sys:String>
+    <sys:String x:Key="Str_Phone_NextYear">ปีถัดไป</sys:String>
+
+    <!-- The snooze buttons are side by side on a notification, so they have to be short. -->
+    <sys:String x:Key="Str_Phone_Reminder">การเตือน</sys:String>
+    <sys:String x:Key="Str_Phone_Snooze">เลื่อน {0} นาที</sys:String>
+    <sys:String x:Key="Str_Phone_SnoozeHour">เลื่อน 1 ชม.</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOff">การ&#8203;แจ้งเตือน&#8203;ปิด&#8203;อยู่</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOffHint">จะ&#8203;แสดง&#8203;การเตือน&#8203;ไม่ได้&#8203;จนกว่า&#8203;คุณ&#8203;จะ&#8203;อนุญาต</sys:String>
+
+    <sys:String x:Key="Str_Phone_Password">รหัสผ่าน</sys:String>
+    <sys:String x:Key="Str_Phone_PasswordOptional">รหัสผ่าน (ไม่บังคับ)</sys:String>
+    <sys:String x:Key="Str_Phone_ConfirmPassword">ยืนยันรหัสผ่าน</sys:String>
+    <sys:String x:Key="Str_Phone_ShowPassword">แสดงรหัสผ่าน</sys:String>
+    <sys:String x:Key="Str_Phone_HidePassword">ซ่อนรหัสผ่าน</sys:String>
+    <sys:String x:Key="Str_Phone_RemovePassword">ลบ&#8203;รหัสผ่าน&#8203;หรือไม่</sys:String>
+    <sys:String x:Key="Str_Phone_Remove">ลบ</sys:String>
+
+    <sys:String x:Key="Str_Phone_Display">การแสดงผล</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreen">เต็มหน้าจอ</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreenHint">ซ่อน&#8203;แถบ&#8203;สถานะ&#8203;และ&#8203;ปุ่ม&#8203;นำทาง ปัด&#8203;จาก&#8203;ขอบ&#8203;จอ&#8203;เพื่อ&#8203;ดู</sys:String>
+    <sys:String x:Key="Str_Phone_Lock">ล็อก</sys:String>
+    <sys:String x:Key="Str_Phone_LockScreen">ล็อก&#8203;เมื่อ&#8203;หน้าจอ&#8203;ล็อก</sys:String>
+    <sys:String x:Key="Str_Phone_LockAfter">ล็อก&#8203;หลังจาก&#8203;ใช้&#8203;แอป&#8203;อื่น</sys:String>
+    <sys:String x:Key="Str_Phone_AtOnce">ทันที</sys:String>
+    <sys:String x:Key="Str_Phone_OneMinute">หลังจาก 1 นาที</sys:String>
+
+    <sys:String x:Key="Str_Phone_Fingerprint">ปลดล็อก&#8203;ด้วย&#8203;ลายนิ้วมือ</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintHint">รหัสผ่าน&#8203;ของ&#8203;คุณ&#8203;ใช้ได้&#8203;เสมอ&#8203;เช่น&#8203;กัน</sys:String>
+    <sys:String x:Key="Str_Phone_NeedsPassword">เฉพาะ Killendar ที่มีรหัสผ่าน</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintAsk">ใส่&#8203;รหัสผ่าน&#8203;หนึ่ง&#8203;ครั้ง ฮาร์ดแวร์&#8203;ความปลอดภัย&#8203;ของ&#8203;โทรศัพท์&#8203;จะ&#8203;เก็บ&#8203;ไว้&#8203;และ&#8203;ให้&#8203;เฉพาะ&#8203;ลายนิ้วมือ&#8203;ของ&#8203;คุณ</sys:String>
+    <sys:String x:Key="Str_Phone_Continue">ดำเนินการต่อ</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintFailed">โทรศัพท์&#8203;เก็บ&#8203;รหัสผ่าน&#8203;ไม่ได้ การ&#8203;ปลดล็อก&#8203;ด้วย&#8203;ลายนิ้วมือ&#8203;จึง&#8203;ยัง&#8203;ปิด&#8203;อยู่</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintGone">ลายนิ้วมือ&#8203;ใน&#8203;โทรศัพท์&#8203;นี้&#8203;เปลี่ยน&#8203;ไป ใส่รหัสผ่าน แล้ว&#8203;เปิด&#8203;การ&#8203;ปลดล็อก&#8203;ด้วย&#8203;ลายนิ้วมือ&#8203;อีก&#8203;ครั้ง&#8203;ใน&#8203;การตั้งค่า</sys:String>
+    <sys:String x:Key="Str_Phone_UseFingerprint">ใช้ลายนิ้วมือ</sys:String>
+    <sys:String x:Key="Str_Phone_UsePassword">ใช้รหัสผ่าน</sys:String>
+    <sys:String x:Key="Str_Phone_UnlockTitle">ปลดล็อก {0}</sys:String>
+
+    <!-- Instead of the Windows app's texts, which name Windows. -->
+    <sys:String x:Key="Str_Date_FollowWindows">ตามโทรศัพท์</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">ทำซ้ำ&#8203;ตาม&#8203;เขตเวลา&#8203;ที่&#8203;ไฟล์&#8203;กำหนด&#8203;แต่&#8203;โทรศัพท์&#8203;นี้&#8203;ไม่มี จึง&#8203;ใช้&#8203;เวลา&#8203;ของ&#8203;วัน&#8203;แรก: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">, ทำซ้ำ&#8203;ตาม&#8203;เขตเวลา&#8203;ที่&#8203;โทรศัพท์&#8203;นี้&#8203;ไม่มี จึง&#8203;ใช้&#8203;เวลา&#8203;ของ&#8203;วัน&#8203;แรก: {0}</sys:String>
+    <sys:String x:Key="Str_Lbl_DefaultReminder">การเตือน&#8203;ของ&#8203;นัดหมาย&#8203;ใหม่</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">โฟลเดอร์&#8203;ข้อมูล&#8203;สำรอง</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">เลือก&#8203;โฟลเดอร์&#8203;ข้อมูล&#8203;สำรอง</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">เลือก&#8203;โฟลเดอร์&#8203;ก่อน</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">ความถี่</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">ระบบ&#8203;จะ&#8203;สำรอง&#8203;ข้อมูล&#8203;เมื่อ&#8203;คุณ&#8203;ออก&#8203;จาก&#8203;แอป&#8203;และ&#8203;ครั้ง&#8203;ล่าสุด&#8203;ผ่าน&#8203;มา&#8203;นาน&#8203;เท่า&#8203;นี้</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">จำนวน&#8203;สำเนา&#8203;ที่&#8203;เก็บ</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">สำรอง&#8203;ข้อมูล&#8203;ตอน&#8203;นี้</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">สำรอง&#8203;ข้อมูล&#8203;ไป&#8203;ที่ {0} แล้ว</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">ยัง&#8203;ไม่มี&#8203;ข้อมูล&#8203;สำรอง&#8203;ของ&#8203;ปฏิทิน&#8203;นี้&#8203;ใน&#8203;โฟลเดอร์</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">ข้อมูล&#8203;สำรอง&#8203;เปิด&#8203;ด้วย&#8203;รหัสผ่าน&#8203;เดียว&#8203;กับ&#8203;ปฏิทิน</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">ปฏิทิน&#8203;นี้&#8203;ไม่มี&#8203;รหัสผ่าน ใคร&#8203;ที่&#8203;เปิด&#8203;โฟลเดอร์&#8203;ได้&#8203;ก็&#8203;อ่าน&#8203;ข้อมูล&#8203;สำรอง&#8203;ได้</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">นโยบาย&#8203;ความ&#8203;เป็น&#8203;ส่วนตัว</sys:String>
+    <sys:String x:Key="Str_Phone_SyncWith">ซิงค์&#8203;กับ&#8203;อุปกรณ์&#8203;อื่น</sys:String>
+    <sys:String x:Key="Str_Phone_SyncAnother">Killendar นี้&#8203;ซิงค์&#8203;อยู่&#8203;แล้ว สิ่ง&#8203;ที่อยู่&#8203;บน&#8203;อุปกรณ์&#8203;อื่น&#8203;จะ&#8203;ไป&#8203;อยู่&#8203;ใน Killendar ใหม่</sys:String>
+    <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
+    <sys:String x:Key="Str_Sync_NoPassword">Killendar นี้&#8203;ไม่มี&#8203;รหัสผ่าน&#8203;ที่นี่ ใคร&#8203;ที่&#8203;ใช้&#8203;โทรศัพท์&#8203;เครื่อง&#8203;นี้&#8203;ก็&#8203;เปิด&#8203;ได้</sys:String>
+    <sys:String x:Key="Str_Sync_Removed">อุปกรณ์&#8203;นี้&#8203;ถูก&#8203;นำ&#8203;ออก&#8203;จาก&#8203;การ&#8203;ซิงค์&#8203;เมื่อ {0} และ Killendar นี้&#8203;ถูก&#8203;ลบ&#8203;จาก&#8203;ที่นี่&#8203;แล้ว</sys:String>
+    <sys:String x:Key="Str_Sync_RemovedBy">{0} นำ&#8203;อุปกรณ์&#8203;นี้&#8203;ออก&#8203;จาก&#8203;การ&#8203;ซิงค์&#8203;เมื่อ {1} และ Killendar นี้&#8203;ถูก&#8203;ลบ&#8203;จาก&#8203;ที่นี่&#8203;แล้ว</sys:String>
+</ResourceDictionary>

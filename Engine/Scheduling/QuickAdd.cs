@@ -308,9 +308,11 @@ namespace Killendar.Services
         private static DayOfWeek? Weekday(string word, CultureInfo culture)
         {
             var f = culture.DateTimeFormat;
+            // Thai puts its word for day before the name. People write it, Windows' own names lack it and those on Linux and Android have it.
+            string Bare(string name) => name.StartsWith("วัน", StringComparison.Ordinal) ? name.Substring(3) : name;
             for (int d = 0; d < 7; d++)
             {
-                if (Same(word, f.DayNames[d], culture)) return (DayOfWeek)d;
+                if (Same(Bare(word), Bare(f.DayNames[d]), culture)) return (DayOfWeek)d;
                 // A two-letter abbreviation like German "So" is an everyday word, so only longer ones count.
                 string abbr = f.AbbreviatedDayNames[d].TrimEnd('.');
                 if (abbr.Length >= 3 && Same(word, abbr, culture)) return (DayOfWeek)d;

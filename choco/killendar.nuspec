@@ -16,7 +16,7 @@
     <docsUrl>https://github.com/SteveTheKiller/Killendar/blob/main/README.md</docsUrl>
     <bugTrackerUrl>https://github.com/SteveTheKiller/Killendar/issues</bugTrackerUrl>
     <tags>calendar appointments reminders icalendar ics encrypted sqlite portable</tags>
-    <summary>Open-source calendar for Windows with repeating appointments, reminders, color categories, five views, twenty-eight languages and optional encryption.</summary>
+    <summary>Open-source calendar for Windows with repeating appointments, reminders, color categories, five views, thirty languages and optional encryption.</summary>
     <description>Free and open-source encrypted calendar for Windows, for people who want their appointments on their own devices. Killendar keeps each calendar in a single .kcal file.
 
 - See your appointments by month, week, day, agenda, or year, and drag them to another time
@@ -28,7 +28,7 @@
 - Search, undo, restore deleted appointments for 30 days, and keep daily backups that are checked
 - Set time zones per appointment, work hours, templates, and your own color categories
 - Sync between Windows, Linux, and Android, end-to-end encrypted, and off until you turn it on
-- Fourteen themes and twenty-eight languages
+- Fourteen themes and thirty languages
 - Also runs on Linux and Android
 - Installs for your account or for all users, or runs portable, as one EXE with no separate runtime to install, and uninstalling keeps your appointments
 - GPLv3, no account, no telemetry. Without sync, the only connection Killendar makes on its own is an update check, which can be turned off

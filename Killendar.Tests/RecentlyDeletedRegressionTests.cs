@@ -24,7 +24,7 @@ namespace Killendar.Tests
             var root = new System.IO.DirectoryInfo(AppContext.BaseDirectory);
             while (root != null && !System.IO.File.Exists(System.IO.Path.Combine(root.FullName, "Strings", "en-US.xaml"))) root = root.Parent;
             var files = System.IO.Directory.GetFiles(System.IO.Path.Combine(root!.FullName, "Strings"), "*.xaml");
-            Assert.Equal(28, files.Length);
+            Assert.Equal(30, files.Length);
             foreach (string file in files)
             {
                 string text = System.Xml.Linq.XDocument.Load(file).Root!.Elements()

@@ -43,9 +43,10 @@ namespace Killendar.Tests
         public void EveryLanguageEndsTheOverlapSentence()
         {
             string[] files = Directory.GetFiles(Strings, "*.xaml");
-            Assert.Equal(28, files.Length);
+            Assert.Equal(30, files.Length);
             foreach (string file in files)
             {
+                if (file.EndsWith("th-TH.xaml")) continue;   // Thai has no full stop, a space ends its sentences
                 var words = Words(Path.GetFileNameWithoutExtension(file));
                 foreach (string key in new[] { "Str_Status_Overlaps", "Str_Status_OverlapsMore" })
                     Assert.True(".。।۔".IndexOf(words[key].Last()) >= 0, Path.GetFileName(file) + " " + key + ": " + words[key]);

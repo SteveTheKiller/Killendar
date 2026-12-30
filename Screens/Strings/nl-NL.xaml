@@ -1,0 +1,87 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Texts that only the phone and tablet app has. Everything else comes from the Windows app's
+         own files in the Strings folder of the repository. -->
+    <sys:String x:Key="Str_Phone_Back">Terug</sys:String>
+    <sys:String x:Key="Str_Phone_Actions">Acties</sys:String>
+    <sys:String x:Key="Str_Phone_Working">Een ogenblik</sys:String>
+
+    <sys:String x:Key="Str_Phone_Name">Naam</sys:String>
+    <sys:String x:Key="Str_Phone_NeedName">Voer eerst een naam in</sys:String>
+    <sys:String x:Key="Str_Phone_Create">Maken</sys:String>
+    <sys:String x:Key="Str_Phone_OpenCopy">Een kopie van een computer openen</sys:String>
+    <sys:String x:Key="Str_Phone_CopyNote">Een kopie staat los van het origineel. Wat je hier wijzigt, gaat niet vanzelf terug naar de computer.</sys:String>
+    <sys:String x:Key="Str_Phone_SaveCopy">Een kopie opslaan</sys:String>
+    <sys:String x:Key="Str_Phone_Share">Delen</sys:String>
+    <sys:String x:Key="Str_Phone_NoKillendar">Dat bestand is geen Killendar</sys:String>
+    <sys:String x:Key="Str_Phone_OtherFile">Een andere Killendar gebruiken</sys:String>
+
+    <sys:String x:Key="Str_Phone_AllDay">Hele dag</sys:String>
+    <sys:String x:Key="Str_Phone_NewCategory">Nieuwe categorie</sys:String>
+    <sys:String x:Key="Str_Phone_Category">Categorie</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteBefore">Eén minuut eerder</sys:String>
+    <sys:String x:Key="Str_Phone_MinuteLater">Eén minuut later</sys:String>
+    <sys:String x:Key="Str_Phone_PrevYear">Vorig jaar</sys:String>
+    <sys:String x:Key="Str_Phone_NextYear">Volgend jaar</sys:String>
+
+    <!-- The snooze buttons are side by side on a notification, so they have to be short. -->
+    <sys:String x:Key="Str_Phone_Reminder">Herinnering</sys:String>
+    <sys:String x:Key="Str_Phone_Snooze">{0} min uitstellen</sys:String>
+    <sys:String x:Key="Str_Phone_SnoozeHour">1 uur uitstellen</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOff">Meldingen staan uit</sys:String>
+    <sys:String x:Key="Str_Phone_NotifyOffHint">Herinneringen kunnen pas worden getoond als je ze toestaat.</sys:String>
+
+    <sys:String x:Key="Str_Phone_Password">Wachtwoord</sys:String>
+    <sys:String x:Key="Str_Phone_PasswordOptional">Wachtwoord (optioneel)</sys:String>
+    <sys:String x:Key="Str_Phone_ConfirmPassword">Wachtwoord bevestigen</sys:String>
+    <sys:String x:Key="Str_Phone_ShowPassword">Wachtwoord tonen</sys:String>
+    <sys:String x:Key="Str_Phone_HidePassword">Wachtwoord verbergen</sys:String>
+    <sys:String x:Key="Str_Phone_RemovePassword">Het wachtwoord verwijderen?</sys:String>
+    <sys:String x:Key="Str_Phone_Remove">Verwijderen</sys:String>
+
+    <sys:String x:Key="Str_Phone_Display">Weergave</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreen">Volledig scherm</sys:String>
+    <sys:String x:Key="Str_Phone_FullScreenHint">Verbergt de statusbalk en de navigatieknoppen. Veeg vanaf de rand om ze te zien.</sys:String>
+    <sys:String x:Key="Str_Phone_Lock">Vergrendelen</sys:String>
+    <sys:String x:Key="Str_Phone_LockScreen">Vergrendelen als het scherm vergrendelt</sys:String>
+    <sys:String x:Key="Str_Phone_LockAfter">Vergrendelen na tijd in een andere app</sys:String>
+    <sys:String x:Key="Str_Phone_AtOnce">Meteen</sys:String>
+    <sys:String x:Key="Str_Phone_OneMinute">Na 1 minuut</sys:String>
+
+    <sys:String x:Key="Str_Phone_Fingerprint">Ontgrendelen met vingerafdruk</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintHint">Je wachtwoord werkt ook altijd.</sys:String>
+    <sys:String x:Key="Str_Phone_NeedsPassword">Alleen voor een Killendar met een wachtwoord.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintAsk">Voer het wachtwoord één keer in. De beveiligde hardware van de telefoon bewaart het en geeft het alleen vrij voor je vingerafdruk.</sys:String>
+    <sys:String x:Key="Str_Phone_Continue">Doorgaan</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintFailed">De telefoon kon het wachtwoord niet bewaren. Ontgrendelen met vingerafdruk blijft uit.</sys:String>
+    <sys:String x:Key="Str_Phone_FingerprintGone">De vingerafdrukken op deze telefoon zijn gewijzigd. Voer je wachtwoord in en zet ontgrendelen met vingerafdruk daarna weer aan in de instellingen.</sys:String>
+    <sys:String x:Key="Str_Phone_UseFingerprint">Vingerafdruk gebruiken</sys:String>
+    <sys:String x:Key="Str_Phone_UsePassword">Wachtwoord gebruiken</sys:String>
+    <sys:String x:Key="Str_Phone_UnlockTitle">{0} ontgrendelen</sys:String>
+
+    <!-- Instead of the Windows app's texts, which name Windows. -->
+    <sys:String x:Key="Str_Date_FollowWindows">Telefoon volgen</sys:String>
+    <sys:String x:Key="Str_Imp_PvZone">Herhaling in een tijdzone die in het bestand staat maar niet op deze telefoon, dus de tijden van de eerste datum blijven: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ImportZone">. Herhaling in een tijdzone die deze telefoon niet kent, tijden van de eerste datum behouden: {0}</sys:String>
+    <sys:String x:Key="Str_Lbl_DefaultReminder">Herinnering bij nieuwe afspraken</sys:String>
+    <sys:String x:Key="Str_Phone_BkFolder">Back-upmap</sys:String>
+    <sys:String x:Key="Str_Phone_BkPickFolder">Kies de back-upmap</sys:String>
+    <sys:String x:Key="Str_Phone_BkNoFolder">Kies eerst een map.</sys:String>
+    <sys:String x:Key="Str_Phone_BkHowOften">Hoe vaak</sys:String>
+    <sys:String x:Key="Str_Phone_BkWhen">Er wordt een back-up gemaakt als je de app verlaat en de laatste zo oud is.</sys:String>
+    <sys:String x:Key="Str_Phone_BkKeep">Kopieën bewaren</sys:String>
+    <sys:String x:Key="Str_Phone_BkNow">Nu een back-up maken</sys:String>
+    <sys:String x:Key="Str_Phone_BkDone">Back-up gemaakt in {0}</sys:String>
+    <sys:String x:Key="Str_Phone_BkEmpty">Nog geen back-ups van deze kalender in de map.</sys:String>
+    <sys:String x:Key="Str_Phone_BkLocked">Een back-up opent met hetzelfde wachtwoord als de kalender.</sys:String>
+    <sys:String x:Key="Str_Phone_BkPlain">Deze kalender heeft geen wachtwoord, dus iedereen die de map kan openen, kan de back-ups lezen.</sys:String>
+    <sys:String x:Key="Str_Phone_PrivacyPolicy">Privacybeleid</sys:String>
+    <sys:String x:Key="Str_Phone_SyncWith">Synchroniseren met een ander apparaat</sys:String>
+    <sys:String x:Key="Str_Phone_SyncAnother">Deze Killendar wordt al gesynchroniseerd. Wat op het andere apparaat staat, komt in een nieuwe.</sys:String>
+    <!-- Instead of the desktop's. A phone deletes what it is not supposed to have anymore. -->
+    <sys:String x:Key="Str_Sync_NoPassword">Deze Killendar heeft hier geen wachtwoord. Iedereen die deze telefoon gebruikt, kan hem openen.</sys:String>
+    <sys:String x:Key="Str_Sync_Removed">Dit apparaat is op {0} uit de synchronisatie verwijderd. Deze Killendar is hier verwijderd.</sys:String>
+    <sys:String x:Key="Str_Sync_RemovedBy">{0} heeft dit apparaat op {1} uit de synchronisatie verwijderd. Deze Killendar is hier verwijderd.</sys:String>
+</ResourceDictionary>

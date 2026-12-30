@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.1.0] - Unreleased
 
-2.1.0 makes the icons beside the calendar larger and sharper, and keeps sync from losing a change when a PC's disk was copied.
+2.1.0 adds Dutch and Thai, makes the icons beside the calendar larger and sharper, and keeps sync from losing a change when a PC's disk was copied.
 
 ### Fixed
 
@@ -25,6 +25,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Windows and Linux, headings in Trash Polka stand on a highlighter stroke in a bold color, which makes them easy to read over the artwork.
 - On Windows and Linux, the headings in the Sync window are in Killer Sans, as on Android.
 - On Windows and Linux, About shows the SHA-256 in one line.
+
+### Added
+
+- Dutch and Thai, which makes 30 languages.
 
 ## [2.0.2] - 2026-12-28
 

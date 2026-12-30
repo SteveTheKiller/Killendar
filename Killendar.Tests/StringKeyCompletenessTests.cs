@@ -22,7 +22,7 @@ namespace Killendar.Tests
             var keys = LocKeys(root);
             Assert.NotEmpty(keys);
             var locales = Directory.GetFiles(Path.Combine(root, "Strings"), "*.xaml");
-            Assert.Equal(28, locales.Length);
+            Assert.Equal(30, locales.Length);
             var missing = new List<string>();
             foreach (string locale in locales)
             {
@@ -49,7 +49,7 @@ namespace Killendar.Tests
         public void TheAboutSentenceHasASpaceBeforeItsLink()
         {
             var sentences = Texts("Strings").Where(t => Key(t.Text) == "Str_About_DescA").ToArray();
-            Assert.Equal(28, sentences.Length);
+            Assert.Equal(30, sentences.Length);
             Assert.Empty(sentences.Where(t => !t.Text.Value.EndsWith(" ") || !IsKept(t.Text)).Select(t => t.File));
         }
 
@@ -59,7 +59,7 @@ namespace Killendar.Tests
         {
             string[] themes = ["Dark", "Light", "Black", "Blood", "Greed", "Decay", "Mourning", "TrashPolka"];
             var names = Texts("Strings").Where(t => themes.Any(theme => Key(t.Text) == "Str_Theme_" + theme)).ToArray();
-            Assert.Equal(28 * themes.Length, names.Length);
+            Assert.Equal(30 * themes.Length, names.Length);
             var english = names.Where(t => t.File == "en-US.xaml").ToDictionary(t => Key(t.Text)!, t => t.Text.Value);
             Assert.Empty(names.Where(t => t.File != "en-US.xaml" && t.Text.Value == english[Key(t.Text)!]).Select(t => $"{t.File}: {t.Text.Value}"));
         }

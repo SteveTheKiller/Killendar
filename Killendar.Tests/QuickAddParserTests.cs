@@ -240,6 +240,10 @@ namespace Killendar.Tests
             "आज", "कल", "अगले", "स्थान", "अवधि", "पूरा दिन", "दोपहर 12 बजे")]
         [InlineData("id-ID", "makan siang dengan Dave jum 12:30 di Mel's", "makan siang dengan Dave", "Mel's",
             "hari ini", "besok", "depan", "di", "selama", "sepanjang hari", "tengah hari")]
+        [InlineData("nl-NL", "lunch met Dave vrijdag 12:30 bij Mel's", "lunch met Dave", "Mel's",
+            "vandaag", "morgen", "volgende", "bij", "voor", "hele dag", "middag")]
+        [InlineData("th-TH", "กินข้าวกับเดฟ วันศุกร์ 12:30 ที่ ร้านเมล", "กินข้าวกับเดฟ", "ร้านเมล",
+            "วันนี้", "พรุ่งนี้", "สัปดาห์หน้า", "ที่", "นาน", "ทั้งวัน", "เที่ยง")]
         public void TheHintsExampleReadsBack(string culture, string text, string title, string place,
             string today, string tomorrow, string next, string at, string forWord, string allDay, string noon)
         {

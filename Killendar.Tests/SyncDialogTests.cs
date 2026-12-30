@@ -44,7 +44,7 @@ namespace Killendar.Tests
         {
             var all = SyncSentences.Keys.Concat(SyncDesk.Keys).Concat(SyncDialog.Keys).Concat(SyncSheet.Keys.Select(k => new KeyValuePair<string, int>(k, 0)))
                 .Concat([new("Str_Sync_Locked", 1), new("Str_Sync_NoPassword", 0)]).ToArray(); Assert.Equal(all.Length, all.Select(k => k.Key).Distinct().Count());
-            var files = Directory.GetFiles(Path.Combine(KitTestHost.Root(), "Strings"), "*.xaml"); Assert.Equal(28, files.Length); var wrong = new List<string>();
+            var files = Directory.GetFiles(Path.Combine(KitTestHost.Root(), "Strings"), "*.xaml"); Assert.Equal(30, files.Length); var wrong = new List<string>();
             foreach (string file in files)
             {
                 XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml"; string language = Path.GetFileNameWithoutExtension(file);
@@ -223,7 +223,7 @@ namespace Killendar.Tests
                 }
                 // Chinese and Japanese go on in the next line after any letter.
                 bool anywhere = LocaleManager.LanguageTag is "ja-JP" or "zh-CN" or "zh-TW";
-                foreach (string word in text.TextWrapping == TextWrapping.NoWrap ? [text.Text] : anywhere ? [] : text.Text.Split(' ', '\n', '-', '/'))
+                foreach (string word in text.TextWrapping == TextWrapping.NoWrap ? [text.Text] : anywhere ? [] : text.Text.Split(' ', '\n', '-', '/', '\u200B'))
                     // No letter is wider than twice its height, so a short word needs no measuring, which takes the most time here.
                     if (word.Length * text.FontSize * 2 > text.ActualWidth && Wide(word) > text.ActualWidth + 1) yield return $"cut: \"{word}\" is {Wide(word):0} wide and has {text.ActualWidth:0}";
             }

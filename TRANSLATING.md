@@ -23,11 +23,13 @@ Each language is a single XAML `ResourceDictionary` in the `Strings/` folder, na
 - `Strings/kk-KZ.xaml` - Kazakh
 - `Strings/ko-KR.xaml` - Korean (machine translation, review welcome)
 - `Strings/nb-NO.xaml` - Norwegian Bokmål
+- `Strings/nl-NL.xaml` - Dutch (machine translation, review welcome)
 - `Strings/pl-PL.xaml` - Polish
 - `Strings/pt-BR.xaml` - Brazilian Portuguese
 - `Strings/ru-RU.xaml` - Russian
 - `Strings/sl-SI.xaml` - Slovenian
 - `Strings/sv-SE.xaml` - Swedish (machine translation, review welcome)
+- `Strings/th-TH.xaml` - Thai (machine translation, review welcome)
 - `Strings/tr-TR.xaml` - Turkish
 - `Strings/uk-UA.xaml` - Ukrainian
 - `Strings/ur-PK.xaml` - Urdu (machine translation, review welcome)

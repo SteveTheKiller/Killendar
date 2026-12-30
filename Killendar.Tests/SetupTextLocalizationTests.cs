@@ -95,7 +95,7 @@ namespace Killendar.Tests
         public void EveryStringFileLoadsAndKeepsTheEnglishPlaceholders()
         {
             var files = Directory.GetFiles(Path.Combine(Root(), "Strings"), "*.xaml");
-            Assert.Equal(28, files.Length);
+            Assert.Equal(30, files.Length);
             var dictionaries = new Dictionary<string, ResourceDictionary>();
             Exception? failure = null;
             // A string file that does not parse is dropped silently at run time and the whole

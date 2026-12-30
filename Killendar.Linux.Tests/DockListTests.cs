@@ -48,7 +48,7 @@ namespace Killendar.Linux.Tests
             Assert.Equal("new;today;search;exit;", groups["Desktop Entry"]["Actions"]);
             Assert.Equal(Actions.Length + 1, groups.Count);
             string[] languages = Directory.GetFiles(Path.Combine(Repository(), "Strings"), "*.xaml");
-            Assert.Equal(28, languages.Length);
+            Assert.Equal(30, languages.Length);
             foreach (var (id, text, argument) in Actions)
             {
                 var group = groups["Desktop Action " + id];
