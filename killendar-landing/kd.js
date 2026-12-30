@@ -90,8 +90,8 @@
   // ---- Accent ----
 
   // Text on an accent fill uses white or near-black, whichever contrasts more with that fill.
-  // Swatches and filled buttons use a deeper red than the dark red accent text, which stays light for contrast.
-  var FILL = { '#FF7C77': '#EA524C' };
+  // Three accents are drawn lighter as text, for contrast. Swatches and filled buttons use the app's own color.
+  var FILL = { '#FF7C77': '#EA524C', '#FF3131': '#FF2929', '#C34AFF': '#BD37FF' };
   function fillOf(hex) { return FILL[String(hex).toUpperCase()] || hex; }
   function readableOn(hex) {
     var lum = function (h) { var c = [1, 3, 5].map(function (i) { var v = parseInt(h.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };

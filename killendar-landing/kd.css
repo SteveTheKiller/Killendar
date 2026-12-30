@@ -115,8 +115,8 @@ html[data-theme="light"] .page-title { text-shadow: none; }
 .swatch:hover { transform: scale(1.15); }
 .swatch[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
 .swatch::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--sw-accent); }
-.sw-dark { background:#1c1c1c; --sw-accent:#FF7C77; } .sw-light { background:#cccccc; --sw-accent:#931A1A; }
-.sw-black { background:#000; --sw-accent:#FF3131; } .sw-blood { background:#240c0d; --sw-accent:#f8c99e; }
+.sw-dark { background:#1c1c1c; --sw-accent:#EA524C; } .sw-light { background:#cccccc; --sw-accent:#FF6F61; }
+.sw-black { background:#000; --sw-accent:#FF2929; } .sw-blood { background:#240c0d; --sw-accent:#f8c99e; }
 .sw-greed { background:#002115; --sw-accent:#e0d49a; } .sw-cyanotic { background:#001a28; --sw-accent:#e0d49a; }
 .sw-ectoplasm { background:#5e1764; --sw-accent:#ead900; } .sw-decay { background:#403f3b; --sw-accent:#d1c8aa; }
 .sw-malaise { background:#563343; --sw-accent:#ffb199; } .sw-sepulchre { background:#3a352f; --sw-accent:#8ccac8; }
