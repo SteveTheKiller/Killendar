@@ -34,6 +34,7 @@ namespace Killendar.Controls
         private const double Gap = 3;
 
         private readonly List<RadioButton> _known = new();
+        private readonly HashSet<RadioButton> _heard = new();
         private RadioButton? _picked;
         private bool? _dressed;
         private double _fromStart, _fromEnd;
@@ -46,8 +47,21 @@ namespace Killendar.Controls
         {
             Padding = new Thickness(2);
             HorizontalAlignment = HorizontalAlignment.Left;
-            // The words of a choice follow a change of its state by themselves, and the piece is drawn here.
-            this.IsEnabledChanged += (_, _) => Place();
+            this.IsEnabledChanged += (_, _) => { Fade(); Place(); };
+        }
+
+        // Off, the track, its piece and its words fade as one, as a button does. A single choice that is off fades alone.
+        private void Fade()
+        {
+            bool cut = IsCut, whole = cut && !CanBeClicked;
+            SetFaded(this, whole);
+            foreach (RadioButton choice in _known) SetFaded(choice, cut && !whole && !choice.IsEnabled);
+        }
+
+        private static void SetFaded(UIElement on, bool faded)
+        {
+            double wanted = faded ? 0.5 : 1;
+            if (on.Opacity != wanted) on.Opacity = wanted;
         }
 
         // ---- the choices ---------------------------------------------------------------------------------------------
@@ -81,7 +95,9 @@ namespace Killendar.Controls
                 choice.Checked += Moved;
                 choice.Unchecked -= Left;
                 choice.Unchecked += Left;
+                if (_heard.Add(choice)) choice.IsEnabledChanged += (_, _) => Fade();
             }
+            Fade();
         }
 
         // The one that was just picked, whatever the others say: on Linux the one before it is still on at this moment.
@@ -216,9 +232,6 @@ namespace Killendar.Controls
         protected override void OnRender(DrawingContext dc)
         {
             if (!IsCut || RenderSize.Width <= 0) { base.OnRender(dc); return; }
-            // Off, the track and its piece are faded as a button is. The words fade with their own choices.
-            bool faded = !CanBeClicked;
-            if (faded) dc.PushOpacity(0.5);
             base.OnRender(dc);
             if (Piece() is { } piece && TryFindResource("SelectionBg") is Brush fill)
             {
@@ -230,7 +243,6 @@ namespace Killendar.Controls
                 if (TryFindResource("CutEdgeBrush") is Brush rim)
                     dc.DrawGeometry(rim, null, CutTab.Shape(new Point(piece[3].X, piece[3].Y - line), new Point(piece[2].X, piece[2].Y - line), piece[2], piece[3]));
             }
-            if (faded) dc.Pop();
         }
     }
 }

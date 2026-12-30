@@ -2163,7 +2163,7 @@
 
     <!-- One choice of a SlideSwitch (Controls/SlideSwitch.cs), which gives it this style itself. It is only
          words, once for beside the sliding piece and once in the selection's color for on it. The switch
-         draws the piece and clips the two. Under the pointer a word takes the full text color. -->
+         draws the piece, clips the two and fades what is off. Under the pointer a word takes the full text color. -->
     <Style x:Key="SlideSegment" TargetType="RadioButton">
         <Setter Property="Foreground" Value="{DynamicResource SlideTextBrush}"/>
         <Setter Property="FontSize" Value="12"/>
@@ -2172,7 +2172,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
-                    <Grid x:Name="Whole" Background="Transparent">
+                    <Grid Background="Transparent">
                         <Border x:Name="Words">
                             <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
@@ -2183,9 +2183,6 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
-                        </Trigger>
-                        <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="Whole" Property="Opacity" Value="0.5"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
