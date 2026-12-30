@@ -640,6 +640,8 @@ namespace Killendar.Screens
         // ---- The panel ----
 
         internal bool IsWide => Bounds.Width >= TabletWidth && Bounds.Height + _keyboard >= TabletHeight;
+        /// <summary>A phone on its side, or half of a screen.</summary>
+        internal bool IsLow => Bounds.Height + _keyboard < TabletHeight;
         internal bool IsPanelOpen => _panelOpen;
 
         private double Wide => Math.Min(Math.Min(PanelWidth + Safe.Left, Math.Max(300, Bounds.Width * 0.85)), Math.Max(0, Bounds.Width - 44));

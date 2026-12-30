@@ -12,7 +12,11 @@ namespace Killendar.Screens
     internal sealed class SidePanel(AppView app) : Surface
     {
         private const double RailWidth = 50, Tool = 46;
-        private Tap? _books, _sign;
+        // A chevron leaves a third of its box empty and a gear a sixth, so it takes more to look as large.
+        private const double RailIcon = 40, HeadIcon = 36, Arrow = 48;
+        private const double Apart = 56, Together = 46;
+        private Tap? _lock, _books, _sign;
+        private StackPanel? _rail;
         private (string, SyncTone)? _signed;
 
         private Kit K => app.Kit;
@@ -38,8 +42,8 @@ namespace Killendar.Screens
             var head = new DockPanel { Margin = new(10, 0, 0, 0) };
             foreach (var tool in new[]
             {
-                K.IconButton(has ? "lock" : "unlock", W[has ? "Lock_Change" : "Pw_SetHead"], () => app.Show(new PasswordPage(app)), 19, Tool),
-                _books = K.IconButton("books", W["TT_Killendars"], () => app.Show(new FilesPage(app)), 19, Tool),
+                _lock = K.IconButton(has ? "lock" : "unlock", W[has ? "Lock_Change" : "Pw_SetHead"], () => app.Show(new PasswordPage(app)), HeadIcon, Tool),
+                _books = K.IconButton("books", W["TT_Killendars"], () => app.Show(new FilesPage(app)), HeadIcon, Tool),
             }) { DockPanel.SetDock(tool, Dock.Right); head.Children.Add(tool); }
             head.Children.Add(about);
 
@@ -60,7 +64,7 @@ namespace Killendar.Screens
             list.Children.Add(add);
             foreach (var kind in Enum.GetValues<ViewKind>()) list.Children.Add(View(kind));
 
-            var rail = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom };
+            var rail = _rail = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom };
             foreach (var (icon, name, action) in new (string, string, Action)[]
             {
                 ("import", W["Dlg_ImportTitle"], () => _ = Transfer.Pick(app)),
@@ -74,12 +78,12 @@ namespace Killendar.Screens
                 ("language", W["TT_Language"], () => Dialogs.Language(app)),
                 ("theme", W["TT_Theme"], () => Dialogs.Theme(app)),
                 ("settings", W["Settings_Title"], () => app.Show(new SettingsPage(app))),
-            }) rail.Children.Add(K.IconButton(icon, name, action, 21, 46));
+            }) rail.Children.Add(K.IconButton(icon, name, action, RailIcon, Together));
 
             var all = new Grid { ColumnDefinitions = new("*," + RailWidth.ToString(CultureInfo.InvariantCulture)), RowDefinitions = new("52,*") };
             void Put(Control control, int row, int column) { Grid.SetRow(control, row); Grid.SetColumn(control, column); all.Children.Add(control); }
             Put(head, 0, 0);
-            Put(K.IconButton("left", W["TT_PanelHide"], () => app.ClosePanel(), 15), 0, 1);
+            Put(K.IconButton("left", W["TT_PanelHide"], () => app.ClosePanel(), Arrow), 0, 1);
             Put(Dialogs.Scroll(list), 1, 0);
             Put(Dialogs.Scroll(rail), 1, 1);
             ((ScrollViewer)all.Children[^1]).VerticalAlignment = VerticalAlignment.Bottom;
@@ -124,8 +128,12 @@ namespace Killendar.Screens
         internal void Place()
         {
             Padding = new(app.Safe.Left, app.HeadTop, 0, app.Safe.Bottom);
+            // The buttons grow and not the gaps, so that a finger never lands between two of them.
+            foreach (var tool in _rail?.Children ?? []) tool.MinHeight = app.IsLow ? Together : Apart;
             // A camera in the line goes between its two tools.
             if (_books != null) _books.Margin = new(0, 0, app.Hole is { } hole ? Math.Max(0, Width - RailWidth - Tool - hole.Left) : 0, 0);
+            // The lock is drawn further from it where it would touch it, as far as the arrow leaves room.
+            if (_lock?.Content is Control sign) sign.RenderTransform = new TranslateTransform(app.Hole is { } camera ? Math.Clamp(camera.Right - (Width - RailWidth - Tool), 0, 10) : 0, 0);
         }
     }
 }
