@@ -614,6 +614,9 @@
     <sys:String x:Key="Str_Sidebar">SIDEBAR</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Left</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Right</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Small</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Medium</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Large</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Autohide rail</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Move sidebar left / right</sys:String>
     <sys:String x:Key="Str_KS_Hand">Drag the calendar to other dates</sys:String>

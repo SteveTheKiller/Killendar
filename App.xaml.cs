@@ -256,6 +256,7 @@ namespace Killendar
             // default palette. With nothing saved this lands on Dark + Red.
             Services.ThemeManager.Initialize();
             Services.FilmGrain.Initialize();   // the Film Grain choice, which outranks the theme
+            Shell.RailSizes.Init();
 
             // Capture the regional week start before the selected interface locale changes the
             // process culture used for generated month and weekday names.

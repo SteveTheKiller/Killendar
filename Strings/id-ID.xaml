@@ -613,6 +613,9 @@
     <sys:String x:Key="Str_Sidebar">BILAH SISI</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Kiri</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Kanan</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Kecil</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Sedang</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Besar</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Sembunyikan ikon otomatis</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Pindahkan bilah sisi ke kiri / kanan</sys:String>
     <sys:String x:Key="Str_KS_Hand">Seret kalender ke tanggal lain</sys:String>

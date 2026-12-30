@@ -547,6 +547,9 @@
     <sys:String x:Key="Str_Sidebar">PASEK BOCZNY</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Lewa</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Prawa</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Małe</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Średnie</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Duże</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Automatycznie ukrywaj ikony</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Przesuń pasek boczny w lewo/w prawo</sys:String>
     <sys:String x:Key="Str_KS_Hand">Przeciągnij kalendarz do innych dat</sys:String>

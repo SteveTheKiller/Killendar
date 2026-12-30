@@ -48,6 +48,7 @@ public partial class App : Application
             ThemeManager.Apply(theme);
             if (Option("accent") is { } accent) ThemeManager.ApplyAccent(theme, Enum.Parse<Accent>(accent));
         }
+        Shell.RailSizes.Init();
         FollowThemeVariant();
         ThemeManager.ThemeChanged += FollowThemeVariant;
         KillerFamily.Compat.TreeExtensions.TrackInput();

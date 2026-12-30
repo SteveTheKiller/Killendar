@@ -45,6 +45,10 @@ namespace Killendar.Shell
             return false;
         }
 
+        private void SizeWindowMinimum() =>
+            (MinWidth, MinHeight) = ClampMinSize(_sidebarOpen ? OpenMinWidth : ClosedMinWidth,
+                (ChromeHeight + BaseContentMinHeight) * _appScale, CurrentWorkArea());
+
         partial void ApplyAppScaleTo(double scale, ref bool handled)
         {
             ScaleHost.UseLayoutRounding = scale == 1.0;
@@ -56,8 +60,7 @@ namespace Killendar.Shell
             QueueTitleBarSize();
             FitReminders();
 
-            (MinWidth, MinHeight) = ClampMinSize(_sidebarOpen ? OpenMinWidth : ClosedMinWidth,
-                (ChromeHeight + BaseContentMinHeight) * scale, CurrentWorkArea());
+            SizeWindowMinimum();
 
             if (WindowState == WindowState.Normal)
             {

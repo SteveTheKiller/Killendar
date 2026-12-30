@@ -537,6 +537,9 @@
     <sys:String x:Key="Str_Sidebar">ZIJBALK</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Links</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Rechts</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Klein</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Middelgroot</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Groot</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Balk autom. verbergen</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Zijbalk naar links / rechts</sys:String>
     <sys:String x:Key="Str_KS_Hand">De kalender naar andere datums slepen</sys:String>

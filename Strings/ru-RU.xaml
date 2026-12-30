@@ -615,6 +615,9 @@
     <sys:String x:Key="Str_Sidebar">БОКОВАЯ ПАНЕЛЬ</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Слева</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Справа</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Мелкие</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Средние</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Крупные</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Автоматически скрывать значки</sys:String>
     <sys:String x:Key="Str_KS_SidebarSide">Перемещение боковой панели влево / вправо</sys:String>
     <sys:String x:Key="Str_KS_Hand">Перетащить календарь к другим датам</sys:String>

@@ -10,7 +10,7 @@ namespace Killendar.Shell
         private const string RailAutohideKey = "SidebarRailAutohide";
 
         /// <summary>The rail's width, in the units of ScaleHost, which the app size scales as a whole.</summary>
-        private const double RailWidth = 32;
+        private static double RailWidth => RailSizes.Width;
 
         private RailAutohide? _railAutohide;
         private RailAutohide Autohide => _railAutohide ??=
@@ -51,6 +51,24 @@ namespace Killendar.Shell
             Settings.Set(RailAutohideKey, RailAutohides ? "0" : "1");
             if (RailAutohides) HideRail(shown: true);
             else ShowRail();
+        }
+
+        private void InitRailSize()
+        {
+            if (!RailAway) RailCol.Width = new GridLength(RailWidth);
+            RailSizes.Changed += ResizeRail;
+            Closed += (_, _) => RailSizes.Changed -= ResizeRail;
+        }
+
+        /// <summary>Another size was picked on the rail's menu. The panel keeps its width, and the calendar gives or takes the
+        /// difference.</summary>
+        private void ResizeRail()
+        {
+            bool away = RailAway;
+            if (away) Autohide.Release();   // it took the old width when it folded
+            RailCol.Width = new GridLength(RailWidth);
+            if (away) HideRail(shown: true);
+            SizeWindowMinimum();
         }
 
         private void InsetCalendar()
