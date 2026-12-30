@@ -22,6 +22,7 @@ namespace Killendar
         static App()
         {
             KillerFamily.Controls.SelectedWords.DrawOverSelection();
+            Controls.SharpEdges.Install();
             KillerFamily.Controls.CardBuilder.LineScroll = clip =>
             {
                 Controls.TabTitleScroll.SetHoverSource(clip, clip);
