@@ -58,6 +58,7 @@ namespace Killendar.Shell
 #endif
             InitSidebarResize();
             InitSidebarSide();   // SidebarDock.cs - left or right of the calendar
+            InitRailToggle();   // SidebarAutohide.cs
             InitRailOrder();
             AttachAutoLock();   // Lock.cs - idle and Windows locks
             InitReminderField();   // ReminderField.cs

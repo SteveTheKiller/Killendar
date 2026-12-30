@@ -413,7 +413,8 @@
                          chrome tier's own brush and grain show through, with no border of its own. -->
                     <Border x:Name="RailHost" Grid.Column="1" Background="Transparent"
                             MouseRightButtonUp="SidebarArea_MouseRightButtonUp">
-                        <Grid Margin="2,0,2,0">
+                        <!-- The free part above the icons is the chevron's too (RailToggle.cs). -->
+                        <Grid x:Name="RailGrid" Background="Transparent">
                             <!-- E76C/E76B, centered with no lean, so the glyph has the
                                  same space to the grab handle as to the calendar card. -->
                             <Button x:Name="SidebarToggleBtn" Style="{StaticResource RailButton}"

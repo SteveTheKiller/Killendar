@@ -16,6 +16,14 @@ namespace Killendar.Shell
         private RailAutohide Autohide => _railAutohide ??=
             new RailAutohide(ScaleHost, ContentPane, () => RailWidth, RailHost) { Ground = ContentChrome };
 
+        private RailToggle _railToggle = null!;
+
+        /// <summary>The free part of the rail opens and closes the panel, as its chevron does.</summary>
+        private void InitRailToggle() => _railToggle = new RailToggle(RailGrid, SidebarToggleBtn, () => RailStack)
+        {
+            JustOut = () => _railAutohide?.JustOut == true,
+        };
+
         private static bool RailAutohides => Settings.Get(RailAutohideKey) == "1";
         private bool RailAway => _railAutohide?.Away == true;
 

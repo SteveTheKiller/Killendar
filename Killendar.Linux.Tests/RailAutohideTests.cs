@@ -119,6 +119,66 @@ namespace Killendar.Linux.Tests
             Assert.Equal(new[] { true, false, true }, open);
         });
 
+        [Theory]
+        [InlineData("Left", 1.0)]
+        [InlineData("Right", 1.25)]
+        public Task TheFreePartOfTheRailOpensAndClosesThePanel(string side, double scale) => On(side, scale, false, async (real, window) =>
+        {
+            async Task Press(string near, double below)
+            {
+                var from = Place(window, near);
+                var at = new Point(Place(window, "RailHost").Center.X, from.Top + below * scale);
+                window.MouseMove(at); window.MouseDown(at, MouseButton.Left); window.MouseUp(at, MouseButton.Left);
+                await Wait(900);
+            }
+            await Press("SidebarToggleBtn", 90);
+            Assert.Equal("1", Settings.Get("AppointmentSidebarOpen"));
+            await Press("RailStack", -4);
+            Assert.Equal("1", Settings.Get("AppointmentSidebarOpen"));   // right above the first icon
+            await Press("RailStack", -14);
+            Assert.Equal("0", Settings.Get("AppointmentSidebarOpen"));
+            await Press("SidebarToggleBtn", 14);
+            Assert.Equal("1", Settings.Get("AppointmentSidebarOpen"));   // the chevron itself, once
+        });
+
+        [Fact]
+        public Task AClickOnTheCalendarDoesNotOpenThePanelBecauseTheRailSlidUnderIt() => On("Left", 1, true, async (real, window) =>
+        {
+            var at = new Point(3, Place(window, "ContentPane").Top + 120);
+            window.MouseMove(new(at.X, at.Y + 1)); window.MouseMove(at);
+            for (int i = 0; i < 100 && !Shown(window); i++) await Wait(15);
+            Assert.True(Shown(window));
+            window.MouseDown(at, MouseButton.Left); window.MouseUp(at, MouseButton.Left); await Wait(300);
+            Assert.Equal("0", Settings.Get("AppointmentSidebarOpen"));
+            at = new(16, at.Y);
+            window.MouseMove(at); window.MouseDown(at, MouseButton.Left); window.MouseUp(at, MouseButton.Left); await Wait(900);
+            Assert.Equal("1", Settings.Get("AppointmentSidebarOpen"));
+        });
+
+        /// <summary>Only pictures: the rail at rest, under the pointer and pressed.</summary>
+        [Theory]
+        [InlineData(1.0)]
+        [InlineData(1.25)]
+        [InlineData(1.5)]
+        public Task TheRailLightsUpInEveryTheme(double scale) => On("Left", scale, false, async (real, window) =>
+        {
+            foreach (Theme theme in Enum.GetValues<Theme>())
+            {
+                window.MouseMove(new(window.Width / 2, window.Height / 2));
+                ThemeManager.Apply(theme); await Wait(300);
+                RealWindow.Shoot(window, $"railbtn-{theme}-{scale * 100:0}-rest");
+                var chevron = Place(window, "SidebarToggleBtn");
+                var at = new Point(chevron.Center.X, chevron.Bottom + 60);
+                window.MouseMove(at); await Wait(150);
+                RealWindow.Shoot(window, $"railbtn-{theme}-{scale * 100:0}-hover");
+                window.MouseDown(at, MouseButton.Left); await Wait(100);
+                RealWindow.Shoot(window, $"railbtn-{theme}-{scale * 100:0}-pressed");
+                at = new(window.Width / 2, window.Height / 2);
+                window.MouseMove(at); window.MouseUp(at, MouseButton.Left); await Wait(50);
+            }
+            Assert.Equal("0", Settings.Get("AppointmentSidebarOpen"));
+        });
+
         /// <summary>Only pictures, for somebody to look at.</summary>
         [Theory]
         [InlineData("Dark", "Left", 1.0)]
