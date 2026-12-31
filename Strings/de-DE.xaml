@@ -561,10 +561,10 @@
     <sys:String x:Key="Str_Cap_GoToDate">Zu Datum</sys:String>
     <sys:String x:Key="Str_Cap_QuickAdd">Schnell eintragen</sys:String>
     <sys:String x:Key="Str_Cap_Panel">Bereich</sys:String>
-    <sys:String x:Key="Str_Cap_Shortcuts">Kurzbefehle</sys:String>
+    <sys:String x:Key="Str_Cap_Shortcuts">Kürzel</sys:String>
     <sys:String x:Key="Str_Cap_Settings">Optionen</sys:String>
-    <sys:String x:Key="Str_Cap_Move">Verschieben</sys:String>
-    <sys:String x:Key="Str_Cap_Repeats">Wiederholen</sys:String>
+    <sys:String x:Key="Str_Cap_Move">Schieben</sys:String>
+    <sys:String x:Key="Str_Cap_Repeats">Serie</sys:String>
     <sys:String x:Key="Str_KS_Close">Bereich oder Karte schließen</sys:String>
 
     <sys:String x:Key="Str_Fld_Categories">KATEGORIEN</sys:String>

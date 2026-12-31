@@ -645,7 +645,7 @@
     <sys:String x:Key="Str_Cap_QuickAdd">Lägg till snabbt</sys:String>
     <sys:String x:Key="Str_Cap_Panel">Panel</sys:String>
     <sys:String x:Key="Str_Cap_Shortcuts">Genvägar</sys:String>
-    <sys:String x:Key="Str_Cap_Settings">Inställningar</sys:String>
+    <sys:String x:Key="Str_Cap_Settings">Alternativ</sys:String>
     <sys:String x:Key="Str_Cap_Move">Flytta</sys:String>
     <sys:String x:Key="Str_Cap_Repeats">Upprepa</sys:String>
     <sys:String x:Key="Str_KS_Close">Stäng panelen eller ett kort</sys:String>

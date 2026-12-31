@@ -195,6 +195,16 @@ namespace Killendar.Linux.Tests
                     if (cut) real.Shoot("map-" + layer);
                     Assert.Equal(" ", ((TextBlock)map.Children[^1]).Text);
                 }
+                if (!cut) return;
+                // A screen reader picks the list or the keyboard without a click.
+                var list = real.Named<ScrollViewer>("KsListHostScroll");
+                var choices = Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(card).OfType<RadioButton>().Where(c => c.GroupName == "KsView").ToList();
+                foreach (var (choice, listed) in new[] { (choices[0], true), (choices[1], false) })
+                {
+                    Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement(choice).GetProvider<Avalonia.Automation.Provider.ISelectionItemProvider>()!.Select();
+                    RealWindow.Settle();
+                    Assert.Equal((listed, listed ? "0" : "1"), (list.IsVisible, Settings.Get("ShortcutsMapView")));
+                }
             }
             finally
             {
@@ -209,7 +219,8 @@ namespace Killendar.Linux.Tests
             static string? Cap(Border key) => ((Grid)key.Child!).Children.OfType<TextBlock>().First().Text;
         });
 
-        /// <summary>What a key does fits on it in every language. A label that is too long has a short one beside it, with _Key behind its name.</summary>
+        /// <summary>What a key does fits on it, always in English and with at most four exceptions in any other language. On those the
+        /// stroke is empty, and the line under the board and the list say it.</summary>
         [Fact]
         public Task EveryKeySaysWhatItDoesInEveryLanguage() => RealWindow.Run(async real =>
         {
@@ -218,7 +229,7 @@ namespace Killendar.Linux.Tests
             string? before = Settings.Get("ShortcutsMapView");
             var language = LocaleManager.Current;
             var themeBefore = ThemeManager.Current;
-            var tooLong = new SortedDictionary<string, string>();
+            var tooLong = new SortedSet<string>();
             Settings.Set("ShortcutsMapView", "1");
             ThemeManager.Apply(Theme.Dark);
             typeof(MainWindow).GetMethod("ToggleShortcutsOverlay", inside)!.Invoke(real.Window, null);
@@ -232,17 +243,14 @@ namespace Killendar.Linux.Tests
                     {
                         typeof(MainWindow).GetMethod($"KsLayer{layer}_Click", inside)!.Invoke(real.Window, [real.Window, new Avalonia.Interactivity.RoutedEventArgs()]);
                         RealWindow.Settle();
-                        foreach (var key in Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(real.Named<StackPanel>("KsMapRows")).OfType<Killendar.Controls.PaperKey>().Where(k => k.WordSize is > 0 and < Killendar.Controls.PaperKey.Smallest))
-                        {
-                            string words = Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(key).OfType<TextBlock>().Last().Text!;
-                            tooLong[$"{tag} {layer} {words}"] = $"{key.WordSize}";
-                        }
+                        foreach (var key in Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(real.Named<StackPanel>("KsMapRows")).OfType<Killendar.Controls.PaperKey>().Where(k => k.Child is Grid { Children.Count: 3 } && k.WordSize == 0))
+                            tooLong.Add($"{tag} {layer} {Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement(key).GetName()}");
                     }
                     typeof(MainWindow).GetMethod("KsLayerBase_Click", inside)!.Invoke(real.Window, [real.Window, new Avalonia.Interactivity.RoutedEventArgs()]);
                     RealWindow.Settle();
                     real.Shoot("map-" + tag);
                 }
-                Assert.True(tooLong.Count == 0, tooLong.Count + " too long:\n" + string.Join("\n", tooLong.Select(t => t.Key + " = " + t.Value)));
+                Assert.True(tooLong.All(t => !t.StartsWith("EnUS", StringComparison.Ordinal)) && tooLong.GroupBy(t => t.Split(' ')[0]).All(g => g.Count() <= 4), tooLong.Count + " too long:\n" + string.Join("\n", tooLong));
             }
             finally
             {

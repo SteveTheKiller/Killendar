@@ -647,7 +647,7 @@
     <sys:String x:Key="Str_Cap_QuickAdd">Быстро добавить</sys:String>
     <sys:String x:Key="Str_Cap_Panel">Панель</sys:String>
     <sys:String x:Key="Str_Cap_Shortcuts">Сочетания клавиш</sys:String>
-    <sys:String x:Key="Str_Cap_Settings">Параметры</sys:String>
+    <sys:String x:Key="Str_Cap_Settings">Опции</sys:String>
     <sys:String x:Key="Str_Cap_Move">Сдвинуть</sys:String>
     <sys:String x:Key="Str_Cap_Repeats">Повтор</sys:String>
     <sys:String x:Key="Str_KS_Close">Закрыть панель или карточку</sys:String>

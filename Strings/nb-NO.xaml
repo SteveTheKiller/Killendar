@@ -645,7 +645,7 @@
     <sys:String x:Key="Str_Cap_GoToDate">Gå til dato</sys:String>
     <sys:String x:Key="Str_Cap_QuickAdd">Legg til raskt</sys:String>
     <sys:String x:Key="Str_Cap_Panel">Panel</sys:String>
-    <sys:String x:Key="Str_Cap_Shortcuts">Hurtigtaster</sys:String>
+    <sys:String x:Key="Str_Cap_Shortcuts">Snarveier</sys:String>
     <sys:String x:Key="Str_Cap_Settings">Innstillinger</sys:String>
     <sys:String x:Key="Str_Cap_Move">Flytt</sys:String>
     <sys:String x:Key="Str_Cap_Repeats">Gjenta</sys:String>

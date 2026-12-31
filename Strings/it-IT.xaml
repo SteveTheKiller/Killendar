@@ -603,7 +603,7 @@
     <sys:String x:Key="Str_Cap_QuickAdd">Aggiunta rapida</sys:String>
     <sys:String x:Key="Str_Cap_Panel">Pannello</sys:String>
     <sys:String x:Key="Str_Cap_Shortcuts">Scorciatoie</sys:String>
-    <sys:String x:Key="Str_Cap_Settings">Impostazioni</sys:String>
+    <sys:String x:Key="Str_Cap_Settings">Opzioni</sys:String>
     <sys:String x:Key="Str_Cap_Move">Sposta</sys:String>
     <sys:String x:Key="Str_Cap_Repeats">Ripetizione</sys:String>
     <sys:String x:Key="Str_KS_Close">Chiudi il pannello o una scheda</sys:String>

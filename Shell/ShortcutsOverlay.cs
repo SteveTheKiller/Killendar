@@ -312,7 +312,8 @@ namespace Killendar.Shell
                 {
                     var choice = new RadioButton { GroupName = "KsView" };
                     choice.SetResourceReference(ContentControl.ContentProperty, words);
-                    choice.Click += (_, _) => { if (_ksMapView != map) ApplyShortcutView(map, persist: true); };
+                    // A screen reader picks it without a click.
+                    choice.Checked += (_, _) => { if (_ksMapView != map) ApplyShortcutView(map, persist: true); };
                     return choice;
                 }
                 _ksListChoice = Choice("Str_KS_ViewList", false);
