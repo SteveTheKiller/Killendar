@@ -233,6 +233,9 @@ namespace Killendar.Shell
             var mode = withLabel || _labelMode == LabelMode.Only ? _labelMode : LabelMode.None;
             btn.FontSize = _iconSize == IconSize.Large ? GlyphLarge : GlyphSmall;
             btn.Content = BuildToolbarContent(_iconSize, mode, glyph, Loc(key), key);
+            // A state the app shows by CutIcon.SetTone on the button, such as unsaved work, colors its icon.
+            if ((btn.Content as CutIcon ?? (btn.Content as Panel)?.Children.OfType<CutIcon>().FirstOrDefault()) is { } icon)
+                icon.SetBinding(CutIcon.BodyProperty, new System.Windows.Data.Binding { Path = new PropertyPath(CutIcon.ToneProperty), Source = btn });
             SizeToolbarButton(btn, _iconSize, mode);
         }
 
