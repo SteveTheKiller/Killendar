@@ -24,9 +24,9 @@ namespace Killendar.Tests
         [InlineData("Under", "EnUS", 14.0, 2.0)]
         [InlineData("Beside", "EnUS", 16.0, 0.0)]
         [InlineData("Only", "EnUS", 16.0, 0.0)]
-        [InlineData("Under", "JaJP", 14.0, 5.0)]
-        [InlineData("Under", "ZhTW", 14.0, 5.0)]
-        [InlineData("Under", "KoKR", 14.0, 6.0)]
+        [InlineData("Under", "JaJP", 14.0, 3.0)]
+        [InlineData("Under", "ZhTW", 14.0, 3.0)]
+        [InlineData("Under", "KoKR", 14.0, 3.0)]
         public void CaptionsKeepTheFamilySizes(string labels, string locale, double size, double gap) =>
             ScratchUiProcess.Run(typeof(ToolbarCaptionFixture), FormattableString.Invariant($"{labels}|{locale}|{size}|{gap}"));
     }
