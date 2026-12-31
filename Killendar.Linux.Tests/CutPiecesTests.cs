@@ -58,8 +58,9 @@ namespace Killendar.Linux.Tests
         {
             var calendar = Field<CalendarController>(real.Window, "_calendar");
             calendar.SelectView("Month");
+            calendar.GoTo(DateTime.Today);   // the window is shared, and another test may have left it on a month with nothing in it
             RealWindow.Settle();
-            var chip = All<Control>(real.Window).First(c => c.GetType().Name == "ChipBorder" && c.IsEffectivelyVisible);
+            var chip= All<Control>(real.Window).First(c => c.GetType().Name == "ChipBorder" && c.IsEffectivelyVisible);
             Assert.False(Field<bool>(real.Window, "_sidebarOpen"));
             var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement(chip);
             Assert.Equal(Avalonia.Automation.Peers.AutomationControlType.Button, peer.GetAutomationControlType());
