@@ -165,7 +165,7 @@ namespace Killendar.Screens
                 var day = first.AddDays(i);
                 bool chosen = day == Pane.Chosen, today = day == Pane.Today;
                 var name = K.Text(format.GetAbbreviatedDayName(day.DayOfWeek), 11, chosen ? "SelectionFg" : isCut ? "TextBrush" : "MutedTextBrush", TextWrapping.NoWrap);
-                var number = K.Text(day.Day.ToString(CultureInfo.CurrentCulture), 16, chosen ? "SelectionFg" : today ? "PrimaryBrush" : "TextBrush");
+                var number = K.Text(day.Day.ToString(CultureInfo.CurrentCulture), 16, chosen ? "SelectionFg" : today ? isCut ? "DayHeadTodayBrush" : "PrimaryBrush" : "TextBrush");
                 name.HorizontalAlignment = number.HorizontalAlignment = HorizontalAlignment.Center;
                 if (today) number.FontWeight = FontWeight.Bold;
                 string heard = day.ToString("D", CultureInfo.CurrentCulture) + (Holidays.NameOf(day) is { } holiday ? ", " + holiday : "");

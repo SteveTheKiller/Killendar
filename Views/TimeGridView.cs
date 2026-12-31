@@ -161,7 +161,7 @@ namespace Killendar.Views
                 _todayHead.Background = Brushes.Transparent;
                 _todayHead.BorderThickness = new Thickness(0);
                 _todayDow?.SetResourceReference(TextBlock.ForegroundProperty, HeadTextBrush);
-                _todayNum?.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBrush");
+                _todayNum?.SetResourceReference(TextBlock.ForegroundProperty, TodayTextBrush);
             }
         }
 

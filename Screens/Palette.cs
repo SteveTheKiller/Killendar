@@ -56,6 +56,10 @@ namespace Killendar.Screens
             double luma = 0.299 * page.R + 0.587 * page.G + 0.114 * page.B;
             Set("MonthCardBrush", luma > 128 ? Mix(page, Colors.White, 0.75) : Each(page, v => v * (luma < 32 ? 0 : 0.62)));
             Set("DayHeadBrush", Mix(page, Colors.White, luma > 128 ? 0.75 : 0.12));   // the piece behind a day's name
+            // Today's number is the accent, lighter only where it would read worse on the piece than on the page.
+            Color accent = Color("PrimaryBrush"), today = accent, piece = Color("DayHeadBrush");
+            for (double part = 0.05; Contrast(today, piece) < Math.Min(3, Contrast(accent, page)) && part < 1; part += 0.05) today = Mix(accent, On(piece), part);
+            Set("DayHeadTodayBrush", today);
             var stroke = Color(HasInk ? "MarkerBrush" : _brushes.ContainsKey("HeadingMarkerBrush") ? "HeadingMarkerBrush" : "PrimaryBrush");
             Set("TabMarkerBrush", stroke);
             Set("TabMarkerTextBrush", HasInk ? Color("TextBrush") : Contrast(Colors.Black, stroke) >= Contrast(Colors.White, stroke) ? Colors.Black : Colors.White);

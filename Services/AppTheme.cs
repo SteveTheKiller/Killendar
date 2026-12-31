@@ -132,7 +132,11 @@ namespace Killendar.Services
                 bool isLight = Luma(page.Color) > 128;
                 d["MonthCardBrush"] = new SolidColorBrush(isLight ? ColorContrast.Mix(page.Color, Colors.White, 0.75)
                     : Shade(page.Color, Luma(page.Color) < 32 ? 0 : 0.62));
-                d["DayHeadBrush"] = new SolidColorBrush(ColorContrast.Mix(page.Color, Colors.White, isLight ? 0.75 : 0.12));
+                var piece = ColorContrast.Mix(page.Color, Colors.White, isLight ? 0.75 : 0.12);
+                d["DayHeadBrush"] = new SolidColorBrush(piece);
+                // Today's number is the accent, lighter only where it would read worse on the piece than on the page.
+                d["DayHeadTodayBrush"] = d["PrimaryBrush"] is SolidColorBrush { Color: var today }
+                    ? new SolidColorBrush(ColorContrast.ReadableOn(today, piece, Math.Min(3, ColorContrast.Contrast(today, page.Color)))) : d["PrimaryBrush"];
             }
 
             // Appointments without a category take the accent.

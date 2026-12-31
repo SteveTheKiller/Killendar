@@ -147,6 +147,7 @@ namespace Killendar.Views
 
         /// <summary>A day's name over its column: at full strength on its piece of paper, and quiet without one.</summary>
         private static string HeadTextBrush => CalendarChrome.IsCut ? "TextBrush" : "DimTextBrush";
+        private static string TodayTextBrush => CalendarChrome.IsCut ? "DayHeadTodayBrush" : "PrimaryBrush";
 
         private Grid DayColumns()
         {
@@ -192,7 +193,7 @@ namespace Killendar.Views
                 // used to be PrimaryBrush while the number was SelectionFg, so "THU 30" was printed
                 // in two different colors on the one header. (2026-07-30)
                 var num = CalendarChrome.Text(date.Day.ToString(),
-                    isToday ? "PrimaryBrush" : "TextBrush", 13,
+                    isToday ? TodayTextBrush : "TextBrush", 13,
                     isToday ? FontWeights.Bold : (FontWeight?)null);
                 num.VerticalAlignment = VerticalAlignment.Center;
                 sp.Children.Add(dow);

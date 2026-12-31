@@ -37,6 +37,8 @@ namespace Killendar.Screens.Tests
             {
                 Assert.True(Palette.Contrast(palette.Color("TextBrush"), palette.Color("MonthCardBrush")) >= 4.5, "text on a month's card");
                 Assert.True(Palette.Contrast(palette.Color("TextBrush"), palette.Color("DayHeadBrush")) >= 4.5, "a day's name on its piece");
+                double onPane = Palette.Contrast(palette.Color("PrimaryBrush"), palette.Color("PaneBrush"));
+                Assert.True(Palette.Contrast(palette.Color("DayHeadTodayBrush"), palette.Color("DayHeadBrush")) >= Math.Min(3, onPane), "today reads worse on its piece than on the page");
                 Assert.True(Palette.Contrast(palette.Color("TabMarkerTextBrush"), palette.Color("TabMarkerBrush")) >= 4.5, "the current month's name");
             }
             Assert.True(Palette.Contrast(palette.Color("TextBrush"), palette.Color("ChipBrush")) >= 4.5, "an appointment without a category");
