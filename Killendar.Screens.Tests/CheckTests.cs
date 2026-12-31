@@ -202,20 +202,23 @@ namespace Killendar.Screens.Tests
             Assert.Contains(Nine().AddMinutes(-30), Coming);
         });
 
-        /// <summary>Only the server tells a locked phone when things are (<see cref="LockedPhoneTests"/>). With a folder nothing could
-        /// be read before somebody types the password.</summary>
+        /// <summary>A locked phone hears from a folder too when things are, as it does from the server (<see cref="LockedPhoneTests"/>),
+        /// and says as little about them.</summary>
         [Fact]
-        public Task ALockedCalendarInAFolderIsLeftAlone() =>SyncPageTests.Run(async (phone, second) =>
+        public Task ALockedCalendarInAFolderIsLookedForToo() =>SyncPageTests.Run(async (phone, second) =>
         {
             await SyncPageTests.Unlock(phone);
             await SyncPageTests.Together(phone, second);
-            Assert.False(CheckBook.IsWanted);
+            await phone.Until(() => CheckBook.IsWanted);
             var host = phone.App.Sync!.Host;
             phone.Gone();
             await host.Ended;
-            int asked = second.Asked;
+            Remind(second, "Dress rehearsal");
+            await second.Sends();
+            Assert.DoesNotContain(Nine().AddMinutes(-30), Coming);
             await Look(phone);
-            Assert.Equal(asked, second.Asked);
+            var due = Assert.Single(ReminderBook.Due(Nine().AddMinutes(-30)));
+            Assert.Equal(("Reminder", "12-20 9:00 AM - 10:00 AM", ""), (due.Title, due.Text, due.Place));
         }, SyncPageTests.Locked);
 
         /// <summary>For the same reason.</summary>
