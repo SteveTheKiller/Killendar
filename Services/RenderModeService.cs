@@ -41,7 +41,8 @@ namespace Killendar.Services
         /// <summary>Called at startup before any window exists.</summary>
         internal static void Apply()
         {
-            RenderOptions.ProcessRenderMode = RemoteControlDetected() ? RenderMode.SoftwareOnly : RenderMode.Default;
+            // A start that follows one the graphics driver kept from drawing stays off the graphics card.
+            RenderOptions.ProcessRenderMode = KillerFamily.Shell.DrawingGuard.Again || RemoteControlDetected() ? RenderMode.SoftwareOnly : RenderMode.Default;
         }
     }
 }

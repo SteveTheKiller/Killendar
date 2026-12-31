@@ -60,6 +60,10 @@ namespace Killendar
 
         private SingleInstanceGuard? _instance;
 
+        /// <summary>The switches of a start that opens the window. Every other one is an update, an installation or a command.</summary>
+        internal static string[] WindowSwitches =>
+            [KillerFamily.Deployment.StartupRegistration.MinimizedArgument, "--demo", "--lang-file", FinishUpdate.FailedArgument];
+
         /// <summary>Path of a shell-opened .kcal or .ics, waiting for the window to finish opening.
         /// Internal so MainWindow can drain it, and so a forwarded second launch can refill it.</summary>
         internal static string? PendingOpenFile;
@@ -152,7 +156,9 @@ namespace Killendar
             Controls.AltDrag.Register();   // Alt+drag moves any window (Controls/AltDrag.cs)
             // The motif cache builder: a windowless child the main window starts at idle priority
             // (Controls/ThemeMotif.cs). It exits here, before the single-instance claim and before any
-            // calendar opens, so a prewarm never starts a second Killendar.
+            // calendar opens, so a prewarm never starts a second Killendar. Nobody would end one that a hung
+            // graphics driver keeps from drawing, so it tries that out first.
+            if (e.Args.Length > 0 && e.Args[0] == Controls.ThemeMotif.CacheBuilderArgument) KillerFamily.Shell.DrawingGuard.TryOut();
             if (Controls.ThemeMotif.TryRunCacheBuilder(e.Args, Services.AppInfo.DisplayName) is int builderExit)
             {
                 Shutdown(builderExit);
@@ -179,6 +185,9 @@ namespace Killendar
                     w.SetResourceReference(System.Windows.Controls.Control.FontFamilyProperty, "UiFont");
             }));
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
+            // The first drawing. A start that a hung graphics driver keeps from it ends and is tried once more without the
+            // graphics card (Shell/DrawingGuard.cs). The second one waits here until the first is gone, before the claim below.
+            KillerFamily.Shell.DrawingGuard.Watch(e.Args, WindowSwitches);
             Controls.GrainTexture.Publish();   // install and uninstall dialogs open before any main window
 
             // Render on the CPU only when a console-session screen-sharing tool (ScreenConnect,
