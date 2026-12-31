@@ -39,8 +39,12 @@ public partial class MainWindow : Features.About.IAboutDraftGuard
         }
         InitializeSystemMenu();
         InitializeDockList();
+        SyncEdgeLine();
         Loaded += (_, _) => StartOptions();
     }
+
+    /// <summary>The thin line around the window, as Chrome.Extras.cs shows it on Windows: not on a window that fills the screen.</summary>
+    private void SyncEdgeLine() => EdgeLine.IsVisible = WindowState is not (WindowState.Maximized or WindowState.FullScreen);
 
     /// <summary>After an update that couldn't put the new AppImage in place, the old one says so as it opens, as the Windows app does
     /// (Features/About/UpdateResult.cs).</summary>
@@ -133,6 +137,7 @@ public partial class MainWindow : Features.About.IAboutDraftGuard
         _stateBeforeMinimize = WindowState;
         if (unmaximized) TakeNormalPlace();
         if (MaximizeBtn == null) return;   // a saved maximized state arrives while the window is still being made
+        SyncEdgeLine();
         MaximizeBtn.Content = WindowState == WindowState.Maximized ? "" : "";
     }
     private void Hyperlink_RequestNavigate(object? sender, System.Windows.Navigation.RequestNavigateEventArgs e)

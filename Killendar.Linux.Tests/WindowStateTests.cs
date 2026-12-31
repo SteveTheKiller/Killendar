@@ -106,6 +106,50 @@ namespace Killendar.Linux.Tests
             }
         });
 
+        /// <summary>The window has the family's thin line all around, on its outermost pixels, as on Windows. Maximized it has none,
+        /// and 98SE keeps its own frame.</summary>
+        [Theory]
+        [InlineData(Theme.Dark, true)]
+        [InlineData(Theme.Light, true)]
+        [InlineData(Theme.SE98, false)]
+        public Task TheWindowHasAThinLineAllAround(Theme theme, bool line) => RealWindow.Run(real =>
+        {
+            var before = ThemeManager.Current;
+            try
+            {
+                ThemeManager.Apply(theme);
+                RealWindow.Settle();
+                real.Shoot("edge-" + theme);
+                var color = Assert.IsAssignableFrom<Avalonia.Media.ISolidColorBrush>(Avalonia.Application.Current!.FindResource("AppBorderBrush")).Color;
+                Assert.Equal(color.R, color.B);   // so it doesn't matter in which order the picture keeps them
+                Assert.True(Ringed() == line, $"a line all around is {!line}");
+                real.Window.WindowState = WindowState.Maximized;
+                RealWindow.Settle();
+                Assert.False(Ringed(), "a line on a maximized window");
+                real.Window.WindowState = WindowState.Normal;
+                RealWindow.Settle();
+                Assert.True(Ringed() == line, $"no longer maximized, a line all around is {!line}");
+
+                bool Ringed()
+                {
+                    using var picture = real.Window.CaptureRenderedFrame()!;
+                    var (wide, tall) = (picture.PixelSize.Width, picture.PixelSize.Height);
+                    var all = new byte[wide * tall * 4];
+                    var pin = System.Runtime.InteropServices.GCHandle.Alloc(all, System.Runtime.InteropServices.GCHandleType.Pinned);
+                    try { picture.CopyPixels(new Avalonia.PixelRect(0, 0, wide, tall), pin.AddrOfPinnedObject(), all.Length, wide * 4); }
+                    finally { pin.Free(); }
+                    bool Is(int x, int y) => all.AsSpan((y * wide + x) * 4, 3).SequenceEqual([color.R, color.G, color.B]);
+                    return Enumerable.Range(0, wide).All(x => Is(x, 0) && Is(x, tall - 1)) && Enumerable.Range(0, tall).All(y => Is(0, y) && Is(wide - 1, y));
+                }
+            }
+            finally
+            {
+                real.Window.WindowState = WindowState.Normal;
+                ThemeManager.Apply(before);
+                RealWindow.Settle();
+            }
+        });
+
         [Fact]
         public Task AWindowClosedMaximizedOpensMaximized()=> RealWindow.Run(async _ =>
         {

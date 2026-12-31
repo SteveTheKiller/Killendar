@@ -1,7 +1,9 @@
 using System;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Interop;
 using Killendar.Controls;
+using KillerFamily.Accessibility;
 
 namespace Killendar.Shell
 {
@@ -32,28 +34,38 @@ namespace Killendar.Shell
                 SyncCaptionHeight();
                 Services.ThemeManager.ThemeChanged += SyncCaptionHeight;
                 // A snap leaves WindowState at Normal, so moves and resizes re-check it too.
-                SyncSnapEdge();
-                LocationChanged += (_, _) => SyncSnapEdge();
-                SizeChanged += (_, _) => SyncSnapEdge();
-                StateChanged += (_, _) => SyncSnapEdge();
+                SyncEdgeLine();
+                LocationChanged += (_, _) => SyncEdgeLine();
+                SizeChanged += (_, _) => SyncEdgeLine();
+                StateChanged += (_, _) => SyncEdgeLine();
+                ContrastChanges.AddValueChanged(this, ContrastChanged);
             };
-            Closed += (_, _) => Services.ThemeManager.ThemeChanged -= SyncCaptionHeight;
+            Closed += (_, _) =>
+            {
+                Services.ThemeManager.ThemeChanged -= SyncCaptionHeight;
+                ContrastChanges.RemoveValueChanged(this, ContrastChanged);
+            };
         }
 
-        // Last (maximized, snapped, fills screen) applied, so the per-pixel moves of a drag cost a compare.
-        private (bool, bool, bool)? _snapEdgeState;
+        private static readonly DependencyPropertyDescriptor ContrastChanges =
+            DependencyPropertyDescriptor.FromProperty(HighContrastResources.IsActiveProperty, typeof(Window));
+        private void ContrastChanged(object? sender, EventArgs e) => SyncEdgeLine();
 
-        /// <summary>Family rule (kit DwmChrome.ShowsClientEdge): square corners and the 1px edge
-        /// on a half or quarter snap, no edge when the window fills the screen. Floating, Windows
-        /// draws the outline and the rounded corners itself.</summary>
-        private void SyncSnapEdge()
+        // Last (maximized, snapped, fills screen, contrast) applied, so the per-pixel moves of a drag cost a compare.
+        private (bool, bool, bool, bool)? _edgeLineState;
+
+        /// <summary>Family rule (kit DwmChrome.ShowsClientEdge): square corners, and the 1px edge unless the
+        /// window fills the screen. Floating in a Windows contrast theme there is no edge, and 98SE has a
+        /// frame of its own (its WindowEdgeThickness is 0).</summary>
+        private void SyncEdgeLine()
         {
             bool maximized = WindowState == WindowState.Maximized;
             bool snapped = DwmChrome.IsSnapped(this, out bool fillsScreen);
-            if (_snapEdgeState == (maximized, snapped, fillsScreen)) return;
-            _snapEdgeState = (maximized, snapped, fillsScreen);
+            bool contrast = HighContrastResources.GetIsActive(this);
+            if (_edgeLineState == (maximized, snapped, fillsScreen, contrast)) return;
+            _edgeLineState = (maximized, snapped, fillsScreen, contrast);
             DwmChrome.SetRoundedCorners(this, rounded: RoundedCornersWanted());
-            SnapEdge.Visibility = DwmChrome.ShowsClientEdge(maximized, snapped, fillsScreen, floatingEdge: false)
+            EdgeLine.Visibility = DwmChrome.ShowsClientEdge(maximized, snapped, fillsScreen, floatingEdge: !contrast)
                 ? Visibility.Visible : Visibility.Collapsed;
         }
 
