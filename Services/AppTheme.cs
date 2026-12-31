@@ -126,9 +126,14 @@ namespace Killendar.Services
 
             // The card behind a month in the year view: darker than the page, or lighter on a light theme. A page that
             // is nearly black has black ones.
+            // The piece behind a day's name over Month and Week is a little lighter than the page.
             if (!se98 && d["PaneBrush"] is SolidColorBrush page)
-                d["MonthCardBrush"] = new SolidColorBrush(Luma(page.Color) > 128 ? ColorContrast.Mix(page.Color, Colors.White, 0.75)
+            {
+                bool isLight = Luma(page.Color) > 128;
+                d["MonthCardBrush"] = new SolidColorBrush(isLight ? ColorContrast.Mix(page.Color, Colors.White, 0.75)
                     : Shade(page.Color, Luma(page.Color) < 32 ? 0 : 0.62));
+                d["DayHeadBrush"] = new SolidColorBrush(ColorContrast.Mix(page.Color, Colors.White, isLight ? 0.75 : 0.12));
+            }
 
             // Appointments without a category take the accent.
             d["KsCatAppt"] = d["PrimaryBrush"];

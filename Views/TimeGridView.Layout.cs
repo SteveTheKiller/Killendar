@@ -145,6 +145,9 @@ namespace Killendar.Views
             _todayNum = null;
         }
 
+        /// <summary>A day's name over its column: at full strength on its piece of paper, and quiet without one.</summary>
+        private static string HeadTextBrush => CalendarChrome.IsCut ? "TextBrush" : "DimTextBrush";
+
         private Grid DayColumns()
         {
             var columns = new Grid();
@@ -176,15 +179,13 @@ namespace Killendar.Views
                 var date = start.AddDays(i);
                 bool isToday = date == today;
 
-                var sp = new StackPanel
-                {
-                    Orientation = Orientation.Horizontal,
-                    HorizontalAlignment = HorizontalAlignment.Center,
-                    VerticalAlignment = VerticalAlignment.Center
-                };
+                // On a piece of paper a long holiday is shortened to what is left beside the date.
+                Panel sp = CalendarChrome.IsCut ? new DockPanel() : new StackPanel { Orientation = Orientation.Horizontal };
+                sp.HorizontalAlignment = HorizontalAlignment.Center;
+                sp.VerticalAlignment = VerticalAlignment.Center;
                 var dow = CalendarChrome.Text(
                     CultureInfo.CurrentCulture.DateTimeFormat.AbbreviatedDayNames[(int)date.DayOfWeek].ToUpperInvariant(),
-                    "DimTextBrush", 10);
+                    HeadTextBrush, 10);
                 dow.VerticalAlignment = VerticalAlignment.Center;
                 dow.Margin = new Thickness(0, 0, 6, 0);
                 // SelectionFg on BOTH the weekday name and the number, matching MonthView. The name
@@ -221,6 +222,16 @@ namespace Killendar.Views
                 // Transparent, not null: a null Background gets no mouse events. (2026-07-30)
                 head.Background ??= Brushes.Transparent;
                 head.Cursor = Cursors.Hand;
+                if (CalendarChrome.IsCut)
+                {
+                    // It can be clicked, so its piece is clean and rises under the pointer.
+                    head.Child = null;
+                    head.Padding = default;
+                    var piece = CalendarChrome.DayPiece(date.DayOfWeek, sp);
+                    head.Child = piece;
+                    head.MouseEnter += (_, _) => piece.Lifted = true;
+                    head.MouseLeave += (_, _) => piece.Lifted = false;
+                }
                 var headDate = date;
                 head.MouseLeftButtonDown += (_, e) =>
                 {

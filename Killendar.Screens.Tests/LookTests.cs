@@ -36,6 +36,7 @@ namespace Killendar.Screens.Tests
             if (palette.IsCut)
             {
                 Assert.True(Palette.Contrast(palette.Color("TextBrush"), palette.Color("MonthCardBrush")) >= 4.5, "text on a month's card");
+                Assert.True(Palette.Contrast(palette.Color("TextBrush"), palette.Color("DayHeadBrush")) >= 4.5, "a day's name on its piece");
                 Assert.True(Palette.Contrast(palette.Color("TabMarkerTextBrush"), palette.Color("TabMarkerBrush")) >= 4.5, "the current month's name");
             }
             Assert.True(Palette.Contrast(palette.Color("TextBrush"), palette.Color("ChipBrush")) >= 4.5, "an appointment without a category");

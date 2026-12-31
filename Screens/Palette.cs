@@ -55,6 +55,7 @@ namespace Killendar.Screens
             var page = Color("PaneBrush");
             double luma = 0.299 * page.R + 0.587 * page.G + 0.114 * page.B;
             Set("MonthCardBrush", luma > 128 ? Mix(page, Colors.White, 0.75) : Each(page, v => v * (luma < 32 ? 0 : 0.62)));
+            Set("DayHeadBrush", Mix(page, Colors.White, luma > 128 ? 0.75 : 0.12));   // the piece behind a day's name
             var stroke = Color(HasInk ? "MarkerBrush" : _brushes.ContainsKey("HeadingMarkerBrush") ? "HeadingMarkerBrush" : "PrimaryBrush");
             Set("TabMarkerBrush", stroke);
             Set("TabMarkerTextBrush", HasInk ? Color("TextBrush") : Contrast(Colors.Black, stroke) >= Contrast(Colors.White, stroke) ? Colors.Black : Colors.White);

@@ -152,12 +152,19 @@ namespace Killendar.Screens
         private Grid Head(DateTime first, int count)
         {
             var days = Columns(count);
+            bool isCut = K.P.IsCut;
+            if (isCut)
+            {
+                // A tap opens the day, so each is cut like a button and has no grain.
+                Cut.SetIsOn(days, true);
+                Cut.SetInset(days, new(2.5, 3));
+            }
             var format = CultureInfo.CurrentCulture.DateTimeFormat;
             for (int i = 0; i < count; i++)
             {
                 var day = first.AddDays(i);
                 bool chosen = day == Pane.Chosen, today = day == Pane.Today;
-                var name = K.Text(format.GetAbbreviatedDayName(day.DayOfWeek), 11, chosen ? "SelectionFg" : "MutedTextBrush", TextWrapping.NoWrap);
+                var name = K.Text(format.GetAbbreviatedDayName(day.DayOfWeek), 11, chosen ? "SelectionFg" : isCut ? "TextBrush" : "MutedTextBrush", TextWrapping.NoWrap);
                 var number = K.Text(day.Day.ToString(CultureInfo.CurrentCulture), 16, chosen ? "SelectionFg" : today ? "PrimaryBrush" : "TextBrush");
                 name.HorizontalAlignment = number.HorizontalAlignment = HorizontalAlignment.Center;
                 if (today) number.FontWeight = FontWeight.Bold;
@@ -165,6 +172,7 @@ namespace Killendar.Screens
                 var tap = K.Button(new StackPanel { Children = { name, number } }, heard, () => Pane.Show(ViewKind.Day, day), 0);
                 (tap.Height, tap.HorizontalAlignment) = (Kit.Finger, HorizontalAlignment.Stretch);
                 if (chosen) tap.Colors(K.P["SelectionBg"], K.P["SelectionBg"]);
+                else if (isCut) tap.Colors(K.P["DayHeadBrush"], K.Pressed(K.P["DayHeadBrush"]));
                 Grid.SetColumn(tap, i);
                 days.Children.Add(tap);
             }

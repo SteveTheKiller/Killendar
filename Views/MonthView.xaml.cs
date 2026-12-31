@@ -521,10 +521,19 @@ namespace Killendar.Views
             for (int c = 0; c < 7; c++)
             {
                 var dow = (DayOfWeek)(((int)FirstDay + c) % 7);
-                var tb = CalendarChrome.Text(names[(int)dow].ToUpperInvariant(), "DimTextBrush", 10);
+                bool cut = CalendarChrome.IsCut;
+                var tb = CalendarChrome.Text(names[(int)dow].ToUpperInvariant(), cut ? "TextBrush" : "DimTextBrush", 10);
                 tb.HorizontalAlignment = HorizontalAlignment.Center;
                 tb.VerticalAlignment = VerticalAlignment.Center;
-                var headerCell = new Border { Child = tb, Background = Brushes.Transparent };
+                var headerCell = new Grid { Background = Brushes.Transparent };
+                if (cut)
+                {
+                    // Nothing happens on a click, so the piece is off, which gives it the film grain. The name beside it is not.
+                    var piece = CalendarChrome.DayPiece(dow);
+                    piece.IsEnabled = false;
+                    headerCell.Children.Add(piece);
+                }
+                headerCell.Children.Add(tb);
                 Grid.SetColumn(headerCell, c);
                 WeekdayHeader.Children.Add(headerCell);
             }

@@ -23,6 +23,22 @@ namespace Killendar.Screens
             return [new(c[0], c[1]), new(c[2], c[3]), new(c[4], c[5]), new(c[6], c[7])];
         }
 
+        /// <summary>A day's name over its column in the month, on a loose piece of paper with a gap all round. It can't be tapped, so it
+        /// has the film grain. The weekday says how it is cut.</summary>
+        internal static Panel OfDay(Palette look, DayOfWeek day, Control name)
+        {
+            var piece = new Panel { Margin = new(1.5, 2, 1.5, 3), Background = look["DayHeadBrush"], Children = { new Grain(look), name } };
+            piece.SizeChanged += (_, e) =>
+            {
+                var c = Cut.Corners((int)day, e.NewSize.Width, e.NewSize.Height);
+                // Cut's piece reaches past its box. This one lies inside it, so the gaps stay open.
+                double left = Math.Min(c[0].X, c[3].X), right = Math.Max(c[1].X, c[2].X) - e.NewSize.Width, top = Math.Min(c[0].Y, c[1].Y), foot = Math.Max(c[2].Y, c[3].Y) - e.NewSize.Height;
+                for (int i = 0; i < 4; i++) c[i] -= new Point(i is 0 or 3 ? left : right, i < 2 ? top : foot);
+                piece.Clip = new PolylineGeometry(c, true);
+            };
+            return piece;
+        }
+
         /// <summary>The accent at the start of an appointment without a category, along its slanted side.</summary>
         internal sealed class Edge(IBrush accent, double wide, CalendarEvent one, bool level, bool wentBefore, bool goesOn) : Control
         {

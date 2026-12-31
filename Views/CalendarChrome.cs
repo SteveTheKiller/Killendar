@@ -538,6 +538,15 @@ namespace Killendar.Views
             }
         }
 
+        /// <summary>The loose piece of paper a day's name stands on, over Month's and Week's columns. It lies inside its column with
+        /// a gap all round, and the weekday says how it is cut, so it keeps its shape.</summary>
+        internal static CutFace DayPiece(DayOfWeek day, UIElement? words = null)
+        {
+            var piece = new CutFace { Apart = true, Margin = new Thickness(3, 5, 3, 5), Child = words };
+            CutTab.SetPlace(piece, (int)day);
+            return piece.Themed(Border.BackgroundProperty, "DayHeadBrush");
+        }
+
         /// <summary>Hour label for the time gutter, e.g. "9 AM" or "09:00".</summary>
         internal static string HourLabel(int hour) => Services.DateFormatManager.HourLabel(hour);
     }

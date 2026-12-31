@@ -94,9 +94,9 @@ namespace Killendar.Screens
             WeekdayNames = [.. Enumerable.Range(0, 7).Select(i => format.GetAbbreviatedDayName((DayOfWeek)(((int)WeekStartManager.FirstDay + i) % 7)))];
             for (int i = 0; i < 7; i++)
             {
-                var name = K.Text(WeekdayNames[i], 12, "MutedTextBrush", TextWrapping.NoWrap);
+                var name = K.Text(WeekdayNames[i], 12, K.P.IsCut ? "TextBrush" : "MutedTextBrush", TextWrapping.NoWrap);
                 name.HorizontalAlignment = HorizontalAlignment.Center;
-                Put(name, 0, i);
+                Put(K.P.IsCut ? Piece.OfDay(K.P, (DayOfWeek)(((int)WeekStartManager.FirstDay + i) % 7), name) : name, 0, i);
             }
             DateTime? At(int cell) => cell >= missing && cell < rows * 7 && start.Ticks + (cell - missing) * TimeSpan.TicksPerDay is var ticks && ticks <= DateTime.MaxValue.Date.Ticks ? new(ticks) : null;
             bool Mine(int cell) => At(cell) is { } other && SameMonth(other, first);

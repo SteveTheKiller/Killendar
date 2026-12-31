@@ -52,6 +52,60 @@ namespace Killendar.Linux.Tests
             finally { calendar.SelectView("Month"); ThemeManager.Apply(before); }
         });
 
+        // Month's names do nothing and have the film grain. Week's open the day and rise. Each stands inside its own column.
+        [Theory]
+        [InlineData(Theme.Dark, 1200)]
+        [InlineData(Theme.Light, 720)]
+        [InlineData(Theme.SE98, 1200)]
+        public Task ADaysNameStandsOnAPieceOfItsOwn(Theme theme, int width) => RealWindow.Run(async real =>
+        {
+            var before = ThemeManager.Current;
+            var calendar = Field<CalendarController>(real.Window, "_calendar");
+            double wide = real.Window.Width;
+            Rect Of(Control part) => new(part.TranslatePoint(default, real.Window)!.Value, part.Bounds.Size);
+            try
+            {
+                ThemeManager.Apply(theme);
+                real.Window.Width = width;
+                calendar.GoTo(new DateTime(2026, 12, 16));
+                calendar.SelectView("Month");
+                await Task.Delay(500);
+                real.Shoot($"heads-month-{theme}");
+                var names = All<MonthView>(real.Window).Single().GetVisualDescendants().OfType<Grid>().Single(g => g.Name == "WeekdayHeader").Children.OfType<Grid>().ToArray();
+                Assert.Equal(7, names.Length);
+                int pieces = theme == Theme.SE98 ? 0 : 7;
+                CutFace[] month = [.. names.SelectMany(All<CutFace>)];
+                Assert.Equal(pieces, month.Length);
+                Assert.All(month, piece => Assert.False(piece.IsEnabled));
+                Fits(names, month);
+
+                calendar.SelectView("Week");
+                await Task.Delay(500);
+                var heads = All<CalendarKeyboard.DayBorder>(real.Window).Where(d => d.IsEffectivelyVisible && d.Bounds.Height is > 0 and < 40).ToArray();
+                Assert.Equal(7, heads.Length);
+                CutFace[] week = [.. heads.SelectMany(All<CutFace>)];
+                Assert.Equal(pieces, week.Length);
+                Fits(heads, week);
+                real.Window.MouseMove(Of(heads[1]).Center);
+                await Task.Delay(300);
+                real.Shoot($"heads-week-{theme}");
+                Assert.All(week, piece => Assert.True(piece.IsEnabled && piece.Lifted == (piece == week[1])));
+                real.Window.MouseMove(new Point(5, 5));
+            }
+            finally { real.Window.Width = wide; calendar.SelectView("Month"); ThemeManager.Apply(before); }
+
+            void Fits(Control[] columns, CutFace[] all)
+            {
+                for (int i = 0; i < all.Length; i++)
+                {
+                    Rect column = Of(columns[i]), words = Of(All<TextBlock>(columns[i]).First());
+                    double[] x = [.. all[i].Corners().Select(c => all[i].TranslatePoint(c, real.Window)!.Value.X)];
+                    Assert.True(x.Min() >= column.Left + 2 && x.Max() <= column.Right - 2, $"{i}: {x.Min()} to {x.Max()} in {column}");
+                    Assert.True(words.Left > x.Min() && words.Right < x.Max(), $"{i}: the words {words} on {x.Min()} to {x.Max()}");
+                }
+            }
+        });
+
         [Theory]
         [InlineData(Theme.Light)]
         [InlineData(Theme.SE98)]
