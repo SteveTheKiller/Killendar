@@ -216,6 +216,13 @@ namespace Killendar.Linux.Tests
             try { Speak(Locale.De); Assert.Equal("Synchronisierung. " + T("Str_Sync_Off"), AutomationProperties.GetName(sign)); }
             finally { Speak(before); }
             real.Shoot("sync-0-title-bar");
+            // The other half of the button with the calendar's name: cut like it, and whole.
+            Rect Of(Control part) => new(part.TranslatePoint(default, real.Window)!.Value, part.Bounds.Size);
+            Rect half = Of(sign.GetVisualDescendants().OfType<Killendar.Controls.CutFace>().Single()), icon = Of((Control)sign.Content!);
+            Rect name = Of(real.Named<Button>("KillendarsButton").GetVisualDescendants().OfType<Killendar.Controls.CutFace>().First());
+            Assert.True(icon.Width > 8 && half.Contains(icon), $"its icon {icon} is not on {half}");
+            Assert.Equal((name.Top, name.Bottom), (half.Top, half.Bottom));
+            Assert.InRange(half.Left - name.Right, 0, 4);
 
             await InTheSyncWindow(real, async box =>
             {
