@@ -125,7 +125,8 @@ namespace Killendar.Linux.Tests
         private static List<string> Tight(Control all, ref int rows)
         {
             var tight = new List<string>();
-            // Chinese and Japanese go on in the next line after any letter, and here Korean does too.
+            // Chinese and Japanese go on in the next line after any letter, and here Korean does too. Thai has no spaces between its
+            // words, so its texts say with U+200B where a line may end.
             bool anywhere = LocaleManager.LanguageTag is "ja-JP" or "ko-KR" or "zh-CN" or "zh-TW";
             foreach (var part in all.GetVisualDescendants().OfType<Control>().Where(c => c.IsEffectivelyVisible).ToArray())
             {
@@ -138,7 +139,7 @@ namespace Killendar.Linux.Tests
                 if (part is not TextBlock { Text: { Length: > 0 } words } text || text is KillerFamily.Accessibility.Glyph) continue;
                 var lines = text.TextLayout.TextLines;
                 if (text.TextLayout.WidthIncludingTrailingWhitespace > text.Bounds.Width + 1 && lines.Count == 1 || lines.Any(l => l.HasCollapsed)) tight.Add($"cut: \"{words}\"");
-                if (!anywhere) foreach (var line in lines.Skip(1)) if (line.Length > 0 && line.FirstTextSourceIndex is var at && at > 0 && at < words.Length && !char.IsWhiteSpace(words[at - 1]) && words[at - 1] is not ('-' or '/')) tight.Add($"a word is broken: \"{words}\"");
+                if (!anywhere) foreach (var line in lines.Skip(1)) if (line.Length > 0 && line.FirstTextSourceIndex is var at && at > 0 && at < words.Length && !char.IsWhiteSpace(words[at - 1]) && words[at - 1] is not ('-' or '/' or '\u200B')) tight.Add($"a word is broken: \"{words}\"");
             }
             return tight;
         }
@@ -218,7 +219,7 @@ namespace Killendar.Linux.Tests
             real.Shoot("sync-0-title-bar");
             // The other half of the button with the calendar's name: cut like it, and whole.
             Rect Of(Control part) => new(part.TranslatePoint(default, real.Window)!.Value, part.Bounds.Size);
-            Rect half = Of(sign.GetVisualDescendants().OfType<Killendar.Controls.CutFace>().Single()), icon = Of((Control)sign.Content!);
+            Rect half = Of(sign.GetVisualDescendants().OfType<Killendar.Controls.CutFace>().Single()), icon = Of(sign.GetVisualDescendants().OfType<KillerFamily.Controls.CutIcon>().Single());
             Rect name = Of(real.Named<Button>("KillendarsButton").GetVisualDescendants().OfType<Killendar.Controls.CutFace>().First());
             Assert.True(icon.Width > 8 && half.Contains(icon), $"its icon {icon} is not on {half}");
             Assert.Equal((name.Top, name.Bottom), (half.Top, half.Bottom));
