@@ -25,7 +25,7 @@
     <sys:String x:Key="Str_TT_NextRange">Következő látható időszak</sys:String>
 
     <!-- Rail -->
-    <sys:String x:Key="Str_TT_Theme">téma</sys:String>
+    <sys:String x:Key="Str_TT_Theme">Téma</sys:String>
     <sys:String x:Key="Str_TT_Language">Nyelv</sys:String>
     <sys:String x:Key="Str_TT_DateSettings">Dátumbeállítások</sys:String>
     <sys:String x:Key="Str_TT_PanelShow">Találkozó panel megjelenítése</sys:String>
