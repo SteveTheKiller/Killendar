@@ -108,19 +108,13 @@ namespace Killendar.Shell
                 // KillerScan's tab body: the icon at the left edge and the name centered in the tab. On the
                 // bar the tab is only as wide as both, so this reads as icon then name; in the tabs' own
                 // row FitViewTabs widens the tab and evens the name's margins (TitleBarToolbar.cs).
-                var label = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
-                label.SetResourceReference(TextBlock.TextProperty, key);
-                // The open tab's name stands on a marker stroke where the theme has ink. The stroke reaches past the words.
-                var mark = new KillerFamily.Theming.MarkerBack { Margin = new Thickness(-7, -3, -8, -3) };
-                mark.SetResourceReference(KillerFamily.Theming.MarkerBack.WordsProperty, key);
-                var name = new Grid
+                var name = new TextBlock
                 {
                     Margin = new Thickness(ViewTabLabelInset, 0, 0, 0),
                     VerticalAlignment = VerticalAlignment.Center,
                     HorizontalAlignment = HorizontalAlignment.Center,
                 };
-                name.Children.Add(mark);
-                name.Children.Add(label);
+                name.SetResourceReference(TextBlock.TextProperty, key);
                 var row = new Grid();
                 row.Children.Add(new KillerFamily.Accessibility.Glyph
                 {
@@ -135,25 +129,25 @@ namespace Killendar.Shell
                 {
                     (MonthModeBtn.Parent as Panel)?.Children.Remove(MonthModeBtn);
                     row.Children.Add(MonthModeBtn);
+                    MonthModeBtn.MouseEnter -= MonthArrowEntered;
+                    MonthModeBtn.MouseLeave -= MonthArrowLeft;
+                    MonthModeBtn.MouseEnter += MonthArrowEntered;
+                    MonthModeBtn.MouseLeave += MonthArrowLeft;
                 }
                 tab.Content = row;
-                MarkViewTab(tab);
+                ColorMonthArrow(MonthModeBtn.IsMouseOver);
                 tab.SetResourceReference(System.Windows.Automation.AutomationProperties.NameProperty, key);
                 tab.ToolTip = WithShortcut(Loc(key), ToolbarShortcutKey(tab));
             }
         }
 
-        /// <summary>Only the open tab's name has the marker stroke behind it, and letters that can be read on it. The icon
-        /// beside it stands on the tab itself and keeps the tab's color.</summary>
-        private static void MarkViewTab(Button tab)
-        {
-            if (tab.Content is not Grid row || row.Children.Count < 2 || row.Children[1] is not Grid name) return;
-            bool open = Equals(tab.CommandParameter, "selected");
-            name.Children[0].Visibility = open ? Visibility.Visible : Visibility.Collapsed;
-            if (name.Children[1] is not TextBlock label) return;
-            if (open) label.SetResourceReference(TextBlock.ForegroundProperty, "TabMarkerTextBrush");
-            else label.ClearValue(TextBlock.ForegroundProperty);
-        }
+        private void MonthArrowEntered(object sender, System.Windows.Input.MouseEventArgs e) => ColorMonthArrow(true);
+        private void MonthArrowLeft(object sender, System.Windows.Input.MouseEventArgs e) => ColorMonthArrow(false);
+
+        /// <summary>The open Month tab's arrow stands on its marker stroke, so it has the name's color there. Under the pointer it
+        /// has a face of its own, which the toolbar's color is meant for.</summary>
+        private void ColorMonthArrow(bool isOver) => MonthModeBtn.SetResourceReference(Control.ForegroundProperty,
+            Equals(TabMonth.CommandParameter, "selected") && !isOver ? "TabMarkerTextBrush" : "TextBrush");
 
         partial void OnToolbarStyleApplied()
         {

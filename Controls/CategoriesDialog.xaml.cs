@@ -72,7 +72,7 @@ namespace Killendar.Controls
 
             var swatch = new CutFace
             {
-                Width = 14, Height = 14, CornerRadius = new CornerRadius(3),
+                Width = 14, Height = 14, CornerRadius = new CornerRadius(ThemeManager.Current == Services.Theme.SE98 ? 3 : 0),
                 Background = BrushFromHex(colorHex), VerticalAlignment = VerticalAlignment.Center,
                 Margin = new Thickness(2, 0, 10, 0),
             };

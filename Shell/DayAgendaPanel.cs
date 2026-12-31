@@ -223,7 +223,7 @@ namespace Killendar.Shell
             {
                 InRows       = true,
                 Child        = row,
-                CornerRadius = new CornerRadius(3),
+                CornerRadius = new CornerRadius(IsRetro ? 3 : 0),
                 Padding      = new Thickness(3, 2, 3, 2),
                 Margin       = new Thickness(0, 1, 0, 1),
                 Background   = Brushes.Transparent

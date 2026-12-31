@@ -411,7 +411,7 @@ namespace Killendar.Shell
             };
             var bar = new Rectangle
             {
-                Height = 3, VerticalAlignment = VerticalAlignment.Bottom, RadiusX = 1.5, RadiusY = 1.5,
+                Height = 3, VerticalAlignment = VerticalAlignment.Bottom, RadiusX = IsRetro ? 1.5 : 0, RadiusY = IsRetro ? 1.5 : 0,
                 Margin = new Thickness(3, 0, 3, 0), Visibility = Visibility.Collapsed,
             };
 
@@ -422,7 +422,7 @@ namespace Killendar.Shell
 
             var key = new KeyCap
             {
-                Width = KbUnit * w - 4, Height = 44, CornerRadius = new CornerRadius(4),
+                Width = KbUnit * w - 4, Height = 44, CornerRadius = new CornerRadius(IsRetro ? 4 : 0),
                 BorderThickness = new Thickness(1), Margin = new Thickness(0, 0, 4, 0),
                 Child = inner,
             };

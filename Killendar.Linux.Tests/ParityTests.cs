@@ -126,10 +126,11 @@ namespace Killendar.Linux.Tests
                     Assert.True(widths[0] >= 199 || free < 120 + 6 * size, $"{all} leaves {free} unused");
                     foreach (var tab in tabs)
                     {
-                        var label = ((Grid)((Grid)tab.Content!).Children[1]).Children.OfType<TextBlock>().Single(); Assert.True(label.IsVisible);
+                        var label = (TextBlock)((Grid)tab.Content!).Children[1]; Assert.True(label.IsVisible);
                         Assert.True(label.Bounds.Width + 0.6 >= label.DesiredSize.Width - label.Margin.Left - label.Margin.Right && label.TextLayout.WidthIncludingTrailingWhitespace <= label.Bounds.Width + 0.6, $"{all}: \"{label.Text}\" is cut off");
                     }
-                    // Month is laid out like the others, and its arrow stands as far from the right side as the icon from the left.
+                    // Month is laid out like the others, and its arrow stands as far from the right side as the icon from the left,
+                    // or outside 98SE 3 further in, clear of the frayed end of the open tab's stroke.
                     // An icon isn't mirrored in Arabic, so there its own left is the tab's right.
                     double From(Visual of, double at, Button tab)
                     {
@@ -145,9 +146,9 @@ namespace Killendar.Linux.Tests
                     var mark = (Control)real.Named<Button>("MonthModeBtn").Content!;
                     double end = tabs[0].Bounds.Width - From(mark, mark.Bounds.Width, tabs[0]), gap = From(mark, 0, tabs[0]) - From(name, name.Bounds.Width, tabs[0]);
                     string lies = $"{all}: icon {month.Icon} and {week.Icon}, name {month.Middle} and {week.Middle}, arrow {end} from the side, {gap} after the name";
-                    Assert.True(Math.Abs(month.Icon - week.Icon) < 0.6 && Math.Abs(end - month.Icon) < 1.6 && gap > 2, lies);
-                    // Month's name leaves the middle only to clear the arrow, and outside 98SE the stroke behind it has to clear it too.
-                    Assert.True(Math.Abs(month.Middle - week.Middle) < 0.6 || gap < (theme == Theme.SE98 ? 5.1 : 11.6), lies);
+                    Assert.True(Math.Abs(month.Icon - week.Icon) < 0.6 && Math.Abs(end - month.Icon - (theme == Theme.SE98 ? 0 : 3)) < 1.6 && gap > 2, lies);
+                    // Month's name leaves the middle only to clear the arrow.
+                    Assert.True(Math.Abs(month.Middle - week.Middle) < 0.6 || gap < 5.1, lies);
                     if (wide == 1300) { if (was > 0) Assert.Equal(was, widths[0], 0.6); was = widths[0]; }
                 }
             }
@@ -330,12 +331,12 @@ namespace Killendar.Linux.Tests
                         cardTop ??= Y(card, 0); Assert.Equal(cardTop.Value, Y(card, 0), 1);
                         foreach (string other in new[] { "Month", "Week", "Day", "Agenda", "Year" })
                         {
-                            var tab = real.Named<Button>("Tab" + other); var label = ((Grid)((Grid)tab.Content!).Children[1]).Children.OfType<TextBlock>().Single();
+                            var tab = real.Named<Button>("Tab" + other); var label = (TextBlock)((Grid)tab.Content!).Children[1];
                             var clip = tab.GetVisualDescendants().OfType<Avalonia.Controls.Presenters.ContentPresenter>().First();
                             Assert.True(label.Bounds.Height <= clip.Bounds.Height + 0.6, $"{size}, {view} open: \"{other}\" is {label.Bounds.Height} tall in a tab with room for {clip.Bounds.Height}");
                             // The open tab covers the toolbar's two raised rows, a pixel each at these sizes.
                             if (other == view) Assert.InRange(Y(tab, tab.Bounds.Height) - cardTop.Value, 1.9, 3);
-                            var month = ((Grid)((Grid)real.Named<Button>("TabMonth").Content!).Children[1]).Children.OfType<TextBlock>().Single();
+                            var month = (TextBlock)((Grid)real.Named<Button>("TabMonth").Content!).Children[1];
                             Assert.InRange(Y(label, 0) - Y(month, 0), -0.6, 0.6);
                         }
                     }

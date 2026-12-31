@@ -9,6 +9,7 @@
                     xmlns:a11y="clr-namespace:KillerFamily.Accessibility"
                     xmlns:input="clr-namespace:KillerFamily.Controls"
                     xmlns:kc="clr-namespace:Killendar.Controls"
+                    xmlns:theme="clr-namespace:KillerFamily.Theming"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <!-- Chip Toggle: a small on/off pill for picking one of a short row of options (the repeat
          pattern, the weekdays, how a series ends).
@@ -110,6 +111,8 @@
                                 <Border x:Name="tabGrain" IsHitTestVisible="False" CornerRadius="{Binding CornerRadius, ElementName=tabBd}"
                                         Margin="{DynamicResource TabGrainMargin}" Background="{DynamicResource GrainTileBrush}" Opacity="0"/>
                             </Grid>
+                            <!-- The open tab's marker stroke, as large as the tab. 98SE has none. -->
+                            <theme:MarkerBack x:Name="tabStroke" Fills="True" Words="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Visibility="Collapsed"/>
                             <ContentPresenter x:Name="tabName" Margin="{DynamicResource ViewTabContentMargin}" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
                             <!-- The hover line on a tab that isn't open: the accent line's place and fade, in the
                                  accent drained to gray and dimmed (the kit's TabHoverLineBrush, Services/ThemeManager.cs). -->
@@ -165,7 +168,8 @@
                             <Setter TargetName="tabInk" Property="Visibility" Value="Visible"/>
                             <Setter TargetName="tabAccentLine" Property="Visibility" Value="{DynamicResource ViewTabAccentVisibility}"/>
                             <Setter TargetName="tabHoverLine" Property="Visibility" Value="Collapsed"/>
-                            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                            <Setter TargetName="tabStroke" Property="Visibility" Value="Visible"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TabMarkerTextBrush}"/>
                         </Trigger>
                         <!-- A Windows contrast theme replaces the family's TabInactiveBrush but not ViewTabInactiveBrush. -->
                         <Trigger Property="a11y:HighContrastResources.IsActive" Value="True">
