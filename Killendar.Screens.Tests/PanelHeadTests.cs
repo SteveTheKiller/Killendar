@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Headless;
 using Avalonia.VisualTree;
 using Killendar.Services;
 using Xunit;
@@ -100,6 +101,44 @@ namespace Killendar.Screens.Tests
 
             double Longest(Control button) { var seen = phone.Drawn(button); return Math.Max(seen.Width, seen.Height); }
         }, () => Prepare("En"), width, height);
+
+        // The panel has a line at its inner edge. At a phone's scaling its width isn't a whole number of pixels, and none of the line
+        // may stay at the screen's edge once the panel is closed.
+        [Theory]
+        [InlineData("Dark", "En", 2.225)]
+        [InlineData("Dark", "Ar", 2.625)]
+        [InlineData("Light", "En", 2.625)]
+        [InlineData("Light", "Ar", 2.225)]
+        [InlineData("Black", "En", 2.225)]
+        [InlineData("Black", "Ar", 2.625)]
+        public Task AClosedPanelLeavesNoLineAtTheEdge(string theme, string language, double scaling) => Phone.Run(phone =>
+        {
+            phone.Window.SetRenderScaling(scaling);
+            phone.Settle();
+            int InTheLinesColor() => Where().Length;
+            string AtTheEdges() => string.Join(' ', Where().Where(at => at.X < 8 || at.X >= 1072));
+            PixelPoint[] Where()
+            {
+                phone.App.Side.BorderBrush = Avalonia.Media.Brushes.Magenta;   // nothing else on the screen has it
+                phone.Settle();
+                using var frame = phone.Window.CaptureRenderedFrame()!;
+                var all = new PixelRect(frame.PixelSize);
+                Assert.Equal(1080, all.Width, 3d);
+                var pixels = new uint[all.Width * all.Height];
+                var held = System.Runtime.InteropServices.GCHandle.Alloc(pixels, System.Runtime.InteropServices.GCHandleType.Pinned);
+                try { frame.CopyPixels(all, held.AddrOfPinnedObject(), pixels.Length * 4, all.Width * 4); }
+                finally { held.Free(); }
+                return [.. pixels.Select((p, i) => (p, i)).Where(x => Math.Min((x.p >> 16) & 255, x.p & 255) > ((x.p >> 8) & 255) + 60)
+                    .Select(x => new PixelPoint(x.i % all.Width, x.i / all.Width))];
+            }
+            Assert.Equal("", AtTheEdges());
+            phone.App.OpenPanel();
+            Assert.True(InTheLinesColor() > 1000);
+            phone.App.ClosePanel();
+            Assert.Equal("", AtTheEdges());
+            Assert.True(InTheLinesColor() < 10, string.Join(' ', Where().Take(20)));
+            phone.Picture($"panel-closed-{theme}-{language}-{scaling}");
+        }, () => { Prepare(language); Settings.Set("Theme", theme); }, 1080 / scaling, 2400 / scaling);
 
         // The lock and the books are icons of the rail like the others, so the line at the top is the name's alone.
         [Theory]
