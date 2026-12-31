@@ -4,6 +4,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
+using KillerFamily.Theming;
 
 namespace Killendar.Screens
 {
@@ -40,11 +41,13 @@ namespace Killendar.Screens
             return new StackPanel { Orientation = Orientation.Horizontal, Spacing = gap, Children = { AppIcon(icon), mark } };
         }
 
-        /// <summary>The name of the month and the like, in the sign's own typeface.</summary>
-        internal TextBlock Painted(string text, double size, string color) => new()
+        /// <summary>The name of the month and the like, on a brush stroke with room for all of it. 98SE has it in the sign's typeface.</summary>
+        internal TextBlock PeriodName(string text, double size)
         {
-            Text = text, FontFamily = Lacquer, FontSize = size, Foreground = P.Flat(color), VerticalAlignment = VerticalAlignment.Center,
-        };
+            if (!P.IsCut) return new() { Text = text, FontFamily = Lacquer, FontSize = size, Foreground = P.Flat("PeriodLabelBrush"), VerticalAlignment = VerticalAlignment.Center };
+            var (left, _, right) = MarkerStroke.HeadingReach(size);
+            return new StrokedName { Text = text, FontSize = size, Ink = P["TabMarkerBrush"], Foreground = P["TabMarkerTextBrush"], Margin = new(left, 0, right, 0), VerticalAlignment = VerticalAlignment.Center };
+        }
 
         private static Bitmap? _icon;
 

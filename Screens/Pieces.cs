@@ -51,8 +51,8 @@ namespace Killendar.Screens
         }
     }
 
-    /// <summary>The current month's name, on the brush stroke the Windows app's headings have (Controls/Marker.cs). The stroke
-    /// takes no room of its own, so nothing moves for it.</summary>
+    /// <summary>The current month's name and the period's, on the brush stroke the Windows app's headings have (Controls/Marker.cs).
+    /// The stroke takes no room of its own, so nothing moves for it.</summary>
     internal sealed class StrokedName : TextBlock
     {
         internal IBrush? Ink { get; init; }

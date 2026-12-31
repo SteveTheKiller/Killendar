@@ -4,6 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.VisualTree;
+using KillerFamily.Theming;
 using Killendar.Services;
 using Xunit;
 
@@ -177,11 +178,47 @@ namespace Killendar.Screens.Tests
             Assert.Equal("Month", Settings.Get("PhoneView"));
         }, Busy);
 
+        // The period's name over every view, and the month's in the card where a day is chosen, are in the interface font on a brush
+        // stroke that has room for all of it. 98SE has no stroke.
+        [Theory]
+        [InlineData("Dark", "EnUS")]
+        [InlineData("Light", "EnUS")]
+        [InlineData("TrashPolka", "EnUS")]
+        [InlineData("Malaise", "Ar")]
+        [InlineData("98SE", "EnUS")]
+        public Task ThePeriodsNameStandsOnAStroke(string theme, string language) => Phone.Run(phone =>
+        {
+            void Check(Visual within, double size, string what)
+            {
+                var name = within.GetVisualDescendants().OfType<TextBlock>().First(t => t.FontSize == size);
+                Assert.True(name.FontFamily.ToString().Contains("Lacquer") == (theme == "98SE"), $"{what} is in {name.FontFamily}");
+                Assert.Equal(theme != "98SE", name is StrokedName { Ink: not null });
+                if (theme == "98SE") return;
+                var (left, _, right) = MarkerStroke.HeadingReach(size);
+                Rect Seen(Visual v, Rect r) => r.TransformToAABB(v.TransformToVisual(phone.Window)!.Value);
+                var stroke = Seen(name, new Rect(-left, 0, name.Bounds.Width + left + right, name.Bounds.Height)).Deflate(0.5);
+                Assert.True(new Rect(phone.Window.Bounds.Size).Contains(stroke), $"{what}: the stroke {stroke} is cut off");
+                foreach (var button in within.GetVisualDescendants().OfType<Tap>().Where(b => !b.IsVisualAncestorOf(name) && Math.Abs(phone.Middle(b).Y - stroke.Center.Y) < 12))
+                    Assert.False(stroke.Intersects(Seen(button, new Rect(button.Bounds.Size))), $"{what}: the stroke {stroke} runs under {AutomationProperties.GetName(button)}");
+            }
+            foreach (var view in Enum.GetValues<ViewKind>())
+            {
+                phone.App.Calendar.Show(view);
+                phone.Settle();
+                phone.Picture($"heading-{theme}-{view}");
+                Check(phone.App.Calendar, 25, view.ToString());
+            }
+            Pickers.Date(phone.App, "When", phone.App.Calendar.Today, _ => { });
+            phone.Settle();
+            phone.Picture($"heading-{theme}-Picker");
+            Check(phone.App.GetVisualDescendants().OfType<Dialog>().Single(), 22, "The card");
+        }, () => { Busy(); Settings.Set("Theme", theme); Settings.Set("Locale", language); });
+
         // Only the month we are in has the stroke, and it moves when the next one begins.
         [Fact]
         public Task TheStrokeIsOnTheCurrentMonth() => Phone.Run(phone =>
         {
-            string[] Stroked() => [.. phone.App.GetVisualDescendants().OfType<StrokedName>().Select(n => n.Text!)];
+            string[] Stroked() => [.. phone.App.GetVisualDescendants().OfType<StrokedName>().Where(n => n.FontSize < 20).Select(n => n.Text!)];   // the year at the top has one as well
             string[] Current() => [.. phone.App.GetVisualDescendants().OfType<Tap>().Select(AutomationProperties.GetName).Where(n => n?.Contains("current month") == true)!];
             phone.App.Calendar.Show(ViewKind.Year);
             phone.Settle();

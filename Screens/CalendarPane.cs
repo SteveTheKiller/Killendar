@@ -201,7 +201,7 @@ namespace Killendar.Screens
             _around = App.Hole;
             _head!.Child = null;
             if (!App.Store.IsOpen || _view == null) return;
-            var name = K.Painted(_view.Period, 25, "PeriodLabelBrush");
+            var name = K.PeriodName(_view.Period, 25);
             AutomationProperties.SetHeadingLevel(name, 1);
             var row = new DockPanel { Margin = new(4, 0) };
             void Put(Control control, Dock side) { SetDock(control, side); row.Children.Add(control); }

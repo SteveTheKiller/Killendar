@@ -54,7 +54,7 @@ namespace Killendar.Screens
             {
                 body.Children.Clear();
                 string period = isYear ? shown.Year.ToString(culture) : shown.ToString("Y", culture);
-                var name = k.Button(new Viewbox { StretchDirection = StretchDirection.DownOnly, Child = k.Painted(period, 22, "PeriodLabelBrush") }, period, () => { isYear = !isYear; Draw(); });
+                var name = k.Button(new Viewbox { StretchDirection = StretchDirection.DownOnly, Child = k.PeriodName(period, 22) }, period, () => { isYear = !isYear; Draw(); });
                 var head = new DockPanel();
                 var back = k.IconButton("left", w[isYear ? "Phone_PrevYear" : "Cal_PrevMonth"], () => Turn(-1), 17);
                 var on = k.IconButton("right", w[isYear ? "Phone_NextYear" : "Cal_NextMonth"], () => Turn(1), 17);
