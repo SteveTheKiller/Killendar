@@ -239,6 +239,7 @@
 
     <sys:String x:Key="Str_Cal_AllDay">ทั้งวัน</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(ไม่มีชื่อ)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">เดือนนี้</sys:String>
     <sys:String x:Key="Str_Cal_Today">วันนี้</sys:String>
     <sys:String x:Key="Str_Cal_MoreCount">อีก {0}</sys:String>
     <sys:String x:Key="Str_Cal_AgendaEmpty">ไม่มี&#8203;นัดหมาย&#8203;ใน&#8203;ช่วง&#8203;นี้</sys:String>

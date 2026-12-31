@@ -297,6 +297,7 @@
     <!-- Views -->
     <sys:String x:Key="Str_Cal_AllDay">종일</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(제목 없음)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">이번 달</sys:String>
     <sys:String x:Key="Str_Cal_Today">오늘</sys:String>
     <sys:String x:Key="Str_Cal_MoreCount">+{0}개 더</sys:String>
     <sys:String x:Key="Str_Cal_AgendaEmpty">이 기간에 예정된 일정이 없습니다.</sys:String>

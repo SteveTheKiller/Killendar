@@ -14,7 +14,14 @@ namespace Killendar.Screens
     {
         private readonly UniformGrid _months = new() { Margin = new(4, 0) };
 
-        internal YearView(CalendarPane pane) : base(pane) => Child = _months;
+        internal YearView(CalendarPane pane) : base(pane)
+        {
+            Child = _months;
+            // A whole month is one button, so its card is cut like a button and has no grain.
+            if (!K.P.IsCut) return;
+            Cut.SetIsOn(_months, true);
+            _months.Margin = new(1, 0);
+        }
 
         internal override string Period => Pane.Chosen.Year.ToString(CultureInfo.CurrentCulture);
         internal override (string Back, string On) Steps => (W["TT_Prev"], W["TT_Next"]);
@@ -40,14 +47,24 @@ namespace Killendar.Screens
             for (int i = 0; i < 12; i++)
             {
                 var month = first.AddMonths(i);
-                var name = K.Text(month.ToString("MMMM", CultureInfo.CurrentCulture), 13, (month.Year, month.Month) == (Pane.Today.Year, Pane.Today.Month) ? "PrimaryBrush" : "TextBrush", TextWrapping.NoWrap);
-                name.Margin = new(3, 2, 3, 0);
+                bool isCurrent = (month.Year, month.Month) == (Pane.Today.Year, Pane.Today.Month), isCut = K.P.IsCut;
+                string called = month.ToString("MMMM", CultureInfo.CurrentCulture);
+                var name = isCurrent && isCut
+                    ? new StrokedName { Text = called, FontSize = 13, Ink = K.P["TabMarkerBrush"], Foreground = K.P["TabMarkerTextBrush"], VerticalAlignment = VerticalAlignment.Center }
+                    : K.Text(called, 13, isCurrent ? "PrimaryBrush" : "TextBrush", TextWrapping.NoWrap);
+                name.Margin = isCut ? new(6, 4, 3, 2) : new(3, 2, 3, 0);
                 DockPanel.SetDock(name, Dock.Top);
                 var tap = K.Button(new DockPanel { Children = { name, new YearMonth(K.P, month, Pane.Today, d => busy.TryGetValue(d, out var all) ? all.Count : 0) } },
-                    month.ToString("Y", CultureInfo.CurrentCulture),
-                    () => Pane.Show(ViewKind.Month, (month.Year, month.Month) == (Pane.Today.Year, Pane.Today.Month) ? Pane.Today : month), 0);
+                    month.ToString("Y", CultureInfo.CurrentCulture) + (isCurrent ? ", " + W["Cal_CurrentMonth"] : ""),
+                    () => Pane.Show(ViewKind.Month, isCurrent ? Pane.Today : month), 0);
                 (tap.HorizontalAlignment, tap.VerticalAlignment) = (HorizontalAlignment.Stretch, VerticalAlignment.Stretch);
                 (tap.HorizontalContentAlignment, tap.VerticalContentAlignment, tap.Padding) = (HorizontalAlignment.Stretch, VerticalAlignment.Stretch, new(3));
+                if (isCut)
+                {
+                    // The pieces reach a little past their boxes and still stand clear of each other.
+                    tap.Margin = new(5);
+                    tap.Colors(K.P["MonthCardBrush"], K.Pressed(K.P["MonthCardBrush"]));
+                }
                 _months.Children.Add(tap);
             }
         }
@@ -77,7 +94,7 @@ namespace Killendar.Screens
             for (int i = 0; i < 7; i++)
                 Write(culture.DateTimeFormat.ShortestDayNames[((int)WeekStartManager.FirstDay + i) % 7], i, 0, colors.Flat("DimTextBrush"), face);
             int lead = ((int)month.DayOfWeek - (int)WeekStartManager.FirstDay + 7) % 7;
-            Color pane = colors.Color("PaneBrush"), accent = colors.FillColor, text = colors.Color("TextBrush");
+            Color pane = colors.Color(colors.IsCut ? "MonthCardBrush" : "PaneBrush"), accent = colors.FillColor, text = colors.Color("TextBrush");
             for (int day = 1; day <= DateTime.DaysInMonth(month.Year, month.Month); day++)
             {
                 int cell = lead + day - 1, column = cell % 7, row = cell / 7 + 1, level = LevelOf(day);

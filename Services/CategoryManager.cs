@@ -101,5 +101,10 @@ namespace Killendar.Services
         /// colors like the seeded yellow.</summary>
         internal static Brush ForegroundFor(Color c) =>
             Luminance(c) > 0.55 ? Brushes.Black : Brushes.White;
+
+        /// <summary>Black or white, whichever reads better on a cut appointment. One of the two always has a contrast
+        /// of 4.5 or more.</summary>
+        internal static Brush ReadableOn(Color c) =>
+            ColorContrast.Contrast(Colors.Black, c) >= ColorContrast.Contrast(Colors.White, c) ? Brushes.Black : Brushes.White;
     }
 }

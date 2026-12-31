@@ -264,6 +264,7 @@
     <sys:String x:Key="Str_Exp_BadRange">Preveri datume</sys:String>
     <sys:String x:Key="Str_Cal_AllDay">ves dan</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(brez naslova)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">trenutni mesec</sys:String>
     <sys:String x:Key="Str_Cal_Today">DANES</sys:String>
     <sys:String x:Key="Str_Cal_MoreCount">+{0} več</sys:String>
     <sys:String x:Key="Str_Cal_AgendaEmpty">V tem obdobju ni načrtovanih dogodkov.</sys:String>

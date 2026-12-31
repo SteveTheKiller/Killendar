@@ -297,6 +297,7 @@
     <!-- Views -->
     <sys:String x:Key="Str_Cal_AllDay">כל היום</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(ללא כותרת)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">החודש הנוכחי</sys:String>
     <sys:String x:Key="Str_Cal_Today">היום</sys:String>
     <sys:String x:Key="Str_Cal_MoreCount">+{0} נוספות</sys:String>
     <sys:String x:Key="Str_Cal_AgendaEmpty">אין אירועים מתוכננים בטווח הזה.</sys:String>

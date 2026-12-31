@@ -177,8 +177,55 @@ namespace Killendar.Screens.Tests
             Assert.Equal("Month", Settings.Get("PhoneView"));
         }, Busy);
 
+        // Only the month we are in has the stroke, and it moves when the next one begins.
         [Fact]
-        public Task TheViewIsTheSameNextTime() => Phone.Run(phone =>
+        public Task TheStrokeIsOnTheCurrentMonth() => Phone.Run(phone =>
+        {
+            string[] Stroked() => [.. phone.App.GetVisualDescendants().OfType<StrokedName>().Select(n => n.Text!)];
+            string[] Current() => [.. phone.App.GetVisualDescendants().OfType<Tap>().Select(AutomationProperties.GetName).Where(n => n?.Contains("current month") == true)!];
+            phone.App.Calendar.Show(ViewKind.Year);
+            phone.Settle();
+            Assert.Equal(["December"], Stroked());
+            Assert.Equal(["December 2026, current month"], Current());
+            phone.App.Calendar.Turn(1);
+            phone.Settle();
+            Assert.Empty(Stroked());
+            Assert.Empty(Current());
+            phone.App.Calendar.GoTo(phone.App.Calendar.Today);
+            phone.Now = new(2027, 1, 1, 12, 0, 0, TimeSpan.Zero);
+            phone.App.Calendar.NewDay();
+            phone.Settle();
+            Assert.Equal(["January"], Stroked());
+            Assert.Equal(["January 2027, current month"], Current());
+        }, Busy);
+
+        // Side by side with a gap, and exactly on the time.
+        [Fact]
+        public void AnAppointmentIsCutInsideItsBoxAndKeepsItsShape()
+        {
+            foreach (var (wide, high) in new[] { (43.0, 20.0), (150, 16), (150, 5), (320, 48), (800, 24), (140, 500), (8, 16) })
+                for (int i = 0; i < 200; i++)
+                {
+                    int key = Guid.NewGuid().GetHashCode();
+                    double[] Cut(bool level = false, bool before = false, bool after = false) => Killendar.Views.AppointmentCut.Corners(key, wide, high, level, before, after);
+                    double[] piece = Cut(), timed = Cut(level: true), middle = Cut(before: true, after: true);
+                    Assert.Equal(piece, Cut());
+                    for (int c = 0; c < 8; c += 2)
+                    {
+                        Assert.InRange(piece[c], 0, wide);
+                        Assert.InRange(piece[c + 1], 0, high);
+                        double lean = c is 0 or 6 ? piece[c] : wide - piece[c];
+                        Assert.InRange(lean, 0, Killendar.Views.AppointmentCut.MostLean);
+                    }
+                    Assert.NotEqual(piece[0], piece[6]);
+                    Assert.NotEqual(piece[2], piece[4]);
+                    Assert.Equal([0, 0, high, high], new[] { timed[1], timed[3], timed[5], timed[7] });
+                    Assert.Equal([0, wide, wide, 0], new[] { middle[0], middle[2], middle[4], middle[6] });
+                }
+        }
+
+        [Fact]
+        public Task TheViewIsTheSameNextTime()=> Phone.Run(phone =>
         {
             Assert.Equal(12, phone.App.GetVisualDescendants().OfType<YearMonth>().Count());
         }, () => { Busy(); Settings.Set("PhoneView", "Year"); });

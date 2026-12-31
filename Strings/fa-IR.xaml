@@ -297,6 +297,7 @@
     <!-- Views -->
     <sys:String x:Key="Str_Cal_AllDay">تمام روز</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(بدون عنوان)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">ماه جاری</sys:String>
     <sys:String x:Key="Str_Cal_Today">امروز</sys:String>
     <sys:String x:Key="Str_Cal_MoreCount">+{0} مورد دیگر</sys:String>
     <sys:String x:Key="Str_Cal_AgendaEmpty">در این بازه چیزی برنامه‌ریزی نشده است.</sys:String>

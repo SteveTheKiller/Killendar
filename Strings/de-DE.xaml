@@ -239,6 +239,7 @@
 
     <sys:String x:Key="Str_Cal_AllDay">ganztägig</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(ohne Titel)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">aktueller Monat</sys:String>
     <sys:String x:Key="Str_Cal_Today">HEUTE</sys:String>
     <sys:String x:Key="Str_Cal_MoreCount">+{0} weitere</sys:String>
     <sys:String x:Key="Str_Cal_AgendaEmpty">In diesem Zeitraum ist nichts geplant.</sys:String>

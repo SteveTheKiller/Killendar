@@ -239,6 +239,7 @@
 
     <sys:String x:Key="Str_Cal_AllDay">সারাদিন</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(শিরোনামহীন)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">চলতি মাস</sys:String>
     <sys:String x:Key="Str_Cal_Today">আজ</sys:String>
     <sys:String x:Key="Str_Cal_MoreCount">আরও {0} টি</sys:String>
     <sys:String x:Key="Str_Cal_AgendaEmpty">এই সময়ে কিছু নির্ধারিত নেই।</sys:String>

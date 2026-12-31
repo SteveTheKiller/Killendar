@@ -202,14 +202,16 @@ namespace Killendar.Screens
             bars.RowDefinitions = new(string.Join(",", Enumerable.Repeat("Auto", rows)));
             foreach (var one in placed)
             {
+                // A cut one reaches the edge, and is straight there, where it goes on past the days shown.
+                bool wentBefore = one.Event.Start < first, goesOn = (one.Event.End - first).TotalDays > count, isCut = K.P.IsCut;
                 var chip = Pane.Chip(one.Event, (text, _) =>
                 {
                     var title = Pane.Text(Pane.TitleOf(one.Event), _isWeek ? 11.5 : 15, text, TextWrapping.NoWrap);
-                    title.Margin = new(4, 0, 0, 0);
+                    title.Margin = new(4, 0, isCut ? 4 : 0, 0);
                     if (_isWeek) title.TextTrimming = TextTrimming.None;
                     return title;
-                }, 3);
-                (chip.Height, chip.Margin) = (_isWeek ? 22 : 34, new(1));
+                }, 3, wentBefore: wentBefore, goesOn: goesOn);
+                (chip.Height, chip.Margin) = (_isWeek ? 22 : 34, isCut ? new(wentBefore ? 0 : 1, 1, goesOn ? 0 : 1, 1) : new(1));
                 Grid.SetRow(chip, one.Row);
                 Grid.SetColumn(chip, one.StartColumn);
                 Grid.SetColumnSpan(chip, one.ColumnSpan);
@@ -233,8 +235,10 @@ namespace Killendar.Screens
             double height = DayColumn.HeightOf(placed);
             return Pane.Chip(one, (text, muted) =>
             {
-                if (_isWeek) return new NarrowTitle(Pane.Text(Pane.TitleOf(one), 11, text)) { Margin = new(3, 2, 0, 2) };
-                var words = new StackPanel { Margin = new(8, height < 30 ? 0 : 4, 4, 0) };
+                double more = K.P.IsCut ? 2 : 0;   // the sides of a cut one lean inward
+                // Beside another one it is so narrow that its sides lean by 1 at most, and it needs all of its width.
+                if (_isWeek) return new NarrowTitle(Pane.Text(Pane.TitleOf(one), 11, text)) { Margin = new(3, 2, placed.LaneCount > 1 ? 0 : more, 2) };
+                var words = new StackPanel { Margin = new(8, height < 30 ? 0 : 4, 4 + more, 0) };
                 words.Children.Add(Pane.Text(Pane.TitleOf(one), 15, text, TextWrapping.NoWrap));
                 if (height < 44) return words;
                 bool isTall = height >= 64;
@@ -242,7 +246,7 @@ namespace Killendar.Screens
                 words.Children.Add(Pane.Text(hasPlace && !isTall ? one.TimeLabel + "  ·  " + one.Location : one.TimeLabel, 13, muted, TextWrapping.NoWrap));
                 if (hasPlace && isTall) words.Children.Add(Pane.Text(one.Location, 13, muted, TextWrapping.NoWrap));
                 return words;
-            }, _isWeek ? 2 : 4);
+            }, _isWeek ? 2 : 4, level: true);
         }
     }
 

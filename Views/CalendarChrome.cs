@@ -145,18 +145,21 @@ namespace Killendar.Views
         /// which is the whole point of categories, and its title switches to black or white by
         /// luminance so it reads on a pale one. Uncategorized events are untouched by that and
         /// keep the themed look described above.
+        ///
+        /// Everywhere but in 98SE and a contrast theme the chip is cut from paper (AppointmentCut) and rises a
+        /// little under the pointer. In those two it is a plain rectangle that dims there.
         /// </summary>
-        internal static Border Chip(CalendarEvent ev, Action<CalendarEvent> onClick,
+        internal static ChipBorder Chip(CalendarEvent ev, Action<CalendarEvent> onClick,
                                     bool compact = true, bool showTime = false, bool wrap = false,
                                     bool showEndTime = false, Action<ContextMenu, List<CardTile>>? extendCard = null)
         {
             bool other = ev.SourceCalendar.Length > 0;
             string? category = other ? null : Services.CategoryDefinitions.PrimaryOf(ev);
             string untitled = string.IsNullOrWhiteSpace(ev.Title) ? Services.LocaleManager.Loc("Str_Cal_NoTitle") : "";
-            var chip = new ChipBorder(() => onClick(ev))
+            var chip = new ChipBorder(() => onClick(ev), AppointmentCut.Key(ev))
             {
                 Margin          = new Thickness(0, 1, 0, 1),
-                Padding         = compact ? new Thickness(4, 1, 4, 1) : new Thickness(6, 3, 6, 3),
+                Padding         = compact ? ChipRoom(4, 1, 1) : ChipRoom(6, 3, 3),
                 BorderThickness = new Thickness(2, 0, 0, 0),
                 Cursor          = Cursors.Hand,
                 Focusable       = true,
@@ -178,34 +181,28 @@ namespace Killendar.Views
                 fill.Freeze();
                 chip.Background  = fill;
                 chip.BorderBrush = fill;
-                chip.MouseEnter += (_, _) => chip.Opacity = 0.82;
-                chip.MouseLeave += (_, _) => chip.Opacity = 1.0;
             }
             else if (category != null)
             {
                 var fill = Services.CategoryManager.BrushOf(category);
                 chip.Background  = fill;
                 chip.BorderBrush = fill;
-                // Hover cannot swap in a theme brush here or the category color would drop out
-                // for as long as the pointer is over the chip. Dimming keeps the color and still
-                // gives the same "this is live" feedback.
-                chip.MouseEnter += (_, _) => chip.Opacity = 0.82;
-                chip.MouseLeave += (_, _) => chip.Opacity = 1.0;
             }
             else
             {
                 // ChipBrush, not RowSelectedBrush: every theme gives untagged chips a color of
                 // their OWN that no accent overlay repoints, because the row/selection brushes
                 // collided with the day fills - on Black the chip was one shade off SelectionBg
-                // and vanished inside the selected day (2026-07-31). Hover dims like the
-                // categorized chips instead of swapping to RowHoverBrush, which would make the
-                // chip match the hovered cell it is sitting on.
+                // and vanished inside the selected day (2026-07-31).
+                chip.HasEdge = true;
                 chip.Themed(Border.BackgroundProperty, "ChipBrush");
                 chip.Themed(Border.BorderBrushProperty, "PrimaryBrush");
-
-                chip.MouseEnter += (_, _) => chip.Opacity = 0.82;
-                chip.MouseLeave += (_, _) => chip.Opacity = 1.0;
             }
+            // Hover cannot swap in a theme brush, or the category color would drop out for as long as the pointer is
+            // over the chip, and RowHoverBrush would match the hovered cell it sits on. So it rises, or dims where
+            // nothing is cut.
+            chip.MouseEnter += (_, _) => chip.Over(true);
+            chip.MouseLeave += (_, _) => chip.Over(false);
             // Click fires on RELEASE, and only when the pointer has not moved a drag's worth:
             // the grid views move chips by dragging (2026-07-31), and firing on press
             // opened the day agenda at the start of every drag. A view's drag wiring registers
@@ -254,11 +251,9 @@ namespace Killendar.Views
                 FontSize     = compact ? 10 : 11.5
             };
             if (other)
-                line.Foreground = Services.CategoryManager.ForegroundFor(
-                    (Color)ColorConverter.ConvertFromString(ev.SourceColor));
+                line.Foreground = On((Color)ColorConverter.ConvertFromString(ev.SourceColor));
             else if (category != null)
-                line.Foreground = Services.CategoryManager.ForegroundFor(
-                    Services.CategoryManager.ColorOf(category));
+                line.Foreground = On(Services.CategoryManager.ColorOf(category));
             else
                 line.Themed(TextBlock.ForegroundProperty, "TextBrush");
 
@@ -273,7 +268,17 @@ namespace Killendar.Views
             line.Inlines?.Add(new Run(string.IsNullOrWhiteSpace(ev.Title) ? Services.LocaleManager.Loc("Str_Cal_NoTitle") : ev.Title));
             chip.Child = line;
             return chip;
+
+            static Brush On(Color fill) => IsCut ? Services.CategoryManager.ReadableOn(fill) : Services.CategoryManager.ForegroundFor(fill);
         }
+
+        /// <summary>Whether the theme cuts its pieces from paper: every one but 98SE, and no Windows contrast theme.
+        /// The views are built again after every change of theme.</summary>
+        internal static bool IsCut => Application.Current?.TryFindResource("CutPaper") is true;
+
+        /// <summary>A chip's padding. A cut one needs a little more at its sides, which lean.</summary>
+        internal static Thickness ChipRoom(double side, double top, double bottom) =>
+            new(IsCut ? side + 2 : side, top, IsCut ? side + 2 : side, bottom);
 
         /// <summary>
         /// The appointment's right-click card (a family tile card): its title and time in the header with
@@ -451,17 +456,75 @@ namespace Killendar.Views
         /// An appointment chip. A Border, so the views keep positioning and painting it as one,
         /// with a button's automation peer so a screen reader can name it and open it.
         /// </summary>
-        internal sealed class ChipBorder : Border
+        internal sealed class ChipBorder : CutFace
         {
             private readonly Action _open;
+            private readonly int _cut;
 
-            internal ChipBorder(Action open) => _open = open;
+            internal ChipBorder(Action open, int cut) => (_open, _cut) = (open, cut);
 
-            protected override AutomationPeer OnCreateAutomationPeer() => new ChipPeer(this);
+            // ---- the piece it is cut to (AppointmentCut) ----
 
-            private sealed class ChipPeer(ChipBorder owner) : FrameworkElementAutomationPeer(owner), IInvokeProvider
+            /// <summary>In the hours: its top and bottom are exactly on the time.</summary>
+            internal bool Level { get; set; }
+            /// <summary>It began before, or goes on after, what is shown of it here.</summary>
+            internal bool WentBefore { get; set; }
+            internal bool GoesOn { get; set; }
+            /// <summary>It has no category and wears the accent at its start.</summary>
+            internal bool HasEdge { get; set; }
+
+            internal override Point[] Corners()
             {
-                protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Button;
+                double[] c = AppointmentCut.Corners(_cut, RenderSize.Width, RenderSize.Height, Level, WentBefore, GoesOn);
+                return [new(c[0], c[1]), new(c[2], c[3]), new(c[4], c[5]), new(c[6], c[7])];
+            }
+
+            protected override void OnRender(DrawingContext dc)
+            {
+                base.OnRender(dc);
+                if (!HasEdge || !IsCut || BorderBrush is not { } accent || RenderSize.Width < 8) return;
+                // The accent follows the slanted side.
+                Point[] c = Corners();
+                double wide = BorderThickness.Left;
+                Point In(Point from, Point to) => new(from.X + wide, from.Y + (to.Y - from.Y) * wide / Math.Max(1, to.X - from.X));
+                dc.DrawGeometry(accent, null, CutTab.Shape(c[0], In(c[0], c[1]), In(c[3], c[2]), c[3]));
+            }
+
+            // ---- under the pointer and while it is carried ----
+
+            private bool _isCarried;
+            private Transform? _home;
+
+            internal void Over(bool isOver)
+            {
+                if (!IsCut) Opacity = isOver ? 0.82 : 1.0;
+                else if (!_isCarried) Lifted = isOver;
+            }
+
+            /// <summary>The pointer carries it now, by this. It is down while it is, because the lift moves it too.</summary>
+            internal void PickUp(Transform by)
+            {
+                if (_isCarried) return;
+                _isCarried = AtOnce = true;
+                Lifted = false;
+                _home = RenderTransform as Transform;
+                RenderTransform = by;
+            }
+
+            internal void PutDown()
+            {
+                if (!_isCarried) return;
+                RenderTransform = _home;
+                _isCarried = AtOnce = false;
+                if (IsCut) Lifted = this.IsMouseOver;   // "this", or the Linux app does not find it
+            }
+
+            // In full, because on Linux the short names are Avalonia's and a cut piece has WPF's (Linux/Kit/Compat/Shell.cs, DrawnBorder).
+            protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() => new ChipPeer(this);
+
+            private sealed class ChipPeer(ChipBorder owner) : System.Windows.Automation.Peers.FrameworkElementAutomationPeer(owner), IInvokeProvider
+            {
+                protected override System.Windows.Automation.Peers.AutomationControlType GetAutomationControlTypeCore() => System.Windows.Automation.Peers.AutomationControlType.Button;
                 protected override string GetClassNameCore() => nameof(ChipBorder);
 
                 public override object? GetPattern(PatternInterface patternInterface) =>

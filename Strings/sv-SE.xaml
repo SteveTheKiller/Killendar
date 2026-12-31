@@ -297,6 +297,7 @@
     <!-- Views -->
     <sys:String x:Key="Str_Cal_AllDay">heldag</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(ingen titel)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">innevarande månad</sys:String>
     <sys:String x:Key="Str_Cal_Today">IDAG</sys:String>
     <sys:String x:Key="Str_Cal_MoreCount">+{0} till</sys:String>
     <sys:String x:Key="Str_Cal_AgendaEmpty">Inget inplanerat under den här perioden.</sys:String>

@@ -50,7 +50,18 @@ namespace Killendar.Screens
             for (double part = 0.5; Contrast(faint, outside) < 3 && part <= 1; part += 0.1) faint = Mix(outside, On(outside), part);
             Set("OutsideMonthTextBrush", faint);
             Set("PeriodLabelBrush",Color(Theme == "TrashPolka" ? "TextBrush" : "AccentLogo"));
+            if (se98) return;
+            // The card behind a month, and the stroke behind the current one's name (TabStroke in Controls/ButtonColors.cs).
+            var page = Color("PaneBrush");
+            double luma = 0.299 * page.R + 0.587 * page.G + 0.114 * page.B;
+            Set("MonthCardBrush", luma > 128 ? Mix(page, Colors.White, 0.75) : Each(page, v => v * (luma < 32 ? 0 : 0.62)));
+            var stroke = Color(HasInk ? "MarkerBrush" : _brushes.ContainsKey("HeadingMarkerBrush") ? "HeadingMarkerBrush" : "PrimaryBrush");
+            Set("TabMarkerBrush", stroke);
+            Set("TabMarkerTextBrush", HasInk ? Color("TextBrush") : Contrast(Colors.Black, stroke) >= Contrast(Colors.White, stroke) ? Colors.Black : Colors.White);
         }
+
+        /// <summary>Whether what lies on the page is cut from paper: in every theme but 98SE.</summary>
+        internal bool IsCut => Theme != "98SE";
 
         internal string Theme { get; }
         internal string Accent { get; }

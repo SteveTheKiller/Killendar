@@ -239,6 +239,7 @@
 
     <sys:String x:Key="Str_Cal_AllDay">celý den</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(bez názvu)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">aktuální měsíc</sys:String>
     <sys:String x:Key="Str_Cal_Today">DNES</sys:String>
     <sys:String x:Key="Str_Cal_MoreCount">+{0} dalších</sys:String>
     <sys:String x:Key="Str_Cal_AgendaEmpty">V tomto období není nic naplánováno.</sys:String>

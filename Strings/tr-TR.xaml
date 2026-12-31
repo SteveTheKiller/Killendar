@@ -239,6 +239,7 @@
 
     <sys:String x:Key="Str_Cal_AllDay">tüm gün</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(başlıksız)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">bu ay</sys:String>
     <sys:String x:Key="Str_Cal_Today">BUGÜN</sys:String>
     <sys:String x:Key="Str_Cal_MoreCount">+{0} tane daha</sys:String>
     <sys:String x:Key="Str_Cal_AgendaEmpty">Bu aralıkta planlanmış bir şey yok.</sys:String>

@@ -239,6 +239,7 @@
 
     <sys:String x:Key="Str_Cal_AllDay">toute la journée</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(sans titre)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">mois en cours</sys:String>
     <sys:String x:Key="Str_Cal_Today">AUJOURD'HUI</sys:String>
     <sys:String x:Key="Str_Cal_MoreCount">+{0} de plus</sys:String>
     <sys:String x:Key="Str_Cal_AgendaEmpty">Rien de prévu sur cette période.</sys:String>

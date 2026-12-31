@@ -239,6 +239,7 @@
 
     <sys:String x:Key="Str_Cal_AllDay">全天</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(无标题)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">本月</sys:String>
     <sys:String x:Key="Str_Cal_Today">今天</sys:String>
     <sys:String x:Key="Str_Cal_MoreCount">还有 {0} 个</sys:String>
     <sys:String x:Key="Str_Cal_AgendaEmpty">这段时间没有安排。</sys:String>

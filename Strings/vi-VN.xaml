@@ -284,6 +284,7 @@
   <!-- Views -->
   <sys:String x:Key="Str_Cal_AllDay">cả ngày</sys:String>
   <sys:String x:Key="Str_Cal_NoTitle">(không có tiêu đề)</sys:String>
+  <sys:String x:Key="Str_Cal_CurrentMonth">tháng hiện tại</sys:String>
   <sys:String x:Key="Str_Cal_Today">HÔM NAY</sys:String>
   <sys:String x:Key="Str_Cal_MoreCount">+{0} mục khác</sys:String>
   <sys:String x:Key="Str_Cal_AgendaEmpty">Không có lịch nào trong khoảng thời gian này.</sys:String>

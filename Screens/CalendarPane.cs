@@ -5,6 +5,7 @@ using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Threading;
 using Killendar.Models;
 using Killendar.Services;
 
@@ -81,6 +82,7 @@ namespace Killendar.Screens
             App = app;
             Today = Chosen = app.Today;
             Kind = Enum.TryParse(Settings.Get("PhoneView"), out ViewKind kind) && Enum.IsDefined(kind) ? kind : ViewKind.Month;
+            _clock.Tick += (_, _) => { if (!App.IsAway) NewDay(); };
         }
 
         internal AppView App { get; }
@@ -158,7 +160,22 @@ namespace Killendar.Screens
             if (_view != null) GoTo(_view.Step(direction));
         }
 
-        /// <summary>The app is looked at again, maybe on another day than it was left.</summary>
+        // Midnight can pass while somebody is looking.
+        private readonly DispatcherTimer _clock = new() { Interval = TimeSpan.FromMinutes(1) };
+
+        protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+        {
+            base.OnAttachedToVisualTree(e);
+            _clock.Start();
+        }
+
+        protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+        {
+            _clock.Stop();
+            base.OnDetachedFromVisualTree(e);
+        }
+
+        /// <summary>The app is looked at again, maybe on another day than it was left, or a new day has begun.</summary>
         internal void NewDay()
         {
             if (Today == App.Today) return;
@@ -242,7 +259,10 @@ namespace Killendar.Screens
 
         /// <summary>The card of an appointment. Like in the Windows app it is filled with its category's
         /// color, or has the theme's own fill and the accent at its edge. Tapping it opens it.</summary>
-        internal Tap Chip(CalendarEvent one, Func<IBrush, IBrush, Control> content, double edge = 4)
+        /// <param name="level">In the hours: its top and bottom are exactly on the time.</param>
+        /// <param name="wentBefore">It began before what is shown here.</param>
+        /// <param name="goesOn">It goes on after what is shown here.</param>
+        internal Tap Chip(CalendarEvent one, Func<IBrush, IBrush, Control> content, double edge = 4, bool level = false, bool wentBefore = false, bool goesOn = false)
         {
             var own = Own(one);
             IBrush text = own is { } fill ? new SolidColorBrush(Palette.On(fill)) : K.P.Flat("TextBrush");
@@ -254,6 +274,18 @@ namespace Killendar.Screens
             };
             var down = own is { } color ? Palette.Mix(color, Palette.On(color), 0.2) : Palette.Mix(K.P.Color("ChipBrush"), K.P.Color("TextBrush"), 0.2);
             chip.Colors(own == null ? K.P["ChipBrush"] : ColorOf(one), new SolidColorBrush(down));
+            if (K.P.IsCut)
+            {
+                Piece.CutOut(chip, one, level, wentBefore, goesOn);
+                if (own == null)
+                {
+                    // The edge leans with the side it is on, so it is drawn and is no border.
+                    var words = (Control)chip.Content!;
+                    chip.Content = null;
+                    chip.Content = new Panel { Children = { new Piece.Edge(ColorOf(one), edge, one, level, wentBefore, goesOn) { Margin = new(-edge, 0, 0, 0) }, words } };
+                    chip.BorderBrush = Brushes.Transparent;
+                }
+            }
             chip.Click += (_, _) => Open(one);
             AutomationProperties.SetName(chip, Heard(one));
             return chip;

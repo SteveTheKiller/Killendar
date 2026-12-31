@@ -52,6 +52,7 @@
     <sys:String x:Key="Str_Dlg_ExportTitle">Eksportuj spotkania</sys:String>
     <sys:String x:Key="Str_Cal_AllDay">cały dzień</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(bez tytułu)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">bieżący miesiąc</sys:String>
     <sys:String x:Key="Str_Cal_Today">DZISIAJ</sys:String>
     <sys:String x:Key="Str_Sc_Title">Skróty klawiaturowe</sys:String>
     <sys:String x:Key="Str_Lbl_DateFormat">format daty</sys:String>

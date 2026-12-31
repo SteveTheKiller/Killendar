@@ -253,7 +253,11 @@ namespace Killendar.Views
                 {
                     var chip = CalendarChrome.Chip(
                         placement.Event, e => EventSelected?.Invoke(e), compact: false);
-                    chip.Margin = new Thickness(2, 1, 2, 1);
+                    chip.WentBefore = placement.Event.Start < start;
+                    chip.GoesOn = (placement.Event.End - start).TotalDays > Days;
+                    // A cut one reaches the edge where it goes on past the days shown.
+                    bool cut = CalendarChrome.IsCut;
+                    chip.Margin = new Thickness(cut && chip.WentBefore ? 0 : 2, 1, cut && chip.GoesOn ? 0 : 2, 1);
                     Grid.SetColumn(chip, placement.StartColumn);
                     Grid.SetColumnSpan(chip, placement.ColumnSpan);
                     Grid.SetRow(chip, placement.Row);

@@ -298,6 +298,7 @@
     <!-- Views -->
     <sys:String x:Key="Str_Cal_AllDay">all day</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(no title)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">current month</sys:String>
     <sys:String x:Key="Str_Cal_Today">TODAY</sys:String>
     <sys:String x:Key="Str_Cal_MoreCount">+{0} more</sys:String>
     <sys:String x:Key="Str_Cal_AgendaEmpty">Nothing scheduled in this window.</sys:String>

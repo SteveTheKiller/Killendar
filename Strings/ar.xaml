@@ -297,6 +297,7 @@
     <!-- Views -->
     <sys:String x:Key="Str_Cal_AllDay">طوال اليوم</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(بلا عنوان)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">الشهر الحالي</sys:String>
     <sys:String x:Key="Str_Cal_Today">اليوم</sys:String>
     <sys:String x:Key="Str_Cal_MoreCount">+{0} أخرى</sys:String>
     <sys:String x:Key="Str_Cal_AgendaEmpty">لا شيء مجدول في هذه الفترة.</sys:String>

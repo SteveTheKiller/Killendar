@@ -298,6 +298,7 @@
     <!-- Views -->
     <sys:String x:Key="Str_Cal_AllDay">күні бойы</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(атауы жоқ)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">ағымдағы ай</sys:String>
     <sys:String x:Key="Str_Cal_Today">БҮГІН</sys:String>
     <sys:String x:Key="Str_Cal_MoreCount">+{0} тағы</sys:String>
     <sys:String x:Key="Str_Cal_AgendaEmpty">Бұл аралықта ештеңе жоспарланбаған.</sys:String>

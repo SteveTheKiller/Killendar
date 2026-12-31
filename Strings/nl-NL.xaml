@@ -239,6 +239,7 @@
 
     <sys:String x:Key="Str_Cal_AllDay">hele dag</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(geen titel)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">huidige maand</sys:String>
     <sys:String x:Key="Str_Cal_Today">VANDAAG</sys:String>
     <sys:String x:Key="Str_Cal_MoreCount">+{0} meer</sys:String>
     <sys:String x:Key="Str_Cal_AgendaEmpty">Niets gepland in deze periode.</sys:String>

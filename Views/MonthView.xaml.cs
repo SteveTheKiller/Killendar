@@ -379,17 +379,21 @@ namespace Killendar.Views
                     DateTime barDay = weekStart.AddDays(placement.StartColumn);
                     bool Titled() => barDay == TitleDay(placement.Event);
                     bool showTitle = Titled();
-                    Border Bar()
+                    CalendarChrome.ChipBorder Bar()
                     {
                         var chip = BuildMonthChip(placement.Event, barDay, spanning: true, showTitle);
                         // An event that spans weeks has one bar per week, all in the same grid. The
                         // week's first day tells a screen reader which bar it is on.
                         AutomationProperties.SetName(chip, AutomationProperties.GetName(chip) + ", " +
                             barDay.ToString("D", CultureInfo.CurrentCulture));
+                        chip.WentBefore = placement.Event.Start < weekStart;
+                        chip.GoesOn = (placement.Event.End - weekStart).TotalDays > 7;
+                        // A cut bar reaches the week's edge only where it goes on in the week before or after.
+                        bool cut = CalendarChrome.IsCut;
                         chip.Margin = new Thickness(
-                            placement.StartColumn == 0 ? 0 : 4,
+                            (cut ? chip.WentBefore : placement.StartColumn == 0) ? 0 : 4,
                             MultiDayTop + placement.Row * MultiDayLaneHeight,
-                            placement.StartColumn + placement.ColumnSpan == 7 ? 0 : 4,
+                            (cut ? chip.GoesOn : placement.StartColumn + placement.ColumnSpan == 7) ? 0 : 4,
                             0);
                         chip.VerticalAlignment = VerticalAlignment.Top;
                         Panel.SetZIndex(chip, 10);
@@ -595,7 +599,7 @@ namespace Killendar.Views
             var eventList = new StackPanel();
             foreach (var ev in events)
             {
-                Border CellChip()
+                CalendarChrome.ChipBorder CellChip()
                 {
                     var built = BuildMonthChip(ev, date.Date);
                     WireDrag(built, ev, cell);
@@ -722,7 +726,7 @@ namespace Killendar.Views
             };
         }
 
-        private Border BuildMonthChip(CalendarEvent ev, DateTime day, bool spanning = false, bool showTitle = true)
+        private CalendarChrome.ChipBorder BuildMonthChip(CalendarEvent ev, DateTime day, bool spanning = false, bool showTitle = true)
         {
             Guid shrinkKey = ev.SeriesKey;
             bool shrunk = _shrunkAppointments.Contains(shrinkKey);
@@ -779,14 +783,14 @@ namespace Killendar.Views
                     TextTrimming = TextTrimming.CharacterEllipsis,
                 });
                 chip.Child = lines;
-                chip.Padding = new Thickness(4, 1, 4, 2);
+                chip.Padding = CalendarChrome.ChipRoom(4, 1, 2);
             }
 
             if (spanning && detail > 0)
             {
                 chip.Height = 16;
                 chip.MinHeight = 16;
-                chip.Padding = new Thickness(4, 1, 4, 1);
+                chip.Padding = CalendarChrome.ChipRoom(4, 1, 1);
             }
 
             return chip;
@@ -867,7 +871,7 @@ namespace Killendar.Views
 
         /// <summary>Records how to swap a chip for a freshly built one at the same spot in its
         /// panel, keeping keyboard focus on it.</summary>
-        private Action TrackChip(CalendarEvent ev, DateTime day, UIElementCollection children, Border chip, Func<Border> build)
+        private Action TrackChip(CalendarEvent ev, DateTime day, UIElementCollection children, CalendarChrome.ChipBorder chip, Func<CalendarChrome.ChipBorder> build)
         {
             var current = chip;
             void Swap()
@@ -919,11 +923,10 @@ namespace Killendar.Views
         /// the chip would slide it underneath every later-built neighbor cell. A day-cell chip
         /// is also clipped by its cell's ScrollViewer, so it travels as a ghost on DragOverlay.
         /// </summary>
-        private void WireDrag(Border chip, CalendarEvent ev, UIElement dragLayer)
+        private void WireDrag(CalendarChrome.ChipBorder chip, CalendarEvent ev, UIElement dragLayer)
         {
             if (ev.SourceCalendar.Length > 0) return;   // another Killendar's: read only
             var move = new TranslateTransform();
-            chip.RenderTransform = move;
 
             Point start = default;
             DateTime grabDay = default;
@@ -945,6 +948,7 @@ namespace Killendar.Views
                 DragCommit.EndFor(chip);
                 Controls.DragCursors.EndDrag();
                 move.X = move.Y = 0;
+                chip.PutDown();
                 chip.Opacity = 1.0;
                 Panel.SetZIndex(dragLayer, dragLayer == chip ? 10 : 0);
                 if (ghost != null)
@@ -997,6 +1001,7 @@ namespace Killendar.Views
                     dragging = true;
                     DragCommit.BeginFor(chip);       // Escape now snaps it home
                     Controls.DragCursors.BeginDrag();
+                    chip.PickUp(move);
                     chip.Opacity = 0.7;
                     Panel.SetZIndex(dragLayer, 99);
                     if (usesGhost) ShowGhost();

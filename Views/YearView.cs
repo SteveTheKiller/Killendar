@@ -10,6 +10,8 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Threading;
+using Killendar.Controls;
 using Killendar.Models;
 using Killendar.Services;
 
@@ -63,6 +65,21 @@ namespace Killendar.Views
                 }
             };
             SetResourceReference(AutomationProperties.NameProperty, "Str_View_Year");
+            // Today and the current month move along while the view stays open.
+            var clock = new DispatcherTimer { Interval = TimeSpan.FromMinutes(1) };
+            clock.Tick += (_, _) => SeeDay(DateTime.Today);
+            Loaded += (_, _) => { SeeDay(DateTime.Today); clock.Start(); };
+            Unloaded += (_, _) => clock.Stop();
+        }
+
+        private DateTime _today = DateTime.Today;
+
+        /// <summary>What day it is. The year is drawn again when that has changed.</summary>
+        internal void SeeDay(DateTime today)
+        {
+            if (_today == today) return;
+            _today = today;
+            Rebuild();
         }
 
         public DateTime Anchor
@@ -151,13 +168,21 @@ namespace Killendar.Views
 
         private FrameworkElement Month(DateTime first, Dictionary<DateTime, int> levels)
         {
-            var panel = new StackPanel { Margin = MonthMargin };
+            bool cut = CalendarChrome.IsCut;
+            // On a card the words stand clear of its slanted edges, and of the stroke behind the current month's name.
+            var panel = new StackPanel { Margin = cut ? new Thickness(12, 10, 12, 8) : MonthMargin };
             var title = new TextBlock
             {
                 Text = first.ToString("MMMM", CultureInfo.CurrentCulture),
                 FontSize = 13, FontWeight = FontWeights.SemiBold, Margin = new Thickness(2, 0, 0, 4),
             };
             title.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
+            if (first.Year == _today.Year && first.Month == _today.Month)
+            {
+                // The stroke takes no room of its own, so nothing moves for it. 98SE and a contrast theme have none.
+                KillerFamily.Theming.Marker.SetEnabled(title, true);
+                AutomationProperties.SetName(title, title.Text + ", " + LocaleManager.Loc("Str_Cal_CurrentMonth"));
+            }
             panel.Children.Add(title);
 
             var grid = new UniformGrid { Columns = 7 };
@@ -183,7 +208,25 @@ namespace Killendar.Views
             for (int i = lead + days; i < 42; i++) grid.Children.Add(new Border { Height = 22 });
 
             panel.Children.Add(grid);
-            return panel;
+            if (!cut) return panel;
+            var card = new Grid { Margin = new Thickness(4) };
+            card.Children.Add(Paper(first.Month, "MonthCardBrush"));
+            // Only the days on it can be clicked, so the card is a surface and has the film grain.
+            var grain = Paper(first.Month, "GrainTileBrush");
+            grain.SetResourceReference(OpacityProperty, "GrainOpacity");
+            card.Children.Add(grain);
+            card.Children.Add(panel);
+            return card;
+        }
+
+        /// <summary>One layer of a month's card. Its box is the whole place the month has, so the cards of a row are equally
+        /// high, and it is cut by the month, so it keeps its shape.</summary>
+        private static CutFace Paper(int month, string fill)
+        {
+            var paper = new CutFace { Grows = true, Apart = true, IsHitTestVisible = false };
+            CutTab.SetPlace(paper, month);
+            paper.SetResourceReference(Border.BackgroundProperty, fill);
+            return paper;
         }
 
         private FrameworkElement DayCell(DateTime day, int level)
@@ -200,7 +243,7 @@ namespace Killendar.Views
                 shade.SetResourceReference(Border.CornerRadiusProperty, "SmallCornerRadius");
                 cell.Children.Add(shade);
             }
-            bool today = day == DateTime.Today;
+            bool today = day == _today;
             if (today || day == _selectedDay)
             {
                 var ring = new Border { BorderThickness = new Thickness(today ? 1.5 : 1) };
@@ -246,14 +289,14 @@ namespace Killendar.Views
             return Math.Round((foot + next - 1) / 2);
         }
 
-        /// <summary>The twelve months, with a faint rule between the rows that fades out at both ends.</summary>
+        /// <summary>The twelve months. Where they have no cards, a faint rule between the rows fades out at both ends.</summary>
         private sealed class MonthGrid : UniformGrid
         {
             private static readonly DependencyProperty RuleBrushProperty = DependencyProperty.Register(
                 "RuleBrush", typeof(Brush), typeof(MonthGrid),
                 new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
 
-            public MonthGrid() => this.SetResourceReference(RuleBrushProperty, "PaneBorderBrush");
+            public MonthGrid() { if (!CalendarChrome.IsCut) this.SetResourceReference(RuleBrushProperty, "PaneBorderBrush"); }
 
 #if NET48
             protected override void OnRender(DrawingContext dc)

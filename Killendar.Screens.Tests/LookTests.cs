@@ -33,6 +33,12 @@ namespace Killendar.Screens.Tests
             Assert.True(Palette.Contrast(palette.Color("TextBrush"), palette.Color("PaneBrush")) >= 4.5, "text on the calendar");
             Assert.True(Palette.Contrast(palette.Color("TextBrush"), palette.Color("BackgroundBrush")) >= 4.5, "text on the panel");
             Assert.True(Palette.Contrast(palette.Color("OnPrimaryBrush"), palette.FillColor) >= 3, "text on a button");
+            if (palette.IsCut)
+            {
+                Assert.True(Palette.Contrast(palette.Color("TextBrush"), palette.Color("MonthCardBrush")) >= 4.5, "text on a month's card");
+                Assert.True(Palette.Contrast(palette.Color("TabMarkerTextBrush"), palette.Color("TabMarkerBrush")) >= 4.5, "the current month's name");
+            }
+            Assert.True(Palette.Contrast(palette.Color("TextBrush"), palette.Color("ChipBrush")) >= 4.5, "an appointment without a category");
             // These can be tapped to go to the month they are in.
             Assert.True(Palette.Contrast(palette.Color("OutsideMonthTextBrush"), palette.Color("CalendarOutsideMonthBrush")) >= 3, "a date of the month before or after");
         }

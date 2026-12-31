@@ -16,7 +16,8 @@ namespace Killendar.Linux.Tests
     /// <summary>What the app does on Windows in files that the Linux app doesn't have, or that WPF does by itself.</summary>
     public sealed class ParityTests
     {
-        /// <summary>A faint line stands between two rows of months. It's drawn, so only the picture shows it.</summary>
+        /// <summary>In 98SE a faint line stands between two rows of months. It's drawn, so only the picture shows it. Every other theme has
+        /// the months on cards instead (CutPiecesTests).</summary>
         [Fact]
         public Task TheYearHasALineBetweenTheRowsOfMonths() => RealWindow.Run(async real =>
         {
@@ -26,7 +27,7 @@ namespace Killendar.Linux.Tests
             try
             {
                 Show("Year");
-                foreach (var theme in new[] { Theme.Light, Theme.Black })
+                foreach (var theme in new[] { Theme.SE98, Theme.Light })
                 {
                     ThemeManager.Apply(theme);
                     await RealWindow.Until(() => Months() is { IsEffectivelyVisible: true, Bounds.Height: > 0 }, "the year");
@@ -43,6 +44,7 @@ namespace Killendar.Linux.Tests
                         var at = Avalonia.VisualExtensions.TranslatePoint(months, new Point(0, top + 0.5), real.Window)!.Value;
                         int wide = (int)months.Bounds.Width;
                         double line = Stands(picture, at, wide / 4, wide / 2), end = Stands(picture, at, 0, wide / 50);
+                        if (theme != Theme.SE98) { Assert.True(line < 10, $"{theme}, row {row}: a line stands out by {line}."); continue; }
                         Assert.True(line > 10, $"{theme}, row {row}: the line stands out by {line}.");
                         Assert.True(end < line / 3, $"{theme}, row {row}: its end stands out by {end}, and its middle by {line}.");
                     }

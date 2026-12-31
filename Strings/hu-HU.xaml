@@ -298,6 +298,7 @@
     <!-- Views -->
     <sys:String x:Key="Str_Cal_AllDay">egész nap</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(nincs cím)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">aktuális hónap</sys:String>
     <sys:String x:Key="Str_Cal_Today">MA</sys:String>
     <sys:String x:Key="Str_Cal_MoreCount">+{0} további</sys:String>
     <sys:String x:Key="Str_Cal_AgendaEmpty">Ebben az ablakban nincs ütemezve.</sys:String>

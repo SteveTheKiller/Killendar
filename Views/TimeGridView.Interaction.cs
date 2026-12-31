@@ -277,12 +277,13 @@ namespace Killendar.Views
                 // carries the full time either way.
                 bool showTime = Days == 1 && myLanes == 1;
                 var chip = CalendarChrome.Chip(ev, e => EventSelected?.Invoke(e), compact: false, showTime: showTime);
+                chip.Level = true;
                 chip.Height = height;
                 chip.Margin = new Thickness(0);
                 // A short appointment's box is thinner than the text plus the chip's 3px vertical
                 // padding, so a 15-minute standup clipped its own title. Below 24px the padding
                 // goes and the single line gets the whole box.
-                if (height < 24) chip.Padding = new Thickness(6, 0, 6, 0);
+                if (height < 24) chip.Padding = CalendarChrome.ChipRoom(6, 0, 0);
                 Canvas.SetTop(chip, top);
 
                 int lane = placement.Lane;
@@ -303,11 +304,10 @@ namespace Killendar.Views
         /// Chip itself fires on release. Down and up register handledEventsToo because Chip has
         /// already Handled both to keep them off the day canvas.
         /// </summary>
-        private void WireDrag(Border chip, CalendarEvent ev, Canvas canvas)
+        private void WireDrag(CalendarChrome.ChipBorder chip, CalendarEvent ev, Canvas canvas)
         {
             if (ev.SourceCalendar.Length > 0) return;   // another Killendar's: read only
             var move = new TranslateTransform();
-            chip.RenderTransform = move;
 
             Point start = default;
             DateTime grabTime = default;   // the time under the pointer at mouse-down, on the grabbed segment's day
@@ -321,6 +321,7 @@ namespace Killendar.Views
                 DragCommit.EndFor(chip);
                 Controls.DragCursors.EndDrag();
                 move.X = move.Y = 0;
+                chip.PutDown();
                 chip.Opacity = 1.0;
                 Panel.SetZIndex(chip, 0);
                 // Undo the in-flight lift - see MouseMove.
@@ -350,6 +351,7 @@ namespace Killendar.Views
                     dragging = true;
                     DragCommit.BeginFor(chip);       // Escape now snaps it home
                     Controls.DragCursors.BeginDrag();
+                    chip.PickUp(move);
                     chip.Opacity = 0.7;              // lifted, and the grid reads through it
                     Panel.SetZIndex(chip, 99);       // over its neighbors while in flight
                     // The chip lives INSIDE its day canvas, which clips its children and sits at
@@ -425,7 +427,7 @@ namespace Killendar.Views
             return day.AddMinutes(mins);
         }
 
-        private static void PositionChip(Border chip, Canvas canvas, int lane, int laneCount)
+        private static void PositionChip(CalendarChrome.ChipBorder chip, Canvas canvas, int lane, int laneCount)
         {
             double usable = Math.Max(0, canvas.ActualWidth - 4);
             double w = usable / laneCount;

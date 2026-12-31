@@ -297,6 +297,7 @@
     <!-- Views -->
     <sys:String x:Key="Str_Cal_AllDay">पूरा दिन</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(कोई शीर्षक नहीं)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">चालू माह</sys:String>
     <sys:String x:Key="Str_Cal_Today">आज</sys:String>
     <sys:String x:Key="Str_Cal_MoreCount">+{0} और</sys:String>
     <sys:String x:Key="Str_Cal_AgendaEmpty">इस अवधि में कुछ भी निर्धारित नहीं है।</sys:String>

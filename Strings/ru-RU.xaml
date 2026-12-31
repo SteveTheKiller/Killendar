@@ -299,6 +299,7 @@
     <!-- Views -->
     <sys:String x:Key="Str_Cal_AllDay">весь день</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(без названия)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">текущий месяц</sys:String>
     <sys:String x:Key="Str_Cal_Today">СЕГОДНЯ</sys:String>
     <sys:String x:Key="Str_Cal_MoreCount">+{0} ещё</sys:String>
     <sys:String x:Key="Str_Cal_AgendaEmpty">В этом промежутке ничего не запланировано.</sys:String>

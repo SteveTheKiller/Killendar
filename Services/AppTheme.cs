@@ -124,6 +124,12 @@ namespace Killendar.Services
             ThemeManager.Mirror(d, "CalendarDayHoverBrush", "RowHoverBrush");
             ThemeManager.Mirror(d, "CalendarWeekendHoverBrush", "RowHoverBrush");
 
+            // The card behind a month in the year view: darker than the page, or lighter on a light theme. A page that
+            // is nearly black has black ones.
+            if (!se98 && d["PaneBrush"] is SolidColorBrush page)
+                d["MonthCardBrush"] = new SolidColorBrush(Luma(page.Color) > 128 ? ColorContrast.Mix(page.Color, Colors.White, 0.75)
+                    : Shade(page.Color, Luma(page.Color) < 32 ? 0 : 0.62));
+
             // Appointments without a category take the accent.
             d["KsCatAppt"] = d["PrimaryBrush"];
 

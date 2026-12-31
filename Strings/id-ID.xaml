@@ -297,6 +297,7 @@
     <!-- Views -->
     <sys:String x:Key="Str_Cal_AllDay">sepanjang hari</sys:String>
     <sys:String x:Key="Str_Cal_NoTitle">(tanpa judul)</sys:String>
+    <sys:String x:Key="Str_Cal_CurrentMonth">bulan ini</sys:String>
     <sys:String x:Key="Str_Cal_Today">HARI INI</sys:String>
     <sys:String x:Key="Str_Cal_MoreCount">+{0} lagi</sys:String>
     <sys:String x:Key="Str_Cal_AgendaEmpty">Tidak ada yang dijadwalkan dalam rentang ini.</sys:String>
