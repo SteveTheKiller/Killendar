@@ -1,4 +1,4 @@
-// The technical page's app size and rail icon size keys, in the app's own wording (Str_KS_AppSize, Str_KS_RailSize), in every language.
+// The technical page's app size and rail icon size keys, and the keys every Killer app shares, in the app's own wording, in every language.
 // Load after the other kd-i18n files and before kd.js.
 Object.entries({
  "en": "Zoom the whole app (accessibility)",
@@ -62,3 +62,38 @@ Object.entries({
  "zh-CN": "侧边栏图标大小",
  "zh-TW": "側邊欄圖示大小"
 }).forEach(([lang, text]) => { if (I18N[lang]) I18N[lang].tk_rail_size = text; });
+// Str_TT_Theme, Str_TT_Language, Str_Sync_Title, Str_Tray_Exit, Str_KS_ReleaseNotes
+Object.entries({
+ "en": ["Theme", "Language", "Sync", "Exit", "Release notes"],
+ "ar": ["السمة", "اللغة", "المزامنة", "إنهاء", "ملاحظات الإصدار"],
+ "bn": ["থিম", "ভাষা", "সিঙ্ক", "প্রস্থান", "রিলিজ নোট"],
+ "cs": ["Motiv", "Jazyk", "Synchronizace", "Ukončit", "Poznámky k vydání"],
+ "de": ["Design", "Sprache", "Synchronisierung", "Beenden", "Versionshinweise"],
+ "es": ["Tema", "Idioma", "Sincronización", "Salir", "Notas de la versión"],
+ "fa": ["طرح زمینه", "زبان", "همگام‌سازی", "خروج", "یادداشت‌های انتشار"],
+ "fr": ["Thème", "Langue", "Synchronisation", "Quitter", "Notes de version"],
+ "he": ["ערכת נושא", "שפה", "סנכרון", "יציאה", "הערות מהדורה"],
+ "hi": ["थीम", "भाषा", "सिंक", "बाहर निकलें", "रिलीज़ नोट"],
+ "hu": ["Téma", "Nyelv", "Szinkronizálás", "Kilépés", "Kiadási megjegyzések"],
+ "id": ["Tema", "Bahasa", "Sinkronisasi", "Keluar", "Catatan rilis"],
+ "it": ["Tema", "Lingua", "Sincronizzazione", "Esci", "Note di rilascio"],
+ "ja": ["テーマ", "言語", "同期", "終了", "リリースノート"],
+ "kk": ["Тақырып", "Тіл", "Синхрондау", "Шығу", "Шығарылым ескертпелері"],
+ "ko": ["테마", "언어", "동기화", "끝내기", "릴리스 정보"],
+ "nb": ["Tema", "Språk", "Synkronisering", "Avslutt", "Versjonsmerknader"],
+ "nl": ["Thema", "Taal", "Synchronisatie", "Afsluiten", "Releaseopmerkingen"],
+ "pl": ["Motyw", "Język", "Synchronizacja", "Zakończ", "Informacje o wydaniu"],
+ "pt": ["Tema", "Idioma", "Sincronização", "Sair", "Notas da versão"],
+ "ru": ["Тема", "Язык", "Синхронизация", "Выход", "Примечания к выпуску"],
+ "sl": ["Tema", "Jezik", "Sinhronizacija", "Izhod", "Opombe ob izdaji"],
+ "sv": ["Tema", "Språk", "Synkronisering", "Avsluta", "Versionsinformation"],
+ "th": ["ธีม", "ภาษา", "ซิงค์", "ออก", "บันทึกประจำรุ่น"],
+ "tr": ["Tema", "Dil", "Senkronizasyon", "Çıkış", "Sürüm notları"],
+ "uk": ["Тема", "Мова", "Синхронізація", "Вийти", "Примітки до випуску"],
+ "ur": ["تھیم", "زبان", "مطابقت پذیری", "باہر نکلیں", "ریلیز نوٹس"],
+ "vi": ["Chủ đề", "Ngôn ngữ", "Đồng bộ", "Thoát", "Ghi chú phát hành"],
+ "zh-CN": ["主题", "语言", "同步", "退出", "发行说明"],
+ "zh-TW": ["佈景主題", "語言", "同步", "結束", "版本資訊"]
+}).forEach(([lang, texts]) => {
+  if (I18N[lang]) ["tk_theme", "tk_language", "tk_sync", "tk_exit", "tk_release_notes"].forEach((key, i) => { I18N[lang][key] = texts[i]; });
+});

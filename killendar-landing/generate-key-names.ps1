@@ -20,12 +20,12 @@ foreach ($match in [regex]::Matches((Get-Table 'KsShort' '{' '}'), '\["(?<label>
 }
 
 # Each layer's keys, with the strings that name what they do. A key can do two things.
-$keys = [ordered]@{ base = [ordered]@{}; ctrl = [ordered]@{}; alt = [ordered]@{}; ctrlshift = [ordered]@{}; altshift = [ordered]@{} }
+$keys = [ordered]@{ base = [ordered]@{}; ctrl = [ordered]@{}; shift = [ordered]@{}; alt = [ordered]@{}; ctrlshift = [ordered]@{}; altshift = [ordered]@{} }
 $used = [ordered]@{}
 $binding = 'new\((?:"(?<keys>[^"]+)"|RailSizes\.Keys),\s*"(?<label>\w+)",\s*KsCat\.\w+,\s*(?<ctrl>true|false)(?<caps>(?:,\s*"[^"]+")*)\)'
 foreach ($match in [regex]::Matches((Get-Table 'KsAll' '[' ']'), $binding)) {
     $text = if ($match.Groups['keys'].Success) { $match.Groups['keys'].Value } else { 'Alt+Shift+' }
-    $layer = if ($text.StartsWith('Ctrl+Shift+')) { 'ctrlshift' } elseif ($text.StartsWith('Alt+Shift+')) { 'altshift' } elseif ($text.StartsWith('Alt+')) { 'alt' }
+    $layer = if ($text.StartsWith('Ctrl+Shift+')) { 'ctrlshift' } elseif ($text.StartsWith('Alt+Shift+')) { 'altshift' } elseif ($text.StartsWith('Shift+')) { 'shift' } elseif ($text.StartsWith('Alt+')) { 'alt' }
         elseif ($match.Groups['ctrl'].Value -eq 'true') { 'ctrl' } else { 'base' }
     $label = $match.Groups['label'].Value
     foreach ($cap in [regex]::Matches($match.Groups['caps'].Value, '"([^"]+)"')) {

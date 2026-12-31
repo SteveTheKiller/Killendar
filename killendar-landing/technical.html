@@ -254,6 +254,7 @@ collide with typing.</p>
 <div class="kbmap-layers">
 <button data-kblayer="base" class="on" data-i18n="kbm_base">BASE</button>
 <button data-kblayer="ctrl">CTRL</button>
+<button data-kblayer="shift">SHIFT</button>
 <button data-kblayer="alt">ALT</button>
 <button data-kblayer="ctrlshift">CTRL+SHIFT</button>
 <button data-kblayer="altshift">ALT+SHIFT</button>
@@ -263,7 +264,7 @@ collide with typing.</p>
 <div class="kbmap-detail" id="kbmapDetail">&nbsp;</div>
 </div>
 
-<script src="key-names.js?v=1"></script>
+<script src="key-names.js?v=2"></script>
 <script>
 (function(){
 // Modifier layers mirror Shell/ShortcutsOverlay.cs and Shell/Shortcuts.cs.
@@ -281,13 +282,15 @@ ctrl: { N:['appt','New appointment here'], I:['file','Import an .ics file'], E:[
   F:['nav','Search appointments'], G:['nav','Go to a date'], D:['appt','Duplicate the appointment being edited'],
   Z:['appt','Undo the last change to an appointment'], Y:['appt','Redo'], L:['file','Lock the Killendar'],
   Enter:['appt','Save the appointment being edited'], Del:['appt','Delete the appointment being edited, with confirmation'],
-  Comma:['help','App Settings'] },
+  Comma:['help','App Settings'], Q:['file','Exit'] },
+shift: { F12:['help','Release notes'] },
 alt: { A:['appt','Toggle all day while editing'], R:['appt','Open repeat options while editing'],
   Up:['appt','Move the appointment being edited by 15 minutes or a day'], Down:['appt','Move the appointment being edited by 15 minutes or a day'],
   Left:['nav','Back through the views you visited, or move the appointment being edited a day'], Right:['nav','Forward through the views you visited, or move the appointment being edited a day'] },
 ctrlshift: { M:['appt','Shrink or expand the focused appointment in month view'],
-  Equals:['view','Zoom the whole app (accessibility)'], Minus:['view','Zoom the whole app (accessibility)'], D0:['view','Zoom the whole app (accessibility)'] },
-altshift: { Equals:['view','Sidebar icon size'], Minus:['view','Sidebar icon size'], D0:['view','Sidebar icon size'], G:['view','Film Grain'], Left:['view','Move sidebar left / right'], Right:['view','Move sidebar left / right'] } };
+  Equals:['view','Zoom the whole app (accessibility)'], Minus:['view','Zoom the whole app (accessibility)'], D0:['view','Zoom the whole app (accessibility)'],
+  Z:['appt','Redo'], U:['file','Lock the Killendar'] },
+altshift: { K:['view','Theme'], J:['view','Language'], Y:['file','Sync'], Equals:['view','Sidebar icon size'], Minus:['view','Sidebar icon size'], D0:['view','Sidebar icon size'], G:['view','Film Grain'], Left:['view','Move sidebar left / right'], Right:['view','Move sidebar left / right'] } };
 var CATNAME = { file:'FILE', view:'VIEWS', nav:'NAVIGATION', appt:'APPOINTMENTS', help:'HELP' };
 
 // Labels follow the page language: the same wording as the list below where it matches, the app's
@@ -300,6 +303,7 @@ var KBK = { 'Year view':'tk_year', 'New appointment from a sentence':'tk_quick',
   'Export to .ics':'tk_68', 'Search appointments':'tk_kd_search', 'Go to a date':'tk_kd_goto',
   'Duplicate the appointment being edited':'tk_kd_dup', 'Move the appointment being edited by 15 minutes or a day':'tk_kd_nudge',
   'Undo the last change to an appointment':'tk_kd_undo', 'Redo':'tk_kd_redo', 'Lock the Killendar':'tk_kd_lock', 'App Settings':'tk_kd_settings', 'Film Grain':'tk_film_grain', 'Zoom the whole app (accessibility)':'tk_app_size', 'Sidebar icon size':'tk_rail_size', 'Move sidebar left / right':'tk_sidebar_side',
+  'Theme':'tk_theme', 'Language':'tk_language', 'Sync':'tk_sync', 'Exit':'tk_exit', 'Release notes':'tk_release_notes',
   'Close the shortcut overlay, About card or appointment panel':'kbm_close', 'This shortcut list':'kbm_list',
   'Reload the open Killendar from disk':'kbm_reload', 'About card':'kbm_about', 'New appointment here':'kbm_new',
   'Back through the views you visited, or move the appointment being edited a day':['tk_history','tk_kd_nudge'],
@@ -324,7 +328,7 @@ var KBROWS = [
 [['Caps','Caps',1.8],['A','A',1],['S','S',1],['D','D',1],['F','F',1],['G','G',1],['H','H',1],['J','J',1],['K','K',1],['L','L',1],['Semi',';',1],['Quote','\'',1],['Enter','Enter',2.2]],
 [['Shift','Shift',2.3],['Z','Z',1],['X','X',1],['C','C',1],['V','V',1],['B','B',1],['N','N',1],['M','M',1],['Comma',',',1],['Period','.',1],['Slash','/',1],['RShift','Shift',2.7],['',1.6],['Up','&#8593;',1]],
 [['Ctrl','Ctrl',1.5],['Win','Win',1.2],['Alt','Alt',1.5],['Space','',6.8],['RAlt','Alt',1.5],['Menu','&#9776;',1],['RCtrl','Ctrl',1.5],['',0.6],['Left','&#8592;',1],['Down','&#8595;',1],['Right','&#8594;',1]]];
-var MODS = { base:[], ctrl:['Ctrl','RCtrl'], alt:['Alt','RAlt'], ctrlshift:['Ctrl','RCtrl','Shift','RShift'], altshift:['Alt','RAlt','Shift','RShift'] };
+var MODS = { base:[], ctrl:['Ctrl','RCtrl'], shift:['Shift','RShift'], alt:['Alt','RAlt'], ctrlshift:['Ctrl','RCtrl','Shift','RShift'], altshift:['Alt','RAlt','Shift','RShift'] };
 var U = 46, board = document.getElementById('kbmapBoard'), detail = document.getElementById('kbmapDetail');
 var layer = 'base', keys = {}, hover = null;
 // The line below the map has the whole sentence. The key itself has the short name the app gives it, or both names where it
@@ -371,7 +375,7 @@ document.querySelectorAll('.kbmap-layers button').forEach(function(b){
 });
 function sync(e){
   if (e.getModifierState && e.getModifierState('AltGraph')) return;
-  var l = e.altKey ? (e.shiftKey ? 'altshift' : 'alt') : e.ctrlKey ? (e.shiftKey ? 'ctrlshift' : 'ctrl') : 'base';
+  var l = e.altKey ? (e.shiftKey ? 'altshift' : 'alt') : e.ctrlKey ? (e.shiftKey ? 'ctrlshift' : 'ctrl') : e.shiftKey ? 'shift' : 'base';
   if (l !== layer) { layer = l; paint(); }
 }
 window.addEventListener('keydown', sync);
@@ -393,6 +397,8 @@ new MutationObserver(paint).observe(document.documentElement, { attributes: true
 <div class="kbd-row"><span class="k">R</span><span class="d" data-i18n="tk_118">Switch month view between calendar month and rolling weeks</span></div>
 <div class="kbd-row"><span class="k">Ctrl+Shift+Plus / Minus / 0</span><span class="d" data-i18n="tk_app_size">Zoom the whole app (accessibility)</span></div>
 <div class="kbd-row"><span class="k">Alt+Shift+Plus / Minus / 0</span><span class="d" data-i18n="tk_rail_size">Sidebar icon size</span></div>
+<div class="kbd-row"><span class="k">Alt+Shift+K</span><span class="d" data-i18n="tk_theme">Theme</span></div>
+<div class="kbd-row"><span class="k">Alt+Shift+J</span><span class="d" data-i18n="tk_language">Language</span></div>
 <div class="kbd-row"><span class="k">Alt+Shift+G</span><span class="d" data-i18n="tk_film_grain">Film Grain</span></div><div class="kbd-row"><span class="k">Alt+Shift+&#8592; / &#8594;</span><span class="d" data-i18n="tk_sidebar_side">Move sidebar left / right</span></div>
 <div class="kbd-row"><span class="k">Alt+drag</span><span class="d" data-i18n="tk_alt_move">Move the window</span></div>
 <div class="kbd-row"><span class="k">Alt+right-drag</span><span class="d" data-i18n="tk_alt_resize">Resize the window from the nearest edge or corner</span></div>
@@ -421,17 +427,20 @@ new MutationObserver(paint).observe(document.documentElement, { attributes: true
 <div class="kbd-row"><span class="k">Ctrl+D</span><span class="d" data-i18n="tk_kd_dup">Duplicate the appointment being edited</span></div>
 <div class="kbd-row"><span class="k">Alt+Arrows</span><span class="d" data-i18n="tk_kd_nudge">Move the appointment being edited by 15 minutes or a day</span></div>
 <div class="kbd-row"><span class="k">Ctrl+Z</span><span class="d" data-i18n="tk_kd_undo">Undo the last change to an appointment</span></div>
-<div class="kbd-row"><span class="k">Ctrl+Y</span><span class="d" data-i18n="tk_kd_redo">Redo</span></div>
+<div class="kbd-row"><span class="k">Ctrl+Y / Ctrl+Shift+Z</span><span class="d" data-i18n="tk_kd_redo">Redo</span></div>
 </div>
 <div class="kbd-group" style="--kc:var(--kc-file)"><h4 data-i18n="tk_66">FILE</h4>
 <div class="kbd-row"><span class="k">Ctrl+I</span><span class="d" data-i18n="tk_67">Import an .ics file</span></div>
 <div class="kbd-row"><span class="k">Ctrl+E</span><span class="d" data-i18n="tk_68">Export to .ics</span></div>
 <div class="kbd-row"><span class="k">F5</span><span class="d" data-i18n="tk_69">Reload the open .kcal file from disk</span></div>
-<div class="kbd-row"><span class="k">Ctrl+L</span><span class="d" data-i18n="tk_kd_lock">Lock the Killendar</span></div>
+<div class="kbd-row"><span class="k">Alt+Shift+Y</span><span class="d" data-i18n="tk_sync">Sync</span></div>
+<div class="kbd-row"><span class="k">Ctrl+L / Ctrl+Shift+U</span><span class="d" data-i18n="tk_kd_lock">Lock the Killendar</span></div>
+<div class="kbd-row"><span class="k">Ctrl+Q</span><span class="d" data-i18n="tk_exit">Exit</span></div>
 </div>
 <div class="kbd-group" style="--kc:var(--kc-help)"><h4 data-i18n="tk_70">HELP</h4>
 <div class="kbd-row"><span class="k">F1</span><span class="d" data-i18n="tk_71">The shortcuts overlay, with this same map and list in the app</span></div>
 <div class="kbd-row"><span class="k">F12</span><span class="d" data-i18n="tk_72">About card - version, signature, exe hash, update check</span></div>
+<div class="kbd-row"><span class="k">Shift+F12</span><span class="d" data-i18n="tk_release_notes">Release notes</span></div>
 <div class="kbd-row"><span class="k">Ctrl+,</span><span class="d" data-i18n="tk_kd_settings">App Settings</span></div>
 <div class="kbd-row"><span class="k">Esc</span><span class="d" data-i18n="tk_73">Close the shortcut overlay, About card or appointment panel. Works even while typing.</span></div>
 </div>
@@ -607,7 +616,7 @@ eight, so the fourteen themes come to 49 looks in all; the other nine carry thei
 <script src="kd-i18n-th.js?v=1"></script>
 <script src="kd-i18n-linux.js?v=6"></script>
 <script src="kd-i18n-201.js?v=1"></script>
-<script src="kd-i18n-keys.js?v=2"></script>
+<script src="kd-i18n-keys.js?v=3"></script>
 <script src="privacy-app-i18n.js?v=3"></script>
 <script src="privacy-i18n.js?v=2"></script>
 <script src="kd-i18n-privacy.js?v=1"></script>
