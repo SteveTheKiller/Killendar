@@ -561,7 +561,7 @@
     <sys:String x:Key="Str_Cap_GoToDate">Přejít na datum</sys:String>
     <sys:String x:Key="Str_Cap_QuickAdd">Rychle přidat</sys:String>
     <sys:String x:Key="Str_Cap_Panel">Panel</sys:String>
-    <sys:String x:Key="Str_Cap_Shortcuts">Zkratky</sys:String>
+    <sys:String x:Key="Str_Cap_Shortcuts">Klávesové zkratky</sys:String>
     <sys:String x:Key="Str_Cap_Settings">Nastavení</sys:String>
     <sys:String x:Key="Str_Cap_Move">Přesunout</sys:String>
     <sys:String x:Key="Str_Cap_Repeats">Opakování</sys:String>

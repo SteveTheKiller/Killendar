@@ -645,7 +645,7 @@
     <sys:String x:Key="Str_Cap_GoToDate">Күнге өту</sys:String>
     <sys:String x:Key="Str_Cap_QuickAdd">Жылдам қосу</sys:String>
     <sys:String x:Key="Str_Cap_Panel">Тақта</sys:String>
-    <sys:String x:Key="Str_Cap_Shortcuts">Пернелер</sys:String>
+    <sys:String x:Key="Str_Cap_Shortcuts">Пернелер тіркесімдері</sys:String>
     <sys:String x:Key="Str_Cap_Settings">Баптаулар</sys:String>
     <sys:String x:Key="Str_Cap_Move">Жылжыту</sys:String>
     <sys:String x:Key="Str_Cap_Repeats">Қайталау</sys:String>
