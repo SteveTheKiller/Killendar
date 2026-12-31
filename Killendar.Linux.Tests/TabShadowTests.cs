@@ -50,7 +50,7 @@ namespace Killendar.Linux.Tests
                     Rect tab = Place(face, real.Window), page = Place(card, real.Window);
                     double middle = tab.Top + tab.Height * 0.5;
                     // The tab is cut by hand, so its sides lean. These are where they stand halfway up. The last one reaches almost to
-                    // the window's edge in a narrow window.
+                    // the window's edge in a narrow window, whose outermost pixel is the window's own line.
                     double[] cut = [.. CutTab.Corners(((IOpenTab)face).Face)!.Select(corner => face.TranslatePoint(corner, real.Window)!.Value.X)];
                     // The sides lie between two pixels, so what is read 2.5 beside them is the share of both.
                     int Beside(double x)
@@ -58,7 +58,7 @@ namespace Killendar.Linux.Tests
                         double first = Math.Floor(x - 0.5), share = x - 0.5 - first;
                         return (int)Math.Round(Dark(first, middle) * (1 - share) + Dark(Math.Min(first + 1, real.Window.Bounds.Width - 1), middle) * share);
                     }
-                    int left = Beside((cut[0] + cut[1]) / 2 - 2.5), right = Beside(Math.Min((cut[2] + cut[3]) / 2 + 2.5, real.Window.Bounds.Width - 0.5)), over = Dark(tab.Center.X, middle);
+                    int left = Beside((cut[0] + cut[1]) / 2 - 2.5), right = Beside(Math.Min((cut[2] + cut[3]) / 2 + 2.5, real.Window.Bounds.Width - 1.5)), over = Dark(tab.Center.X, middle);
                     bool apart = Math.Abs(tab.Left - page.Left) > 12;   // else it runs straight down into the card's side
                     if (view == "Month" && panel && !(tab.Left < page.Left - 24)) faults.Add($"{view}: with the panel open its tab starts left of the card. It starts at {tab.Left:0}, the card at {page.Left:0}");
                     if (page.Left - tab.Left > 24)

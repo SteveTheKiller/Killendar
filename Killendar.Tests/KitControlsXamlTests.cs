@@ -37,7 +37,7 @@ namespace Killendar.Tests
         [Fact]
         public void TheDarkComboPopupUsesTheThemesComboShadow()
         {
-            var tag = Regex.Match(Xaml(), "<Border x:Name=\"PopupBd\"[^>]*>").Value;
+            var tag = Regex.Match(Xaml(), "<kui:CutFace x:Name=\"PopupBd\"[^>]*>").Value;
             Assert.True(tag.Length > 0, "The DarkComboBox popup border was not found.");
             Assert.Contains("Effect=\"{DynamicResource ComboPopupShadow}\"", tag);
         }
