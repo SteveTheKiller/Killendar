@@ -6,37 +6,26 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.1.0] - Unreleased
 
-2.1.0 adds Dutch and Thai, makes the icons beside the calendar larger and sharper, and keeps sync from losing a change when a PC's disk was copied.
+2.1.0 gives Killendar a new look with new icons on Windows, Linux and Android, adds Dutch and Thai, and keeps sync from losing a change when a PC's disk was copied.
 
 ### Fixed
 
 - A PC whose disk was copied no longer syncs twice as the same device, where one of two changes could be lost without a word. One of them stops, says so and can be added as a new device.
 - Damaged data from one device no longer stops sync on the others. The Sync window names the device it came from.
-- On Windows, when the graphics driver hangs as Killendar starts, Killendar starts again without the graphics card instead of staying invisible and keeping the processor busy.
-- On Windows, the Sync window no longer loses its Close button in German at 125 percent.
-- On Windows and Linux, the Sync window in Arabic, Hebrew, Persian and Urdu shows times and device names with brackets, such as Laptop (2), in the right order.
-- On Android in Arabic, Hebrew, Persian and Urdu, a date such as 2026-12-30 no longer turns around inside a sentence, and the question mark or period after a name stands in the right place.
-- In Urdu, times such as 9 AM no longer read AM 9.
 - On Linux, the sync keys stay protected when the key ring isn't available for a moment.
-- On Linux, Copy file in the Killendars window says so when the file couldn't be copied.
-- On Windows, a window that opens maximized shows the Restore button right away.
-- On Windows, the lines around buttons and windows stay sharp when the display scaling changes while a window is open.
-- In the Killendars window, F2, Enter and Delete work on the highlighted calendar right away, without a click first.
-- On Linux, the Killendars window says "Show in folder" instead of "Show in Explorer".
-- On Windows, Chinese, Japanese, Korean, Arabic, Hebrew, Persian, Hindi, Bengali and Thai no longer look oversized in the toolbar and the footer, in every theme but 98SE.
+- On Windows, when the graphics driver hangs as Killendar starts, it starts again without the graphics card instead of staying invisible.
+- In Arabic, Hebrew, Persian and Urdu, dates, times and device names stand in the right order in the Sync window and on Android. In Urdu, 9 AM no longer reads AM 9.
+- On Windows, languages in other scripts, such as Chinese, Arabic and Hindi, no longer look oversized in the toolbar and the footer, in every theme but 98SE. In German at 125 percent, the Sync window keeps its Close button.
+- In the Killendars window, F2, Enter and Delete work on the highlighted calendar without a click first. On Linux, Copy file says so when it fails.
+- On Windows, a window that opens maximized shows the Restore button right away, and lines stay sharp when the display scaling changes.
 
 ### Changed
 
-- On Windows and Linux, the icons beside the calendar are larger, sharper and easier to press, and a click in the free space above them opens or closes the panel. Right-click there, or press Alt+Shift+Plus or Minus, to make them small, as before, or larger still.
-- On Android, the icons in the side panel are about twice as large and stand further apart, the lock and the list of calendars are now among them, and its buttons look cut from paper by hand. The app's name stands on a brush stroke in a bold color.
+- In every theme but 98SE, buttons, tabs, icons and appointments look cut from paper by hand, and headings and the app's name stand on a brush stroke. Corners are square, and the text on an appointment is black or white, whichever reads better.
+- On Windows and Linux, the icons beside the calendar are larger, and a click above them opens or closes the panel. Right-click there, or press Alt+Shift+Plus or Minus, to pick one of three sizes.
+- On Android, the icons in the side panel are about twice as large and stand further apart. The lock and the list of calendars are now among them.
+- In every theme but 98SE, each month in the year view stands on a card of its own. On Windows and Linux, the keyboard under F1 says on each key what it does.
 - On Windows and Linux, right-click cards and menus grow with the app size.
-- On Windows and Linux, in every theme but 98SE, buttons, tabs and fields look cut from paper by hand, and headings, the open tab and the app's name stand on a brush stroke in a bold color.
-- In every theme but 98SE, the icons are solid shapes with an outline that look cut from paper too. On Windows and Linux, tabs and the calendar have raised edges.
-- In every theme but 98SE, appointments are pieces of colored paper too, with a straight edge where one goes on into the next week, and their text is black or white, whichever reads better. In the year view each month stands on a card of its own, and the current month's name on a brush stroke. The day names over the month and the week stand on small pieces of paper.
-- In every theme but 98SE, corners are square, main buttons have the color of what is selected, and only buttons you can't press have film grain.
-- On Windows and Linux, in every theme but 98SE, the keyboard under F1 has keys of paper that say what they do in one or two words, on a stroke in their group's color.
-- On Windows and Linux, the headings in the Sync window are in Killer Sans, as on Android.
-- On Windows and Linux, About shows the SHA-256 in one line.
 
 ### Added
 

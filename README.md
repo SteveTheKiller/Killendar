@@ -41,6 +41,7 @@ Killendar is a free, open-source calendar for Windows, Linux, and Android. Each 
 - Import email invites
 - Export your calendar as a web page, ready to print
 - Run it portable or install it, for yourself or everyone
+- Make the whole app larger, or only the icons beside the calendar
 - Use it by keyboard, with a shortcut map on F1
 - Use it with a screen reader
 - Add and list appointments from the command line
