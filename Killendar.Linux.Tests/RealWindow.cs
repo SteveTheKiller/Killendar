@@ -50,6 +50,13 @@ namespace Killendar.Linux.Tests
             }
             // A dialog without an owner takes the size the app said last, which can be from the test before.
             KillerFamily.Windowing.DialogScale.SetAppSize(real.Window, 1);
+            // The day's panel may be open from the start or from the test before, and a window with it is laid out differently.
+            if (typeof(MainWindow).GetField("_sidebarOpen", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(real.Window) is true)
+            {
+                ((Killendar.Features.ISecurityHost)real.Window).CloseSidebar();
+                await Task.Delay(900);   // it slides, and the window shrinks with it
+                Settle();
+            }
             await test(real);
             return true;
         }, CancellationToken.None);
