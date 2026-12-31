@@ -47,7 +47,7 @@ namespace Killendar.Screens
                 dates.Children.AddRange([Day("Exp_From", _from, day => _from = day), until]);
                 all.Children.Add(dates);
             }
-            all.Children.Add(Row([.. Formats.Select((format, i) => Pick(i switch { 0 => "month", 1 => "table", _ => "page" }, format[1..].ToUpperInvariant(), NameOf(i), format == _format, () => _format = format))]));
+            all.Children.Add(Row([.. Formats.Select((format, i) => Pick(i switch { 0 => "month", 1 => "table", _ => "page-html" }, format[1..].ToUpperInvariant(), NameOf(i), format == _format, () => _format = format))]));
             if (_format == ".html") FillPage(all, Row);
             all.Children.Add(_wrong);
 

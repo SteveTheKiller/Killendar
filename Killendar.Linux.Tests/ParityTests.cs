@@ -772,18 +772,28 @@ namespace Killendar.Linux.Tests
             finally { timer.Stop(); LinuxUpdate.AppImage = before; LinuxUpdate.FailedSwapTold = false; Directory.Delete(folder, true); }
         });
 
-        /// <summary>The calendar icons are drawn for 16 pixels and blur at any size below it. The name keeps its 6 px from them.</summary>
-        [Fact]
-        public Task TheViewTabsIconsHaveTheSizeTheyAreDrawnFor() => RealWindow.Run(real =>
+        /// <summary>The Killer icons are drawn for 20 pixels and 98SE's for 16, and blur at any size below it. The name keeps its 6 px
+        /// from them, after a change of theme too.</summary>
+        [Theory]
+        [InlineData(Theme.Dark, 20)]
+        [InlineData(Theme.SE98, 16)]
+        public Task TheViewTabsIconsHaveTheSizeTheyAreDrawnFor(Theme theme, int size) => RealWindow.Run(async real =>
         {
-            foreach (string view in new[] { "Month", "Week", "Day", "Agenda", "Year" })
+            var before = ThemeManager.Current;
+            try
             {
-                var parts = ((Grid)real.Named<Button>("Tab" + view).Content!).Children;
-                Assert.Equal(16, ((TextBlock)parts[0]).FontSize);
-                Assert.True(((Control)parts[1]).Margin.Left >= 22, view);
+                ThemeManager.Apply(theme);
+                for (int i = 0; i < 4; i++) { RealWindow.Settle(); await Task.Delay(20); }
+                foreach (string view in new[] { "Month", "Week", "Day", "Agenda", "Year" })
+                {
+                    var parts = ((Grid)real.Named<Button>("Tab" + view).Content!).Children;
+                    var icon = (KillerFamily.Controls.CutIcon)parts[0];
+                    Assert.Equal((view, size, size == 20), (view, (int)Math.Round(icon.Bounds.Width), icon.Drawn != null));
+                    Assert.Equal((view, size + 6d), (view, ((Control)parts[1]).Margin.Left));
+                }
+                real.Shoot("view-tab-icons-" + theme);
             }
-            real.Shoot("view-tab-icons");
-            return Task.CompletedTask;
+            finally { ThemeManager.Apply(before); }
         });
 
         /// <summary>A line stands between two closed view tabs, and none beside the open one, whose own edges are the line.</summary>

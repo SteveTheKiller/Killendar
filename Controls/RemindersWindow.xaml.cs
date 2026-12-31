@@ -117,9 +117,11 @@ namespace Killendar.Controls
             foreach (int minutes in Reminders.SnoozeChoices)
             {
                 int chosen = minutes;
-                menu.Items.Add(KillerFamily.Controls.CardBuilder.Row(
+                var row = KillerFamily.Controls.CardBuilder.Row(
                     minutes == 60 ? Loc("Str_Rem_SnoozeHour") : string.Format(Loc("Str_Rem_SnoozeFor"), minutes),
-                    null, char.ConvertFromUtf32(0xE916), () => Snoozed?.Invoke(reminder, chosen)));
+                    null, char.ConvertFromUtf32(0xE916), () => Snoozed?.Invoke(reminder, chosen));
+                KillerFamily.Controls.CutIcon.SetNamed(row, "alarm");
+                menu.Items.Add(row);
             }
             return menu;
         }

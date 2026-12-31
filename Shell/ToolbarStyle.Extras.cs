@@ -96,8 +96,9 @@ namespace Killendar.Shell
 
         /// <summary>Each view tab's glyph and name, and its tooltip with its shortcut. The name follows the
         /// language by resource reference; the tooltip is rebuilt here on every restyle and language change.</summary>
-        /// <summary>The name's distance from the tab body's left edge: the 16px icon, the size it is drawn for, and 6px after it.</summary>
-        private const double ViewTabLabelInset = 22;
+        /// <summary>The name's distance from the tab body's left edge: the icon and 6px after it. The Killer icon is 20 wide, and the
+        /// font's, which 98SE has, 16.</summary>
+        private double ViewTabLabelInset => (TryFindResource("CutPaper") is true || TryFindResource("OneColorIcons") is true ? 20 : 16) + 6;
 
         private void BuildViewTabs()
         {
@@ -116,9 +117,8 @@ namespace Killendar.Shell
                 };
                 name.SetResourceReference(TextBlock.TextProperty, key);
                 var row = new Grid();
-                row.Children.Add(new KillerFamily.Accessibility.Glyph
+                row.Children.Add(new KillerFamily.Controls.CutIcon(glyph)
                 {
-                    Text = glyph, FontFamily = MdlFont, FontSize = 16,
                     VerticalAlignment = VerticalAlignment.Center,
                     HorizontalAlignment = HorizontalAlignment.Left,
                 });

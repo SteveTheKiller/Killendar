@@ -56,6 +56,9 @@ namespace Killendar.Controls
         /// <summary>Wraps an accent change; null cross-fades through ThemeTransition.</summary>
         internal Action<Action>? AccentChangeTransition { get; set; }
 
+        /// <summary>Off in an app that shows no files or folders: the picker then has no check box for their Killer icons.</summary>
+        internal bool HasFileIcons { get; set; } = true;
+
         /// <summary>Runs after the picker applies a theme or an accent.</summary>
         internal Action? ThemeApplied { get; set; }
 
@@ -184,7 +187,7 @@ namespace Killendar.Controls
             };
             killerIcons.SetResourceReference(ContentControl.ContentProperty, "Str_Theme_KillerIcons");
             killerIcons.Click += (_, _) => KillerIcons.Set(killerIcons.IsChecked == true);
-            grainRow.Children.Add(killerIcons);
+            if (HasFileIcons) grainRow.Children.Add(killerIcons);
             panel.Children.Add(grainRow);
 
             _menu.Items.Add(panel);

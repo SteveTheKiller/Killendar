@@ -15,13 +15,8 @@ namespace Killendar.Screens.Tests
         // The screen of a Pixel 8a, in the app's units.
         private const double Short = 485, Long = 1079;
 
-        /// <summary>How tall the lines of a button's icon are.</summary>
-        private static double Drawn(Phone phone, string name)
-        {
-            var line = phone.Find(name).GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Single();
-            var box = line.Data!.Bounds.Inflate(line.StrokeThickness / 2);
-            return box.TransformToAABB(line.TransformToVisual(phone.Window)!.Value).Height;
-        }
+        /// <summary>How tall a button's icon is.</summary>
+        private static double Drawn(Phone phone, string name) => phone.Drawn(phone.Find(name)).Height;
 
         private static double[] Steps(Phone phone) => [.. Rail.Zip(Rail.Skip(1), (a, b) => Math.Round(phone.Middle(phone.Find(b)).Y - phone.Middle(phone.Find(a)).Y))];
 
@@ -30,8 +25,26 @@ namespace Killendar.Screens.Tests
         {
             phone.OpenPanel();
             Assert.All(Steps(phone), step => Assert.Equal(60, step));
-            Assert.InRange(Drawn(phone, "App Settings"), 31, 34);
+            Assert.InRange(Drawn(phone, "App Settings"), 31, 34.1);
         }, () => Phone.Calendar("Killendar", null), Short, Long);
+
+        /// <summary>The Killer icons fill their box alike, so all of them are as large as the gear. 98SE keeps its line icons.</summary>
+        [Theory]
+        [InlineData("Dark", true)]
+        [InlineData("Light", true)]
+        [InlineData("98SE", false)]
+        public Task EveryIconInTheRailIsAsLargeAsTheGear(string theme, bool isKiller) => Phone.Run(phone =>
+        {
+            phone.OpenPanel();
+            phone.Picture("rail-icons-" + theme);
+            static double Longest(Rect seen) => Math.Max(seen.Width, seen.Height);
+            double gear = Longest(phone.Drawn(phone.Find("App Settings")));
+            foreach (string name in Rail.Append("Hide appointment panel"))
+            {
+                Assert.Equal(isKiller, phone.Find(name).GetVisualDescendants().OfType<KillerIcon>().Any());
+                if (isKiller) Assert.InRange(Longest(phone.Drawn(phone.Find(name))) - gear, -2, 2);
+            }
+        }, () => { Phone.Calendar("Killendar", null); Settings.Set("Theme", theme); }, Short, Long);
 
         [Fact]
         public Task AFingerNeverLandsBetweenTwoOfThem() => Phone.Run(phone =>

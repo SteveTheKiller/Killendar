@@ -12,8 +12,11 @@ namespace Killendar.Screens
     internal sealed class SidePanel(AppView app) : Surface
     {
         private const double RailWidth = 50, HeadHeight = 52;
-        // Each looks as large as a gear at 40, which is 33 long: some leave more of their box empty, a chevron most.
-        private const double RailIcon = 40, BooksIcon = 44, Arrow = 50;
+        // The Killer icons fill their box alike. Of 98SE's line icons some leave more of it empty, a chevron most, so those are
+        // made larger, to look like its gear at 40.
+        private const double RailIcon = 40;
+        private double BooksIcon => K.P.Theme == "98SE" ? 44 : RailIcon;
+        private double Arrow => K.P.Theme == "98SE" ? 50 : RailIcon;
         private const double Apart = 60, Together = 46;
         private Tap? _sign, _about, _close;
         private StackPanel? _rail;

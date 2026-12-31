@@ -20,7 +20,8 @@ namespace Killendar.Linux.Tests
         public Task EverySizeFitsBesideAnOpenPanelThatKeepsItsWidth(string side, double scale) => On(side, scale, open: true, autohide: false, async window =>
         {
             double panel = Place(window, "AppointmentSidebar").Width, all = window.Width;
-            foreach (var (size, rail, button) in new[] { (RailSize.Small, 24, 20), (RailSize.Large, 40, 36), (RailSize.Medium, 32, 28) })
+            // Small is 4 larger than in 98SE, because a Killer icon needs 20 for itself.
+            foreach (var (size, rail, button) in new[] { (RailSize.Small, 28, 24),(RailSize.Large, 40, 36), (RailSize.Medium, 32, 28) })
             {
                 RailSizes.Choose(size);
                 await Wait(200);

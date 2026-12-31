@@ -18,8 +18,12 @@ namespace Killendar.Screens.Tests
         private static Color? FaceOf(Phone phone, string name) =>
             ((TemplatedControl)phone.Find(name)).Background is ISolidColorBrush { Color.A: > 0 } brush ? brush.Color : null;
 
-        private static Color IconOf(Phone phone, string name) =>
-            ((ISolidColorBrush)phone.Find(name).GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().First().Stroke!).Color;
+        // A Killer icon's shape, or 98SE's lines.
+        private static Color IconOf(Phone phone, string name)
+        {
+            var parts = phone.Find(name).GetVisualDescendants().ToList();
+            return ((ISolidColorBrush)(parts.OfType<KillerIcon>().FirstOrDefault()?.Body ?? parts.OfType<Avalonia.Controls.Shapes.Path>().First().Stroke!)).Color;
+        }
 
         // The red the Windows app's themes write words in.
         [Theory]

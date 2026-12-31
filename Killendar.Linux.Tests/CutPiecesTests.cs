@@ -52,6 +52,22 @@ namespace Killendar.Linux.Tests
             finally { calendar.SelectView("Month"); ThemeManager.Apply(before); }
         });
 
+        /// <summary>A screen reader opens an appointment with the command it uses for a button.</summary>
+        [Fact]
+        public Task AScreenReaderOpensAnAppointment() => RealWindow.Run(async real =>
+        {
+            var calendar = Field<CalendarController>(real.Window, "_calendar");
+            calendar.SelectView("Month");
+            RealWindow.Settle();
+            var chip = All<Control>(real.Window).First(c => c.GetType().Name == "ChipBorder" && c.IsEffectivelyVisible);
+            Assert.False(Field<bool>(real.Window, "_sidebarOpen"));
+            var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement(chip);
+            Assert.Equal(Avalonia.Automation.Peers.AutomationControlType.Button, peer.GetAutomationControlType());
+            peer.GetProvider<Avalonia.Automation.Provider.IInvokeProvider>()!.Invoke();
+            try { await RealWindow.Until(() => Field<bool>(real.Window, "_sidebarOpen"), "the panel with the appointment's day"); }
+            finally { typeof(MainWindow).GetMethod("CloseEditorPanel", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(real.Window, null); RealWindow.Settle(); }
+        });
+
         // Month's names do nothing and have the film grain. Week's open the day and rise. Each stands inside its own column.
         [Theory]
         [InlineData(Theme.Dark, 1200)]

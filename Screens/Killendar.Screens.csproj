@@ -38,8 +38,10 @@
     <Compile Include="..\Controls\GrainTexture.cs" Link="GrainTexture.cs" />
   </ItemGroup>
 
-  <!-- The brush stroke behind the app's name, the same way (AppName.cs), and the shape of an appointment (Pieces.cs). -->
+  <!-- The brush stroke behind the app's name, the same way (AppName.cs), the Killer icons (Kit/KillerIcon.cs), and the shape of
+       an appointment (Pieces.cs). -->
   <ItemGroup>
+    <Compile Include="..\Controls\KillerIconShapes.cs" Link="KillerIconShapes.cs" />
     <Compile Include="..\Controls\MarkerStroke.cs" Link="MarkerStroke.cs" />
     <Compile Include="..\Views\AppointmentCut.cs" Link="AppointmentCut.cs" />
   </ItemGroup>

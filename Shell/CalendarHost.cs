@@ -220,6 +220,10 @@ namespace Killendar.Shell
             PrevBtn.FontFamily = visible ? SystemFonts.MessageFontFamily : new FontFamily("Segoe MDL2 Assets");
             NextBtn.FontFamily = visible ? SystemFonts.MessageFontFamily : new FontFamily("Segoe MDL2 Assets");
             PrevBtn.FontSize = NextBtn.FontSize = visible ? 18 : 10;
+            // By its code a chevron is a mark and stays small, so these two name their icons. Those aren't turned with the window either.
+            bool mirrored = FlowDirection == FlowDirection.RightToLeft;
+            KillerFamily.Controls.CutIcon.SetNamed(PrevBtn, visible ? null : mirrored ? "chevron-right" : "chevron-left");
+            KillerFamily.Controls.CutIcon.SetNamed(NextBtn, visible ? null : mirrored ? "chevron-left" : "chevron-right");
             RefreshNavigationTooltips();
         }
 

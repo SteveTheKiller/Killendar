@@ -45,7 +45,7 @@ using FamilyTile = KillerFamily.Controls.CardTile;
 // THE NUMBERS. KillerPDF's, and not to be retuned per app - an app that picks its own comes out
 // visibly smaller or tighter than the rest of the family.
 //
-//   glyph     small 14, large 20
+//   icon      small 20, large 24. 98SE has the font's glyphs: small 14, large 20
 //   caption   Brand Sans; beside 16, under 14 (wraps, at most 96 wide), text-only 16
 //   button    icon-only:  small 36x32, large 46x42, padding 10,6
 //             beside:     auto width, height 34, padding 8,5
@@ -104,8 +104,10 @@ namespace Killendar.Shell
 
         private static readonly FontFamily MdlFont = new FontFamily("Segoe MDL2 Assets");
 
-        private const double GlyphSmall = 14;
+        private const double GlyphSmall = 14;   // the font's icons, which 98SE has
         private const double GlyphLarge = 20;
+        private const double IconSmall = 20;    // the Killer icons (CutIcon.cs)
+        private const double IconLarge = 24;
         // The caption sizes are theme resources, so they follow the interface language (#490).
         private const string CaptionBeside = "ToolbarCaptionFontSize";
         private const string CaptionUnder = "ToolbarCaptionUnderFontSize";
@@ -121,6 +123,10 @@ namespace Killendar.Shell
         /// <summary>App hook: draw a glyph the icon font cannot (set <paramref name="element"/>).
         /// Left null, the glyph string is set in Segoe MDL2 Assets.</summary>
         partial void ToolbarGlyph(string glyph, double size, ref FrameworkElement? element);
+
+        /// <summary>App hook: the Killer icon's name (CutIcon.cs) for a button whose code means something else there.
+        /// <paramref name="key"/> is the button's label key. Left null, the code says which icon it is.</summary>
+        partial void ToolbarIcon(string glyph, string key, ref string? name);
 
         /// <summary>App hook: the shortcut text a picker row shows. <paramref name="id"/> is the
         /// row's gesture id ("CtrlShift:D1" .. "CtrlShift:D6"); empty means no shortcut.</summary>
@@ -226,7 +232,7 @@ namespace Killendar.Shell
         {
             var mode = withLabel || _labelMode == LabelMode.Only ? _labelMode : LabelMode.None;
             btn.FontSize = _iconSize == IconSize.Large ? GlyphLarge : GlyphSmall;
-            btn.Content = BuildToolbarContent(_iconSize, mode, glyph, Loc(key));
+            btn.Content = BuildToolbarContent(_iconSize, mode, glyph, Loc(key), key);
             SizeToolbarButton(btn, _iconSize, mode);
         }
 
@@ -257,17 +263,27 @@ namespace Killendar.Shell
         }
 
         /// <summary>A toolbar glyph at a size: the app's drawing when it has one, else the icon font.</summary>
-        private FrameworkElement MakeToolbarGlyph(string glyph, double size)
+        private FrameworkElement MakeToolbarGlyph(string glyph, double size, string key = "")
         {
             FrameworkElement? drawn = null;
             ToolbarGlyph(glyph, size, ref drawn);
-            return drawn ?? new Glyph
+            string? name = null;
+            ToolbarIcon(glyph, key, ref name);
+            return new CutIcon
             {
-                Text = glyph,
-                FontFamily = MdlFont,
-                FontSize = size,
+                Size = size >= GlyphLarge ? IconLarge : IconSmall,
+                Icon = name,
+                Source = drawn as INamedIcon,
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center,
+                Child = drawn ?? new Glyph
+                {
+                    Text = glyph,
+                    FontFamily = MdlFont,
+                    FontSize = size,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Center,
+                },
             };
         }
 
@@ -283,13 +299,13 @@ namespace Killendar.Shell
         /// The button's content. An icon is sized by <paramref name="size"/> ALONE - see the header
         /// on why the text mode must not influence it.
         /// </summary>
-        private object BuildToolbarContent(IconSize size, LabelMode mode, string glyph, string label)
+        private object BuildToolbarContent(IconSize size, LabelMode mode, string glyph, string label, string key = "")
         {
             double glyphSize = size == IconSize.Large ? GlyphLarge : GlyphSmall;
 
             if (mode == LabelMode.Only) return ToolbarCaption(label, CaptionBeside);
 
-            var icon = MakeToolbarGlyph(glyph, glyphSize);
+            var icon = MakeToolbarGlyph(glyph, glyphSize, key);
             if (mode == LabelMode.None) return icon;
 
             if (mode == LabelMode.Beside)
@@ -391,7 +407,10 @@ namespace Killendar.Shell
                 // restyle repaints every look tile from the real settings (SyncToolbarMenuChecks).
                 var tile = new FamilyTile(glyph, Loc(key), NullIfEmpty(MenuGesture(gestureId)),
                     () => Dispatcher.BeginInvoke(set), Enabled: enabled())
-                { Checked = on(), KeepsOpen = true };
+                {
+                    Checked = on(), KeepsOpen = true,
+                    Icon = key switch { "Str_Toolbar_TextNone" => "label-none", "Str_Toolbar_TextBeside" => "label-beside", "Str_Toolbar_TextUnder" => "label-under", _ => null },
+                };
                 looks.Add((tile, on, enabled));
                 return tile;
             }

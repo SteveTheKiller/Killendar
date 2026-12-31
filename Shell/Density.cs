@@ -60,7 +60,7 @@ namespace Killendar.Shell
             Controls.KillendarCards.Prepare(menu);
             menu.Items.Add(Controls.KillendarCards.Header(menu, Loc("Str_Density_PanelHead")));
             // Roomiest first, each level its own glyph, the current one checked.
-            string[] glyphs = ["\uE8BC", "\uE8FD", "\uE8A4", "\uE8A9"];
+            string[] glyphs = ["\uE8BC", "\uE8FD", "\uE8A4", "\uE8A9"], icons = ["text-short", "list", "list-details", "page-properties"];
             var tiles = new System.Collections.Generic.List<KillerFamily.Controls.CardTile>();
             for (int level = CalendarChrome.MaxDensity; level >= 0; level--)
             {
@@ -68,7 +68,7 @@ namespace Killendar.Shell
                 tiles.Add(new KillerFamily.Controls.CardTile(glyphs[level], Loc(PanelDetailKeys[level]), null,
                     () => ApplySidebarDensity(chosen))
                 {
-                    Checked = level == _sidebarDensity,
+                    Checked = level == _sidebarDensity, Icon = icons[level],
                     Shown = level == 0 ? Loc("Str_Card_ShownOneLine") : null,
                 });
             }

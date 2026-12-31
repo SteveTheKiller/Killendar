@@ -181,7 +181,7 @@ namespace Killendar.Shell
                 new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE8D7), Loc("Str_Lock_Change"), null, () => _security.ToggleLock()) { Shown = Loc("Str_Card_ShownPassword") },
                 Controls.KillendarCards.Flyout(char.ConvertFromUtf32(0xE823), Loc("Str_Lock_Idle"), null, idleRows) with { Shown = Loc("Str_Card_ShownWhenIdle") },
                 new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE7EF), Loc("Str_Lock_WithWindows"), null,
-                    () => Settings.Set(AutoLock.WindowsSetting, withWindows ? "0" : "1")) { Checked = withWindows, Shown = Loc("Str_Card_ShownWithWindows") },
+                    () => Settings.Set(AutoLock.WindowsSetting, withWindows ? "0" : "1")) { Checked = withWindows, Icon = "screen", Shown = Loc("Str_Card_ShownWithWindows") },
             ]));
             Controls.KillendarCards.Keys(menu, (Key.L, ModifierKeys.Control, LockAndAsk));
             menu.IsOpen = true;

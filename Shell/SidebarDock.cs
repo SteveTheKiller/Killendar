@@ -111,13 +111,13 @@ namespace Killendar.Shell
             {
                 bool side = right;
                 bool onScreenRight = right != mirrored;
-                tiles.Add(new KillerFamily.Controls.CardTile(
-                    (onScreenRight ? SidebarSide.Right : SidebarSide.Left).TileGlyph(),
+                var shown = onScreenRight ? SidebarSide.Right : SidebarSide.Left;
+                tiles.Add(new KillerFamily.Controls.CardTile(shown.TileGlyph(),
                     Loc(right ? "Str_Sidebar_Right" : "Str_Sidebar_Left"),
                     onScreenRight ? "Alt+Shift+Right" : "Alt+Shift+Left",
-                    () => SelectSidebarSide(side)) { Checked = right == _sidebarRight });
+                    () => SelectSidebarSide(side)) { Checked = right == _sidebarRight, Icon = shown.TileIcon() });
             }
-            tiles.Add(new KillerFamily.Controls.CardTile("\uE77A", Loc("Str_Sidebar_AutohideRail"), null, ToggleRailAutohide) { Checked = RailAutohides });
+            tiles.Add(new KillerFamily.Controls.CardTile("\uE77A", Loc("Str_Sidebar_AutohideRail"), null, ToggleRailAutohide) { Checked = RailAutohides, Icon = "bar-hide" });
             menu.Items.Add(Controls.KillendarCards.Grid(menu, tiles, RailSizes.Tiles(Loc)));
             var altShift = ModifierKeys.Alt | ModifierKeys.Shift;
             Controls.KillendarCards.Keys(menu,

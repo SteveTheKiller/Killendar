@@ -114,17 +114,19 @@
                      Bigger than ChromeButton's 10, which is sized for the caption glyphs: at that
                      size these three read as specks. Set locally rather than in Controls.xaml, since
                      it is only these three. The Library glyph fills less of its em than the padlock, so
-                     16 and 12 draw them equally tall, on the same rows as the name's capitals.
+                     16 and 12 draw them equally tall. Only 98SE shows these glyphs: every other theme has the
+                     Killer icons at 20 (Controls/CutIcon.cs).
 
                      E8F1 is Library (three books); E8B7 was tried first and renders as a blank
                      page. Numeric reference, never the literal PUA character. -->
                 <Button x:Name="KillendarsButton" Click="KillendarsButton_Click"
                         Style="{StaticResource TitleNameButton}" ToolTip="{DynamicResource Str_TT_Killendars}">
                     <StackPanel Orientation="Horizontal">
-                        <a11y:Glyph Text="&#xE8F1;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center"/>
+                        <kfc:CutIcon Size="20" VerticalAlignment="Center">
+                            <a11y:Glyph Text="&#xE8F1;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center"/>
+                        </kfc:CutIcon>
                         <TextBlock x:Name="TitleKillendarLabel" Visibility="Collapsed"
-                                   FontFamily="{DynamicResource FileNameFont}"
-                                   FontSize="{DynamicResource FileNameFontSize}" RenderTransform="{DynamicResource FileNameTransform}"
+                                   FontFamily="{DynamicResource TitleNameFont}" FontSize="{DynamicResource TitleNameFontSize}"
                                    TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType"
                                    RenderOptions.ClearTypeHint="Enabled" VerticalAlignment="Center" Margin="6,0,0,0"
                                    MaxWidth="220" TextTrimming="CharacterEllipsis"/>
@@ -383,9 +385,10 @@
                         <ContentControl x:Name="ViewHost" Grid.Row="1" IsTabStop="False"/>
                         <!-- The modern pane outline must sit above the hosted view. Drawing it on
                              the outer Border lets a full-bleed view obscure it; 98SE uses the four
-                             dedicated bevel rings below instead. -->
+                             dedicated bevel rings below instead. PaneEdge makes the card and its open tab one
+                             raised piece, light at the top and left and dark at the bottom and right. -->
                         <Border x:Name="ContentPaneOutline" Grid.RowSpan="2" Panel.ZIndex="99" IsHitTestVisible="False"
-                                BorderBrush="{DynamicResource PaneBorderBrush}"
+                                icons:PaneEdge.Line="{DynamicResource PaneBorderBrush}"
                                 BorderThickness="{DynamicResource ContentPaneOutlineThickness}"
                                 CornerRadius="{DynamicResource CalendarCardCornerRadius}"/>
                         <!-- 98SE's calendar is a sunken client area. These four one-pixel rings
@@ -440,7 +443,7 @@
                                      (2026-07-30) -->
                                 <Button x:Name="DensityBtn" Style="{StaticResource RailButton}"
                                         Click="DensityBtn_Click" PreviewMouseWheel="DensityBtn_MouseWheel"
-                                        Content="&#xE8A1;" Margin="0,0,0,10"
+                                        Content="&#xE8A1;" kfc:CutIcon.Named="row-height" Margin="0,0,0,10"
                                         ToolTip="{DynamicResource Str_TT_Density}"/>
 
                                 <Button x:Name="DateSettingsButton" Style="{StaticResource RailButton}"
@@ -459,7 +462,7 @@
                                 <!-- Shortcuts. A literal ? in Consolas at 22, the family's rail
                                      standard - not a Segoe MDL2 glyph. Same overlay as F1. -->
                                 <Button x:Name="ShortcutsButton" Style="{StaticResource RailButton}"
-                                        Click="ShortcutsButton_Click" Content="?" FontFamily="Consolas"
+                                        Click="ShortcutsButton_Click" Content="?" kfc:CutIcon.Named="help" FontFamily="Consolas"
                                         FontSize="{DynamicResource RailTextGlyphSize}" Margin="0,0,0,10"
                                         ToolTip="{DynamicResource Str_TT_Shortcuts}"/>
                                 <Button x:Name="LangButton" Style="{StaticResource RailButton}"

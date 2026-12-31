@@ -7,9 +7,9 @@ using Xunit;
 
 namespace Killendar.Tests
 {
-    /// <summary>Title bar text draws like KillerPDF's file name: the FileName face, size and brush,
-    /// Ideal formatting and ClearType. Under the window's Display formatting, or under an Effect, Killer
-    /// Sans draws thinner or in grayscale and reads as another font. The dialog subtitle used to sit
+    /// <summary>Title bar text draws with Ideal formatting and ClearType. Under the window's Display formatting,
+    /// or under an Effect, Killer Sans draws thinner or in grayscale and reads as another font. A dialog's
+    /// subtitle has the face, size and brush of KillerPDF's file name. The dialog subtitle used to sit
     /// inside the beveled wordmark, and Bevel is an Effect, so it now has its own TextBlock.</summary>
     public sealed class TitleBarTextTests
     {
@@ -41,15 +41,19 @@ namespace Killendar.Tests
             }
         }
 
+        /// <summary>The open Killendar's name is as large as the names on the view tabs, and in 98SE as its caption's text.</summary>
         [Fact]
-        public void TheKillendarNameDrawsLikeTheFileNameWithClearType()
+        public void TheKillendarNameIsAsLargeAsTheTabNamesWithClearType()
         {
             var label = Named(XDocument.Load(Path.Combine(Root(), "Shell", "MainWindow.xaml")), "TitleKillendarLabel");
 
-            Assert.Equal("{DynamicResource FileNameFont}", (string?)label.Attribute("FontFamily"));
-            Assert.Equal("{DynamicResource FileNameFontSize}", (string?)label.Attribute("FontSize"));
+            Assert.Equal("{DynamicResource TitleNameFont}", (string?)label.Attribute("FontFamily"));
+            Assert.Equal("{DynamicResource TitleNameFontSize}", (string?)label.Attribute("FontSize"));
+            Assert.Null(label.Attribute("RenderTransform"));
             AssertClearType(label);
-            Assert.Equal("{DynamicResource FileNameTransform}", (string?)label.Attribute("RenderTransform"));
+
+            var manager = File.ReadAllText(Path.Combine(Root(), "Services", "ThemeManager.cs"));
+            Assert.Contains("SetIfAbsent(\"TitleNameFontSize\", flatTitle ? combined[\"FileNameFontSize\"] : 12.0);", manager);
         }
 
         /// <summary>The Killendars icon and the open Killendar's name are one button, in one color that follows its
@@ -63,7 +67,8 @@ namespace Killendar.Tests
 
             Assert.Equal("{StaticResource TitleNameButton}", (string?)button.Attribute("Style"));
             Assert.Equal(2, parts.Count);
-            Assert.Equal("Glyph", parts[0].Name.LocalName);
+            Assert.Equal("CutIcon", parts[0].Name.LocalName);
+            Assert.Equal("Glyph", parts[0].Elements().Single().Name.LocalName);
             Assert.Same(Named(window, "TitleKillendarLabel"), parts[1]);
             Assert.All(parts, part => Assert.Null(part.Attribute("Foreground")));
         }

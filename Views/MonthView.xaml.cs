@@ -714,7 +714,8 @@ namespace Killendar.Views
                 Services.LocaleManager.Loc("Str_Ctx_AddAppointment"), "N", () => SlotSelected?.Invoke(day.Date.AddHours(9))));
             tiles.Add(new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(shrunk ? 0xE70D : 0xE70E),
                 Services.LocaleManager.Loc(shrunk ? "Str_Ctx_Expand" : "Str_Ctx_Shrink"), "Ctrl+Shift+M",
-                () => ToggleAppointmentSize(shrinkKey)) { Id = "shrink" });   // one name for both glyphs on a customized card
+                // One name for both glyphs on a customized card.
+                () => ToggleAppointmentSize(shrinkKey)) { Id = "shrink", Icon = shrunk ? "chevron-down" : "chevron-up" });
             menu.PreviewKeyDown += (_, e) =>
             {
                 if (Controls.KillendarCards.Editing(menu)) return;

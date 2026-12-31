@@ -38,6 +38,7 @@ namespace Killendar.Controls
             NewBtn.Content      = ((char)0xE710).ToString();
             DeleteBtn.Content   = ((char)0xE74D).ToString();
             LoadBtn.Content     = ((char)0xE8DA).ToString();
+            KillerFamily.Controls.CutIcon.SetNamed(LoadBtn, "import");
             StorageBtn.Content  = ((char)0xE838).ToString();
 
             Loaded += (_, _) => { Anim.FadeIn(RootBorder); FocusRow(); };
@@ -377,7 +378,7 @@ namespace Killendar.Controls
             }
             card.Items.Add(KillendarCards.Grid(card, new[]
             {
-                new CardTile("\uE8E5", Loc("Str_Ctx_Open"), "Enter", () => Open_Click(this, run)),
+                new CardTile("\uE8E5", Loc("Str_Ctx_Open"), "Enter", () => Open_Click(this, run)) { Icon = "calendar" },
                 new CardTile("\uE8AC", Loc("Str_Ctx_Rename"), "F2", () => RenameMenu_Click(this, run), Enabled: allowed.CanRename),
                 new CardTile("\uE8C8", Loc("Str_Ctx_CopyFile"), null, () => CopyFileMenu_Click(this, run)) { Hint = Loc("Str_TT_CopyFile") },
                 new CardTile("\uE838", Loc("Str_Ctx_Reveal"), null, () => RevealMenu_Click(this, run)) { Shown = Loc("Str_Card_ShownExplorer") },

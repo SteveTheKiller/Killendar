@@ -206,6 +206,22 @@ namespace Killendar.Screens.Tests
             if (!done()) throw new TimeoutException("It never happened. On the screen: " + string.Join(" | ", Texts()) + string.Concat(Host.Problems.Select(p => "\nLogged: " + p)));
         }
 
+        /// <summary>What somebody sees of a button's icon, without the empty part of its box: a Killer icon with its outline, or 98SE's lines.</summary>
+        internal Rect Drawn(Control button)
+        {
+            if (button.GetVisualDescendants().OfType<KillerIcon>().SingleOrDefault() is { } icon)
+            {
+                const BindingFlags Own = BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Public;
+                object shapes = typeof(KillerIcon).GetField("_shapes", Own)!.GetValue(icon)!;
+                Rect? Of(string part) => (shapes.GetType().GetProperty(part, Own)!.GetValue(shapes) as Avalonia.Media.Geometry)?.Bounds;
+                var seen = Of("Body")!.Value;
+                if (Of("Over") is { } over) seen = seen.Union(over);
+                return (seen.Inflate(KillerFamily.Controls.KillerIconShapes.Outline) * (icon.Bounds.Width / KillerFamily.Controls.KillerIconShapes.Box)).TransformToAABB(icon.TransformToVisual(Window)!.Value);
+            }
+            var line = button.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().First(p => p.Data != null);
+            return line.Data!.Bounds.Inflate(line.StrokeThickness / 2).TransformToAABB(line.TransformToVisual(Window)!.Value);
+        }
+
         /// <summary>A picture of the screen, when KD_SCREENS_PNG_DIR says where to.</summary>
         internal void Picture(string name)
         {

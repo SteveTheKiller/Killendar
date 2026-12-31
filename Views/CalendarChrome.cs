@@ -317,7 +317,7 @@ namespace Killendar.Views
                 };
             var tiles = new List<CardTile>
             {
-                new(Glyph(0xE8E5), L("Str_Ctx_OpenAppointment"), "Enter", () => onClick(ev)) { Shown = L("Str_Ctx_Open") },
+                new(Glyph(0xE8E5), L("Str_Ctx_OpenAppointment"), "Enter", () => onClick(ev)) { Shown = L("Str_Ctx_Open"), Icon = "appointment" },
                 edit,
                 new(Glyph(0xF413), L("Str_Ctx_Duplicate"), "Ctrl+D", () => DuplicateRequested?.Invoke(ev), Enabled: !other),
             };
