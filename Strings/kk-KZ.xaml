@@ -633,6 +633,9 @@
     <sys:String x:Key="Str_KS_Export">Күнтізбені экспорттау</sys:String>
     <sys:String x:Key="Str_KS_Reload">Ашық Killendar файлын қайта жүктеу</sys:String>
     <sys:String x:Key="Str_KS_ThisList">Осы тіркесімдер тізімі</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Шығарылым ескертпелері</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">Синхрон</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">Не жаңалық</sys:String>
     <sys:String x:Key="Str_KS_About">Бағдарлама туралы картасы</sys:String>
     <sys:String x:Key="Str_Cap_ZoomIn">Үлкейту</sys:String>
     <sys:String x:Key="Str_Cap_ZoomOut">Кішірейту</sys:String>

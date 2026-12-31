@@ -549,6 +549,9 @@
     <sys:String x:Key="Str_KS_Import">Importer un fichier calendrier</sys:String>
     <sys:String x:Key="Str_KS_Export">Exporter le calendrier</sys:String>
     <sys:String x:Key="Str_KS_ThisList">Cette liste de raccourcis</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Notes de version</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">Synchro</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">Quoi de neuf</sys:String>
     <sys:String x:Key="Str_KS_About">Carte À propos</sys:String>
     <sys:String x:Key="Str_Cap_ZoomIn">Zoom avant</sys:String>
     <sys:String x:Key="Str_Cap_ZoomOut">Zoom arrière</sys:String>

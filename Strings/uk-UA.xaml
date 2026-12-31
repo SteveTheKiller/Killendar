@@ -633,6 +633,9 @@
     <sys:String x:Key="Str_KS_Export">Експортувати календар</sys:String>
     <sys:String x:Key="Str_KS_Reload">Перезавантажити відкритий Killendar</sys:String>
     <sys:String x:Key="Str_KS_ThisList">Цей список скорочень</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Примітки до випуску</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">Синхро</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">Що нового</sys:String>
     <sys:String x:Key="Str_KS_About">Картка «Про програму»</sys:String>
     <sys:String x:Key="Str_Cap_ZoomIn">Наблизити</sys:String>
     <sys:String x:Key="Str_Cap_ZoomOut">Віддалити</sys:String>

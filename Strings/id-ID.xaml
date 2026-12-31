@@ -632,6 +632,9 @@
     <sys:String x:Key="Str_KS_Export">Ekspor kalender</sys:String>
     <sys:String x:Key="Str_KS_Reload">Muat ulang Killendar yang terbuka</sys:String>
     <sys:String x:Key="Str_KS_ThisList">Daftar pintasan ini</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Catatan rilis</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">Sinkron</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">Catatan rilis</sys:String>
     <sys:String x:Key="Str_KS_About">Kartu Tentang</sys:String>
     <sys:String x:Key="Str_Cap_ZoomIn">Perbesar</sys:String>
     <sys:String x:Key="Str_Cap_ZoomOut">Perkecil</sys:String>

@@ -549,6 +549,9 @@
     <sys:String x:Key="Str_KS_Import">Bir takvim dosyası içe aktar</sys:String>
     <sys:String x:Key="Str_KS_Export">Takvimi dışa aktar</sys:String>
     <sys:String x:Key="Str_KS_ThisList">Bu kısayol listesi</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Sürüm notları</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">Senkron</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">Sürüm notları</sys:String>
     <sys:String x:Key="Str_KS_About">Hakkında kartı</sys:String>
     <sys:String x:Key="Str_Cap_ZoomIn">Yakınlaştır</sys:String>
     <sys:String x:Key="Str_Cap_ZoomOut">Uzaklaştır</sys:String>

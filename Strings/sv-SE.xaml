@@ -632,6 +632,9 @@
     <sys:String x:Key="Str_KS_Export">Exportera kalendern</sys:String>
     <sys:String x:Key="Str_KS_Reload">Läs in den öppna Killendar-filen igen</sys:String>
     <sys:String x:Key="Str_KS_ThisList">Den här listan med kortkommandon</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Versionsinformation</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">Synk</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">Nyheter</sys:String>
     <sys:String x:Key="Str_KS_About">Om-kortet</sys:String>
     <sys:String x:Key="Str_Cap_ZoomIn">Zooma in</sys:String>
     <sys:String x:Key="Str_Cap_ZoomOut">Zooma ut</sys:String>

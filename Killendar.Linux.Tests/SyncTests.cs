@@ -315,7 +315,7 @@ namespace Killendar.Linux.Tests
                     await OnePrinterIsAskedAboutToo(box);
                     // The sign has its triangle now, so it also says why.
                     await RealWindow.Until(() => AutomationProperties.GetName(sign) == T("Str_Sync_Title") + ". " + T("Str_Sync_UpToDate") + " " + T("Str_Sync_CodeNotSaved") && ((TextBlock)sign.Content!).Text == "\uE7BA", "the sign to say what's missing");
-                    Assert.Equal(T("Str_Sync_Title") + "\n" + T("Str_Sync_UpToDate") + "\n" + T("Str_Sync_CodeNotSaved"), ToolTip.GetTip(sign)); Press(box, T("Str_Sync_CodeSaved"));
+                    Assert.Equal(MainWindow.WithShortcut(T("Str_Sync_Title"), "Str_Sync_Title") + "\n" + T("Str_Sync_UpToDate") + "\n" + T("Str_Sync_CodeNotSaved"), ToolTip.GetTip(sign)); Press(box, T("Str_Sync_CodeSaved"));
                     await Sees(box, T("Str_Sync_UpToDate")); await RealWindow.Until(() => there.GetById(mine.Id) != null, "the appointments to get there"); RealWindow.Shoot(box, "sync-5-status"); EveryPageHasRoomInEveryLanguage(box);
                 });
                 await RealWindow.Until(() => AutomationProperties.GetName(sign)!.EndsWith(T("Str_Sync_UpToDate"), StringComparison.Ordinal), "the sign"); Assert.Equal(1, ((Control)sign.Content!).Opacity);

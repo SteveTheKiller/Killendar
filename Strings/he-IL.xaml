@@ -632,6 +632,9 @@
     <sys:String x:Key="Str_KS_Export">ייצוא לוח השנה</sys:String>
     <sys:String x:Key="Str_KS_Reload">טעינה מחדש של ה-Killendar הפתוח</sys:String>
     <sys:String x:Key="Str_KS_ThisList">רשימת הקיצורים הזו</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">הערות מהדורה</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">סנכרון</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">מה חדש</sys:String>
     <sys:String x:Key="Str_KS_About">כרטיס אודות</sys:String>
     <sys:String x:Key="Str_Cap_ZoomIn">הגדלה</sys:String>
     <sys:String x:Key="Str_Cap_ZoomOut">הקטנה</sys:String>

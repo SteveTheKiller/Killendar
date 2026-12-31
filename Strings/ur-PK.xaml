@@ -632,6 +632,9 @@
     <sys:String x:Key="Str_KS_Export">کیلنڈر برآمد کریں</sys:String>
     <sys:String x:Key="Str_KS_Reload">کھلا ہوا Killendar دوبارہ لوڈ کریں</sys:String>
     <sys:String x:Key="Str_KS_ThisList">شارٹ کٹس کی یہ فہرست</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">ریلیز نوٹس</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">مطابقت پذیری</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">ریلیز نوٹس</sys:String>
     <sys:String x:Key="Str_KS_About">تعارفی کارڈ</sys:String>
     <sys:String x:Key="Str_Cap_ZoomIn">زوم ان</sys:String>
     <sys:String x:Key="Str_Cap_ZoomOut">زوم آؤٹ</sys:String>

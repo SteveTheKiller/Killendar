@@ -96,7 +96,15 @@ namespace Killendar.Shell
         }
 
         /// <summary>Also after a change of language.</summary>
-        private void ShowSyncSign() { if (_sync != null) SyncSign.Show(SyncButton, _sync.Host, SyncWords, Loc("Str_Sync_Locked")); }
+        private void ShowSyncSign()
+        {
+            if (_sync == null) return;
+            SyncSign.Show(SyncButton, _sync.Host, SyncWords, Loc("Str_Sync_Locked"));
+            // Its first line is the name, and that's where the keys go.
+            string name = Loc("Str_Sync_Title");
+            if (SyncButton.ToolTip is string tip && tip.StartsWith(name + "\n", StringComparison.Ordinal))
+                SyncButton.ToolTip = WithShortcut(name, "Str_Sync_Title") + tip.Substring(name.Length);
+        }
 
         private void SyncButton_Click(object sender, RoutedEventArgs e)
         {

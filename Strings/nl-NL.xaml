@@ -549,6 +549,9 @@
     <sys:String x:Key="Str_KS_Import">Een agendabestand importeren</sys:String>
     <sys:String x:Key="Str_KS_Export">De kalender exporteren</sys:String>
     <sys:String x:Key="Str_KS_ThisList">Deze lijst met sneltoetsen</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Releaseopmerkingen</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">Sync</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">Wat is nieuw</sys:String>
     <sys:String x:Key="Str_KS_About">Infokaart</sys:String>
     <sys:String x:Key="Str_Cap_ZoomIn">Inzoomen</sys:String>
     <sys:String x:Key="Str_Cap_ZoomOut">Uitzoomen</sys:String>

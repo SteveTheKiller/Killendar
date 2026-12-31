@@ -1098,6 +1098,8 @@
                                             Content="BASE" Click="KsLayerBase_Click"/>
                                     <Button x:Name="KsLayerCtrl" Style="{StaticResource KsSwitch}"
                                             Content="CTRL" Click="KsLayerCtrl_Click"/>
+                                    <Button x:Name="KsLayerShift" Style="{StaticResource KsSwitch}"
+                                            Content="SHIFT" Click="KsLayerShift_Click"/>
                                     <Button x:Name="KsLayerAlt" Style="{StaticResource KsSwitch}"
                                             Content="ALT" Click="KsLayerAlt_Click"/>
                                     <Button x:Name="KsLayerCtrlShift" Style="{StaticResource KsSwitch}"

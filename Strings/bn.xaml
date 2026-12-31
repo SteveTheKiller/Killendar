@@ -549,6 +549,9 @@
     <sys:String x:Key="Str_KS_Import">একটি ক্যালেন্ডার ফাইল ইমপোর্ট করুন</sys:String>
     <sys:String x:Key="Str_KS_Export">ক্যালেন্ডার এক্সপোর্ট করুন</sys:String>
     <sys:String x:Key="Str_KS_ThisList">এই শর্টকাট তালিকা</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">রিলিজ নোট</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">সিঙ্ক</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">রিলিজ নোট</sys:String>
     <sys:String x:Key="Str_KS_About">সম্পর্কে কার্ড</sys:String>
     <sys:String x:Key="Str_Cap_ZoomIn">জুম ইন</sys:String>
     <sys:String x:Key="Str_Cap_ZoomOut">জুম আউট</sys:String>

@@ -632,6 +632,9 @@
     <sys:String x:Key="Str_KS_Export">캘린더 내보내기</sys:String>
     <sys:String x:Key="Str_KS_Reload">열려 있는 Killendar 다시 불러오기</sys:String>
     <sys:String x:Key="Str_KS_ThisList">이 바로 가기 목록</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">릴리스 정보</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">동기화</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">릴리스 정보</sys:String>
     <sys:String x:Key="Str_KS_About">정보 카드</sys:String>
     <sys:String x:Key="Str_Cap_ZoomIn">확대</sys:String>
     <sys:String x:Key="Str_Cap_ZoomOut">축소</sys:String>

@@ -549,6 +549,9 @@
     <sys:String x:Key="Str_KS_Import">นำเข้า&#8203;ไฟล์&#8203;ปฏิทิน</sys:String>
     <sys:String x:Key="Str_KS_Export">ส่งออกปฏิทิน</sys:String>
     <sys:String x:Key="Str_KS_ThisList">รายการ&#8203;คีย์ลัด&#8203;นี้</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">บันทึกประจำรุ่น</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">ซิงค์</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">มีอะไรใหม่</sys:String>
     <sys:String x:Key="Str_KS_About">การ์ด&#8203;เกี่ยว&#8203;กับ&#8203;แอป</sys:String>
     <sys:String x:Key="Str_Cap_ZoomIn">ซูม&#8203;เข้า</sys:String>
     <sys:String x:Key="Str_Cap_ZoomOut">ซูม&#8203;ออก</sys:String>

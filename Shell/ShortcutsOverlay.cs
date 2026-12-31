@@ -28,7 +28,7 @@ namespace Killendar.Shell
         /// <summary>What a binding belongs to. Drives the color of the bar under a key on the
         /// map and the group it lands in on the list. Same five the website map uses.</summary>
         private enum KsCat { View, Nav, Appt, File, Help }
-        private enum KsLayer { Base, Ctrl, Alt, CtrlShift, AltShift }
+        private enum KsLayer { Base, Ctrl, Shift, Alt, CtrlShift, AltShift }
 
         /// <summary>
         /// One binding. <paramref name="Caps"/> are the map key ids it should light (the ids in
@@ -42,6 +42,7 @@ namespace Killendar.Shell
             public readonly KsCat Cat = cat;
             public KsLayer Layer => Keys.StartsWith("Ctrl+Shift+") ? KsLayer.CtrlShift
                 : Keys.StartsWith("Alt+Shift+") ? KsLayer.AltShift
+                : Keys.StartsWith("Shift+") ? KsLayer.Shift
                 : Keys.StartsWith("Alt+") ? KsLayer.Alt : ctrl ? KsLayer.Ctrl : KsLayer.Base;
             public readonly string[] Caps = caps;      // map key ids to light
         }
@@ -58,6 +59,8 @@ namespace Killendar.Shell
             new("R",        "Str_KS_MonthMode", KsCat.View, false, "R"),
             new("Ctrl+Shift+Plus / Minus / 0", "Str_KS_AppSize", KsCat.View, true, "Equals", "Minus", "D0"),
             new(RailSizes.Keys, "Str_KS_RailSize", KsCat.View, false, "Equals", "Minus", "D0"),
+            new("Alt+Shift+K", "Str_TT_Theme", KsCat.View, false, "K"),
+            new("Alt+Shift+J", "Str_TT_Language", KsCat.View, false, "J"),
             new("Alt+Shift+G", "Str_Theme_FilmGrain", KsCat.View, false, "G"),
             new("Alt+Shift+Left / Right", "Str_KS_SidebarSide", KsCat.View, false, "Left", "Right"),
             // Mouse gestures from Controls/AltDrag.cs, not Shortcuts.cs. No caps: no single key to light.
@@ -87,14 +90,19 @@ namespace Killendar.Shell
             new("Alt+Arrows", "Str_KS_Nudge",  KsCat.Appt, false, "Up", "Down", "Left", "Right"),
             new("Ctrl+Z",   "Str_KS_Undo",     KsCat.Appt, true,  "Z"),
             new("Ctrl+Y",   "Str_KS_Redo",     KsCat.Appt, true,  "Y"),
+            new("Ctrl+Shift+Z", "Str_KS_Redo", KsCat.Appt, true,  "Z"),
 
             new("Ctrl+I",   "Str_KS_Import",   KsCat.File, true,  "I"),
             new("Ctrl+E",   "Str_KS_Export",   KsCat.File, true,  "E"),
             new("F5",       "Str_KS_Reload",   KsCat.File, false, "F5"),
+            new("Alt+Shift+Y", "Str_Sync_Title", KsCat.File, false, "Y"),
             new("Ctrl+L",   "Str_KS_Lock",     KsCat.File, true,  "L"),
+            new("Ctrl+Shift+U", "Str_KS_Lock", KsCat.File, true,  "U"),
+            new("Ctrl+Q",   "Str_Tray_Exit",   KsCat.File, true,  "Q"),
 
             new("F1",       "Str_KS_ThisList", KsCat.Help, false, "F1"),
             new("F12",      "Str_KS_About",    KsCat.Help, false, "F12"),
+            new("Shift+F12", "Str_KS_ReleaseNotes", KsCat.Help, false, "F12"),
             // App Settings (AppSettings.cs), the family settings key. Plain Ctrl, so it never
             // collides with the bare comma that steps back a month, week or day.
             new("Ctrl+,",   "Str_Settings_Title", KsCat.Help, true, "Comma"),
@@ -151,6 +159,8 @@ namespace Killendar.Shell
             SidebarToggleBtn.ToolTip = PanelToggleTip();
             VersionLabel.ToolTip = WithShortcut(Loc("Str_TT_About"), "Str_KS_About");
             SettingsButton.ToolTip = WithShortcut(Loc("Str_Settings_Title"), "Str_Settings_Title");
+            ThemeButton.ToolTip = WithShortcut(Loc("Str_TT_Theme"), "Str_TT_Theme");
+            LangButton.ToolTip = WithShortcut(Loc("Str_TT_Language"), "Str_TT_Language");
             SaveAppointmentBtn.ToolTip = WithShortcut(Loc("Str_Btn_Save"), "Str_KS_SaveAppt");
             DeleteAppointmentBtn.ToolTip = WithShortcut(Loc("Str_Btn_Delete"), "Str_KS_DeleteAppt");
             AllDayToggle.ToolTip = WithShortcut(Loc("Str_KS_AllDay"), "Str_KS_AllDay");
@@ -203,7 +213,7 @@ namespace Killendar.Shell
         // The Ctrl, Shift and Alt keys that are held for a layer, on a board of paper.
         private static readonly Dictionary<KsLayer, string[]> KsHeld = new()
         {
-            [KsLayer.Base] = [], [KsLayer.Ctrl] = ["Ctrl", "RCtrl"], [KsLayer.Alt] = ["Alt", "RAlt"],
+            [KsLayer.Base] = [], [KsLayer.Ctrl] = ["Ctrl", "RCtrl"], [KsLayer.Shift] = ["Shift", "RShift"], [KsLayer.Alt] = ["Alt", "RAlt"],
             [KsLayer.CtrlShift] = ["Ctrl", "RCtrl", "Shift", "RShift"], [KsLayer.AltShift] = ["Alt", "RAlt", "Shift", "RShift"],
         };
 
@@ -233,8 +243,8 @@ namespace Killendar.Shell
             ["Str_KS_SaveAppt"] = "Str_Btn_Save", ["Str_KS_DeleteAppt"] = "Str_Btn_Delete", ["Str_KS_AllDay"] = "Str_Cal_AllDay", ["Str_KS_Repeats"] = "Str_Cap_Repeats",
             ["Str_KS_ShrinkAppt"] = "Str_Ctx_Shrink", ["Str_KS_Duplicate"] = "Str_Ctx_Duplicate", ["Str_KS_Nudge"] = "Str_Cap_Move",
             ["Str_KS_Undo"] = "Str_Kb_Undo", ["Str_KS_Redo"] = "Str_Kb_Redo",
-            ["Str_KS_Import"] = "Str_Btn_Import", ["Str_KS_Export"] = "Str_Btn_Export", ["Str_KS_Reload"] = "Str_Cap_Reload", ["Str_KS_Lock"] = "Str_Cap_Lock",
-            ["Str_KS_ThisList"] = "Str_Cap_Shortcuts", ["Str_KS_About"] = "Str_Sc_About", ["Str_Settings_Title"] = "Str_Cap_Settings", ["Str_KS_Close"] = "Str_Sys_Close",
+            ["Str_KS_Import"] = "Str_Btn_Import", ["Str_KS_Export"] = "Str_Btn_Export", ["Str_KS_Reload"] = "Str_Cap_Reload", ["Str_KS_Lock"] = "Str_Cap_Lock", ["Str_Sync_Title"] = "Str_Cap_Sync",
+            ["Str_KS_ThisList"] = "Str_Cap_Shortcuts", ["Str_KS_About"] = "Str_Sc_About", ["Str_KS_ReleaseNotes"] = "Str_Cap_ReleaseNotes", ["Str_Settings_Title"] = "Str_Cap_Settings", ["Str_KS_Close"] = "Str_Sys_Close",
         };
 
         /// <summary>What a key of the map says it does. Some of the names come from headings and calendar text, so all of them get
@@ -401,7 +411,8 @@ namespace Killendar.Shell
                     }
                     else
                     {
-                        var keys = KeyText(shortcutKeys);
+                        // A long second chord gets its own line, or it would break in the middle.
+                        var keys = KeyText(shortcutKeys.Replace(" / Ctrl+Shift+", " /\nCtrl+Shift+"));
                         keys.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBrush");
                         grid.Children.Add(keys);
                     }
@@ -473,6 +484,7 @@ namespace Killendar.Shell
 
             KsLayerBase.Tag = _ksLayer == KsLayer.Base ? "on" : null;
             KsLayerCtrl.Tag = _ksLayer == KsLayer.Ctrl ? "on" : null;
+            KsLayerShift.Tag = _ksLayer == KsLayer.Shift ? "on" : null;
             KsLayerAlt.Tag = _ksLayer == KsLayer.Alt ? "on" : null;
             KsLayerCtrlShift.Tag = _ksLayer == KsLayer.CtrlShift ? "on" : null;
             KsLayerAltShift.Tag = _ksLayer == KsLayer.AltShift ? "on" : null;
@@ -486,6 +498,7 @@ namespace Killendar.Shell
 
         private void KsLayerBase_Click(object sender, RoutedEventArgs e) { _ksLayer = KsLayer.Base; BuildKeyboardMap(); }
         private void KsLayerCtrl_Click(object sender, RoutedEventArgs e) { _ksLayer = KsLayer.Ctrl; BuildKeyboardMap(); }
+        private void KsLayerShift_Click(object sender, RoutedEventArgs e) { _ksLayer = KsLayer.Shift; BuildKeyboardMap(); }
         private void KsLayerAlt_Click(object sender, RoutedEventArgs e) { _ksLayer = KsLayer.Alt; BuildKeyboardMap(); }
         private void KsLayerCtrlShift_Click(object sender, RoutedEventArgs e) { _ksLayer = KsLayer.CtrlShift; BuildKeyboardMap(); }
         private void KsLayerAltShift_Click(object sender, RoutedEventArgs e) { _ksLayer = KsLayer.AltShift; BuildKeyboardMap(); }

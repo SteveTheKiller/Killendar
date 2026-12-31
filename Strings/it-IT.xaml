@@ -590,6 +590,9 @@
     <sys:String x:Key="Str_KS_Export">Esporta il calendario</sys:String>
     <sys:String x:Key="Str_KS_Reload">Ricarica il Killendar aperto</sys:String>
     <sys:String x:Key="Str_KS_ThisList">Questo elenco di scorciatoie</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Note di rilascio</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">Sincro</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">Novità</sys:String>
     <sys:String x:Key="Str_KS_About">Scheda Informazioni</sys:String>
     <sys:String x:Key="Str_Cap_ZoomIn">Ingrandisci</sys:String>
     <sys:String x:Key="Str_Cap_ZoomOut">Riduci</sys:String>

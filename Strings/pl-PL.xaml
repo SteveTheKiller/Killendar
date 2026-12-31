@@ -217,6 +217,9 @@
     <sys:String x:Key="Str_KS_GrpFile">PLIK</sys:String>
     <sys:String x:Key="Str_KS_GrpHelp">POMOC</sys:String>
     <sys:String x:Key="Str_KS_ThisList">Lista skrótów</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Informacje o wydaniu</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">Synchro</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">Nowości</sys:String>
     <sys:String x:Key="Str_KS_About">Okno O programie</sys:String>
     <sys:String x:Key="Str_TT_CatRename">Zmień nazwę</sys:String>
     <sys:String x:Key="Str_TT_CatDelete">Usuń</sys:String>

@@ -11,6 +11,15 @@ namespace Killendar.Tests
         [InlineData("Str_KS_Month", "M or 1")]
         [InlineData("Str_KS_New", "N / Ctrl+N")]
         [InlineData("Str_KS_DeleteAppt", "Ctrl+Delete")]
+        // The ones every Killer app shares.
+        [InlineData("Str_TT_Theme", "Alt+Shift+K")]
+        [InlineData("Str_TT_Language", "Alt+Shift+J")]
+        [InlineData("Str_Tray_Exit", "Ctrl+Q")]
+        [InlineData("Str_KS_SidebarSide", "Alt+Shift+Left / Right")]
+        [InlineData("Str_KS_Redo", "Ctrl+Y / Ctrl+Shift+Z")]
+        [InlineData("Str_Sync_Title", "Alt+Shift+Y")]
+        [InlineData("Str_KS_ReleaseNotes", "Shift+F12")]
+        [InlineData("Str_KS_Lock", "Ctrl+L / Ctrl+Shift+U")]
         public void KeysComeFromTheShortcutTable(string labelKey, string keys)
         {
             Assert.Equal(keys, MainWindow.ShortcutKeys(labelKey));

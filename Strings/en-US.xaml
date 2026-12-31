@@ -633,6 +633,9 @@
     <sys:String x:Key="Str_KS_Export">Export the calendar</sys:String>
     <sys:String x:Key="Str_KS_Reload">Reload the open Killendar</sys:String>
     <sys:String x:Key="Str_KS_ThisList">This shortcut list</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Release notes</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">Sync</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">Release notes</sys:String>
     <sys:String x:Key="Str_KS_About">About card</sys:String>
     <!-- What a key of the keyboard map says it does: one or two short words, no word longer than about ten letters. The sentences are around it. -->
     <sys:String x:Key="Str_Cap_ZoomIn">Zoom in</sys:String>

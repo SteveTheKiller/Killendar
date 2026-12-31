@@ -632,6 +632,9 @@
     <sys:String x:Key="Str_KS_Export">برون‌بری تقویم</sys:String>
     <sys:String x:Key="Str_KS_Reload">بارگیری دوباره Killendar باز</sys:String>
     <sys:String x:Key="Str_KS_ThisList">این فهرست میان‌برها</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">یادداشت‌های انتشار</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">همگام‌سازی</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">تازه‌ها</sys:String>
     <sys:String x:Key="Str_KS_About">کارت درباره</sys:String>
     <sys:String x:Key="Str_Cap_ZoomIn">بزرگ‌نمایی</sys:String>
     <sys:String x:Key="Str_Cap_ZoomOut">کوچک‌نمایی</sys:String>

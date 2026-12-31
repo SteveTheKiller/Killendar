@@ -549,6 +549,9 @@
     <sys:String x:Key="Str_KS_Import">导入日历文件</sys:String>
     <sys:String x:Key="Str_KS_Export">导出日历</sys:String>
     <sys:String x:Key="Str_KS_ThisList">此快捷键列表</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">发行说明</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">同步</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">发行说明</sys:String>
     <sys:String x:Key="Str_KS_About">关于卡片</sys:String>
     <sys:String x:Key="Str_Cap_ZoomIn">放大</sys:String>
     <sys:String x:Key="Str_Cap_ZoomOut">缩小</sys:String>

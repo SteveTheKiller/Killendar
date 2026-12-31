@@ -602,7 +602,10 @@
   <sys:String x:Key="Str_KS_Export">Xuất lịch</sys:String>
   <sys:String x:Key="Str_KS_Reload">Tải lại Killendar đang mở</sys:String>
   <sys:String x:Key="Str_KS_ThisList">Danh sách phím tắt này</sys:String>
-  <sys:String x:Key="Str_KS_About">Thẻ Giới thiệu</sys:String>
+  <sys:String x:Key="Str_KS_ReleaseNotes">Ghi chú phát hành</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">Đồng bộ</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">Có gì mới</sys:String>
+    <sys:String x:Key="Str_KS_About">Thẻ Giới thiệu</sys:String>
   <sys:String x:Key="Str_Cap_ZoomIn">Phóng to</sys:String>
   <sys:String x:Key="Str_Cap_ZoomOut">Thu nhỏ</sys:String>
   <sys:String x:Key="Str_Cap_LargerIcons">Biểu tượng lớn hơn</sys:String>

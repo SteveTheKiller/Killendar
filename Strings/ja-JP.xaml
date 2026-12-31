@@ -549,6 +549,9 @@
     <sys:String x:Key="Str_KS_Import">カレンダー ファイルを読み込む</sys:String>
     <sys:String x:Key="Str_KS_Export">カレンダーを書き出す</sys:String>
     <sys:String x:Key="Str_KS_ThisList">このショートカット一覧</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">リリースノート</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">同期</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">新機能</sys:String>
     <sys:String x:Key="Str_KS_About">バージョン情報カード</sys:String>
     <sys:String x:Key="Str_Cap_ZoomIn">拡大</sys:String>
     <sys:String x:Key="Str_Cap_ZoomOut">縮小</sys:String>

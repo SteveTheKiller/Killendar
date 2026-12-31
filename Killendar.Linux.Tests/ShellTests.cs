@@ -171,7 +171,7 @@ namespace Killendar.Linux.Tests
                 if (cut) Assert.Contains(Avalonia.Media.Color.Parse("#ffd319"), colors);
                 Assert.Equal(!cut, real.Named<Button>("KsViewKeyboard").IsVisible);
                 Assert.Equal(cut ? 1 : 0, Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(card).OfType<Killendar.Controls.SlideSwitch>().Count(s => s.IsVisible));
-                foreach (var (layer, lit) in new[] { ("Base", "M"), ("Ctrl", "F"), ("Alt", "A"), ("CtrlShift", "M"), ("AltShift", "G") })
+                foreach (var (layer, lit) in new[] { ("Base", "M"), ("Ctrl", "F"), ("Shift", "F12"), ("Alt", "A"), ("CtrlShift", "M"), ("AltShift", "G") })
                 {
                     typeof(MainWindow).GetMethod($"KsLayer{layer}_Click", inside)!.Invoke(real.Window, [real.Window, new Avalonia.Interactivity.RoutedEventArgs()]);
                     RealWindow.Settle();
@@ -219,8 +219,8 @@ namespace Killendar.Linux.Tests
             static string? Cap(Border key) => ((Grid)key.Child!).Children.OfType<TextBlock>().First().Text;
         });
 
-        /// <summary>What a key does fits on it, always in English and with at most four exceptions in any other language. On those the
-        /// stroke is empty, and the line under the board and the list say it.</summary>
+        /// <summary>What a key does fits on it, always in English and with at most four exceptions in any other language, not counting
+        /// a second key for the same thing. On those the stroke is empty, and the line under the board and the list say it.</summary>
         [Fact]
         public Task EveryKeySaysWhatItDoesInEveryLanguage() => RealWindow.Run(async real =>
         {
@@ -239,7 +239,7 @@ namespace Killendar.Linux.Tests
                 foreach (var tag in Enum.GetValues<Locale>())
                 {
                     LocaleManager.Apply(tag);
-                    foreach (string layer in new[] { "Base", "Ctrl", "Alt", "CtrlShift", "AltShift" })
+                    foreach (string layer in new[] { "Base", "Ctrl", "Shift", "Alt", "CtrlShift", "AltShift" })
                     {
                         typeof(MainWindow).GetMethod($"KsLayer{layer}_Click", inside)!.Invoke(real.Window, [real.Window, new Avalonia.Interactivity.RoutedEventArgs()]);
                         RealWindow.Settle();
@@ -250,7 +250,7 @@ namespace Killendar.Linux.Tests
                     RealWindow.Settle();
                     real.Shoot("map-" + tag);
                 }
-                Assert.True(tooLong.All(t => !t.StartsWith("EnUS", StringComparison.Ordinal)) && tooLong.GroupBy(t => t.Split(' ')[0]).All(g => g.Count() <= 4), tooLong.Count + " too long:\n" + string.Join("\n", tooLong));
+                Assert.True(tooLong.All(t => !t.StartsWith("EnUS", StringComparison.Ordinal)) && tooLong.GroupBy(t => t.Split(' ')[0]).All(g => g.Select(t => t[t.IndexOf("   ", StringComparison.Ordinal)..]).Distinct().Count() <= 4), tooLong.Count + " too long:\n" + string.Join("\n", tooLong));
             }
             finally
             {

@@ -633,6 +633,9 @@
     <sys:String x:Key="Str_KS_Export">A naptár exportálása</sys:String>
     <sys:String x:Key="Str_KS_Reload">Töltse be újra a nyitott Killendart</sys:String>
     <sys:String x:Key="Str_KS_ThisList">Ez a parancsikon lista</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Kiadási megjegyzések</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">Szinkron</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">Újdonságok</sys:String>
     <sys:String x:Key="Str_KS_About">A kártyáról</sys:String>
     <sys:String x:Key="Str_Cap_ZoomIn">Nagyítás</sys:String>
     <sys:String x:Key="Str_Cap_ZoomOut">Kicsinyítés</sys:String>

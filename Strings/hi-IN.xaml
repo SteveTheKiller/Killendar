@@ -632,6 +632,9 @@
     <sys:String x:Key="Str_KS_Export">कैलेंडर निर्यात करें</sys:String>
     <sys:String x:Key="Str_KS_Reload">खुला Killendar फिर से लोड करें</sys:String>
     <sys:String x:Key="Str_KS_ThisList">यह शॉर्टकट सूची</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">रिलीज़ नोट</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">सिंक</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">रिलीज़ नोट</sys:String>
     <sys:String x:Key="Str_KS_About">परिचय कार्ड</sys:String>
     <sys:String x:Key="Str_Cap_ZoomIn">ज़ूम इन</sys:String>
     <sys:String x:Key="Str_Cap_ZoomOut">ज़ूम आउट</sys:String>

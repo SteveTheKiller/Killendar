@@ -56,6 +56,15 @@ namespace Killendar.Shell
             bool alt = (Keyboard.Modifiers & ModifierKeys.Alt) == ModifierKeys.Alt;
             bool shift = (Keyboard.Modifiers & ModifierKeys.Shift) == ModifierKeys.Shift;
             bool ctrlShortcut = ShortcutKeyPolicy.PlainCtrl(Keyboard.Modifiers);
+            var shared = ShortcutKeyPolicy.Shared(e.Key == Key.System ? e.SystemKey : e.Key, Keyboard.Modifiers);
+
+            // Ctrl+Q works while locked too, as Alt+F4 does. A draft is still asked about.
+            if (shared == SharedKey.Quit)
+            {
+                e.Handled = true;
+                if (!e.IsRepeat) Quit();
+                return;
+            }
 
             // Locked: no shortcut reaches the calendar; a key press asks for the password (Lock.cs).
             if (_security.IsLocked)
@@ -85,6 +94,13 @@ namespace Killendar.Shell
             }
             // Alt+Shift+Plus, Minus and 0 size the icon rail, under the same conditions (RailSizes.cs).
             if (!_riding && RailSizes.HandleKey(e)) return;
+            // Shift+F12, beside About's F12, and over a card too: it opens the browser.
+            if (shared == SharedKey.ReleaseNotes)
+            {
+                if (!e.IsRepeat) (_openReleaseNotes ?? _about.OpenReleaseNotes)();
+                e.Handled = true;
+                return;
+            }
 
             if (AboutOverlay.Visibility == Visibility.Visible || ShortcutsOverlay.Visibility == Visibility.Visible)
             {
@@ -192,6 +208,28 @@ namespace Killendar.Shell
             if (alt && shift && !ctrl && e.SystemKey == Key.G)
             {
                 if (!e.IsRepeat) _themePicker.ToggleFilmGrain();   // Controls/ThemePicker.cs
+                e.Handled = true;
+                return;
+            }
+
+            // The other keys every Killer app shares, safe while typing for the same reason.
+            if (shared is SharedKey.ThemeMenu or SharedKey.LanguageMenu or SharedKey.Sync or SharedKey.Lock)
+            {
+                e.Handled = true;
+                if (e.IsRepeat) return;
+                switch (shared)
+                {
+                    case SharedKey.ThemeMenu:    ThemeButton_Click(this, new RoutedEventArgs()); break;
+                    case SharedKey.LanguageMenu: LangButton_Click(this, new RoutedEventArgs()); break;
+                    case SharedKey.Sync:         SyncButton_Click(this, new RoutedEventArgs()); break;   // Syncing.cs
+                    case SharedKey.Lock:         LockShortcut(); break;                                  // Lock.cs
+                }
+                return;
+            }
+            // Ctrl+Shift+Z is redo as well as Ctrl+Y, under the same conditions.
+            if (shared == SharedKey.Redo && !TypingInField() && !editingAppointment)
+            {
+                UndoRedo(undo: false);
                 e.Handled = true;
                 return;
             }
@@ -327,6 +365,20 @@ namespace Killendar.Shell
             e.Handled = true;
         }
 
+        // A test puts its own here, because the real ones open the browser and end the app.
+        private System.Action? _openReleaseNotes = null, _quit = null;
+
+        /// <summary>The same as Exit on the tray icon.</summary>
+        private void Quit()
+        {
+            if (_quit != null) { _quit(); return; }
+#if NET48 || WINDOWS
+            _tray.Exit();
+#else
+            ExitForGood();   // Linux/DockList.cs
+#endif
+        }
+
         /// <summary>F12 opens About. One overlay at a time, so the F1 keyboard map steps aside first,
         /// the same way the footer version does it (About.cs VersionLabel_Click).</summary>
         private void ShowAboutFromKey()
@@ -347,6 +399,9 @@ namespace Killendar.Shell
 
     internal enum EditorAltAction { None, AllDay, Repeat }
 
+    /// <summary>The keys that mean the same in every Killer app.</summary>
+    internal enum SharedKey { None, ThemeMenu, LanguageMenu, Quit, Redo, Sync, ReleaseNotes, Lock }
+
     /// <summary>The decisions behind the window's key routing, kept free of controls so they can be
     /// tested without a window.</summary>
     internal static class ShortcutKeyPolicy
@@ -355,6 +410,19 @@ namespace Killendar.Shell
         /// overlay list declares.</summary>
         internal static bool PlainCtrl(ModifierKeys modifiers)
             => modifiers == ModifierKeys.Control;
+
+        /// <summary>Which of the shared keys this is. <paramref name="key"/> is the real key, which an Alt chord has in SystemKey.</summary>
+        internal static SharedKey Shared(Key key, ModifierKeys modifiers) => (modifiers, key) switch
+        {
+            (ModifierKeys.Control, Key.Q) => SharedKey.Quit,
+            (ModifierKeys.Shift, Key.F12) => SharedKey.ReleaseNotes,
+            (ModifierKeys.Alt | ModifierKeys.Shift, Key.K) => SharedKey.ThemeMenu,
+            (ModifierKeys.Alt | ModifierKeys.Shift, Key.J) => SharedKey.LanguageMenu,
+            (ModifierKeys.Alt | ModifierKeys.Shift, Key.Y) => SharedKey.Sync,
+            (ModifierKeys.Control | ModifierKeys.Shift, Key.Z) => SharedKey.Redo,
+            (ModifierKeys.Control | ModifierKeys.Shift, Key.U) => SharedKey.Lock,
+            _ => SharedKey.None,
+        };
 
         /// <summary>The app size a Ctrl+Shift chord asks for, or null when the key is not one of
         /// the app size keys: Plus and Minus step it by 5%, 0 puts it back to 100%.</summary>

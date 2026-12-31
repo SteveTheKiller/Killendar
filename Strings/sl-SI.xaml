@@ -561,6 +561,9 @@
     <sys:String x:Key="Str_KS_Export">Izvozi koledar</sys:String>
     <sys:String x:Key="Str_KS_Reload">Znova naloži odprti Killendar</sys:String>
     <sys:String x:Key="Str_KS_ThisList">Ta seznam bližnjic</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Opombe ob izdaji</sys:String>
+    <sys:String x:Key="Str_Cap_Sync">Sinhro</sys:String>
+    <sys:String x:Key="Str_Cap_ReleaseNotes">Novosti</sys:String>
     <sys:String x:Key="Str_KS_About">Kartica o programu</sys:String>
     <sys:String x:Key="Str_Cap_ZoomIn">Povečaj</sys:String>
     <sys:String x:Key="Str_Cap_ZoomOut">Pomanjšaj</sys:String>
