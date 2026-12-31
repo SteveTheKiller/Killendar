@@ -65,6 +65,19 @@ namespace Killendar.Tests
             _all.Add(pc);
             return pc;
         }
+        /// <summary>This computer's whole disk is copied to another one: the calendar, and what lies outside of it.</summary>
+        internal Pc CopyOf(Pc pc)
+        {
+            string file = Path.Combine(_root, "copy.kcal");
+            pc.Store.Close();
+            File.Copy(pc.File, file);
+            pc.Restart();
+            var secrets = new Secrets(_places.Single(p => p.Name == pc.Name).Secrets);
+            var copy = new Pc(this, file, secrets, pc.Me, pc.Name, pc.Zone);
+            copy.Start();
+            _all.Add(copy);
+            return copy;
+        }
         /// <summary>Two of them, in sync, with the same few things.</summary>
         internal (Pc First, Pc Second) Two(Action<EventStore>? before = null)
         {
@@ -176,7 +189,8 @@ namespace Killendar.Tests
                 Loop.Heard();
                 Assert.True(Now(Loop.Pass(default)));
                 Assert.Null(Store.LoadError);
-                Assert.Equal(_them.Unreachable ? SyncProblem.Unreachable : null, Loop.Trouble(_them.Way));
+                // One that has stopped sends nothing more, and still has what its way said before.
+                if (Loop.Status!.Stopped == SyncStop.None) Assert.Equal(_them.Unreachable ? SyncProblem.Unreachable : null, Loop.Trouble(_them.Way));
             }
 
             // ---- as a phone does it that has a password ----
@@ -301,6 +315,8 @@ namespace Killendar.Tests
         internal sealed class Secrets : ISyncSecrets
         {
             private readonly Dictionary<string, byte[]> _kept = [];
+            internal Secrets() { }
+            internal Secrets(Secrets copied) { foreach (var one in copied._kept) _kept[one.Key] = [.. one.Value]; }
             internal IEnumerable<byte[]> All => _kept.Values;
             public byte[]? Load(string name) => _kept.TryGetValue(name, out var b) ? b : null;
             public void Save(string name, byte[]? secret) { if (secret == null) _kept.Remove(name); else _kept[name] = secret; }

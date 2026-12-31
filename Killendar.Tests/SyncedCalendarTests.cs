@@ -1343,6 +1343,40 @@ namespace Killendar.Tests
             Assert.Equal(choice == SyncChoice.ThisBackup ? "Work" : "Office", laptop.Store.Events.Single(e => e.Title is "Dentist" or "Doctor").Categories);
         }
 
+        /// <summary>A PC's disk was copied, and both change the same appointment without a connection. However much else each of them has
+        /// changed, neither loses its text without a word: one of them stops, or somebody is asked.</summary>
+        [Fact]
+        public void OnACopiedPcNoTextIsLostWithoutAWord()
+        {
+            for (int here = 0; here < 5; here++)
+                for (int there = 0; there < 4; there++)
+                {
+                    using var them = new SyncedCalendars(server: true);
+                    var (_, laptop) = them.Two(s => s.Add(Standup));
+                    var copy = them.CopyOf(laptop);
+                    laptop.Sync(); copy.Sync();
+
+                    laptop.Store.Update(Renamed(laptop, "Standup", "From the laptop"));
+                    laptop.Sync(); laptop.Restart(); laptop.Sync();
+                    them.Unreachable = true;
+                    for (int i = 0; i < there; i++) copy.Store.Add(In("", "There " + i));
+                    copy.Sync();   // so the text gets a count of its own, above the laptop's
+                    copy.Store.Update(Renamed(copy, "Standup", "From the copy"));
+                    copy.Sync();
+                    for (int i = 0; i < here; i++) laptop.Store.Add(In("", "Here " + i));
+                    laptop.Sync();
+                    them.Unreachable = false;
+
+                    foreach (var pc in new[] { copy, laptop, copy, laptop })
+                    {
+                        pc.Sync();
+                        Assert.True(laptop.Titles.Contains("From the laptop") && copy.Titles.Contains("From the copy"),
+                            $"{here} more on the laptop, {there} on the copy: {string.Join(", ", laptop.Titles)} and {string.Join(", ", copy.Titles)}");
+                    }
+                    Assert.Contains(new[] { laptop, copy }, pc => pc.Loop.Status!.Stopped == SyncStop.Twin || pc.Loop.Status.Question != null);
+                }
+        }
+
         [Fact]
         public void ABigCalendarIsQuickOnceItIsInSync()
         {
