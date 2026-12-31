@@ -272,6 +272,7 @@ namespace Killendar.Shell
             return new CutIcon
             {
                 Size = size >= GlyphLarge ? IconLarge : IconSmall,
+                KeepsRoom = true,   // the font's plain X is smaller, and its caption would stand higher than the others
                 Icon = name,
                 Source = drawn as INamedIcon,
                 HorizontalAlignment = HorizontalAlignment.Center,
