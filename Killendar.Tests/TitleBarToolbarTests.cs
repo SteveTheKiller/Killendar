@@ -364,11 +364,12 @@ namespace Killendar.Tests
         {
             var toolbar = Named<FrameworkElement>(window, "ToolbarGrid");
             var nav = Named<FrameworkElement>(window, "NavGroup");
-            var date = Named<FrameworkElement>(window, "PeriodLabel");
+            var date = Named<TextBlock>(window, "PeriodLabel");
             double navLeft = nav.TranslatePoint(new Point(0, 0), toolbar).X, navRight = navLeft + nav.ActualWidth;
-            double dateLeft = date.TranslatePoint(new Point(0, 0), toolbar).X;
+            // The label fills its column and has room for the stroke's end after the words, so its words end where that room begins.
+            double wordsEnd = date.TranslatePoint(new Point(date.ActualWidth - date.Padding.Right, 0), toolbar).X;
             Assert.True(Math.Abs(navRight - toolbar.ActualWidth) < 0.6, $"{view}: the arrows end at {navRight} of {toolbar.ActualWidth}");
-            Assert.True(dateLeft + date.ActualWidth <= navLeft, $"{view}: the date ends at {dateLeft + date.ActualWidth}, the arrows start at {navLeft}");
+            Assert.True(wordsEnd <= navLeft, $"{view}: the date's words can go on to {wordsEnd}, the arrows start at {navLeft}");
         }
 
         /// <summary>The shortcut list scrolls right to the card's edge on both sides and at the foot, where its shadow lies,
