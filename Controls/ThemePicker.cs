@@ -44,7 +44,7 @@ namespace Killendar.Controls
         private readonly FrameworkElement _button;
         private readonly FrameworkElement _pane;
         private Grid? _accentHost;
-        private readonly List<(RadioButton Option, Border Dot)> _accentDots = [];
+        private readonly List<(RadioButton Option, CutFace Dot)> _accentDots = [];
         private CheckBox? _filmGrainCheck;
         // True while this picker is the one changing the theme, so ThemeChanged does not rebuild
         // the menu out from under the accent strip's slide.
@@ -265,19 +265,21 @@ namespace Killendar.Controls
             {
                 strip.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
                 var (accent, hex) = colors[i];
-                var dot = new Border
+                // A piece of paper with a cut of its own, and the ring runs along its edges.
+                var dot = new CutFace
                 {
-                    Style = (Style)_window.FindResource("AccentDot"),
-                    // AccentDot's 7px right margin spaces a row of dots; in this 26px column it
-                    // would cut 7px off the right of every pill.
-                    Margin = new Thickness(0),
                     Width = 26,
-                    Height = double.NaN,
                     VerticalAlignment = VerticalAlignment.Stretch,
+                    Cursor = Cursors.Hand,
+                    BorderThickness = new Thickness(2),
+                    BorderBrush = Brushes.Transparent,
+                    SnapsToDevicePixels = true,
                     Background = AccentStripBrush(family, accent, hex),
                     RenderTransformOrigin = Killendar.Services.GradientPoint.At(0.5, 0.5),
                     RenderTransform = new ScaleTransform(),
                 };
+                dot.SetResourceReference(Border.CornerRadiusProperty, "AccentSwatchCornerRadius");
+                CutTab.SetPlace(dot, i);
                 if (ThemeManager.AccentChoiceFor(family) == accent)
                     dot.BorderBrush = _window.TryFindResource("TextBrush") as Brush;
 
