@@ -550,6 +550,21 @@
     <sys:String x:Key="Str_KS_Export">导出日历</sys:String>
     <sys:String x:Key="Str_KS_ThisList">此快捷键列表</sys:String>
     <sys:String x:Key="Str_KS_About">关于卡片</sys:String>
+    <sys:String x:Key="Str_Cap_ZoomIn">放大</sys:String>
+    <sys:String x:Key="Str_Cap_ZoomOut">缩小</sys:String>
+    <sys:String x:Key="Str_Cap_LargerIcons">放大图标</sys:String>
+    <sys:String x:Key="Str_Cap_SmallerIcons">缩小图标</sys:String>
+    <sys:String x:Key="Str_Cap_Back">后退</sys:String>
+    <sys:String x:Key="Str_Cap_Forward">前进</sys:String>
+    <sys:String x:Key="Str_Cap_Reload">重新加载</sys:String>
+    <sys:String x:Key="Str_Cap_Lock">锁定</sys:String>
+    <sys:String x:Key="Str_Cap_GoToDate">转到日期</sys:String>
+    <sys:String x:Key="Str_Cap_QuickAdd">快速添加</sys:String>
+    <sys:String x:Key="Str_Cap_Panel">面板</sys:String>
+    <sys:String x:Key="Str_Cap_Shortcuts">快捷键</sys:String>
+    <sys:String x:Key="Str_Cap_Settings">设置</sys:String>
+    <sys:String x:Key="Str_Cap_Move">移动</sys:String>
+    <sys:String x:Key="Str_Cap_Repeats">重复</sys:String>
     <sys:String x:Key="Str_KS_Close">关闭面板或卡片</sys:String>
 
     <sys:String x:Key="Str_Fld_Categories">类别</sys:String>

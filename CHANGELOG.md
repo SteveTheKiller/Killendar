@@ -32,6 +32,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Windows and Linux, in every theme but 98SE, buttons, tabs and fields look cut from paper by hand, and headings, the open tab and the app's name stand on a brush stroke in a bold color.
 - In every theme but 98SE, appointments are pieces of colored paper too, with a straight edge where one goes on into the next week, and their text is black or white, whichever reads better. In the year view each month stands on a card of its own, and the current month's name on a brush stroke. The day names over the month and the week stand on small pieces of paper.
 - In every theme but 98SE, corners are square, main buttons have the color of what is selected, and only buttons you can't press have film grain.
+- On Windows and Linux, in every theme but 98SE, the keyboard under F1 has keys of paper that say what they do in one or two words, on a stroke in their group's color.
 - On Windows and Linux, the headings in the Sync window are in Killer Sans, as on Android.
 - On Windows and Linux, About shows the SHA-256 in one line.
 

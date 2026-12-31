@@ -198,7 +198,55 @@ namespace Killendar.Shell
         // 46, matching KillerPDF's U. Killendar was drawing at 42, so the same keyboard came out
         // ~9% smaller than the reference for no reason. (2026-07-30)
         private const double KbUnit = 46;
-        private bool _ksMapView;
+        private bool _ksMapView, _ksWatching;
+
+        // The Ctrl, Shift and Alt keys that are held for a layer, on a board of paper.
+        private static readonly Dictionary<KsLayer, string[]> KsHeld = new()
+        {
+            [KsLayer.Base] = [], [KsLayer.Ctrl] = ["Ctrl", "RCtrl"], [KsLayer.Alt] = ["Alt", "RAlt"],
+            [KsLayer.CtrlShift] = ["Ctrl", "RCtrl", "Shift", "RShift"], [KsLayer.AltShift] = ["Alt", "RAlt", "Shift", "RShift"],
+        };
+
+        // List or keyboard as one sliding switch, where the theme cuts its pieces from paper.
+        private Controls.SlideSwitch? _ksSwitch;
+        private RadioButton? _ksListChoice, _ksMapChoice;
+
+        // Keys and headings are cut paper (Controls/PaperKey.cs). 98SE and a contrast theme have the plain ones.
+        private bool KsCut => Controls.PaperKey.Cut(this);
+
+        // The stroke's color of a group. KsCatAppt is also the color of an appointment without a category, which is the accent, and
+        // the accent can be another group's color or almost black. On paper appointments have the suite's yellow for an app's own actions.
+        private static string KsInk(KsCat cat) => cat == KsCat.Appt ? "KsCatTabs" : "KsCat" + cat;
+
+        // A key of paper has room for one or two short words, so it doesn't get the list's sentence. This is the short name of every
+        // label that needs one. "Str_Label Left" is for the key Left alone. The line under the board always has the whole label.
+        private static readonly Dictionary<string, string> KsShort = new()
+        {
+            ["Str_KS_Month"] = "Str_View_Month", ["Str_KS_Week"] = "Str_View_Week", ["Str_KS_Day"] = "Str_View_Day",
+            ["Str_KS_Agenda"] = "Str_View_Agenda", ["Str_KS_Year"] = "Str_View_Year", ["Str_KS_MonthMode"] = "Str_MonthMode_Rolling",
+            ["Str_KS_AppSize Equals"] = "Str_Cap_ZoomIn", ["Str_KS_AppSize Minus"] = "Str_Cap_ZoomOut", ["Str_KS_AppSize D0"] = "Str_Btn_Reset",
+            ["Str_KS_RailSize Equals"] = "Str_Cap_LargerIcons", ["Str_KS_RailSize Minus"] = "Str_Cap_SmallerIcons", ["Str_KS_RailSize D0"] = "Str_Btn_Reset",
+            ["Str_KS_SidebarSide Left"] = "Str_Sidebar_Left", ["Str_KS_SidebarSide Right"] = "Str_Sidebar_Right",
+            ["Str_KS_Search"] = "Str_Btn_Search", ["Str_KS_GoToDate"] = "Str_Cap_GoToDate", ["Str_KS_Prev"] = "Str_TT_Prev", ["Str_KS_Next"] = "Str_TT_Next",
+            ["Str_KS_Today"] = "Str_Btn_Today", ["Str_KS_History Left"] = "Str_Cap_Back", ["Str_KS_History Right"] = "Str_Cap_Forward",
+            ["Str_KS_New"] = "Str_Btn_New", ["Str_KS_QuickAdd"] = "Str_Cap_QuickAdd", ["Str_KS_FreeTime"] = "Str_Free_Results", ["Str_KS_Panel"] = "Str_Cap_Panel",
+            ["Str_KS_SaveAppt"] = "Str_Btn_Save", ["Str_KS_DeleteAppt"] = "Str_Btn_Delete", ["Str_KS_AllDay"] = "Str_Cal_AllDay", ["Str_KS_Repeats"] = "Str_Cap_Repeats",
+            ["Str_KS_ShrinkAppt"] = "Str_Ctx_Shrink", ["Str_KS_Duplicate"] = "Str_Ctx_Duplicate", ["Str_KS_Nudge"] = "Str_Cap_Move",
+            ["Str_KS_Undo"] = "Str_Kb_Undo", ["Str_KS_Redo"] = "Str_Kb_Redo",
+            ["Str_KS_Import"] = "Str_Btn_Import", ["Str_KS_Export"] = "Str_Btn_Export", ["Str_KS_Reload"] = "Str_Cap_Reload", ["Str_KS_Lock"] = "Str_Cap_Lock",
+            ["Str_KS_ThisList"] = "Str_Cap_Shortcuts", ["Str_KS_About"] = "Str_Sc_About", ["Str_Settings_Title"] = "Str_Cap_Settings", ["Str_KS_Close"] = "Str_Sys_Close",
+        };
+
+        /// <summary>What a key of the map says it does. Some of the names come from headings and calendar text, so all of them get
+        /// one capital letter at the start.</summary>
+        private string KsKeyWords(string labelKey, string cap)
+        {
+            string words = Loc(KsShort.TryGetValue(labelKey + " " + cap, out string? name) || KsShort.TryGetValue(labelKey, out name) ? name : labelKey);
+            var culture = LocaleManager.CultureFor(LocaleManager.Current);
+            string letters = string.Concat(words.Where(char.IsLetter));
+            if (letters.Length > 1 && letters.All(char.IsUpper)) words = words.ToLower(culture);
+            return words.Length == 0 ? words : words.Substring(0, 1).ToUpper(culture) + words.Substring(1);
+        }
 
         // Loc() is NOT redeclared here: Shell/Language.cs already defines it on MainWindow, and a
         // second one with the same signature in another partial is CS0111.
@@ -210,6 +258,12 @@ namespace Killendar.Shell
             if (ShortcutsOverlay.Visibility == Visibility.Visible) { FadeOverlayOut(ShortcutsOverlay); return; }
             // Only one overlay at a time - About and this one would otherwise stack.
             if (AboutOverlay.Visibility == Visibility.Visible) AboutOverlay.Visibility = Visibility.Collapsed;
+            if (!_ksWatching)
+            {
+                // Keys and strokes of paper have the colors of the theme they were made in.
+                _ksWatching = true;
+                ThemeManager.ThemeChanged += () => { if (ShortcutsOverlay.Visibility == Visibility.Visible) ApplyShortcutView(_ksMapView); };
+            }
             ApplyShortcutView(read: true);
             FadeOverlayIn(ShortcutsOverlay);
         }
@@ -240,9 +294,35 @@ namespace Killendar.Shell
             // The card is sized per VIEW, as KillerPDF does it (ApplyShortcutView: 1080 keyboard,
             // 640 list). A keyboard needs the room; a list of shortcut rows at 1080 is a wall of
             // whitespace with the keys on one edge and the descriptions on the other.
-            ShortcutCardGrid.MaxWidth = keyboard ? 1080 : 640;
+            // Paper keys are a little larger.
+            ShortcutCardGrid.MaxWidth = keyboard ? KsCut ? 1180 : 1080 : KsCut ? 720 : 640;
+            ShowKsSwitch(keyboard);
 
             if (keyboard) BuildKeyboardMap(); else BuildShortcutsList();
+        }
+
+        // The switch stands where the two buttons are, which 98SE and a contrast theme keep.
+        private void ShowKsSwitch(bool keyboard)
+        {
+            bool cut = KsCut;
+            if (_ksSwitch == null)
+            {
+                if (!cut || KsViewList.Parent is not Panel buttons) return;
+                RadioButton Choice(string words, bool map)
+                {
+                    var choice = new RadioButton { GroupName = "KsView" };
+                    choice.SetResourceReference(ContentControl.ContentProperty, words);
+                    choice.Click += (_, _) => { if (_ksMapView != map) ApplyShortcutView(map, persist: true); };
+                    return choice;
+                }
+                _ksListChoice = Choice("Str_KS_ViewList", false);
+                _ksMapChoice = Choice("Str_KS_ViewMap", true);
+                _ksSwitch = new Controls.SlideSwitch { Child = new StackPanel { Orientation = Orientation.Horizontal, Children = { _ksListChoice, _ksMapChoice } } };
+                buttons.Children.Insert(buttons.Children.IndexOf(KsViewList), _ksSwitch);
+            }
+            (keyboard ? _ksMapChoice : _ksListChoice)!.IsChecked = true;
+            _ksSwitch.Visibility = cut ? Visibility.Visible : Visibility.Collapsed;
+            KsViewList.Visibility = KsViewKeyboard.Visibility = cut ? Visibility.Collapsed : Visibility.Visible;
         }
 
         // ---- LIST view ----
@@ -273,7 +353,12 @@ namespace Killendar.Shell
             {
                 Text = keys, FontSize = 11.5, Margin = new Thickness(0, 0, 10, 0), TextWrapping = TextWrapping.Wrap,
             };
-            double keyWidth = KeyColumn.Width(KsListHost, KeyText(""), display.Values.Select(x => x.Keys), least: 104);
+            // On paper every key is a piece of its own, so "M or 1" is two of them with a slash between.
+            static string Pieces(string keys) => keys.Replace(" or ", " / ");
+            bool cut = KsCut;
+            int place = 0;
+            double keyWidth = cut ? Controls.PaperKey.KeysWidth(this, display.Values.Select(x => Pieces(x.Keys)), least: 104)
+                : KeyColumn.Width(KsListHost, KeyText(""), display.Values.Select(x => x.Keys), least: 104);
 
             for (int groupIndex = 0; groupIndex < KsGroups.Length; groupIndex++)
             {
@@ -290,22 +375,40 @@ namespace Killendar.Shell
                 };
                 // Theme brush, like the map - the LIST's section headings are the same category
                 // colors, which is what ties the two views together.
-                header.SetResourceReference(TextBlock.ForegroundProperty, "KsCat" + cat);
-                host.Children.Add(header);
+                if (cut)
+                {
+                    var stroke = Controls.PaperKey.Stroke(this, Loc(titleKey), KsInk(cat));
+                    stroke.Margin = new Thickness(0, host.Children.Count == 0 ? 0 : 12, 0, 7);
+                    host.Children.Add(stroke);
+                }
+                else
+                {
+                    header.SetResourceReference(TextBlock.ForegroundProperty, "KsCat" + cat);
+                    host.Children.Add(header);
+                }
 
                 foreach (var (shortcutKeys, binding) in display.Where(x => x.Key.Cat == cat).Select(x => x.Value))
                 {
                     var grid = new Grid { Margin = new Thickness(0, 0, 0, 6) };
                     grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(keyWidth) });
                     grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-                    var keys = KeyText(shortcutKeys);
-                    keys.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBrush");
-                    grid.Children.Add(keys);
+                    if (cut)
+                    {
+                        grid.Margin = new Thickness(0, 0, 0, 3);
+                        grid.Children.Add(Controls.PaperKey.Keys(this, Pieces(shortcutKeys), place));
+                        place += 5;
+                    }
+                    else
+                    {
+                        var keys = KeyText(shortcutKeys);
+                        keys.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBrush");
+                        grid.Children.Add(keys);
+                    }
 
                     var label = new TextBlock
                     {
                         Text = Loc(binding.LabelKey), FontSize = 11.5,
-                        TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 1, 0, 0)
+                        TextWrapping = TextWrapping.Wrap, Margin = new Thickness(cut ? 6 : 0, cut ? 3 : 1, 0, 0)
                     };
                     label.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
                     Grid.SetColumn(label, 1);
@@ -328,6 +431,14 @@ namespace Killendar.Shell
                 foreach (var cap in b.Caps)
                     lit[cap] = b;
 
+            // The colors' names stay the same on every layer. A keyboard has its Esc on the left in every language.
+            bool cut = KsCut;
+            var colors = cut ? Controls.PaperKey.Groups(this, KsGroups.Select(g => (Loc(g.TitleKey), KsInk(g.Cat)))) : null;
+            colors?.Margin = new Thickness(0, 0, 0, 8);
+            KsColorKey.Child = colors;
+            KsMapRows.FlowDirection = cut ? FlowDirection.LeftToRight : FlowDirection;
+            int place = 0;
+
             foreach (var row in KbRows)
             {
                 var panel = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 4) };
@@ -335,7 +446,12 @@ namespace Killendar.Shell
                 {
                     if (id.Length == 0)
                     {
-                        panel.Children.Add(new Border { Width = KbUnit * w });
+                        panel.Children.Add(new Border { Width = (cut ? Controls.PaperKey.Unit : KbUnit) * w });
+                        continue;
+                    }
+                    if (cut)
+                    {
+                        panel.Children.Add(BuildPaperKey(id, cap, w, ++place, lit.TryGetValue(id, out var own) ? own : null, KsHeld[_ksLayer].Contains(id)));
                         continue;
                     }
                     panel.Children.Add(BuildKeyCap(cap, w, lit.TryGetValue(id, out var b) ? b : (KsBinding?)null));
@@ -349,7 +465,7 @@ namespace Killendar.Shell
             _kbDetail = new TextBlock
             {
                 Text = " ", FontSize = 12.5,
-                Margin = new Thickness(2, 10, 0, 0), Height = 18,
+                Margin = new Thickness(2, 10, 0, 0), Height = 18, FlowDirection = FlowDirection,
             };
             _kbDetail.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBrush");
             KsMapRows.Children.Add(_kbDetail);
@@ -372,6 +488,32 @@ namespace Killendar.Shell
         private void KsLayerAlt_Click(object sender, RoutedEventArgs e) { _ksLayer = KsLayer.Alt; BuildKeyboardMap(); }
         private void KsLayerCtrlShift_Click(object sender, RoutedEventArgs e) { _ksLayer = KsLayer.CtrlShift; BuildKeyboardMap(); }
         private void KsLayerAltShift_Click(object sender, RoutedEventArgs e) { _ksLayer = KsLayer.AltShift; BuildKeyboardMap(); }
+
+        /// <summary>One key of paper. A bound one is a keyboard stop, and the line under the board and a screen reader say what it
+        /// does in full, with the name of its group, which the color alone doesn't tell.</summary>
+        private Border BuildPaperKey(string id, string cap, double w, int place, KsBinding? bound, bool held)
+        {
+            if (bound is not KsBinding b) return Controls.PaperKey.Key(this, cap, w, place, held: held);
+            string spoken = b.Keys + "   " + Loc(b.LabelKey) + "   (" + Loc(KsGroups.First(g => g.Cat == b.Cat).TitleKey) + ")";
+            var key = Controls.PaperKey.Key(this, cap, w, place, KsKeyWords(b.LabelKey, id), KsInk(b.Cat), spoken: spoken);
+            ReadOut(key, spoken);
+            return key;
+        }
+
+        private void ReadOut(Border key, string spoken)
+        {
+            key.Focusable = true;
+#if NET48 || WINDOWS
+            // Only a Control gets the family's focus ring by itself. The Linux window draws its own over any of them.
+            key.FocusVisualStyle = KillerFamily.Accessibility.AccessibleControls.FocusStyleFor(key);
+#endif
+            System.Windows.Automation.AutomationProperties.SetName(key, spoken);
+            void Say(string words) => _kbDetail?.Text = words;
+            key.GotKeyboardFocus += (_, _2) => Say(spoken);
+            key.LostKeyboardFocus += (_, _2) => Say(" ");
+            key.MouseEnter += (_, _2) => Say(spoken);
+            key.MouseLeave += (_, _2) => Say(" ");
+        }
 
         /// <summary>
         /// One keycap, built to KillerPDF's geometry exactly - KeyboardMapOverlay.cs BuildKeyboardView
@@ -449,31 +591,16 @@ namespace Killendar.Shell
                 // A bound key is a keyboard stop too: focus shows the same detail line as the pointer, and a screen
                 // reader reads that line as the key's name.
                 string spoken = b.Keys + "   " + Loc(b.LabelKey);
-                key.Focusable = true;
-#if NET48 || WINDOWS
-                // Only a Control gets the family's focus ring by itself. The Linux window draws its own over any of them.
-                key.FocusVisualStyle = KillerFamily.Accessibility.AccessibleControls.FocusStyleFor(key);
-#endif
-                System.Windows.Automation.AutomationProperties.SetName(key, spoken);
-                key.GotKeyboardFocus += (_, _2) => _kbDetail?.Text = spoken;
-                key.LostKeyboardFocus += (_, _2) => _kbDetail?.Text = " ";
+                ReadOut(key, spoken);
 
                 // Only a bound key lifts - dummies staying put is what makes the lit ones read as
                 // the interactive set.
                 var lift = new TranslateTransform();
                 key.RenderTransform = lift;
-                key.MouseEnter += (_, _2) =>
-                {
-                    _kbDetail?.Text = spoken;
-                    lift.BeginAnimation(TranslateTransform.YProperty,
-                        new DoubleAnimation(-3, Controls.Anim.Length(Controls.Anim.LiftMs)));
-                };
-                key.MouseLeave += (_, _2) =>
-                {
-                    _kbDetail?.Text = " ";
-                    lift.BeginAnimation(TranslateTransform.YProperty,
-                        new DoubleAnimation(0, Controls.Anim.Length(Controls.Anim.LowerMs)));
-                };
+                key.MouseEnter += (_, _2) => lift.BeginAnimation(TranslateTransform.YProperty,
+                    new DoubleAnimation(-3, Controls.Anim.Length(Controls.Anim.LiftMs)));
+                key.MouseLeave += (_, _2) => lift.BeginAnimation(TranslateTransform.YProperty,
+                    new DoubleAnimation(0, Controls.Anim.Length(Controls.Anim.LowerMs)));
             }
             else
             {

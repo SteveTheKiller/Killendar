@@ -550,6 +550,21 @@
     <sys:String x:Key="Str_KS_Export">Exportar el calendario</sys:String>
     <sys:String x:Key="Str_KS_ThisList">Esta lista de atajos</sys:String>
     <sys:String x:Key="Str_KS_About">Tarjeta Acerca de</sys:String>
+    <sys:String x:Key="Str_Cap_ZoomIn">Acercar</sys:String>
+    <sys:String x:Key="Str_Cap_ZoomOut">Alejar</sys:String>
+    <sys:String x:Key="Str_Cap_LargerIcons">Iconos grandes</sys:String>
+    <sys:String x:Key="Str_Cap_SmallerIcons">Iconos pequeños</sys:String>
+    <sys:String x:Key="Str_Cap_Back">Atrás</sys:String>
+    <sys:String x:Key="Str_Cap_Forward">Adelante</sys:String>
+    <sys:String x:Key="Str_Cap_Reload">Recargar</sys:String>
+    <sys:String x:Key="Str_Cap_Lock">Bloquear</sys:String>
+    <sys:String x:Key="Str_Cap_GoToDate">Ir a fecha</sys:String>
+    <sys:String x:Key="Str_Cap_QuickAdd">Añadir rápido</sys:String>
+    <sys:String x:Key="Str_Cap_Panel">Panel</sys:String>
+    <sys:String x:Key="Str_Cap_Shortcuts">Atajos</sys:String>
+    <sys:String x:Key="Str_Cap_Settings">Ajustes</sys:String>
+    <sys:String x:Key="Str_Cap_Move">Mover</sys:String>
+    <sys:String x:Key="Str_Cap_Repeats">Se repite</sys:String>
     <sys:String x:Key="Str_KS_Close">Cerrar el panel o una tarjeta</sys:String>
 
     <sys:String x:Key="Str_Fld_Categories">CATEGORÍAS</sys:String>

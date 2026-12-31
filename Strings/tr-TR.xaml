@@ -550,6 +550,21 @@
     <sys:String x:Key="Str_KS_Export">Takvimi dışa aktar</sys:String>
     <sys:String x:Key="Str_KS_ThisList">Bu kısayol listesi</sys:String>
     <sys:String x:Key="Str_KS_About">Hakkında kartı</sys:String>
+    <sys:String x:Key="Str_Cap_ZoomIn">Yakınlaştır</sys:String>
+    <sys:String x:Key="Str_Cap_ZoomOut">Uzaklaştır</sys:String>
+    <sys:String x:Key="Str_Cap_LargerIcons">Büyük simgeler</sys:String>
+    <sys:String x:Key="Str_Cap_SmallerIcons">Küçük simgeler</sys:String>
+    <sys:String x:Key="Str_Cap_Back">Geri</sys:String>
+    <sys:String x:Key="Str_Cap_Forward">İleri</sys:String>
+    <sys:String x:Key="Str_Cap_Reload">Yeniden yükle</sys:String>
+    <sys:String x:Key="Str_Cap_Lock">Kilitle</sys:String>
+    <sys:String x:Key="Str_Cap_GoToDate">Tarihe git</sys:String>
+    <sys:String x:Key="Str_Cap_QuickAdd">Hızlı ekle</sys:String>
+    <sys:String x:Key="Str_Cap_Panel">Panel</sys:String>
+    <sys:String x:Key="Str_Cap_Shortcuts">Kısayollar</sys:String>
+    <sys:String x:Key="Str_Cap_Settings">Ayarlar</sys:String>
+    <sys:String x:Key="Str_Cap_Move">Taşı</sys:String>
+    <sys:String x:Key="Str_Cap_Repeats">Tekrar</sys:String>
     <sys:String x:Key="Str_KS_Close">Paneli veya kartı kapat</sys:String>
 
     <sys:String x:Key="Str_Fld_Categories">KATEGORİLER</sys:String>

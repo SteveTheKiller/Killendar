@@ -550,6 +550,21 @@
     <sys:String x:Key="Str_KS_Export">カレンダーを書き出す</sys:String>
     <sys:String x:Key="Str_KS_ThisList">このショートカット一覧</sys:String>
     <sys:String x:Key="Str_KS_About">バージョン情報カード</sys:String>
+    <sys:String x:Key="Str_Cap_ZoomIn">拡大</sys:String>
+    <sys:String x:Key="Str_Cap_ZoomOut">縮小</sys:String>
+    <sys:String x:Key="Str_Cap_LargerIcons">アイコンを大きく</sys:String>
+    <sys:String x:Key="Str_Cap_SmallerIcons">アイコンを小さく</sys:String>
+    <sys:String x:Key="Str_Cap_Back">戻る</sys:String>
+    <sys:String x:Key="Str_Cap_Forward">進む</sys:String>
+    <sys:String x:Key="Str_Cap_Reload">再読み込み</sys:String>
+    <sys:String x:Key="Str_Cap_Lock">ロック</sys:String>
+    <sys:String x:Key="Str_Cap_GoToDate">日付に移動</sys:String>
+    <sys:String x:Key="Str_Cap_QuickAdd">クイック追加</sys:String>
+    <sys:String x:Key="Str_Cap_Panel">パネル</sys:String>
+    <sys:String x:Key="Str_Cap_Shortcuts">ショートカット</sys:String>
+    <sys:String x:Key="Str_Cap_Settings">設定</sys:String>
+    <sys:String x:Key="Str_Cap_Move">移動</sys:String>
+    <sys:String x:Key="Str_Cap_Repeats">繰り返し</sys:String>
     <sys:String x:Key="Str_KS_Close">パネルまたはカードを閉じる</sys:String>
 
     <sys:String x:Key="Str_Fld_Categories">カテゴリ</sys:String>

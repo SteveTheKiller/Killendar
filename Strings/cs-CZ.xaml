@@ -550,6 +550,21 @@
     <sys:String x:Key="Str_KS_Export">Exportovat kalendář</sys:String>
     <sys:String x:Key="Str_KS_ThisList">Tento seznam zkratek</sys:String>
     <sys:String x:Key="Str_KS_About">Karta O aplikaci</sys:String>
+    <sys:String x:Key="Str_Cap_ZoomIn">Přiblížit</sys:String>
+    <sys:String x:Key="Str_Cap_ZoomOut">Oddálit</sys:String>
+    <sys:String x:Key="Str_Cap_LargerIcons">Větší ikony</sys:String>
+    <sys:String x:Key="Str_Cap_SmallerIcons">Menší ikony</sys:String>
+    <sys:String x:Key="Str_Cap_Back">Zpět</sys:String>
+    <sys:String x:Key="Str_Cap_Forward">Vpřed</sys:String>
+    <sys:String x:Key="Str_Cap_Reload">Znovu načíst</sys:String>
+    <sys:String x:Key="Str_Cap_Lock">Zamknout</sys:String>
+    <sys:String x:Key="Str_Cap_GoToDate">Přejít na datum</sys:String>
+    <sys:String x:Key="Str_Cap_QuickAdd">Rychle přidat</sys:String>
+    <sys:String x:Key="Str_Cap_Panel">Panel</sys:String>
+    <sys:String x:Key="Str_Cap_Shortcuts">Zkratky</sys:String>
+    <sys:String x:Key="Str_Cap_Settings">Nastavení</sys:String>
+    <sys:String x:Key="Str_Cap_Move">Přesunout</sys:String>
+    <sys:String x:Key="Str_Cap_Repeats">Opakování</sys:String>
     <sys:String x:Key="Str_KS_Close">Zavřít panel nebo kartu</sys:String>
 
     <sys:String x:Key="Str_Fld_Categories">KATEGORIE</sys:String>

@@ -550,6 +550,21 @@
     <sys:String x:Key="Str_KS_Export">ক্যালেন্ডার এক্সপোর্ট করুন</sys:String>
     <sys:String x:Key="Str_KS_ThisList">এই শর্টকাট তালিকা</sys:String>
     <sys:String x:Key="Str_KS_About">সম্পর্কে কার্ড</sys:String>
+    <sys:String x:Key="Str_Cap_ZoomIn">জুম ইন</sys:String>
+    <sys:String x:Key="Str_Cap_ZoomOut">জুম আউট</sys:String>
+    <sys:String x:Key="Str_Cap_LargerIcons">বড় আইকন</sys:String>
+    <sys:String x:Key="Str_Cap_SmallerIcons">ছোট আইকন</sys:String>
+    <sys:String x:Key="Str_Cap_Back">পিছনে</sys:String>
+    <sys:String x:Key="Str_Cap_Forward">সামনে</sys:String>
+    <sys:String x:Key="Str_Cap_Reload">পুনরায় লোড</sys:String>
+    <sys:String x:Key="Str_Cap_Lock">লক</sys:String>
+    <sys:String x:Key="Str_Cap_GoToDate">তারিখে যান</sys:String>
+    <sys:String x:Key="Str_Cap_QuickAdd">দ্রুত যোগ</sys:String>
+    <sys:String x:Key="Str_Cap_Panel">প্যানেল</sys:String>
+    <sys:String x:Key="Str_Cap_Shortcuts">শর্টকাট</sys:String>
+    <sys:String x:Key="Str_Cap_Settings">সেটিংস</sys:String>
+    <sys:String x:Key="Str_Cap_Move">সরান</sys:String>
+    <sys:String x:Key="Str_Cap_Repeats">পুনরাবৃত্তি</sys:String>
     <sys:String x:Key="Str_KS_Close">প্যানেল বা কার্ড বন্ধ করুন</sys:String>
 
     <sys:String x:Key="Str_Fld_Categories">বিভাগ</sys:String>

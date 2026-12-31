@@ -1084,8 +1084,11 @@
                             <Grid x:Name="KsMapHost" Grid.Row="2" Visibility="Collapsed">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="*"/>
                                 </Grid.RowDefinitions>
+                                <!-- What each color stands for, where the keys are cut from paper (ShortcutsOverlay.cs). -->
+                                <Border x:Name="KsColorKey" Grid.Row="1"/>
                                 <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
                                     <Button x:Name="KsLayerBase" Style="{StaticResource KsSwitch}" Tag="on"
                                             Content="BASE" Click="KsLayerBase_Click"/>
@@ -1111,7 +1114,7 @@
                                      its board: it may shrink to fit a narrow window but never blows
                                      up on a wide one, where the card's MaxWidth holds it instead. -->
                                 <Viewbox Stretch="Uniform" StretchDirection="DownOnly"
-                                         Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                         Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <StackPanel x:Name="KsMapRows"/>
                                 </Viewbox>
                             </Grid>

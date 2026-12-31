@@ -146,18 +146,31 @@ namespace Killendar.Linux.Tests
 
         /// <summary>The keyboard map without a mouse: Tab stops on a lit key, the line under the board says what the key does,
         /// a screen reader reads the same, and a dark key is no stop.</summary>
-        [Fact]
-        public Task TheKeyboardMapWorksWithTheKeyboard() => RealWindow.Run(async real =>
+        [Theory]
+        [InlineData(Theme.Dark)]
+        [InlineData(Theme.SE98)]
+        public Task TheKeyboardMapWorksWithTheKeyboard(Theme theme) => RealWindow.Run(async real =>
         {
             const BindingFlags inside = BindingFlags.Instance | BindingFlags.NonPublic;
             var card = real.Named<Grid>("ShortcutsOverlay");
             string? before = Settings.Get("ShortcutsMapView");
+            var themeBefore = ThemeManager.Current;
+            bool cut = theme != Theme.SE98;
             Settings.Set("ShortcutsMapView", "1");
+            ThemeManager.Apply(theme);
             Toggle();
             try
             {
                 await RealWindow.Until(() => card.IsVisible && card.Opacity == 1, "the shortcuts card");
                 var map = real.Named<StackPanel>("KsMapRows");
+                Assert.Equal(cut ? 5 : 0, Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(real.Named<Decorator>("KsColorKey")).OfType<KillerFamily.Theming.MarkerBack>().Count());
+                // Every group has a color of its own, and appointments have the suite's yellow for an app's own actions, not the accent.
+                var colors = Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(real.Named<Decorator>("KsColorKey")).OfType<KillerFamily.Theming.MarkerBack>()
+                    .Select(stroke => ((Avalonia.Media.ISolidColorBrush)stroke.Ink!).Color).Distinct().ToList();
+                Assert.Equal(cut ? 5 : 0, colors.Count);
+                if (cut) Assert.Contains(Avalonia.Media.Color.Parse("#ffd319"), colors);
+                Assert.Equal(!cut, real.Named<Button>("KsViewKeyboard").IsVisible);
+                Assert.Equal(cut ? 1 : 0, Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(card).OfType<Killendar.Controls.SlideSwitch>().Count(s => s.IsVisible));
                 foreach (var (layer, lit) in new[] { ("Base", "M"), ("Ctrl", "F"), ("Alt", "A"), ("CtrlShift", "M"), ("AltShift", "G") })
                 {
                     typeof(MainWindow).GetMethod($"KsLayer{layer}_Click", inside)!.Invoke(real.Window, [real.Window, new Avalonia.Interactivity.RoutedEventArgs()]);
@@ -176,7 +189,10 @@ namespace Killendar.Linux.Tests
                     }
                     Assert.Contains(walked, w => w.StartsWith(lit + ": ", StringComparison.Ordinal));
                     var keys = map.Children.OfType<StackPanel>().SelectMany(row => row.Children.OfType<Border>()).Where(k => k.Child is Grid).ToList();
-                    Assert.Equal(keys.Count(k => ((Grid)k.Child!).Children[^1].IsVisible), walked.Count);   // the bar under a lit key
+                    Assert.Equal(cut ? keys.Count : 0, keys.Count(k => k is Killendar.Controls.PaperKey));
+                    // The bar under a lit key, or the stroke on one of paper.
+                    Assert.Equal(keys.Count(k => cut ? ((Grid)k.Child!).Children.Count == 3 : ((Grid)k.Child!).Children[^1].IsVisible), walked.Count);
+                    if (cut) real.Shoot("map-" + layer);
                     Assert.Equal(" ", ((TextBlock)map.Children[^1]).Text);
                 }
             }
@@ -185,11 +201,58 @@ namespace Killendar.Linux.Tests
                 typeof(MainWindow).GetMethod("KsLayerBase_Click", inside)!.Invoke(real.Window, [real.Window, new Avalonia.Interactivity.RoutedEventArgs()]);
                 Toggle();
                 Settings.Set("ShortcutsMapView", before ?? "0");
+                await RealWindow.Until(() => !card.IsVisible, "the card to go");
+                ThemeManager.Apply(themeBefore);
             }
-            await RealWindow.Until(() => !card.IsVisible, "the card to go");
 
             void Toggle() => typeof(MainWindow).GetMethod("ToggleShortcutsOverlay", inside)!.Invoke(real.Window, null);
-            static string? Cap(Border key) => ((TextBlock)((Grid)key.Child!).Children[0]).Text;
+            static string? Cap(Border key) => ((Grid)key.Child!).Children.OfType<TextBlock>().First().Text;
+        });
+
+        /// <summary>What a key does fits on it in every language. A label that is too long has a short one beside it, with _Key behind its name.</summary>
+        [Fact]
+        public Task EveryKeySaysWhatItDoesInEveryLanguage() => RealWindow.Run(async real =>
+        {
+            const BindingFlags inside = BindingFlags.Instance | BindingFlags.NonPublic;
+            var card = real.Named<Grid>("ShortcutsOverlay");
+            string? before = Settings.Get("ShortcutsMapView");
+            var language = LocaleManager.Current;
+            var themeBefore = ThemeManager.Current;
+            var tooLong = new SortedDictionary<string, string>();
+            Settings.Set("ShortcutsMapView", "1");
+            ThemeManager.Apply(Theme.Dark);
+            typeof(MainWindow).GetMethod("ToggleShortcutsOverlay", inside)!.Invoke(real.Window, null);
+            try
+            {
+                await RealWindow.Until(() => card.IsVisible && card.Opacity == 1, "the shortcuts card");
+                foreach (var tag in Enum.GetValues<Locale>())
+                {
+                    LocaleManager.Apply(tag);
+                    foreach (string layer in new[] { "Base", "Ctrl", "Alt", "CtrlShift", "AltShift" })
+                    {
+                        typeof(MainWindow).GetMethod($"KsLayer{layer}_Click", inside)!.Invoke(real.Window, [real.Window, new Avalonia.Interactivity.RoutedEventArgs()]);
+                        RealWindow.Settle();
+                        foreach (var key in Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(real.Named<StackPanel>("KsMapRows")).OfType<Killendar.Controls.PaperKey>().Where(k => k.WordSize is > 0 and < Killendar.Controls.PaperKey.Smallest))
+                        {
+                            string words = Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(key).OfType<TextBlock>().Last().Text!;
+                            tooLong[$"{tag} {layer} {words}"] = $"{key.WordSize}";
+                        }
+                    }
+                    typeof(MainWindow).GetMethod("KsLayerBase_Click", inside)!.Invoke(real.Window, [real.Window, new Avalonia.Interactivity.RoutedEventArgs()]);
+                    RealWindow.Settle();
+                    real.Shoot("map-" + tag);
+                }
+                Assert.True(tooLong.Count == 0, tooLong.Count + " too long:\n" + string.Join("\n", tooLong.Select(t => t.Key + " = " + t.Value)));
+            }
+            finally
+            {
+                LocaleManager.Apply(language);
+                typeof(MainWindow).GetMethod("KsLayerBase_Click", inside)!.Invoke(real.Window, [real.Window, new Avalonia.Interactivity.RoutedEventArgs()]);
+                typeof(MainWindow).GetMethod("ToggleShortcutsOverlay", inside)!.Invoke(real.Window, null);
+                Settings.Set("ShortcutsMapView", before ?? "0");
+                await RealWindow.Until(() => !card.IsVisible, "the card to go");
+                ThemeManager.Apply(themeBefore);
+            }
         });
 
         /// <summary>A closed drop-down list shows its choice in the new language.</summary>

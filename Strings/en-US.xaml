@@ -634,6 +634,22 @@
     <sys:String x:Key="Str_KS_Reload">Reload the open Killendar</sys:String>
     <sys:String x:Key="Str_KS_ThisList">This shortcut list</sys:String>
     <sys:String x:Key="Str_KS_About">About card</sys:String>
+    <!-- What a key of the keyboard map says it does: one or two short words, no word longer than about ten letters. The sentences are around it. -->
+    <sys:String x:Key="Str_Cap_ZoomIn">Zoom in</sys:String>
+    <sys:String x:Key="Str_Cap_ZoomOut">Zoom out</sys:String>
+    <sys:String x:Key="Str_Cap_LargerIcons">Larger icons</sys:String>
+    <sys:String x:Key="Str_Cap_SmallerIcons">Smaller icons</sys:String>
+    <sys:String x:Key="Str_Cap_Back">Back</sys:String>
+    <sys:String x:Key="Str_Cap_Forward">Forward</sys:String>
+    <sys:String x:Key="Str_Cap_Reload">Reload</sys:String>
+    <sys:String x:Key="Str_Cap_Lock">Lock</sys:String>
+    <sys:String x:Key="Str_Cap_GoToDate">Go to date</sys:String>
+    <sys:String x:Key="Str_Cap_QuickAdd">Quick add</sys:String>
+    <sys:String x:Key="Str_Cap_Panel">Panel</sys:String>
+    <sys:String x:Key="Str_Cap_Shortcuts">Shortcuts</sys:String>
+    <sys:String x:Key="Str_Cap_Settings">Settings</sys:String>
+    <sys:String x:Key="Str_Cap_Move">Move</sys:String>
+    <sys:String x:Key="Str_Cap_Repeats">Repeats</sys:String>
     <sys:String x:Key="Str_KS_Close">Close the panel or a card</sys:String>
     <sys:String x:Key="Str_Status_Reloaded">Reloaded the open Killendar from disk.</sys:String>
     <sys:String x:Key="Str_TT_DataFolder">Change Killendar folder</sys:String>

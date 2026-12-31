@@ -550,6 +550,21 @@
     <sys:String x:Key="Str_KS_Export">De kalender exporteren</sys:String>
     <sys:String x:Key="Str_KS_ThisList">Deze lijst met sneltoetsen</sys:String>
     <sys:String x:Key="Str_KS_About">Infokaart</sys:String>
+    <sys:String x:Key="Str_Cap_ZoomIn">Inzoomen</sys:String>
+    <sys:String x:Key="Str_Cap_ZoomOut">Uitzoomen</sys:String>
+    <sys:String x:Key="Str_Cap_LargerIcons">Grotere iconen</sys:String>
+    <sys:String x:Key="Str_Cap_SmallerIcons">Kleinere iconen</sys:String>
+    <sys:String x:Key="Str_Cap_Back">Terug</sys:String>
+    <sys:String x:Key="Str_Cap_Forward">Vooruit</sys:String>
+    <sys:String x:Key="Str_Cap_Reload">Vernieuwen</sys:String>
+    <sys:String x:Key="Str_Cap_Lock">Op slot</sys:String>
+    <sys:String x:Key="Str_Cap_GoToDate">Naar datum</sys:String>
+    <sys:String x:Key="Str_Cap_QuickAdd">Snel toevoegen</sys:String>
+    <sys:String x:Key="Str_Cap_Panel">Paneel</sys:String>
+    <sys:String x:Key="Str_Cap_Shortcuts">Sneltoetsen</sys:String>
+    <sys:String x:Key="Str_Cap_Settings">Instellingen</sys:String>
+    <sys:String x:Key="Str_Cap_Move">Verplaatsen</sys:String>
+    <sys:String x:Key="Str_Cap_Repeats">Herhaling</sys:String>
     <sys:String x:Key="Str_KS_Close">Paneel of kaart sluiten</sys:String>
 
     <sys:String x:Key="Str_Fld_Categories">CATEGORIEËN</sys:String>
