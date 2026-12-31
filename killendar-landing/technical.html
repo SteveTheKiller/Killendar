@@ -34,52 +34,15 @@ var bg={dark:'#1c1c1c',light:'#cccccc',black:'#000000',blood:'#240c0d',greed:'#0
 .tech-sec table { width: 100%; }
 .tech-sec code { overflow-wrap: anywhere; }
 @media (max-width: 892px) { .tech-grid { grid-template-columns: 1fr; } }
-/* Interactive keyboard map - same treatment as killerpdf.net/help.html, driven by the same
-   binding table the app uses. Neon category colors, layer tabs, hover for the action. */
-.kbmap { --kc-file:#00fff9; --kc-view:#f222ff; --kc-nav:#c38aff; --kc-appt:#ffd319; --kc-help:#39ff14; margin: 0 0 30px; }
-/* The violet is as light as each theme needs, in the app's own values. */
-html[data-theme="black"] .kbmap { --kc-nav:#a64dff; }
-html[data-theme="blood"] .kbmap { --kc-nav:#ba78ff; }
-html[data-theme="greed"] .kbmap { --kc-nav:#c68eff; }
-html[data-theme="cyanotic"] .kbmap, html[data-theme="delirium"] .kbmap { --kc-nav:#c083ff; }
-html[data-theme="ectoplasm"] .kbmap { --kc-nav:#c288ff; }
-html[data-theme="decay"] .kbmap { --kc-nav:#dbb9ff; }
-html[data-theme="malaise"] .kbmap { --kc-nav:#dcbcff; }
-html[data-theme="sepulchre"] .kbmap { --kc-nav:#d6aeff; }
-html[data-theme="mourning"] .kbmap { --kc-nav:#d8b2ff; }
-html[data-theme="light"] .kbmap { --kc-file:#009e99; --kc-view:#a316b5; --kc-nav:#6a11cc; --kc-appt:#a67c00; --kc-help:#128c07; }
+/* Which group of shortcuts has which color. The map, the list and their looks are in landing-keys.css. The names on the keys
+   come from the app (generate-key-names.ps1). */
+html { --kc-file: var(--key-teal); --kc-view: var(--key-magenta); --kc-nav: var(--key-violet); --kc-appt: var(--key-yellow); --kc-help: var(--key-green); }
+.kbmap { margin: 0 0 30px; }
 .kbmap-layers { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
 .kbmap-layers button { font-family: Consolas, monospace; font-size: 12px; padding: 5px 12px; background: var(--surface); color: var(--text2); border: 1px solid var(--border); border-radius: 4px; cursor: pointer; }
 .kbmap-layers button.on { color: var(--accent); border-color: var(--accent); }
-.kbmap-hint { font-size: 11.5px; color: var(--muted); margin-left: 6px; }
-/* A keyboard is laid out left to right in every language. */
-.kbmap-scroll { overflow: hidden; padding-top: 6px; direction: ltr; }
-.kbmap-board { display: inline-block; transform-origin: 0 0; }
-.kbmap-row { display: flex; margin-bottom: 4px; }
-.kb-key { flex: none; margin-right: 4px; height: 44px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; font-family: Consolas, monospace; color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5px 2px 3px; transition: transform .09s ease; }
-.kb-key .cap { font-size: 11.5px; line-height: 1; }
-.kb-key .act { font-size: 8.5px; line-height: 1; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 0 2px; visibility: hidden; }
-.kb-key .act > span { display: inline; }
-.kb-key .act.scrolling { text-overflow: clip; }
-.kb-key .act.scrolling > span { display: inline-block; width: max-content; }
-.kb-key .bar { height: 3px; width: calc(100% - 6px); border-radius: 1.5px; visibility: hidden; }
-.kb-key.bound { border-color: var(--kc); }
-.kb-key.bound .act { visibility: visible; color: var(--kc); }
-.kb-key.bound .bar { visibility: visible; background: var(--kc); }
-.kb-key.bound:hover { transform: translateY(-3px); }
-.kb-key.mod-on { border-color: var(--accent); color: var(--accent); }
-.kbmap-detail { font-family: Consolas, monospace; font-size: 13px; color: var(--accent); height: 20px; margin-top: 10px; }
-/* Two-column grouped list under the map */
-.kbd-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; align-items: start; }
-.kbd-col { min-width: 0; }
-.kbd-group { display: grid; grid-template-columns: max-content 1fr; column-gap: 18px; row-gap: 6px; align-items: baseline; margin-bottom: 22px; }
-.kbd-group h4 { grid-column: 1 / -1; font-family: var(--kt-font-section); font-size: 15px; letter-spacing: .5px; color: var(--accent); font-weight: normal; margin-bottom: 4px; text-shadow: 0 2px 5px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.5); }
-html[data-theme="light"] .kbd-group h4 { text-shadow: none; }
-.kbd-row { display: contents; }
-.kbd-row .k { font-family: Consolas, monospace; font-size: 12.5px; color: var(--text); white-space: nowrap; }
-.kbd-row .d { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
-@media (max-width: 560px) { .kbd-group { grid-template-columns: minmax(100px, 130px) minmax(0, 1fr); } .kbd-row .k { white-space: normal; overflow-wrap: anywhere; } }
-@media (max-width: 765px) { .content-inner { padding: 22px 16px 42px; } .kbd-cols { grid-template-columns: 1fr; gap: 0; } }
+.kbd-group h4 { font-family: var(--kt-font-section); letter-spacing: .5px; color: var(--accent); font-weight: normal; }
+@media (max-width: 765px) { .content-inner { padding: 22px 16px 42px; } }
 /* Collapsible outline. Subsections are hidden until their section is the one being read or is
    opened by hand; the chevron sits on the row rather than in the link, so clicking the title
    still navigates. */
@@ -97,6 +60,7 @@ html[data-theme="light"] .kbd-group h4 { text-shadow: none; }
 <link rel="stylesheet" href="landing-tabs.css?v=13">
 <link rel="stylesheet" href="landing-tab-pick.css?v=2">
 <link rel="stylesheet" href="landing-paper.css?v=1">
+<link rel="stylesheet" href="landing-keys.css?v=1">
 </head>
 <body class="compact-sidebar" data-tabs="technical">
 
@@ -289,6 +253,7 @@ collide with typing.</p>
 <div class="kbmap-detail" id="kbmapDetail">&nbsp;</div>
 </div>
 
+<script src="key-names.js?v=1"></script>
 <script>
 (function(){
 // Modifier layers mirror Shell/ShortcutsOverlay.cs and Shell/Shortcuts.cs.
@@ -312,7 +277,7 @@ alt: { A:['appt','Toggle all day while editing'], R:['appt','Open repeat options
   Left:['nav','Back through the views you visited, or move the appointment being edited a day'], Right:['nav','Forward through the views you visited, or move the appointment being edited a day'] },
 ctrlshift: { M:['appt','Shrink or expand the focused appointment in month view'],
   Equals:['view','Zoom the whole app (accessibility)'], Minus:['view','Zoom the whole app (accessibility)'], D0:['view','Zoom the whole app (accessibility)'] },
-altshift: { G:['view','Film Grain'], Left:['view','Move sidebar left / right'], Right:['view','Move sidebar left / right'] } };
+altshift: { Equals:['view','Sidebar icon size'], Minus:['view','Sidebar icon size'], D0:['view','Sidebar icon size'], G:['view','Film Grain'], Left:['view','Move sidebar left / right'], Right:['view','Move sidebar left / right'] } };
 var CATNAME = { file:'FILE', view:'VIEWS', nav:'NAVIGATION', appt:'APPOINTMENTS', help:'HELP' };
 
 // Labels follow the page language: the same wording as the list below where it matches, the app's
@@ -324,7 +289,7 @@ var KBK = { 'Year view':'tk_year', 'New appointment from a sentence':'tk_quick',
   'Shrink or expand the focused appointment in month view':'tk_65', 'Import an .ics file':'tk_67',
   'Export to .ics':'tk_68', 'Search appointments':'tk_kd_search', 'Go to a date':'tk_kd_goto',
   'Duplicate the appointment being edited':'tk_kd_dup', 'Move the appointment being edited by 15 minutes or a day':'tk_kd_nudge',
-  'Undo the last change to an appointment':'tk_kd_undo', 'Redo':'tk_kd_redo', 'Lock the Killendar':'tk_kd_lock', 'App Settings':'tk_kd_settings', 'Film Grain':'tk_film_grain', 'Zoom the whole app (accessibility)':'tk_app_size', 'Move sidebar left / right':'tk_sidebar_side',
+  'Undo the last change to an appointment':'tk_kd_undo', 'Redo':'tk_kd_redo', 'Lock the Killendar':'tk_kd_lock', 'App Settings':'tk_kd_settings', 'Film Grain':'tk_film_grain', 'Zoom the whole app (accessibility)':'tk_app_size', 'Sidebar icon size':'tk_rail_size', 'Move sidebar left / right':'tk_sidebar_side',
   'Close the shortcut overlay, About card or appointment panel':'kbm_close', 'This shortcut list':'kbm_list',
   'Reload the open Killendar from disk':'kbm_reload', 'About card':'kbm_about', 'New appointment here':'kbm_new',
   'Back through the views you visited, or move the appointment being edited a day':['tk_history','tk_kd_nudge'],
@@ -352,38 +317,26 @@ var KBROWS = [
 var MODS = { base:[], ctrl:['Ctrl','RCtrl'], alt:['Alt','RAlt'], ctrlshift:['Ctrl','RCtrl','Shift','RShift'], altshift:['Alt','RAlt','Shift','RShift'] };
 var U = 46, board = document.getElementById('kbmapBoard'), detail = document.getElementById('kbmapDetail');
 var layer = 'base', keys = {}, hover = null;
-function startMarquee(h){   // a cut-off caption scrolls, marquee-style
-  var b = KBL[layer][h.id];
-  if (!b || !h.m.animate) return;
-  h.act.classList.add('scrolling');   // unclamps the span so the full text width is measurable
-  var d = h.m.offsetWidth - h.act.clientWidth + 4;   // +4: the act's own side padding
-  if (d > 2) {
-    h.k._anim = h.m.animate([{transform:'translateX(0)'},{transform:'translateX(' + (getComputedStyle(h.act).direction === 'rtl' ? d : -d) + 'px)'}],
-      {duration: Math.max(600, d * 40), direction: 'alternate', iterations: Infinity, easing: 'linear', delay: 350});
-  } else { h.act.classList.remove('scrolling'); }
+// The line below the map has the whole sentence. The key itself has the short name the app gives it, or both names where it
+// does two things and they fit.
+function say(){
+  var b = hover && KBL[layer][hover];
+  detail.textContent = b ? (kbText(CATNAME[b[0]]) + ' :: ' + kbText(b[1])) : ' ';
 }
-function stopMarquee(h){
-  if (h.k._anim) { h.k._anim.cancel(); h.k._anim = null; }
-  h.act.classList.remove('scrolling');
+function keyNames(id){
+  var lang = document.documentElement.getAttribute('lang') || 'en';
+  return [].concat(KEY_NAMES.keys[layer][id] || []).map(function(name){ return KEY_NAMES.names[name][lang] || KEY_NAMES.names[name].en; });
 }
 KBROWS.forEach(function(row){
   var r = document.createElement('div'); r.className = 'kbmap-row';
   row.forEach(function(c){
     if (!c[0]) { var g = document.createElement('div'); g.style.cssText = 'flex:none;width:' + (U * c[1]) + 'px'; r.appendChild(g); return; }
     var k = document.createElement('div'); k.className = 'kb-key'; k.style.width = (U * c[2] - 4) + 'px';
-    k.innerHTML = '<span class="cap"></span><span class="act" dir="auto"><span></span></span><span class="bar"></span>';
+    k.innerHTML = '<span class="cap"></span><span class="act" dir="auto"><span></span></span>';
     k.firstChild.innerHTML = c[1];
-    var id = c[0], act = k.querySelector('.act'), m = act.firstChild;
-    k._h = { k: k, act: act, m: m, id: id };
-    k.addEventListener('mouseenter', function(){
-      var b = KBL[layer][id];
-      hover = k._h;
-      startMarquee(k._h);
-      detail.textContent = b ? (kbText(CATNAME[b[0]]) + ' :: ' + kbText(b[1])) : ' '; });
-    k.addEventListener('mouseleave', function(){
-      stopMarquee(k._h);
-      hover = null;
-      detail.textContent = ' '; });
+    var id = c[0];
+    k.addEventListener('mouseenter', function(){ hover = id; say(); });
+    k.addEventListener('mouseleave', function(){ hover = null; say(); });
     keys[id] = k; r.appendChild(k);
   });
   board.appendChild(r);
@@ -392,17 +345,16 @@ function paint(){
   Object.keys(keys).forEach(function(id){
     var k = keys[id], b = KBL[layer][id];
     k.classList.toggle('bound', !!b);
-    if (b) { k.style.setProperty('--kc', 'var(--kc-' + b[0] + ')'); k.querySelector('.act').firstChild.textContent = kbText(b[1]); }
+    if (b) {
+      var act = k.querySelector('.act'), names = keyNames(id);
+      k.style.setProperty('--kc', 'var(--kc-' + b[0] + ')');
+      act.dataset.shorter = names.length > 1 ? names[0] : '';
+      act.firstChild.textContent = names.join(' / ');
+    }
     k.classList.toggle('mod-on', MODS[layer].indexOf(id) >= 0);
   });
   document.querySelectorAll('.kbmap-layers button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-kblayer') === layer); });
-  // Layer changed while a key is hovered (held modifier): restart its marquee for the NEW caption.
-  if (hover) {
-    stopMarquee(hover);
-    startMarquee(hover);
-    var hb = KBL[layer][hover.id];
-    detail.textContent = hb ? (kbText(CATNAME[hb[0]]) + ' :: ' + kbText(hb[1])) : ' ';
-  }
+  say();
 }
 document.querySelectorAll('.kbmap-layers button').forEach(function(b){
   b.addEventListener('click', function(){ layer = b.getAttribute('data-kblayer'); paint(); });
@@ -417,32 +369,17 @@ window.addEventListener('keyup', sync);
 window.addEventListener('blur', function(){ layer = 'base'; paint(); });
 paint();
 new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-// Scale the board down to the column width instead of scrolling, like the app's Viewbox.
-function fit(){
-  var wrap = board.parentNode;
-  if (!wrap.clientWidth) return;
-  board.style.transform = ''; wrap.style.height = '';
-  var s = wrap.clientWidth / board.offsetWidth;
-  if (s < 1) { board.style.transform = 'scale(' + s + ')'; wrap.style.height = (board.offsetHeight * s + 6) + 'px'; }
-}
-fit();
-window.addEventListener('resize', fit);
-// The tabs move the map into a wider panel that starts out hidden, so fit it again when its width changes.
-if (window.ResizeObserver) {
-  var fitted = 0;
-  new ResizeObserver(function(){ var w = board.parentNode.clientWidth; if (w !== fitted) { fitted = w; fit(); } }).observe(board.parentNode);
-}
 })();
 </script>
 
 <div class="kbd-cols">
 <div class="kbd-col">
-<div class="kbd-group"><h4 data-i18n="tk_49">VIEWS</h4>
-<div class="kbd-row"><span class="k">M or 1</span><span class="d" data-i18n="tk_50">Month view</span></div>
-<div class="kbd-row"><span class="k">W or 2</span><span class="d" data-i18n="tk_51">Week view</span></div>
-<div class="kbd-row"><span class="k">D or 3</span><span class="d" data-i18n="tk_52">Day view</span></div>
-<div class="kbd-row"><span class="k">A or 4</span><span class="d" data-i18n="tk_53">Agenda view</span></div>
-<div class="kbd-row"><span class="k">Y or 5</span><span class="d" data-i18n="tk_year">Year view</span></div>
+<div class="kbd-group" style="--kc:var(--kc-view)"><h4 data-i18n="tk_49">VIEWS</h4>
+<div class="kbd-row"><span class="k">M / 1</span><span class="d" data-i18n="tk_50">Month view</span></div>
+<div class="kbd-row"><span class="k">W / 2</span><span class="d" data-i18n="tk_51">Week view</span></div>
+<div class="kbd-row"><span class="k">D / 3</span><span class="d" data-i18n="tk_52">Day view</span></div>
+<div class="kbd-row"><span class="k">A / 4</span><span class="d" data-i18n="tk_53">Agenda view</span></div>
+<div class="kbd-row"><span class="k">Y / 5</span><span class="d" data-i18n="tk_year">Year view</span></div>
 <div class="kbd-row"><span class="k">R</span><span class="d" data-i18n="tk_118">Switch month view between calendar month and rolling weeks</span></div>
 <div class="kbd-row"><span class="k">Ctrl+Shift+Plus / Minus / 0</span><span class="d" data-i18n="tk_app_size">Zoom the whole app (accessibility)</span></div>
 <div class="kbd-row"><span class="k">Alt+Shift+Plus / Minus / 0</span><span class="d" data-i18n="tk_rail_size">Sidebar icon size</span></div>
@@ -450,7 +387,7 @@ if (window.ResizeObserver) {
 <div class="kbd-row"><span class="k">Alt+drag</span><span class="d" data-i18n="tk_alt_move">Move the window</span></div>
 <div class="kbd-row"><span class="k">Alt+right-drag</span><span class="d" data-i18n="tk_alt_resize">Resize the window from the nearest edge or corner</span></div>
 </div>
-<div class="kbd-group"><h4 data-i18n="tk_54">NAVIGATION</h4>
+<div class="kbd-group" style="--kc:var(--kc-nav)"><h4 data-i18n="tk_54">NAVIGATION</h4>
 <div class="kbd-row"><span class="k">&#8592; / &#8594;</span><span class="d" data-i18n="tk_55">Previous / next month, week or day - whichever view is open</span></div>
 <div class="kbd-row"><span class="k">, / .</span><span class="d" data-i18n="tk_56">Same as the arrows, without leaving the home row</span></div>
 <div class="kbd-row"><span class="k">Space+drag</span><span class="d" data-i18n="tk_hand">Drag the calendar to other dates</span></div>
@@ -461,7 +398,7 @@ if (window.ResizeObserver) {
 </div>
 </div>
 <div class="kbd-col">
-<div class="kbd-group"><h4 data-i18n="tk_58">APPOINTMENTS</h4>
+<div class="kbd-group" style="--kc:var(--kc-appt)"><h4 data-i18n="tk_58">APPOINTMENTS</h4>
 <div class="kbd-row"><span class="k">N / Ctrl+N</span><span class="d" data-i18n="tk_59">New appointment on the day you are looking at</span></div>
 <div class="kbd-row"><span class="k">F9</span><span class="d" data-i18n="tk_60">Open or close the appointment panel</span></div>
 <div class="kbd-row"><span class="k">Q</span><span class="d" data-i18n="tk_quick">New appointment from a sentence</span></div>
@@ -476,13 +413,13 @@ if (window.ResizeObserver) {
 <div class="kbd-row"><span class="k">Ctrl+Z</span><span class="d" data-i18n="tk_kd_undo">Undo the last change to an appointment</span></div>
 <div class="kbd-row"><span class="k">Ctrl+Y</span><span class="d" data-i18n="tk_kd_redo">Redo</span></div>
 </div>
-<div class="kbd-group"><h4 data-i18n="tk_66">FILE</h4>
+<div class="kbd-group" style="--kc:var(--kc-file)"><h4 data-i18n="tk_66">FILE</h4>
 <div class="kbd-row"><span class="k">Ctrl+I</span><span class="d" data-i18n="tk_67">Import an .ics file</span></div>
 <div class="kbd-row"><span class="k">Ctrl+E</span><span class="d" data-i18n="tk_68">Export to .ics</span></div>
 <div class="kbd-row"><span class="k">F5</span><span class="d" data-i18n="tk_69">Reload the open .kcal file from disk</span></div>
 <div class="kbd-row"><span class="k">Ctrl+L</span><span class="d" data-i18n="tk_kd_lock">Lock the Killendar</span></div>
 </div>
-<div class="kbd-group"><h4 data-i18n="tk_70">HELP</h4>
+<div class="kbd-group" style="--kc:var(--kc-help)"><h4 data-i18n="tk_70">HELP</h4>
 <div class="kbd-row"><span class="k">F1</span><span class="d" data-i18n="tk_71">The shortcuts overlay, with this same map and list in the app</span></div>
 <div class="kbd-row"><span class="k">F12</span><span class="d" data-i18n="tk_72">About card - version, signature, exe hash, update check</span></div>
 <div class="kbd-row"><span class="k">Ctrl+,</span><span class="d" data-i18n="tk_kd_settings">App Settings</span></div>
@@ -669,5 +606,6 @@ eight, so the fourteen themes come to 49 looks in all; the other nine carry thei
 <script src="trash-polka.js?v=2"></script>
 <script src="kd.js?v=33"></script>
 <script src="landing-fade.js?v=1"></script>
+<script src="landing-keys.js?v=1"></script>
 </body>
 </html>
