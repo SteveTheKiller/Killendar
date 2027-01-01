@@ -173,7 +173,7 @@ namespace Killendar.Tests
                 menu.Open();
                 AddMenu(s, Field<ContextMenu>(menu, "_menu"));
             }, Scale: 0.9, TimeZones: true),
-            new("11", "theme-picker-black-teal", Theme.Black, Accent.Teal, 1080, 800, s =>
+            new("11", "theme-picker-exposure-teal", Theme.Exposure, Accent.Teal, 1080, 800, s =>
             {
                 s.Calendar.SelectView("Month");
                 s.Calendar.GoTo(Today);
