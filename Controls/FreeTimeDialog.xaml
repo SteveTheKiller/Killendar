@@ -39,7 +39,7 @@
                     <CheckBox x:Name="WorkHoursBox" Content="{DynamicResource Str_Free_WorkHours}" IsChecked="True"
                               Style="{StaticResource ThemeCheck}" Margin="0,0,0,10"
                               Checked="Option_Changed" Unchecked="Option_Changed"/>
-                    <ListBox x:Name="Results" MaxHeight="320" MinHeight="40" Background="Transparent" BorderThickness="0"
+                    <ListBox x:Name="Results" MaxHeight="320" MinHeight="40" Background="Transparent" BorderThickness="0" kui:ScrollFade.Edges="Top,Bottom"
                              HorizontalContentAlignment="Stretch" ItemContainerStyle="{StaticResource PickerRow}"
                              AutomationProperties.Name="{DynamicResource Str_Free_Results}"
                              MouseDoubleClick="Results_MouseDoubleClick" PreviewKeyDown="Results_PreviewKeyDown"

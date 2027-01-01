@@ -38,8 +38,8 @@ namespace Killendar.Shell
         public MainWindow()
         {
             InitializeComponent();
-            Controls.SidebarEdgeFade.Attach(EditorScroll);
-            Controls.SidebarEdgeFade.Attach(AgendaScroll);
+            Controls.ScrollFade.SetEdges(EditorScroll, Controls.FadeEdges.Top | Controls.FadeEdges.Bottom);
+            Controls.ScrollFade.SetEdges(AgendaScroll, Controls.FadeEdges.Top | Controls.FadeEdges.Bottom);
             _tray = KillerFamily.Shell.CloseToTray.Attach(this, Services.AppInfo.DisplayName, Loc, () => AboutController.CloseToTrayEnabled,
                 brand: () => KillerFamily.Shell.CloseToTray.Brand(new Controls.AppIcon { Source = WordmarkTitleIcon.Source }, "The ", "Killendar"));
             new KillerFamily.Accessibility.OverlayFocus(this).Track(ShortcutsOverlay, AboutOverlay, WhatsNewOverlay);

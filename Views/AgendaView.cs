@@ -42,12 +42,16 @@ namespace Killendar.Views
             public readonly List<StackPanel> DayGroups = [];
             public int Columns = 1;
 
-            public Page() => Scroller = new ScrollViewer
+            public Page()
             {
-                VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
-                HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-                Content = List,
-            };
+                Scroller = new ScrollViewer
+                {
+                    VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                    HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+                    Content = List,
+                };
+                Controls.ScrollFade.SetEdges(Scroller, Controls.FadeEdges.Top | Controls.FadeEdges.Bottom);
+            }
         }
 
         /// <summary>The scroller of the list the view, or the drag, is anchored on.</summary>

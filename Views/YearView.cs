@@ -52,6 +52,7 @@ namespace Killendar.Views
                 HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
                 Content = _years,
             };
+            ScrollFade.SetEdges(_scroller, FadeEdges.Top | FadeEdges.Bottom);
             Content = _scroller;
             InitPan();
             SizeChanged += (_, e) =>

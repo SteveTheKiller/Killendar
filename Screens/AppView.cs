@@ -632,6 +632,7 @@ namespace Killendar.Screens
                 IsHitTestVisible = false,
             };
             toast.Cover(Kit.P);
+            if (Kit.P.Theme != "98SE") toast.Raise(Kit.P["MenuBackgroundBrush"]);
             _toast = toast;
             AutomationProperties.SetLiveSetting(_toast, AutomationLiveSetting.Polite);
             AutomationProperties.SetName(_toast, text);

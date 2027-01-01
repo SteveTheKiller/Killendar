@@ -749,9 +749,9 @@
                                         <Popup x:Name="LocationSuggestionsPopup" Grid.Column="0" PlacementTarget="{Binding ElementName=FieldLocation}"
                                                Placement="Bottom" StaysOpen="False" AllowsTransparency="True" PopupAnimation="{DynamicResource PopupFade}">
                                             <Border Width="{Binding ActualWidth, ElementName=FieldLocation}" Margin="0,2,0,0"
-                                                    Background="{DynamicResource MenuBackgroundBrush}" BorderBrush="{DynamicResource MenuBorderBrush}"
+                                                    Background="{DynamicResource MenuBackgroundBrush}" icons:PaneEdge.Line="{DynamicResource MenuBorderBrush}"
                                                     BorderThickness="1" CornerRadius="{DynamicResource FlyoutCornerRadius}">
-                                                <ListBox x:Name="LocationSuggestionsList" MaxHeight="190" Background="Transparent"
+                                                <ListBox x:Name="LocationSuggestionsList" MaxHeight="190" Background="Transparent" icons:ScrollFade.Edges="Top,Bottom"
                                                          BorderThickness="0" HorizontalContentAlignment="Stretch"
                                                          AutomationProperties.Name="{DynamicResource Str_Fld_Location}"
                                                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
@@ -1014,7 +1014,7 @@
                         <DropShadowEffect Color="Black" BlurRadius="26" ShadowDepth="5" Direction="270" Opacity="{DynamicResource ShortcutShadowOpacity}"/>
                     </Border.Effect>
                 </Border>
-                <Border Background="{DynamicResource OverlayWindowBrush}" BorderBrush="{DynamicResource AppBorderBrush}"
+                <Border Background="{DynamicResource OverlayWindowBrush}" icons:PaneEdge.Line="{DynamicResource OverlayEdgeBrush}"
                         BorderThickness="1" CornerRadius="{DynamicResource PanelCornerRadius}">
                     <Grid>
                         <Border IsHitTestVisible="False" CornerRadius="{DynamicResource PanelCornerRadius}"
@@ -1146,7 +1146,7 @@
                         <DropShadowEffect Color="Black" BlurRadius="26" ShadowDepth="5" Direction="270" Opacity="{DynamicResource AboutShadowOpacity}"/>
                     </Border.Effect>
                 </Border>
-                <Border Background="{DynamicResource OverlayWindowBrush}" BorderBrush="{DynamicResource AppBorderBrush}"
+                <Border Background="{DynamicResource OverlayWindowBrush}" icons:PaneEdge.Line="{DynamicResource OverlayEdgeBrush}"
                         BorderThickness="1" CornerRadius="{DynamicResource PanelCornerRadius}">
                     <Grid>
                         <Border IsHitTestVisible="False" CornerRadius="{DynamicResource PanelCornerRadius}"
@@ -1326,7 +1326,7 @@
                         <DropShadowEffect Color="Black" BlurRadius="26" ShadowDepth="5" Direction="270" Opacity="{DynamicResource AboutShadowOpacity}"/>
                     </Border.Effect>
                 </Border>
-                <Border Background="{DynamicResource OverlayWindowBrush}" BorderBrush="{DynamicResource AppBorderBrush}"
+                <Border Background="{DynamicResource OverlayWindowBrush}" icons:PaneEdge.Line="{DynamicResource OverlayEdgeBrush}"
                         BorderThickness="1" CornerRadius="{DynamicResource PanelCornerRadius}">
                     <Grid>
                         <Grid.RowDefinitions>

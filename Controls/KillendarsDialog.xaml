@@ -43,13 +43,13 @@
                             CornerRadius="{DynamicResource PanelCornerRadius}"
                             Effect="{DynamicResource PaneShadowEffect}"/>
                     <Border Background="{DynamicResource PaneBrush}"
-                            BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1"
+                            kui:PaneEdge.Line="{DynamicResource PaneBorderBrush}" BorderThickness="1"
                             CornerRadius="{DynamicResource PanelCornerRadius}">
                         <Grid>
                         <Border IsHitTestVisible="False" CornerRadius="{DynamicResource PanelCornerRadius}"
                                 Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                         <ListBox x:Name="KcList" Height="180" Background="Transparent" BorderThickness="0"
-                                 HorizontalContentAlignment="Stretch" Margin="4"
+                                 HorizontalContentAlignment="Stretch" Margin="4" kui:ScrollFade.Edges="Top,Bottom"
                                  MouseDoubleClick="KcList_MouseDoubleClick"
                                  SelectionChanged="KcList_SelectionChanged"
                                  PreviewKeyDown="KcList_PreviewKeyDown"

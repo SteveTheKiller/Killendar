@@ -35,7 +35,7 @@
                                theme:HeadingAccent.Enabled="True"
                                FontFamily="{DynamicResource HeadingFont}" FontSize="18"
                                TextOptions.TextFormattingMode="Ideal"/>
-                    <ScrollViewer MaxHeight="330" VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">
+                    <ScrollViewer MaxHeight="330" VerticalScrollBarVisibility="Auto" Margin="0,8,0,0" kui:ScrollFade.Edges="Top,Bottom">
                         <StackPanel x:Name="Rows"/>
                     </ScrollViewer>
                 </StackPanel>

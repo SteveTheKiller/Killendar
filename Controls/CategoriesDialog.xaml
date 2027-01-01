@@ -40,13 +40,13 @@
                                 CornerRadius="{DynamicResource PanelCornerRadius}"
                                 Effect="{DynamicResource PaneShadowEffect}"/>
                         <Border Background="{DynamicResource PaneBrush}"
-                                BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource PanelCornerRadius}">
+                                kui:PaneEdge.Line="{DynamicResource PaneBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource PanelCornerRadius}">
                             <Grid>
                         <!-- The pane's grain lies under the rows: what can be clicked has none. -->
                         <Border IsHitTestVisible="False" CornerRadius="{DynamicResource PanelCornerRadius}"
                                 Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                         <ListBox x:Name="CategoryList" Height="200" Background="Transparent" BorderThickness="0"
-                                 HorizontalContentAlignment="Stretch" Margin="4"
+                                 HorizontalContentAlignment="Stretch" Margin="4" kui:ScrollFade.Edges="Top,Bottom"
                                  PreviewKeyDown="CategoryList_PreviewKeyDown">
                             <ListBox.ItemContainerStyle>
                                 <Style TargetType="ListBoxItem">
