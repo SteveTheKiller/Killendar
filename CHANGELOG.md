@@ -29,7 +29,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Mourning and Sepulchre come in eight colors. Sepulchre stays on teal for whoever uses it. Mourning opens in lavender, and its other seven colors have a light window around a dark calendar.
 - The app's icon and name are one piece, and the app and file icons have a wider white border.
 - On Windows and Linux, the icons beside the calendar are larger and come in three sizes, with a right-click or Alt+Shift+Plus and Minus. A click above them opens or closes the panel.
-- On Windows and Linux, the view tabs use the whole title bar. In a narrower window they shrink together, and then move to a row of their own.
+- On Windows and Linux, the view tabs use the whole title bar. In a narrower window they shrink together, and then move to a row of their own. While the side panel is open they lean over to the calendar, and the panel starts out narrower.
 - On Android, the side panel's icons are about twice as large, and the lock and the list of calendars are among them.
 - The Sync window says in short lines what went wrong and which button helps.
 - On Windows and Linux, the keyboard under F1 says on each key what it does.

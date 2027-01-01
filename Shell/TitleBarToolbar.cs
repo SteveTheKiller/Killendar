@@ -55,6 +55,8 @@ namespace Killendar.Shell
             TitleToolbarHost.SizeChanged += (_, _) => QueueToolbarOverflowUpdate();
             ToolbarBand.SizeChanged += (_, _) => ClipCardShade();
             ViewHost.SizeChanged += (_, _) => ClipCardShade();
+            // The tabs go along with the page's edge while the panel slides.
+            ContentPane.SizeChanged += (_, e) => { if (e.WidthChanged) { QueueToolbarOverflowUpdate(); if (_tabsOnBar) FitViewTabs(); } };
             // On the bar the tabs move with the window's width, so the card's corners follow them.
             SizeChanged += (_, _) => QueueCardCorners();
             // 98SE's lines and buttons are whole pixels, and another screen has others.
@@ -374,7 +376,7 @@ namespace Killendar.Shell
         private double BarShare(out bool evenMargins)
         {
             evenMargins = false;
-            double room = TitleToolbarHost.ActualWidth - TitleTabGrab / BarScale;
+            double room = BarRoom() - TitleTabGrab / BarScale;
             if (room <= 0 || ViewTabs.Children.Count == 0) return 0;
             double widest = TabNames().Widest + ViewTabNameSlack;
             double share = Math.Floor(Math.Min(Math.Max(ViewTabMaxWidth, widest), room / ViewTabs.Children.Count));
@@ -445,6 +447,7 @@ namespace Killendar.Shell
                 tab.MinWidth = width;
                 tab.Height = height;
             }
+            LeanViewTabs();
             QueueCardCorners();
         }
 
@@ -496,6 +499,122 @@ namespace Killendar.Shell
             FitViewTabs();
             // Trash Polka pins its ink to the window: a taller bar moves the surfaces under it, so they repaint.
             if (IsLoaded) Dispatcher.BeginInvoke(new Action(Controls.ThemeMotif.Retune), DispatcherPriority.Loaded);
+        }
+
+        // ---- the tabs over an open side panel ----
+
+        /// <summary>98SE and a Windows contrast theme have upright tabs, which begin where the page does.</summary>
+        private bool TabsLean => TryFindResource("CutPaper") is true && !SystemParameters.HighContrast;
+
+        /// <summary>The page's two sides in the tab host's units, or nothing before there is a page.</summary>
+        private (double From, double To) PageOnBar()
+        {
+            if (!ContentPane.IsLoaded || !(ContentPane.ActualWidth > 0) || !TitleToolbarHost.IsLoaded) return (double.NaN, double.NaN);
+            try { return (ContentPane.TranslatePoint(new Point(0, 0), TitleToolbarHost).X, ContentPane.TranslatePoint(new Point(ContentPane.ActualWidth, 0), TitleToolbarHost).X); }
+            catch (InvalidOperationException) { return (double.NaN, double.NaN); }   // not in the same tree yet
+        }
+
+        /// <summary>The room for the tabs on the bar, with the space before them. Leaning tabs have all of it, and keep a name's room themselves.</summary>
+        private double BarRoom()
+        {
+            double host = TitleToolbarHost.ActualWidth, before = TitleTabGrab / BarScale;
+            if (!(host > before)) return host;
+            // Names that don't fit leave no room, and that isn't 0, which is a bar nobody has measured yet.
+            if (TabsLean) return LeaningTabs(out bool fits).Length == 0 || fits ? host : 1;
+            var page = PageOnBar();
+            var (from, to) = KillerFamily.Windowing.TitleTabs.OverPage(before, host, page.From, page.To);
+            return to - from + before;
+        }
+
+        /// <summary>The row as it is with the panel shut, leaned after the page (KillerUI TitleTabs.Lean). Empty when the page reaches past it.</summary>
+        private KillerFamily.Windowing.LeaningTab[] LeaningTabs(out bool fits)
+        {
+            fits = true;
+            int count = ViewTabs.Children.Count, open = 0;
+            double host = TitleToolbarHost.ActualWidth, room = host - TitleTabGrab / BarScale;
+            if (count == 0 || !(room > 0)) return Array.Empty<KillerFamily.Windowing.LeaningTab>();
+            double share = Math.Floor(Math.Min(ViewTabMaxWidth, room / count));
+            var page = PageOnBar();
+            for (int i = 0; i < count; i++) if (ViewTabs.Children[i] is Button { CommandParameter: "selected" }) open = i;
+            return KillerFamily.Windowing.TitleTabs.Lean(host - share * count, host, page.From, page.To, open, LeanNames(), out fits);
+        }
+
+        private double[]? _leanNames;
+
+        /// <summary>What icon and name take side by side, and in Month its arrow too. Kept once all of them could be measured.</summary>
+        private double[] LeanNames()
+        {
+            if (_leanNames is { } known) return known;
+            var names = new double[ViewTabs.Children.Count];
+            for (int i = 0; i < names.Length; i++)
+                if (ViewTabs.Children[i] is Button { Content: Grid { Children.Count: > 1 } row } tab && row.Children[1] is FrameworkElement label)
+                {
+                    Thickness was = label.Margin;
+                    label.Margin = new Thickness(ViewTabLabelInset, 0, LeanAfter(tab), 0);
+                    row.InvalidateMeasure();
+                    row.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                    names[i] = Math.Ceiling(row.DesiredSize.Width);
+                    label.Margin = was;
+                    row.InvalidateMeasure();
+                }
+            if (Array.TrueForAll(names, one => one > 0)) _leanNames = names;
+            return names;
+        }
+
+        private double LeanAfter(Button tab) => ReferenceEquals(tab, TabMonth) ? MonthArrowRoom + 5 : 0;
+
+        /// <summary>From an upright tab's side to its icon.</summary>
+        private const double UprightInset = 9;
+
+        /// <summary>Gives each tab its place in the leaning row, or stands them upright again.</summary>
+        private void LeanViewTabs()
+        {
+            bool onBar = _tabsOnBar && TitleToolbarHost.ActualWidth > 0;
+            var row = onBar && TabsLean ? LeaningTabs(out _) : Array.Empty<KillerFamily.Windowing.LeaningTab>();
+            double host = TitleToolbarHost.ActualWidth, right = 0;
+            if (onBar && !TabsLean)
+            {
+                // Upright, over the page: the first tab takes what the whole shares leave, so the row begins where the page does.
+                var page = PageOnBar();
+                var (from, to) = KillerFamily.Windowing.TitleTabs.OverPage(TitleTabGrab / BarScale, host, page.From, page.To);
+                right = host - to;
+                double all = 0;
+                foreach (var child in ViewTabs.Children) all += child is Button one ? one.MinWidth : 0;
+                if (from > TitleTabGrab / BarScale && ViewTabs.Children.Count > 0 && ViewTabs.Children[0] is Button first && to - from - all is > 0 and < 12) first.MinWidth += to - from - all;
+            }
+            if (row.Length > 0) right = host - (row[row.Length - 1].Left + row[row.Length - 1].Width);
+            Thickness m = ViewTabBand.Margin;
+            if (Math.Abs(m.Right - right) > 0.001) ViewTabBand.Margin = new Thickness(m.Left, m.Top, right, m.Bottom);
+            for (int i = 0; i < ViewTabs.Children.Count; i++)
+            {
+                if (ViewTabs.Children[i] is not Button tab) continue;
+                var name = tab.Template?.FindName("tabName", tab) as ContentPresenter;
+                if (i >= row.Length)
+                {
+                    if (Controls.CutTab.GetLean(tab) is null) continue;
+                    Controls.CutTab.SetLean(tab, null);
+                    tab.ClearValue(WidthProperty);
+                    if (name is null) continue;
+                    name.ClearValue(WidthProperty);
+                    name.ClearValue(MarginProperty);
+                    name.ClearValue(HorizontalAlignmentProperty);
+                    name.RenderTransform = Transform.Identity;
+                    continue;
+                }
+                var lean = row[i];
+                double own = LeanNames()[i], after = LeanAfter(tab), upright = Math.Max(own, lean.Width - 2 * UprightInset), wide = upright + (own - upright) * lean.Amount;
+                Controls.CutTab.SetLean(tab, lean);
+                tab.MinWidth = 0;
+                tab.Width = lean.Width;
+                if (name is null || tab.Content is not Grid { Children.Count: > 1 } content || content.Children[1] is not FrameworkElement label) continue;
+                // Spread over the tab while it is upright, and side by side once it leans.
+                label.Margin = new Thickness(ViewTabLabelInset, 0, label.Margin.Right + (after - label.Margin.Right) * lean.Amount, 0);
+                // The row has kept the name's room clear of the tab's edges already, and the tab's own space beside it would cut a letter off.
+                if (TryFindResource("ViewTabContentMargin") is Thickness space) name.Margin = new Thickness(space.Left - 24, space.Top, space.Right - 24, space.Bottom);
+                name.Width = wide;
+                name.HorizontalAlignment = HorizontalAlignment.Center;
+                name.RenderTransform = new TranslateTransform(lean.Center(own) - lean.Left - lean.Width / 2, 0);
+            }
         }
     }
 }

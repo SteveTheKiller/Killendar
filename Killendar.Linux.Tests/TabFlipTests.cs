@@ -66,6 +66,19 @@ namespace Killendar.Linux.Tests
                 double bar = (double)typeof(MainWindow).GetProperty("BarScale", inside)!.GetValue(window)!;
                 double edge = Math.Round(window.Width - (host.Bounds.Width - (double)Call("BarNeeds")!) * bar);
                 double pixel = 1 / display, most = edge + 24 * bar + 16, least = edge - 16;
+                // An open panel takes room from the tabs, or leans them, and then they move in a wider window. So go up until they're back.
+                if (panel)
+                {
+                    window.Width = least;
+                    await Wait();
+                    Assert.Same(row, band.Parent);
+                    while (ReferenceEquals(band.Parent, row) && window.Width < 2600)
+                    {
+                        window.Width += 8;
+                        for (int n = 0; n < 3; n++) RealWindow.Settle();
+                    }
+                    (most, least) = (window.Width + 16, window.Width - 24 * bar - 24);
+                }
                 window.Width = most;
                 await Wait();
                 Assert.Same(host, band.Parent);

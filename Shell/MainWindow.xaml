@@ -535,7 +535,7 @@
                     </Border>
 
                     <!-- Appointment sidebar: creating and editing both happen here, never in a
-                         separate dialog window. The column animates 0 to 330 rather than the panel
+                         separate dialog window. The column animates 0 to 280 rather than the panel
                          toggling Visibility, so it slides instead of popping. -->
                     <Border x:Name="AppointmentSidebar" Grid.Column="0" ClipToBounds="True"
                             MouseRightButtonUp="SidebarArea_MouseRightButtonUp">
@@ -552,7 +552,7 @@
                         <!-- Fixed width inside the clipped border: the column animates, the content
                              does not reflow, so nothing reflows mid-slide. Pinned right so it slides
                              out from under the rail rather than crawling in from the window edge. -->
-                        <Grid x:Name="SidebarContent" Width="330" HorizontalAlignment="Right" IsEnabled="False">
+                        <Grid x:Name="SidebarContent" Width="280" HorizontalAlignment="Right" IsEnabled="False">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>   <!-- header -->
                                 <RowDefinition Height="*"/>      <!-- fields -->

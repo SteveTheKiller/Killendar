@@ -234,7 +234,7 @@ namespace Killendar.Shell
         private bool PlaceTitleTabs()
         {
             var tabs = _shed.Find(s => s.MovesOut);
-            double room = TitleToolbarHost.ActualWidth;
+            double room = BarRoom();
             if (tabs == null || tabs.Width <= 0 || room <= 0) return false;
             bool fits = tabs.Shed ? tabs.Width + OverflowHysteresis <= room : tabs.Width <= room;
             if (fits != tabs.Shed) return false;
@@ -273,7 +273,7 @@ namespace Killendar.Shell
         private void InvalidateToolbarOverflow()
         {
             if (_shed == null) return;
-            _tabNames = null;
+            _tabNames = null; _leanNames = null;
             foreach (var s in _shed)
             {
                 s.Width = 0;
@@ -283,7 +283,7 @@ namespace Killendar.Shell
                 if (s.MovesOut) PlaceViewTabs(onBar: true);
                 else s.Element.Visibility = Visibility.Visible;
             }
-            _tabNames = null;   // measured again after the layout pass, when the new theme or language is in the tabs
+            _tabNames = null; _leanNames = null;   // measured again after the layout pass, when the new theme or language is in the tabs
             UpdateToolbarDividers();
             ViewOverflowBtn.Visibility = Visibility.Collapsed;
             QueueToolbarOverflowUpdate();

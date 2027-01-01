@@ -16,8 +16,8 @@ namespace Killendar.Shell
 {
     public partial class MainWindow
     {
-        /// <summary>Open width of the appointment panel. Matches the fixed content width in XAML.</summary>
-        private const double DefaultSidebarW = 330;
+        /// <summary>Open width of the appointment panel until somebody drags it to another. Matches the content's width in XAML.</summary>
+        private const double DefaultSidebarW = 280;
         private double _sidebarWidth = DefaultSidebarW;
 
         /// <summary>
