@@ -13,7 +13,7 @@ var bg={dark:'#1c1c1c',light:'#cccccc',black:'#000000',blood:'#240c0d',greed:'#0
 <meta name="referrer" content="no-referrer">
 <title>Killendar | Add This Device</title>
 <link rel="icon" type="image/x-icon" href="brand/kd-icon.ico">
-<link rel="stylesheet" href="kd.css?v=43">
+<link rel="stylesheet" href="kd.css?v=44">
 <link rel="stylesheet" href="landing-scale.css?v=3">
 <link rel="stylesheet" href="landing-phone.css?v=1">
 <style>
@@ -40,7 +40,7 @@ var bg={dark:'#1c1c1c',light:'#cccccc',black:'#000000',blood:'#240c0d',greed:'#0
 <div class="content-scroll">
 <main class="join">
 <span class="page-title" data-join="0">Add this device</span>
-<a class="about-brand" href="index.html" aria-label="Killendar"><img class="about-icon" src="brand/kd-icon.png" alt="" width="1024" height="1024"><img class="wm-logo" src="brand/killendar-logo-dark-red.svg" alt="The Killendar"></a>
+<a class="about-brand" href="index.html" aria-label="Killendar"><img class="wm-logo" src="brand/killendar-whole-dark-red.svg" alt="The Killendar"></a>
 <div class="about-card shot-row">
 <img class="join-shot" src="screenshots/sync.webp" alt="" width="1320" height="1220">
 <div>
@@ -69,7 +69,7 @@ var bg={dark:'#1c1c1c',light:'#cccccc',black:'#000000',blood:'#240c0d',greed:'#0
   var theme = document.documentElement.getAttribute('data-theme'), accent = null, variant;
   variant = { dark: 'dark', light: 'light', black: 'black', trashpolka: 'black' }[theme];
   try { accent = localStorage.getItem(theme === 'trashpolka' ? 'kcal-tp-accent' : 'kcal-accent-name'); } catch (e) {}
-  document.querySelector('.wm-logo').src = 'brand/killendar-logo-' + (variant ? variant + '-' + (accent || 'red').toLowerCase() : theme) + '.svg';
+  document.querySelector('.wm-logo').src = 'brand/killendar-whole-' + (variant ? variant + '-' + (accent || 'red').toLowerCase() : theme) + '.svg';
 }());
 (function () {
   var code = '';

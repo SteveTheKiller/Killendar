@@ -102,13 +102,8 @@ html[data-theme="light"] .page-title { text-shadow: none; }
 .tb-home { display: inline-flex; align-items: center; gap: 9px; color: var(--text); }
 /*90*/@media(min-width:766px){.tb-home{gap:8px}}/*09*/
 .tb-home:hover { filter: none; }
-/* No border-radius, unlike KillerShell's: Killendar's logo is a shaped mark on transparency
-   with its own shadow baked in, so rounding the box clips the shadow and squares off the
-   corners of the artwork. The drop-shadow filter follows the alpha, so it still lifts. */
-.tb-icon { width: 36px; height: 36px; display: block; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.55)); }
-/*90*/@media(min-width:766px){.tb-icon{width:32px;height:32px}}/*09*/
-.tb-wm { height: 26px; transform: translateY(4px); filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
-/*90*/@media(min-width:766px){.tb-wm{height:23px}}/*09*/
+/* The icon and the name are one picture with its own shadow. Its size is --tb-wm-h further down. */
+.tb-wm { transform: translateY(4px); }
 .tb-sub { font-size: 12px; color: var(--muted); font-family: Consolas, monospace; }
 /*90*/@media(min-width:766px){.tb-sub{font-size:11px;font-family:Consolas, monospace}}/*09*/
 .tb-spacer { flex: 1; }
@@ -353,16 +348,13 @@ body.compact-sidebar .outline a:hover { color: var(--text); background: color-mi
 /* ---- Phones: reflow the app-chrome topbar into tidy rows + stack the statusbar ---- */
 @media (max-width: 560px) {
   .topbar { max-width: 100vw; }
-  .tb-home .tb-icon { display: none; }
   .hero .hero-lockup { flex-wrap: nowrap; gap: 8px; max-width: 100%; }
   .hero .hero-icon { width: min(30vw, 110px); height: auto; }
   .hero .hero-lockup .wm-logo { width: min(62vw, 260px); height: auto; max-width: calc(100vw - 150px); }
   body .mcp-brand { gap: 6px; max-width: 100%; }
-  body .mcp-brand .mcp-brand-wordmark { width: min(50vw, 200px); }
+  body .mcp-brand .mcp-brand-wordmark { width: min(47.5vw, 190px); }
   body .mcp-brand .mcp-suffix { font-size: clamp(22px, 7vw, 28px); }
   .topbar { min-height: 0; padding: 8px 12px; gap: 8px 9px; justify-content: center; }
-  .tb-icon { width: 30px; height: 30px; }
-  .tb-wm { height: 21px; }
   .tb-spacer { display: none; }
   /* Row 1: home logo on the left, download button pushed to the right */
   .tb-dl { margin-left: auto; padding: 7px 13px; font-size: 12px; }
@@ -589,7 +581,7 @@ html:not([data-theme="light"]) .codeblock { background-color: color-mix(in srgb,
   }
 
   body .mcp-brand .mcp-brand-wordmark {
-    width: min(48vw, 180px) !important;
+    width: min(45.6vw, 171px) !important;
     max-width: calc(100vw - 150px) !important;
   }
 
@@ -666,19 +658,29 @@ body img.help-wm {
   object-fit: contain;
 }
 /*90*/@media(min-width:766px){body .page-hero > img.wm-logo, body img.help-wm{height:round(clamp(90px, 17.2559vw, 149px), 1px)}}/*09*/
-body img.tb-wm { height: 47.2266px; margin: -2.9545px 0 -8.7292px; }
-/*90*/@media(min-width:766px){body img.tb-wm{height:43px;margin:-3px 0 -8px}}/*09*/  /* the canvas above and below the lettering takes no room in the bar */
+/* The icon and the name in one picture (Killer Branding/WORDMARK-SPEC.md). Its canvas is 1.295 times as high as the one of
+   the name alone was, so "The" keeps its size, and the margins take out what was added above and below. */
+body img.tb-wm { --tb-wm-h: 61.16px; height: var(--tb-wm-h); }
+/*90*/@media(min-width:766px){body img.tb-wm{--tb-wm-h:55.7px}}/*09*/
+html .topbar > .tb-home > img.tb-wm { margin-block: calc(-6px - var(--tb-wm-h) * .113) calc(-6px - var(--tb-wm-h) * .115); }
+/*90*/@media(min-width:766px){html .topbar > .tb-home > img.tb-wm{margin-block:calc(-5px - var(--tb-wm-h) * .113) calc(-5px - var(--tb-wm-h) * .115)}}/*09*/
+html .hero2 .hero-lockup img.wm-logo { height: clamp(98.4px, 10.1vw, 139.9px); filter: none; }
+/*90*/@media(min-width:766px){html .hero2 .hero-lockup img.wm-logo{height:round(clamp(88px, 10.1vw, 125.6px), 1px)}}/*09*/
+html .about-brand { --fit: 6.23; }
+html :is(#paper, .about-brand) > img.wm-logo { height: calc(var(--wm) * 1.295); margin: 0 0 calc(var(--wm) * -.149); filter: none; }
 body .engine-lockup img.wm-logo { height: 81.7383px; }
 /*90*/@media(min-width:766px){body .engine-lockup img.wm-logo{height:74px}}/*09*/
 @media (max-width: 600px) {
-  body img.tb-wm { height: 38.1445px; margin: -2.3864px 0 -7.0505px; }
+  body img.tb-wm { --tb-wm-h: 49.4px; }
   body .engine-lockup img.wm-logo { height: 65.3906px; }
 }
 @media (max-width: 560px) {
-  /* Phones keep the wordmark and drop the icon; it shrinks with the screen so the bar still fits. */
-  body img.tb-wm { --tb-wm-h: min(28px, 6.5vw); height: var(--tb-wm-h); margin: calc(var(--tb-wm-h) * -0.062563) 0 calc(var(--tb-wm-h) * -0.184840); }
+  /* It shrinks with the screen so the bar still fits. */
+  body img.tb-wm { --tb-wm-h: min(36.3px, 8.42vw); }
+  html .hero2 .hero-lockup img.wm-logo { width: min(269px, 65vw); height: auto; }
   body .hero-info .hash { white-space: normal; overflow-wrap: anywhere; }
 }
+@media (max-width: 335px) { html .topbar.tb-tight > .tb-home > img.tb-wm { --tb-wm-h: 24.6px; } }
 
 /* Shared reading sizes for help, technical pages and engine documentation. */
 :root { --kt-body-size: 14px; --kt-body-leading: 1.7; --kt-heading-size: 24px; --kt-subheading-size: 15px; --kt-nav-size: 13px; }
@@ -1092,10 +1094,8 @@ html[dir="rtl"] .acc-pop .acc-pop-label { margin-right: 0; margin-left: 1px; }
 .sums > * { position: relative; }
 .sums-bar { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 2px 0 6px; }
 /*90*/@media(min-width:766px){.sums-bar{gap:5px;height:29px;padding:0 2px 0 5px}}/*09*/
-.sums-icon { width: 22px; height: 22px; flex: none; }
-/*90*/@media(min-width:766px){.sums-icon{width:20px;height:20px}}/*09*/
-.sums-wm { height: 26px; margin: -2px 0 -6px; flex: none; }
-/*90*/@media(min-width:766px){.sums-wm{height:23px;margin:-2px 0 -5px}}/*09*/
+.sums-wm { height: 33.7px; margin: -5.8px 0 -9.9px; flex: none; }
+/*90*/@media(min-width:766px){.sums-wm{height:29.8px;margin:-5.4px 0 -8.4px}}/*09*/
 .sums-bar h2 { flex: 1; min-width: 0; margin: 0 0 0 2px; font: 15px var(--kt-font-ui); letter-spacing: 0; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /*90*/@media(min-width:766px){.sums-bar h2{font:13.5px var(--kt-font-ui)}}/*09*/
 .sums-bar form { margin: 0; }

@@ -142,7 +142,7 @@
     if (THEMED.indexOf(t) >= 0) {
       // Fixed-color themes carry their own wordmark art, colored with the theme's in-app
       // PrimaryBrush (make-logo-svgs.py --themes).
-      src = 'brand/killendar-logo-' + t + '.svg';
+      src = 'brand/killendar-whole-' + t + '.svg';
     } else {
       // Three variants, not two. Black is its own family with its own six hexes (its red is
       // #FF2929, not dark's #DD504B), so using the dark art there would put a wordmark on the
@@ -150,9 +150,10 @@
       // Trash Polka has no wordmark art of its own yet, so it uses the Black one in its accent.
       var variant = (t === 'light') ? 'light' : (t === 'black' || t === 'trashpolka') ? 'black' : 'dark';
       var color = hasAccents(t) ? accentName().toLowerCase() : DEFAULT_ACCENT.toLowerCase();
-      src = 'brand/killendar-logo-' + variant + '-' + color + '.svg';
+      src = 'brand/killendar-whole-' + variant + '-' + color + '.svg';
     }
-    all('img.wm-logo').forEach(function (img) { img.src = src; });
+    // The KillerMCP page has an icon of its own beside the name, so it takes the name alone.
+    all('img.wm-logo').forEach(function (img) { img.src = img.matches('.mcp-brand-wordmark') ? src.replace('-whole-', '-logo-') : src; });
   }
 
   function paintAccents() {
