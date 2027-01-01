@@ -116,6 +116,9 @@ namespace Killendar.Screens
 
         internal IBrush this[string name] => Brush(name);
 
+        /// <summary>Whether the theme names that color.</summary>
+        internal bool Has(string name) => _brushes.ContainsKey(name);
+
         internal Color Color(string name) => Brush(name) switch
         {
             ISolidColorBrush solid => solid.Color,
