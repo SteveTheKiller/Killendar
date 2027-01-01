@@ -352,8 +352,9 @@
 
                 <!-- One shadow around the card and the open view's tab. It falls on the title bar and on the footer too,
                      which is at Panel.ZIndex -1 for that. Month's days cast their own under the toolbar
-                     (TitleBarToolbar.cs ClipCardShade). -->
-                <icons:PaneShade x:Name="CardShade" Grid.Row="2" Margin="{Binding Margin, ElementName=ContentPane}" Corners="{Binding CornerRadius, ElementName=ContentPane}" Panel.ZIndex="9"/>
+                     (TitleBarToolbar.cs ClipCardShade). Beside a wide side panel the first tab stands over the panel
+                     alone, so Tabs says that it's the card's. -->
+                <icons:PaneShade x:Name="CardShade" Tabs="{Binding ElementName=ViewTabs}" Grid.Row="2" Margin="{Binding Margin, ElementName=ContentPane}" Corners="{Binding CornerRadius, ElementName=ContentPane}" Panel.ZIndex="9"/>
                 <!-- Trash Polka: the card carries the pane ink as a whole (CalendarHost turns it off
                      for the views that paint their own body surface). -->
                 <Border x:Name="ContentPane"
