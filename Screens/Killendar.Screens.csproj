@@ -45,6 +45,7 @@
   <ItemGroup>
     <Compile Include="..\Controls\AppMark.cs" Link="AppMark.cs" />
     <Compile Include="..\Resources\WordmarkArt.cs" Link="WordmarkArt.cs" />
+    <Compile Include="..\Resources\WordmarkArtOpening.cs" Link="WordmarkArtOpening.cs" />
     <Compile Include="..\Controls\KillerIconShapes.cs" Link="KillerIconShapes.cs" />
     <Compile Include="..\Controls\KillerIconFit.cs" Link="KillerIconFit.cs" />
     <Compile Include="..\Controls\MarkerStroke.cs" Link="MarkerStroke.cs" />

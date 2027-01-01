@@ -19,9 +19,7 @@ namespace Killendar.Screens
     {
         internal WelcomePage(AppView app) : base(app)
         {
-            var sign = K.Wordmark(30);
-            sign.HorizontalAlignment = HorizontalAlignment.Center;
-            var all = new StackPanel { Spacing = 18, MaxWidth = 344, Margin = new(28), VerticalAlignment = VerticalAlignment.Center, Children = { Kit.AppIcon(76), sign, new Border { Height = 12 } } };
+            var all = new StackPanel { Spacing = 18, MaxWidth = 344, Margin = new(28), VerticalAlignment = VerticalAlignment.Center, Children = { new OpeningName(this, K, 18), new Border { Height = 12 } } };
             FilesPage.AddNew(app, all);
             if (app.Sync != null)
             {
@@ -44,8 +42,6 @@ namespace Killendar.Screens
 
         internal UnlockPage(AppView app) : base(app)
         {
-            var sign = K.Wordmark(30);
-            sign.HorizontalAlignment = HorizontalAlignment.Center;
             var circle = new Border { Width = 44, Height = 44, CornerRadius = K.Round(22), Background = K.Veil(0.12), Child = K.Icon("lock", 20, "PrimaryBrush"), Margin = new(0, 0, 14, 0) };
             DockPanel.SetDock(circle, Dock.Left);
             var what = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { K.Text(_file, 16.5), K.Text(W["Pw_UnlockHead"], 13, "MutedTextBrush") } };
@@ -67,7 +63,7 @@ namespace Killendar.Screens
             var all = new StackPanel
             {
                 Spacing = 12, MaxWidth = 344, Margin = new(28, 24), VerticalAlignment = VerticalAlignment.Center,
-                Children = { Kit.AppIcon(76), sign, new DockPanel { Margin = new(0, 26, 0, 4), Children = { circle, what } }, field, _wrong, _unlock },
+                Children = { new OpeningName(this, K, 12), new DockPanel { Margin = new(0, 26, 0, 4), Children = { circle, what } }, field, _wrong, _unlock },
             };
             if (app.Host.Fingerprint is { IsReady: true } finger && finger.Holds(_file))
             {

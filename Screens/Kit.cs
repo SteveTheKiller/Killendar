@@ -19,9 +19,6 @@ namespace Killendar.Screens
         private static readonly HashSet<string> Dots = ["more"];
         private static readonly HashSet<string> Directions = ["left", "right", "back"];
 
-        /// <summary>The app's name as its sign, without the icon: the words on their border.</summary>
-        internal Control Wordmark(double size) => new AppName(P, "The Killendar", whole: false, size);
-
         /// <summary>The icon and the name in one piece.</summary>
         internal Control Brand(double size) => new AppName(P, "The Killendar", whole: true, size);
 
