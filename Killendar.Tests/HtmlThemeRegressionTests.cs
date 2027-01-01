@@ -11,14 +11,14 @@ namespace Killendar.Tests
     public sealed class HtmlThemeRegressionTests
     {
         [Fact]
-        public void BuildIncludesAllThirteenThemesAndTheClassicThemeSelection()
+        public void BuildIncludesAllElevenThemesAndTheClassicThemeSelection()
         {
             string html = BuildCalendar();
 
             Assert.Contains("html.theme-se98{", html);
             Assert.Contains("['se98','98SE'", html);
             Assert.Contains("html.theme-trashpolka{", html);
-            Assert.Equal(13, Regex.Matches(html, @"html\.theme-[a-z0-9]+\{").Count);
+            Assert.Equal(11, Regex.Matches(html, @"html\.theme-[a-z0-9]+\{").Count);
             foreach (Theme theme in Enum.GetValues(typeof(Theme)))
                 Assert.Contains("['" + theme.ToString().ToLowerInvariant() + "','", html);
         }
@@ -43,7 +43,24 @@ namespace Killendar.Tests
                 Assert.Contains("html.theme-" + HtmlExport.KeyOf("Bruised", accent) + "{", html);
                 Assert.Contains(":'" + HtmlExport.KeyOf("Bruised", accent) + "'", html);
             }
-            Assert.Contains("var OLD={blood:'bruised',greed:'bruised-green',cyanotic:'bruised-blue'};", html);
+            Assert.Contains("var OLD={blood:'bruised',greed:'bruised-green',cyanotic:'bruised-blue',malaise:'delirium-teal',ectoplasm:'delirium-purple'};", html);
+        }
+
+        // Each color of Delirium has a window and a calendar of its own. Red is the plain one, teal was Malaise and purple Ectoplasm.
+        [Theory]
+        [InlineData("Red", "delirium", "#641d25", "#2f2853", "#f29200", "#343344"), InlineData("Orange", "delirium-orange", "#6e3a0c", "#182c52", "#35d3c6", "#2b3546")]
+        [InlineData("Yellow", "delirium-yellow", "#73510a", "#47234f", "#8ccdff", "#3b3241"), InlineData("Green", "delirium-green", "#0e4b31", "#522d16", "#ff8269", "#2c3a34")]
+        [InlineData("Teal", "delirium-teal", "#563343", "#365b58", "#ffb199", "#232a2b"), InlineData("Blue", "delirium-blue", "#17326f", "#561430", "#ff93c4", "#382f45")]
+        [InlineData("Purple", "delirium-purple", "#5e1764", "#004a4c", "#ead900", "#293c3f"), InlineData("Magenta", "delirium-magenta", "#6e144c", "#40430f", "#c6f135", "#373a2c")]
+        public void EachColorOfDeliriumHasAPalette(string accent, string key, string from, string to, string color, string pane)
+        {
+            string html = BuildCalendar();
+            Assert.Equal(key, HtmlExport.KeyOf("Delirium", accent));
+            string block = Regex.Match(html, @"html\.theme-" + key + @"\{([^}]+)\}").Groups[1].Value;
+            Assert.Contains("--bg:linear-gradient(90deg," + from + " 0%," + to + " 100%);", block);
+            Assert.Contains("--accent:" + color + ";", block);
+            Assert.Contains("--out:" + pane + ";", block);
+            Assert.Contains(":'" + key + "'", html);
         }
 
         // A color of Sepulchre changes the page's fade and the accent. Teal is the theme as it was.
@@ -111,12 +128,10 @@ namespace Killendar.Tests
 
         [Theory]
         [InlineData("se98", "#c0c0c0", "#004f00", "#ffffff")]
-        [InlineData("ectoplasm", "linear-gradient(90deg,#5e1764 0%,#25232b 100%)", "#ead900", "#293c3f")]
         [InlineData("decay", "linear-gradient(90deg,#3b3f46 0%,#50564b 100%)", "#d1c8aa", "#403f3b")]
         [InlineData("mourning", "#69607c", "#ffddd2", "#69607c")]
         [InlineData("sepulchre", "linear-gradient(90deg,#25282b 0%,#2c5458 100%)", "#8ccac8", "#3a352f")]
         [InlineData("delirium", "linear-gradient(90deg,#641d25 0%,#2f2853 100%)", "#f29200", "#343344")]
-        [InlineData("malaise", "linear-gradient(90deg,#563343 0%,#365b58 100%)", "#ffb4c6", "#232a2b")]
         public void AddedPalettesUseTheApprovedThemeBrushValues(string theme, string background, string primary, string pane)
         {
             string html = BuildCalendar();

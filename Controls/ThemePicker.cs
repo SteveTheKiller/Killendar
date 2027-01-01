@@ -12,9 +12,9 @@ using Killendar.Shell;
 namespace Killendar.Controls
 {
     /// <summary>
-    /// Canonical KillerPDF-style theme picker: a radio-row ContextMenu listing all thirteen themes,
+    /// Canonical KillerPDF-style theme picker: a radio-row ContextMenu listing all eleven themes,
     /// with ONE vertical accent strip beside the list, repainted for whichever accent-capable
-    /// family (Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised, Sepulchre) is selected, and the switches for Film Grain and the Killer
+    /// family (all but Decay) is selected, and the switches for Film Grain and the Killer
     /// icons under both columns.
     /// Each accent is a radio option with a screen reader name, reachable by Tab and the arrow
     /// keys.
@@ -30,8 +30,8 @@ namespace Killendar.Controls
     {
         private static readonly Theme[] Themes =
         [
-            Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Exposure, Theme.Bruised, Theme.Mourning, Theme.Sepulchre,
-            Theme.Ectoplasm, Theme.Decay, Theme.Malaise, Theme.Delirium
+            Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Exposure, Theme.Bruised, Theme.Mourning, Theme.Delirium,
+            Theme.Sepulchre, Theme.Decay
         ];
 
         // 7 gap from the divider, the 26px pill and its 2px right margin, with no slack, so the
@@ -389,6 +389,13 @@ namespace Killendar.Controls
                                 new GradientStop(Color.FromRgb((byte)(own.Color.R * 0.84), (byte)(own.Color.G * 0.84), (byte)(own.Color.B * 0.84)), 1),
                             },
                         };
+                    // Delirium selects in a second color too, and its windows go from one color to another. A pill shows both, from top to bottom.
+                    else if (family == Theme.Delirium && palette["BackgroundBrush"] is LinearGradientBrush window)
+                    {
+                        var both = new LinearGradientBrush { StartPoint = Killendar.Services.GradientPoint.At(0, 0), EndPoint = Killendar.Services.GradientPoint.At(0, 1) };
+                        foreach (var stop in window.GradientStops) both.GradientStops.Add(new GradientStop(stop.Color, stop.Offset));
+                        brush = both;
+                    }
                     else if (palette["SelectionBg"] is Brush selection) brush = selection.CloneCurrentValue();
                 }
                 catch { /* accent file not present: the flat swatch color stands */ }
@@ -432,6 +439,11 @@ namespace Killendar.Controls
             [
                 (Accent.Red, "#D197A1"), (Accent.Orange, "#DBA682"), (Accent.Yellow, "#DBCD88"), (Accent.Green, "#9CB999"),
                 (Accent.Teal, "#99CEC2"), (Accent.Blue, "#9EC5E1"), (Accent.Purple, "#AEA3C3"), (Accent.Magenta, "#C89EC3")
+            ],
+            Theme.Delirium =>
+            [
+                (Accent.Red, "#641D25"), (Accent.Orange, "#6E3A0C"), (Accent.Yellow, "#73510A"), (Accent.Green, "#0E4B31"),
+                (Accent.Teal, "#365B58"), (Accent.Blue, "#17326F"), (Accent.Purple, "#5E1764"), (Accent.Magenta, "#6E144C")
             ],
             Theme.Sepulchre =>
             [

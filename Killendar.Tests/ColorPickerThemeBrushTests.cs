@@ -10,7 +10,7 @@ using Xunit;
 
 namespace Killendar.Tests
 {
-    /// <summary>Decay, Delirium, Ectoplasm, Malaise and Sepulchre paint their surfaces with
+    /// <summary>Decay, Delirium and Sepulchre paint their surfaces with
     /// gradients, and Bruised its panes. The picker read every theme brush as a
     /// SolidColorBrush, so opening it (or arming Replace) under those themes threw.</summary>
     [Collection("Calendar settings")]

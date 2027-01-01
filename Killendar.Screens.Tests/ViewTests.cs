@@ -185,7 +185,7 @@ namespace Killendar.Screens.Tests
         [InlineData("Dark", "EnUS")]
         [InlineData("Light", "EnUS")]
         [InlineData("TrashPolka", "EnUS")]
-        [InlineData("Malaise", "Ar")]
+        [InlineData("Delirium", "Ar")]
         [InlineData("98SE", "EnUS")]
         public Task ThePeriodsNameStandsOnAStroke(string theme, string language) => Phone.Run(phone =>
         {

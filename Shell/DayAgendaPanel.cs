@@ -202,7 +202,7 @@ namespace Killendar.Shell
             if (_agendaHighlight == ev.Id)
             {
                 wrap.SetResourceReference(Border.BackgroundProperty, "SelectionBg");
-                // The highlight fill and its foreground are one state. Ectoplasm deliberately
+                // The highlight fill and its foreground are one state. Delirium in purple
                 // pairs yellow with near-black SelectionFg, so leaving the time/details on their
                 // resting white/muted brushes made "all day" disappear into the selection.
                 time.SetResourceReference(TextBlock.ForegroundProperty, "SelectionFg");

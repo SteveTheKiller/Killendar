@@ -103,7 +103,7 @@ namespace Killendar.Screens.Tests
         [InlineData("Black", "Red")]
         [InlineData("98SE", "Blue")]
         [InlineData("TrashPolka", "Red")]
-        [InlineData("Ectoplasm", "Green")]
+        [InlineData("Delirium", "Purple")]
         public Task EveryThemeDrawsTheMonth(string theme, string accent) => Phone.Run(async phone =>
         {
             if (theme == "TrashPolka") await Task.Delay(1500);   // its ink is drawn on another thread

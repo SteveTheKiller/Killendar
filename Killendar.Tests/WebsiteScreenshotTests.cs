@@ -165,7 +165,7 @@ namespace Killendar.Tests
                 status.Text = status.Text.Replace(EventStore.DataDir, @"C:\Users\Pat\Documents\Killendar");
                 s.Overlays.Add((content, size => Centered(s, size)));
             }),
-            new("10", "date-settings-malaise", Theme.Malaise, null, 1440, 900, s =>
+            new("10", "date-settings-delirium-teal", Theme.Delirium, Accent.Teal, 1440, 900, s =>
             {
                 s.Calendar.SelectView("Week");
                 s.Calendar.GoTo(Today);
@@ -185,7 +185,7 @@ namespace Killendar.Tests
                 s.Calendar.SelectView("Year");
                 s.Calendar.GoTo(Today);
             }),
-            new("14", "app-settings-delirium", Theme.Delirium, null, 1080, 830, s =>
+            new("14", "app-settings-delirium-red", Theme.Delirium, Accent.Red, 1080, 830, s =>
             {
                 s.Calendar.SelectView("Month");
                 s.Calendar.GoTo(Today);
@@ -199,7 +199,7 @@ namespace Killendar.Tests
                 SetField(s.Window, "_appSettings", null);
                 s.Overlays.Add((ShowAside(dialog), size => Centered(s, size)));
             }, Labels: "Under", SidebarRight: true),
-            new("15", "appointment-card-ectoplasm", Theme.Ectoplasm, null, 1060, 800, s =>
+            new("15", "appointment-card-delirium-purple", Theme.Delirium, Accent.Purple, 1060, 800, s =>
             {
                 s.Calendar.SelectView("Month");
                 s.Calendar.GoTo(Today);

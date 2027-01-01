@@ -85,10 +85,7 @@ namespace Killendar.Services
             // pane, and Saturday/Sunday receive one dark wash. Earlier versions alternated accent
             // strengths by display column, which arbitrarily made Tuesday and Thursday dark and
             // produced five apparent shades once selection/today were added.
-            SolidColorBrush? calendarAccent = theme == Theme.Ectoplasm
-                ? d["InputBorderBrush"] as SolidColorBrush
-                : d["PrimaryBrush"] as SolidColorBrush;
-            if (calendarAccent != null)
+            if (d["PrimaryBrush"] is SolidColorBrush)
             {
                 byte weekend = se98 ? (byte)24 : (byte)56;
                 d["CalendarEvenColumnBrush"] = Brushes.Transparent;

@@ -53,7 +53,7 @@ namespace Killendar.Tests
             Assert.Empty(sentences.Where(t => !t.Text.Value.EndsWith(" ") || !IsKept(t.Text)).Select(t => t.File));
         }
 
-        // Some names are the same word in another language (Delirium, Malaise), but no language takes all of them from English.
+        // Some names are the same word in another language (Delirium), but no language takes all of them from English.
         [Fact]
         public void ThemeNamesAreInTheLanguageOfTheFile()
         {

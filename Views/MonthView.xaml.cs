@@ -581,7 +581,7 @@ namespace Killendar.Views
 
             // The foreground follows the CELL STATE in ApplyRest/ApplyPointerState. It cannot be
             // chosen from isToday alone: today loses its fill while another day is selected, and
-            // every selected non-today cell gains that fill. Ectoplasm exposed both failures at
+            // every selected non-today cell gains that fill. Delirium in purple shows both failures at
             // once because its SelectionFg is intentionally near-black against yellow.
             var dayNum = CalendarChrome.Text(
                 date.Day.ToString(),

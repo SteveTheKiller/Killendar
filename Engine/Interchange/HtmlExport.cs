@@ -31,11 +31,11 @@ namespace Killendar.Services
         /// <summary>The key of the theme the host is wearing, "dark" when it has none.</summary>
         internal static Func<string> ThemeKey { get; set; } = () => "dark";
 
-        /// <summary>The page's key for a theme and its accent. Bruised, Mourning and Sepulchre have one for each of their colors, and
-        /// the plain one is red in Bruised, lavender in Mourning and teal in Sepulchre.</summary>
+        /// <summary>The page's key for a theme and its accent. Bruised, Mourning, Delirium and Sepulchre have one for each of their colors,
+        /// and the plain one is red in Bruised and Delirium, lavender in Mourning and teal in Sepulchre.</summary>
         internal static string KeyOf(string theme, string accent) =>
             theme is "98SE" or "SE98" ? "se98"
-            : theme == "Bruised" && accent != "Red" || theme == "Mourning" && accent != "Purple" || theme == "Sepulchre" && accent != "Teal" ? (theme + "-" + accent).ToLowerInvariant()
+            : theme is "Bruised" or "Delirium" && accent != "Red" || theme == "Mourning" && accent != "Purple" || theme == "Sepulchre" && accent != "Teal" ? (theme + "-" + accent).ToLowerInvariant()
             : theme.ToLowerInvariant();
 
         public static void ExportToFile(List<CalendarEvent> events, DateTime from, DateTime toExclusive, string path,
@@ -386,7 +386,6 @@ namespace Killendar.Services
             new("trashpolka", "#000000", "#333333", "#D7263D", "#e0e0e0", "#a3a3a3", "#858585", "#2e2e2e", "#161616"),
             // Exposure without its film, which is an app-only paint as well.
             new("exposure", "#150D0A", "#261812", "#F26727", "#F6EAD8", "#C9B698", "#A08F76", "#42291F", "#100907"),
-            new("ectoplasm", "linear-gradient(90deg,#5e1764 0%,#25232b 100%)", "#314548", "#ead900", "#f4f4f0", "#d7d7cf", "#b4b6b1", "#109fa3", "#293c3f"),
             new("decay", "linear-gradient(90deg,#3b3f46 0%,#50564b 100%)", "#514e48", "#d1c8aa", "#f2f4f3", "#d8cfb5", "#cdc7bd", "#6b705c", "#403f3b"),
             .. Mourning.Select(color => color.Window),
             // In Sepulchre the color is in the page's fade and the accent. The plain one is teal.
@@ -398,9 +397,19 @@ namespace Killendar.Services
             Sepulchre("sepulchre-blue", "#334e71", "#9bc2f6"),
             Sepulchre("sepulchre-purple", "#53436e", "#cbb5f5"),
             Sepulchre("sepulchre-magenta", "#683c56", "#f3a9d3"),
-            new("delirium", "linear-gradient(90deg,#641d25 0%,#2f2853 100%)", "#3e3c50", "#f29200", "#f4f4f0", "#d7d7cf", "#b4b6b1", "#8e101c", "#343344"),
-            new("malaise", "linear-gradient(90deg,#563343 0%,#365b58 100%)", "#3f4947", "#ffb4c6", "#f2f4f3", "#d8cfb5", "#cec8bd", "#4a5154", "#232a2b"),
+            // In Delirium each color is a pair, with a calendar and an accent of its own. The plain one is red.
+            Delirium("delirium", "#641d25", "#2f2853", "#3e3c50", "#f29200", "#b4b6b1", "#8e101c", "#343344"),
+            Delirium("delirium-orange", "#6e3a0c", "#182c52", "#343e50", "#35d3c6", "#c0c2bd", "#844917", "#2b3546"),
+            Delirium("delirium-yellow", "#73510a", "#47234f", "#443b4a", "#8ccdff", "#cbcdc8", "#886114", "#3b3241"),
+            Delirium("delirium-green", "#0e4b31", "#522d16", "#35433d", "#ff8269", "#c7c9c4", "#1a5d3f", "#2c3a34"),
+            new("delirium-teal", "linear-gradient(90deg,#563343 0%,#365b58 100%)", "#3f4947", "#ffb199", "#f2f4f3", "#d8cfb5", "#cec8bd", "#4a5154", "#232a2b"),
+            Delirium("delirium-blue", "#17326f", "#561430", "#41384f", "#ff93c4", "#babcb7", "#224287", "#382f45"),
+            Delirium("delirium-purple", "#5e1764", "#004a4c", "#314548", "#ead900", "#d4d6d1", "#109fa3", "#293c3f"),
+            Delirium("delirium-magenta", "#6e144c", "#40430f", "#404335", "#c6f135", "#cdcfca", "#85215e", "#373a2c"),
         ];
+
+        private static ReportTheme Delirium(string key, string from, string to, string surface, string accent, string dim, string border, string outside) =>
+            new(key, "linear-gradient(90deg," + from + " 0%," + to + " 100%)", surface, accent, "#f4f4f0", "#d7d7cf", dim, border, outside);
 
         private static ReportTheme Sepulchre(string key, string fade, string accent) =>
             new(key, "linear-gradient(90deg,#25282b 0%," + fade + " 100%)", "#454039", accent, "#f4f4f0", "#d7d7cf", "#bdbfba", "#835a30", "#3a352f");
@@ -451,18 +460,17 @@ namespace Killendar.Services
             string Accent(string color, string english) => $"['{color}','{Name("Str_Color_" + english, english)}']";
             b.Append("var THEMES=[").Append(string.Join(",", Theme("dark", "Dark", "#3a3a3a"), Theme("light", "Light", "#e8e8e8"),
                 Theme("black", "Black", "#000000"), Theme("se98", "98SE", "#c0c0c0"), Theme("trashpolka", "Trash Polka", "#121212"), Theme("exposure", "Exposure", "#42291F"),
-                Theme("bruised", "Bruised", "#4a1f20"), Theme("mourning", "Mourning", "#69607c"), Theme("sepulchre", "Sepulchre", "#454039"),
-                Theme("ectoplasm", "Ectoplasm", "#314548"), Theme("decay", "Decay", "#514e48"), Theme("malaise", "Malaise", "#3f4947"),
-                Theme("delirium", "Delirium", "#3e3c50"))).AppendLine("];");
+                Theme("bruised", "Bruised", "#4a1f20"), Theme("mourning", "Mourning", "#69607c"), Theme("delirium", "Delirium", "#3e3c50"),
+                Theme("sepulchre", "Sepulchre", "#454039"), Theme("decay", "Decay", "#514e48"))).AppendLine("];");
             (string Color, string Name)[] accents = [("#DD504B", "Red"), ("#E8962C", "Orange"), ("#EAD900", "Yellow"), ("#1ea54c", "Green"),
                 ("#1FB8A8", "Teal"), ("#50AEE8", "Blue"), ("#B982E3", "Purple"), ("#FF6CD1", "Magenta")];
             // The themes whose color is the page's: what a click on each color opens.
             string Own(string theme) => theme.ToLowerInvariant() + ":{" + string.Join(",", accents.Select(a => $"'{a.Color}':'{KeyOf(theme, a.Name)}'")) + "}";
-            b.Append("var OWN={").Append(Own("Bruised")).Append(',').Append(Own("Mourning")).Append(',').Append(Own("Sepulchre")).AppendLine("};");
-            b.AppendLine("var OLD={blood:'bruised',greed:'bruised-green',cyanotic:'bruised-blue'};");   // what a reader saved in an older page
+            b.Append("var OWN={").Append(Own("Bruised")).Append(',').Append(Own("Mourning")).Append(',').Append(Own("Delirium")).Append(',').Append(Own("Sepulchre")).AppendLine("};");
+            b.AppendLine("var OLD={blood:'bruised',greed:'bruised-green',cyanotic:'bruised-blue',malaise:'delirium-teal',ectoplasm:'delirium-purple'};");   // what a reader saved in an older page
             b.AppendLine("function ownColor(t){for(var f in OWN)for(var c in OWN[f])if(OWN[f][c]===t)return {theme:f,color:c};return null}");
             // The color each of them had last, which its button opens.
-            b.AppendLine("var theme=DEFAULT_THEME,accent=null,last={bruised:'bruised',mourning:'mourning',sepulchre:'sepulchre'},first=ownColor(DEFAULT_THEME);if(first)last[first.theme]=DEFAULT_THEME;");
+            b.AppendLine("var theme=DEFAULT_THEME,accent=null,last={bruised:'bruised',mourning:'mourning',delirium:'delirium',sepulchre:'sepulchre'},first=ownColor(DEFAULT_THEME);if(first)last[first.theme]=DEFAULT_THEME;");
             b.AppendLine("var sw=document.getElementById('themesw'),asw=document.getElementById('accentsw');");
             b.AppendLine("function mark(k,name,value){for(var i=0;i<k.length;i++){var active=k[i].getAttribute(name)===value;k[i].className=active?'active':'';k[i].setAttribute('aria-pressed',String(active));}}");
             // Such a theme has its own color, and the accent picked for the other themes waits.
