@@ -57,7 +57,7 @@ namespace Killendar.Tests
             // After the move the app configures the family engine first; before it there is no hook.
             assembly.GetType("Killendar.Services.AppTheme")?.GetMethod("Configure", any)?.Invoke(null, null);
 
-            var create = typeof(ThemeManager).GetMethod("CreateDictionary", any);
+            var create = typeof(ThemeManager).GetMethod("CreateDictionary", any, null, new[] { typeof(Theme), typeof(Accent) }, null);
             var load = typeof(ThemeManager).GetMethod("LoadDict", any)!;
             var lines = new List<string>();
             foreach (Theme theme in Enum.GetValues(typeof(Theme)))

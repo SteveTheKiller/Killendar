@@ -74,7 +74,8 @@ namespace Killendar.Tests
         /// <summary>Invokes a static method of a kit type, asserting it exists.</summary>
         public static object? CallStatic(Type type, string name, params object?[] args)
         {
-            var method = type.GetMethod(name, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            var method = Array.Find(type.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic),
+                one => one.Name == name && one.GetParameters().Length == args.Length);   // some have a second form with more of them
             Assert.True(method != null, type.Name + "." + name + " does not exist.");
             return method!.Invoke(null, args);
         }
