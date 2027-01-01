@@ -6,32 +6,35 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.1.0] - Unreleased
 
-2.1.0 gives Killendar a new look with new icons on Windows, Linux and Android, adds Dutch and Thai, and keeps sync from losing a change when a PC's disk was copied.
+2.1.0 gives Killendar a new look with new icons, adds the Exposure theme, Dutch and Thai, and keeps sync from losing a change when a PC's disk was copied.
 
 ### Fixed
 
-- A PC whose disk was copied no longer syncs twice as the same device, where one of two changes could be lost without a word. One of them now asks or stops first, and can then be added as a new device.
-- Damaged data from one device no longer stops sync on the others. The Sync window names the device it came from.
+- After a PC's disk was copied, sync no longer loses one of two changes without a word. One of the two PCs asks or stops first, and can be added as a new device.
+- Damaged data from one device no longer stops sync on the others, and the Sync window names that device.
+- On Windows, Killendar starts without the graphics card when its driver hangs, instead of staying invisible.
 - On Linux, the sync keys stay protected when the key ring isn't available for a moment.
-- On Windows, when the graphics driver hangs as Killendar starts, it starts again without the graphics card instead of staying invisible.
-- In Arabic, Hebrew, Persian and Urdu, dates, times and device names stand in the right order in the Sync window and on Android. In Urdu, 9 AM no longer reads AM 9.
-- On Windows, languages in other scripts, such as Chinese, Arabic and Hindi, no longer look oversized in the toolbar and the footer, in every theme but 98SE. In German at 125 percent, the Sync window keeps its Close button.
-- In the Killendars window, F2, Enter and Delete work on the highlighted calendar without a click first. On Linux, Copy file says so when it fails.
+- On Linux, long text in an appointment's description wraps onto the next line.
+- In the Killendars window, F2, Enter and Delete work on the highlighted calendar right away. On Linux, Copy file says when it fails.
+- In Arabic, Hebrew, Persian and Urdu, dates, times and device names stand in the right order in the Sync window and on Android.
+- On Windows, Chinese, Arabic, Hindi and other scripts no longer look oversized in the toolbar and footer.
 - On Windows, a window that opens maximized shows the Restore button right away, and lines stay sharp when the display scaling changes.
 
 ### Changed
 
-- In every theme but 98SE, buttons, tabs, icons and appointments look cut from paper by hand, and headings and the app's name stand on a brush stroke. Corners are square, and the text on an appointment is black or white, whichever reads better.
-- On Windows and Linux, the icons beside the calendar are larger, and a click above them opens or closes the panel. Right-click there, or press Alt+Shift+Plus or Minus, to pick one of three sizes.
-- On Android, the icons in the side panel are about twice as large and stand further apart. The lock and the list of calendars are now among them.
-- In every theme but 98SE, each month in the year view stands on a card of its own. On Windows and Linux, the keyboard under F1 says on each key what it does.
+- In every theme but 98SE, buttons, tabs, icons, appointments and the months of the year view look cut from paper by hand, and headings stand on a brush stroke. 98SE keeps its look, with a larger icon and name in the title bar.
+- The app's icon and name are one piece, and the app and file icons have a wider white border.
+- On Windows and Linux, the icons beside the calendar are larger and come in three sizes, with a right-click or Alt+Shift+Plus and Minus. A click above them opens or closes the panel.
+- On Android, the side panel's icons are about twice as large, and the lock and the list of calendars are among them.
+- The Sync window says in short lines what went wrong and which button helps.
+- On Windows and Linux, the keyboard under F1 says on each key what it does.
 - On Windows and Linux, right-click cards and menus grow with the app size.
 
 ### Added
 
-- Dutch and Thai, which makes 30 languages.
 - Exposure, a theme that looks like a damaged strip of film, in eight colors.
-- On Windows and Linux, the shortcuts every Killer Tools app has: Alt+Shift+K opens the themes, Alt+Shift+J the languages, Alt+Shift+Y the Sync window and Shift+F12 the release notes. Ctrl+Q quits, Ctrl+Shift+Z is Redo too, and Ctrl+Shift+U locks as Ctrl+L does.
+- Dutch and Thai, which makes 30 languages.
+- On Windows and Linux, shortcuts for the themes (Alt+Shift+K), languages (Alt+Shift+J), Sync window (Alt+Shift+Y), release notes (Shift+F12) and quitting (Ctrl+Q). Ctrl+Shift+Z also redoes, and Ctrl+Shift+U also locks.
 
 ## [2.0.2] - 2026-12-28
 

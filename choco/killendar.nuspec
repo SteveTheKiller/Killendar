@@ -28,7 +28,7 @@
 - Search, undo, restore deleted appointments for 30 days, and keep daily backups that are checked
 - Set time zones per appointment, work hours, templates, and your own color categories
 - Sync between Windows, Linux, and Android, end-to-end encrypted, and off until you turn it on
-- Fourteen themes and thirty languages
+- Fifteen themes and thirty languages
 - Also runs on Linux and Android
 - Installs for your account or for all users, or runs portable, as one EXE with no separate runtime to install, and uninstalling keeps your appointments
 - GPLv3. Sync pairs your devices with a code, and everything is encrypted before it leaves them. Without sync, the only connection Killendar makes on its own is an update check, which can be turned off

@@ -14,6 +14,7 @@ Killendar is a free, open-source calendar for Windows, Linux, and Android. Each 
 - Pair a device with a code, and get everything back with a recovery code
 - Lock a calendar with a password and AES-256 encryption
 - Lock it automatically when you step away
+- Unlock it with your fingerprint on Android
 - Type "lunch with Dave fri 12:30 at Mel's" to start an appointment
 - Find open time across your calendars and book it
 - Repeat appointments by day, week, month, or year
@@ -22,7 +23,7 @@ Killendar is a free, open-source calendar for Windows, Linux, and Android. Each 
 - Get reminders you can snooze, even from the tray
 - Keep separate calendars for work, family, and on-call
 - Show several calendars side by side, each in its own color
-- Edit in a side panel, with location, notes, and attendees
+- Edit in a side panel, with notes, attendees, and a location you can look up
 - Drag appointments to another time or day, or move them by keyboard
 - See overlapping appointments side by side
 - Sort appointments into your own color categories
@@ -42,12 +43,14 @@ Killendar is a free, open-source calendar for Windows, Linux, and Android. Each 
 - Export your calendar as a web page, ready to print
 - Run it portable or install it, for yourself or everyone
 - Make the whole app larger, or only the icons beside the calendar
+- Hide those icons until the mouse comes near
+- See Killer icons in the file picker, or your system's own
 - Use it by keyboard, with a shortcut map on F1
 - Use it with a screen reader
 - Add and list appointments from the command line
 - Check the app's signature and look for updates from the app
 - Copy a support report without your appointments in it
-- 15 themes with accent colors, Killer file icons, and animations you can turn off
+- 15 themes with accent colors, and animations you can turn off
 - 30 languages, including right-to-left ones
 
 ## Screenshots
