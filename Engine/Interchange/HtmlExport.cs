@@ -31,9 +31,12 @@ namespace Killendar.Services
         /// <summary>The key of the theme the host is wearing, "dark" when it has none.</summary>
         internal static Func<string> ThemeKey { get; set; } = () => "dark";
 
-        /// <summary>The page's key for a theme and its accent. Bruised has one for each of its colors, and the plain one is red.</summary>
+        /// <summary>The page's key for a theme and its accent. Bruised and Sepulchre have one for each of their colors, and the
+        /// plain one is red in Bruised and teal in Sepulchre.</summary>
         internal static string KeyOf(string theme, string accent) =>
-            theme is "98SE" or "SE98" ? "se98" : theme == "Bruised" && accent != "Red" ? "bruised-" + accent.ToLowerInvariant() : theme.ToLowerInvariant();
+            theme is "98SE" or "SE98" ? "se98"
+            : theme == "Bruised" && accent != "Red" || theme == "Sepulchre" && accent != "Teal" ? (theme + "-" + accent).ToLowerInvariant()
+            : theme.ToLowerInvariant();
 
         public static void ExportToFile(List<CalendarEvent> events, DateTime from, DateTime toExclusive, string path,
                                         HtmlOptions? options = null)
@@ -359,10 +362,21 @@ namespace Killendar.Services
             new("ectoplasm", "linear-gradient(90deg,#5e1764 0%,#25232b 100%)", "#314548", "#ead900", "#f4f4f0", "#d7d7cf", "#b4b6b1", "#109fa3", "#293c3f"),
             new("decay", "linear-gradient(90deg,#3b3f46 0%,#50564b 100%)", "#514e48", "#d1c8aa", "#f2f4f3", "#d8cfb5", "#cdc7bd", "#6b705c", "#403f3b"),
             new("mourning", "#3b3642", "#34373e", "#ffa9bd", "#f4f4f0", "#d7d7cf", "#b4b6b1", "#756b79", "#554c5d"),
-            new("sepulchre", "linear-gradient(90deg,#25282b 0%,#2c5458 100%)", "#454039", "#8ccac8", "#f4f4f0", "#d7d7cf", "#bdbfba", "#835a30", "#3a352f"),
+            // In Sepulchre the color is in the page's fade and the accent. The plain one is teal.
+            Sepulchre("sepulchre-red", "#713a39", "#fea9a5"),
+            Sepulchre("sepulchre-orange", "#783900", "#ffac76"),
+            Sepulchre("sepulchre-yellow", "#5f4900", "#efd55f"),
+            Sepulchre("sepulchre-green", "#355538", "#97cd9c"),
+            Sepulchre("sepulchre", "#2c5458", "#8ccac8"),
+            Sepulchre("sepulchre-blue", "#334e71", "#9bc2f6"),
+            Sepulchre("sepulchre-purple", "#53436e", "#cbb5f5"),
+            Sepulchre("sepulchre-magenta", "#683c56", "#f3a9d3"),
             new("delirium", "linear-gradient(90deg,#641d25 0%,#2f2853 100%)", "#3e3c50", "#f29200", "#f4f4f0", "#d7d7cf", "#b4b6b1", "#8e101c", "#343344"),
             new("malaise", "linear-gradient(90deg,#563343 0%,#365b58 100%)", "#3f4947", "#ffb4c6", "#f2f4f3", "#d8cfb5", "#cec8bd", "#4a5154", "#232a2b"),
         ];
+
+        private static ReportTheme Sepulchre(string key, string fade, string accent) =>
+            new(key, "linear-gradient(90deg,#25282b 0%," + fade + " 100%)", "#454039", accent, "#f4f4f0", "#d7d7cf", "#bdbfba", "#835a30", "#3a352f");
 
         /// <summary>One html.theme-X variable block per palette, built without interpolation so
         /// the braces stay readable (KillerScan's approach, for KillerScan's reason).</summary>
@@ -397,25 +411,29 @@ namespace Killendar.Services
             string Accent(string color, string english) => $"['{color}','{Name("Str_Color_" + english, english)}']";
             b.Append("var THEMES=[").Append(string.Join(",", Theme("dark", "Dark", "#3a3a3a"), Theme("light", "Light", "#e8e8e8"),
                 Theme("black", "Black", "#000000"), Theme("se98", "98SE", "#c0c0c0"), Theme("trashpolka", "Trash Polka", "#121212"), Theme("exposure", "Exposure", "#42291F"),
-                Theme("bruised", "Bruised", "#4a1f20"),
+                Theme("bruised", "Bruised", "#4a1f20"), Theme("mourning", "Mourning", "#34373e"), Theme("sepulchre", "Sepulchre", "#454039"),
                 Theme("ectoplasm", "Ectoplasm", "#314548"), Theme("decay", "Decay", "#514e48"), Theme("malaise", "Malaise", "#3f4947"),
-                Theme("sepulchre", "Sepulchre", "#454039"), Theme("delirium", "Delirium", "#3e3c50"), Theme("mourning", "Mourning", "#34373e"))).AppendLine("];");
-            b.AppendLine("var BRUISED={'#DD504B':'bruised','#E8962C':'bruised-orange','#EAD900':'bruised-yellow','#1ea54c':'bruised-green','#1FB8A8':'bruised-teal','#50AEE8':'bruised-blue','#B982E3':'bruised-purple','#FF6CD1':'bruised-magenta'};");
+                Theme("delirium", "Delirium", "#3e3c50"))).AppendLine("];");
+            (string Color, string Name)[] accents = [("#DD504B", "Red"), ("#E8962C", "Orange"), ("#EAD900", "Yellow"), ("#1ea54c", "Green"),
+                ("#1FB8A8", "Teal"), ("#50AEE8", "Blue"), ("#B982E3", "Purple"), ("#FF6CD1", "Magenta")];
+            // The themes whose color is the page's: what a click on each color opens.
+            string Own(string theme) => theme.ToLowerInvariant() + ":{" + string.Join(",", accents.Select(a => $"'{a.Color}':'{KeyOf(theme, a.Name)}'")) + "}";
+            b.Append("var OWN={").Append(Own("Bruised")).Append(',').Append(Own("Sepulchre")).AppendLine("};");
             b.AppendLine("var OLD={blood:'bruised',greed:'bruised-green',cyanotic:'bruised-blue'};");   // what a reader saved in an older page
-            b.AppendLine("function bruisedColor(t){for(var c in BRUISED)if(BRUISED[c]===t)return c;return null}");
-            b.AppendLine("var theme=DEFAULT_THEME,accent=null,bruise=bruisedColor(DEFAULT_THEME)?DEFAULT_THEME:'bruised';");
+            b.AppendLine("function ownColor(t){for(var f in OWN)for(var c in OWN[f])if(OWN[f][c]===t)return {theme:f,color:c};return null}");
+            // The color each of them had last, which its button opens.
+            b.AppendLine("var theme=DEFAULT_THEME,accent=null,last={bruised:'bruised',sepulchre:'sepulchre'},first=ownColor(DEFAULT_THEME);if(first)last[first.theme]=DEFAULT_THEME;");
             b.AppendLine("var sw=document.getElementById('themesw'),asw=document.getElementById('accentsw');");
             b.AppendLine("function mark(k,name,value){for(var i=0;i<k.length;i++){var active=k[i].getAttribute(name)===value;k[i].className=active?'active':'';k[i].setAttribute('aria-pressed',String(active));}}");
-            // Bruised has its own color, and the accent picked for the other themes waits.
-            b.AppendLine("function showAccent(){var own=bruisedColor(theme),s=document.documentElement.style;if(accent&&!own)s.setProperty('--accent',accent);else s.removeProperty('--accent');mark(asw.children,'data-c',own||accent);}");
-            b.AppendLine("function setTheme(t){t=OLD[t]||t;if(!bruisedColor(t)&&!THEMES.some(function(a){return a[0]===t}))t=DEFAULT_THEME;theme=t;var own=bruisedColor(t);if(own)bruise=t;document.documentElement.className='theme-'+t;try{localStorage.setItem('kdTheme',t)}catch(e){}mark(sw.children,'data-t',own?'bruised':t);showAccent();}");
-            b.AppendLine("THEMES.forEach(function(a){var x=document.createElement('button');x.type='button';x.title=a[1];x.setAttribute('aria-label',a[1]);x.setAttribute('aria-pressed','false');x.setAttribute('data-t',a[0]);x.style.background=a[2];x.onclick=function(){setTheme(a[0]==='bruised'?bruise:a[0])};sw.appendChild(x);});");
+            // Such a theme has its own color, and the accent picked for the other themes waits.
+            b.AppendLine("function showAccent(){var own=ownColor(theme),s=document.documentElement.style;if(accent&&!own)s.setProperty('--accent',accent);else s.removeProperty('--accent');mark(asw.children,'data-c',own?own.color:accent);}");
+            b.AppendLine("function setTheme(t){t=OLD[t]||t;if(!ownColor(t)&&!THEMES.some(function(a){return a[0]===t}))t=DEFAULT_THEME;theme=t;var own=ownColor(t);if(own)last[own.theme]=t;document.documentElement.className='theme-'+t;try{localStorage.setItem('kdTheme',t)}catch(e){}mark(sw.children,'data-t',own?own.theme:t);showAccent();}");
+            b.AppendLine("THEMES.forEach(function(a){var x=document.createElement('button');x.type='button';x.title=a[1];x.setAttribute('aria-label',a[1]);x.setAttribute('aria-pressed','false');x.setAttribute('data-t',a[0]);x.style.background=a[2];x.onclick=function(){setTheme(last[a[0]]||a[0])};sw.appendChild(x);});");
             b.AppendLine("var saved=null;try{saved=localStorage.getItem('kdTheme')}catch(e){}");
             b.AppendLine("setTheme(saved);");
-            b.Append("var ACCENTS=[").Append(string.Join(",", Accent("#DD504B", "Red"), Accent("#E8962C", "Orange"), Accent("#EAD900", "Yellow"),
-                Accent("#1ea54c", "Green"), Accent("#1FB8A8", "Teal"), Accent("#50AEE8", "Blue"), Accent("#B982E3", "Purple"), Accent("#FF6CD1", "Magenta"))).AppendLine("];");
+            b.Append("var ACCENTS=[").Append(string.Join(",", accents.Select(a => Accent(a.Color, a.Name)))).AppendLine("];");
             b.AppendLine("function setAccent(c){if(!ACCENTS.some(function(a){return a[0]===c}))c=null;accent=c;try{if(c)localStorage.setItem('kdAccent',c);else localStorage.removeItem('kdAccent')}catch(e){}showAccent();}");
-            b.AppendLine("ACCENTS.forEach(function(a){var x=document.createElement('button');x.type='button';x.title=a[1];x.setAttribute('aria-label',a[1]);x.setAttribute('aria-pressed','false');x.setAttribute('data-c',a[0]);x.style.background=a[0];x.onclick=function(){if(bruisedColor(theme))setTheme(BRUISED[a[0]]);else setAccent(a[0])};asw.appendChild(x);});");
+            b.AppendLine("ACCENTS.forEach(function(a){var x=document.createElement('button');x.type='button';x.title=a[1];x.setAttribute('aria-label',a[1]);x.setAttribute('aria-pressed','false');x.setAttribute('data-c',a[0]);x.style.background=a[0];x.onclick=function(){var own=ownColor(theme);if(own)setTheme(OWN[own.theme][a[0]]);else setAccent(a[0])};asw.appendChild(x);});");
             b.AppendLine("var savedA=null;try{savedA=localStorage.getItem('kdAccent')}catch(e){}");
             b.AppendLine("setAccent(savedA);");
             return b.ToString();

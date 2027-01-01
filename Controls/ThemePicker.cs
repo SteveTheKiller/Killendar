@@ -14,7 +14,7 @@ namespace Killendar.Controls
     /// <summary>
     /// Canonical KillerPDF-style theme picker: a radio-row ContextMenu listing all thirteen themes,
     /// with ONE vertical accent strip beside the list, repainted for whichever accent-capable
-    /// family (Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised) is selected, and the switches for Film Grain and the Killer
+    /// family (Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised, Sepulchre) is selected, and the switches for Film Grain and the Killer
     /// icons under both columns.
     /// Each accent is a radio option with a screen reader name, reachable by Tab and the arrow
     /// keys.
@@ -30,8 +30,8 @@ namespace Killendar.Controls
     {
         private static readonly Theme[] Themes =
         [
-            Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Exposure, Theme.Bruised, Theme.Ectoplasm, Theme.Decay, Theme.Malaise, Theme.Sepulchre,
-            Theme.Delirium, Theme.Mourning
+            Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Exposure, Theme.Bruised, Theme.Mourning, Theme.Sepulchre,
+            Theme.Ectoplasm, Theme.Decay, Theme.Malaise, Theme.Delirium
         ];
 
         // 7 gap from the divider, the 26px pill and its 2px right margin, with no slack, so the
@@ -427,6 +427,11 @@ namespace Killendar.Controls
             [
                 (Accent.Red, "#CC1A2B"), (Accent.Orange, "#E3701D"), (Accent.Yellow, "#EDD22E"), (Accent.Green, "#138A42"),
                 (Accent.Teal, "#1A8888"), (Accent.Blue, "#1A7DB0"), (Accent.Purple, "#991FE8"), (Accent.Magenta, "#C63288")
+            ],
+            Theme.Sepulchre =>
+            [
+                (Accent.Red, "#8F5654"), (Accent.Orange, "#9D5113"), (Accent.Yellow, "#EDD14D"), (Accent.Green, "#507153"),
+                (Accent.Teal, "#487074"), (Accent.Blue, "#4E6A8F"), (Accent.Purple, "#6E5F8C"), (Accent.Magenta, "#865772")
             ],
             Theme.SE98 =>
             [

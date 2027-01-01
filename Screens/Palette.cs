@@ -12,7 +12,7 @@ namespace Killendar.Screens
     {
         /// <summary>In the order of the Windows app's list.</summary>
         internal static readonly string[] Themes =
-            ["Dark", "Light", "Black", "98SE", "TrashPolka", "Exposure", "Bruised", "Ectoplasm", "Decay", "Malaise", "Sepulchre", "Delirium", "Mourning"];
+            ["Dark", "Light", "Black", "98SE", "TrashPolka", "Exposure", "Bruised", "Mourning", "Sepulchre", "Ectoplasm", "Decay", "Malaise", "Delirium"];
 
         internal static readonly string[] Accents = ["Red", "Orange", "Yellow", "Green", "Teal", "Blue", "Purple", "Magenta"];
 
@@ -76,9 +76,9 @@ namespace Killendar.Screens
         internal double GrainOpacity { get; private set; }
         internal bool GrainHighlightsOnly { get; private set; }
 
-        internal static bool HasAccents(string theme) => theme is "Dark" or "Light" or "Black" or "98SE" or "TrashPolka" or "Exposure" or "Bruised";
+        internal static bool HasAccents(string theme) => theme is "Dark" or "Light" or "Black" or "98SE" or "TrashPolka" or "Exposure" or "Bruised" or "Sepulchre";
 
-        private static string BuiltInAccent(string theme) => theme switch { "TrashPolka" or "Bruised" => "Red", "Exposure" => "Orange", _ => "Green" };
+        private static string BuiltInAccent(string theme) => theme switch { "TrashPolka" or "Bruised" => "Red", "Exposure" => "Orange", "Sepulchre" => "Teal", _ => "Green" };
 
         /// <summary>What the Windows app starts with before anything is chosen (Services/AppTheme.cs).</summary>
         internal static string FirstAccent(string theme) => theme switch { "Dark" or "Black" => "Red", "98SE" => "Blue", _ => BuiltInAccent(theme) };

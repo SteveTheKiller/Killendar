@@ -46,6 +46,21 @@ namespace Killendar.Tests
             Assert.Contains("var OLD={blood:'bruised',greed:'bruised-green',cyanotic:'bruised-blue'};", html);
         }
 
+        // A color of Sepulchre changes the page's fade and the accent. Teal is the theme as it was.
+        [Theory]
+        [InlineData("Red", "sepulchre-red", "#713a39", "#fea9a5"), InlineData("Orange", "sepulchre-orange", "#783900", "#ffac76")]
+        [InlineData("Yellow", "sepulchre-yellow", "#5f4900", "#efd55f"), InlineData("Green", "sepulchre-green", "#355538", "#97cd9c")]
+        [InlineData("Teal", "sepulchre", "#2c5458", "#8ccac8"), InlineData("Blue", "sepulchre-blue", "#334e71", "#9bc2f6")]
+        [InlineData("Purple", "sepulchre-purple", "#53436e", "#cbb5f5"), InlineData("Magenta", "sepulchre-magenta", "#683c56", "#f3a9d3")]
+        public void EachColorOfSepulchreHasAPalette(string accent, string key, string fade, string color)
+        {
+            string html = BuildCalendar();
+            Assert.Equal(key, HtmlExport.KeyOf("Sepulchre", accent));
+            Assert.Contains("html.theme-" + key + "{--bg:linear-gradient(90deg,#25282b 0%," + fade + " 100%);--surface:#454039;--accent:" + color
+                + ";--text:#f4f4f0;--muted:#d7d7cf;--dim:#bdbfba;--border:#835a30;--out:#3a352f;}", html);
+            Assert.Contains(":'" + key + "'", html);
+        }
+
         // The names are the buttons' tooltips and what a screen reader says.
         [Fact]
         public void ThemesAndAccentsHaveTheAppsNamesInItsLanguage()
