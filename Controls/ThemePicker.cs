@@ -377,9 +377,9 @@ namespace Killendar.Controls
                 try
                 {
                     var palette = new ResourceDictionary { Source = new Uri($"pack://application:,,,/{path}") };
-                    // Bruised selects in a cream that is the same in most of its colors, so there a pill shows the color itself,
-                    // shaded as a selection is.
-                    if (family == Theme.Bruised && palette["SelectionAccent"] is SolidColorBrush own)
+                    // Bruised selects in a cream that is the same in most of its colors, and Mourning in a second color. So there a
+                    // pill shows the color itself, which in Mourning is the paper of its table headings, shaded as a selection is.
+                    if ((family == Theme.Bruised ? palette["SelectionAccent"] : family == Theme.Mourning ? palette["TableHeadPaperBrush"] : null) is SolidColorBrush own)
                         brush = new LinearGradientBrush
                         {
                             StartPoint = Killendar.Services.GradientPoint.At(0, 0), EndPoint = Killendar.Services.GradientPoint.At(0, 1),
@@ -427,6 +427,11 @@ namespace Killendar.Controls
             [
                 (Accent.Red, "#CC1A2B"), (Accent.Orange, "#E3701D"), (Accent.Yellow, "#EDD22E"), (Accent.Green, "#138A42"),
                 (Accent.Teal, "#1A8888"), (Accent.Blue, "#1A7DB0"), (Accent.Purple, "#991FE8"), (Accent.Magenta, "#C63288")
+            ],
+            Theme.Mourning =>
+            [
+                (Accent.Red, "#D197A1"), (Accent.Orange, "#DBA682"), (Accent.Yellow, "#DBCD88"), (Accent.Green, "#9CB999"),
+                (Accent.Teal, "#99CEC2"), (Accent.Blue, "#9EC5E1"), (Accent.Purple, "#AEA3C3"), (Accent.Magenta, "#C89EC3")
             ],
             Theme.Sepulchre =>
             [

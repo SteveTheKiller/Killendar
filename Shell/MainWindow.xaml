@@ -357,7 +357,7 @@
                 <icons:PaneShade x:Name="CardShade" Tabs="{Binding ElementName=ViewTabs}" Grid.Row="2" Margin="{Binding Margin, ElementName=ContentPane}" Corners="{Binding CornerRadius, ElementName=ContentPane}" Panel.ZIndex="9"/>
                 <!-- Trash Polka: the card carries the pane ink as a whole (CalendarHost turns it off
                      for the views that paint their own body surface). -->
-                <Border x:Name="ContentPane"
+                <Border theme:PaneColors.On="Pane" x:Name="ContentPane"
                         icons:ThemeMotif.Part="Window" icons:ThemeMotif.BaseBrush="ContentPaneBrush"
                         Grid.Row="2" Background="{DynamicResource ContentPaneBrush}" BorderBrush="{DynamicResource PaneBorderBrush}"
                         BorderThickness="{DynamicResource ContentPaneBaseBorderThickness}"
@@ -1224,7 +1224,7 @@
                                 </TextBlock.Style><Run Text="{DynamicResource Str_About_DescA}"/><Hyperlink NavigateUri="https://killertools.net" RequestNavigate="AboutLink_Navigate" Foreground="{DynamicResource PrimaryBrush}" TextDecorations="{DynamicResource LinkLine}">Killer Tools</Hyperlink><Run Text="{DynamicResource Str_About_DescB}"/></TextBlock>
                             </StackPanel>
 
-                            <Grid x:Name="AboutInfoGrid" MinWidth="280">
+                            <Grid theme:PaneColors.On="Pane" x:Name="AboutInfoGrid" MinWidth="280">
                                 <Border Background="{DynamicResource AboutPanelBrush}" CornerRadius="{DynamicResource ControlCornerRadius}" IsHitTestVisible="False">
                                     <Border.Effect>
                                         <DropShadowEffect Color="Black" BlurRadius="14" ShadowDepth="2" Direction="270" Opacity="{DynamicResource FlyoutShadowOpacity}"/>
@@ -1424,7 +1424,7 @@
 
                         <!-- The notes pane: 4px in from the card, lifted and beveled like the About info pane.
                              Its top margin (About.Extras.cs) leaves the gap above the header's icon below it too. -->
-                        <Grid x:Name="WhatsNewNotes" Grid.Row="2" Margin="4,0,4,4">
+                        <Grid theme:PaneColors.On="Pane" x:Name="WhatsNewNotes" Grid.Row="2" Margin="4,0,4,4">
                             <Border Background="{DynamicResource AboutPanelBrush}" CornerRadius="{DynamicResource ControlCornerRadius}" IsHitTestVisible="False">
                                 <Border.Effect>
                                     <DropShadowEffect Color="Black" BlurRadius="14" ShadowDepth="2" Direction="270" Opacity="{DynamicResource FlyoutShadowOpacity}"/>

@@ -26,7 +26,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 - In every theme but 98SE, buttons, tabs, icons, appointments and the months of the year view look cut from paper by hand, and headings stand on a brush stroke. 98SE keeps its look, with a larger icon and name in the title bar.
 - Blood, Greed and Cyanotic are one theme now, Bruised, with five new colors. Whoever used one of them keeps its color.
-- Sepulchre comes in eight colors. Whoever uses it stays on teal.
+- Mourning and Sepulchre come in eight colors. Sepulchre stays on teal for whoever uses it. Mourning opens in lavender, and its other seven colors have a light window around a dark calendar.
 - The app's icon and name are one piece, and the app and file icons have a wider white border.
 - On Windows and Linux, the icons beside the calendar are larger and come in three sizes, with a right-click or Alt+Shift+Plus and Minus. A click above them opens or closes the panel.
 - On Windows and Linux, the view tabs use the whole title bar. In a narrower window they shrink together, and then move to a row of their own.

@@ -18,7 +18,7 @@ namespace Killendar.Screens
     internal abstract class CalendarView(CalendarPane pane) : Border
     {
         protected CalendarPane Pane { get; } = pane;
-        protected Kit K => Pane.App.Kit;
+        protected Kit K => Pane.App.Kit.Pane;
         protected Words W => Pane.App.Kit.W;
 
         /// <summary>What is shown, for the line at the top.</summary>
@@ -93,7 +93,7 @@ namespace Killendar.Screens
         /// <summary>Where the hours were left, in hours from midnight. At first seven is at the top, with its label.</summary>
         internal double TopHour { get; set; } = 6.8;
 
-        private Kit K => App.Kit;
+        private Kit K => App.Kit.Pane;
         private Words W => App.Kit.W;
 
         /// <summary>The names over the month's columns, from the first day of the week on.</summary>

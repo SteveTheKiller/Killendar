@@ -61,6 +61,26 @@ namespace Killendar.Tests
             Assert.Contains(":'" + key + "'", html);
         }
 
+        // Mourning's window has a color and its calendar is dark, so the page has two sets of words. Lavender is the plain one.
+        [Theory]
+        [InlineData("Purple", "mourning", "#69607c", "#ffffff", "#5f5c66")]
+        [InlineData("Red", "mourning-red", "#d197a1", "#2a181b", "#5e5455"), InlineData("Orange", "mourning-orange", "#dba682", "#291a10", "#5d544f")]
+        [InlineData("Yellow", "mourning-yellow", "#dbcd88", "#221e0d", "#58564e"), InlineData("Green", "mourning-green", "#9cb999", "#162214", "#525851")]
+        [InlineData("Teal", "mourning-teal", "#99cec2", "#0c231f", "#4e5856"), InlineData("Blue", "mourning-blue", "#9ec5e1", "#10202b", "#50575d")]
+        [InlineData("Magenta", "mourning-magenta", "#c89ec3", "#261925", "#5c545b")]
+        public void EachColorOfMourningHasAPaletteForTheWindowAndOneForTheCalendar(string accent, string key, string window, string words, string pane)
+        {
+            string html = BuildCalendar();
+            Assert.Equal(key, HtmlExport.KeyOf("Mourning", accent));
+            Assert.Contains(":'" + key + "'", html);
+            string outside = Regex.Match(html, @"html\.theme-" + key + @"\{([^}]+)\}").Groups[1].Value;
+            Assert.Contains("--bg:" + window + ";", outside);
+            Assert.Contains("--text:" + words + ";", outside);
+            string calendar = Regex.Match(html, @"html\.theme-" + key + @" td:not\(\.out\)[^{]*\{([^}]+)\}").Groups[1].Value;
+            Assert.Contains("--pane:" + pane + ";", calendar);
+            Assert.Contains("--text:#ffffff;", calendar);
+        }
+
         // The names are the buttons' tooltips and what a screen reader says.
         [Fact]
         public void ThemesAndAccentsHaveTheAppsNamesInItsLanguage()
@@ -93,7 +113,7 @@ namespace Killendar.Tests
         [InlineData("se98", "#c0c0c0", "#004f00", "#ffffff")]
         [InlineData("ectoplasm", "linear-gradient(90deg,#5e1764 0%,#25232b 100%)", "#ead900", "#293c3f")]
         [InlineData("decay", "linear-gradient(90deg,#3b3f46 0%,#50564b 100%)", "#d1c8aa", "#403f3b")]
-        [InlineData("mourning", "#3b3642", "#ffa9bd", "#554c5d")]
+        [InlineData("mourning", "#69607c", "#ffddd2", "#69607c")]
         [InlineData("sepulchre", "linear-gradient(90deg,#25282b 0%,#2c5458 100%)", "#8ccac8", "#3a352f")]
         [InlineData("delirium", "linear-gradient(90deg,#641d25 0%,#2f2853 100%)", "#f29200", "#343344")]
         [InlineData("malaise", "linear-gradient(90deg,#563343 0%,#365b58 100%)", "#ffb4c6", "#232a2b")]

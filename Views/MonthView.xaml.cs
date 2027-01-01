@@ -557,6 +557,8 @@ namespace Killendar.Views
             DrawLines(cell, date);
             CalendarKeyboard.MakeDay(cell, date, rows: true);
             cell.Themed(Border.BorderBrushProperty, "CardBorderBrush");
+            // The days of the months beside this one lie on the window and not on the card.
+            if (!inMonth) KillerFamily.Theming.PaneColors.SetOn(cell, "Window");
 
             // Days outside the current month sit back. The SELECTED day - the one the appointment
             // panel is talking about - gets the SelectionBg fill, and today gets it too whenever

@@ -12,7 +12,7 @@ namespace Killendar.Screens.Tests
     /// <summary>The month and the chosen day's appointments under it.</summary>
     public sealed class MonthTests
     {
-        private static void Busy()
+        internal static void Busy()
         {
             Phone.Calendar("Family", null,
                 Phone.At(13, 9, "Breakfast with Dave", place: "Mel's", category: "Orange"), Phone.At(13, 18, "Band practice", 120, category: "Purple"), Phone.Days(13, 1, "Mom's birthday", "Green"),

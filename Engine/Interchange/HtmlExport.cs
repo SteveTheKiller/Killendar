@@ -31,11 +31,11 @@ namespace Killendar.Services
         /// <summary>The key of the theme the host is wearing, "dark" when it has none.</summary>
         internal static Func<string> ThemeKey { get; set; } = () => "dark";
 
-        /// <summary>The page's key for a theme and its accent. Bruised and Sepulchre have one for each of their colors, and the
-        /// plain one is red in Bruised and teal in Sepulchre.</summary>
+        /// <summary>The page's key for a theme and its accent. Bruised, Mourning and Sepulchre have one for each of their colors, and
+        /// the plain one is red in Bruised, lavender in Mourning and teal in Sepulchre.</summary>
         internal static string KeyOf(string theme, string accent) =>
             theme is "98SE" or "SE98" ? "se98"
-            : theme == "Bruised" && accent != "Red" || theme == "Sepulchre" && accent != "Teal" ? (theme + "-" + accent).ToLowerInvariant()
+            : theme == "Bruised" && accent != "Red" || theme == "Mourning" && accent != "Purple" || theme == "Sepulchre" && accent != "Teal" ? (theme + "-" + accent).ToLowerInvariant()
             : theme.ToLowerInvariant();
 
         public static void ExportToFile(List<CalendarEvent> events, DateTime from, DateTime toExclusive, string path,
@@ -339,6 +339,33 @@ namespace Killendar.Services
                                    Text = text, Muted = muted, Dim = dim, Border = border, Out = outCell;
         }
 
+        // Mourning has a color on the window and a dark calendar in it, so its words and accent come twice: for the page around
+        // the calendar, and for the days and appointments. The plain one is lavender.
+        private readonly struct MourningColor(ReportTheme window, string head, string headText, string pane, string card,
+                                              string accent, string muted, string line)
+        {
+            public readonly ReportTheme Window = window;
+            public readonly string Head = head, HeadText = headText, Pane = pane, Card = card, Accent = accent, Muted = muted, Line = line;
+        }
+
+        private static readonly MourningColor[] Mourning =
+        [
+            Light("red",     "#d197a1", "#d1a5ac", "#003e3e", "#2a181b", "#372427", "#a3777e", "#5e5455", "#463f40", "#b0f2f2", "#f8eff0", "#8c656c"),
+            Light("orange",  "#dba682", "#dbb398", "#004365", "#291a10", "#36261c", "#ad8468", "#5d544f", "#463f3b", "#b2dffe", "#f7f0ec", "#886955"),
+            Light("yellow",  "#dbcd88", "#e1d7a4", "#663f8b", "#221e0d", "#2e2a19", "#b2a772", "#58564e", "#42403a", "#dcc0fb", "#f3f2ea", "#77704f"),
+            Light("green",   "#9cb999", "#abc0a8", "#642560", "#162214", "#222e20", "#7c9279", "#525851", "#3e423d", "#f7bbf0", "#eef4ed", "#5e765b"),
+            Light("teal",    "#99cec2", "#add4cb", "#842f28", "#0c231f", "#182f2b", "#7da59c", "#4e5856", "#3a4240", "#fdb8b0", "#ebf4f2", "#4c776f"),
+            Light("blue",    "#9ec5e1", "#b0cde3", "#802848", "#10202b", "#1c2c38", "#809eb4", "#50575d", "#3c4146", "#ffb9cf", "#ecf3f8", "#54738a"),
+            new(new("mourning", "#69607c", "#574e69", "#ffddd2", "#ffffff", "#f3f0f8", "#f3f0f8", "#7e7494", "#69607c"),
+                "#aea3c3", "#211c2b", "#5f5c66", "#47454c", "#ffb199", "#f3f0f8", "#7e7494"),
+            Light("magenta", "#c89ec3", "#cbacc8", "#004424", "#261925", "#332531", "#9d7d99", "#5c545b", "#453f44", "#aef5c6", "#f6eff5", "#836780"),
+        ];
+
+        // A light window's headings have its own color and words.
+        private static MourningColor Light(string color, string window, string menu, string accent, string text, string muted, string line,
+                                           string pane, string card, string paneAccent, string paneMuted, string paneLine) =>
+            new(new("mourning-" + color, window, menu, accent, text, muted, muted, line, window), window, text, pane, card, paneAccent, paneMuted, paneLine);
+
         private static readonly ReportTheme[] Themes =
         [
             new("dark",     "#1c1c1c", "#333333", "#DD504B", "#e0e0e0", "#a0a0a0", "#6a6a6a", "#2e2e2e", "#191919"),
@@ -361,7 +388,7 @@ namespace Killendar.Services
             new("exposure", "#150D0A", "#261812", "#F26727", "#F6EAD8", "#C9B698", "#A08F76", "#42291F", "#100907"),
             new("ectoplasm", "linear-gradient(90deg,#5e1764 0%,#25232b 100%)", "#314548", "#ead900", "#f4f4f0", "#d7d7cf", "#b4b6b1", "#109fa3", "#293c3f"),
             new("decay", "linear-gradient(90deg,#3b3f46 0%,#50564b 100%)", "#514e48", "#d1c8aa", "#f2f4f3", "#d8cfb5", "#cdc7bd", "#6b705c", "#403f3b"),
-            new("mourning", "#3b3642", "#34373e", "#ffa9bd", "#f4f4f0", "#d7d7cf", "#b4b6b1", "#756b79", "#554c5d"),
+            .. Mourning.Select(color => color.Window),
             // In Sepulchre the color is in the page's fade and the accent. The plain one is teal.
             Sepulchre("sepulchre-red", "#713a39", "#fea9a5"),
             Sepulchre("sepulchre-orange", "#783900", "#ffac76"),
@@ -393,6 +420,19 @@ namespace Killendar.Services
                  .Append("--dim:").Append(t.Dim).Append(';')
                  .Append("--border:").Append(t.Border).Append(';')
                  .Append("--out:").Append(t.Out).Append(";}\n");
+            // Only on screen. Paper is white, and the window's dark accent is the one that prints well.
+            b.Append("@media screen {\n");
+            foreach (var m in Mourning)
+            {
+                string on = "html.theme-" + m.Window.Key + " ";
+                b.Append(on).Append("td:not(.out),").Append(on).Append(".day>.ev{--pane:").Append(m.Pane).Append(";--surface:").Append(m.Card)
+                 .Append(";--accent:").Append(m.Accent).Append(";--text:#ffffff;--muted:").Append(m.Muted).Append(";--dim:").Append(m.Muted)
+                 .Append(";--border:").Append(m.Line).Append(";color:var(--text);}\n")
+                 .Append(on).Append("td:not(.out){background:var(--pane);}\n")
+                 .Append(on).Append("td,").Append(on).Append("th{border-color:var(--border);}\n")
+                 .Append(on).Append("th{background:").Append(m.Head).Append(";color:").Append(m.HeadText).Append(";}\n");
+            }
+            b.Append("}\n");
             return b.ToString();
         }
 
@@ -411,18 +451,18 @@ namespace Killendar.Services
             string Accent(string color, string english) => $"['{color}','{Name("Str_Color_" + english, english)}']";
             b.Append("var THEMES=[").Append(string.Join(",", Theme("dark", "Dark", "#3a3a3a"), Theme("light", "Light", "#e8e8e8"),
                 Theme("black", "Black", "#000000"), Theme("se98", "98SE", "#c0c0c0"), Theme("trashpolka", "Trash Polka", "#121212"), Theme("exposure", "Exposure", "#42291F"),
-                Theme("bruised", "Bruised", "#4a1f20"), Theme("mourning", "Mourning", "#34373e"), Theme("sepulchre", "Sepulchre", "#454039"),
+                Theme("bruised", "Bruised", "#4a1f20"), Theme("mourning", "Mourning", "#69607c"), Theme("sepulchre", "Sepulchre", "#454039"),
                 Theme("ectoplasm", "Ectoplasm", "#314548"), Theme("decay", "Decay", "#514e48"), Theme("malaise", "Malaise", "#3f4947"),
                 Theme("delirium", "Delirium", "#3e3c50"))).AppendLine("];");
             (string Color, string Name)[] accents = [("#DD504B", "Red"), ("#E8962C", "Orange"), ("#EAD900", "Yellow"), ("#1ea54c", "Green"),
                 ("#1FB8A8", "Teal"), ("#50AEE8", "Blue"), ("#B982E3", "Purple"), ("#FF6CD1", "Magenta")];
             // The themes whose color is the page's: what a click on each color opens.
             string Own(string theme) => theme.ToLowerInvariant() + ":{" + string.Join(",", accents.Select(a => $"'{a.Color}':'{KeyOf(theme, a.Name)}'")) + "}";
-            b.Append("var OWN={").Append(Own("Bruised")).Append(',').Append(Own("Sepulchre")).AppendLine("};");
+            b.Append("var OWN={").Append(Own("Bruised")).Append(',').Append(Own("Mourning")).Append(',').Append(Own("Sepulchre")).AppendLine("};");
             b.AppendLine("var OLD={blood:'bruised',greed:'bruised-green',cyanotic:'bruised-blue'};");   // what a reader saved in an older page
             b.AppendLine("function ownColor(t){for(var f in OWN)for(var c in OWN[f])if(OWN[f][c]===t)return {theme:f,color:c};return null}");
             // The color each of them had last, which its button opens.
-            b.AppendLine("var theme=DEFAULT_THEME,accent=null,last={bruised:'bruised',sepulchre:'sepulchre'},first=ownColor(DEFAULT_THEME);if(first)last[first.theme]=DEFAULT_THEME;");
+            b.AppendLine("var theme=DEFAULT_THEME,accent=null,last={bruised:'bruised',mourning:'mourning',sepulchre:'sepulchre'},first=ownColor(DEFAULT_THEME);if(first)last[first.theme]=DEFAULT_THEME;");
             b.AppendLine("var sw=document.getElementById('themesw'),asw=document.getElementById('accentsw');");
             b.AppendLine("function mark(k,name,value){for(var i=0;i<k.length;i++){var active=k[i].getAttribute(name)===value;k[i].className=active?'active':'';k[i].setAttribute('aria-pressed',String(active));}}");
             // Such a theme has its own color, and the accent picked for the other themes waits.
