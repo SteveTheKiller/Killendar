@@ -38,6 +38,10 @@ namespace Killendar.Tests
             foreach (var shot in WebsiteScreenshotFixture.Shots)
                 if (string.IsNullOrWhiteSpace(only) || only == shot.Id)
                     ScratchUiProcess.Run(typeof(WebsiteScreenshotFixture), shot.Id + "|" + folder);
+            // The Store's and the README's, which are larger: "store", or one by its number, such as s01.
+            foreach (var shot in WebsiteScreenshotFixture.StoreShots)
+                if (only == shot.Id || only == "store")
+                    ScratchUiProcess.Run(typeof(WebsiteScreenshotFixture), shot.Id + "|" + folder);
             // Review shots of single features: drawn only when named, never in the website set.
             foreach (var shot in WebsiteScreenshotFixture.ReviewShots)
                 if (!string.IsNullOrWhiteSpace(only) && (only == shot.Id || only == "review"))
@@ -67,6 +71,9 @@ namespace Killendar.Tests
             public bool SidebarRight { get; } = SidebarRight;
             public bool TimeZones { get; } = TimeZones;
             public bool WorkWeek { get; } = WorkWeek;
+            /// <summary>The same picture in a window of another size.</summary>
+            public Shot Sized(string id, double width, double height) =>
+                new(id, Name, Theme, Accent, width, height, Stage, Scale, Labels, Icons, Grain, SidebarRight, TimeZones, WorkWeek, Language);
         }
 
         /// <summary>What a shot's staging works with, and what it adds on top of the window.</summary>
@@ -206,6 +213,16 @@ namespace Killendar.Tests
             }, Language: Locale.Ar),
         ];
 
+        private static Shot Site(string id) => Shots.Single(s => s.Id == id);
+
+        /// <summary>store/screenshots, 01 to 09. 10 is the printed month, the same as on the site. The README takes 01, 02, 03, 06, 08 and 10.</summary>
+        internal static readonly Shot[] StoreShots =
+        [
+            Site("01").Sized("s01", 1440, 900), Site("02").Sized("s02", 1440, 900), Site("03").Sized("s03", 1366, 860),
+            Site("04").Sized("s04", 1366, 840), Site("13").Sized("s05", 1480, 920), Site("06").Sized("s06", 1440, 900),
+            Site("07").Sized("s07", 1366, 860), Site("09").Sized("s08", 1366, 860), Site("11").Sized("s09", 1366, 860),
+        ];
+
         internal static readonly Shot[] ReviewShots =
         [
             new("r1", "month-98se", Theme.SE98, Accent.Green, 1366, 860, s =>
@@ -306,7 +323,8 @@ namespace Killendar.Tests
 
         private const string BoardReview = "Board review";
         private const string TokyoCall = "Call with the Tokyo office";
-        private static DateTime Thanksgiving => NthWeekday(Today.Year, 11, DayOfWeek.Thursday, 4);
+        /// <summary>The nearest one the Demo calendar has appointments around: it goes three months back and four ahead.</summary>
+        private static DateTime Thanksgiving => NthWeekday(Today.Month < 5 ? Today.Year - 1 : Today.Year, 11, DayOfWeek.Thursday, 4);
 
         public void Run(string scenario)
         {
@@ -317,7 +335,7 @@ namespace Killendar.Tests
                 {
                     System.IO.Packaging.PackUriHelper.Create(new Uri("file:///calendar.html"));
                     var parts = scenario.Split('|');
-                    Draw(Shots.Concat(ReviewShots).Single(s => s.Id == parts[0]), parts[1]);
+                    Draw(Shots.Concat(StoreShots).Concat(ReviewShots).Single(s => s.Id == parts[0]), parts[1]);
                 }
                 catch (Exception ex) { failure = ex; }
                 finally { System.Windows.Threading.Dispatcher.CurrentDispatcher.InvokeShutdown(); }
@@ -429,11 +447,12 @@ namespace Killendar.Tests
 
         private static void Seed(string folder)
         {
-            int year = Today.Year;
             var holidays = new EventStore();
             holidays.Open(Path.Combine(folder, "Holidays.kcal"));
-            foreach (var (title, day) in new[]
+            foreach (var (title, day) in new[] { Today.Year - 1, Today.Year }.SelectMany(year => new[]
             {
+                ("Martin Luther King Jr. Day", NthWeekday(year, 1, DayOfWeek.Monday, 3)),
+                ("Presidents' Day", NthWeekday(year, 2, DayOfWeek.Monday, 3)),
                 ("Labor Day", NthWeekday(year, 9, DayOfWeek.Monday, 1)),
                 ("Indigenous Peoples' Day", NthWeekday(year, 10, DayOfWeek.Monday, 2)),
                 ("Veterans Day", new DateTime(year, 11, 11)),
@@ -442,7 +461,7 @@ namespace Killendar.Tests
                 ("Christmas Eve", new DateTime(year, 12, 24)),
                 ("Christmas Day", new DateTime(year, 12, 25)),
                 ("New Year's Day", new DateTime(year + 1, 1, 1)),
-            })
+            }))
                 holidays.Add(new CalendarEvent { Title = title, Start = day, End = day.AddDays(1), AllDay = true });
             holidays.Close();
 
