@@ -17,6 +17,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, long text in an appointment's description wraps onto the next line.
 - In the Killendars window, F2, Enter and Delete work on the highlighted calendar right away. On Linux, Copy file says when it fails.
 - In Arabic, Hebrew, Persian and Urdu, dates, times and device names stand in the right order in the Sync window and on Android.
+- On a PC set to Thailand, Iran or Saudi Arabia, Quick Add reads dates in that country's calendar as well as ordinary ones, and the year view shows the same Thai year as the month.
 - On Windows, Chinese, Arabic, Hindi and other scripts no longer look oversized in the toolbar and footer.
 - On Windows, a window that opens maximized shows the Restore button right away, and lines stay sharp when the display scaling changes.
 

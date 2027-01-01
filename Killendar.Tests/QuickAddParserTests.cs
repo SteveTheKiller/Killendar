@@ -59,6 +59,29 @@ namespace Killendar.Tests
         public void DatesAndTimesResolve(string text, int y, int mo, int d, int h, int mi)
             => Assert.Equal(new DateTime(y, mo, d, h, mi, 0), Parse(text).Start);
 
+        // Thailand, Iran and Saudi Arabia count the years differently, and the last two the months too. A year is read in the
+        // region's calendar or as an ordinary one, whichever is closer to today.
+        [Theory]
+        [InlineData("th-TH", "x 15/1/2570", 2027, 1, 15)]
+        [InlineData("th-TH", "x 15/1/2027", 2027, 1, 15)]
+        [InlineData("th-TH", "x 15/1/70", 2027, 1, 15)]
+        [InlineData("th-TH", "x 15/1/27", 2027, 1, 15)]
+        [InlineData("th-TH", "x 15/1", 2027, 1, 15)]
+        [InlineData("th-TH", "x 2027/01/15", 2027, 1, 15)]
+        [InlineData("th-TH", "x 15 มกราคม 2570", 2027, 1, 15)]
+        [InlineData("th-TH", "x 15 มกราคม 2027", 2027, 1, 15)]
+        [InlineData("th-TH", "x 29/2/2571", 2028, 2, 29)]
+        [InlineData("fa-IR", "x 1405/10/25", 2027, 1, 15)]
+        [InlineData("fa-IR", "x 10/10", 2026, 12, 31)]
+        [InlineData("fa-IR", "x 25 دی 1405", 2027, 1, 15)]
+        [InlineData("fa-IR", "x 2027/1/15", 2027, 1, 15)]
+        [InlineData("ar-SA", "x 7/8/1448", 2027, 1, 15)]
+        [InlineData("ar-SA", "x 7/8/48", 2027, 1, 15)]
+        [InlineData("ar-SA", "x 15/1/2027", 2027, 1, 15)]
+        [InlineData("en-US", "x 1/15/70", 2070, 1, 15)]
+        public void AYearIsReadInTheRegionsCalendarOrAsAnOrdinaryOne(string culture, string text, int y, int mo, int d)
+            => Assert.Equal(new DateTime(y, mo, d), Parse(text, CultureInfo.GetCultureInfo(culture)).Start.Date);
+
         // A Persian keyboard types Persian digits, an Arabic one can type Arabic-Indic digits and a Hindi
         // one can type Devanagari digits. Regex \d matches them, but int.Parse does not read them, so a
         // time typed that way threw.

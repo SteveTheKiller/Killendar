@@ -66,6 +66,22 @@ namespace Killendar.Tests
         public void StepMovesOneYear(int y, int m, int d, int direction, int ey, int em, int ed)
             => Assert.Equal(new DateTime(ey, em, ed), YearView.StepBy(new DateTime(y, m, d), direction));
 
+        // Month shows a Thai year in Thailand, so Year does too. A Persian year begins in March and isn't the same twelve months.
+        [Theory]
+        [InlineData("en-US", "2026")]
+        [InlineData("th-TH", "2569")]
+        [InlineData("fa-IR", "2026")]
+        public void TheHeadingSaysTheYearThatMonthSays(string culture, string expected)
+        {
+            var before = System.Globalization.CultureInfo.CurrentCulture;
+            try
+            {
+                System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo(culture);
+                Assert.Equal(expected, YearView.YearOf(new DateTime(2026, 12, 31)));
+            }
+            finally { System.Globalization.CultureInfo.CurrentCulture = before; }
+        }
+
         [Theory]
         [InlineData(9999, 1, 9999)]
         [InlineData(1, -1, 1)]

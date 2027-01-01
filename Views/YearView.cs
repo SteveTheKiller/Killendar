@@ -96,7 +96,11 @@ namespace Killendar.Views
             Rebuild();
         }
 
-        public string PeriodLabel => _anchor.Year.ToString(CultureInfo.CurrentCulture);
+        /// <summary>A Thai year has the same twelve months, so there it is the year that Month shows. Other calendars begin theirs at another time.</summary>
+        internal static string YearOf(DateTime day) => CultureInfo.CurrentCulture.DateTimeFormat.Calendar is ThaiBuddhistCalendar
+            ? day.ToString("yyyy", CultureInfo.CurrentCulture) : day.Year.ToString(CultureInfo.CurrentCulture);
+
+        public string PeriodLabel => YearOf(_anchor);
 
         public DateTime Step(DateTime from, int direction) => StepBy(from, direction);
 

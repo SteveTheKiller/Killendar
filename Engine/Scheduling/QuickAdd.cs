@@ -352,7 +352,7 @@ namespace Killendar.Services
             int? year = null;
             if (i + 2 < tokens.Count && Year.Match(tokens[i + 2]) is { Success: true } y)
             { year = Number(y.Groups["y"].Value, CultureInfo.InvariantCulture); count = 3; }
-            return Resolve(year, month, day, now, out date);
+            return Resolve(year, month, day, now, culture, out date);
         }
 
         /// <summary>"12/2", "2.12.2026", "2026/12/02". A dot with only two parts reads as a date
@@ -378,8 +378,7 @@ namespace Killendar.Services
             }
             else if (order == "dmy") { day = a; month = b; year = c; }
             else { month = a; day = b; year = c; }
-            if (year is int yy && yy < 100) year = 2000 + yy;
-            return Resolve(year, month, day, now, out date);
+            return Resolve(year, month, day, now, culture, out date);
         }
 
         private static string DateOrder(CultureInfo culture)
@@ -390,26 +389,37 @@ namespace Killendar.Services
         }
 
         /// <summary>A date with no year is the next one on or after today, so "feb 29" in a
-        /// common year lands on the next leap year.</summary>
-        private static bool Resolve(int? year, int month, int day, DateTime now, out DateTime date)
+        /// common year lands on the next leap year. Thailand, Iran and Saudi Arabia have a calendar of their own, which the
+        /// views show too. A year is read in that one or as an ordinary one, whichever is closer to today.</summary>
+        private static bool Resolve(int? year, int month, int day, DateTime now, CultureInfo culture, out DateTime date)
         {
             date = default;
             if (month < 1 || month > 12 || day < 1 || day > 31) return false;
-            if (year is int fixedYear)
+            Calendar own = culture.DateTimeFormat.Calendar, ordinary = CultureInfo.InvariantCulture.Calendar;
+            int thisYear = own.GetYear(now);
+            if (year is int typed)
             {
-                if (fixedYear < 1 || fixedYear > 9999 || day > DateTime.DaysInMonth(fixedYear, month)) return false;
-                date = new DateTime(fixedYear, month, day);
+                bool isShort = typed < 100;
+                var plain = On(ordinary, isShort ? 2000 + typed : typed, month, day);
+                var regional = own is GregorianCalendar ? null : On(own, isShort ? thisYear / 100 * 100 + typed : typed, month, day);
+                if ((plain ?? regional) is not DateTime found) return false;
+                date = regional is DateTime r && (r - now).Duration() < (found - now).Duration() ? r : found;
                 return true;
             }
-            for (int y = now.Year; y <= Math.Min(9999, now.Year + 8); y++)
+            for (int y = thisYear; y <= thisYear + 8; y++)
             {
-                if (day > DateTime.DaysInMonth(y, month)) continue;
-                var candidate = new DateTime(y, month, day);
-                if (candidate < now.Date) continue;
+                if (On(own, y, month, day) is not DateTime candidate || candidate < now.Date) continue;
                 date = candidate;
                 return true;
             }
             return false;
+        }
+
+        /// <summary>That day in a calendar, or null when it has none.</summary>
+        private static DateTime? On(Calendar calendar, int year, int month, int day)
+        {
+            try { return day <= calendar.GetDaysInMonth(year, month) ? calendar.ToDateTime(year, month, day, 0, 0, 0, 0) : null; }
+            catch (ArgumentOutOfRangeException) { return null; }
         }
 
         /// <summary>A clock time. A bare number counts only beside am or pm, or with a colon,
