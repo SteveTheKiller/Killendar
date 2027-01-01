@@ -257,7 +257,8 @@ namespace Killendar.Tests
         {
             On(pc, SyncPage.Invite); string code = pc.Desk.Invitation!.Code.ToString(); Assert.Contains(code, Read(pc)); Draw(pc, shots + "-3-invite");
             var icon = Assert.Single(Parts((FrameworkElement)pc.Window.Content).OfType<AppIcon>(), i => i.Width == 53); Assert.NotNull(icon.Source);
-            var strokes = Assert.Single(((Canvas)icon.Parent).Children.OfType<System.Windows.Shapes.Path>(), p => p.Data.Bounds.Left < 0); Assert.Same(Application.Current.FindResource("AccentFillBrush"), strokes.Fill);
+            FrameworkElement card = icon; while (card is not Canvas) card = (FrameworkElement)card.Parent;
+            var strokes = Assert.Single(((Canvas)card).Children.OfType<System.Windows.Shapes.Path>(), p => p.Data.Bounds.Left < 0); Assert.Same(Application.Current.FindResource("AccentFillBrush"), strokes.Fill);
             Press(laptop, "Str_Sync_EnterCode"); On(laptop, SyncPage.Enter); Type(laptop, "Str_Sync_CodeLabel", code); Draw(laptop, shots + "-4-enter"); Press(laptop, "Str_Sync_Next"); On(laptop, SyncPage.Card);
             Sees(laptop, "Str_Sync_CardHead", "Steve-PC"); Sees(laptop, "Str_Sync_CardItems", "Work", pc.Store.Events.Count); Draw(laptop, shots + "-5-card"); Press(laptop, "Str_Sync_Join"); On(laptop, SyncPage.Asking); Draw(laptop, shots + "-5b-asking");
             On(pc, SyncPage.Guest); Sees(pc, "Str_Sync_GuestHead", "Laptop"); Draw(pc, shots + "-5c-guest"); Press(pc, "Str_Btn_Add");

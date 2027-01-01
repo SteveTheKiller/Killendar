@@ -32,12 +32,13 @@ namespace Killendar.Tests
         public void TheNinetyEightIconIsCentered()
             => ScratchUiProcess.Run(typeof(TitleIconFixture), "icon|SE98|PlainTitleIcon|2|" + KitTestHost.Root());
 
-        /// <summary>The name's first drawn row at 100, 125, 150, 175 and 200% is the one 2.0.0 shipped. The icon's margin
-        /// sets the row's height, so changing it can shift the name by a pixel.</summary>
+        /// <summary>The name's first drawn row at 100, 125, 150, 175 and 200% is the one 2.0.0 shipped, and in 98SE the one of
+        /// 2.1.0, where the name is larger and in the middle of its bar. The icon's margin sets the row's height, so changing it
+        /// can shift the name by a pixel.</summary>
         [Theory]
         [InlineData("Dark", "WordmarkTitleIcon", "6 9 10 13 14")]
         [InlineData("Dark", "WhatsNewTitleIcon", "6 9 10 13 14")]
-        [InlineData("SE98", "PlainTitleIcon", "7 8 10 12 13")]
+        [InlineData("SE98", "PlainTitleIcon", "9 12 12 16 18")]
         public void TheNameStaysWhereItShipped(string theme, string icon, string rows)
             => ScratchUiProcess.Run(typeof(TitleIconFixture), "name|" + theme + "|" + icon + "|" + rows + "|" + KitTestHost.Root());
     }
@@ -86,6 +87,9 @@ namespace Killendar.Tests
             var host = new Grid { UseLayoutRounding = true, Width = wide, Height = tall, Children = { bar } };
             TextOptions.SetTextFormattingMode(host, TextFormattingMode.Display);   // as the window does
             VisualTreeHelper.SetRootDpi(host, new DpiScale(scale, scale));
+            // 98SE's caption is 27 tall for its tabs (Shell/TitleBarToolbar.cs), and its icon and name are fitted to it.
+            if (ThemeManager.Current == Theme.SE98)
+                bar.Height = KillerFamily.Windowing.TitleBarSize.Grow(bar, 27, 1, classic: true);
             host.Measure(new Size(wide, tall));
             host.Arrange(new Rect(0, 0, wide, tall));
             host.UpdateLayout();
