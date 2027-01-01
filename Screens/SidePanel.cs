@@ -98,7 +98,7 @@ namespace Killendar.Screens
             foreach (Control edge in new Control[] { close, rail, line }) Cut.SetInset(edge, new(3));   // at the panel's edge, or touching each other
             Put(close, 0, 1);
             Put(_list = Dialogs.Scroll(list), 2, 0);
-            Put(_railView = new Scroller(rail) { Fades = true, VerticalAlignment = VerticalAlignment.Bottom }, 0, 1, 3);
+            Put(_railView = new Scroller(rail) { VerticalAlignment = VerticalAlignment.Bottom }, 0, 1, 3);
             Child = all;
             Place();
         }

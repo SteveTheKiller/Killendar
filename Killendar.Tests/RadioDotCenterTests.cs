@@ -54,19 +54,22 @@ namespace Killendar.Tests
             root.Arrange(new Rect(root.DesiredSize));
             root.UpdateLayout();
 
-            var ring = (FrameworkElement)radio.Template.FindName("ring", radio);
             var dot = (FrameworkElement)radio.Template.FindName("dot", radio);
-            Assert.NotNull(ring);
             Assert.NotNull(dot);
             Assert.Equal(Visibility.Visible, dot.Visibility);
-
-            Rect r = ring.TransformToAncestor(root).TransformBounds(new Rect(ring.RenderSize));
             Rect d = dot.TransformToAncestor(root).TransformBounds(new Rect(dot.RenderSize));
-            double dx = (d.X + d.Width / 2) - (r.X + r.Width / 2);
-            double dy = (d.Y + d.Height / 2) - (r.Y + r.Height / 2);
-            Assert.True(Math.Abs(dx) < 0.01 && Math.Abs(dy) < 0.01,
-                $"Radio dot is off the ring's center by x={dx:0.##}px y={dy:0.##}px at {scale * 100}% (dot {dot.Width}px). " +
-                "Keep the dot an even size so it shares the ring's center.");
+            // "edge" is the ring beside cut paper, "ring" the one in 98SE and the contrast themes.
+            foreach (string name in new[] { "ring", "edge" })
+            {
+                var ring = (FrameworkElement)radio.Template.FindName(name, radio);
+                Assert.NotNull(ring);
+                Rect r = ring.TransformToAncestor(root).TransformBounds(new Rect(ring.RenderSize));
+                double dx = (d.X + d.Width / 2) - (r.X + r.Width / 2);
+                double dy = (d.Y + d.Height / 2) - (r.Y + r.Height / 2);
+                Assert.True(Math.Abs(dx) < 0.01 && Math.Abs(dy) < 0.01,
+                    $"Radio dot is off the center of \"{name}\" by x={dx:0.##}px y={dy:0.##}px at {scale * 100}% (dot {dot.Width}px). " +
+                    "Keep the dot an even size so it shares the ring's center.");
+            }
         }
 
         /// <summary>The ThemeRadio style exactly as written in the app's XAML, minus the app's own
@@ -82,6 +85,11 @@ namespace Killendar.Tests
                 margin.Remove();
             foreach (var attr in style.DescendantsAndSelf().SelectMany(e => e.Attributes()).Where(a => a.IsNamespaceDeclaration).ToList())
                 attr.Remove();
+            // Outside the app its own controls are only found with the assembly's name.
+            XNamespace controls = "clr-namespace:Killendar.Controls;assembly=Killendar";
+            style.SetAttributeValue(XNamespace.Xmlns + "kui", controls.NamespaceName);
+            foreach (var own in style.Descendants().Where(e => e.Name.NamespaceName == "clr-namespace:Killendar.Controls"))
+                own.Name = controls + own.Name.LocalName;
             style.SetAttributeValue(XNamespace.Xmlns + "x", x.NamespaceName);
             return (Style)XamlReader.Parse(style.ToString());
         }

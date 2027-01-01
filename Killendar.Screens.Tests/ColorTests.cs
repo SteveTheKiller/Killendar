@@ -44,14 +44,14 @@ namespace Killendar.Screens.Tests
         [Theory]
         [InlineData("Dark", 1)]
         [InlineData("98SE", 0)]
-        public Task AMenuThatGoesOnHasAShadowWhereItDoes(string theme, double full) => Phone.Run(phone =>
+        public Task AMenuThatGoesOnFadesOutWhereItDoes(string theme, double full) => Phone.Run(phone =>
         {
             Open(phone, "TT_Language");
             var scroll = phone.App.Front!.GetVisualDescendants().OfType<Scroller>().First();
-            Assert.Equal((0, full), (scroll.ShadowAbove, scroll.ShadowBelow));
+            Assert.Equal((0, full), (scroll.FadeAbove, scroll.FadeBelow));
             scroll.ScrollToEnd();
             phone.Settle();
-            Assert.Equal((full, 0), (scroll.ShadowAbove, scroll.ShadowBelow));
+            Assert.Equal((full, 0), (scroll.FadeAbove, scroll.FadeBelow));
             phone.Picture("language-end-" + theme);
         }, () => { Busy(); Settings.Set("Theme", theme); });
 

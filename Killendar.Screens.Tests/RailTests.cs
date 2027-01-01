@@ -118,7 +118,6 @@ namespace Killendar.Screens.Tests
             rail.ScrollToEnd();
             phone.Settle();
             Assert.Equal(fades ? (true, false) : (false, false), Faded(rail));
-            Assert.Equal((0, 0), (rail.ShadowAbove, rail.ShadowBelow));
             Assert.Equal(0, list.Offset.Y);
         }, () => { Phone.Calendar("Killendar", null); Settings.Set("Theme", theme); }, 640, 312);
 

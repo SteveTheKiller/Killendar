@@ -486,6 +486,7 @@ namespace Killendar.Screens
                 MaxWidth = 420,
             };
             card.Cover(P);
+            if (P.Theme != "98SE") card.Raise(P["MenuBackgroundBrush"]);
             return card;
         }
 
