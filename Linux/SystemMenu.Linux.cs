@@ -1,5 +1,6 @@
 // The window card on this platform: the same tiles, opened and carried out without Windows' messages.
 using System.Windows.Input;
+using Avalonia.VisualTree;
 
 namespace Killendar.Shell;
 
@@ -11,7 +12,10 @@ public partial class MainWindow
     {
         TitleBarGrid.PointerReleased += (_, e) =>
         {
-            if (e.InitialPressMouseButton != Avalonia.Input.MouseButton.Right || InChrome(e.Source as Visual)) return;
+            // The icon and the name take the pointer for the wheel, and are the window's handle all the same.
+            bool name = false;
+            for (var at = e.Source as Visual; at != null && !name; at = at.GetVisualParent()) name = at == LogoMark || at == PlainTitle;
+            if (e.InitialPressMouseButton != Avalonia.Input.MouseButton.Right || InChrome(e.Source as Visual) && !name) return;
             e.Handled = true;
             ShowSystemMenu(e.GetPosition(this), false);
         };

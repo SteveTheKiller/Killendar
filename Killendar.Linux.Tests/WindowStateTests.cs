@@ -106,6 +106,35 @@ namespace Killendar.Linux.Tests
             }
         });
 
+        /// <summary>The app's icon and name are the handle of the window, so a right-click on them opens the window's menu as one on the bar does.</summary>
+        [Theory]
+        [InlineData(Theme.Dark)]
+        [InlineData(Theme.SE98)]
+        public Task ARightClickOnTheNameOpensTheWindowMenu(Theme theme) => RealWindow.Run(async real =>
+        {
+            var before = ThemeManager.Current;
+            KillerFamily.Compat.ContextMenu? Menu() => (KillerFamily.Compat.ContextMenu?)typeof(MainWindow).GetField("_sysMenu", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(real.Window);
+            try
+            {
+                ThemeManager.Apply(theme);
+                for (int i = 0; i < 6; i++) { RealWindow.Settle(); await Task.Delay(20); }
+                Assert.False(Menu() is { IsOpen: true });
+                Avalonia.Point name = new(60, 16);
+                Avalonia.Headless.HeadlessWindowExtensions.MouseMove(real.Window, name);
+                Avalonia.Headless.HeadlessWindowExtensions.MouseDown(real.Window, name, Avalonia.Input.MouseButton.Right);
+                Avalonia.Headless.HeadlessWindowExtensions.MouseUp(real.Window, name, Avalonia.Input.MouseButton.Right);
+                RealWindow.Settle();
+                Assert.True(Menu() is { IsOpen: true }, "no menu");
+            }
+            finally
+            {
+                if (Menu() is { } menu) menu.IsOpen = false;
+                Avalonia.Headless.HeadlessWindowExtensions.MouseMove(real.Window, new(600, 400));
+                ThemeManager.Apply(before);
+                RealWindow.Settle();
+            }
+        });
+
         /// <summary>The window has the family's thin line all around, on its outermost pixels, as on Windows. Maximized it has none,
         /// and 98SE keeps its own frame.</summary>
         [Theory]

@@ -88,7 +88,7 @@
             </StackPanel>
             </icons:AppMark>
 
-            <StackPanel Grid.Column="0" Orientation="Horizontal" Visibility="{DynamicResource PlainTitleVisibility}"
+            <StackPanel x:Name="PlainTitle" Grid.Column="0" Orientation="Horizontal" Visibility="{DynamicResource PlainTitleVisibility}"
                         HorizontalAlignment="Left" VerticalAlignment="Center" Margin="{DynamicResource TitleLogoMargin}"
                         Background="Transparent" shell:WindowChrome.IsHitTestVisibleInChrome="True"
                         PreviewMouseWheel="LogoBar_MouseWheel" MouseLeftButtonDown="LogoBar_MouseLeftButtonDown">

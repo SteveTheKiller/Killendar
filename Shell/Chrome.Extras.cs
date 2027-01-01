@@ -40,6 +40,14 @@ namespace Killendar.Shell
                 StateChanged += (_, _) => SyncEdgeLine();
                 ContrastChanges.AddValueChanged(this, ContrastChanged);
             };
+            // The icon and the name take the pointer for the wheel, so Windows doesn't count them as the caption. They are the
+            // window's handle all the same, and a right-click on them opens its menu.
+            foreach (var name in new UIElement[] { LogoMark, PlainTitle })
+                name.MouseRightButtonUp += (_, e) =>
+                {
+                    e.Handled = true;
+                    ShowSystemMenu(PointToScreen(e.GetPosition(this)));
+                };
             Closed += (_, _) =>
             {
                 Services.ThemeManager.ThemeChanged -= SyncCaptionHeight;
