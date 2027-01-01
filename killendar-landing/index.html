@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>/* Apply saved theme + accent before first paint to avoid a reload flash, and paint the
 theme's background on the very first frame (the browser's default white shows otherwise). */
-(function(){var d=document.documentElement,t=null,b='red';try{t=localStorage.getItem('kcal-theme');var o={blood:'red',greed:'green',cyanotic:'blue'}[t];b=o||(localStorage.getItem('kcal-br-accent')||b).toLowerCase();if(o)t='bruised';d.setAttribute('data-bruised',b);if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,black:1,trashpolka:1,exposure:1}[t]){var v=localStorage.getItem('kcal-accent');if(v)d.style.setProperty('--accent',v);}}}catch(e){}
+(function(){var d=document.documentElement,t=null,b='red';try{t=localStorage.getItem('kcal-theme');var o={blood:'red',greed:'green',cyanotic:'blue'}[t];b=o||(localStorage.getItem('kcal-br-accent')||b).toLowerCase();if(o)t='bruised';d.setAttribute('data-bruised',b);d.setAttribute('data-sepulchre',(localStorage.getItem('kcal-se-accent')||'teal').toLowerCase());if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,black:1,trashpolka:1,exposure:1}[t]){var v=localStorage.getItem('kcal-accent');if(v)d.style.setProperty('--accent',v);}}}catch(e){}
 var bg={dark:'#1c1c1c',light:'#cccccc',black:'#000000',bruised:{red:'#240c0d',orange:'#310e00',yellow:'#211a00',green:'#002115',teal:'#001e1f',blue:'#001a28',purple:'#200f31',magenta:'#2d091f'}[b],ectoplasm:'#314548',decay:'#514e48',malaise:'#3f4947',sepulchre:'#454039',delirium:'#3e3c50',mourning:'#3b3642',trashpolka:'#000000',exposure:'#150D0A'};d.style.backgroundColor=bg[t]||bg.dark;})();</script>
 <link rel="preload" href="brand/KillerSans-Regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Punktype.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Lacquer-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -485,7 +485,7 @@ Keep the calendar beside the executable for a self-contained copy. A silent inst
 
 <div class="feature-card">
 <h3 data-i18n="f6h">Thirteen themes, 30 languages</h3>
-<p data-i18n="f6p">Every theme switchable while it runs. Dark, Light, Black, 98SE, Trash Polka, Exposure and Bruised each take eight accent hues, so there are 62 looks in all. Single-key
+<p data-i18n="f6p">Every theme switchable while it runs. Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised and Sepulchre each take eight accent hues, so there are 69 looks in all. Single-key
 shortcuts that stand down while you are typing in a field. The theme menu can turn Film Grain on or off.</p>
 </div>
 

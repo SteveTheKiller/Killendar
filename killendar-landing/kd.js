@@ -14,11 +14,13 @@
   // The names of the top bar's icons, also the same file on every site.
   document.head.appendChild(document.createElement('script')).src = new URL('landing-bar.js?v=2', document.currentScript.src).href;
   var THEMES = ['dark', 'light', 'black', 'bruised', 'ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning', 'trashpolka', 'exposure'];
-  // Trash Polka, Exposure and Bruised take an accent too, but each keeps its own, stored apart from the neutral families.
-  var OWN = { trashpolka: { key: 'kcal-tp-accent', first: 'Red' }, exposure: { key: 'kcal-ex-accent', first: 'Orange' }, bruised: { key: 'kcal-br-accent', first: 'Red' } };
+  // Trash Polka, Exposure, Bruised and Sepulchre take an accent too, but each keeps its own, stored apart from the neutral families.
+  var OWN = { trashpolka: { key: 'kcal-tp-accent', first: 'Red' }, exposure: { key: 'kcal-ex-accent', first: 'Orange' }, bruised: { key: 'kcal-br-accent', first: 'Red' }, sepulchre: { key: 'kcal-se-accent', first: 'Teal' } };
+  // In these a color is the whole page's. landing-paper.css has them, by data-bruised and data-sepulchre.
+  var WHOLE = ['bruised', 'sepulchre'];
   // Three colors of Bruised were themes. A saved old name is read as its color, and stays saved until somebody picks something.
   var OLD = { blood: 'Red', greed: 'Green', cyanotic: 'Blue' };
-  var THEMED = ['ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning'];  // fixed-color wordmark art
+  var THEMED = ['ectoplasm', 'decay', 'malaise', 'delirium', 'mourning'];  // fixed-color wordmark art
 
   // Per-family accents. Each neutral defines its own red, and Dark's #DD504B is the one the
   // wordmark and the og-image are built on, which is why Red is the default.
@@ -30,8 +32,9 @@
     trashpolka: { Red: '#D7263D', Orange: '#EE7B22', Yellow: '#EED500', Green: '#7A9A3A', Teal: '#1E9A96', Blue: '#3A6FD0', Purple: '#8A4CC2', Magenta: '#E4588E' },
     // Exposure: the bright tone is for what is thin, and what is filled is dark. Red and magenta are a little lighter than the app's #E64843 and #EB50A2, for small text.
     exposure: { Red: '#F06661', Orange: '#F26727', Yellow: '#F2A218', Green: '#46B855', Teal: '#39BDB8', Blue: '#50A2EB', Purple: '#B770E0', Magenta: '#F068B0' },
-    // Bruised: only the circles to pick from have these. The page's own colors are in landing-paper.css, by data-bruised.
-    bruised: { Red: '#CC1A2B', Orange: '#E3701D', Yellow: '#EDD22E', Green: '#138A42', Teal: '#1A8888', Blue: '#1A7DB0', Purple: '#991FE8', Magenta: '#C63288' }
+    // Bruised and Sepulchre: only the circles to pick from have these.
+    bruised: { Red: '#CC1A2B', Orange: '#E3701D', Yellow: '#EDD22E', Green: '#138A42', Teal: '#1A8888', Blue: '#1A7DB0', Purple: '#991FE8', Magenta: '#C63288' },
+    sepulchre: { Red: '#FEA9A5', Orange: '#FFAC76', Yellow: '#EFD55F', Green: '#97CD9C', Teal: '#8CCAC8', Blue: '#9BC2F6', Purple: '#CBB5F5', Magenta: '#F3A9D3' }
   };
   var DEFAULT_ACCENT = 'Red';
 
@@ -110,8 +113,8 @@
 
   function applyAccent(name) {
     var t = theme(), sw = $('accentSwitch');
-    // Also while another theme is on, for the piece in the theme menu.
-    root.setAttribute('data-bruised', (t === 'bruised' ? name : accentOf('bruised')).toLowerCase());
+    // Also while another theme is on, for the pieces in the theme menu.
+    WHOLE.forEach(function (w) { root.setAttribute('data-' + w, (t === w ? name : accentOf(w)).toLowerCase()); });
     root.toggleAttribute('data-yellow-outline', t === 'light' && hasAccents(t));
     ['dark', 'light', 'black', 'trashpolka', 'exposure'].forEach(function (neutralTheme) {
       if (accentKey(neutralTheme) !== accentKey(t)) return;
@@ -120,7 +123,7 @@
         dot.style.setProperty('--sw-accent', fillOf(preview));
       });
     });
-    if (!hasAccents(t) || t === 'bruised') {
+    if (!hasAccents(t) || WHOLE.indexOf(t) >= 0) {
       root.style.removeProperty('--accent');
       root.style.removeProperty('--btn');
       root.style.removeProperty('--btn-text');
@@ -162,10 +165,8 @@
       // #FF2929, not dark's #DD504B), so using the dark art there would put a wordmark on the
       // page whose accent disagreed with every other accent on it.
       // Trash Polka has no wordmark art of its own yet, so it uses the Black one in its accent. Exposure's has light letters.
-      var variant = (t === 'light' || t === 'exposure' || t === 'bruised') ? t : (t === 'black' || t === 'trashpolka') ? 'black' : 'dark';
+      var variant = (t === 'light' || t === 'exposure' || WHOLE.indexOf(t) >= 0) ? t :(t === 'black' || t === 'trashpolka') ? 'black' : 'dark';
       var color = hasAccents(t) ? accentName().toLowerCase() : DEFAULT_ACCENT.toLowerCase();
-      // Bruised's eight colors have three creams: the one of red, the one of green, and yellow's.
-      if (t === 'bruised') color = { red: 'red', orange: 'red', magenta: 'red', yellow: 'yellow' }[color] || 'green';
       src = 'brand/killendar-whole-' + variant + '-' + color + '.svg';
     }
     // The icon and the name in one piece. Only a place without the icon (wm-words) has the name alone.
