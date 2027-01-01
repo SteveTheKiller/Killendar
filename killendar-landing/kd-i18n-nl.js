@@ -243,7 +243,7 @@ I18N["nl"] = {
   "kd_shot_8": "Verwijderd, thema Greed: alles wat in de afgelopen 30 dagen is verwijderd, met één klik terug",
   "kd_shot_9": "Killendars, thema Sepulchre: elk kalenderbestand in de map met zijn laatste automatische back-up",
   "kd_shot_10": "Datuminstellingen, thema Malaise: werkdagen en werktijden, de kalender met feestdagen en een tweede tijdzone",
-  "kd_shot_11": "Thema's, thema Black met het turquoise accent: vijftien thema's, accenten en filmkorrel",
+  "kd_shot_11": "Thema's, thema Exposure met het turquoise accent: vijftien thema's, accenten en filmkorrel",
   "kd_shot_12": "Een afgedrukte maand: afspraken in de kleur van hun categorie, met de legenda erboven",
   "kd_shot_13": "Jaarweergave, thema Trash Polka - hoe drukker de dag, hoe dieper de kleur",
   "kd_shot_14": "App-instellingen, thema Delirium - opstarten, systeemvak en menu's in één venster",
