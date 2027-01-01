@@ -21,7 +21,7 @@ var bg={dark:'#1c1c1c',light:'#cccccc',black:'#000000',blood:'#240c0d',greed:'#0
 <script>/* landing-tabs.js turns the page into tabs at the end of body; hold the paint until then (or 2.5 s). */(function(){var d=document.documentElement;d.classList.add('kp-tabs-pending');setTimeout(function(){d.classList.remove('kp-tabs-pending');},2500);})();</script>
 <link rel="stylesheet" href="kd.css?v=44">
 <link rel="stylesheet" href="landing-scale.css?v=3">
-<link rel="stylesheet" href="landing-bar.css?v=2">
+<link rel="stylesheet" href="landing-bar.css?v=3">
 <link rel="stylesheet" href="landing-phone.css?v=1">
 <style>
 .content-inner { max-width: 1440px; margin: 0 auto; padding: 26px 28px 50px; }
@@ -67,9 +67,9 @@ html { --kc-file: var(--key-teal); --kc-view: var(--key-magenta); --kc-nav: var(
 .ol-group.open .ol-subs { display: block; }
 @media (max-width: 765px) { .ol-subs, .ol-chev { display: none; } .ol-head { display: block; } }
 </style>
-<link rel="stylesheet" href="landing-tabs.css?v=13">
+<link rel="stylesheet" href="landing-tabs.css?v=14">
 <link rel="stylesheet" href="landing-tab-pick.css?v=2">
-<link rel="stylesheet" href="landing-paper.css?v=1">
+<link rel="stylesheet" href="landing-paper.css?v=2">
 <link rel="stylesheet" href="landing-keys.css?v=1">
 </head>
 <body class="compact-sidebar" data-tabs="technical">
@@ -77,6 +77,7 @@ html { --kc-file: var(--key-teal); --kc-view: var(--key-magenta); --kc-nav: var(
 <div class="topbar">
 <a href="index.html" class="tb-home" title="Killendar">
 <img class="wm-logo tb-wm" src="brand/killendar-whole-dark-red.svg" alt="The Killendar">
+<img class="wm-logo wm-words tb-wm" src="brand/killendar-logo-dark-red.svg" alt="The Killendar">
 </a>
 <a class="tb-dl" href="https://github.com/SteveTheKiller/KillerSetup/releases/latest/download/KillerSetup-Killendar.exe"><svg viewBox="0 0 24 24"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z"/></svg><span data-i18n="dl">Download</span></a>
 <a class="tb-store" href="https://apps.microsoft.com/detail/XP9B15HXZ5L7G5" target="_blank" rel="noopener" title="Get Killendar from the Microsoft Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 7h18v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7zm5.5 3v3h3v-3h-3zm4 0v3h3v-3h-3zm-4 4v3h3v-3h-3zm4 0v3h3v-3h-3zM8 7V5.5a4 4 0 0 1 8 0V7h-2V5.5a2 2 0 0 0-4 0V7H8z"/></svg><span>Microsoft Store</span></a>

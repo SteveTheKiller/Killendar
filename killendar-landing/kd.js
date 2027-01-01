@@ -152,8 +152,8 @@
       var color = hasAccents(t) ? accentName().toLowerCase() : DEFAULT_ACCENT.toLowerCase();
       src = 'brand/killendar-whole-' + variant + '-' + color + '.svg';
     }
-    // The KillerMCP page has an icon of its own beside the name, so it takes the name alone.
-    all('img.wm-logo').forEach(function (img) { img.src = img.matches('.mcp-brand-wordmark') ? src.replace('-whole-', '-logo-') : src; });
+    // The icon and the name in one piece. Only a place without the icon (wm-words) has the name alone.
+    all('img.wm-logo').forEach(function (img) { img.src = img.classList.contains('wm-words') ? src.replace('-whole-', '-logo-') : src; });
   }
 
   function paintAccents() {
