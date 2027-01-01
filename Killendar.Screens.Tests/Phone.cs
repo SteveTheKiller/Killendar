@@ -211,12 +211,14 @@ namespace Killendar.Screens.Tests
         {
             if (button.GetVisualDescendants().OfType<KillerIcon>().SingleOrDefault() is { } icon)
             {
-                const BindingFlags Own = BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Public;
-                object shapes = typeof(KillerIcon).GetField("_shapes", Own)!.GetValue(icon)!;
-                Rect? Of(string part) => (shapes.GetType().GetProperty(part, Own)!.GetValue(shapes) as Avalonia.Media.Geometry)?.Bounds;
-                var seen = Of("Body")!.Value;
-                if (Of("Over") is { } over) seen = seen.Union(over);
-                return (seen.Inflate(KillerFamily.Controls.KillerIconShapes.Outline) * (icon.Bounds.Width / KillerFamily.Controls.KillerIconShapes.Box)).TransformToAABB(icon.TransformToVisual(Window)!.Value);
+                // The icon is fitted to the pixels it is shown on, so it is measured at that size.
+                var place = icon.TransformToVisual(Window)!.Value;
+                string name = (string)typeof(KillerIcon).GetField("_name", BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(icon)!;
+                int pixels = (int)Math.Round(icon.Bounds.Width * Window.RenderScaling * Math.Sqrt(place.M11 * place.M11 + place.M12 * place.M12));
+                var fitted = KillerFamily.Controls.KillerIconFit.For(name, pixels);
+                var seen = Avalonia.Media.Geometry.Parse(fitted.Shape.Body).Bounds;
+                if (fitted.Shape.Over.Length > 0) seen = seen.Union(Avalonia.Media.Geometry.Parse(fitted.Shape.Over).Bounds);
+                return (seen.Inflate(fitted.Outline) * (icon.Bounds.Width / pixels)).TransformToAABB(place);
             }
             var line = button.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().First(p => p.Data != null);
             return line.Data!.Bounds.Inflate(line.StrokeThickness / 2).TransformToAABB(line.TransformToVisual(Window)!.Value);

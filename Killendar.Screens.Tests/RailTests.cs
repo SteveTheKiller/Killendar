@@ -25,7 +25,7 @@ namespace Killendar.Screens.Tests
         {
             phone.OpenPanel();
             Assert.All(Steps(phone), step => Assert.Equal(60, step));
-            Assert.InRange(Drawn(phone, "App Settings"), 31, 34.1);
+            Assert.InRange(Drawn(phone, "App Settings"), 31, 35.1);   // drawn 34 high, and its edges go to whole pixels
         }, () => Phone.Calendar("Killendar", null), Short, Long);
 
         /// <summary>The Killer icons fill their box alike, so all of them are as large as the gear. 98SE keeps its line icons.</summary>

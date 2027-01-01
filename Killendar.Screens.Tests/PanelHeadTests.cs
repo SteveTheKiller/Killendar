@@ -95,9 +95,9 @@ namespace Killendar.Screens.Tests
         {
             Open(phone, held);
             double gear = Longest(Button(phone, "Settings_Title"));
-            Assert.InRange(gear, 32, 34.1);
+            Assert.InRange(gear, 32, 35.1);   // drawn 34 high, and its edges go to whole pixels
             foreach (string name in new[] { "TT_PanelHide", "Pw_SetHead", "TT_Killendars" })
-                Assert.True(Math.Abs(Longest(Button(phone, name)) - gear) < 2, $"{name} is {Longest(Button(phone, name))} and the gear {gear}");
+                Assert.True(Math.Abs(Longest(Button(phone, name)) - gear) < 2.1, $"{name} is {Longest(Button(phone, name))} and the gear {gear}");
 
             double Longest(Control button) { var seen = phone.Drawn(button); return Math.Max(seen.Width, seen.Height); }
         }, () => Prepare("En"), width, height);
