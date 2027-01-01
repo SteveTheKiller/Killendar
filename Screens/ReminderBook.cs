@@ -161,9 +161,10 @@ namespace Killendar.Screens
                 var rest = new List<ReminderAnswer>();
                 foreach (var answer in page.Answers)
                 {
-                    if (!own.Contains(answer.Id)) { if (nowUtc - answer.Given < TimeSpan.FromDays(30)) rest.Add(answer); continue; }
+                    var row = own.Contains(answer.Id) ? answer.Id : store.RowOfItem(answer.Id);
+                    if (!own.Contains(row)) { if (nowUtc - answer.Given < TimeSpan.FromDays(30)) rest.Add(answer); continue; }
                     var start = answer.AllDay ? answer.Occurrence : answer.Occurrence.ToLocalTime();
-                    var reminder = new DueReminder(answer.Id, start, "", "", start, start, answer.AllDay, start);
+                    var reminder = new DueReminder(row, start, "", "", start, start, answer.AllDay, start);
                     if (answer.Until is { } until) store.SnoozeReminder(reminder, until.ToLocalTime()); else store.DismissReminder(reminder);
                 }
                 Write(page with { Answers = rest });

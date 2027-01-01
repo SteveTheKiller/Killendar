@@ -89,6 +89,9 @@ namespace Killendar.Services
             }
         }
 
+        /// <summary>The row for an item that a locked phone knew only by the item's own number. The number itself if there's none.</summary>
+        internal Guid RowOfItem(Guid number) => Sync().RowOf(SyncId.Parse(number.ToString("N")));
+
         /// <summary>What was done about a reminder while the calendar was locked. It isn't in there yet.</summary>
         internal readonly record struct GivenAnswer(Guid Row, DateTime Occurrence, bool AllDay, DateTime? UntilUtc);
 

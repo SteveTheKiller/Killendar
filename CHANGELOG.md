@@ -12,6 +12,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 - After a PC's disk was copied, sync no longer loses one of two changes without a word. One of the two PCs asks or stops first, and can be added as a new device.
 - Damaged data from one device no longer stops sync on the others, and the Sync window names that device.
+- On Android, a reminder answered on the locked phone no longer rings again when two devices have split the same repeating appointment.
 - On Windows, Killendar starts without the graphics card when its driver hangs, instead of staying invisible.
 - On Linux, the sync keys stay protected when the key ring isn't available for a moment.
 - On Linux, long text in an appointment's description wraps onto the next line.

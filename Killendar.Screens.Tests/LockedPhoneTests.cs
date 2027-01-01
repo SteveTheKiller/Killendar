@@ -115,6 +115,33 @@ namespace Killendar.Screens.Tests
             Assert.Empty(Coming);
         });
 
+        /// <summary>
+        /// Somebody has cut a series here, and a changed date of it comes back because the PC has changed that too. The locked phone knows
+        /// it only by the number of its item, and the calendar's row for it can have another one.
+        /// </summary>
+        [Fact]
+        public Task AnAnswerFindsTheRowByItsItem() => Synced(async (phone, second) =>
+        {
+            var series = Phone.At(21, 14, "Rehearsal");
+            (series.ReminderMinutes, series.Repeat, series.RepeatDays) = (30, RepeatFreq.Weekly, [series.Start.DayOfWeek]);
+            second.Store.Add(series);
+            await phone.Until(() => phone.App.Store.Events.Any(e => e.Title == "Rehearsal"));
+            var day = new DateTime(2026, 12, 28);
+            var date = phone.App.Store.GetInRange(day, day.AddDays(1)).Single(e => e.Title == "Rehearsal").Clone();
+            (date.Start, date.End) = (day.AddHours(10), day.AddHours(11));
+            phone.App.Store.SaveOccurrence(date);
+            await phone.Until(() => Coming.Contains(At(28, 9, 30)) && second.Store.Events.Any(e => e.Start == date.Start));
+            var theirs = second.Store.Events.Single(e => e.Start == date.Start).Id;   // it came from the phone, so there it has its item's number
+            Assert.Null(phone.App.Store.GetById(theirs));
+
+            var one = ReminderBook.Due(At(28, 9, 30)).Single(d => d.Fire == At(28, 9, 30)) with { Id = theirs };
+            ReminderBook.Plan([one], ReminderBook.Words);
+            ReminderBook.Dismiss(one.Key);
+            phone.App.PlanReminders();
+            phone.Settle();
+            Assert.DoesNotContain(At(28, 9, 30), Coming);
+        });
+
         /// <summary>The calendar can't show yet what the locked phone has heard. The plan mustn't go back to what it says.</summary>
         [Fact]
         public Task UnlockedWithoutAConnection() => Synced(async (phone, second) =>
