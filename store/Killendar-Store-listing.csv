@@ -25,8 +25,8 @@ The About card shows the publisher, the certificate thumbprint and the running e
 The same on all your devices
 Turn on sync, scan a code with your phone or type it on another computer, and all of them show the same calendar. Everything is encrypted on your device before it's sent, and only your devices and your recovery code can open it.
 
-Fifteen themes, thirty languages
-Every theme switchable while it runs. Dark, Light, Black, 98SE, Trash Polka and Exposure each take eight accent hues, so there are 57 looks in all. Single-key shortcuts that stand down while you are typing in a field. The theme menu can turn Film Grain on or off.","ঐচ্ছিক এনক্রিপশন এবং আপনার ডিভাইসগুলোর মধ্যে এনক্রিপ্ট করা সিঙ্কসহ একটি ক্যালেন্ডার।
+Thirteen themes, thirty languages
+Every theme switchable while it runs. Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised and Sepulchre each take eight accent hues, so there are 69 looks in all. Single-key shortcuts that stand down while you are typing in a field. The theme menu can turn Film Grain on or off.","ঐচ্ছিক এনক্রিপশন এবং আপনার ডিভাইসগুলোর মধ্যে এনক্রিপ্ট করা সিঙ্কসহ একটি ক্যালেন্ডার।
 
 ইনস্টল করুন বা পোর্টেবল চালান। ফ্রি, ওপেন সোর্স, GPLv3। সাবস্ক্রিপশন নেই, সিঙ্কের জন্যও না। কোনো বিজ্ঞাপন দেখানো হয় না... কখনও না।
 
@@ -51,8 +51,8 @@ iCalendar আসা-যাওয়া
 আপনার সব ডিভাইসে একই জিনিস
 সিঙ্ক চালু করুন, ফোন দিয়ে একটি কোড স্ক্যান করুন বা অন্য কম্পিউটারে লিখুন, আর সব জায়গায় একই ক্যালেন্ডার দেখা যাবে। পাঠানোর আগেই সবকিছু আপনার ডিভাইসে এনক্রিপ্ট হয়, আর শুধু আপনার ডিভাইস ও রিকভারি কোড সেটি খুলতে পারে।
 
-পনেরোটি থিম, ৩০টি ভাষা
-প্রতিটি থিম চলন্ত অবস্থায় বদলানো যায়, ছয়টিতে (গাঢ়, হালকা, কালো, 98SE, আবর্জনা পোলকা ও এক্সপোজার) আটটি অ্যাকসেন্ট রঙ। এক-কী শর্টকাট, যা ফিল্ডে টাইপ করার সময় সরে দাঁড়ায়। থিম মেনু থেকে ফিল্ম গ্রেইন চালু বা বন্ধ করা যায়।","Kalendář s volitelným šifrováním a šifrovanou synchronizací mezi vašimi zařízeními.
+তেরোটি থিম, ৩০টি ভাষা
+প্রতিটি থিম চলন্ত অবস্থায় বদলানো যায়, আটটিতে (গাঢ়,হালকা, কালো, 98SE, আবর্জনা পোলকা, এক্সপোজার, কালশিটে ও সমাধি) আটটি অ্যাকসেন্ট রঙ। এক-কী শর্টকাট, যা ফিল্ডে টাইপ করার সময় সরে দাঁড়ায়। থিম মেনু থেকে ফিল্ম গ্রেইন চালু বা বন্ধ করা যায়।","Kalendář s volitelným šifrováním a šifrovanou synchronizací mezi vašimi zařízeními.
 
 Nainstalujte, nebo používejte přenosně. Zdarma, open source, GPLv3. Bez předplatného, ani pro synchronizaci. Žádné reklamy... nikdy.
 
@@ -77,8 +77,8 @@ Karta O aplikaci ukazuje vydavatele, otisk certifikátu a SHA-256 běžícího e
 Totéž ve všech vašich zařízeních
 Zapněte synchronizaci, naskenujte kód telefonem nebo ho napište na jiném počítači a všude uvidíte stejný kalendář. Vše se před odesláním zašifruje ve vašem zařízení a otevřít to mohou jen vaše zařízení a váš kód pro obnovení.
 
-Patnáct motivů, 30 jazyků
-Každý motiv lze přepnout za běhu. Tmavý, Světlý, Černý, 98SE, Odpadková polka a Expozice mají po osmi akcentových barvách, celkem 57 vzhledů. Jednoklávesové zkratky, které se odmlčí, když píšete do pole. Nabídka motivů umožňuje zapnout nebo vypnout filmové zrno.","Ein Kalender mit optionaler Verschlüsselung und verschlüsselter Synchronisierung zwischen deinen Geräten.
+Třináct motivů, 30 jazyků
+Každý motiv lze přepnout za běhu. Tmavý, Světlý, Černý, 98SE, Odpadková polka, Expozice, Pohmožděný a Hrobka mají po osmi akcentových barvách, celkem 69 vzhledů. Jednoklávesové zkratky, které se odmlčí, když píšete do pole. Nabídka motivů umožňuje zapnout nebo vypnout filmové zrno.","Ein Kalender mit optionaler Verschlüsselung und verschlüsselter Synchronisierung zwischen deinen Geräten.
 
 Installieren oder portabel nutzen. Kostenlos, Open Source, GPLv3. Kein Abo, auch nicht für die Synchronisierung. Keine Werbung... niemals.
 
@@ -103,8 +103,8 @@ Die Info-Karte zeigt Herausgeber, Zertifikat-Fingerabdruck und den SHA-256 der l
 Dasselbe auf allen Ihren Geräten
 Schalten Sie die Synchronisierung ein, scannen Sie einen Code mit dem Handy oder tippen Sie ihn auf einem anderen Computer ein, und alle zeigen denselben Kalender. Alles wird auf Ihrem Gerät verschlüsselt, bevor es gesendet wird, und nur Ihre Geräte und Ihr Wiederherstellungscode können es öffnen.
 
-Fünfzehn Designs, 30 Sprachen
-Jedes Design zur Laufzeit wechselbar. Dunkel, Hell, Schwarz, 98SE, Müllpolka und Belichtung tragen je acht Akzentfarben, also 57 Looks insgesamt. Einzeltasten-Kürzel, die pausieren, während Sie in ein Feld tippen. Im Themenmenü lässt sich Filmkorn ein- oder ausschalten.","Un calendario con cifrado opcional y sincronización cifrada entre tus dispositivos.
+Dreizehn Designs, 30 Sprachen
+Jedes Design zur Laufzeit wechselbar. Dunkel, Hell, Schwarz, 98SE, Müllpolka, Belichtung, Bluterguss und Grabmal tragen je acht Akzentfarben, also 69 Looks insgesamt. Einzeltasten-Kürzel, die pausieren, während Sie in ein Feld tippen. Im Themenmenü lässt sich Filmkorn ein- oder ausschalten.","Un calendario con cifrado opcional y sincronización cifrada entre tus dispositivos.
 
 Instálalo o úsalo portátil. Gratis, código abierto, GPLv3. Sin suscripción, tampoco para la sincronización. No hay anuncios... nunca.
 
@@ -129,8 +129,8 @@ La tarjeta Acerca de muestra el editor, la huella del certificado y el SHA-256 d
 Lo mismo en todos tus dispositivos
 Activa la sincronización, escanea un código con el teléfono o escríbelo en otro ordenador, y todos muestran el mismo calendario. Todo se cifra en tu dispositivo antes de enviarse, y solo tus dispositivos y tu código de recuperación pueden abrirlo.
 
-Quince temas, 30 idiomas
-Cada tema se cambia en marcha. Oscuro, Claro, Negro, 98SE, Polca basura y Exposición admiten ocho acentos cada uno, 57 aspectos en total. Atajos de una tecla que se apartan mientras escribes en un campo. El menú de temas permite activar o desactivar Grano de película.","Un calendrier avec chiffrement facultatif et synchronisation chiffrée entre vos appareils.
+Trece temas, 30 idiomas
+Cada tema se cambia en marcha. Oscuro, Claro, Negro, 98SE, Polca basura, Exposición, Amoratado y Sepulcro admiten ocho acentos cada uno, 69 aspectos en total. Atajos de una tecla que se apartan mientras escribes en un campo. El menú de temas permite activar o desactivar Grano de película.","Un calendrier avec chiffrement facultatif et synchronisation chiffrée entre vos appareils.
 
 Installez-le ou utilisez-le portable. Gratuit, open source, GPLv3. Sans abonnement, même pour la synchronisation. Aucune pub... jamais.
 
@@ -155,8 +155,8 @@ La carte À propos montre l'éditeur, l'empreinte du certificat et le SHA-256 de
 La même chose sur tous vos appareils
 Activez la synchronisation, scannez un code avec votre téléphone ou saisissez-le sur un autre ordinateur, et tous affichent le même calendrier. Tout est chiffré sur votre appareil avant l'envoi, et seuls vos appareils et votre code de récupération peuvent l'ouvrir.
 
-Quinze thèmes, 30 langues
-Chaque thème se change en cours d'exécution. Sombre, Clair, Noir, 98SE, Polka poubelle et Exposition prennent chacun huit accents, soit 57 apparences en tout. Des raccourcis à une touche qui s'effacent pendant que vous tapez dans un champ. Le menu des thèmes permet d'activer ou de désactiver le grain de film.","Naptár választható titkosítással és titkosított szinkronizálással az eszközei között.
+Treize thèmes, 30 langues
+Chaque thème se change en cours d'exécution. Sombre, Clair, Noir, 98SE, Polka poubelle, Exposition, Meurtri et Sépulcre prennent chacun huit accents, soit 69 apparences en tout. Des raccourcis à une touche qui s'effacent pendant que vous tapez dans un champ. Le menu des thèmes permet d'activer ou de désactiver le grain de film.","Naptár választható titkosítással és titkosított szinkronizálással az eszközei között.
 
 Telepítse vagy futtassa a hordozható eszközt. Ingyenes, nyílt forráskódú, GPLv3. Nincs előfizetés, a szinkronizáláshoz sem. Nincsenek hirdetések... soha.
 
@@ -181,8 +181,8 @@ A Névjegy kártya a kiadót, a tanúsítvány ujjlenyomatát és a futó exe-ke
 Ugyanaz minden eszközén
 Kapcsolja be a szinkronizálást, olvasson be egy kódot a telefonjával, vagy írja be egy másik számítógépen, és mindegyik ugyanazt a naptárat mutatja. Minden titkosítva van az eszközén, mielőtt elküldené, és csak az eszközei és a helyreállítási kódja tudja megnyitni.
 
-Tizenöt téma, 30 nyelv
-Minden téma váltható futás közben. A Sötét, Világos, Fekete, a 98SE, a Szemétpolka és az Expozíció mindegyik nyolc hangsúlyos árnyalattal rendelkezik, így összesen 57 megjelenés érhető el. Egygombos parancsikonok, amelyek leállnak a mezőbe való beírás közben. A témamenüben be- és kikapcsolható a filmszemcsézettség.","Un calendario con cifratura facoltativa e sincronizzazione cifrata tra i tuoi dispositivi.
+Tizenhárom téma, 30 nyelv
+Minden téma váltható futás közben. A Sötét, Világos, Fekete, a 98SE, a Szemétpolka, az Expozíció, a Zúzódás és a Sír mindegyike nyolc hangsúlyos árnyalattal rendelkezik, így összesen 69 megjelenés érhető el. Egygombos parancsikonok, amelyek leállnak a mezőbe való beírás közben. A témamenüben be- és kikapcsolható a filmszemcsézettség.","Un calendario con cifratura facoltativa e sincronizzazione cifrata tra i tuoi dispositivi.
 
 Installalo o usalo portatile. Gratuito, open source, GPLv3. Nessun abbonamento, nemmeno per la sincronizzazione. Nessuna pubblicità... mai.
 
@@ -207,8 +207,8 @@ La scheda Informazioni mostra l'editore, l'impronta del certificato e lo SHA-256
 Lo stesso su tutti i tuoi dispositivi
 Attiva la sincronizzazione, scansiona un codice con il telefono o scrivilo su un altro computer, e tutti mostrano lo stesso calendario. Tutto viene cifrato sul tuo dispositivo prima dell'invio, e solo i tuoi dispositivi e il tuo codice di recupero possono aprirlo.
 
-Quindici temi, 30 lingue
-Ogni tema si cambia mentre l'app è in esecuzione. Scuro, Chiaro, Nero, 98SE, Polka spazzatura ed Esposizione prendono ciascuno otto tinte di accento, quindi 57 aspetti in tutto. Scorciatoie a tasto singolo che si fermano mentre scrivi in un campo. Il menu dei temi permette di attivare o disattivare la grana della pellicola.","暗号化を選べて、デバイス間の同期も暗号化されるカレンダー。
+Tredici temi, 30 lingue
+Ogni tema si cambia mentre l'app è in esecuzione. Scuro, Chiaro, Nero, 98SE, Polka spazzatura, Esposizione, Livido e Sepolcro prendono ciascuno otto tinte di accento, quindi 69 aspetti in tutto. Scorciatoie a tasto singolo che si fermano mentre scrivi in un campo. Il menu dei temi permette di attivare o disattivare la grana della pellicola.","暗号化を選べて、デバイス間の同期も暗号化されるカレンダー。
 
 インストールしてもポータブルでも。無料、オープンソース、GPLv3。サブスクは不要、同期でも同じです。広告は... 永遠になし。
 
@@ -233,8 +233,8 @@ iCalendar の出入り
 どのデバイスでも同じ内容に
 同期をオンにして、スマートフォンでコードを読み取るか、別のパソコンで入力すると、すべてのデバイスに同じカレンダーが表示されます。すべて送信前にデバイス上で暗号化され、開けるのはあなたのデバイスと復元コードだけです。
 
-テーマ十五種、30 か国語
-どのテーマも実行中に切り替え可能。ダーク、ライト、ブラック、98SE、トラッシュポルカ、露出はそれぞれ八色のアクセントを持ち、合計 57 通り。入力中は遠慮するワンキーショートカット。 テーマメニューでフィルムグレインをオンまたはオフにできます。","Қосымша шифрлауы және құрылғыларыңыз арасында шифрланған синхрондауы бар күнтізбе.
+テーマ十三種、30 か国語
+どのテーマも実行中に切り替え可能。ダーク、ライト、ブラック、98SE、トラッシュポルカ、露出、ブルーズド、セパルカーはそれぞれ八色のアクセントを持ち、合計 69 通り。入力中は遠慮するワンキーショートカット。 テーマメニューでフィルムグレインをオンまたはオフにできます。","Қосымша шифрлауы және құрылғыларыңыз арасында шифрланған синхрондауы бар күнтізбе.
 
 Орнатыңыз немесе портативті түрде іске қосыңыз. Тегін, ашық бастапқы код, GPLv3. Жазылым жоқ, синхрондау үшін де. Жарнама жоқ... ешқашан.
 
@@ -259,8 +259,8 @@ iCalendar кіріс пен шығыс
 Барлық құрылғыларыңызда бірдей
 Синхрондауды қосып, кодты телефонмен сканерлеңіз не басқа компьютерде теріңіз, сонда бәрінде бірдей күнтізбе болады. Бәрі жіберілмей тұрып құрылғыңызда шифрланады, оны тек құрылғыларыңыз бен қалпына келтіру кодыңыз аша алады.
 
-Он бес тақырып, 30 тіл
-Әр тақырыпты жұмыс кезінде ауыстыруға болады. Қараңғы, Ашық, Қара, 98SE, Треш-полька және Экспозиция сегіз акцент реңкінен алады, сондықтан барлығы 57 түр шығады. Өрісте теріп отырғанда әрекет етпейтін жалғыз пернелік тіркесімдер. Тақырыптар мәзірінде пленка түйіршігін қосуға немесе өшіруге болады.","En kalender med valgfri kryptering og kryptert synkronisering mellom enhetene dine.
+Он үш тақырып, 30 тіл
+Әр тақырыпты жұмыс кезінде ауыстыруға болады. Қараңғы, Ашық, Қара, 98SE, Треш-полька, Экспозиция, Көгерген және Кесене сегіз акцент реңкінен алады, сондықтан барлығы 69 түр шығады. Өрісте теріп отырғанда әрекет етпейтін жалғыз пернелік тіркесімдер. Тақырыптар мәзірінде пленка түйіршігін қосуға немесе өшіруге болады.","En kalender med valgfri kryptering og kryptert synkronisering mellom enhetene dine.
 
 Installer eller kjør bærbart. Gratis, åpen kildekode, GPLv3. Intet abonnement, heller ikke for synkronisering. Ingen reklame... aldri.
 
@@ -285,8 +285,8 @@ Om-kortet viser utgiveren, sertifikatets avtrykk og SHA-256 for exe-filen som kj
 Det samme på alle enhetene dine
 Slå på synkronisering, skann en kode med telefonen eller skriv den inn på en annen datamaskin, og alle viser den samme kalenderen. Alt krypteres på enheten din før det sendes, og bare enhetene dine og gjenopprettingskoden din kan åpne det.
 
-Femten temaer, 30 språk
-Hvert tema kan byttes mens appen kjører. Mørk, Lys, Svart, 98SE, Søppelpolka og Eksponering tar hver åtte aksentfarger, så det blir 57 utseender til sammen. Hurtigtaster med én tast som holder seg unna mens du skriver i et felt. Temamenyen kan slå filmkorn av eller på.","Kalendarz z opcjonalnym szyfrowaniem i szyfrowaną synchronizacją między Twoimi urządzeniami.
+Tretten temaer, 30 språk
+Hvert tema kan byttes mens appen kjører. Mørk, Lys, Svart, 98SE, Søppelpolka, Eksponering, Blåmerke og Gravkammer tar hver åtte aksentfarger, så det blir 69 utseender til sammen. Hurtigtaster med én tast som holder seg unna mens du skriver i et felt. Temamenyen kan slå filmkorn av eller på.","Kalendarz z opcjonalnym szyfrowaniem i szyfrowaną synchronizacją między Twoimi urządzeniami.
 
 Zainstaluj lub uruchom przenośnie. Za darmo, open source, GPLv3. Bez subskrypcji, także przy synchronizacji. Żadnych reklam... nigdy.
 
@@ -311,8 +311,8 @@ Karta O aplikacji pokazuje wydawcę, odcisk certyfikatu i SHA-256 działającego
 To samo na wszystkich twoich urządzeniach
 Włącz synchronizację, zeskanuj kod telefonem albo wpisz go na innym komputerze, a wszystkie pokażą ten sam kalendarz. Wszystko jest szyfrowane na twoim urządzeniu przed wysłaniem, a otworzyć to mogą tylko twoje urządzenia i twój kod odzyskiwania.
 
-Piętnaście motywów, 30 języków
-Każdy motyw przełączysz w trakcie działania. Ciemny, Jasny, Czarny, 98SE, Śmieciowa polka i Ekspozycja mają po osiem kolorów akcentu, łącznie 57 wyglądów. Skróty jednym klawiszem, które ustępują, gdy piszesz w polu. Menu motywów pozwala włączyć lub wyłączyć ziarno filmowe.","Um calendário com criptografia opcional e sincronização criptografada entre seus dispositivos.
+Trzynaście motywów, 30 języków
+Każdy motyw przełączysz w trakcie działania. Ciemny, Jasny, Czarny, 98SE, Śmieciowa polka, Ekspozycja, Siniak i Grobowiec mają po osiem kolorów akcentu, łącznie 69 wyglądów. Skróty jednym klawiszem, które ustępują, gdy piszesz w polu. Menu motywów pozwala włączyć lub wyłączyć ziarno filmowe.","Um calendário com criptografia opcional e sincronização criptografada entre seus dispositivos.
 
 Instale ou execute em modo portátil. Gratuito, código aberto, GPLv3. Sem assinatura, também na sincronização. Nunca há anúncios.
 
@@ -337,8 +337,8 @@ O cartão Sobre mostra o editor, a impressão digital do certificado e o SHA-256
 O mesmo em todos os seus dispositivos
 Ative a sincronização, escaneie um código com o celular ou digite-o em outro computador, e todos mostram o mesmo calendário. Tudo é criptografado no seu dispositivo antes do envio, e só os seus dispositivos e o seu código de recuperação podem abrir.
 
-Quinze temas, 30 idiomas
-Todos os temas podem ser trocados com o aplicativo em uso. Escuro, Claro, Preto, 98SE, Polca lixo e Exposição aceitam oito tons de destaque cada, somando 57 visuais. Atalhos de tecla única que se desativam enquanto você digita em um campo. O menu de temas permite ativar ou desativar o grão de filme.","Календарь с необязательным шифрованием и зашифрованной синхронизацией между вашими устройствами.
+Treze temas, 30 idiomas
+Todos os temas podem ser trocados com o aplicativo em uso. Escuro, Claro, Preto, 98SE, Polca lixo, Exposição, Hematoma e Sepulcro aceitam oito tons de destaque cada, somando 69 visuais. Atalhos de tecla única que se desativam enquanto você digita em um campo. O menu de temas permite ativar ou desativar o grão de filme.","Календарь с необязательным шифрованием и зашифрованной синхронизацией между вашими устройствами.
 
 Установите или запустите портативно. Бесплатно, открытый исходный код, GPLv3. Без подписки, в том числе для синхронизации. Никакой рекламы... никогда.
 
@@ -363,8 +363,8 @@ iCalendar на входе и на выходе
 Одно и то же на всех ваших устройствах
 Включите синхронизацию, отсканируйте код телефоном или введите его на другом компьютере, и везде будет один и тот же календарь. Всё шифруется на вашем устройстве до отправки, и открыть это могут только ваши устройства и ваш код восстановления.
 
-Пятнадцать тем, 30 языков
-Любую тему можно сменить на ходу. Тёмная, Светлая, Чёрная, 98SE, Треш-полька и Экспозиция берут по восемь оттенков акцента, так что всего получается 57 видов. Сочетания из одной клавиши, которые отступают, пока вы печатаете в поле. В меню тем можно включить или выключить зернистость плёнки.","İsteğe bağlı şifrelemeli ve cihazlarınız arasında şifreli senkronizasyonlu bir takvim.
+Тринадцать тем, 30 языков
+Любую тему можно сменить на ходу. Тёмная, Светлая, Чёрная, 98SE, Треш-полька, Экспозиция, Синяк и Склеп берут по восемь оттенков акцента, так что всего получается 69 видов. Сочетания из одной клавиши, которые отступают, пока вы печатаете в поле. В меню тем можно включить или выключить зернистость плёнки.","İsteğe bağlı şifrelemeli ve cihazlarınız arasında şifreli senkronizasyonlu bir takvim.
 
 Kurun ya da taşınabilir çalıştırın. Ücretsiz, açık kaynak, GPLv3. Abonelik yok, senkronizasyon için de. Reklam yok... asla.
 
@@ -389,8 +389,8 @@ Hakkında kartı yayımcıyı, sertifika parmak izini ve çalışan exe'nin SHA-
 Tüm cihazlarınızda aynı içerik
 Senkronizasyonu açın, telefonunuzla bir kod tarayın ya da kodu başka bir bilgisayarda yazın; hepsi aynı takvimi gösterir. Her şey gönderilmeden önce cihazınızda şifrelenir ve onu yalnızca cihazlarınız ve kurtarma kodunuz açabilir.
 
-On beş tema, 30 dil
-Her tema çalışırken değiştirilebilir; Koyu, Açık, Siyah, 98SE, Çöp Polka ve Pozlama sekizer vurgu rengi taşır, toplam 57 görünüm. Bir alana yazarken kenara çekilen tek tuşlu kısayollar. Tema menüsünden Film Tanesi açılıp kapatılabilir.","Календар із необов'язковим шифруванням і зашифрованою синхронізацією між вашими пристроями.
+On üç tema, 30 dil
+Her tema çalışırken değiştirilebilir; Koyu, Açık, Siyah, 98SE, Çöp Polka, Pozlama, Morluk ve Kabir sekizer vurgu rengi taşır, toplam 69 görünüm. Bir alana yazarken kenara çekilen tek tuşlu kısayollar. Tema menüsünden Film Tanesi açılıp kapatılabilir.","Календар із необов'язковим шифруванням і зашифрованою синхронізацією між вашими пристроями.
 
 Установіть або запустіть портативно. Безкоштовно, відкритий вихідний код, GPLv3. Без підписки, зокрема й для синхронізації. Жодної реклами... ніколи.
 
@@ -415,8 +415,8 @@ iCalendar на вході й на виході
 Те саме на всіх ваших пристроях
 Увімкніть синхронізацію, відскануйте код телефоном або введіть його на іншому комп'ютері, і всюди буде той самий календар. Усе шифрується на вашому пристрої перед надсиланням, і відкрити це можуть лише ваші пристрої та ваш код відновлення.
 
-П'ятнадцять тем, 30 мов
-Будь-яку тему можна змінити на ходу. Темна, Світла, Чорна, 98SE, Треш-полька та Експозиція беруть по вісім відтінків акценту, тож загалом виходить 57 виглядів. Комбінації з однієї клавіші, які відступають, поки ви друкуєте в полі. У меню тем можна ввімкнути або вимкнути зернистість плівки.","Lịch có mã hóa tùy chọn và đồng bộ được mã hóa giữa các thiết bị của bạn.
+Тринадцять тем, 30 мов
+Будь-яку тему можна змінити на ходу. Темна, Світла, Чорна, 98SE, Треш-полька, Експозиція, Синець і Гробниця беруть по вісім відтінків акценту, тож загалом виходить 69 виглядів. Комбінації з однієї клавіші, які відступають, поки ви друкуєте в полі. У меню тем можна ввімкнути або вимкнути зернистість плівки.","Lịch có mã hóa tùy chọn và đồng bộ được mã hóa giữa các thiết bị của bạn.
 
 Cài đặt hoặc chạy bản di động. Miễn phí, mã nguồn mở, GPLv3. Không thuê bao, kể cả khi đồng bộ. Không có quảng cáo... mãi mãi.
 
@@ -441,8 +441,8 @@ Thẻ Giới thiệu hiển thị nhà phát hành, dấu vân tay chứng chỉ
 Giống nhau trên mọi thiết bị của bạn
 Bật đồng bộ, quét mã bằng điện thoại hoặc nhập mã trên máy tính khác, và mọi máy đều hiện cùng một lịch. Mọi thứ được mã hóa trên thiết bị của bạn trước khi gửi đi, và chỉ các thiết bị và mã khôi phục của bạn mới mở được.
 
-Mười lăm giao diện, ba mươi ngôn ngữ
-Có thể chuyển đổi mọi giao diện ngay khi ứng dụng đang chạy. Tối, Sáng, Đen, 98SE, Polka rác và Phơi sáng đều có tám màu nhấn, tạo nên tổng cộng 57 diện mạo. Các phím tắt một phím sẽ tự vô hiệu hóa khi bạn đang nhập vào một trường. Menu chủ đề cho phép bật hoặc tắt hạt phim.","可选择加密的日历，设备之间的同步也经过加密。
+Mười ba giao diện, ba mươi ngôn ngữ
+Có thể chuyển đổi mọi giao diện ngay khi ứng dụng đang chạy. Tối, Sáng, Đen, 98SE, Polka rác, Phơi sáng, Bầm tím và Hầm mộ đều có tám màu nhấn, tạo nên tổng cộng 69 diện mạo. Các phím tắt một phím sẽ tự vô hiệu hóa khi bạn đang nhập vào một trường. Menu chủ đề cho phép bật hoặc tắt hạt phim.","可选择加密的日历，设备之间的同步也经过加密。
 
 安装或便携运行。免费、开源、GPLv3。无订阅，同步也一样。没有广告... 永远。
 
@@ -467,8 +467,8 @@ iCalendar 进出自如
 所有设备上的内容都一样
 打开同步，用手机扫描代码，或在另一台电脑上输入代码，所有设备就会显示相同的日历。所有内容在发送前都会在您的设备上加密，只有您的设备和恢复码能打开。
 
-十五套主题，30 种语言
-每套主题运行中即可切换。深色、浅色、黑色、98SE、垃圾波尔卡和曝光各有八种强调色，共 57 种外观。单键快捷键在你输入时自动避让。 主题菜单可开启或关闭胶片颗粒。","可選擇加密的行事曆，裝置之間的同步也經過加密。
+十三套主题，30 种语言
+每套主题运行中即可切换。深色、浅色、黑色、98SE、垃圾波尔卡、曝光、淤青和陵墓各有八种强调色，共 69 种外观。单键快捷键在你输入时自动避让。 主题菜单可开启或关闭胶片颗粒。","可選擇加密的行事曆，裝置之間的同步也經過加密。
 
 安裝或隨身執行。免費、開源、GPLv3。無訂閱，同步也一樣。沒有廣告... 永遠。
 
@@ -493,8 +493,8 @@ iCalendar 進出自如
 所有裝置上的內容都一樣
 開啟同步，用手機掃描代碼，或在另一部電腦上輸入代碼，所有裝置就會顯示相同的行事曆。所有內容在傳送前都會在您的裝置上加密，只有您的裝置和復原碼能打開。
 
-十五套主題，30 種語言
-每套主題執行中即可切換。深色、淺色、黑色、98SE、垃圾波爾卡和曝光各有八種強調色，共 57 種外觀。單鍵快速鍵在你輸入時自動讓開。 主題選單可開啟或關閉膠片顆粒。","Koledar z izbirnim šifriranjem in šifrirano sinhronizacijo med tvojimi napravami.
+十三套主題，30 種語言
+每套主題執行中即可切換。深色、淺色、黑色、98SE、垃圾波爾卡、曝光、瘀青和陵墓各有八種強調色，共 69 種外觀。單鍵快速鍵在你輸入時自動讓開。 主題選單可開啟或關閉膠片顆粒。","Koledar z izbirnim šifriranjem in šifrirano sinhronizacijo med tvojimi napravami.
 
 Namesti ali zaženi v prenosnem načinu. Brezplačno, odprtokodno, GPLv3. Brez naročnine, tudi za sinhronizacijo. Brez oglasov. Za vedno.
 
@@ -519,8 +519,8 @@ Kartica o programu prikaže izdajatelja, prstni odtis potrdila in SHA-256 zagnan
 Enako v vseh tvojih napravah
 Vklopi sinhronizacijo, s telefonom skeniraj kodo ali jo vpiši v drugem računalniku, in povsod bo isti koledar. Vse se šifrira v tvoji napravi, preden se pošlje, odprejo pa lahko samo tvoje naprave in tvoja obnovitvena koda.
 
-Petnajst tem, trideset jezikov
-Vse teme lahko zamenjaš med delovanjem. Temna, Svetla, Črna, 98SE, Smetna polka in Osvetlitev ponujajo po osem poudarjenih barv, skupaj torej 57 videzov. Bližnjice z eno tipko med vnosom besedila ne delujejo. V meniju tem lahko vklopiš ali izklopiš filmsko zrnatost.","En kalender med valfri kryptering och krypterad synkronisering mellan dina enheter.
+Trinajst tem, trideset jezikov
+Vse teme lahko zamenjaš med delovanjem. Temna, Svetla, Črna, 98SE, Smetna polka, Osvetlitev, Modrica in Grobnica ponujajo po osem poudarjenih barv, skupaj torej 69 videzov. Bližnjice z eno tipko med vnosom besedila ne delujejo. V meniju tem lahko vklopiš ali izklopiš filmsko zrnatost.","En kalender med valfri kryptering och krypterad synkronisering mellan dina enheter.
 
 Installera eller kör portabelt. Gratis, öppen källkod, GPLv3. Ingen prenumeration, inte heller för synkronisering. Inga annonser... någonsin.
 
@@ -545,8 +545,8 @@ Om-kortet visar utgivaren, certifikatets tumavtryck och SHA-256 för den körand
 Samma sak på alla dina enheter
 Slå på synkroniseringen, skanna en kod med mobilen eller skriv in den på en annan dator, så visar alla samma kalender. Allt krypteras på din enhet innan det skickas, och bara dina enheter och din återställningskod kan öppna det.
 
-Femton teman, trettio språk
-Varje tema kan bytas medan programmet körs. Mörkt, Ljust, Svart, 98SE, Skräppolka och Exponering har åtta accentfärger vardera, så det blir 57 utseenden totalt. Enkla kortkommandon med en tangent som viker sig medan du skriver i ett fält. Temamenyn kan slå på eller av Filmkorn.","선택적으로 암호화할 수 있고 기기 간 동기화도 암호화되는 캘린더입니다.
+Tretton teman, trettio språk
+Varje tema kan bytas medan programmet körs. Mörkt, Ljust, Svart, 98SE, Skräppolka, Exponering, Blåmärke och Gravkammare har åtta accentfärger vardera, så det blir 69 utseenden totalt. Enkla kortkommandon med en tangent som viker sig medan du skriver i ett fält. Temamenyn kan slå på eller av Filmkorn.","선택적으로 암호화할 수 있고 기기 간 동기화도 암호화되는 캘린더입니다.
 
 설치해서 사용하거나 포터블로 실행하세요. 무료, 오픈 소스, GPLv3. 구독은 없으며, 동기화도 마찬가지입니다. 광고도... 영원히 없습니다.
 
@@ -571,8 +571,8 @@ iCalendar 가져오기와 내보내기
 모든 기기에서 똑같이
 동기화를 켜고 휴대폰으로 코드를 스캔하거나 다른 컴퓨터에서 입력하면, 모든 기기에 같은 캘린더가 나타납니다. 모든 내용은 보내기 전에 기기에서 암호화되고, 사용자의 기기와 복구 코드로만 열 수 있습니다.
 
-15가지 테마, 30개 언어
-모든 테마는 실행 중에 전환할 수 있습니다. 어둡게, 밝게, 블랙, 98SE, 트래시 폴카, 노출은 각각 8가지 강조 색상을 지원하므로 모두 57가지 스타일이 있습니다. 필드에 입력하는 동안에는 작동을 멈추는 한 키 단축키를 지원합니다. 테마 메뉴에서 필름 그레인을 켜거나 끌 수 있습니다.","تقويم بتشفير اختياري ومزامنة مشفّرة بين أجهزتك.
+13가지 테마, 30개 언어
+모든 테마는 실행 중에 전환할 수 있습니다. 어둡게, 밝게, 블랙, 98SE, 트래시 폴카, 노출, 멍, 무덤은 각각 8가지 강조 색상을 지원하므로 모두 69가지 스타일이 있습니다. 필드에 입력하는 동안에는 작동을 멈추는 한 키 단축키를 지원합니다. 테마 메뉴에서 필름 그레인을 켜거나 끌 수 있습니다.","تقويم بتشفير اختياري ومزامنة مشفّرة بين أجهزتك.
 
 ثبّته أو شغّله كنسخة محمولة. مجاني ومفتوح المصدر بترخيص GPLv3. بلا اشتراك، وللمزامنة أيضًا. لا توجد إعلانات... أبدًا.
 
@@ -597,8 +597,8 @@ iCalendar استيرادًا وتصديرًا
 الشيء نفسه على كل أجهزتك
 شغّل المزامنة، وامسح رمزًا بهاتفك أو اكتبه على كمبيوتر آخر، فتعرض كلها التقويم نفسه. يُشفَّر كل شيء على جهازك قبل إرساله، ولا يستطيع فتحه إلا أجهزتك ورمز الاسترداد.
 
-خمس عشرة سمة وثلاثون لغة
-يمكن تبديل كل سمة أثناء التشغيل. تتيح السمات داكن وفاتح وأسود و98SE وبولكا القمامة والتعريض ثماني درجات تمييز لكل منها، فيبلغ مجموع المظاهر 57 مظهرًا. اختصارات بمفتاح واحد تتوقف عن العمل أثناء الكتابة في أي حقل. ويمكن من قائمة السمات تشغيل Film Grain أو إيقافه.","לוח שנה עם הצפנה אופציונלית וסנכרון מוצפן בין המכשירים שלכם.
+ثلاث عشرة سمة وثلاثون لغة
+يمكن تبديل كل سمة أثناء التشغيل. تتيح السمات داكن وفاتح وأسود و98SE وبولكا القمامة والتعريض والكدمات والضريح ثماني درجات تمييز لكل منها، فيبلغ مجموع المظاهر 69 مظهرًا. اختصارات بمفتاح واحد تتوقف عن العمل أثناء الكتابة في أي حقل. ويمكن من قائمة السمات تشغيل Film Grain أو إيقافه.","לוח שנה עם הצפנה אופציונלית וסנכרון מוצפן בין המכשירים שלכם.
 
 מתקינים או מריצים בגרסה ניידת. חינמי, קוד פתוח, GPLv3. בלי מנוי, גם לא בשביל הסנכרון. אין פרסומות... לעולם.
 
@@ -623,8 +623,8 @@ iCalendar פנימה והחוצה
 אותו דבר בכל המכשירים שלך
 מפעילים סנכרון, סורקים קוד בטלפון או מקלידים אותו במחשב אחר, וכולם מציגים את אותו לוח שנה. הכול מוצפן במכשיר שלך לפני השליחה, ורק המכשירים שלך וקוד השחזור שלך יכולים לפתוח אותו.
 
-חמש עשרה ערכות נושא, שלושים שפות
-אפשר להחליף כל ערכת נושא תוך כדי עבודה. כהה, בהיר, שחור, 98SE, פולקת אשפה וחשיפה מקבלות כל אחת שמונה גווני הדגשה, כך שיש 57 מראות בסך הכול. קיצורי מקש בודד שנסוגים כשאתם מקלידים בשדה. בתפריט ערכות הנושא אפשר להפעיל או לכבות את Film Grain.","تقویمی با رمزگذاری اختیاری و همگام‌سازی رمزگذاری‌شده بین دستگاه‌های شما.
+שלוש עשרה ערכות נושא, שלושים שפות
+אפשר להחליף כל ערכת נושא תוך כדי עבודה. כהה, בהיר, שחור, 98SE, פולקת אשפה, חשיפה, חבול וקבר מקבלות כל אחת שמונה גווני הדגשה, כך שיש 69 מראות בסך הכול. קיצורי מקש בודד שנסוגים כשאתם מקלידים בשדה. בתפריט ערכות הנושא אפשר להפעיל או לכבות את Film Grain.","تقویمی با رمزگذاری اختیاری و همگام‌سازی رمزگذاری‌شده بین دستگاه‌های شما.
 
 نصب کنید یا به‌صورت قابل‌حمل اجرا کنید. رایگان، متن‌باز، GPLv3. بدون اشتراک، برای همگام‌سازی هم همین‌طور. هیچ تبلیغی در کار نیست... هرگز.
 
@@ -649,8 +649,8 @@ iCalendar، ورودی و خروجی
 همه‌چیز یکسان روی همه دستگاه‌هایتان
 همگام‌سازی را روشن کنید، با گوشی کدی را اسکن کنید یا آن را روی رایانه دیگری بنویسید، و همه آن‌ها همان تقویم را نشان می‌دهند. همه‌چیز پیش از فرستادن روی دستگاه شما رمزگذاری می‌شود و فقط دستگاه‌های شما و کد بازیابی‌تان می‌توانند آن را باز کنند.
 
-پانزده پوسته، سی زبان
-هر پوسته در حین اجرا قابل تعویض است. پوسته‌های تیره، روشن، سیاه، 98SE، پولکای زباله و نوردهی هرکدام هشت رنگ تأکیدی دارند، پس در مجموع ۵۷ ظاهر وجود دارد. میان‌برهای تک‌کلیدی که هنگام تایپ در یک فیلد کنار می‌کشند. منوی پوسته می‌تواند Film Grain را روشن یا خاموش کند.","ایک کیلنڈر جس میں انکرپشن اختیاری ہے اور آپ کی ڈیوائسز کے درمیان مطابقت پذیری انکرپٹڈ۔
+سیزده پوسته، سی زبان
+هر پوسته در حین اجرا قابل تعویض است. پوسته‌های تیره، روشن، سیاه، 98SE، پولکای زباله، نوردهی، کبودی و آرامگاه هرکدام هشت رنگ تأکیدی دارند، پس در مجموع ۶۹ ظاهر وجود دارد. میان‌برهای تک‌کلیدی که هنگام تایپ در یک فیلد کنار می‌کشند. منوی پوسته می‌تواند Film Grain را روشن یا خاموش کند.","ایک کیلنڈر جس میں انکرپشن اختیاری ہے اور آپ کی ڈیوائسز کے درمیان مطابقت پذیری انکرپٹڈ۔
 
 انسٹال کریں یا پورٹیبل چلائیں۔ مفت، اوپن سورس، GPLv3۔ کوئی سبسکرپشن نہیں، مطابقت پذیری کے لیے بھی نہیں۔ کوئی اشتہار نہیں... کبھی نہیں۔
 
@@ -675,8 +675,8 @@ About کارڈ ناشر، سرٹیفکیٹ کا تھمب پرنٹ اور چلت�
 آپ کی تمام ڈیوائسز پر ایک جیسا
 مطابقت پذیری آن کریں، فون سے کوڈ اسکین کریں یا اسے کسی اور کمپیوٹر پر لکھیں، اور سب پر وہی کیلنڈر نظر آتا ہے۔ بھیجنے سے پہلے سب کچھ آپ کی ڈیوائس پر انکرپٹ ہوتا ہے، اور اسے صرف آپ کی ڈیوائسز اور آپ کا ریکوری کوڈ کھول سکتے ہیں۔
 
-پندرہ تھیمز، تیس زبانیں
-ہر تھیم چلتے چلتے بدلی جا سکتی ہے۔ گہرا، ہلکا، سیاہ، 98SE، کچرا پولکا اور ایکسپوژر میں سے ہر ایک آٹھ نمایاں رنگتیں لیتی ہے، یوں کل 57 انداز بنتے ہیں۔ ایک کلید والے شارٹ کٹ جو کسی خانے میں ٹائپ کرتے وقت خود رک جاتے ہیں۔ تھیم مینو سے Film Grain کو آن یا آف کیا جا سکتا ہے۔","वैकल्पिक एन्क्रिप्शन और आपके डिवाइसों के बीच एन्क्रिप्टेड सिंक वाला कैलेंडर।
+تیرہ تھیمز، تیس زبانیں
+ہر تھیم چلتے چلتے بدلی جا سکتی ہے۔ گہرا، ہلکا، سیاہ، 98SE، کچرا پولکا، ایکسپوژر، چوٹ زدہ اور مقبرہ میں سے ہر ایک آٹھ نمایاں رنگتیں لیتی ہے، یوں کل 69 انداز بنتے ہیں۔ ایک کلید والے شارٹ کٹ جو کسی خانے میں ٹائپ کرتے وقت خود رک جاتے ہیں۔ تھیم مینو سے Film Grain کو آن یا آف کیا جا سکتا ہے۔","वैकल्पिक एन्क्रिप्शन और आपके डिवाइसों के बीच एन्क्रिप्टेड सिंक वाला कैलेंडर।
 
 इंस्टॉल करें या पोर्टेबल चलाएँ। मुफ़्त, ओपन सोर्स, GPLv3। कोई सदस्यता नहीं, सिंक के लिए भी नहीं। कोई विज्ञापन नहीं... कभी नहीं।
 
@@ -701,8 +701,8 @@ RFC 5545 के अनुसार लिखा गया आयात और �
 आपके सभी डिवाइस पर एक जैसा
 सिंक चालू करें, फ़ोन से कोड स्कैन करें या उसे दूसरे कंप्यूटर पर लिखें, और सब पर वही कैलेंडर दिखता है। भेजने से पहले सब कुछ आपके डिवाइस पर एन्क्रिप्ट होता है, और उसे सिर्फ़ आपके डिवाइस और आपका रिकवरी कोड खोल सकते हैं।
 
-पंद्रह थीम, 30 भाषाएँ
-हर थीम चलते समय बदली जा सकती है। गहरा, हल्का, काला, 98SE, कचरा पोल्का और एक्सपोज़र में से हर एक आठ एक्सेंट रंग लेती है, इसलिए कुल 57 रूप हैं। एकल कुंजी शॉर्टकट जो किसी फ़ील्ड में टाइप करते समय काम करना रोक देते हैं। थीम मेनू से Film Grain को चालू या बंद किया जा सकता है।","Kalender dengan enkripsi opsional dan sinkronisasi terenkripsi antarperangkat Anda.
+तेरह थीम, 30 भाषाएँ
+हर थीम चलते समय बदली जा सकती है। गहरा, हल्का, काला, 98SE, कचरा पोल्का, एक्सपोज़र, चोटिल और समाधि में से हर एक आठ एक्सेंट रंग लेती है, इसलिए कुल 69 रूप हैं। एकल कुंजी शॉर्टकट जो किसी फ़ील्ड में टाइप करते समय काम करना रोक देते हैं। थीम मेनू से Film Grain को चालू या बंद किया जा सकता है।","Kalender dengan enkripsi opsional dan sinkronisasi terenkripsi antarperangkat Anda.
 
 Pasang atau jalankan secara portabel. Gratis, sumber terbuka, GPLv3. Tanpa langganan, juga untuk sinkronisasi. Tidak ada iklan... selamanya.
 
@@ -727,8 +727,8 @@ Kartu Tentang menampilkan penerbit, thumbprint sertifikat, dan SHA-256 dari exe 
 Sama di semua perangkat Anda
 Aktifkan sinkronisasi, pindai kode dengan ponsel atau ketik di komputer lain, dan semuanya menampilkan kalender yang sama. Semuanya dienkripsi di perangkat Anda sebelum dikirim, dan hanya perangkat serta kode pemulihan Anda yang dapat membukanya.
 
-Lima belas tema, 30 bahasa
-Setiap tema dapat diganti saat aplikasi berjalan. Gelap, Terang, Hitam, 98SE, Polka Sampah, dan Eksposur masing-masing memiliki delapan rona aksen, sehingga totalnya ada 57 tampilan. Pintasan satu tombol yang tidak aktif saat Anda mengetik di sebuah kolom. Menu tema dapat menyalakan atau mematikan Film Grain.","Een kalender met optionele versleuteling en versleutelde synchronisatie tussen je apparaten.
+Tiga belas tema, 30 bahasa
+Setiap tema dapat diganti saat aplikasi berjalan. Gelap, Terang, Hitam, 98SE, Polka Sampah, Eksposur, Memar, dan Makam masing-masing memiliki delapan rona aksen, sehingga totalnya ada 69 tampilan. Pintasan satu tombol yang tidak aktif saat Anda mengetik di sebuah kolom. Menu tema dapat menyalakan atau mematikan Film Grain.","Een kalender met optionele versleuteling en versleutelde synchronisatie tussen je apparaten.
 
 Installeren of portable gebruiken. Gratis, open source, GPLv3. Geen abonnement, ook niet voor de synchronisatie. Er zijn geen advertenties... nooit.
 
@@ -753,8 +753,8 @@ De infokaart toont de uitgever, de vingerafdruk van het certificaat en de SHA-25
 Hetzelfde op al je apparaten
 Zet synchronisatie aan, scan een code met je telefoon of typ hem op een andere computer, en ze tonen allemaal dezelfde kalender. Alles wordt op je apparaat versleuteld voordat het wordt verstuurd, en alleen je apparaten en je herstelcode kunnen het openen.
 
-Vijftien thema's, dertig talen
-Elk thema wissel je terwijl de app draait. Donker, Licht, Zwart, 98SE, Trashpolka en Belichting hebben elk acht accentkleuren, dus er zijn in totaal 57 uiterlijken. Sneltoetsen van één toets, die zich stilhouden terwijl je in een veld typt. In het themamenu zet je de filmkorrel aan of uit.","ปฏิทินที่เลือกเข้ารหัสได้ และซิงค์แบบเข้ารหัสระหว่างอุปกรณ์ของคุณ
+Dertien thema's, dertig talen
+Elk thema wissel je terwijl de app draait. Donker, Licht, Zwart, 98SE, Trashpolka, Belichting, Gekneusd en Graftombe hebben elk acht accentkleuren, dus er zijn in totaal 69 uiterlijken. Sneltoetsen van één toets, die zich stilhouden terwijl je in een veld typt. In het themamenu zet je de filmkorrel aan of uit.","ปฏิทินที่เลือกเข้ารหัสได้ และซิงค์แบบเข้ารหัสระหว่างอุปกรณ์ของคุณ
 
 ติดตั้งหรือใช้แบบพกพาก็ได้ ฟรี โอเพนซอร์ส GPLv3 ไม่มีค่าสมาชิก รวมถึงการซิงค์ด้วย ไม่มีโฆษณา... ตลอดไป
 
@@ -779,13 +779,13 @@ iCalendar ทั้งเข้าและออก
 เหมือนกันบนทุกอุปกรณ์ของคุณ
 เปิดการซิงค์ สแกนรหัสด้วยโทรศัพท์หรือพิมพ์บนคอมพิวเตอร์อีกเครื่อง แล้วทุกเครื่องจะแสดงปฏิทินเดียวกัน ทุกอย่างเข้ารหัสบนอุปกรณ์ของคุณก่อนส่ง และมีเพียงอุปกรณ์และรหัสกู้คืนของคุณที่เปิดได้
 
-สิบห้าธีม สามสิบภาษา
-สลับธีมได้ทุกธีมขณะแอปทำงาน มืด สว่าง ดำ 98SE แทรชโพลกา และการเปิดรับแสงมีสีเน้นธีมละแปดสี รวมทั้งหมด 57 แบบ คีย์ลัดปุ่มเดียวจะหยุดทำงานขณะคุณพิมพ์ในช่องข้อความ และเปิดหรือปิดเกรนฟิล์มได้ในเมนูธีม"
+สิบสามธีม สามสิบภาษา
+สลับธีมได้ทุกธีมขณะแอปทำงาน มืด สว่าง ดำ 98SE แทรชโพลกา การเปิดรับแสง ฟกช้ำ และสุสานมีสีเน้นธีมละแปดสี รวมทั้งหมด 69 แบบ คีย์ลัดปุ่มเดียวจะหยุดทำงานขณะคุณพิมพ์ในช่องข้อความ และเปิดหรือปิดเกรนฟิล์มได้ในเมนูธีม"
 WhatsNew,Text,"Killendar 2.1.0 has a new look with new icons, and adds the Exposure theme, Dutch and Thai. Sync no longer loses a change when a PC's disk was copied.","Killendar 2.1.0-এ আছে নতুন আইকনসহ নতুন চেহারা, এক্সপোজার থিম, ডাচ ও থাই ভাষা। কোনো পিসির ডিস্ক কপি করা হলেও সিঙ্কে আর কোনো পরিবর্তন হারায় না।","Killendar 2.1.0 má nový vzhled s novými ikonami a přidává motiv Expozice, nizozemštinu a thajštinu. Synchronizace už neztratí změnu, když byl zkopírován disk počítače.","Killendar 2.1.0 hat ein neues Aussehen mit neuen Symbolen und bringt das Design Belichtung, Niederländisch und Thailändisch. Die Synchronisierung verliert keine Änderung mehr, wenn die Festplatte eines PCs kopiert wurde.","Killendar 2.1.0 tiene un nuevo aspecto con nuevos iconos y añade el tema Exposición, neerlandés y tailandés. La sincronización ya no pierde un cambio cuando se ha copiado el disco de un PC.","Killendar 2.1.0 a une nouvelle apparence avec de nouvelles icônes et ajoute le thème Exposition, le néerlandais et le thaï. La synchronisation ne perd plus de modification quand le disque d'un PC a été copié.","A Killendar 2.1.0 új megjelenést és új ikonokat kapott, valamint az Expozíció témát, a hollandot és a thait. A szinkronizálás már nem veszít el módosítást, ha egy számítógép lemezét lemásolták.","Killendar 2.1.0 ha un nuovo aspetto con nuove icone e aggiunge il tema Esposizione, l'olandese e il thailandese. La sincronizzazione non perde più una modifica quando il disco di un PC è stato copiato.",Killendar 2.1.0 は、新しいアイコンとともに外観が新しくなり、露出テーマ、オランダ語、タイ語を追加しました。PC のディスクをコピーした場合でも、同期で変更が失われなくなりました。,"Killendar 2.1.0 жаңа белгішелері бар жаңа көрініске ие болды, Экспозиция тақырыбы, нидерланд және тай тілдері қосылды. Компьютердің дискісі көшірілген болса, синхрондау енді өзгерісті жоғалтпайды.","Killendar 2.1.0 har et nytt utseende med nye ikoner og legger til temaet Eksponering, nederlandsk og thai. Synkroniseringen mister ikke lenger en endring når disken til en PC er kopiert.","Killendar 2.1.0 ma nowy wygląd z nowymi ikonami oraz dodaje motyw Ekspozycja, język niderlandzki i tajski. Synchronizacja nie gubi już zmiany, gdy dysk komputera został skopiowany.","O Killendar 2.1.0 tem um novo visual com novos ícones e traz o tema Exposição, holandês e tailandês. A sincronização não perde mais uma alteração quando o disco de um PC foi copiado.","В Killendar 2.1.0 новый внешний вид с новыми значками, тема Экспозиция, нидерландский и тайский языки. Синхронизация больше не теряет изменение, если диск компьютера был скопирован.","Killendar 2.1.0 yeni simgelerle yeni bir görünüm kazandı; Pozlama temasını, Felemenkçeyi ve Taycayı ekler. Bir bilgisayarın diski kopyalandığında senkronizasyon artık bir değişikliği kaybetmez.","Killendar 2.1.0 має новий вигляд із новими значками, тему Експозиція, нідерландську й тайську мови. Синхронізація більше не втрачає зміну, якщо диск комп'ютера було скопійовано.","Killendar 2.1.0 có diện mạo mới với biểu tượng mới, thêm giao diện Phơi sáng, tiếng Hà Lan và tiếng Thái. Đồng bộ không còn làm mất thay đổi khi ổ đĩa của một máy tính đã được sao chép.",Killendar 2.1.0 采用全新外观和新图标，并新增曝光主题、荷兰语和泰语。电脑磁盘被复制后，同步不再丢失更改。,Killendar 2.1.0 採用全新外觀和新圖示，並新增曝光主題、荷蘭文和泰文。電腦磁碟被複製後，同步不再遺失變更。,"Killendar 2.1.0 ima nov videz z novimi ikonami ter prinaša temo Osvetlitev, nizozemščino in tajščino. Sinhronizacija ne izgubi več spremembe, če je bil disk računalnika kopiran.","Killendar 2.1.0 har ett nytt utseende med nya ikoner och lägger till temat Exponering, nederländska och thailändska. Synkroniseringen tappar inte längre en ändring när en dators disk har kopierats.","Killendar 2.1.0은 새 아이콘과 함께 모습이 새로워졌고 노출 테마, 네덜란드어, 태국어가 추가되었습니다. PC의 디스크를 복사한 경우에도 동기화에서 변경 내용이 더 이상 사라지지 않습니다.",يأتي Killendar 2.1.0 بمظهر جديد وأيقونات جديدة، ويضيف سمة التعريض واللغتين الهولندية والتايلاندية. ولم تعد المزامنة تفقد أي تغيير عند نسخ قرص أحد أجهزة الكمبيوتر.,"Killendar 2.1.0 מגיעה עם מראה חדש וסמלים חדשים, ומוסיפה את ערכת הנושא חשיפה, הולנדית ותאית. הסנכרון כבר לא מאבד שינוי כשהדיסק של מחשב הועתק.",Killendar 2.1.0 ظاهری تازه با نمادهای تازه دارد و پوسته نوردهی، زبان هلندی و زبان تایلندی را اضافه می‌کند. اگر دیسک یک رایانه کپی شده باشد، همگام‌سازی دیگر تغییری را از دست نمی‌دهد.,Killendar 2.1.0 میں نئے آئیکنز کے ساتھ نیا انداز ہے، اور ایکسپوژر تھیم، ڈچ اور تھائی زبانیں شامل کی گئی ہیں۔ کسی کمپیوٹر کی ڈسک کاپی ہونے پر مطابقت پذیری میں اب کوئی تبدیلی ضائع نہیں ہوتی۔,"Killendar 2.1.0 में नए आइकन के साथ नया रूप है, और एक्सपोज़र थीम, डच और थाई भाषाएँ जोड़ी गई हैं। किसी पीसी की डिस्क कॉपी होने पर सिंक में अब कोई बदलाव नहीं खोता।","Killendar 2.1.0 tampil baru dengan ikon baru, serta menambahkan tema Eksposur, bahasa Belanda, dan bahasa Thai. Sinkronisasi tidak lagi kehilangan perubahan saat disk sebuah PC pernah disalin.","Killendar 2.1.0 heeft een nieuw uiterlijk met nieuwe pictogrammen en krijgt het thema Belichting, Nederlands en Thai. De synchronisatie raakt geen wijziging meer kwijt als de schijf van een pc is gekopieerd.","Killendar 2.1.0 มีรูปลักษณ์ใหม่พร้อมไอคอนใหม่ และเพิ่มธีมการเปิดรับแสง ภาษาดัตช์ และภาษาไทย การซิงค์ไม่ทำให้การเปลี่ยนแปลงสูญหายอีกต่อไปเมื่อมีการคัดลอกดิสก์ของพีซี"
 ProductFeatures1,Text,"Month, week, day, agenda and year, sharing one prev / next / today.","মাস, সপ্তাহ, দিন, সূচি ও বছর - একই আগের / পরের / আজ ভাগ করে নেয়।","Měsíc, týden, den, agenda a rok se společným předchozí / další / dnes.","Monat, Woche, Tag, Agenda und Jahr mit einem gemeinsamen Zurück / Weiter / Heute.","Mes, semana, día, agenda y año, compartiendo un solo anterior / siguiente / hoy.","Mois, semaine, jour, agenda et année, partageant un seul précédent / suivant / aujourd'hui.","Hónap, hét, nap, napirend és év, közös előző / következő / ma gombokkal.","Mese, settimana, giorno, agenda e anno, con un unico precedente / successivo / oggi.",月・週・日・予定一覧・年が、前へ / 次へ / 今日を共有します。,"Ай, апта, күн, күн тәртібі және жыл, ортақ артқа / алға / бүгін батырмаларымен.","Måned, uke, dag, agenda og år, med felles forrige / neste / i dag.","Miesiąc, tydzień, dzień, agenda i rok ze wspólnym poprzedni / następny / dziś.","Mês, semana, dia, pauta e ano, compartilhando o mesmo anterior / próximo / hoje.","Месяц, неделя, день, расписание и год с общими кнопками назад / вперёд / сегодня.","Ay, hafta, gün, ajanda ve yıl; tek bir önceki / sonraki / bugün paylaşır.","Місяць, тиждень, день, розклад і рік зі спільними кнопками назад / вперед / сьогодні.","Tháng, tuần, ngày, lịch biểu và năm, cùng dùng các nút trước / tiếp / hôm nay.",月、周、日、日程、年，共用一组上一个 / 下一个 / 今天。,月、週、日、行程、年，共用一組上一個 / 下一個 / 今天。,"Mesec, teden, dan, dnevni red in leto s skupnimi gumbi za prejšnje obdobje, naslednje obdobje in danes.","Månad, vecka, dag, agenda och år, med gemensam föregående / nästa / idag.","월, 주, 일, 일정 목록, 연 보기가 하나의 이전 / 다음 / 오늘을 공유합니다.",شهر وأسبوع ويوم وجدول أعمال وسنة، بأزرار مشتركة للسابق والتالي واليوم.,"חודש, שבוע, יום, סדר יום ושנה, עם אותם קדימה / אחורה / היום.",ماه، هفته، روز، برنامه و سال، با یک قبلی / بعدی / امروز مشترک.,مہینہ، ہفتہ، دن، ایجنڈا اور سال، سب کے لیے ایک ہی پچھلا / اگلا / آج۔,"माह, सप्ताह, दिन, एजेंडा और वर्ष, एक साझा पिछला / अगला / आज के साथ।","Bulan, minggu, hari, agenda, dan tahun, dengan satu tombol sebelumnya / berikutnya / hari ini.","Maand, week, dag, agenda en jaar, met dezelfde knoppen voor vorige / volgende / vandaag.",เดือน สัปดาห์ วัน กำหนดการ และปี ใช้ปุ่มก่อนหน้า / ถัดไป / วันนี้ ชุดเดียวกัน
 ProductFeatures2,Text,"Overlapping appointments lay out side by side, never hidden.","ওভারল্যাপ অ্যাপয়েন্টমেন্ট পাশাপাশি বসে, কখনও লুকায় না।","Překrývající se schůzky leží vedle sebe, nikdy skryté.","Überlappende Termine stehen nebeneinander, nie versteckt.","Las citas solapadas se colocan lado a lado, nunca ocultas.","Les rendez-vous qui se chevauchent s'affichent côte à côte, jamais cachés.","Az egymást átfedő találkozók egymás mellett helyezkednek el, soha nem rejtve.","Gli appuntamenti sovrapposti si dispongono fianco a fianco, mai nascosti.",重なる予定は横に並び、隠れません。,"Қабаттасқан кездесулер қатар орналасады, ешқашан жасырылмайды.","Overlappende avtaler legges side om side, aldri skjult.","Nakładające się spotkania stają obok siebie, nigdy nie są ukryte.","Compromissos sobrepostos ficam lado a lado, nunca escondidos.",Пересекающиеся встречи раскладываются рядом и никогда не прячутся.,"Çakışan randevular yan yana dizilir, asla gizlenmez.","Зустрічі, що перетинаються, розкладаються поруч і ніколи не ховаються.",Các cuộc hẹn trùng giờ được xếp cạnh nhau và không bao giờ bị che khuất.,重叠的约会并排显示，从不遮挡。,重疊的約會並排顯示，從不遮擋。,Prekrivajoči se dogodki so prikazani drug ob drugem in nikoli skriti.,"Överlappande händelser läggs sida vid sida, aldrig dolda.",겹치는 일정은 나란히 배치되어 가려지지 않습니다.,تُعرض المواعيد المتداخلة جنبًا إلى جنب ولا يختفي أي منها.,"פגישות חופפות מסודרות זו לצד זו, ואף אחת לא מוסתרת.",قرارهای هم‌پوشان کنار هم چیده می‌شوند و هیچ‌کدام پنهان نمی‌ماند.,ایک دوسرے پر چڑھنے والی ملاقاتیں ساتھ ساتھ دکھائی جاتی ہیں، کبھی چھپتی نہیں۔,"टकराने वाले अपॉइंटमेंट अगल-बगल दिखते हैं, कभी छिपते नहीं।","Janji temu yang tumpang tindih ditata berdampingan, tidak pernah tersembunyi.","Afspraken die overlappen, staan naast elkaar en worden nooit verborgen.",นัดหมายที่ทับซ้อนกันเรียงอยู่ข้างกัน ไม่ถูกซ่อน
 ProductFeatures3,Text,"Color categories you define, painting every view.",আপনার সংজ্ঞায়িত রঙের বিভাগ প্রতিটি ভিউ রাঙায়।,"Barevné kategorie, které si definujete a které barví každé zobrazení.","Farbkategorien, die Sie selbst anlegen und die jede Ansicht färben.","Categorías de color que tú defines, pintando cada vista.","Des catégories de couleur que vous définissez, peignant chaque vue.",Az Ön által meghatározott színkategóriák minden nézetet lefestenek.,"Categorie di colore che definisci tu, che colorano ogni vista.",自分で定義するカラーカテゴリがすべての表示を彩ります。,Өзіңіз белгілейтін түсті санаттар әр көріністі бояйды.,"Fargekategorier du definerer selv, som farger hver visning.","Kolorowe kategorie, które sam definiujesz, malują każdy widok.",Categorias de cor definidas por você pintam todas as visões.,"Цветовые категории, которые задаёте вы, раскрашивают каждый вид.",Kendi tanımladığınız renk kategorileri her görünümü boyar.,"Кольорові категорії, які задаєте ви, розфарбовують кожне подання.","Danh mục màu do bạn định nghĩa, được hiển thị trong mọi chế độ xem.",你自己定义的颜色类别，给每个视图上色。,你自己定義的顏色類別，給每個檢視上色。,Lastne barvne kategorije obarvajo dogodke v vseh pogledih.,Färgkategorier som du själv skapar och som färgar varje vy.,직접 정의하는 색상 카테고리가 모든 보기에 색을 입힙니다.,فئات ألوان تعرّفها بنفسك وتلوّن كل العروض.,קטגוריות צבע שאתם מגדירים וצובעות כל תצוגה.,دسته‌های رنگی که خودتان تعریف می‌کنید و همه‌ی نماها را رنگ می‌زنند.,اپنے بنائے ہوئے رنگوں والے زمرے، جو ہر منظر کو رنگتے ہیں۔,"आपकी बनाई रंगीन श्रेणियाँ, जो हर दृश्य को रंग देती हैं।","Kategori warna buatan Anda sendiri, yang mewarnai setiap tampilan.","Kleurcategorieën die je zelf bepaalt, zichtbaar in elke weergave.",หมวดหมู่สีที่คุณกำหนดเอง แสดงในทุกมุมมอง
-ProductFeatures4,Text,"Fifteen themes, thirty languages, single-key shortcuts.","পনেরোটি থিম, ৩০টি ভাষা, এক-কী শর্টকাট।","Patnáct motivů, 30 jazyků, jednoklávesové zkratky.","Fünfzehn Designs, 30 Sprachen, Einzeltasten-Kürzel.","Quince temas, 30 idiomas, atajos de una sola tecla.","Quinze thèmes, 30 langues, raccourcis à une seule touche.","Tizenöt téma, 30 nyelv, egygombos gyorsbillentyűk.","Quindici temi, 30 lingue, scorciatoie a tasto singolo.",テーマ十五種、30 か国語、ワンキーのショートカット。,"Он бес тақырып, 30 тіл, жалғыз пернелік тіркесімдер.","Femten temaer, 30 språk, snarveier med én tast.","Piętnaście motywów, 30 języków, skróty jednym klawiszem.","Quinze temas, 30 idiomas, atalhos de uma tecla só.","Пятнадцать тем, 30 языков, сочетания из одной клавиши.","On beş tema, 30 dil, tek tuşlu kısayollar.","П'ятнадцять тем, 30 мов, комбінації з однієї клавіші.","Mười lăm giao diện, ba mươi ngôn ngữ và các phím tắt một phím.",十五套主题、30 种语言、单键快捷键。,十五套佈景主題、30 種語言、單鍵快速鍵。,"Petnajst tem, trideset jezikov in bližnjice z eno tipko.","Femton teman, trettio språk, kortkommandon med en tangent.","15가지 테마, 30개 언어, 한 키 단축키.",خمس عشرة سمة وثلاثون لغة واختصارات بمفتاح واحد.,"חמש עשרה ערכות נושא, שלושים שפות, קיצורי מקש בודד.",پانزده پوسته، سی زبان، میان‌برهای تک‌کلیدی.,پندرہ تھیمز، تیس زبانیں، ایک کلید والے شارٹ کٹ۔,"पंद्रह थीम, 30 भाषाएँ, एकल कुंजी शॉर्टकट।","Lima belas tema, 30 bahasa, pintasan satu tombol.","Vijftien thema's, dertig talen, sneltoetsen van één toets.",สิบห้าธีม สามสิบภาษา และคีย์ลัดปุ่มเดียว
+ProductFeatures4,Text,"Thirteen themes, thirty languages, single-key shortcuts.","তেরোটি থিম, ৩০টি ভাষা, এক-কী শর্টকাট।","Třináct motivů, 30 jazyků, jednoklávesové zkratky.","Dreizehn Designs, 30 Sprachen, Einzeltasten-Kürzel.","Trece temas, 30 idiomas, atajos de una sola tecla.","Treize thèmes, 30 langues, raccourcis à une seule touche.","Tizenhárom téma, 30 nyelv, egygombos gyorsbillentyűk.","Tredici temi, 30 lingue, scorciatoie a tasto singolo.",テーマ十三種、30 か国語、ワンキーのショートカット。,"Он үш тақырып, 30 тіл, жалғыз пернелік тіркесімдер.","Tretten temaer, 30 språk, snarveier med én tast.","Trzynaście motywów, 30 języków, skróty jednym klawiszem.","Treze temas, 30 idiomas, atalhos de uma tecla só.","Тринадцать тем, 30 языков, сочетания из одной клавиши.","On üç tema, 30 dil, tek tuşlu kısayollar.","Тринадцять тем, 30 мов, комбінації з однієї клавіші.","Mười ba giao diện, ba mươi ngôn ngữ và các phím tắt một phím.",十三套主题、30 种语言、单键快捷键。,十三套佈景主題、30 種語言、單鍵快速鍵。,"Trinajst tem, trideset jezikov in bližnjice z eno tipko.","Tretton teman, trettio språk, kortkommandon med en tangent.","13가지 테마, 30개 언어, 한 키 단축키.",ثلاث عشرة سمة وثلاثون لغة واختصارات بمفتاح واحد.,"שלוש עשרה ערכות נושא, שלושים שפות, קיצורי מקש בודד.",سیزده پوسته، سی زبان، میان‌برهای تک‌کلیدی.,تیرہ تھیمز، تیس زبانیں، ایک کلید والے شارٹ کٹ۔,"तेरह थीम, 30 भाषाएँ, एकल कुंजी शॉर्टकट।","Tiga belas tema, 30 bahasa, pintasan satu tombol.","Dertien thema's, dertig talen, sneltoetsen van één toets.",สิบสามธีม สามสิบภาษา และคีย์ลัดปุ่มเดียว
 ProductFeatures5,Text,Set a password and the file is encrypted at rest with SQLCipher.,পাসওয়ার্ড দিলে ফাইলটি SQLCipher দিয়ে স্টোরেজে এনক্রিপ্টেড থাকে।,Nastavte heslo a soubor je šifrovaný v klidu pomocí SQLCipher.,"Passwort setzen, und die Datei ist mit SQLCipher im Ruhezustand verschlüsselt.",Pon una contraseña y el archivo queda cifrado en reposo con SQLCipher.,Mettez un mot de passe et le fichier est chiffré au repos avec SQLCipher.,"Állítson be egy jelszót, és a fájl nyugalmi állapotban titkosítva lesz az SQLCipher segítségével.",Imposta una password e il file è cifrato a riposo con SQLCipher.,パスワードを設定すると、ファイルは SQLCipher で保存時に暗号化されます。,"Құпия сөз қойсаңыз, файл SQLCipher арқылы дискіде шифрланады.","Sett et passord, så er filen kryptert i hvile med SQLCipher.","Ustaw hasło, a plik jest szyfrowany w spoczynku przez SQLCipher.",Defina uma senha e o arquivo fica criptografado em repouso com SQLCipher.,"Задайте пароль, и файл будет зашифрован на диске с помощью SQLCipher.","Bir parola belirleyin, dosya SQLCipher ile bekleme halinde şifrelenir.","Задайте пароль, і файл буде зашифровано на диску за допомогою SQLCipher.",Đặt mật khẩu và tệp sẽ được mã hóa khi lưu trữ bằng SQLCipher.,设个密码，文件就由 SQLCipher 静态加密。,設個密碼，檔案就由 SQLCipher 靜態加密。,Nastavi geslo in datoteka bo šifrirana na disku s SQLCipher.,Ange ett lösenord så krypteras filen i vila med SQLCipher.,암호를 설정하면 파일이 SQLCipher로 저장 시 암호화됩니다.,ضع كلمة مرور فيُشفَّر الملف المخزن بواسطة SQLCipher.,קובעים סיסמה והקובץ מוצפן במנוחה באמצעות SQLCipher.,گذرواژه بگذارید تا فایل با SQLCipher رمزگذاری و ذخیره شود.,پاس ورڈ لگائیں تو فائل SQLCipher سے ذخیرے میں خفیہ ہو جاتی ہے۔,पासवर्ड सेट करें और फ़ाइल SQLCipher से सहेजे जाने पर एन्क्रिप्ट हो जाती है।,Atur kata sandi dan berkas dienkripsi saat disimpan dengan SQLCipher.,"Stel een wachtwoord in, dan wordt het bestand op de schijf versleuteld met SQLCipher.",ตั้งรหัสผ่านแล้วไฟล์จะถูกเข้ารหัสบนดิสก์ด้วย SQLCipher
 ProductFeatures6,Text,"AES-256, per-page HMAC-SHA512, SQLCipher's own key derivation.","AES-256, প্রতি পৃষ্ঠায় HMAC-SHA512, SQLCipher-এর নিজস্ব কী ডেরিভেশন।","AES-256, HMAC-SHA512 na stránku, vlastní odvození klíče SQLCipheru.","AES-256, HMAC-SHA512 pro Seite, SQLCiphers eigene Schlüsselableitung.","AES-256, HMAC-SHA512 por página y la derivación de clave del propio SQLCipher.","AES-256, HMAC-SHA512 par page, la dérivation de clé de SQLCipher lui-même.","AES-256, oldalankénti HMAC-SHA512, az SQLCipher saját kulcsának levezetése.","AES-256, HMAC-SHA512 per pagina, la derivazione di chiave di SQLCipher stesso.",AES-256、ページごとの HMAC-SHA512、SQLCipher 自身の鍵導出。,"AES-256, әр бетке HMAC-SHA512, SQLCipher-дің өз кілт шығару әдісі.","AES-256, HMAC-SHA512 per side og SQLCiphers egen nøkkelavledning.","AES-256, HMAC-SHA512 na stronę i własna derywacja klucza SQLCipher.","AES-256, HMAC-SHA512 por página, derivação de chave própria do SQLCipher.","AES-256, HMAC-SHA512 для каждой страницы, собственная выработка ключа SQLCipher.","AES-256, sayfa başına HMAC-SHA512, SQLCipher'ın kendi anahtar türetmesi.","AES-256, HMAC-SHA512 для кожної сторінки, власне вироблення ключа SQLCipher.","AES-256, HMAC-SHA512 trên từng trang, cùng cơ chế dẫn xuất khóa riêng của SQLCipher.",AES-256、每页 HMAC-SHA512、SQLCipher 自带的密钥派生。,AES-256、每頁 HMAC-SHA512、SQLCipher 自帶的金鑰派生。,"AES-256, HMAC-SHA512 za vsako stran in izpeljava ključa, ki jo zagotavlja SQLCipher.","AES-256, HMAC-SHA512 per sida, SQLCiphers egen nyckelhärledning.","AES-256, 페이지별 HMAC-SHA512, SQLCipher 자체 키 파생.",AES-256 وHMAC-SHA512 لكل صفحة واشتقاق مفاتيح خاص بـ SQLCipher.,"AES-256, HMAC-SHA512 לכל עמוד, גזירת המפתח של SQLCipher.",AES-256، HMAC-SHA512 برای هر صفحه و اشتقاق کلید مخصوص SQLCipher.,AES-256، ہر صفحے کے لیے HMAC-SHA512، SQLCipher کی اپنی کلید اخذ کاری۔,"AES-256, प्रति पेज HMAC-SHA512, SQLCipher की अपनी कुंजी व्युत्पत्ति।","AES-256, HMAC-SHA512 per halaman, derivasi kunci milik SQLCipher sendiri.","AES-256, HMAC-SHA512 per pagina en de sleutelafleiding van SQLCipher zelf.","AES-256, HMAC-SHA512 ต่อหน้า และการสร้างคีย์ของ SQLCipher เอง"
 ProductFeatures7,Text,"Opt-in: no password leaves it plain SQLite, readable by anything.","ঐচ্ছিক: পাসওয়ার্ড না থাকলে সাধারণ SQLite, যেকোনো কিছু দিয়ে পড়া যায়।","Volitelné: bez hesla zůstává obyčejné SQLite, čitelné čímkoli.","Opt-in: ohne Passwort bleibt es normales SQLite, für alles lesbar.","Opcional: sin contraseña queda como SQLite normal, legible por cualquier cosa.","Optionnel : sans mot de passe, il reste du SQLite ordinaire, lisible par tout.","Opt-in: semmilyen jelszó nem hagyja sima SQLite-t, bármivel olvasható.","Opzionale: senza password resta SQLite in chiaro, leggibile da qualsiasi cosa.",任意選択：パスワードなしなら普通の SQLite のまま、何でも読めます。,"Қалауыңызша: құпия сөзсіз ол кәдімгі SQLite күйінде қалады, кез келген нәрсе оқи алады.","Valgfritt: uten passord forblir den vanlig SQLite, lesbar for hva som helst.","Opcjonalnie: bez hasła plik pozostaje zwykłym SQLite, czytelnym dla wszystkiego.","Opcional: sem senha, o arquivo continua em SQLite puro, legível por qualquer programa.","По желанию: без пароля это обычный SQLite, читаемый чем угодно.","İsteğe bağlı: parola yoksa düz SQLite kalır, her şeyle okunur.","За бажанням: без пароля це звичайний SQLite, який читається чим завгодно.",Tùy chọn bật: không đặt mật khẩu thì tệp vẫn là SQLite thuần và công cụ nào cũng có thể đọc.,可选：不设密码就是普通 SQLite，什么都能读。,可選：不設密碼就是普通 SQLite，什麼都能讀。,"Po izbiri: brez gesla ostane navadna zbirka SQLite, berljiva z običajnimi orodji.","Aktivt val: utan lösenord förblir filen vanlig SQLite, läsbar för vad som helst.",선택 사항: 암호가 없으면 일반 SQLite로 유지되어 무엇으로든 읽을 수 있습니다.,اختياري: بلا كلمة مرور يبقى الملف SQLite عاديًا يقرؤه أي برنامج.,"בהסכמה בלבד: בלי סיסמה הקובץ נשאר SQLite רגיל, שכל תוכנה יכולה לקרוא.",اختیاری: بدون گذرواژه فایل همان SQLite ساده است و هر ابزاری آن را می‌خواند.,اختیاری: پاس ورڈ نہ ہو تو فائل سادہ SQLite رہتی ہے، جسے کوئی بھی پڑھ سکتا ہے۔,"आपकी पसंद पर: पासवर्ड न हो तो यह सादा SQLite रहता है, जो किसी भी चीज़ से पढ़ा जा सकता है।","Opt-in: tanpa kata sandi berkas tetap SQLite biasa, dapat dibaca oleh apa saja.","Je kiest er zelf voor: zonder wachtwoord blijft het gewone SQLite, die elk programma kan lezen.",คุณเลือกเปิดเอง: หากไม่มีรหัสผ่าน ไฟล์จะเป็น SQLite ธรรมดาที่โปรแกรมใดก็อ่านได้
@@ -811,7 +811,7 @@ SearchTerms5,Text,planner,planner,planner,planner,planner,planner,planner,planne
 SearchTerms6,Text,appointments,appointments,appointments,appointments,appointments,appointments,appointments,appointments,appointments,appointments,appointments,appointments,appointments,appointments,appointments,appointments,appointments,appointments,appointments,dogodki,bokningar,일정,appointments,appointments,appointments,appointments,appointments,appointments,afspraken,นัดหมาย
 SearchTerms7,Text,agenda,agenda,agenda,agenda,agenda,agenda,agenda,agenda,agenda,agenda,agenda,agenda,agenda,agenda,agenda,agenda,agenda,agenda,agenda,dnevni red,agenda,아젠다,agenda,agenda,agenda,agenda,agenda,agenda,agenda,กำหนดการ
 Applicable license terms,Text,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Izvorna koda: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Källkod: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). 소스 코드: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Source code: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3). Broncode: https://github.com/SteveTheKiller/Killendar,GNU General Public License v3.0 (GPLv3) ซอร์สโค้ด: https://github.com/SteveTheKiller/Killendar
-Copyright,Text,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer,© 2026 Steve the Killer
+Copyright,Text,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer,© 2027 Steve the Killer
 DevelopedBy,Text,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer,Steve the Killer
 RequirementsMinimum1,Text,.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 ali novejši (vključen v Windows),.NET Framework 4.8 eller senare (ingår i Windows),.NET Framework 4.8 이상 (Windows에 포함),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 or newer (included with Windows),.NET Framework 4.8 of nieuwer (zit in Windows),.NET Framework 4.8 ขึ้นไป (มีอยู่ใน Windows แล้ว)
 RequirementsMinimum2,Text,,,,,,,,,,,,,,,,,,,,,"","","","","","","","","",""
