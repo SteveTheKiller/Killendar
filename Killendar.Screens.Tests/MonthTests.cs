@@ -272,7 +272,7 @@ namespace Killendar.Screens.Tests
             Assert.True(phone.Shows(Copyright));
         }, Busy);
 
-        private const string Copyright = "© 2026 Steve the Killer";
+        private const string Copyright = "© 2027 Steve the Killer";
 
         [Fact]
         public Task TheCopyrightLineIsAtTheBottomOfTheFirstScreen() => Phone.Run(phone => AtTheBottom(phone));

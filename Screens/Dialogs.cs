@@ -31,7 +31,7 @@ namespace Killendar.Screens
         /// <summary>The line at the bottom of the first screens and of About. Nothing else has room for it.</summary>
         protected Control Copyright()
         {
-            const string text = "© 2026 Steve the Killer";
+            const string text = "© 2027 Steve the Killer";
             var line = K.Text(text, 13, "MutedTextBrush", TextWrapping.NoWrap);
             (line.Opacity, line.FlowDirection) = (0.8, FlowDirection.LeftToRight);
             var site = K.Button(line, text, () => App.Browse("thekiller.net"), 0);

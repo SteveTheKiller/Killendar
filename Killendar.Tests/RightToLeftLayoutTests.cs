@@ -88,7 +88,7 @@ namespace Killendar.Tests
         {
             // In a right-to-left window the English copyright line's (c) jumped to its far end.
             string corner = Read("Controls", "FooterCorner.cs");
-            Assert.Contains("Copyright.Text = \"\u00A9 2026 Steve the Killer\";", corner);
+            Assert.Contains("Copyright.Text = \"\u00A9 2027 Steve the Killer\";", corner);
             Assert.Contains("Copyright.FlowDirection = FlowDirection.LeftToRight;", corner);
         }
 
