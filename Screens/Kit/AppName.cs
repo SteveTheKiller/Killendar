@@ -23,6 +23,8 @@ namespace Killendar.Screens
         private readonly KillerWordmarkBorder _border;
         private readonly double _scale, _half;
         private readonly IBrush _stroke;
+        private readonly IBrush? _name;   // Exposure's light letters
+        private readonly bool _silver;
 
         /// <param name="palette">The theme's colors.</param>
         /// <param name="name">What a screen reader calls it.</param>
@@ -34,16 +36,20 @@ namespace Killendar.Screens
             _art = art ?? WordmarkArt.Own;
             (_whole, _border, _scale) = (whole, whole ? _art.Whole : _art.Words, size / 15);
             _half = _art.Middle - _border.Y;
-            // InkTheme's rule: Light has a marker's color of its own, and so has Trash Polka. 98SE's accents are too dark for the black
+            if (palette.Theme == "Exposure") _name = new ImmutableSolidColorBrush(palette.Color("WordmarkNameBrush"));
+            // InkTheme's rule: Light has a marker's color of its own, and so have Trash Polka and Exposure. 98SE's accents are too dark for the black
             // letters, so it has the light end of its caption.
             _stroke = new ImmutableSolidColorBrush(palette.Theme == "98SE" && palette["DialogTitleBarBrush"] is IGradientBrush { GradientStops.Count: > 0 } caption
                 ? caption.GradientStops.MaxBy(stop => stop.Offset)!.Color
-                : palette.Color(palette.HasInk ? "MarkerBrush" : palette.Theme == "TrashPolka" ? "HeadingMarkerBrush" : "AccentLogo"));
+                : palette.Color(palette.HasInk ? "MarkerBrush" : palette.Theme is "TrashPolka" or "Exposure" ? "HeadingMarkerBrush" : "AccentLogo"));
             FlowDirection = FlowDirection.LeftToRight;   // as with a picture, it is never mirrored
             (HorizontalAlignment, VerticalAlignment) = (HorizontalAlignment.Left, VerticalAlignment.Center);
             ClipToBounds = false;
             var ink = palette.Color("TextBrush");
-            Effect = new ImmutableDropShadowEffect(.9 * _scale, 1.1 * _scale, Blur(_scale), Colors.Black, ink.R + ink.G + ink.B < 384 ? .42 : .75);
+            bool light = ink.R + ink.G + ink.B < 384;
+            // White would glare in a dark theme, as on the desktop.
+            _silver = !light && palette.Theme != "98SE" && _border.First == 0xF0;
+            Effect = new ImmutableDropShadowEffect(.9 * _scale, 1.1 * _scale, Blur(_scale), Colors.Black, light ? .42 : .75);
             AutomationProperties.SetName(this, name);
             AutomationProperties.SetControlTypeOverride(this, AutomationControlType.Text);
         }
@@ -82,14 +88,16 @@ namespace Killendar.Screens
             if (scale <= 0) return;
             double left = (Bounds.Width - _border.Width * scale) / 2;
             using var _ = context.PushTransform(new Matrix(scale, 0, 0, scale, left - _border.X * scale, Bounds.Height / 2 - _art.Middle * scale));
-            context.DrawGeometry(Fade(_border.StartY, _border.EndY, _border.First, _border.Last), null, Shape(_border.Path));
-            foreach (var part in _art.Parts)
+            byte Tone(byte gray) => _silver ? (byte)(gray * 4 / 5) : gray;
+            context.DrawGeometry(Fade(_border.StartY, _border.EndY, Tone(_border.First), Tone(_border.Last)), null, Shape(_border.Path));
+            foreach (var part in _name is not null && _art.Pale is { } pale ? _art.Parts.Where(p => p.Icon || p.Ink != KillerWordmarkInk.Black).Concat(pale) : _art.Parts)
                 if (_whole || !part.Icon) context.DrawGeometry(part.Ink switch
                 {
                     KillerWordmarkInk.Stroke => _stroke,
-                    KillerWordmarkInk.Paper => Fade(part.StartY, part.EndY, 0xF0, 0xA0),
+                    KillerWordmarkInk.Paper => Fade(part.StartY, part.EndY, Tone(0xF0), Tone(0xA0)),
                     KillerWordmarkInk.Gray => Gray,
                     KillerWordmarkInk.Red => Red,
+                    KillerWordmarkInk.Name when _name is not null => _name,
                     _ => Black,
                 }, null, Shape(part.Path));
         }

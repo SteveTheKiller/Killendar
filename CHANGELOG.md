@@ -30,7 +30,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Added
 
 - Dutch and Thai, which makes 30 languages.
-- Exposure, a theme that looks like a damaged strip of film.
+- Exposure, a theme that looks like a damaged strip of film, in eight colors.
 - On Windows and Linux, the shortcuts every Killer Tools app has: Alt+Shift+K opens the themes, Alt+Shift+J the languages, Alt+Shift+Y the Sync window and Shift+F12 the release notes. Ctrl+Q quits, Ctrl+Shift+Z is Redo too, and Ctrl+Shift+U locks as Ctrl+L does.
 
 ## [2.0.2] - 2026-12-28

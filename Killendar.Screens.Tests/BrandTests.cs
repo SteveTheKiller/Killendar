@@ -47,7 +47,7 @@ namespace Killendar.Screens.Tests
             Assert.InRange(drawn.Min(i => i % size.Width), 0, 4);
             Assert.InRange(drawn.Max(i => i % size.Width), size.Width - 6, size.Width - 1);
             // 98SE with its blue accent: the light end of the caption, because the accent is too dark for the black letters.
-            var ink = palette.Theme == "98SE" ? Avalonia.Media.Color.Parse("#1084D0") : palette.Color(palette.HasInk ? "MarkerBrush" : palette.Theme == "TrashPolka" ? "HeadingMarkerBrush" : "AccentLogo");
+            var ink = palette.Theme == "98SE" ? Avalonia.Media.Color.Parse("#1084D0") : palette.Color(palette.HasInk ? "MarkerBrush" : palette.Theme is "TrashPolka" or "Exposure" ? "HeadingMarkerBrush" : "AccentLogo");
             bool rgb = bitmap.Format == Avalonia.Platform.PixelFormat.Rgba8888;
             var stroke = drawn.Where(i => (bytes[i * 4 + (rgb ? 0 : 2)], bytes[i * 4 + 1], bytes[i * 4 + (rgb ? 2 : 0)]) == (ink.R, ink.G, ink.B)).ToList();
             Assert.True(stroke.Count > size.Width * size.Height / 20, $"the stroke has {stroke.Count} points of {size}");
