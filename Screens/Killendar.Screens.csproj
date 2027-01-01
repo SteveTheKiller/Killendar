@@ -42,6 +42,7 @@
        an appointment (Pieces.cs). -->
   <ItemGroup>
     <Compile Include="..\Controls\KillerIconShapes.cs" Link="KillerIconShapes.cs" />
+    <Compile Include="..\Controls\KillerIconFit.cs" Link="KillerIconFit.cs" />
     <Compile Include="..\Controls\MarkerStroke.cs" Link="MarkerStroke.cs" />
     <Compile Include="..\Views\AppointmentCut.cs" Link="AppointmentCut.cs" />
   </ItemGroup>
