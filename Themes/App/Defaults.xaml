@@ -55,6 +55,8 @@
          under, as KillerScan's does. The accent and hover lines keep their rows over the card's edge. -->
     <Thickness x:Key="ViewTabContentMargin">8,-2,6,0</Thickness>
     <Thickness x:Key="ViewTabOpenContentMargin">8,-2,6,0</Thickness>
+    <!-- The same for the open tab's marker stroke. The room under the title bar's parts is added to all three (TitleBarToolbar.cs). -->
+    <Thickness x:Key="ViewTabStrokeMargin">0</Thickness>
     <!-- How far a closed tab stands off the open one's foot, which reaches into the card (TitleBarToolbar.cs). -->
     <Thickness x:Key="ViewTabCardClear">0,0,0,2</Thickness>
     <!-- The grain over the calendar's card (MainWindow.xaml, ContentPaneGrain). -->

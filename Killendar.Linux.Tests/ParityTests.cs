@@ -181,9 +181,9 @@ namespace Killendar.Linux.Tests
                 Assert.InRange(Bar(), bar * size - 0.6, bar * size + 1);
                 foreach (var (name, was) in from)
                 {
-                    // A tab fits the bar, which is a whole number of pixels tall, and 98SE's buttons are too, with whole pixels around them.
+                    // The tabs and the buttons fit the bar, which is a whole number of pixels tall, and 98SE's buttons are too, with whole pixels around them.
                     bool whole = bar == 27 && name.EndsWith("Btn") || bar == 27 && name.EndsWith("Button");
-                    Assert.Equal(was.Height * size, Drawn(name).Height, name == "TabMonth" ? 0.6 : name == "LogoMark" ? 1 : whole ? 0.8 : 0.1);
+                    Assert.Equal(was.Height * size, Drawn(name).Height, name == "LogoMark" ? 1.4 : whole ? 0.8 : bar == 27 && name != "TabMonth" ? 0.1 : 0.6);
                     // The tabs share the room, and a name's letters don't grow to the exact pixel.
                     if (name != "TabMonth") Assert.Equal(was.Width * size, Drawn(name).Width, name is "KillendarsButton" or "LogoMark" ? 2 : whole ? 0.8 : 0.1);
                 }
@@ -193,7 +193,7 @@ namespace Killendar.Linux.Tests
                 real.Window.Width = 1700;
                 await Pick(Theme.Light); await Size(1);
                 var light = parts.Append("LogoMark").ToDictionary(name => name, Drawn);
-                Grown(1, light, 29);
+                Grown(1, light, 34);
                 await Pick(Theme.SE98);
                 var at100 = parts.Append("PlainTitleIcon").ToDictionary(name => name, Drawn); double page = Drawn("NewEventBtn").Height;
                 Assert.Equal(new Size(25, 23), at100["CloseBtn"]);
@@ -208,20 +208,20 @@ namespace Killendar.Linux.Tests
                 }
                 await Size(1.25);
                 await Pick(Theme.Light);
-                Assert.Equal(36, Bar(), 0.1);
+                Assert.Equal(42, Bar(), 0.1);
                 foreach (double size in new[] { 1.25, 0.8, 1.5, 1.25 })
                 {
                     await Size(size);
                     real.Shoot($"light-bar-{size * 100:0}");
-                    Grown(size, light, 29);
+                    Grown(size, light, 34);
                 }
                 double large = Drawn("TabMonth").Height;
                 await Pick(Theme.SE98);
                 Grown(1.25, at100, 27);
                 await Pick(Theme.Light);
-                Assert.Equal(36, Bar(), 0.1); Assert.Equal(large, Drawn("TabMonth").Height, 0.1);
+                Assert.Equal(42, Bar(), 0.1); Assert.Equal(large, Drawn("TabMonth").Height, 0.1);
                 await Size(1);
-                Assert.Equal(29, Bar(), 0.1); Assert.True(large > Drawn("TabMonth").Height + 6);
+                Assert.Equal(34, Bar(), 0.1); Assert.True(large > Drawn("TabMonth").Height + 6);
                 foreach (var (name, was) in light) if (name != "TabMonth") Assert.Equal(was, Drawn(name));
             }
             finally { await Size(scale); real.Window.Width = 1200; await Pick(before); }

@@ -185,11 +185,42 @@ namespace Killendar.Shell
             // A tab is taller than its face by the 3px over it (ViewTabHeight), and on the bar only TitleTabClear of them are
             // there. Without the rest WPF cuts the tab to its own box, and with it the feet's curves, the shadow and
             // 98SE's right edge beside it. A pixel more is for rounding. The band stands on its foot, so nothing moves.
-            ViewTabBand.Margin = new Thickness(0, _tabsOnBar ? TitleTabClear - 4 : 0, 0, -TabReach);
+            // The bar also keeps room over and under its parts (KillerUI TitleBarSize), and the tabs reach through both.
+            Thickness around = TitleBarParts.Margin;
+            double over = _tabsOnBar ? around.Top / BarScale : 0, under = _tabsOnBar ? around.Bottom / BarScale : 0;
+            ViewTabBand.Margin = new Thickness(0, _tabsOnBar ? TitleTabClear - 4 - over : 0, 0, -TabReach - under);
             // The ViewTab style reads both. A closed tab ends where the card begins, and every name is on one line.
             Resources["ViewTabCardClear"] = new Thickness(0, 0, 0, TabReach);
             if (IsRetro) Resources["ViewTabOpenContentMargin"] = new Thickness(8, 2, 6, 0);
             else Resources.Remove("ViewTabOpenContentMargin");
+            StandOnTheNamesLine();
+        }
+
+        /// <summary>The bar has more room under the app's name than over it (KillerUI TitleBarSize). As much more goes under what is
+        /// in the tabs while they are on the bar, and under the open Killendar's name, the sync button and the lock, so all of it is on the name's line.</summary>
+        private void StandOnTheNamesLine()
+        {
+            bool room = TitleBarParts.Margin.Bottom > 0;
+            double more = room ? KillerFamily.Windowing.TitleBarSize.Below - KillerFamily.Windowing.TitleBarSize.Above : 0;
+            foreach (string key in new[] { "ViewTabContentMargin", "ViewTabOpenContentMargin", "ViewTabStrokeMargin" })
+            {
+                if (room && _tabsOnBar && Application.Current?.TryFindResource(key) is Thickness t)
+                    ViewTabBand.Resources[key] = new Thickness(t.Left, t.Top, t.Right, t.Bottom + more);
+                else ViewTabBand.Resources.Remove(key);
+            }
+            foreach (var button in new[] { KillendarsButton, SyncButton, LockButton })
+            {
+                if (room && TitleBarParts.TryFindResource("CaptionButtonHeight") is double tall)
+                {
+                    button.Height = tall - more;
+                    button.VerticalAlignment = VerticalAlignment.Top;
+                }
+                else
+                {
+                    button.ClearValue(HeightProperty);
+                    button.ClearValue(VerticalAlignmentProperty);
+                }
+            }
         }
 
         /// <summary>The open tab's own edges are the line beside it, so the tab just left of it drops its divider
@@ -425,7 +456,7 @@ namespace Killendar.Shell
         /// <summary>
         /// A tab's height in its own units. The open tab's face starts 3px down the button (TabActiveMargin) and its foot reaches into the card
         /// (ReachIntoCard), so a button of the bar's height plus 3 has its face TitleTabClear under the bar's
-        /// top: 27px over the card at 100%. The bar and the tabs in it are at one size (BarScale), so the bar's screen height
+        /// top: 32px over the card at 100%, 25 in 98SE. The bar and the tabs in it are at one size (BarScale), so the bar's screen height
         /// comes back to the tabs' units, and a tab in the row is as tall in its own.
         /// </summary>
         private double ViewTabHeight()
@@ -459,7 +490,9 @@ namespace Killendar.Shell
         {
             SizeToolbarEdge();
             SizeFooter();   // Footer.cs
+            Thickness around = TitleBarParts.Margin;
             double h = GrowTitleBar();
+            if (h != _titleBarHeight || TitleBarParts.Margin != around) ReachIntoCard();
             if (h == _titleBarHeight) return;
             _titleBarHeight = h;
             RootGrid.RowDefinitions[0].Height = new GridLength(h);

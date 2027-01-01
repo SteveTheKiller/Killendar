@@ -112,7 +112,7 @@
                                         Margin="{DynamicResource TabGrainMargin}" Background="{DynamicResource GrainTileBrush}" Opacity="0"/>
                             </Grid>
                             <!-- The open tab's marker stroke, as large as the tab. 98SE has none. -->
-                            <theme:MarkerBack x:Name="tabStroke" Fills="True" Words="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Visibility="Collapsed"/>
+                            <theme:MarkerBack x:Name="tabStroke" Fills="True" Margin="{DynamicResource ViewTabStrokeMargin}" Words="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Visibility="Collapsed"/>
                             <ContentPresenter x:Name="tabName" Margin="{DynamicResource ViewTabContentMargin}" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
                             <!-- The hover line on a tab that isn't open: the accent line's place and fade, in the
                                  accent drained to gray and dimmed (the kit's TabHoverLineBrush, Services/ThemeManager.cs). -->

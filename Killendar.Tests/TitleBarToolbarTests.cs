@@ -124,7 +124,7 @@ namespace Killendar.Tests
                 Assert.Same(Named<object>(window, "CardGrid"), toolbar.Parent);
                 var rootGrid = Named<Grid>(window, "RootGrid");
                 var barRow = rootGrid.RowDefinitions[0];
-                Assert.Equal(se98 ? 27 : 29, barRow.ActualHeight, 1);
+                Assert.Equal(se98 ? 27 : 34, barRow.ActualHeight, 1);
                 // The strip that drags the window ends with the bar. Windows counts it from the foot of the edge that resizes it.
                 var chrome = System.Windows.Shell.WindowChrome.GetWindowChrome(window);
                 Assert.Equal(rootGrid.Margin.Top + barRow.ActualHeight, chrome.ResizeBorderThickness.Top + chrome.CaptionHeight, 1);
@@ -260,7 +260,7 @@ namespace Killendar.Tests
                     // The app keeps the window inside its monitor, and on a small one there is no room for the tabs in the bar.
                     (window.Width, window.Left, window.Top) = (1800, -30000, -30000);
                     Settle();
-                    Assert.Equal(se98 ? Math.Ceiling(27 * size) : Math.Round(29 * size), barRow.ActualHeight, 1);
+                    Assert.Equal(se98 ? Math.Ceiling(27 * size) : Math.Round(34 * size), barRow.ActualHeight, 1);
                     // 98SE's fill the bar, with 2 pixels over and under them at 100% and 3 at 125% and 150%.
                     if (se98) Assert.Equal(barRow.ActualHeight - 2 * Math.Floor(2 * size + 0.5), Tall("CloseBtn"), 1);
                     else Assert.Equal(caption * size, Tall("CloseBtn"), 1);
@@ -340,7 +340,7 @@ namespace Killendar.Tests
 
         /// <summary>
         /// The open tab's face starts 2px under the title bar's top on the bar, or 2px under its foot in the row
-        /// (TabActiveMargin's 3px from the button's top), and stands 27px over the card at 100%, 25 on 98SE.
+        /// (TabActiveMargin's 3px from the button's top), and stands 32px over the card at 100%, 25 on 98SE.
         /// </summary>
         private static void AssertFaceClearsBarTop(MainWindow window, string view, bool se98, double size = 1)
         {
@@ -352,7 +352,7 @@ namespace Killendar.Tests
             bool onBar = ReferenceEquals(Named<object>(window, "ViewTabBand") is FrameworkElement b ? b.Parent : null,
                 Named<object>(window, "TitleToolbarHost"));
             Assert.True(Math.Abs(faceTop - (onBar ? 2 * size : bar + 2 * size)) < 0.6, $"{view}: the open tab's face starts at {faceTop}, the bar is {bar}");
-            Assert.True(Math.Abs(cardTop - faceTop - (se98 ? 25 : 27) * size) < 0.6, $"{view}: the open tab stands {cardTop - faceTop}px over the card");
+            Assert.True(Math.Abs(cardTop - faceTop - (se98 ? 25 : 32) * size) < 0.6, $"{view}: the open tab stands {cardTop - faceTop}px over the card");
             // The feet's curves, the shadow and 98SE's right edge are drawn beside the tab. A tab that gets less height
             // than it asks for is cut to its own box, and they are gone.
             var cut = System.Windows.Controls.Primitives.LayoutInformation.GetLayoutClip(tab);

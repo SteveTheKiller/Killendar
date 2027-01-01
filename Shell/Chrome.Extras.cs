@@ -49,7 +49,11 @@ namespace Killendar.Shell
 
         private static readonly DependencyPropertyDescriptor ContrastChanges =
             DependencyPropertyDescriptor.FromProperty(HighContrastResources.IsActiveProperty, typeof(Window));
-        private void ContrastChanged(object? sender, EventArgs e) => SyncEdgeLine();
+        private void ContrastChanged(object? sender, EventArgs e)
+        {
+            SyncEdgeLine();
+            QueueTitleBarSize();   // a contrast theme has no room over and under the title bar's parts
+        }
 
         // Last (maximized, snapped, fills screen, contrast) applied, so the per-pixel moves of a drag cost a compare.
         private (bool, bool, bool, bool)? _edgeLineState;
