@@ -13,14 +13,15 @@
   document.head.appendChild(document.createElement('script')).src = new URL('landing-ink.js?v=3', document.currentScript.src).href;
   // The names of the top bar's icons, also the same file on every site.
   document.head.appendChild(document.createElement('script')).src = new URL('landing-bar.js?v=2', document.currentScript.src).href;
-  var THEMES = ['dark', 'light', 'black', 'bruised', 'ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning', 'trashpolka', 'exposure'];
-  // Trash Polka, Exposure, Bruised, Mourning and Sepulchre take an accent too, but each keeps its own, stored apart from the neutral families.
-  var OWN = { trashpolka: { key: 'kcal-tp-accent', first: 'Red' }, exposure: { key: 'kcal-ex-accent', first: 'Orange' }, bruised: { key: 'kcal-br-accent', first: 'Red' }, mourning: { key: 'kcal-mo-accent', first: 'Purple' }, sepulchre: { key: 'kcal-se-accent', first: 'Teal' } };
-  // In these a color is the whole page's. landing-paper.css has them, by data-bruised, data-mourning and data-sepulchre.
-  var WHOLE = ['bruised', 'mourning', 'sepulchre'];
-  // Three colors of Bruised were themes. A saved old name is read as its color, and stays saved until somebody picks something.
-  var OLD = { blood: 'Red', greed: 'Green', cyanotic: 'Blue' };
-  var THEMED = ['ectoplasm', 'decay', 'malaise', 'delirium'];  // fixed-color wordmark art
+  // The themes in the order of their names in ui_theme_names.
+  var NAMED = ['dark', 'light', 'black', 'bruised', 'ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning', 'trashpolka', 'exposure'];
+  // Trash Polka, Exposure, Bruised, Mourning, Delirium and Sepulchre take an accent too, but each keeps its own, stored apart from the neutral families.
+  var OWN = { trashpolka: { key: 'kcal-tp-accent', first: 'Red' }, exposure: { key: 'kcal-ex-accent', first: 'Orange' }, bruised: { key: 'kcal-br-accent', first: 'Red' }, mourning: { key: 'kcal-mo-accent', first: 'Purple' }, delirium: { key: 'kcal-de-accent', first: 'Red' }, sepulchre: { key: 'kcal-se-accent', first: 'Teal' } };
+  // In these a color is the whole page's. landing-paper.css has them, by data-bruised, data-mourning, data-delirium and data-sepulchre.
+  var WHOLE = ['bruised', 'mourning', 'delirium', 'sepulchre'];
+  // Three colors of Bruised and two of Delirium were themes. A saved old name is read as its color, and stays saved until somebody picks something.
+  var OLD = { blood: ['bruised', 'Red'], greed: ['bruised', 'Green'], cyanotic: ['bruised', 'Blue'], malaise: ['delirium', 'Teal'], ectoplasm: ['delirium', 'Purple'] };
+  var THEMED = ['decay'];  // fixed-color wordmark art
 
   // Per-family accents. Each neutral defines its own red, and Dark's #DD504B is the one the
   // wordmark and the og-image are built on, which is why Red is the default.
@@ -32,7 +33,9 @@
     trashpolka: { Red: '#D7263D', Orange: '#EE7B22', Yellow: '#EED500', Green: '#7A9A3A', Teal: '#1E9A96', Blue: '#3A6FD0', Purple: '#8A4CC2', Magenta: '#E4588E' },
     // Exposure: the bright tone is for what is thin, and what is filled is dark. Red and magenta are a little lighter than the app's #E64843 and #EB50A2, for small text.
     exposure: { Red: '#F06661', Orange: '#F26727', Yellow: '#F2A218', Green: '#46B855', Teal: '#39BDB8', Blue: '#50A2EB', Purple: '#B770E0', Magenta: '#F068B0' },
-    // Bruised, Mourning and Sepulchre: only the circles to pick from have these. Mourning's are its windows' colors.
+    // Bruised, Mourning, Delirium and Sepulchre: only the circles to pick from have these. Mourning's and Delirium's are their windows'
+    // colors, and Delirium's second one comes from landing-paper.css.
+    delirium: { Red: '#641D25', Orange: '#6E3A0C', Yellow: '#73510A', Green: '#0E4B31', Teal: '#563343', Blue: '#17326F', Purple: '#5E1764', Magenta: '#6E144C' },
     bruised: { Red: '#CC1A2B', Orange: '#E3701D', Yellow: '#EDD22E', Green: '#138A42', Teal: '#1A8888', Blue: '#1A7DB0', Purple: '#991FE8', Magenta: '#C63288' },
     mourning: { Red: '#D197A1', Orange: '#DBA682', Yellow: '#DBCD88', Green: '#9CB999', Teal: '#99CEC2', Blue: '#9EC5E1', Purple: '#AEA3C3', Magenta: '#C89EC3' },
     sepulchre: { Red: '#FEA9A5', Orange: '#FFAC76', Yellow: '#EFD55F', Green: '#97CD9C', Teal: '#8CCAC8', Blue: '#9BC2F6', Purple: '#CBB5F5', Magenta: '#F3A9D3' }
@@ -49,8 +52,8 @@
   function theme() { return root.getAttribute('data-theme') || 'dark'; }
   function hasAccents(t) { return Object.prototype.hasOwnProperty.call(ACCENTS, t); }
   function accentKey(t) { return OWN[t] ? OWN[t].key : 'kcal-accent-name'; }
-  function oldColor() { return OLD[read('kcal-theme')]; }
-  function accentOf(t) { return (t === 'bruised' && oldColor()) || read(accentKey(t)) || (OWN[t] ? OWN[t].first : DEFAULT_ACCENT); }
+  function saved() { return OLD[read('kcal-theme')]; }   // the theme and the color an old name stands for
+  function accentOf(t) { var was = saved(); return (was && was[0] === t && was[1]) || read(accentKey(t)) || (OWN[t] ? OWN[t].first : DEFAULT_ACCENT); }
   function accentName() { return accentOf(theme()); }
 
   function buildThemeFlyout() {
@@ -200,16 +203,17 @@
     });
   }
 
-  // Saves what somebody picks. An old theme's color becomes Bruised's own first, so that it's there when they come back to it.
+  // Saves what somebody picks. An old theme's color becomes Bruised's or Delirium's own first, so that it's there when they come back to it.
   function pickTheme(id) {
-    if (oldColor()) store('kcal-br-accent', oldColor());
+    var was = saved();
+    if (was) store(accentKey(was[0]), was[1]);
     store('kcal-theme', id);
     applyTheme(id);
   }
   function pickAccent(name) {
     var t = theme();
     store(accentKey(t), name);
-    if (oldColor()) store('kcal-theme', t);
+    if (saved()) store('kcal-theme', t);
     applyAccent(name);
   }
 
@@ -488,7 +492,7 @@
   var I18N = (typeof window !== 'undefined' && window.I18N) ? window.I18N : {};
   if (!I18N.en) I18N.en = {};
 
-  // The themes in the order of THEMES. Every language has the app's own names for them (ui_theme_names in kd-i18n.js),
+  // The themes in the order of NAMED. Every language has the app's own names for them (ui_theme_names in kd-i18n.js),
   // which take the place of the English ones in the feature text, the word list and the screenshot captions.
   I18N.en.ui_theme_names = ['Dark', 'Light', 'Black', 'Bruised', 'Ectoplasm', 'Decay', 'Malaise', 'Sepulchre', 'Delirium', 'Mourning', 'Trash Polka', 'Exposure'];
   LANGS.forEach(function (l) {
@@ -573,7 +577,7 @@
     all('.acc-pop-label').forEach(function (el) { el.textContent = chromeText(l, 'accent_label'); });
     var dict = I18N[l] || {};
     all('.swatch[data-theme]').forEach(function (el) {
-      el.title = (dict.ui_theme_names || I18N.en.ui_theme_names)[THEMES.indexOf(el.getAttribute('data-theme'))];
+      el.title = (dict.ui_theme_names || I18N.en.ui_theme_names)[NAMED.indexOf(el.getAttribute('data-theme'))];
     });
     all('.hero-info .row .k, .b-facts .row .k').forEach(function (el) {
       if (!el.hasAttribute('data-en-label')) el.setAttribute('data-en-label', el.textContent.trim());
