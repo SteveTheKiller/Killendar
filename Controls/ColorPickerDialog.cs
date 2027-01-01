@@ -152,8 +152,8 @@ namespace Killendar.Controls
                 DragCursors.BeginDrag();
                 try { DragMove(); } catch { } finally { DragCursors.EndDrag(); }
             };
-            // Color in the neutral run and Picker in the accent, with the color wheel icon.
-            var caption = DialogChrome.Wordmark("", CaptionTitle, 5, ColorIconUri);
+            // The name and the color wheel in one piece. 98SE and a contrast theme have them apart.
+            var caption = DialogChrome.Wordmark("", CaptionTitle, 5, ColorIconUri, KillerFamily.Controls.WordmarkArtColor.Own);
             var close = DialogChrome.CloseGlyph(L("Str_Btn_Cancel", "Cancel"), () => { DialogResult = false; Close(); });
             var bandGrid = new Grid();
             bandGrid.Children.Add(caption);
