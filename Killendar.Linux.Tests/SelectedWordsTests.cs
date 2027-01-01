@@ -15,9 +15,11 @@ namespace Killendar.Linux.Tests
     public sealed class SelectedWordsTests
     {
         [Fact]
-        public Task SelectedWordsCanBeReadInEveryThemeAndAccent() => RealWindow.Run(_ =>
+        public Task SelectedWordsCanBeReadInEveryThemeAndAccent() => RealWindow.Run(real =>
         {
             var before = ThemeManager.Current;
+            double Bar() => real.Named<Grid>("RootGrid").RowDefinitions[0].ActualHeight;
+            double tall = Bar();
             var seen = new List<string>(); var wrong = new List<string>();
             var window = new Window { Width = 320, Height = 60, ShowInTaskbar = false };
             window.Show();
@@ -42,8 +44,11 @@ namespace Killendar.Linux.Tests
             finally
             {
                 window.Close();
-                ThemeManager.Apply(before); RealWindow.Settle();
+                // The themes above were loaded without telling the main window, which the other tests use too. Its title bar is
+                // sized again when a theme with another height is picked.
+                foreach (Theme theme in new[] { before == Theme.SE98 ? Theme.Dark : Theme.SE98, before }) { ThemeManager.Apply(theme); RealWindow.Settle(); }
             }
+            Assert.Equal(tall, Bar());
             if (Environment.GetEnvironmentVariable("KILLENDAR_LINUX_SHOTS") is { Length: > 0 } folder)
                 File.WriteAllLines(Path.Combine(folder, "selected-words.txt"), seen);
             Assert.True(wrong.Count == 0, $"{wrong.Count} of {seen.Count} can't be read:\n" + string.Join("\n", wrong));
