@@ -180,14 +180,19 @@ namespace Killendar.Linux.Tests
                 {
                     Call(real.Window, "BuildRepeatMenu");
                     ((MenuItem)Field<ContextMenu>(real.Window, "RepeatFreqMenu").Items[which]!).RaiseEvent(new(MenuItem.ClickEvent));
-                    RealWindow.Settle();
                 }
+                // Nothing waits before it looks: a frame can take longer here than the time between two, and then one wait lasts for the whole slide.
+                var heights = new List<double>();
+                void Saw(object? sender, Avalonia.AvaloniaPropertyChangedEventArgs e) { if (e.Property == Avalonia.Visual.BoundsProperty) heights.Add(rows.Bounds.Height); }
+                rows.PropertyChanged += Saw;
                 Pick(1);
                 Assert.True(rows.IsVisible);
-                double early = rows.Bounds.Height;
                 await RealWindow.Until(() => double.IsPositiveInfinity(rows.MaxHeight), "the repeat rows");
+                RealWindow.Settle();
                 double full = rows.Bounds.Height;
-                Assert.True(full > 60 && (on ? early < full - 10 : early == full), $"{early} of {full}");
+                rows.PropertyChanged -= Saw;
+                var between = heights.Where(h => h > 1 && h < full - 1).ToList();
+                Assert.True(full > 60 && (on ? between.Count > 2 && between[0] < full - 10 : between.Count == 0), $"{string.Join(", ", heights)} of {full}");
                 Assert.False(rows.ClipToBounds);
 
                 Pick(0);
@@ -196,6 +201,7 @@ namespace Killendar.Linux.Tests
                 // Picked again on the way out: they stay.
                 Pick(1); Pick(0); Pick(1);
                 await RealWindow.Until(() => double.IsPositiveInfinity(rows.MaxHeight), "the repeat rows again");
+                RealWindow.Settle();
                 Assert.Equal(full, rows.Bounds.Height, 1);
                 Assert.True(rows.IsVisible);
 
