@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('kcal-theme');if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,black:1,trashpolka:1}[t]){var v=localStorage.getItem('kcal-accent');if(v)d.style.setProperty('--accent',v);}}}catch(e){}
-var bg={dark:'#1c1c1c',light:'#cccccc',black:'#000000',blood:'#240c0d',greed:'#002115',cyanotic:'#001a28',ectoplasm:'#314548',decay:'#514e48',malaise:'#3f4947',sepulchre:'#454039',delirium:'#3e3c50',mourning:'#3b3642',trashpolka:'#000000'};d.style.backgroundColor=bg[t]||bg.dark;})();</script>
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('kcal-theme');if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,black:1,trashpolka:1,exposure:1}[t]){var v=localStorage.getItem('kcal-accent');if(v)d.style.setProperty('--accent',v);}}}catch(e){}
+var bg={dark:'#1c1c1c',light:'#cccccc',black:'#000000',blood:'#240c0d',greed:'#002115',cyanotic:'#001a28',ectoplasm:'#314548',decay:'#514e48',malaise:'#3f4947',sepulchre:'#454039',delirium:'#3e3c50',mourning:'#3b3642',trashpolka:'#000000',exposure:'#150D0A'};d.style.backgroundColor=bg[t]||bg.dark;})();</script>
 <!-- A phone's camera opens this page with a sync code behind the #, when Killendar doesn't take the link by itself.
      A browser never sends that part anywhere, and neither does this page. So it has no visit counter. -->
 <link rel="preload" href="brand/KillerSans-Regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Punktype.ttf" as="font" type="font/ttf" crossorigin>
@@ -33,6 +33,7 @@ var bg={dark:'#1c1c1c',light:'#cccccc',black:'#000000',blood:'#240c0d',greed:'#0
 .join [hidden] { display: none; }
 </style>
 <link rel="stylesheet" href="landing-paper.css?v=3">
+<link rel="stylesheet" href="landing-exposure.css?v=1">
 </head>
 <body>
 <div class="shell">
@@ -67,9 +68,9 @@ var bg={dark:'#1c1c1c',light:'#cccccc',black:'#000000',blood:'#240c0d',greed:'#0
 // The wordmark in the theme and accent somebody chose on this site, as updateLogos in kd.js does it.
 (function () {
   var theme = document.documentElement.getAttribute('data-theme'), accent = null, variant;
-  variant = { dark: 'dark', light: 'light', black: 'black', trashpolka: 'black' }[theme];
-  try { accent = localStorage.getItem(theme === 'trashpolka' ? 'kcal-tp-accent' : 'kcal-accent-name'); } catch (e) {}
-  document.querySelector('.wm-logo').src = 'brand/killendar-whole-' + (variant ? variant + '-' + (accent || 'red').toLowerCase() : theme) + '.svg';
+  variant = { dark: 'dark', light: 'light', black: 'black', trashpolka: 'black', exposure: 'exposure' }[theme];
+  try { accent = localStorage.getItem(theme === 'trashpolka' ? 'kcal-tp-accent' : theme === 'exposure' ? 'kcal-ex-accent' : 'kcal-accent-name'); } catch (e) {}
+  document.querySelector('.wm-logo').src = 'brand/killendar-whole-' + (variant ? variant + '-' + (accent || (theme === 'exposure' ? 'orange' : 'red')).toLowerCase() : theme) + '.svg';
 }());
 (function () {
   var code = '';

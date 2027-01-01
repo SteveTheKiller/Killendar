@@ -10,12 +10,12 @@
   'use strict';
 
   // The highlighter ink of the Light theme, the same file on every site.
-  document.head.appendChild(document.createElement('script')).src = new URL('landing-ink.js?v=2', document.currentScript.src).href;
+  document.head.appendChild(document.createElement('script')).src = new URL('landing-ink.js?v=3', document.currentScript.src).href;
   // The names of the top bar's icons, also the same file on every site.
   document.head.appendChild(document.createElement('script')).src = new URL('landing-bar.js?v=2', document.currentScript.src).href;
-  var THEMES = ['dark', 'light', 'black', 'blood', 'greed', 'cyanotic', 'ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning', 'trashpolka'];
-  // Trash Polka takes an accent too, but keeps its own, stored apart from the neutral families.
-  var TP_ACCENT_KEY = 'kcal-tp-accent';
+  var THEMES = ['dark', 'light', 'black', 'blood', 'greed', 'cyanotic', 'ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning', 'trashpolka', 'exposure'];
+  // Trash Polka and Exposure take an accent too, but each keeps its own, stored apart from the neutral families.
+  var OWN = { trashpolka: { key: 'kcal-tp-accent', first: 'Red' }, exposure: { key: 'kcal-ex-accent', first: 'Orange' } };
   var THEMED = ['blood', 'greed', 'cyanotic', 'ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning'];  // fixed-color wordmark art
 
   // Per-family accents. Each neutral defines its own red, and Dark's #DD504B is the one the
@@ -25,7 +25,9 @@
     light: { Red: '#FF6F61', Orange: '#FF9F33', Yellow: '#FFE81A', Green: '#6BE45C', Teal: '#38DCCB', Blue: '#5CC4FF', Purple: '#BB80FF', Magenta: '#FF7AD0' },
     black: { Red: '#FF3131', Orange: '#FF910A', Yellow: '#FFEB00', Green: '#00FF66', Teal: '#0AFFE7', Blue: '#298DFF', Purple: '#C34AFF', Magenta: '#FF2BBD' },
     // Trash Polka: hover and pressed stay on the base color, like the app.
-    trashpolka: { Red: '#D7263D', Orange: '#EE7B22', Yellow: '#EED500', Green: '#7A9A3A', Teal: '#1E9A96', Blue: '#3A6FD0', Purple: '#8A4CC2', Magenta: '#E4588E' }
+    trashpolka: { Red: '#D7263D', Orange: '#EE7B22', Yellow: '#EED500', Green: '#7A9A3A', Teal: '#1E9A96', Blue: '#3A6FD0', Purple: '#8A4CC2', Magenta: '#E4588E' },
+    // Exposure: the bright tone is for what is thin, and what is filled is dark. Red and magenta are a little lighter than the app's #E64843 and #EB50A2, for small text.
+    exposure: { Red: '#F06661', Orange: '#F26727', Yellow: '#F2A218', Green: '#46B855', Teal: '#39BDB8', Blue: '#50A2EB', Purple: '#B770E0', Magenta: '#F068B0' }
   };
   var DEFAULT_ACCENT = 'Red';
 
@@ -38,8 +40,8 @@
 
   function theme() { return root.getAttribute('data-theme') || 'dark'; }
   function hasAccents(t) { return Object.prototype.hasOwnProperty.call(ACCENTS, t); }
-  function accentKey(t) { return t === 'trashpolka' ? TP_ACCENT_KEY : 'kcal-accent-name'; }
-  function accentName() { return read(accentKey(theme())) || DEFAULT_ACCENT; }
+  function accentKey(t) { return OWN[t] ? OWN[t].key : 'kcal-accent-name'; }
+  function accentName() { var t = theme(); return read(accentKey(t)) || (OWN[t] ? OWN[t].first : DEFAULT_ACCENT); }
 
   function buildThemeFlyout() {
     var group = document.querySelector('.topbar .tgrp');
@@ -91,7 +93,8 @@
 
   // Text on an accent fill uses white or near-black, whichever contrasts more with that fill.
   // Three accents are drawn lighter as text, for contrast. Swatches and filled buttons use the app's own color.
-  var FILL = { '#FF7C77': '#EA524C', '#FF3131': '#FF2929', '#C34AFF': '#BD37FF' };
+  var FILL = { '#FF7C77': '#EA524C', '#FF3131': '#FF2929', '#C34AFF': '#BD37FF',
+    '#F06661': '#57070A', '#F26727': '#662108', '#F2A218': '#5C3605', '#46B855': '#0B381A', '#39BDB8': '#053C40', '#50A2EB': '#082852', '#B770E0': '#3C154C', '#F068B0': '#540A2D' };
   function fillOf(hex) { return FILL[String(hex).toUpperCase()] || hex; }
   function readableOn(hex) {
     var lum = function (h) { var c = [1, 3, 5].map(function (i) { var v = parseInt(h.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
@@ -102,8 +105,8 @@
   function applyAccent(name) {
     var t = theme(), sw = $('accentSwitch');
     root.toggleAttribute('data-yellow-outline', t === 'light' && hasAccents(t));
-    ['dark', 'light', 'black', 'trashpolka'].forEach(function (neutralTheme) {
-      if ((neutralTheme === 'trashpolka') !== (t === 'trashpolka')) return;
+    ['dark', 'light', 'black', 'trashpolka', 'exposure'].forEach(function (neutralTheme) {
+      if (accentKey(neutralTheme) !== accentKey(t)) return;
       var preview = ACCENTS[neutralTheme][name] || ACCENTS[neutralTheme][DEFAULT_ACCENT];
       document.querySelectorAll('.sw-' + neutralTheme).forEach(function (dot) {
         dot.style.setProperty('--sw-accent', fillOf(preview));
@@ -116,6 +119,7 @@
       root.style.removeProperty('--accent-text');
       if (sw) sw.hidden = true;    // .accent-switch[hidden] keeps the layout slot, so nothing shifts
       if (window.TrashPolka) window.TrashPolka.clear();
+      if (window.Exposure) window.Exposure.clear();
       updateLogos();
       return;
     }
@@ -128,6 +132,7 @@
     store('kcal-accent', hex);
     store(accentKey(t), name);
     if (window.TrashPolka) { if (t === 'trashpolka') window.TrashPolka.apply(hex); else window.TrashPolka.clear(); }
+    if (window.Exposure) { if (t === 'exposure') window.Exposure.apply(hex); else window.Exposure.clear(); }
     paintAccents();
     updateLogos();
   }
@@ -147,8 +152,8 @@
       // Three variants, not two. Black is its own family with its own six hexes (its red is
       // #FF2929, not dark's #DD504B), so using the dark art there would put a wordmark on the
       // page whose accent disagreed with every other accent on it.
-      // Trash Polka has no wordmark art of its own yet, so it uses the Black one in its accent.
-      var variant = (t === 'light') ? 'light' : (t === 'black' || t === 'trashpolka') ? 'black' : 'dark';
+      // Trash Polka has no wordmark art of its own yet, so it uses the Black one in its accent. Exposure's has light letters.
+      var variant = (t === 'light' || t === 'exposure') ? t : (t === 'black' || t === 'trashpolka') ? 'black' : 'dark';
       var color = hasAccents(t) ? accentName().toLowerCase() : DEFAULT_ACCENT.toLowerCase();
       src = 'brand/killendar-whole-' + variant + '-' + color + '.svg';
     }
@@ -202,7 +207,7 @@
       { src: 'screenshots/08.png', desc: 'Recently deleted, Greed theme - anything deleted in the last 30 days, one click to restore it' },
       { src: 'screenshots/09.png', desc: 'Killendars, Sepulchre theme - every calendar file in the folder, with its last automatic backup' },
       { src: 'screenshots/10.png', desc: 'Date settings, Malaise theme - work days and hours, the holiday calendar and a second time zone' },
-      { src: 'screenshots/11.png', desc: 'Themes, Black theme with the teal accent - fourteen themes, accents and Film Grain' },
+      { src: 'screenshots/11.png', desc: 'Themes, Black theme with the teal accent - fifteen themes, accents and Film Grain' },
       { src: 'screenshots/12.png', desc: 'A printed month - appointments in their category colors, with the color key at the top' },
       { src: 'screenshots/13.png', desc: 'Year view, Trash Polka theme - the busier the day, the deeper its color' },
       { src: 'screenshots/14.png', desc: 'App Settings, Delirium theme - startup, tray and menu choices in one window' },
@@ -461,7 +466,7 @@
 
   // The themes in the order of THEMES. Every language has the app's own names for them (ui_theme_names in kd-i18n.js),
   // which take the place of the English ones in the feature text, the word list and the screenshot captions.
-  I18N.en.ui_theme_names = ['Dark', 'Light', 'Black', 'Blood', 'Greed', 'Cyanotic', 'Ectoplasm', 'Decay', 'Malaise', 'Sepulchre', 'Delirium', 'Mourning', 'Trash Polka'];
+  I18N.en.ui_theme_names = ['Dark', 'Light', 'Black', 'Blood', 'Greed', 'Cyanotic', 'Ectoplasm', 'Decay', 'Malaise', 'Sepulchre', 'Delirium', 'Mourning', 'Trash Polka', 'Exposure'];
   LANGS.forEach(function (l) {
     var dict = I18N[l], names = dict && dict.ui_theme_names;
     if (!names || l === 'en') return;
@@ -698,7 +703,8 @@
     var left = box.left + parseFloat(style.paddingLeft) * scale - 1, right = box.right - parseFloat(style.paddingRight) * scale + 1;
     return [].some.call(bar.children, function (c) {
       var r = c.getBoundingClientRect();
-      return r.width > 0 && (r.left < left || r.right > right);
+      // An open menu hangs under the bar and takes no room in it.
+      return r.width > 0 && (r.left < left || r.right > right) && getComputedStyle(c).position !== 'absolute';
     });
   }
   function close() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }

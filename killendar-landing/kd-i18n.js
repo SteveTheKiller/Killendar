@@ -33,7 +33,7 @@ var I18N = {
       b3a: "Month, week, day and agenda, sharing one prev / next / today.",
       b3b: "Overlapping appointments lay out side by side, never hidden.",
       b3c: "<b>Color categories</b> you define, painting every view.",
-      b3d: "Fourteen themes, 30 languages, single-key shortcuts.",
+      b3d: "Fifteen themes, 30 languages, single-key shortcuts.",
       dl: "Download", dlwin: "Download for Windows", gh: "Source on GitHub",
       navTech: "Technical", navAbout: "About",
       note: "Install or run portable. Free, open source, GPLv3.<br>Sync pairs your devices with a code.<br>Everything is encrypted before it leaves them.",
@@ -48,8 +48,8 @@ var I18N = {
       f4p: "SQLCipher at rest: AES-256, per-page HMAC-SHA512, its own key derivation. Opt-in, so with no\npassword the file stays plain SQLite.",
       f5h: "iCalendar in and out",
       f5p: "Import and export written against RFC 5545 by Killendar's own parser. Categories travel\nwith an appointment through both.<code>.ics</code> import / export",
-      f6h: "Fourteen themes, 30 languages",
-      f6p: "Every theme switchable while it runs. Dark, Light, Black, 98SE and Trash Polka each take eight accent hues, so there are 49 looks in all. Single-key\nshortcuts that stand down while you are typing in a field.",
+      f6h: "Fifteen themes, 30 languages",
+      f6p: "Every theme switchable while it runs. Dark, Light, Black, 98SE, Trash Polka and Exposure each take eight accent hues, so there are 57 looks in all. Single-key\nshortcuts that stand down while you are typing in a field.",
       f7h: "Portable or installed",
       f7p: "Run it off a USB stick, or let it install itself per-user or for everyone on the machine.\nKeep the calendar beside the executable for a self-contained copy. A silent install path exists for winget, Chocolatey and RMM.",
       f8h: "Signed, and checkable",
@@ -66,7 +66,7 @@ var I18N = {
       app_h: "The app",
       app_p1: "<b>Killendar</b> is a native Windows calendar that ships as a single self-contained executable. Install it or run it portable. Hand someone the .exe and they have a calendar.",
       app_p2: "Your appointments live in one <b>.kcal</b> file in your own profile. It is an ordinary SQLite database, so it is yours to read, back up, move, or open with any SQLite tool. Set a password and the whole file is encrypted at rest with SQLCipher; leave it off and it stays plain SQLite. Either way nothing leaves the machine, because there is nowhere for it to go.",
-      app_p3: "It does month, week, day, agenda and year views, color categories you define yourself, and iCalendar import and export so whatever you put in can come back out. Fourteen themes, 30 languages, and a keyboard shortcut for everything, because a tool you have to go looking for with the mouse costs you the time it was meant to save.",
+      app_p3: "It does month, week, day, agenda and year views, color categories you define yourself, and iCalendar import and export so whatever you put in can come back out. Fifteen themes, 30 languages, and a keyboard shortcut for everything, because a tool you have to go looking for with the mouse costs you the time it was meant to save.",
       app_p4: "Much of what it does next will be driven by what people ask for. The <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> page is open to anyone, and suggestions genuinely shape where it goes. Killendar is free software under the <b>GPL-3.0</b> license, and the <a href=\"technical.html\">Technical</a> page has the deep details.",
       contact_h: "Contact &amp; links",
       contact_p: "Find me, file a bug, or just say hi:",
@@ -194,7 +194,7 @@ var I18N = {
       tk_112: "Into Program Files. Needs an administrator, and every account\non the machine gets the app - though each still gets its own separate Killendar.",
       tk_113: "Microsoft's code signing. It proves the exe came from the signer\nand has not been altered since.",
       tk_114: "Accent",
-      tk_115: "The highlight color of a theme. Dark, Light, Black, 98SE and Trash Polka each offer\neight, so the fourteen themes come to 49 looks in all; the other nine carry their own.",
+      tk_115: "The highlight color of a theme. Dark, Light, Black, 98SE, Trash Polka and Exposure each offer\neight, so the fifteen themes come to 57 looks in all; the other nine carry their own.",
       tk_116: "No password recovery",
       tk_117: "What it does not protect"
     },
@@ -215,7 +215,7 @@ var I18N = {
       "b3a": "Tháng, tuần, ngày và lịch biểu, cùng dùng các nút trước / tiếp / hôm nay.",
       "b3b": "Các cuộc hẹn trùng giờ được xếp cạnh nhau và không bao giờ bị che khuất.",
       "b3c": "<b>Danh mục màu</b> do bạn định nghĩa, được hiển thị trong mọi chế độ xem.",
-      "b3d": "Mười bốn giao diện, mười sáu ngôn ngữ và các phím tắt một phím.",
+      "b3d": "Mười lăm giao diện, mười sáu ngôn ngữ và các phím tắt một phím.",
       "dl": "Tải xuống",
       "dlwin": "Tải xuống cho Windows",
       "gh": "Mã nguồn trên GitHub",
@@ -233,8 +233,8 @@ var I18N = {
       "f4p": "SQLCipher mã hóa dữ liệu khi lưu trữ: AES-256, HMAC-SHA512 trên từng trang và cơ chế dẫn xuất khóa riêng. Đây là tùy chọn bật, nên nếu không có\nmật khẩu, tệp vẫn là SQLite thuần.",
       "f5h": "Nhập và xuất iCalendar",
       "f5p": "Tính năng nhập và xuất được xây dựng theo RFC 5545 bằng trình phân tích riêng của Killendar. Các danh mục đi\ncùng cuộc hẹn theo cả hai chiều.<code>.ics</code> nhập / xuất",
-      "f6h": "Mười bốn giao diện, mười sáu ngôn ngữ",
-      "f6p": "Có thể chuyển đổi mọi giao diện ngay khi ứng dụng đang chạy. Dark, Light, Black, 98SE và Trash Polka đều có tám màu nhấn, tạo nên tổng cộng 49 diện mạo. Các phím tắt\nmột phím sẽ tự vô hiệu hóa khi bạn đang nhập vào một trường.",
+      "f6h": "Mười lăm giao diện, mười sáu ngôn ngữ",
+      "f6p": "Có thể chuyển đổi mọi giao diện ngay khi ứng dụng đang chạy. Dark, Light, Black, 98SE, Trash Polka và Exposure đều có tám màu nhấn, tạo nên tổng cộng 57 diện mạo. Các phím tắt\nmột phím sẽ tự vô hiệu hóa khi bạn đang nhập vào một trường.",
       "f7h": "Bản di động hoặc bản cài đặt",
       "f7p": "Chạy từ USB, hoặc để ứng dụng tự cài đặt cho từng người dùng hay mọi người dùng trên máy.\nĐặt lịch cạnh tệp thực thi để có một bản hoàn toàn độc lập. Có chế độ cài đặt im lặng dành cho winget, Chocolatey và RMM.",
       "f8h": "Được ký và có thể xác minh",
@@ -249,7 +249,7 @@ var I18N = {
       "app_h": "Ứng dụng",
       "app_p1": "<b>Killendar</b> là ứng dụng lịch Windows gốc được phân phối dưới dạng một tệp thực thi độc lập duy nhất. Cài đặt hoặc chạy bản di động. Không có dịch vụ cần đăng ký, không cần tài khoản và không có thuê bao. Chỉ cần đưa cho ai đó tệp .exe là họ có ngay một ứng dụng lịch.",
       "app_p2": "Các cuộc hẹn của bạn nằm trong một tệp <b>.kcal</b> thuộc hồ sơ người dùng của chính bạn. Đây là cơ sở dữ liệu SQLite thông thường, nên bạn có toàn quyền đọc, sao lưu, di chuyển hoặc mở bằng bất kỳ công cụ SQLite nào. Đặt mật khẩu và toàn bộ tệp sẽ được mã hóa khi lưu trữ bằng SQLCipher; không bật mật khẩu thì tệp vẫn là SQLite thuần. Dù theo cách nào, không có gì rời khỏi máy vì chẳng có nơi nào để dữ liệu được gửi đến.",
-      "app_p3": "Ứng dụng có các chế độ xem theo tháng, tuần, ngày, lịch trình và năm, các danh mục màu do bạn tự xác định, cùng tính năng nhập và xuất iCalendar để mọi dữ liệu bạn đưa vào đều có thể được lấy ra. Mười bốn giao diện, mười sáu ngôn ngữ và phím tắt cho mọi thao tác, bởi một công cụ khiến bạn phải dùng chuột để tìm kiếm sẽ làm mất chính khoảng thời gian mà nó được tạo ra để tiết kiệm.",
+      "app_p3": "Ứng dụng có các chế độ xem theo tháng, tuần, ngày, lịch trình và năm, các danh mục màu do bạn tự xác định, cùng tính năng nhập và xuất iCalendar để mọi dữ liệu bạn đưa vào đều có thể được lấy ra. Mười lăm giao diện, mười sáu ngôn ngữ và phím tắt cho mọi thao tác, bởi một công cụ khiến bạn phải dùng chuột để tìm kiếm sẽ làm mất chính khoảng thời gian mà nó được tạo ra để tiết kiệm.",
       "app_p4": "Phần lớn những gì ứng dụng sẽ làm tiếp theo sẽ được định hướng bởi yêu cầu của người dùng. Trang <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">vấn đề trên GitHub</a> mở cho tất cả mọi người và các đề xuất thực sự định hình hướng phát triển của ứng dụng. Killendar là phần mềm miễn phí theo giấy phép <b>GPL-3.0</b>, còn trang <a href=\"technical.html\">Kỹ thuật</a> cung cấp các thông tin chuyên sâu.",
       "contact_h": "Liên hệ &amp; liên kết",
       "contact_p": "Tìm tôi, báo cáo lỗi hoặc chỉ đơn giản là gửi lời chào:",
@@ -375,7 +375,7 @@ var I18N = {
       "tk_112": "Cài đặt vào Program Files. Cần quyền quản trị viên và mọi tài khoản\ntrên máy đều có ứng dụng, nhưng mỗi tài khoản vẫn có Killendar riêng biệt.",
       "tk_113": "Cơ chế ký mã của Microsoft. Cơ chế này chứng minh tệp exe đến từ người ký\nvà chưa bị sửa đổi kể từ khi được ký.",
       "tk_114": "Màu nhấn",
-      "tk_115": "Màu làm nổi bật của một giao diện. Dark, Light, Black, 98SE và Trash Polka, mỗi giao diện có\ntám màu, vì vậy tổng cộng mười bốn giao diện tạo ra 49 kiểu hiển thị; chín giao diện còn lại có màu riêng.",
+      "tk_115": "Màu làm nổi bật của một giao diện. Dark, Light, Black, 98SE, Trash Polka và Exposure, mỗi giao diện có\ntám màu, vì vậy tổng cộng mười lăm giao diện tạo ra 57 kiểu hiển thị; chín giao diện còn lại có màu riêng.",
       "tk_116": "Không thể khôi phục mật khẩu",
       "tk_117": "Những nội dung không được bảo vệ",
       "egg": "Không tài khoản. Không đồng bộ. Không máy chủ. Các cuộc hẹn của bạn không bao giờ rời khỏi máy này."
@@ -397,7 +397,7 @@ var I18N = {
       "b3a": "Hónap, hét, nap és napirend, közös előző / következő / ma vezérlővel.",
       "b3b": "Az egymást átfedő találkozók egymás mellett helyezkednek el, soha nem rejtve.",
       "b3c": "Az Ön által meghatározott <b>színkategóriák</b> minden nézetet lefestenek.",
-      "b3d": "Tizennégy téma, 16 nyelv, egygombos gyorsbillentyűk.",
+      "b3d": "Tizenöt téma, 16 nyelv, egygombos gyorsbillentyűk.",
       "dl": "Letöltés",
       "dlwin": "Letöltés Windowshoz",
       "gh": "Forrás a GitHubon",
@@ -415,8 +415,8 @@ var I18N = {
       "f4p": "SQLCipher nyugalmi állapotban: AES-256, oldalanként HMAC-SHA512, saját kulcs származtatása. Opt-in, tehát jelszó nélkül\na fájl sima SQLite marad.",
       "f5h": "iCalendar be és ki",
       "f5p": "Az RFC 5545-re írt import és exportálás a Killendar saját elemzőjével. A kategóriák a találkozóval együtt\nutaznak mindkét irányban.<code>.ics</code> import / export",
-      "f6h": "Tizennégy téma, 16 nyelv",
-      "f6p": "Minden téma váltható futás közben. A Sötét, Világos, Fekete, a 98SE és a Trash Polka mindegyik nyolc hangsúlyos árnyalattal rendelkezik, így összesen 49 megjelenés érhető el. Egygombos\nparancsikonok, amelyek leállnak a mezőbe való beírás közben.",
+      "f6h": "Tizenöt téma, 16 nyelv",
+      "f6p": "Minden téma váltható futás közben. A Sötét, Világos, Fekete, a 98SE, a Trash Polka és az Exposure mindegyik nyolc hangsúlyos árnyalattal rendelkezik, így összesen 57 megjelenés érhető el. Egygombos\nparancsikonok, amelyek leállnak a mezőbe való beírás közben.",
       "f7h": "Hordozható vagy telepített",
       "f7p": "Futtassa USB-meghajtóról, vagy hagyja, hogy felhasználónként vagy mindenki számára telepítse magát a gépen.\nTartsa a naptárt a végrehajtható fájl mellett egy önálló másolathoz. Csendes telepítési útvonal létezik a winget, a Chocolatey és az RMM számára.",
       "f8h": "Aláírva, ellenőrizhető",
@@ -432,7 +432,7 @@ var I18N = {
       app_h: "Az alkalmazás",
       app_p1: "A <b>Killendar</b> natív Windows-naptár, amely egyetlen önálló futtatható fájlként érkezik. Telepítse, vagy futtassa hordozható módban. Nincs szolgáltatás, amelyre regisztrálni kellene, nincs fiók és nincs előfizetés. Adja oda valakinek az .exe fájlt, és máris van naptára.",
       app_p2: "A találkozói egyetlen <b>.kcal</b> fájlban élnek a saját profiljában. Ez egy közönséges SQLite adatbázis, tehát az Öné: olvashatja, mentheti, mozgathatja, vagy megnyithatja bármelyik SQLite eszközzel. Állítson be jelszót, és a teljes fájl titkosítva lesz nyugalmi állapotban az SQLCipher segítségével; hagyja el, és sima SQLite marad. Akárhogy is, semmi nem hagyja el a gépet, mert nincs hová mennie.",
-      app_p3: "Havi, heti, napi, napirend és éves nézetet ad, saját maga által meghatározott színkategóriákat, valamint iCalendar importálást és exportálást, hogy amit betesz, ki is jöhessen. Tizennégy téma, 16 nyelv, és billentyűparancs mindenre, mert az az eszköz, amelyet egérrel kell megkeresni, pontosan azt az időt veszi el, amelyet meg kellett volna spórolnia.",
+      app_p3: "Havi, heti, napi, napirend és éves nézetet ad, saját maga által meghatározott színkategóriákat, valamint iCalendar importálást és exportálást, hogy amit betesz, ki is jöhessen. Tizenöt téma, 16 nyelv, és billentyűparancs mindenre, mert az az eszköz, amelyet egérrel kell megkeresni, pontosan azt az időt veszi el, amelyet meg kellett volna spórolnia.",
       app_p4: "Hogy mit tud majd ezután, azt nagyrészt az fogja eldönteni, amit az emberek kérnek. A <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> oldal bárki előtt nyitva áll, és a javaslatok valóban alakítják, merre tart. A Killendar szabad szoftver a <b>GPL-3.0</b> licenc alatt, a <a href=\"technical.html\">Műszaki</a> oldalon pedig ott vannak a mély részletek.",
       contact_h: "Kapcsolat &amp; linkek",
       contact_p: "Keressen meg, jelentsen egy hibát, vagy csak köszönjön be:",
@@ -560,7 +560,7 @@ var I18N = {
       tk_112: "A Program Files mappába. Rendszergazda kell hozzá, és a gép minden fiókja megkapja az alkalmazást - bár mindegyik továbbra is saját, külön Killendart kap.",
       tk_113: "A Microsoft kódaláírása. Bizonyítja, hogy az exe az aláírótól származik, és azóta nem módosították.",
       tk_114: "Akcentus",
-      tk_115: "Egy téma kiemelőszíne. A Sötét, Világos, Fekete, a 98SE és a Trash Polka mindegyike nyolcat kínál, így a tizennégy téma összesen 49 megjelenést ad; a másik kilenc a sajátját hozza.",
+      tk_115: "Egy téma kiemelőszíne. A Sötét, Világos, Fekete, a 98SE, a Trash Polka és az Exposure mindegyike nyolcat kínál, így a tizenöt téma összesen 57 megjelenést ad; a másik kilenc a sajátját hozza.",
       tk_116: "Nincs jelszó-visszaállítás",
       tk_117: "Mit nem véd",
       "egg": "Nincs fiók. Nincs szinkronizálás. Nincs szerver. Az Ön árajánlatai soha nem hagyják el ezt a gépet."
@@ -582,7 +582,7 @@ var I18N = {
       b3a: "Mes, semana, día y agenda, compartiendo un solo anterior / siguiente / hoy.",
       b3b: "Las citas solapadas se colocan lado a lado, nunca ocultas.",
       b3c: "<b>Categorías de color</b> que tú defines, pintando cada vista.",
-      b3d: "Catorce temas, 16 idiomas, atajos de una sola tecla.",
+      b3d: "Quince temas, 16 idiomas, atajos de una sola tecla.",
       dl: "Descargar", dlwin: "Descargar para Windows", gh: "Código en GitHub",
       navTech: "Técnico", navAbout: "Acerca de",
       note: "Instálalo o úsalo portátil. Gratis, código abierto, GPLv3.<br>Sin cuenta, sin suscripción, sin servicio de sincronización.<br>No se envía telemetría y no hay anuncios... nunca.",
@@ -597,8 +597,8 @@ var I18N = {
       f4p: "SQLCipher en reposo: AES-256, HMAC-SHA512 por página, su propia derivación de clave. Opcional: sin contraseña el archivo sigue siendo SQLite normal.",
       f5h: "iCalendar de entrada y salida",
       f5p: "Importación y exportación escritas contra RFC 5545 con un analizador propio de Killendar. Las categorías viajan con la cita en ambas direcciones. Importa / exporta <code>.ics</code>",
-      f6h: "Catorce temas, 16 idiomas",
-      f6p: "Cada tema se cambia en marcha. Dark, Light, Black, 98SE y Trash Polka admiten ocho acentos cada uno, 49 aspectos en total. Atajos de una tecla que se apartan mientras escribes en un campo.",
+      f6h: "Quince temas, 16 idiomas",
+      f6p: "Cada tema se cambia en marcha. Dark, Light, Black, 98SE, Trash Polka y Exposure admiten ocho acentos cada uno, 57 aspectos en total. Atajos de una tecla que se apartan mientras escribes en un campo.",
       f7h: "Portátil o instalado",
       f7p: "Ejecútalo desde un USB, o deja que se instale por usuario o para todos en la máquina. Mantén el calendario junto al ejecutable para tener una copia autónoma. Hay una ruta silenciosa para winget, Chocolatey y RMM.",
       f8h: "Firmado y comprobable",
@@ -614,7 +614,7 @@ var I18N = {
       app_h: "La aplicación",
       app_p1: "<b>Killendar</b> es un calendario nativo de Windows que se distribuye como un único ejecutable autónomo. Instálalo o úsalo portátil. No hay servicio en el que registrarse, ni cuenta, ni suscripción. Dale el .exe a alguien y ya tiene un calendario.",
       app_p2: "Tus citas viven en un solo archivo <b>.kcal</b> dentro de tu propio perfil. Es una base de datos SQLite normal, así que es tuya para leerla, copiarla, moverla o abrirla con cualquier herramienta SQLite. Pon una contraseña y todo el archivo queda cifrado en reposo con SQLCipher; déjalo sin ella y sigue siendo SQLite normal. En cualquier caso nada sale de la máquina, porque no hay ningún sitio al que ir.",
-      app_p3: "Tiene vistas de mes, semana, día, agenda y año, categorías de color que defines tú mismo, e importación y exportación de iCalendar para que todo lo que metas pueda volver a salir. Catorce temas, 16 idiomas y un atajo de teclado para todo, porque una herramienta que tienes que ir a buscar con el ratón te cuesta el tiempo que venía a ahorrarte.",
+      app_p3: "Tiene vistas de mes, semana, día, agenda y año, categorías de color que defines tú mismo, e importación y exportación de iCalendar para que todo lo que metas pueda volver a salir. Quince temas, 16 idiomas y un atajo de teclado para todo, porque una herramienta que tienes que ir a buscar con el ratón te cuesta el tiempo que venía a ahorrarte.",
       app_p4: "Gran parte de lo que haga a continuación lo decidirá lo que pida la gente. La página de <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> está abierta a cualquiera, y las sugerencias moldean de verdad hacia dónde va. Killendar es software libre bajo la licencia <b>GPL-3.0</b>, y la página <a href=\"technical.html\">Técnico</a> tiene los detalles profundos.",
       contact_h: "Contacto &amp; enlaces",
       contact_p: "Encuéntrame, reporta un error o simplemente saluda:",
@@ -742,7 +742,7 @@ var I18N = {
       tk_112: "En Archivos de programa. Necesita un administrador y todas las cuentas de la máquina reciben la aplicación - aunque cada una sigue teniendo su propio Killendar aparte.",
       tk_113: "La firma de código de Microsoft. Demuestra que el exe vino del firmante y que no se ha alterado desde entonces.",
       tk_114: "Acento",
-      tk_115: "El color de resalte de un tema. Dark, Light, Black, 98SE y Trash Polka ofrecen ocho cada uno, así que los catorce temas dan 49 aspectos en total; los otros nueve llevan el suyo propio.",
+      tk_115: "El color de resalte de un tema. Dark, Light, Black, 98SE, Trash Polka y Exposure ofrecen ocho cada uno, así que los quince temas dan 57 aspectos en total; los otros nueve llevan el suyo propio.",
       tk_116: "Sin recuperación de contraseña",
       tk_117: "Lo que no protege",
       egg: "Sin cuenta. Sin sincronización. Sin servidor. Tus citas nunca salen de esta máquina."
@@ -764,7 +764,7 @@ var I18N = {
       b3a: "Mois, semaine, jour et agenda, partageant un seul précédent / suivant / aujourd'hui.",
       b3b: "Les rendez-vous qui se chevauchent s'affichent côte à côte, jamais cachés.",
       b3c: "Des <b>catégories de couleur</b> que vous définissez, peignant chaque vue.",
-      b3d: "Quatorze thèmes, 16 langues, raccourcis à une seule touche.",
+      b3d: "Quinze thèmes, 16 langues, raccourcis à une seule touche.",
       dl: "Télécharger", dlwin: "Télécharger pour Windows", gh: "Source sur GitHub",
       navTech: "Technique", navAbout: "À propos",
       note: "Installez-le ou utilisez-le portable. Gratuit, open source, GPLv3.<br>Sans compte, sans abonnement, sans service de synchronisation.<br>Aucune télémétrie envoyée et aucune pub... jamais.",
@@ -779,8 +779,8 @@ var I18N = {
       f4p: "SQLCipher au repos : AES-256, HMAC-SHA512 par page, sa propre dérivation de clé. Optionnel : sans mot de passe, le fichier reste du SQLite ordinaire.",
       f5h: "iCalendar en entrée et en sortie",
       f5p: "Import et export écrits contre la RFC 5545 avec l'analyseur propre à Killendar. Les catégories voyagent avec le rendez-vous dans les deux sens. Import / export <code>.ics</code>",
-      f6h: "Quatorze thèmes, 16 langues",
-      f6p: "Chaque thème se change en cours d'exécution. Dark, Light, Black, 98SE et Trash Polka prennent chacun huit accents, soit 49 apparences en tout. Des raccourcis à une touche qui s'effacent pendant que vous tapez dans un champ.",
+      f6h: "Quinze thèmes, 16 langues",
+      f6p: "Chaque thème se change en cours d'exécution. Dark, Light, Black, 98SE, Trash Polka et Exposure prennent chacun huit accents, soit 57 apparences en tout. Des raccourcis à une touche qui s'effacent pendant que vous tapez dans un champ.",
       f7h: "Portable ou installé",
       f7p: "Lancez-le depuis une clé USB, ou laissez-le s'installer par utilisateur ou pour toute la machine. Gardez le calendrier à côté de l'exécutable pour une copie autonome. Un chemin d'installation silencieuse existe pour winget, Chocolatey et RMM.",
       f8h: "Signé, et vérifiable",
@@ -796,7 +796,7 @@ var I18N = {
       app_h: "L'application",
       app_p1: "<b>Killendar</b> est un calendrier Windows natif livré en un seul exécutable autonome. Installez-le ou lancez-le en portable. Il n'y a aucun service où s'inscrire, aucun compte et aucun abonnement. Donnez le .exe à quelqu'un et il a un calendrier.",
       app_p2: "Vos rendez-vous vivent dans un seul fichier <b>.kcal</b> dans votre propre profil. C'est une base SQLite ordinaire, donc elle est à vous : à lire, à sauvegarder, à déplacer ou à ouvrir avec n'importe quel outil SQLite. Mettez un mot de passe et tout le fichier est chiffré au repos avec SQLCipher ; laissez-le sans, et il reste du SQLite ordinaire. Dans les deux cas rien ne quitte la machine, parce qu'il n'y a nulle part où aller.",
-      app_p3: "Il propose les vues mois, semaine, jour, agenda et année, des catégories de couleur que vous définissez vous-même, et l'import et l'export iCalendar pour que tout ce que vous y mettez puisse en ressortir. Quatorze thèmes, 16 langues et un raccourci clavier pour tout, parce qu'un outil qu'il faut aller chercher à la souris vous coûte le temps qu'il devait vous faire gagner.",
+      app_p3: "Il propose les vues mois, semaine, jour, agenda et année, des catégories de couleur que vous définissez vous-même, et l'import et l'export iCalendar pour que tout ce que vous y mettez puisse en ressortir. Quinze thèmes, 16 langues et un raccourci clavier pour tout, parce qu'un outil qu'il faut aller chercher à la souris vous coûte le temps qu'il devait vous faire gagner.",
       app_p4: "Une grande partie de la suite sera dictée par ce que les gens demandent. La page <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> est ouverte à tous, et les suggestions façonnent vraiment la direction prise. Killendar est un logiciel libre sous licence <b>GPL-3.0</b>, et la page <a href=\"technical.html\">Technique</a> donne les détails approfondis.",
       contact_h: "Contact &amp; liens",
       contact_p: "Trouvez-moi, signalez un bug ou dites simplement bonjour :",
@@ -924,7 +924,7 @@ var I18N = {
       tk_112: "Dans Program Files. Nécessite un administrateur, et tous les comptes de la machine obtiennent l'application - chacun gardant malgré tout son propre Killendar séparé.",
       tk_113: "La signature de code de Microsoft. Elle prouve que l'exe vient du signataire et n'a pas été modifié depuis.",
       tk_114: "Accent",
-      tk_115: "La couleur de mise en avant d'un thème. Dark, Light, Black, 98SE et Trash Polka en offrent huit chacun, donc les quatorze thèmes font 49 apparences en tout ; les neuf autres portent la leur.",
+      tk_115: "La couleur de mise en avant d'un thème. Dark, Light, Black, 98SE, Trash Polka et Exposure en offrent huit chacun, donc les quinze thèmes font 57 apparences en tout ; les neuf autres portent la leur.",
       tk_116: "Aucune récupération de mot de passe",
       tk_117: "Ce qu'il ne protège pas",
       egg: "Pas de compte. Pas de synchro. Pas de serveur. Vos rendez-vous ne quittent jamais cette machine."
@@ -946,7 +946,7 @@ var I18N = {
       b3a: "Monat, Woche, Tag und Agenda mit einem gemeinsamen Zurück / Weiter / Heute.",
       b3b: "Überlappende Termine stehen nebeneinander, nie versteckt.",
       b3c: "<b>Farbkategorien</b>, die Sie selbst anlegen und die jede Ansicht färben.",
-      b3d: "Vierzehn Designs, 16 Sprachen, Einzeltasten-Kürzel.",
+      b3d: "Fünfzehn Designs, 16 Sprachen, Einzeltasten-Kürzel.",
       dl: "Download", dlwin: "Download für Windows", gh: "Quellcode auf GitHub",
       navTech: "Technik", navAbout: "Über",
       note: "Installieren oder portabel nutzen. Kostenlos, Open Source, GPLv3.<br>Kein Konto, kein Abo, kein Sync-Dienst.<br>Keine Telemetrie und keine Werbung... niemals.",
@@ -961,8 +961,8 @@ var I18N = {
       f4p: "SQLCipher im Ruhezustand: AES-256, HMAC-SHA512 pro Seite, eigene Schlüsselableitung. Opt-in - ohne Passwort bleibt die Datei normales SQLite.",
       f5h: "iCalendar rein und raus",
       f5p: "Import und Export mit Killendars eigenem Parser gegen RFC 5545 geschrieben. Kategorien reisen in beide Richtungen mit dem Termin. <code>.ics</code> Import / Export",
-      f6h: "Vierzehn Designs, 16 Sprachen",
-      f6p: "Jedes Design zur Laufzeit wechselbar. Dark, Light, Black, 98SE und Trash Polka tragen je acht Akzentfarben, also 49 Looks insgesamt. Einzeltasten-Kürzel, die pausieren, während Sie in ein Feld tippen.",
+      f6h: "Fünfzehn Designs, 16 Sprachen",
+      f6p: "Jedes Design zur Laufzeit wechselbar. Dark, Light, Black, 98SE, Trash Polka und Exposure tragen je acht Akzentfarben, also 57 Looks insgesamt. Einzeltasten-Kürzel, die pausieren, während Sie in ein Feld tippen.",
       f7h: "Portabel oder installiert",
       f7p: "Vom USB-Stick starten oder pro Benutzer bzw. für alle auf der Maschine installieren. Den Kalender neben die ausführbare Datei legen, für eine eigenständige Kopie. Ein stiller Pfad existiert für winget, Chocolatey und RMM.",
       f8h: "Signiert und nachprüfbar",
@@ -978,7 +978,7 @@ var I18N = {
       app_h: "Die App",
       app_p1: "<b>Killendar</b> ist ein nativer Windows-Kalender, der als einzelne eigenständige ausführbare Datei ausgeliefert wird. Installieren Sie ihn oder starten Sie ihn portabel. Es gibt keinen Dienst zum Registrieren, kein Konto und kein Abo. Geben Sie jemandem die .exe, und er hat einen Kalender.",
       app_p2: "Ihre Termine liegen in einer einzigen <b>.kcal</b>-Datei in Ihrem eigenen Profil. Es ist eine gewöhnliche SQLite-Datenbank, also gehört sie Ihnen: zum Lesen, Sichern, Verschieben oder Öffnen mit jedem SQLite-Werkzeug. Setzen Sie ein Passwort, und die ganze Datei ist mit SQLCipher im Ruhezustand verschlüsselt; lassen Sie es weg, bleibt sie normales SQLite. So oder so verlässt nichts die Maschine, weil es nirgendwo hingehen kann.",
-      app_p3: "Er kann Monats-, Wochen-, Tages-, Agenda- und Jahresansicht, selbst angelegte Farbkategorien sowie iCalendar-Import und -Export, damit alles, was Sie hineingeben, auch wieder herauskommt. Vierzehn Designs, 16 Sprachen und ein Tastenkürzel für alles, denn ein Werkzeug, das Sie mit der Maus erst suchen müssen, kostet Sie genau die Zeit, die es sparen sollte.",
+      app_p3: "Er kann Monats-, Wochen-, Tages-, Agenda- und Jahresansicht, selbst angelegte Farbkategorien sowie iCalendar-Import und -Export, damit alles, was Sie hineingeben, auch wieder herauskommt. Fünfzehn Designs, 16 Sprachen und ein Tastenkürzel für alles, denn ein Werkzeug, das Sie mit der Maus erst suchen müssen, kostet Sie genau die Zeit, die es sparen sollte.",
       app_p4: "Vieles von dem, was als Nächstes kommt, richtet sich danach, was die Leute sich wünschen. Die Seite <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> steht jedem offen, und Vorschläge prägen wirklich, wohin es geht. Killendar ist freie Software unter der <b>GPL-3.0</b>-Lizenz, und die Seite <a href=\"technical.html\">Technik</a> hat die tiefen Details.",
       contact_h: "Kontakt &amp; Links",
       contact_p: "Finden Sie mich, melden Sie einen Fehler oder sagen Sie einfach Hallo:",
@@ -1106,7 +1106,7 @@ var I18N = {
       tk_112: "In Programme. Erfordert einen Administrator, und jedes Konto auf der Maschine bekommt die App - wobei jedes weiterhin seinen eigenen separaten Killendar hat.",
       tk_113: "Die Codesignatur von Microsoft. Sie belegt, dass die Exe vom Signierer stammt und seitdem nicht verändert wurde.",
       tk_114: "Akzent",
-      tk_115: "Die Hervorhebungsfarbe eines Designs. Dark, Light, Black, 98SE und Trash Polka bieten je acht, damit kommen die vierzehn Designs auf insgesamt 49 Looks; die anderen neun bringen ihre eigene mit.",
+      tk_115: "Die Hervorhebungsfarbe eines Designs. Dark, Light, Black, 98SE, Trash Polka und Exposure bieten je acht, damit kommen die fünfzehn Designs auf insgesamt 57 Looks; die anderen neun bringen ihre eigene mit.",
       tk_116: "Keine Passwort-Wiederherstellung",
       tk_117: "Was sie nicht schützt",
       egg: "Kein Konto. Kein Sync. Kein Server. Ihre Termine verlassen diese Maschine nie."
@@ -1128,7 +1128,7 @@ var I18N = {
       b3a: "Měsíc, týden, den a agenda se společným předchozí / další / dnes.",
       b3b: "Překrývající se schůzky leží vedle sebe, nikdy skryté.",
       b3c: "<b>Barevné kategorie</b>, které si definujete a které barví každé zobrazení.",
-      b3d: "Čtrnáct motivů, 16 jazyků, jednoklávesové zkratky.",
+      b3d: "Patnáct motivů, 16 jazyků, jednoklávesové zkratky.",
       dl: "Stáhnout", dlwin: "Stáhnout pro Windows", gh: "Zdroj na GitHubu",
       navTech: "Technika", navAbout: "O aplikaci",
       note: "Nainstalujte, nebo používejte přenosně. Zdarma, open source, GPLv3.<br>Bez účtu, bez předplatného, bez synchronizační služby.<br>Žádná telemetrie, žádné reklamy... nikdy.",
@@ -1143,8 +1143,8 @@ var I18N = {
       f4p: "SQLCipher v klidu: AES-256, HMAC-SHA512 na stránku, vlastní odvození klíče. Volitelné - bez hesla zůstává soubor obyčejné SQLite.",
       f5h: "iCalendar dovnitř i ven",
       f5p: "Import a export napsané podle RFC 5545 vlastním parserem Killendaru. Kategorie cestují se schůzkou oběma směry. Import / export <code>.ics</code>",
-      f6h: "Čtrnáct motivů, 16 jazyků",
-      f6p: "Každý motiv lze přepnout za běhu. Dark, Light, Black, 98SE a Trash Polka mají po osmi akcentových barvách, celkem 49 vzhledů. Jednoklávesové zkratky, které se odmlčí, když píšete do pole.",
+      f6h: "Patnáct motivů, 16 jazyků",
+      f6p: "Každý motiv lze přepnout za běhu. Dark, Light, Black, 98SE, Trash Polka a Exposure mají po osmi akcentových barvách, celkem 57 vzhledů. Jednoklávesové zkratky, které se odmlčí, když píšete do pole.",
       f7h: "Přenosný nebo nainstalovaný",
       f7p: "Spusťte z USB, nebo jej nechte nainstalovat pro uživatele či pro celý stroj.\nKalendář můžete mít vedle spustitelného souboru pro samostatnou kopii. Tichá instalace je k dispozici pro winget, Chocolatey a RMM.",
       f8h: "Podepsaný a ověřitelný",
@@ -1160,7 +1160,7 @@ var I18N = {
       app_h: "Aplikace",
       app_p1: "<b>Killendar</b> je nativní kalendář pro Windows, který se dodává jako jediný samostatný spustitelný soubor. Nainstalujte ho, nebo ho spusťte přenosně. Není kam se registrovat, žádný účet ani předplatné. Podejte někomu ten .exe a má kalendář.",
       app_p2: "Vaše schůzky žijí v jediném souboru <b>.kcal</b> ve vašem vlastním profilu. Je to obyčejná databáze SQLite, takže je vaše: můžete ji číst, zálohovat, přesouvat nebo otevřít jakýmkoli nástrojem SQLite. Nastavte heslo a celý soubor je v klidu zašifrovaný pomocí SQLCipher; nechte ho bez hesla a zůstane obyčejné SQLite. Tak či tak nic neopouští stroj, protože není kam.",
-      app_p3: "Umí zobrazení měsíce, týdne, dne, agendy a roku, barevné kategorie, které si definujete sami, a import i export iCalendaru, aby všechno, co do něj vložíte, mohlo zase ven. Čtrnáct motivů, 16 jazyků a klávesová zkratka na všechno, protože nástroj, který musíte hledat myší, vás stojí přesně ten čas, který měl ušetřit.",
+      app_p3: "Umí zobrazení měsíce, týdne, dne, agendy a roku, barevné kategorie, které si definujete sami, a import i export iCalendaru, aby všechno, co do něj vložíte, mohlo zase ven. Patnáct motivů, 16 jazyků a klávesová zkratka na všechno, protože nástroj, který musíte hledat myší, vás stojí přesně ten čas, který měl ušetřit.",
       app_p4: "Hodně z toho, co přijde dál, určí to, co si lidé vyžádají. Stránka <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> je otevřená komukoli a návrhy skutečně formují, kam se to bude ubírat. Killendar je svobodný software pod licencí <b>GPL-3.0</b> a stránka <a href=\"technical.html\">Technika</a> má hluboké podrobnosti.",
       contact_h: "Kontakt &amp; odkazy",
       contact_p: "Najděte mě, nahlaste chybu, nebo jen pozdravte:",
@@ -1288,7 +1288,7 @@ var I18N = {
       tk_112: "Do Program Files. Vyžaduje správce a aplikaci dostane každý účet na stroji - i tak má ale každý svůj vlastní oddělený Killendar.",
       tk_113: "Podepisování kódu od Microsoftu. Dokazuje, že exe pochází od podepisovatele a od té doby nebylo změněno.",
       tk_114: "Akcent",
-      tk_115: "Zvýrazňovací barva motivu. Dark, Light, Black, 98SE a Trash Polka nabízejí po osmi, takže čtrnáct motivů dává celkem 49 vzhledů; zbylých devět si nese vlastní.",
+      tk_115: "Zvýrazňovací barva motivu. Dark, Light, Black, 98SE, Trash Polka a Exposure nabízejí po osmi, takže patnáct motivů dává celkem 57 vzhledů; zbylých devět si nese vlastní.",
       tk_116: "Bez obnovení hesla",
       tk_117: "Co nechrání",
       egg: "Žádný účet. Žádná synchronizace. Žádný server. Vaše schůzky nikdy neopustí tento stroj."
@@ -1310,7 +1310,7 @@ var I18N = {
       b3a: "Ay, hafta, gün, ajanda ve yıl; tek bir önceki / sonraki / bugün paylaşır.",
       b3b: "Çakışan randevular yan yana dizilir, asla gizlenmez.",
       b3c: "Kendi tanımladığınız <b>renk kategorileri</b> her görünümü boyar.",
-      b3d: "On dört tema, 16 dil, tek tuşlu kısayollar.",
+      b3d: "On beş tema, 16 dil, tek tuşlu kısayollar.",
       dl: "İndir", dlwin: "Windows için indir", gh: "GitHub'da kaynak",
       navTech: "Teknik", navAbout: "Hakkında",
       note: "Kurun ya da taşınabilir çalıştırın. Ücretsiz, açık kaynak, GPLv3.<br>Hesap yok, abonelik yok, senkronizasyon servisi yok.<br>Telemetri gönderilmez ve reklam yok... asla.",
@@ -1325,8 +1325,8 @@ var I18N = {
       f4p: "Beklemede SQLCipher: AES-256, sayfa başına HMAC-SHA512, kendi anahtar türetmesi. İsteğe bağlı - parola yoksa dosya düz SQLite kalır.",
       f5h: "iCalendar girer ve çıkar",
       f5p: "İçe ve dışa aktarma, Killendar'ın kendi ayrıştırıcısıyla RFC 5545'e göre yazıldı. Kategoriler randevuyla iki yönde de yolculuk eder. <code>.ics</code> içe / dışa aktarma",
-      f6h: "On dört tema, 16 dil",
-      f6p: "Her tema çalışırken değiştirilebilir; Dark, Light, Black, 98SE ve Trash Polka sekizer vurgu rengi taşır, toplam 49 görünüm. Bir alana yazarken kenara çekilen tek tuşlu kısayollar.",
+      f6h: "On beş tema, 16 dil",
+      f6p: "Her tema çalışırken değiştirilebilir; Dark, Light, Black, 98SE, Trash Polka ve Exposure sekizer vurgu rengi taşır, toplam 57 görünüm. Bir alana yazarken kenara çekilen tek tuşlu kısayollar.",
       f7h: "Taşınabilir veya kurulu",
       f7p: "USB bellekten çalıştırın ya da kullanıcı başına veya makinedeki herkes için kendi kendini kurmasına izin verin. Kendi kendine yeten bir kopya için takvimi çalıştırılabilir dosyanın yanında tutun. winget, Chocolatey ve RMM için sessiz bir kurulum yolu vardır.",
       f8h: "İmzalı ve doğrulanabilir",
@@ -1342,7 +1342,7 @@ var I18N = {
       app_h: "Uygulama",
       app_p1: "<b>Killendar</b>, tek ve kendi kendine yeten bir çalıştırılabilir dosya olarak gelen yerel bir Windows takvimidir. Kurun ya da taşınabilir çalıştırın. Kayıt olunacak bir servis, hesap ya da abonelik yok. Birine .exe dosyasını verin, artık bir takvimi var.",
       app_p2: "Randevularınız kendi profilinizdeki tek bir <b>.kcal</b> dosyasında yaşar. Sıradan bir SQLite veritabanıdır; okumak, yedeklemek, taşımak ya da herhangi bir SQLite aracıyla açmak sizin elinizde. Bir parola belirleyin, tüm dosya SQLCipher ile beklemede şifrelenir; belirlemezseniz düz SQLite kalır. Her iki durumda da hiçbir şey makineden ayrılmaz, çünkü gidecek bir yer yok.",
-      app_p3: "Ay, hafta, gün, ajanda ve yıl görünümleri, kendi tanımladığınız renk kategorileri ve koyduğunuz her şeyin geri çıkabilmesi için iCalendar içe ve dışa aktarma sunar. On dört tema, 16 dil ve her şey için bir klavye kısayolu; çünkü fareyle aramanız gereken bir araç, size kazandırması gereken zamana mal olur.",
+      app_p3: "Ay, hafta, gün, ajanda ve yıl görünümleri, kendi tanımladığınız renk kategorileri ve koyduğunuz her şeyin geri çıkabilmesi için iCalendar içe ve dışa aktarma sunar. On beş tema, 16 dil ve her şey için bir klavye kısayolu; çünkü fareyle aramanız gereken bir araç, size kazandırması gereken zamana mal olur.",
       app_p4: "Bundan sonra ne yapacağının büyük kısmını insanların istekleri belirleyecek. <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> sayfası herkese açık ve öneriler gidişatı gerçekten şekillendiriyor. Killendar, <b>GPL-3.0</b> lisansı altında özgür yazılımdır ve <a href=\"technical.html\">Teknik</a> sayfasında derin ayrıntılar var.",
       contact_h: "İletişim &amp; bağlantılar",
       contact_p: "Beni bulun, hata bildirin ya da sadece merhaba deyin:",
@@ -1470,7 +1470,7 @@ var I18N = {
       tk_112: "Program Files içine. Yönetici gerekir ve makinedeki her hesap uygulamayı alır - yine de her biri kendi ayrı Killendar'ını alır.",
       tk_113: "Microsoft'un kod imzalaması. Exe'nin imzalayandan geldiğini ve o zamandan beri değiştirilmediğini kanıtlar.",
       tk_114: "Vurgu",
-      tk_115: "Bir temanın vurgu rengi. Dark, Light, Black, 98SE ve Trash Polka sekizer tane sunar, yani on dört tema toplam 49 görünüm eder; diğer dokuzu kendi rengini taşır.",
+      tk_115: "Bir temanın vurgu rengi. Dark, Light, Black, 98SE, Trash Polka ve Exposure sekizer tane sunar, yani on beş tema toplam 57 görünüm eder; diğer dokuzu kendi rengini taşır.",
       tk_116: "Parola kurtarma yok",
       tk_117: "Neyi korumaz",
       egg: "Hesap yok. Senkronizasyon yok. Sunucu yok. Randevularınız bu makineden asla ayrılmaz."
@@ -1492,7 +1492,7 @@ var I18N = {
       b3a: "月・週・日・予定一覧が、前へ / 次へ / 今日を共有します。",
       b3b: "重なる予定は横に並び、隠れません。",
       b3c: "自分で定義する<b>カラーカテゴリ</b>がすべての表示を彩ります。",
-      b3d: "テーマ十四種、16 か国語、ワンキーのショートカット。",
+      b3d: "テーマ十五種、16 か国語、ワンキーのショートカット。",
       dl: "ダウンロード", dlwin: "Windows 版をダウンロード", gh: "GitHub でソースを見る",
       navTech: "技術情報", navAbout: "について",
       note: "インストールしてもポータブルでも。無料、オープンソース、GPLv3。<br>アカウントなし、サブスクなし、同期サービスなし。<br>テレメトリは送信せず、広告も... 永遠になし。",
@@ -1507,8 +1507,8 @@ var I18N = {
       f4p: "保存時は SQLCipher：AES-256、ページごとの HMAC-SHA512、独自の鍵導出。任意選択なのでパスワードなしなら普通の SQLite のまま。",
       f5h: "iCalendar の出入り",
       f5p: "読み書きは Killendar 独自のパーサーで RFC 5545 に沿って実装。カテゴリは双方向で予定と一緒に移動します。<code>.ics</code> の読み込み / 書き出し",
-      f6h: "テーマ十四種、16 か国語",
-      f6p: "どのテーマも実行中に切り替え可能。Dark、Light、Black、98SE、Trash Polka はそれぞれ八色のアクセントを持ち、合計 49 通り。入力中は遠慮するワンキーショートカット。",
+      f6h: "テーマ十五種、16 か国語",
+      f6p: "どのテーマも実行中に切り替え可能。Dark、Light、Black、98SE、Trash Polka、Exposure はそれぞれ八色のアクセントを持ち、合計 57 通り。入力中は遠慮するワンキーショートカット。",
       f7h: "ポータブルもインストールも",
       f7p: "USB メモリから実行しても、ユーザー単位・全員向けにインストールしても。実行ファイルの隣にカレンダーを置けば、自己完結したコピーになります。winget、Chocolatey、RMM 向けのサイレントパスもあります。",
       f8h: "署名済み、検証可能",
@@ -1524,7 +1524,7 @@ var I18N = {
       app_h: "このアプリ",
       app_p1: "<b>Killendar</b> は、単独で完結する一つの実行ファイルとして配布される Windows ネイティブのカレンダーです。インストールしても、ポータブルで実行しても構いません。登録するサービスも、アカウントも、サブスクリプションもありません。誰かに .exe を渡せば、その人はもうカレンダーを持っています。",
       app_p2: "予定は自分のプロファイルにある一つの <b>.kcal</b> ファイルに収まります。普通の SQLite データベースなので、読むのもバックアップするのも移動するのも、どの SQLite ツールで開くのも自由です。パスワードを設定すればファイル全体が SQLCipher で保存時に暗号化され、設定しなければ普通の SQLite のままです。どちらにしても何かがこのマシンを離れることはありません。行き先がそもそも存在しないからです。",
-      app_p3: "月・週・日・予定一覧・年の表示、自分で決めるカラーカテゴリ、そして入れたものがそのまま取り出せる iCalendar の読み込みと書き出しを備えています。テーマ十四種、16 か国語、そしてすべての操作にキーボードショートカット。マウスで探しに行かなければならない道具は、節約するはずだった時間をかえって奪ってしまうからです。",
+      app_p3: "月・週・日・予定一覧・年の表示、自分で決めるカラーカテゴリ、そして入れたものがそのまま取り出せる iCalendar の読み込みと書き出しを備えています。テーマ十五種、16 か国語、そしてすべての操作にキーボードショートカット。マウスで探しに行かなければならない道具は、節約するはずだった時間をかえって奪ってしまうからです。",
       app_p4: "この先どうなるかの多くは、寄せられた要望が決めていきます。<a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> のページは誰にでも開かれていて、提案は行き先を本当に左右します。Killendar は <b>GPL-3.0</b> ライセンスのフリーソフトウェアで、詳しい内容は <a href=\"technical.html\">技術情報</a> のページにあります。",
       contact_h: "連絡先 &amp; リンク",
       contact_p: "見つけて、バグを報告して、ただ挨拶するだけでも:",
@@ -1652,7 +1652,7 @@ var I18N = {
       tk_112: "Program Files へ。管理者権限が必要で、マシン上のすべてのアカウントがアプリを使えるようになります。ただし Killendar 自体はアカウントごとに別々です。",
       tk_113: "Microsoft のコード署名。exe が署名者から来たものであり、その後変更されていないことを証明します。",
       tk_114: "アクセント",
-      tk_115: "テーマのハイライト色。Dark、Light、Black、98SE、Trash Polka がそれぞれ八色を持つので、十四のテーマで合わせて 49 通りになります。残る九つはそれぞれ固有の色を持ちます。",
+      tk_115: "テーマのハイライト色。Dark、Light、Black、98SE、Trash Polka、Exposure がそれぞれ八色を持つので、十五のテーマで合わせて 57 通りになります。残る九つはそれぞれ固有の色を持ちます。",
       tk_116: "パスワードの復旧なし",
       tk_117: "守らないもの",
       egg: "アカウントなし。同期なし。サーバーなし。予定がこのマシンを離れることはありません。"
@@ -1674,7 +1674,7 @@ var I18N = {
       b3a: "Miesiąc, tydzień, dzień i agenda ze wspólnym poprzedni / następny / dziś.",
       b3b: "Nakładające się spotkania stają obok siebie, nigdy nie są ukryte.",
       b3c: "<b>Kolorowe kategorie</b>, które sam definiujesz, malują każdy widok.",
-      b3d: "Czternaście motywów, 16 języków, skróty jednym klawiszem.",
+      b3d: "Piętnaście motywów, 16 języków, skróty jednym klawiszem.",
       dl: "Pobierz", dlwin: "Pobierz dla Windows", gh: "Źródło na GitHubie",
       navTech: "Techniczne", navAbout: "O aplikacji",
       note: "Zainstaluj lub uruchom przenośnie. Za darmo, open source, GPLv3.<br>Bez konta, bez subskrypcji, bez usługi synchronizacji.<br>Żadna telemetria nie jest wysyłana i żadnych reklam... nigdy.",
@@ -1689,8 +1689,8 @@ var I18N = {
       f4p: "SQLCipher w spoczynku: AES-256, HMAC-SHA512 na stronę, własna derywacja klucza. Opcjonalne - bez hasła plik pozostaje zwykłym SQLite.",
       f5h: "iCalendar w obie strony",
       f5p: "Import i eksport napisane według RFC 5545 własnym parserem Killendara. Kategorie podróżują ze spotkaniem w obu kierunkach. Import / eksport <code>.ics</code>",
-      f6h: "Czternaście motywów, 16 języków",
-      f6p: "Każdy motyw przełączysz w trakcie działania. Dark, Light, Black, 98SE i Trash Polka mają po osiem kolorów akcentu, łącznie 49 wyglądów. Skróty jednym klawiszem, które ustępują, gdy piszesz w polu.",
+      f6h: "Piętnaście motywów, 16 języków",
+      f6p: "Każdy motyw przełączysz w trakcie działania. Dark, Light, Black, 98SE, Trash Polka i Exposure mają po osiem kolorów akcentu, łącznie 57 wyglądów. Skróty jednym klawiszem, które ustępują, gdy piszesz w polu.",
       f7h: "Przenośny lub zainstalowany",
       f7p: "Uruchom z pendrive'a albo pozwól mu zainstalować się dla użytkownika lub dla wszystkich na maszynie. Trzymaj kalendarz obok pliku wykonywalnego, aby mieć samodzielną kopię. Cicha ścieżka instalacji istnieje dla winget, Chocolatey i RMM.",
       f8h: "Podpisany i sprawdzalny",
@@ -1706,7 +1706,7 @@ var I18N = {
       app_h: "Aplikacja",
       app_p1: "<b>Killendar</b> to natywny kalendarz dla Windows, dostarczany jako jeden samodzielny plik wykonywalny. Zainstaluj go albo uruchom przenośnie. Nie ma usługi, w której trzeba się rejestrować, nie ma konta ani subskrypcji. Podaj komuś plik .exe, a ma kalendarz.",
       app_p2: "Twoje spotkania mieszkają w jednym pliku <b>.kcal</b> w twoim własnym profilu. To zwykła baza SQLite, więc jest twoja: możesz ją czytać, kopiować, przenosić albo otworzyć dowolnym narzędziem SQLite. Ustaw hasło, a cały plik zostanie zaszyfrowany w spoczynku przez SQLCipher; zostaw je puste, a pozostanie zwykłym SQLite. Tak czy inaczej nic nie opuszcza maszyny, bo nie ma dokąd pójść.",
-      app_p3: "Ma widoki miesiąca, tygodnia, dnia, agendy i roku, kolorowe kategorie definiowane przez ciebie oraz import i eksport iCalendar, żeby to, co włożysz, mogło wyjść z powrotem. Czternaście motywów, 16 języków i skrót klawiaturowy do wszystkiego, bo narzędzie, którego trzeba szukać myszą, kosztuje cię dokładnie ten czas, który miało oszczędzić.",
+      app_p3: "Ma widoki miesiąca, tygodnia, dnia, agendy i roku, kolorowe kategorie definiowane przez ciebie oraz import i eksport iCalendar, żeby to, co włożysz, mogło wyjść z powrotem. Piętnaście motywów, 16 języków i skrót klawiaturowy do wszystkiego, bo narzędzie, którego trzeba szukać myszą, kosztuje cię dokładnie ten czas, który miało oszczędzić.",
       app_p4: "To, co zrobi dalej, w dużej mierze będzie wynikać z tego, o co poproszą ludzie. Strona <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> jest otwarta dla każdego, a sugestie naprawdę kształtują kierunek. Killendar to wolne oprogramowanie na licencji <b>GPL-3.0</b>, a strona <a href=\"technical.html\">Techniczne</a> zawiera szczegóły.",
       contact_h: "Kontakt &amp; linki",
       contact_p: "Znajdź mnie, zgłoś błąd albo po prostu się przywitaj:",
@@ -1834,7 +1834,7 @@ var I18N = {
       tk_112: "Do Program Files. Wymaga administratora, a aplikację dostaje każde konto na maszynie - choć każde nadal ma własny, osobny Killendar.",
       tk_113: "Podpisywanie kodu od Microsoftu. Dowodzi, że exe pochodzi od podpisującego i nie zostało od tego czasu zmienione.",
       tk_114: "Akcent",
-      tk_115: "Kolor wyróżnienia motywu. Dark, Light, Black, 98SE i Trash Polka oferują po osiem, więc czternaście motywów daje w sumie 49 wyglądów; pozostałe dziewięć niesie własny.",
+      tk_115: "Kolor wyróżnienia motywu. Dark, Light, Black, 98SE, Trash Polka i Exposure oferują po osiem, więc piętnaście motywów daje w sumie 57 wyglądów; pozostałe dziewięć niesie własny.",
       tk_116: "Brak odzyskiwania hasła",
       tk_117: "Czego nie chroni",
       egg: "Bez konta. Bez synchronizacji. Bez serwera. Twoje spotkania nigdy nie opuszczają tej maszyny."
@@ -1865,7 +1865,7 @@ var I18N = {
       b3a: "মাস, সপ্তাহ, দিন ও সূচি - একই আগের / পরের / আজ ভাগ করে নেয়।",
       b3b: "ওভারল্যাপ অ্যাপয়েন্টমেন্ট পাশাপাশি বসে, কখনও লুকায় না।",
       b3c: "আপনার সংজ্ঞায়িত <b>রঙের বিভাগ</b> প্রতিটি ভিউ রাঙায়।",
-      b3d: "চোদ্দটি থিম, ১৬টি ভাষা, এক-কী শর্টকাট।",
+      b3d: "পনেরোটি থিম, ১৬টি ভাষা, এক-কী শর্টকাট।",
       dl: "ডাউনলোড", dlwin: "Windows-এর জন্য ডাউনলোড", gh: "GitHub-এ সোর্স",
       navTech: "টেকনিক্যাল", navAbout: "সম্পর্কে",
       note: "ইনস্টল করুন বা পোর্টেবল চালান। ফ্রি, ওপেন সোর্স, GPLv3।<br>অ্যাকাউন্ট নেই, সাবস্ক্রিপশন নেই, সিঙ্ক সার্ভিস নেই।<br>কোনো টেলিমেট্রি পাঠানো হয় না, বিজ্ঞাপনও নেই... কখনও না।",
@@ -1880,8 +1880,8 @@ var I18N = {
       f4p: "স্টোরেজে SQLCipher: AES-256, প্রতি পৃষ্ঠায় HMAC-SHA512, নিজস্ব কী ডেরিভেশন। ঐচ্ছিক - পাসওয়ার্ড না থাকলে ফাইল সাধারণ SQLite থাকে।",
       f5h: "iCalendar আসা-যাওয়া",
       f5p: "ইমপোর্ট ও এক্সপোর্ট RFC 5545 অনুযায়ী Killendar-এর নিজস্ব পার্সারে লেখা। বিভাগগুলো দুদিকেই অ্যাপয়েন্টমেন্টের সঙ্গে যায়। <code>.ics</code> ইমপোর্ট / এক্সপোর্ট",
-      f6h: "চোদ্দটি থিম, ১৬টি ভাষা",
-      f6p: "প্রতিটি থিম চলন্ত অবস্থায় বদলানো যায়, পাঁচটিতে (Dark, Light, Black, 98SE ও Trash Polka) আটটি অ্যাকসেন্ট রঙ। এক-কী শর্টকাট, যা ফিল্ডে টাইপ করার সময় সরে দাঁড়ায়।",
+      f6h: "পনেরোটি থিম, ১৬টি ভাষা",
+      f6p: "প্রতিটি থিম চলন্ত অবস্থায় বদলানো যায়, ছয়টিতে (Dark, Light, Black, 98SE, Trash Polka ও Exposure) আটটি অ্যাকসেন্ট রঙ। এক-কী শর্টকাট, যা ফিল্ডে টাইপ করার সময় সরে দাঁড়ায়।",
       f7h: "পোর্টেবল বা ইনস্টলড",
       f7p: "USB থেকে চালান, বা প্রতি ব্যবহারকারী কিংবা সবার জন্য ইনস্টল হতে দিন। স্বয়ংসম্পূর্ণ কপির জন্য ক্যালেন্ডারটি এক্সিকিউটেবলের পাশে রাখুন। winget, Chocolatey ও RMM-এর জন্য সাইলেন্ট পথ আছে।",
       f8h: "স্বাক্ষরিত এবং যাচাইযোগ্য",
@@ -1897,7 +1897,7 @@ var I18N = {
       app_h: "অ্যাপটি",
       app_p1: "<b>Killendar</b> একটি নেটিভ Windows ক্যালেন্ডার, যা একটিমাত্র স্বয়ংসম্পূর্ণ এক্সিকিউটেবল হিসেবে আসে। ইনস্টল করুন, বা পোর্টেবল চালান। রেজিস্টার করার মতো কোনো সার্ভিস নেই, অ্যাকাউন্ট নেই, সাবস্ক্রিপশনও নেই। কাউকে .exe ফাইলটা দিন - তার ক্যালেন্ডার হয়ে গেল।",
       app_p2: "আপনার অ্যাপয়েন্টমেন্ট থাকে নিজের প্রোফাইলের একটিমাত্র <b>.kcal</b> ফাইলে। এটি সাধারণ SQLite ডাটাবেস, তাই পড়া, ব্যাকআপ নেওয়া, সরানো বা যেকোনো SQLite টুল দিয়ে খোলা - সবই আপনার হাতে। পাসওয়ার্ড দিলে পুরো ফাইলটি SQLCipher দিয়ে স্টোরেজে এনক্রিপ্ট হয়; না দিলে সাধারণ SQLite থেকে যায়। দুই ক্ষেত্রেই কিছুই মেশিন ছেড়ে যায় না, কারণ যাওয়ার কোনো জায়গাই নেই।",
-      app_p3: "এতে আছে মাস, সপ্তাহ, দিন, সূচি ও বছর ভিউ, নিজের সংজ্ঞা দেওয়া রঙের বিভাগ, আর iCalendar ইমপোর্ট ও এক্সপোর্ট - যা ঢোকান, তা আবার বেরিয়েও আসতে পারে। চোদ্দটি থিম, ১৬টি ভাষা, আর সবকিছুর জন্য কীবোর্ড শর্টকাট; কারণ যে টুল মাউস দিয়ে খুঁজে বের করতে হয়, সেটি যে সময় বাঁচানোর কথা ছিল সেই সময়ই কেড়ে নেয়।",
+      app_p3: "এতে আছে মাস, সপ্তাহ, দিন, সূচি ও বছর ভিউ, নিজের সংজ্ঞা দেওয়া রঙের বিভাগ, আর iCalendar ইমপোর্ট ও এক্সপোর্ট - যা ঢোকান, তা আবার বেরিয়েও আসতে পারে। পনেরোটি থিম, ১৬টি ভাষা, আর সবকিছুর জন্য কীবোর্ড শর্টকাট; কারণ যে টুল মাউস দিয়ে খুঁজে বের করতে হয়, সেটি যে সময় বাঁচানোর কথা ছিল সেই সময়ই কেড়ে নেয়।",
       app_p4: "এরপর এটি কী করবে তার অনেকটাই ঠিক করবে মানুষের চাহিদা। <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> পাতা সবার জন্য খোলা, আর পরামর্শ সত্যিই এর গতিপথ বদলে দেয়। Killendar <b>GPL-3.0</b> লাইসেন্সের অধীনে ফ্রি সফটওয়্যার, আর গভীর খুঁটিনাটি আছে <a href=\"technical.html\">টেকনিক্যাল</a> পাতায়।",
       contact_h: "যোগাযোগ &amp; লিঙ্ক",
       contact_p: "আমাকে খুঁজে নিন, বাগ জানান, কিংবা শুধু হ্যালো বলুন:",
@@ -2025,7 +2025,7 @@ var I18N = {
       tk_112: "Program Files-এ। প্রশাসক লাগে, আর মেশিনের প্রতিটি অ্যাকাউন্টই অ্যাপটি পায় - তবু প্রত্যেকে নিজের আলাদা Killendar পায়।",
       tk_113: "Microsoft-এর কোড স্বাক্ষর। এটি প্রমাণ করে exe স্বাক্ষরকারীর কাছ থেকেই এসেছে আর তারপর বদলানো হয়নি।",
       tk_114: "অ্যাকসেন্ট",
-      tk_115: "থিমের হাইলাইট রং। Dark, Light, Black, 98SE ও Trash Polka প্রতিটি আটটি করে দেয়, তাই চোদ্দটি থিম মিলে মোট 49টি চেহারা; বাকি নয়টি নিজের রং নিয়েই আসে।",
+      tk_115: "থিমের হাইলাইট রং। Dark, Light, Black, 98SE, Trash Polka ও Exposure প্রতিটি আটটি করে দেয়, তাই পনেরোটি থিম মিলে মোট 57টি চেহারা; বাকি নয়টি নিজের রং নিয়েই আসে।",
       tk_116: "পাসওয়ার্ড পুনরুদ্ধার নেই",
       tk_117: "যা রক্ষা করে না",
       egg: "অ্যাকাউন্ট নেই। সিঙ্ক নেই। সার্ভার নেই। আপনার অ্যাপয়েন্টমেন্ট এই মেশিন ছেড়ে যায় না।"
@@ -2047,7 +2047,7 @@ var I18N = {
       b3a: "月、周、日、日程，共用一组上一个 / 下一个 / 今天。",
       b3b: "重叠的约会并排显示，从不遮挡。",
       b3c: "你自己定义的<b>颜色类别</b>，给每个视图上色。",
-      b3d: "十四套主题、16 种语言、单键快捷键。",
+      b3d: "十五套主题、16 种语言、单键快捷键。",
       dl: "下载", dlwin: "下载 Windows 版", gh: "GitHub 源码",
       navTech: "技术", navAbout: "关于",
       note: "安装或便携运行。免费、开源、GPLv3。<br>无账户、无订阅、无同步服务。<br>不发送遥测，没有广告... 永远。",
@@ -2062,8 +2062,8 @@ var I18N = {
       f4p: "静态 SQLCipher：AES-256、每页 HMAC-SHA512、自带密钥派生。可选 - 不设密码文件仍是普通 SQLite。",
       f5h: "iCalendar 进出自如",
       f5p: "导入导出按 RFC 5545 由 Killendar 自己的解析器实现。类别随约会双向同行。<code>.ics</code> 导入 / 导出",
-      f6h: "十四套主题，16 种语言",
-      f6p: "每套主题运行中即可切换。Dark、Light、Black、98SE 和 Trash Polka 各有八种强调色，共 49 种外观。单键快捷键在你输入时自动避让。",
+      f6h: "十五套主题，16 种语言",
+      f6p: "每套主题运行中即可切换。Dark、Light、Black、98SE、Trash Polka 和 Exposure 各有八种强调色，共 57 种外观。单键快捷键在你输入时自动避让。",
       f7h: "便携或安装",
       f7p: "从U盘直接运行，或按用户、按整机安装。把日历文件放在可执行文件旁边，即可得到自成一体的副本。为 winget、Chocolatey 和 RMM 提供静默安装路径。",
       f8h: "已签名，可验证",
@@ -2079,7 +2079,7 @@ var I18N = {
       app_h: "这个应用",
       app_p1: "<b>Killendar</b> 是一个原生 Windows 日历，以单个自包含的可执行文件发布。可以安装，也可以便携运行。没有需要注册的服务，没有账户，也没有订阅。把 .exe 递给谁，谁就有了一个日历。",
       app_p2: "你的约会存在自己配置文件夹里的一个 <b>.kcal</b> 文件中。它是普通的 SQLite 数据库，你可以随意读取、备份、搬走，或用任何 SQLite 工具打开。设了密码，整个文件就由 SQLCipher 静态加密；不设，它就还是普通 SQLite。无论哪一种，都没有东西离开这台机器，因为根本没有地方可去。",
-      app_p3: "它有月、周、日、日程和年视图，有你自己定义的颜色类别，还有 iCalendar 导入导出，放进去的东西都能再拿出来。十四套主题、16 种语言，每件事都有键盘快捷键 - 因为一个还得用鼠标去找的工具，会把它本该替你省下的时间又花掉。",
+      app_p3: "它有月、周、日、日程和年视图，有你自己定义的颜色类别，还有 iCalendar 导入导出，放进去的东西都能再拿出来。十五套主题、16 种语言，每件事都有键盘快捷键 - 因为一个还得用鼠标去找的工具，会把它本该替你省下的时间又花掉。",
       app_p4: "接下来做什么，很大程度上由大家提出的需求决定。<a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> 页面对任何人开放，建议确实会影响它的走向。Killendar 是 <b>GPL-3.0</b> 许可下的自由软件，详细内容都在<a href=\"technical.html\">技术</a>页面上。",
       contact_h: "联系方式 &amp; 链接",
       contact_p: "找到我、报个 bug，或者只是打个招呼：",
@@ -2207,7 +2207,7 @@ var I18N = {
       tk_112: "装进 Program Files。需要管理员，机器上每个账户都能用这个应用 - 不过各自仍有自己独立的 Killendar。",
       tk_113: "微软的代码签名。它证明这个 exe 来自签名者，并且此后未被改动。",
       tk_114: "强调色",
-      tk_115: "主题的高亮色。Dark、Light、Black、98SE 和 Trash Polka 各有八种，所以十四套主题一共 49 种外观；其余九套各带自己的一种。",
+      tk_115: "主题的高亮色。Dark、Light、Black、98SE、Trash Polka 和 Exposure 各有八种，所以十五套主题一共 57 种外观；其余九套各带自己的一种。",
       tk_116: "密码无法找回",
       tk_117: "它保护不了什么",
       egg: "无账户。无同步。无服务器。你的约会永远不离开这台机器。"
@@ -2229,7 +2229,7 @@ var I18N = {
       b3a: "月、週、日、行程，共用一組上一個 / 下一個 / 今天。",
       b3b: "重疊的約會並排顯示，從不遮擋。",
       b3c: "你自己定義的<b>顏色類別</b>，給每個檢視上色。",
-      b3d: "十四套佈景主題、16 種語言、單鍵快速鍵。",
+      b3d: "十五套佈景主題、16 種語言、單鍵快速鍵。",
       dl: "下載", dlwin: "下載 Windows 版", gh: "GitHub 原始碼",
       navTech: "技術", navAbout: "關於",
       note: "安裝或隨身執行。免費、開源、GPLv3。<br>無帳戶、無訂閱、無同步服務。<br>不傳送遙測，沒有廣告... 永遠。",
@@ -2244,8 +2244,8 @@ var I18N = {
       f4p: "靜態 SQLCipher：AES-256、每頁 HMAC-SHA512、自帶金鑰派生。可選 - 不設密碼檔案仍是普通 SQLite。",
       f5h: "iCalendar 進出自如",
       f5p: "匯入匯出按 RFC 5545 由 Killendar 自己的剖析器實作。類別隨約會雙向同行。<code>.ics</code> 匯入 / 匯出",
-      f6h: "十四套主題，16 種語言",
-      f6p: "每套主題執行中即可切換。Dark、Light、Black、98SE 和 Trash Polka 各有八種強調色，共 49 種外觀。單鍵快速鍵在你輸入時自動讓開。",
+      f6h: "十五套主題，16 種語言",
+      f6p: "每套主題執行中即可切換。Dark、Light、Black、98SE、Trash Polka 和 Exposure 各有八種強調色，共 57 種外觀。單鍵快速鍵在你輸入時自動讓開。",
       f7h: "隨身或安裝",
       f7p: "從隨身碟直接執行，或按使用者、按整機安裝。將行事曆放在執行檔旁邊，即可得到自成一體的副本。為 winget、Chocolatey 和 RMM 提供靜默安裝路徑。",
       f8h: "已簽署，可驗證",
@@ -2261,7 +2261,7 @@ var I18N = {
       app_h: "這個應用",
       app_p1: "<b>Killendar</b> 是原生的 Windows 行事曆，以單一自足的可執行檔發布。可以安裝，也可以隨身執行。沒有要註冊的服務，沒有帳戶，也沒有訂閱。把 .exe 遞給誰，誰就有了一個行事曆。",
       app_p2: "你的約會就放在自己設定檔資料夾裡的一個 <b>.kcal</b> 檔案中。它是普通的 SQLite 資料庫，你可以隨意讀取、備份、搬走，或用任何 SQLite 工具開啟。設了密碼，整個檔案就由 SQLCipher 靜態加密；不設，它就還是普通 SQLite。無論哪一種，都沒有東西離開這台機器，因為根本沒有地方可去。",
-      app_p3: "它有月、週、日、行程和年檢視，有你自己定義的顏色類別，還有 iCalendar 匯入匯出，放進去的東西都能再拿出來。十四套主題、16 種語言，每件事都有鍵盤快速鍵 - 因為一個還得用滑鼠去找的工具，會把它本該替你省下的時間又花掉。",
+      app_p3: "它有月、週、日、行程和年檢視，有你自己定義的顏色類別，還有 iCalendar 匯入匯出，放進去的東西都能再拿出來。十五套主題、16 種語言，每件事都有鍵盤快速鍵 - 因為一個還得用滑鼠去找的工具，會把它本該替你省下的時間又花掉。",
       app_p4: "接下來做什麼，很大程度上由大家提出的需求決定。<a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> 頁面對任何人開放，建議確實會左右它的走向。Killendar 是 <b>GPL-3.0</b> 授權下的自由軟體，詳細內容都在<a href=\"technical.html\">技術</a>頁面上。",
       contact_h: "聯絡方式 &amp; 連結",
       contact_p: "找到我、回報錯誤，或者只是打聲招呼：",
@@ -2389,7 +2389,7 @@ var I18N = {
       tk_112: "裝進 Program Files。需要管理員，機器上每個帳戶都用得到這個應用 - 不過各自仍有自己獨立的 Killendar。",
       tk_113: "微軟的程式碼簽署。它證明這個 exe 來自簽署者，而且此後未被更動。",
       tk_114: "強調色",
-      tk_115: "主題的強調色。Dark、Light、Black、98SE 和 Trash Polka 各有八種，所以十四套主題一共 49 種外觀；其餘九套各帶自己的一種。",
+      tk_115: "主題的強調色。Dark、Light、Black、98SE、Trash Polka 和 Exposure 各有八種，所以十五套主題一共 57 種外觀；其餘九套各帶自己的一種。",
       tk_116: "密碼無法找回",
       tk_117: "它保護不到什麼",
       egg: "無帳戶。無同步。無伺服器。你的約會永遠不離開這台機器。"
@@ -2412,7 +2412,7 @@ var I18N = {
       b3a: "Mese, settimana, giorno e agenda, con un unico precedente / successivo / oggi.",
       b3b: "Gli appuntamenti sovrapposti si dispongono fianco a fianco, mai nascosti.",
       b3c: "<b>Categorie di colore</b> che definisci tu, che colorano ogni vista.",
-      b3d: "Quattordici temi, 16 lingue, scorciatoie a tasto singolo.",
+      b3d: "Quindici temi, 16 lingue, scorciatoie a tasto singolo.",
       dl: "Download", dlwin: "Download per Windows", gh: "Sorgente su GitHub",
       navTech: "Tecnica", navAbout: "Informazioni",
       note: "Installalo o usalo portatile. Gratuito, open source, GPLv3.<br>Nessun account, nessun abbonamento, nessun servizio di sincronizzazione.<br>Nessuna telemetria inviata e nessuna pubblicità... mai.",
@@ -2427,8 +2427,8 @@ var I18N = {
       f4p: "SQLCipher a riposo: AES-256, HMAC-SHA512 per pagina, la sua derivazione di chiave. Opzionale, quindi senza\npassword il file resta SQLite in chiaro.",
       f5h: "iCalendar in entrata e in uscita",
       f5p: "Importazione ed esportazione scritte sull'RFC 5545 con il parser di Killendar. Le categorie viaggiano\ncon un appuntamento in entrambe le direzioni.<code>.ics</code> import / export",
-      f6h: "Quattordici temi, 16 lingue",
-      f6p: "Ogni tema si cambia mentre l'app è in esecuzione. Scuro, Chiaro, Nero, 98SE e Trash Polka prendono ciascuno otto tinte di accento, quindi 49 aspetti in tutto. Scorciatoie\na tasto singolo che si fermano mentre scrivi in un campo.",
+      f6h: "Quindici temi, 16 lingue",
+      f6p: "Ogni tema si cambia mentre l'app è in esecuzione. Scuro, Chiaro, Nero, 98SE, Trash Polka ed Exposure prendono ciascuno otto tinte di accento, quindi 57 aspetti in tutto. Scorciatoie\na tasto singolo che si fermano mentre scrivi in un campo.",
       f7h: "Portatile o installato",
       f7p: "Eseguilo da una chiavetta USB, o lascialo installarsi per utente o per tutti sulla macchina.\nTieni il calendario accanto all'eseguibile per una copia autonoma. Esiste un percorso di installazione silenziosa per winget, Chocolatey e gli RMM.",
       f8h: "Firmato, e verificabile",
@@ -2445,7 +2445,7 @@ var I18N = {
       app_h: "L'app",
       app_p1: "<b>Killendar</b> è un calendario nativo per Windows distribuito come un singolo eseguibile autonomo. Installalo o usalo portatile. Non c'è nessun servizio a cui registrarsi, nessun account e nessun abbonamento. Dai a qualcuno l'.exe e ha un calendario.",
       app_p2: "I tuoi appuntamenti vivono in un unico file <b>.kcal</b> nel tuo profilo. È un normale database SQLite, quindi è tuo da leggere, salvare, spostare o aprire con qualsiasi strumento SQLite. Imposta una password e l'intero file è cifrato a riposo con SQLCipher; non impostarla e resta SQLite in chiaro. In ogni caso nulla lascia la macchina, perché non c'è nessun posto dove andare.",
-      app_p3: "Offre le viste mese, settimana, giorno, agenda e anno, categorie di colore che definisci tu stesso, e importazione ed esportazione iCalendar così quello che metti dentro può tornare fuori. Quattordici temi, 16 lingue e una scorciatoia da tastiera per tutto, perché uno strumento che devi andare a cercare con il mouse ti costa il tempo che doveva farti risparmiare.",
+      app_p3: "Offre le viste mese, settimana, giorno, agenda e anno, categorie di colore che definisci tu stesso, e importazione ed esportazione iCalendar così quello che metti dentro può tornare fuori. Quindici temi, 16 lingue e una scorciatoia da tastiera per tutto, perché uno strumento che devi andare a cercare con il mouse ti costa il tempo che doveva farti risparmiare.",
       app_p4: "Molto di ciò che farà in futuro sarà guidato da ciò che la gente chiede. La pagina <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> è aperta a tutti, e i suggerimenti danno davvero forma a dove va. Killendar è software libero sotto licenza <b>GPL-3.0</b>, e la pagina <a href=\"technical.html\">Tecnica</a> ha i dettagli approfonditi.",
       contact_h: "Contatti &amp; link",
       contact_p: "Trovami, segnala un bug, o semplicemente saluta:",
@@ -2573,7 +2573,7 @@ var I18N = {
       tk_112: "In Program Files. Serve un amministratore, e ogni account\nsulla macchina riceve l'app - anche se ognuno ha comunque il proprio Killendar separato.",
       tk_113: "La firma del codice di Microsoft. Prova che l'exe viene dal firmatario\ne non è stato alterato da allora.",
       tk_114: "Accento",
-      tk_115: "Il colore di risalto di un tema. Scuro, Chiaro, Nero, 98SE e Trash Polka ne offrono\notto ciascuno, quindi i quattordici temi arrivano a 49 aspetti in tutto; gli altri nove portano il proprio.",
+      tk_115: "Il colore di risalto di un tema. Scuro, Chiaro, Nero, 98SE, Trash Polka ed Exposure ne offrono\notto ciascuno, quindi i quindici temi arrivano a 57 aspetti in tutto; gli altri nove portano il proprio.",
       tk_116: "Nessun recupero della password",
       tk_117: "Cosa non protegge",
       egg: "Nessun account. Nessuna sincronizzazione. Nessun server. I tuoi appuntamenti non lasciano mai questa macchina."
@@ -2596,7 +2596,7 @@ var I18N = {
       b3a: "Месяц, неделя, день и расписание с общими кнопками назад / вперёд / сегодня.",
       b3b: "Пересекающиеся встречи раскладываются рядом и никогда не прячутся.",
       b3c: "<b>Цветовые категории</b>, которые задаёте вы, раскрашивают каждый вид.",
-      b3d: "Четырнадцать тем, 16 языков, сочетания из одной клавиши.",
+      b3d: "Пятнадцать тем, 16 языков, сочетания из одной клавиши.",
       dl: "Скачать", dlwin: "Скачать для Windows", gh: "Исходный код на GitHub",
       navTech: "Техническое", navAbout: "О программе",
       note: "Установите или запустите портативно. Бесплатно, открытый исходный код, GPLv3.<br>Без учётной записи, без подписки, без службы синхронизации.<br>Никакой телеметрии и никакой рекламы... никогда.",
@@ -2611,8 +2611,8 @@ var I18N = {
       f4p: "SQLCipher на диске: AES-256, HMAC-SHA512 для каждой страницы, собственная выработка ключа. Оно включается по желанию, поэтому без\nпароля файл остаётся обычным SQLite.",
       f5h: "iCalendar на входе и на выходе",
       f5p: "Импорт и экспорт написаны прямо по RFC 5545 собственным парсером Killendar. Категории путешествуют\nвместе со встречей в обе стороны.<code>.ics</code> импорт / экспорт",
-      f6h: "Четырнадцать тем, 16 языков",
-      f6p: "Любую тему можно сменить на ходу. Тёмная, Светлая, Чёрная, 98SE и Trash Polka берут по восемь оттенков акцента, так что всего получается 49 видов. Сочетания\nиз одной клавиши, которые отступают, пока вы печатаете в поле.",
+      f6h: "Пятнадцать тем, 16 языков",
+      f6p: "Любую тему можно сменить на ходу. Тёмная, Светлая, Чёрная, 98SE, Trash Polka и Exposure берут по восемь оттенков акцента, так что всего получается 57 видов. Сочетания\nиз одной клавиши, которые отступают, пока вы печатаете в поле.",
       f7h: "Портативно или с установкой",
       f7p: "Запускайте его с USB-флешки или дайте ему установиться для вас одного или для всех на машине.\nДержите календарь рядом с исполняемым файлом ради самодостаточной копии. Есть путь тихой установки для winget, Chocolatey и RMM.",
       f8h: "Подписан и проверяем",
@@ -2629,7 +2629,7 @@ var I18N = {
       app_h: "Приложение",
       app_p1: "<b>Killendar</b> - это нативный календарь для Windows, который поставляется одним самодостаточным исполняемым файлом. Установите его или запустите портативно. Нет службы, где надо регистрироваться, нет учётной записи и нет подписки. Передайте кому-нибудь .exe, и у него есть календарь.",
       app_p2: "Ваши встречи живут в одном файле <b>.kcal</b> в вашем собственном профиле. Это обычная база данных SQLite, так что она ваша: читайте её, делайте резервные копии, переносите или открывайте любым инструментом SQLite. Задайте пароль, и весь файл будет зашифрован на диске с помощью SQLCipher; не задавайте - и он останется обычным SQLite. В любом случае ничего не покидает машину, потому что уходить ему некуда.",
-      app_p3: "Он умеет виды месяца, недели, дня, расписания и года, цветовые категории, которые вы задаёте сами, и импорт и экспорт iCalendar, чтобы всё, что вы в него положили, могло выйти обратно. Четырнадцать тем, 16 языков и сочетание клавиш для всего, потому что инструмент, который приходится искать мышью, отнимает то самое время, которое должен был сэкономить.",
+      app_p3: "Он умеет виды месяца, недели, дня, расписания и года, цветовые категории, которые вы задаёте сами, и импорт и экспорт iCalendar, чтобы всё, что вы в него положили, могло выйти обратно. Пятнадцать тем, 16 языков и сочетание клавиш для всего, потому что инструмент, который приходится искать мышью, отнимает то самое время, которое должен был сэкономить.",
       app_p4: "Многое из того, что появится дальше, определят просьбы людей. Страница <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> открыта для всех, и предложения действительно определяют, куда всё пойдёт. Killendar - свободное программное обеспечение под лицензией <b>GPL-3.0</b>, а на странице <a href=\"technical.html\">Техническое</a> лежат подробности.",
       contact_h: "Контакты &amp; ссылки",
       contact_p: "Найдите меня, заведите баг или просто поздоровайтесь:",
@@ -2757,7 +2757,7 @@ var I18N = {
       tk_112: "В Program Files. Нужен администратор, и приложение получает каждая учётная запись\nна машине - хотя у каждой всё равно свой отдельный Killendar.",
       tk_113: "Подпись кода от Microsoft. Она доказывает, что exe пришёл от подписанта\nи с тех пор не менялся.",
       tk_114: "Акцент",
-      tk_115: "Цвет выделения темы. Тёмная, Светлая, Чёрная, 98SE и Trash Polka предлагают по\nвосемь, так что четырнадцать тем дают 49 видов в общей сложности; остальные девять несут свой собственный.",
+      tk_115: "Цвет выделения темы. Тёмная, Светлая, Чёрная, 98SE, Trash Polka и Exposure предлагают по\nвосемь, так что пятнадцать тем дают 57 видов в общей сложности; остальные девять несут свой собственный.",
       tk_116: "Восстановления пароля нет",
       tk_117: "Что оно не защищает",
       egg: "Без учётной записи. Без синхронизации. Без сервера. Ваши встречи никогда не покидают эту машину."
@@ -2780,7 +2780,7 @@ var I18N = {
       b3a: "Ай, апта, күн және күн тәртібі, ортақ артқа / алға / бүгін батырмаларымен.",
       b3b: "Қабаттасқан кездесулер қатар орналасады, ешқашан жасырылмайды.",
       b3c: "Өзіңіз белгілейтін <b>түсті санаттар</b> әр көріністі бояйды.",
-      b3d: "Он төрт тақырып, 16 тіл, жалғыз пернелік тіркесімдер.",
+      b3d: "Он бес тақырып, 16 тіл, жалғыз пернелік тіркесімдер.",
       dl: "Жүктеп алу", dlwin: "Windows үшін жүктеп алу", gh: "Бастапқы коды GitHub-та",
       navTech: "Техникалық", navAbout: "Бағдарлама туралы",
       note: "Орнатыңыз немесе портативті түрде іске қосыңыз. Тегін, ашық бастапқы код, GPLv3.<br>Тіркелгісіз, жазылымсыз, синхрондау қызметінсіз.<br>Ешқандай телеметрия жіберілмейді және жарнама жоқ... ешқашан.",
@@ -2795,8 +2795,8 @@ var I18N = {
       f4p: "Дискіде SQLCipher: AES-256, әр бетке HMAC-SHA512, өз кілт шығару әдісі. Ол қалауыңызша қосылады, сондықтан\nқұпия сөзсіз файл кәдімгі SQLite күйінде қалады.",
       f5h: "iCalendar кіріс пен шығыс",
       f5p: "Импорт пен экспорт Killendar-дың өз талдағышымен тікелей RFC 5545 бойынша жазылған. Санаттар\nекі бағытта да кездесумен бірге жүреді.<code>.ics</code> импорт / экспорт",
-      f6h: "Он төрт тақырып, 16 тіл",
-      f6p: "Әр тақырыпты жұмыс кезінде ауыстыруға болады. Қараңғы, Ашық, Қара, 98SE және Trash Polka сегіз акцент реңкінен алады, сондықтан барлығы 49 түр шығады. Өрісте теріп\nотырғанда әрекет етпейтін жалғыз пернелік тіркесімдер.",
+      f6h: "Он бес тақырып, 16 тіл",
+      f6p: "Әр тақырыпты жұмыс кезінде ауыстыруға болады. Қараңғы, Ашық, Қара, 98SE, Trash Polka және Exposure сегіз акцент реңкінен алады, сондықтан барлығы 57 түр шығады. Өрісте теріп\nотырғанда әрекет етпейтін жалғыз пернелік тіркесімдер.",
       f7h: "Портативті немесе орнатылған",
       f7p: "Оны USB-жинақтауыштан іске қосыңыз немесе өзіңізге ғана немесе машинадағы барлық адамға орнатуына рұқсат беріңіз.\nӨзін-өзі қамтитын көшірме үшін күнтізбені орындалатын файлдың қасында ұстаңыз. winget, Chocolatey және RMM үшін үнсіз орнату жолы бар.",
       f8h: "Қол қойылған және тексерілетін",
@@ -2813,7 +2813,7 @@ var I18N = {
       app_h: "Қолданба",
       app_p1: "<b>Killendar</b> - бір өзін-өзі қамтитын орындалатын файл түрінде жеткізілетін Windows-тың нативті күнтізбесі. Оны орнатыңыз немесе портативті түрде іске қосыңыз. Тіркелетін қызмет те, тіркелгі де, жазылым да жоқ. Біреуге .exe файлын беріңіз, сонда оның күнтізбесі болады.",
       app_p2: "Кездесулеріңіз өз профиліңіздегі бір <b>.kcal</b> файлында тұрады. Бұл кәдімгі SQLite дерекқоры, сондықтан ол сіздікі: оқыңыз, көшірмесін сақтаңыз, жылжытыңыз немесе кез келген SQLite құралымен ашыңыз. Құпия сөз қойсаңыз, бүкіл файл SQLCipher арқылы дискіде шифрланады; қоймасаңыз, ол кәдімгі SQLite күйінде қалады. Қалай болғанда да ештеңе машинадан шықпайды, өйткені шығатын жер жоқ.",
-      app_p3: "Ол ай, апта, күн, күн тәртібі және жыл көріністерін, өзіңіз белгілейтін түсті санаттарды және iCalendar импорты мен экспортын жасайды, сондықтан ішіне салғаныңыз қайтып шыға алады. Он төрт тақырып, 16 тіл және бәріне пернелік тіркесім, өйткені тінтуірмен іздеуге тура келетін құрал үнемдеуге тиіс уақытыңызды алып кетеді.",
+      app_p3: "Ол ай, апта, күн, күн тәртібі және жыл көріністерін, өзіңіз белгілейтін түсті санаттарды және iCalendar импорты мен экспортын жасайды, сондықтан ішіне салғаныңыз қайтып шыға алады. Он бес тақырып, 16 тіл және бәріне пернелік тіркесім, өйткені тінтуірмен іздеуге тура келетін құрал үнемдеуге тиіс уақытыңызды алып кетеді.",
       app_p4: "Оның әрі қарай не істейтінін көбіне адамдардың сұрағаны айқындайды. <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> беті бәріне ашық, ал ұсыныстар оның қайда бет алатынын шынымен айқындайды. Killendar - <b>GPL-3.0</b> лицензиясымен таралатын еркін бағдарламалық жасақтама, ал <a href=\"technical.html\">Техникалық</a> бетінде терең егжей-тегжейлер бар.",
       contact_h: "Байланыс &amp; сілтемелер",
       contact_p: "Мені табыңыз, қате туралы хабарлаңыз немесе жай сәлемдесіңіз:",
@@ -2941,7 +2941,7 @@ var I18N = {
       tk_112: "Program Files ішіне. Әкімші қажет, және қолданбаны машинадағы әр тіркелгі\nалады - дегенмен әрқайсысының өз бөлек Killendar файлы болады.",
       tk_113: "Microsoft-тың код қолтаңбасы. Ол exe файлының қол қоюшыдан келгенін\nжәне содан бері өзгертілмегенін дәлелдейді.",
       tk_114: "Акцент",
-      tk_115: "Тақырыптың бөлектеу түсі. Қараңғы, Ашық, Қара, 98SE және Trash Polka әрқайсысы\nсегізін ұсынады, сондықтан он төрт тақырып барлығы 49 түр береді; қалған тоғызы өзінікін алып жүреді.",
+      tk_115: "Тақырыптың бөлектеу түсі. Қараңғы, Ашық, Қара, 98SE, Trash Polka және Exposure әрқайсысы\nсегізін ұсынады, сондықтан он бес тақырып барлығы 57 түр береді; қалған тоғызы өзінікін алып жүреді.",
       tk_116: "Құпия сөзді қалпына келтіру жоқ",
       tk_117: "Ол нені қорғамайды",
       egg: "Тіркелгі жоқ. Синхрондау жоқ. Сервер жоқ. Кездесулеріңіз бұл машинадан ешқашан шықпайды."
@@ -2964,7 +2964,7 @@ I18N.uk = {
  "b3a": "Місяць, тиждень, день і розклад зі спільними кнопками назад / вперед / сьогодні.",
  "b3b": "Зустрічі, що перетинаються, розкладаються поруч і ніколи не ховаються.",
  "b3c": "<b>Кольорові категорії</b>, які задаєте ви, розфарбовують кожне подання.",
- "b3d": "Чотирнадцять тем, 16 мов, комбінації з однієї клавіші.",
+ "b3d": "П'ятнадцять тем, 16 мов, комбінації з однієї клавіші.",
  "dl": "Завантажити",
  "dlwin": "Завантажити для Windows",
  "gh": "Вихідний код на GitHub",
@@ -2982,8 +2982,8 @@ I18N.uk = {
  "f4p": "SQLCipher на диску: AES-256, HMAC-SHA512 для кожної сторінки, власне вироблення ключа. Воно вмикається за бажанням, тому без\nпароля файл залишається звичайним SQLite.",
  "f5h": "iCalendar на вході й на виході",
  "f5p": "Імпорт та експорт написано прямо за RFC 5545 власним парсером Killendar. Категорії мандрують\nразом із зустріччю в обидва боки.<code>.ics</code> імпорт / експорт",
- "f6h": "Чотирнадцять тем, 16 мов",
- "f6p": "Будь-яку тему можна змінити на ходу. Темна, Світла, Чорна, 98SE та Trash Polka беруть по вісім відтінків акценту, тож загалом виходить 49 виглядів. Комбінації\nз однієї клавіші, які відступають, поки ви друкуєте в полі.",
+ "f6h": "П'ятнадцять тем, 16 мов",
+ "f6p": "Будь-яку тему можна змінити на ходу. Темна, Світла, Чорна, 98SE, Trash Polka та Exposure беруть по вісім відтінків акценту, тож загалом виходить 57 виглядів. Комбінації\nз однієї клавіші, які відступають, поки ви друкуєте в полі.",
  "f7h": "Портативно або з установленням",
  "f7p": "Запускайте його з USB-флешки або дайте йому встановитися для вас одного чи для всіх на машині.\nТримайте календар поруч із виконуваним файлом заради самодостатньої копії. Є шлях тихого встановлення для winget, Chocolatey та RMM.",
  "f8h": "Підписано й можна перевірити",
@@ -2998,7 +2998,7 @@ I18N.uk = {
  "app_h": "Застосунок",
  "app_p1": "<b>Killendar</b> - це нативний календар для Windows, що постачається одним самодостатнім виконуваним файлом. Установіть його або запустіть портативно. Немає служби, де треба реєструватися, немає облікового запису й немає підписки. Передайте комусь .exe, і в нього є календар.",
  "app_p2": "Ваші зустрічі живуть в одному файлі <b>.kcal</b> у вашому власному профілі. Це звичайна база даних SQLite, тож вона ваша: читайте її, робіть резервні копії, переносьте чи відкривайте будь-яким інструментом SQLite. Задайте пароль, і весь файл буде зашифровано на диску за допомогою SQLCipher; не задавайте - і він залишиться звичайним SQLite. У будь-якому разі нічого не залишає машину, бо йти йому нікуди.",
- "app_p3": "Він уміє подання місяця, тижня, дня, розкладу та року, кольорові категорії, які ви задаєте самі, й імпорт та експорт iCalendar, щоб усе, що ви в нього поклали, могло вийти назад. Чотирнадцять тем, 16 мов і комбінація клавіш для всього, бо інструмент, який доводиться шукати мишею, забирає той самий час, який мав заощадити.",
+ "app_p3": "Він уміє подання місяця, тижня, дня, розкладу та року, кольорові категорії, які ви задаєте самі, й імпорт та експорт iCalendar, щоб усе, що ви в нього поклали, могло вийти назад. П'ятнадцять тем, 16 мов і комбінація клавіш для всього, бо інструмент, який доводиться шукати мишею, забирає той самий час, який мав заощадити.",
  "app_p4": "Багато з того, що з'явиться далі, визначать прохання людей. Сторінка <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> відкрита для всіх, і пропозиції справді визначають, куди все піде. Killendar - вільне програмне забезпечення під ліцензією <b>GPL-3.0</b>, а на сторінці <a href=\"technical.html\">Технічне</a> лежать подробиці.",
  "contact_h": "Контакти &amp; посилання",
  "contact_p": "Знайдіть мене, заведіть баг або просто привітайтеся:",
@@ -3124,7 +3124,7 @@ I18N.uk = {
  "tk_112": "У Program Files. Потрібен адміністратор, і застосунок отримує кожен обліковий запис\nна машині - хоча в кожного все одно свій окремий Killendar.",
  "tk_113": "Підпис коду від Microsoft. Він доводить, що exe прийшов від підписанта\nі відтоді не змінювався.",
  "tk_114": "Акцент",
- "tk_115": "Колір виділення теми. Темна, Світла, Чорна, 98SE та Trash Polka пропонують по\nвісім, тож чотирнадцять тем дають 49 виглядів загалом; решта дев'ять несуть свій власний.",
+ "tk_115": "Колір виділення теми. Темна, Світла, Чорна, 98SE, Trash Polka та Exposure пропонують по\nвісім, тож п'ятнадцять тем дають 57 виглядів загалом; решта дев'ять несуть свій власний.",
  "tk_116": "Відновлення пароля немає",
  "tk_117": "Що воно не захищає",
  "egg": "Без облікового запису. Без синхронізації. Без сервера. Ваші зустрічі ніколи не залишають цю машину."
@@ -3146,7 +3146,7 @@ I18N.nb = {
  "b3a": "Måned, uke, dag og agenda, med felles forrige / neste / i dag.",
  "b3b": "Overlappende avtaler legges side om side, aldri skjult.",
  "b3c": "<b>Fargekategorier</b> du definerer selv, som farger hver visning.",
- "b3d": "Fjorten temaer, seksten språk, hurtigtaster med én tast.",
+ "b3d": "Femten temaer, seksten språk, hurtigtaster med én tast.",
  "dl": "Last ned",
  "dlwin": "Last ned for Windows",
  "gh": "Kildekode på GitHub",
@@ -3164,8 +3164,8 @@ I18N.nb = {
  "f4p": "SQLCipher i hvile: AES-256, HMAC-SHA512 per side, egen nøkkelavledning. Valgfritt, så uten passord forblir filen vanlig SQLite.",
  "f5h": "iCalendar inn og ut",
  "f5p": "Import og eksport er skrevet direkte mot RFC 5545 med Killendars egen parser. Kategorier følger med en avtale gjennom begge.<code>.ics</code>-import / -eksport",
- "f6h": "Fjorten temaer, seksten språk",
- "f6p": "Hvert tema kan byttes mens appen kjører. Mørk, Lys, Svart, 98SE og Trash Polka tar hver åtte aksentfarger, så det blir 49 utseender til sammen. Hurtigtaster med én tast som holder seg unna mens du skriver i et felt.",
+ "f6h": "Femten temaer, seksten språk",
+ "f6p": "Hvert tema kan byttes mens appen kjører. Mørk, Lys, Svart, 98SE, Trash Polka og Exposure tar hver åtte aksentfarger, så det blir 57 utseender til sammen. Hurtigtaster med én tast som holder seg unna mens du skriver i et felt.",
  "f7h": "Bærbar eller installert",
  "f7p": "Kjør den fra en USB-pinne, eller la den installere seg selv per bruker eller for alle på maskinen. Ha kalenderen ved siden av programfilen for en selvstendig kopi. En stille installasjon finnes for winget, Chocolatey og RMM.",
  "f8h": "Signert, og kan sjekkes",
@@ -3180,7 +3180,7 @@ I18N.nb = {
  "app_h": "Appen",
  "app_p1": "<b>Killendar</b> er en nativ Windows-kalender som leveres som én selvstendig kjørbar fil. Installer den eller kjør den bærbart. Det er ingen tjeneste å registrere, ingen konto og intet abonnement. Gi noen .exe-filen, så har de en kalender.",
  "app_p2": "Avtalene dine ligger i én <b>.kcal</b>-fil i din egen profil. Det er en vanlig SQLite-database, så den er din å lese, ta sikkerhetskopi av, flytte eller åpne med et hvilket som helst SQLite-verktøy. Sett et passord, så krypteres hele filen i hvile med SQLCipher; la det være, så forblir den vanlig SQLite. Uansett forlater ingenting maskinen, for det er ingen steder for det å gå.",
- "app_p3": "Den har måned-, uke-, dag- og agendavisning, fargekategorier du definerer selv, og iCalendar-import og -eksport slik at alt du legger inn, kan komme ut igjen. Fjorten temaer, seksten språk og en hurtigtast for alt, fordi et verktøy du må lete etter med musen, koster deg tiden det skulle spare.",
+ "app_p3": "Den har måned-, uke-, dag- og agendavisning, fargekategorier du definerer selv, og iCalendar-import og -eksport slik at alt du legger inn, kan komme ut igjen. Femten temaer, seksten språk og en hurtigtast for alt, fordi et verktøy du må lete etter med musen, koster deg tiden det skulle spare.",
  "app_p4": "Mye av det den gjør videre, vil styres av hva folk ber om. Siden med <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub-problemer</a> er åpen for alle, og forslag former virkelig hvor den går. Killendar er fri programvare under lisensen <b>GPL-3.0</b>, og siden <a href=\"technical.html\">Teknisk</a> har de dype detaljene.",
  "contact_h": "Kontakt &amp; lenker",
  "contact_p": "Finn meg, meld en feil, eller bare si hei:",
@@ -3306,7 +3306,7 @@ I18N.nb = {
  "tk_112": "Inn i Program Files. Krever administrator, og hver konto på maskinen får appen - men hver får fortsatt sin egen separate Killendar.",
  "tk_113": "Microsofts kodesignering. Den beviser at exe-filen kom fra signereren og ikke er endret siden.",
  "tk_114": "Aksent",
- "tk_115": "Uthevingsfargen til et tema. Mørk, Lys, Svart, 98SE og Trash Polka tilbyr åtte hver, så de fjorten temaene blir til 49 utseender til sammen; de ni andre har sine egne.",
+ "tk_115": "Uthevingsfargen til et tema. Mørk, Lys, Svart, 98SE, Trash Polka og Exposure tilbyr åtte hver, så de femten temaene blir til 57 utseender til sammen; de ni andre har sine egne.",
  "tk_116": "Ingen passordgjenoppretting",
  "tk_117": "Hva den ikke beskytter",
  "egg": "Ingen konto. Ingen synkronisering. Ingen server. Avtalene dine forlater aldri denne maskinen."
@@ -3328,7 +3328,7 @@ I18N.pt = {
  "b3a": "Mês, semana, dia e pauta, compartilhando o mesmo anterior / próximo / hoje.",
  "b3b": "Compromissos sobrepostos ficam lado a lado, nunca escondidos.",
  "b3c": "<b>Categorias de cor</b> definidas por você pintam todas as visões.",
- "b3d": "Catorze temas, dezesseis idiomas, atalhos de tecla única.",
+ "b3d": "Quinze temas, dezesseis idiomas, atalhos de tecla única.",
  "dl": "Baixar",
  "dlwin": "Baixar para Windows",
  "gh": "Código-fonte no GitHub",
@@ -3346,8 +3346,8 @@ I18N.pt = {
  "f4p": "SQLCipher em repouso: AES-256, HMAC-SHA512 por página, derivação de chave própria. Opcional, então sem\nsenha o arquivo continua em SQLite puro.",
  "f5h": "iCalendar de entrada e saída",
  "f5p": "Importação e exportação escritas direto sobre a RFC 5545 com o analisador próprio do Killendar. As categorias\nacompanham o compromisso nos dois sentidos.<code>.ics</code> importar / exportar",
- "f6h": "Catorze temas, dezesseis idiomas",
- "f6p": "Todos os temas podem ser trocados com o aplicativo em uso. Escuro, Claro, Preto, 98SE e Trash Polka aceitam oito tons de destaque cada, somando 49 visuais. Atalhos de tecla única\nque se desativam enquanto você digita em um campo.",
+ "f6h": "Quinze temas, dezesseis idiomas",
+ "f6p": "Todos os temas podem ser trocados com o aplicativo em uso. Escuro, Claro, Preto, 98SE, Trash Polka e Exposure aceitam oito tons de destaque cada, somando 57 visuais. Atalhos de tecla única\nque se desativam enquanto você digita em um campo.",
  "f7h": "Portátil ou instalado",
  "f7p": "Execute de um pendrive ou deixe que ele se instale por usuário ou para todos na máquina.\nGuarde a agenda ao lado do executável para ter uma cópia independente. Existe um modo de instalação silenciosa para winget, Chocolatey e RMM.",
  "f8h": "Assinado e verificável",
@@ -3362,7 +3362,7 @@ I18N.pt = {
  "app_h": "O aplicativo",
  "app_p1": "O <b>Killendar</b> é uma agenda nativa para Windows, distribuída como um único executável autossuficiente. Instale ou execute em modo portátil. Não há serviço para registrar, nem conta, nem assinatura. Entregue o .exe a alguém e a pessoa já tem uma agenda.",
  "app_p2": "Seus compromissos ficam em um único arquivo <b>.kcal</b> no seu próprio perfil. É um banco de dados SQLite comum, então você pode ler, fazer backup, mover ou abrir com qualquer ferramenta SQLite. Defina uma senha e o arquivo inteiro fica criptografado em repouso com SQLCipher; deixe sem senha e ele continua em SQLite puro. De qualquer forma, nada sai da máquina, porque não há para onde ir.",
- "app_p3": "Ele tem as visões de mês, semana, dia e pauta, categorias de cor definidas por você e importação e exportação de iCalendar, para que tudo o que entrar possa sair. Catorze temas, dezesseis idiomas e um atalho de teclado para tudo, porque uma ferramenta que você precisa procurar com o mouse custa o tempo que deveria economizar.",
+ "app_p3": "Ele tem as visões de mês, semana, dia e pauta, categorias de cor definidas por você e importação e exportação de iCalendar, para que tudo o que entrar possa sair. Quinze temas, dezesseis idiomas e um atalho de teclado para tudo, porque uma ferramenta que você precisa procurar com o mouse custa o tempo que deveria economizar.",
  "app_p4": "Boa parte do que ele fará a seguir será guiada pelo que as pessoas pedirem. A página de <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">issues no GitHub</a> está aberta a todos, e as sugestões realmente definem o rumo. O Killendar é software livre sob a licença <b>GPL-3.0</b>, e a página <a href=\"technical.html\">Técnico</a> traz os detalhes.",
  "contact_h": "Contato &amp; links",
  "contact_p": "Me encontre, registre um bug ou apenas diga oi:",
@@ -3488,7 +3488,7 @@ I18N.pt = {
  "tk_112": "Em Arquivos de Programas. Precisa de administrador, e todas as contas\nda máquina recebem o aplicativo, embora cada uma tenha seu próprio Killendar separado.",
  "tk_113": "A assinatura de código da Microsoft. Prova que o exe veio do assinante\ne não foi alterado desde então.",
  "tk_114": "Destaque",
- "tk_115": "A cor de realce de um tema. Escuro, Claro, Preto, 98SE e Trash Polka oferecem\noito cada, então os catorze temas somam 49 visuais; os outros nove trazem os seus próprios.",
+ "tk_115": "A cor de realce de um tema. Escuro, Claro, Preto, 98SE, Trash Polka e Exposure oferecem\noito cada, então os quinze temas somam 57 visuais; os outros nove trazem os seus próprios.",
  "tk_116": "Sem recuperação de senha",
  "tk_117": "O que não é protegido",
  "egg": "Sem conta. Sem sincronização. Sem servidor. Seus compromissos nunca saem desta máquina."
@@ -3496,94 +3496,94 @@ I18N.pt = {
 
 /* Language count update: twenty locales. */
 if (I18N["vi"]) Object.assign(I18N["vi"], {
- "app_p3": "Ứng dụng có các chế độ xem theo tháng, tuần, ngày, lịch trình và năm, các danh mục màu do bạn tự xác định, cùng tính năng nhập và xuất iCalendar để mọi dữ liệu bạn đưa vào đều có thể được lấy ra. Mười bốn giao diện, hai mươi hai ngôn ngữ và phím tắt cho mọi thao tác, bởi một công cụ khiến bạn phải dùng chuột để tìm kiếm sẽ làm mất chính khoảng thời gian mà nó được tạo ra để tiết kiệm.",
- "b3d": "Mười bốn giao diện, hai mươi hai ngôn ngữ và các phím tắt một phím.",
- "f6h": "Mười bốn giao diện, hai mươi hai ngôn ngữ"
+ "app_p3": "Ứng dụng có các chế độ xem theo tháng, tuần, ngày, lịch trình và năm, các danh mục màu do bạn tự xác định, cùng tính năng nhập và xuất iCalendar để mọi dữ liệu bạn đưa vào đều có thể được lấy ra. Mười lăm giao diện, hai mươi hai ngôn ngữ và phím tắt cho mọi thao tác, bởi một công cụ khiến bạn phải dùng chuột để tìm kiếm sẽ làm mất chính khoảng thời gian mà nó được tạo ra để tiết kiệm.",
+ "b3d": "Mười lăm giao diện, hai mươi hai ngôn ngữ và các phím tắt một phím.",
+ "f6h": "Mười lăm giao diện, hai mươi hai ngôn ngữ"
 });
 if (I18N["hu"]) Object.assign(I18N["hu"], {
- "app_p3": "Havi, heti, napi, napirend és éves nézetet ad, saját maga által meghatározott színkategóriákat, valamint iCalendar importálást és exportálást, hogy amit betesz, ki is jöhessen. Tizennégy téma, 22 nyelv, és billentyűparancs mindenre, mert az az eszköz, amelyet egérrel kell megkeresni, pontosan azt az időt veszi el, amelyet meg kellett volna spórolnia.",
- "b3d": "Tizennégy téma, 22 nyelv, egygombos gyorsbillentyűk.",
- "f6h": "Tizennégy téma, 22 nyelv"
+ "app_p3": "Havi, heti, napi, napirend és éves nézetet ad, saját maga által meghatározott színkategóriákat, valamint iCalendar importálást és exportálást, hogy amit betesz, ki is jöhessen. Tizenöt téma, 22 nyelv, és billentyűparancs mindenre, mert az az eszköz, amelyet egérrel kell megkeresni, pontosan azt az időt veszi el, amelyet meg kellett volna spórolnia.",
+ "b3d": "Tizenöt téma, 22 nyelv, egygombos gyorsbillentyűk.",
+ "f6h": "Tizenöt téma, 22 nyelv"
 });
 if (I18N["es"]) Object.assign(I18N["es"], {
- "app_p3": "Tiene vistas de mes, semana, día, agenda y año, categorías de color que defines tú mismo, e importación y exportación de iCalendar para que todo lo que metas pueda volver a salir. Catorce temas, 22 idiomas y un atajo de teclado para todo, porque una herramienta que tienes que ir a buscar con el ratón te cuesta el tiempo que venía a ahorrarte.",
- "b3d": "Catorce temas, 22 idiomas, atajos de una sola tecla.",
- "f6h": "Catorce temas, 22 idiomas"
+ "app_p3": "Tiene vistas de mes, semana, día, agenda y año, categorías de color que defines tú mismo, e importación y exportación de iCalendar para que todo lo que metas pueda volver a salir. Quince temas, 22 idiomas y un atajo de teclado para todo, porque una herramienta que tienes que ir a buscar con el ratón te cuesta el tiempo que venía a ahorrarte.",
+ "b3d": "Quince temas, 22 idiomas, atajos de una sola tecla.",
+ "f6h": "Quince temas, 22 idiomas"
 });
 if (I18N["fr"]) Object.assign(I18N["fr"], {
- "app_p3": "Il propose les vues mois, semaine, jour, agenda et année, des catégories de couleur que vous définissez vous-même, et l'import et l'export iCalendar pour que tout ce que vous y mettez puisse en ressortir. Quatorze thèmes, 22 langues et un raccourci clavier pour tout, parce qu'un outil qu'il faut aller chercher à la souris vous coûte le temps qu'il devait vous faire gagner.",
- "b3d": "Quatorze thèmes, 22 langues, raccourcis à une seule touche.",
- "f6h": "Quatorze thèmes, 22 langues"
+ "app_p3": "Il propose les vues mois, semaine, jour, agenda et année, des catégories de couleur que vous définissez vous-même, et l'import et l'export iCalendar pour que tout ce que vous y mettez puisse en ressortir. Quinze thèmes, 22 langues et un raccourci clavier pour tout, parce qu'un outil qu'il faut aller chercher à la souris vous coûte le temps qu'il devait vous faire gagner.",
+ "b3d": "Quinze thèmes, 22 langues, raccourcis à une seule touche.",
+ "f6h": "Quinze thèmes, 22 langues"
 });
 if (I18N["de"]) Object.assign(I18N["de"], {
- "app_p3": "Er kann Monats-, Wochen-, Tages-, Agenda- und Jahresansicht, selbst angelegte Farbkategorien sowie iCalendar-Import und -Export, damit alles, was Sie hineingeben, auch wieder herauskommt. Vierzehn Designs, 22 Sprachen und ein Tastenkürzel für alles, denn ein Werkzeug, das Sie mit der Maus erst suchen müssen, kostet Sie genau die Zeit, die es sparen sollte.",
- "b3d": "Vierzehn Designs, 22 Sprachen, Einzeltasten-Kürzel.",
- "f6h": "Vierzehn Designs, 22 Sprachen"
+ "app_p3": "Er kann Monats-, Wochen-, Tages-, Agenda- und Jahresansicht, selbst angelegte Farbkategorien sowie iCalendar-Import und -Export, damit alles, was Sie hineingeben, auch wieder herauskommt. Fünfzehn Designs, 22 Sprachen und ein Tastenkürzel für alles, denn ein Werkzeug, das Sie mit der Maus erst suchen müssen, kostet Sie genau die Zeit, die es sparen sollte.",
+ "b3d": "Fünfzehn Designs, 22 Sprachen, Einzeltasten-Kürzel.",
+ "f6h": "Fünfzehn Designs, 22 Sprachen"
 });
 if (I18N["cs"]) Object.assign(I18N["cs"], {
- "app_p3": "Umí zobrazení měsíce, týdne, dne, agendy a roku, barevné kategorie, které si definujete sami, a import i export iCalendaru, aby všechno, co do něj vložíte, mohlo zase ven. Čtrnáct motivů, 22 jazyků a klávesová zkratka na všechno, protože nástroj, který musíte hledat myší, vás stojí přesně ten čas, který měl ušetřit.",
- "b3d": "Čtrnáct motivů, 22 jazyků, jednoklávesové zkratky.",
- "f6h": "Čtrnáct motivů, 22 jazyků"
+ "app_p3": "Umí zobrazení měsíce, týdne, dne, agendy a roku, barevné kategorie, které si definujete sami, a import i export iCalendaru, aby všechno, co do něj vložíte, mohlo zase ven. Patnáct motivů, 22 jazyků a klávesová zkratka na všechno, protože nástroj, který musíte hledat myší, vás stojí přesně ten čas, který měl ušetřit.",
+ "b3d": "Patnáct motivů, 22 jazyků, jednoklávesové zkratky.",
+ "f6h": "Patnáct motivů, 22 jazyků"
 });
 if (I18N["tr"]) Object.assign(I18N["tr"], {
- "app_p3": "Ay, hafta, gün, ajanda ve yıl görünümleri, kendi tanımladığınız renk kategorileri ve koyduğunuz her şeyin geri çıkabilmesi için iCalendar içe ve dışa aktarma sunar. On dört tema, 22 dil ve her şey için bir klavye kısayolu; çünkü fareyle aramanız gereken bir araç, size kazandırması gereken zamana mal olur.",
- "b3d": "On dört tema, 22 dil, tek tuşlu kısayollar.",
- "f6h": "On dört tema, 22 dil"
+ "app_p3": "Ay, hafta, gün, ajanda ve yıl görünümleri, kendi tanımladığınız renk kategorileri ve koyduğunuz her şeyin geri çıkabilmesi için iCalendar içe ve dışa aktarma sunar. On beş tema, 22 dil ve her şey için bir klavye kısayolu; çünkü fareyle aramanız gereken bir araç, size kazandırması gereken zamana mal olur.",
+ "b3d": "On beş tema, 22 dil, tek tuşlu kısayollar.",
+ "f6h": "On beş tema, 22 dil"
 });
 if (I18N["ja"]) Object.assign(I18N["ja"], {
- "app_p3": "月・週・日・予定一覧・年の表示、自分で決めるカラーカテゴリ、そして入れたものがそのまま取り出せる iCalendar の読み込みと書き出しを備えています。テーマ十四種、22 か国語、そしてすべての操作にキーボードショートカット。マウスで探しに行かなければならない道具は、節約するはずだった時間をかえって奪ってしまうからです。",
- "b3d": "テーマ十四種、22 か国語、ワンキーのショートカット。",
- "f6h": "テーマ十四種、22 か国語"
+ "app_p3": "月・週・日・予定一覧・年の表示、自分で決めるカラーカテゴリ、そして入れたものがそのまま取り出せる iCalendar の読み込みと書き出しを備えています。テーマ十五種、22 か国語、そしてすべての操作にキーボードショートカット。マウスで探しに行かなければならない道具は、節約するはずだった時間をかえって奪ってしまうからです。",
+ "b3d": "テーマ十五種、22 か国語、ワンキーのショートカット。",
+ "f6h": "テーマ十五種、22 か国語"
 });
 if (I18N["pl"]) Object.assign(I18N["pl"], {
- "app_p3": "Ma widoki miesiąca, tygodnia, dnia, agendy i roku, kolorowe kategorie definiowane przez ciebie oraz import i eksport iCalendar, żeby to, co włożysz, mogło wyjść z powrotem. Czternaście motywów, 22 języki i skrót klawiaturowy do wszystkiego, bo narzędzie, którego trzeba szukać myszą, kosztuje cię dokładnie ten czas, który miało oszczędzić.",
- "b3d": "Czternaście motywów, 22 języki, skróty jednym klawiszem.",
- "f6h": "Czternaście motywów, 22 języki"
+ "app_p3": "Ma widoki miesiąca, tygodnia, dnia, agendy i roku, kolorowe kategorie definiowane przez ciebie oraz import i eksport iCalendar, żeby to, co włożysz, mogło wyjść z powrotem. Piętnaście motywów, 22 języki i skrót klawiaturowy do wszystkiego, bo narzędzie, którego trzeba szukać myszą, kosztuje cię dokładnie ten czas, który miało oszczędzić.",
+ "b3d": "Piętnaście motywów, 22 języki, skróty jednym klawiszem.",
+ "f6h": "Piętnaście motywów, 22 języki"
 });
 if (I18N["bn"]) Object.assign(I18N["bn"], {
- "app_p3": "এতে আছে মাস, সপ্তাহ, দিন, সূচি ও বছর ভিউ, নিজের সংজ্ঞা দেওয়া রঙের বিভাগ, আর iCalendar ইমপোর্ট ও এক্সপোর্ট - যা ঢোকান, তা আবার বেরিয়েও আসতে পারে। চোদ্দটি থিম, ২২টি ভাষা, আর সবকিছুর জন্য কীবোর্ড শর্টকাট; কারণ যে টুল মাউস দিয়ে খুঁজে বের করতে হয়, সেটি যে সময় বাঁচানোর কথা ছিল সেই সময়ই কেড়ে নেয়।",
- "b3d": "চোদ্দটি থিম, ২২টি ভাষা, এক-কী শর্টকাট।",
- "f6h": "চোদ্দটি থিম, ২২টি ভাষা"
+ "app_p3": "এতে আছে মাস, সপ্তাহ, দিন, সূচি ও বছর ভিউ, নিজের সংজ্ঞা দেওয়া রঙের বিভাগ, আর iCalendar ইমপোর্ট ও এক্সপোর্ট - যা ঢোকান, তা আবার বেরিয়েও আসতে পারে। পনেরোটি থিম, ২২টি ভাষা, আর সবকিছুর জন্য কীবোর্ড শর্টকাট; কারণ যে টুল মাউস দিয়ে খুঁজে বের করতে হয়, সেটি যে সময় বাঁচানোর কথা ছিল সেই সময়ই কেড়ে নেয়।",
+ "b3d": "পনেরোটি থিম, ২২টি ভাষা, এক-কী শর্টকাট।",
+ "f6h": "পনেরোটি থিম, ২২টি ভাষা"
 });
 if (I18N["zh-CN"]) Object.assign(I18N["zh-CN"], {
- "app_p3": "它有月、周、日、日程和年视图，有你自己定义的颜色类别，还有 iCalendar 导入导出，放进去的东西都能再拿出来。十四套主题、22 种语言，每件事都有键盘快捷键 - 因为一个还得用鼠标去找的工具，会把它本该替你省下的时间又花掉。",
- "b3d": "十四套主题、22 种语言、单键快捷键。",
- "f6h": "十四套主题，22 种语言"
+ "app_p3": "它有月、周、日、日程和年视图，有你自己定义的颜色类别，还有 iCalendar 导入导出，放进去的东西都能再拿出来。十五套主题、22 种语言，每件事都有键盘快捷键 - 因为一个还得用鼠标去找的工具，会把它本该替你省下的时间又花掉。",
+ "b3d": "十五套主题、22 种语言、单键快捷键。",
+ "f6h": "十五套主题，22 种语言"
 });
 if (I18N["zh-TW"]) Object.assign(I18N["zh-TW"], {
- "app_p3": "它有月、週、日、行程和年檢視，有你自己定義的顏色類別，還有 iCalendar 匯入匯出，放進去的東西都能再拿出來。十四套主題、22 種語言，每件事都有鍵盤快速鍵 - 因為一個還得用滑鼠去找的工具，會把它本該替你省下的時間又花掉。",
- "b3d": "十四套佈景主題、22 種語言、單鍵快速鍵。",
- "f6h": "十四套主題，22 種語言"
+ "app_p3": "它有月、週、日、行程和年檢視，有你自己定義的顏色類別，還有 iCalendar 匯入匯出，放進去的東西都能再拿出來。十五套主題、22 種語言，每件事都有鍵盤快速鍵 - 因為一個還得用滑鼠去找的工具，會把它本該替你省下的時間又花掉。",
+ "b3d": "十五套佈景主題、22 種語言、單鍵快速鍵。",
+ "f6h": "十五套主題，22 種語言"
 });
 if (I18N["it"]) Object.assign(I18N["it"], {
- "app_p3": "Offre le viste mese, settimana, giorno, agenda e anno, categorie di colore che definisci tu stesso, e importazione ed esportazione iCalendar così quello che metti dentro può tornare fuori. Quattordici temi, 22 lingue e una scorciatoia da tastiera per tutto, perché uno strumento che devi andare a cercare con il mouse ti costa il tempo che doveva farti risparmiare.",
- "b3d": "Quattordici temi, 22 lingue, scorciatoie a tasto singolo.",
- "f6h": "Quattordici temi, 22 lingue"
+ "app_p3": "Offre le viste mese, settimana, giorno, agenda e anno, categorie di colore che definisci tu stesso, e importazione ed esportazione iCalendar così quello che metti dentro può tornare fuori. Quindici temi, 22 lingue e una scorciatoia da tastiera per tutto, perché uno strumento che devi andare a cercare con il mouse ti costa il tempo che doveva farti risparmiare.",
+ "b3d": "Quindici temi, 22 lingue, scorciatoie a tasto singolo.",
+ "f6h": "Quindici temi, 22 lingue"
 });
 if (I18N["ru"]) Object.assign(I18N["ru"], {
- "app_p3": "Он умеет виды месяца, недели, дня, расписания и года, цветовые категории, которые вы задаёте сами, и импорт и экспорт iCalendar, чтобы всё, что вы в него положили, могло выйти обратно. Четырнадцать тем, 22 языка и сочетание клавиш для всего, потому что инструмент, который приходится искать мышью, отнимает то самое время, которое должен был сэкономить.",
- "b3d": "Четырнадцать тем, 22 языка, сочетания из одной клавиши.",
- "f6h": "Четырнадцать тем, 22 языка"
+ "app_p3": "Он умеет виды месяца, недели, дня, расписания и года, цветовые категории, которые вы задаёте сами, и импорт и экспорт iCalendar, чтобы всё, что вы в него положили, могло выйти обратно. Пятнадцать тем, 22 языка и сочетание клавиш для всего, потому что инструмент, который приходится искать мышью, отнимает то самое время, которое должен был сэкономить.",
+ "b3d": "Пятнадцать тем, 22 языка, сочетания из одной клавиши.",
+ "f6h": "Пятнадцать тем, 22 языка"
 });
 if (I18N["kk"]) Object.assign(I18N["kk"], {
- "app_p3": "Ол ай, апта, күн, күн тәртібі және жыл көріністерін, өзіңіз белгілейтін түсті санаттарды және iCalendar импорты мен экспортын жасайды, сондықтан ішіне салғаныңыз қайтып шыға алады. Он төрт тақырып, 22 тіл және бәріне пернелік тіркесім, өйткені тінтуірмен іздеуге тура келетін құрал үнемдеуге тиіс уақытыңызды алып кетеді.",
- "b3d": "Он төрт тақырып, 22 тіл, жалғыз пернелік тіркесімдер.",
- "f6h": "Он төрт тақырып, 22 тіл"
+ "app_p3": "Ол ай, апта, күн, күн тәртібі және жыл көріністерін, өзіңіз белгілейтін түсті санаттарды және iCalendar импорты мен экспортын жасайды, сондықтан ішіне салғаныңыз қайтып шыға алады. Он бес тақырып, 22 тіл және бәріне пернелік тіркесім, өйткені тінтуірмен іздеуге тура келетін құрал үнемдеуге тиіс уақытыңызды алып кетеді.",
+ "b3d": "Он бес тақырып, 22 тіл, жалғыз пернелік тіркесімдер.",
+ "f6h": "Он бес тақырып, 22 тіл"
 });
 if (I18N["uk"]) Object.assign(I18N["uk"], {
- "app_p3": "Він уміє подання місяця, тижня, дня, розкладу та року, кольорові категорії, які ви задаєте самі, й імпорт та експорт iCalendar, щоб усе, що ви в нього поклали, могло вийти назад. Чотирнадцять тем, 22 мови і комбінація клавіш для всього, бо інструмент, який доводиться шукати мишею, забирає той самий час, який мав заощадити.",
- "b3d": "Чотирнадцять тем, 22 мови, комбінації з однієї клавіші.",
- "f6h": "Чотирнадцять тем, 22 мови"
+ "app_p3": "Він уміє подання місяця, тижня, дня, розкладу та року, кольорові категорії, які ви задаєте самі, й імпорт та експорт iCalendar, щоб усе, що ви в нього поклали, могло вийти назад. П'ятнадцять тем, 22 мови і комбінація клавіш для всього, бо інструмент, який доводиться шукати мишею, забирає той самий час, який мав заощадити.",
+ "b3d": "П'ятнадцять тем, 22 мови, комбінації з однієї клавіші.",
+ "f6h": "П'ятнадцять тем, 22 мови"
 });
 if (I18N["nb"]) Object.assign(I18N["nb"], {
- "app_p3": "Den har måneds-, uke-, dags-, agenda- og årsvisning, fargekategorier du definerer selv, og iCalendar-import og -eksport slik at alt du legger inn også kan komme ut igjen. Fjorten temaer, 22 språk og en hurtigtast for alt, for et verktøy du må lete etter med musen koster deg akkurat den tiden det skulle spare.",
- "b3d": "Fjorten temaer, 22 språk, snarveier med én tast.",
- "f6h": "Fjorten temaer, 22 språk"
+ "app_p3": "Den har måneds-, uke-, dags-, agenda- og årsvisning, fargekategorier du definerer selv, og iCalendar-import og -eksport slik at alt du legger inn også kan komme ut igjen. Femten temaer, 22 språk og en hurtigtast for alt, for et verktøy du må lete etter med musen koster deg akkurat den tiden det skulle spare.",
+ "b3d": "Femten temaer, 22 språk, snarveier med én tast.",
+ "f6h": "Femten temaer, 22 språk"
 });
 if (I18N["pt"]) Object.assign(I18N["pt"], {
- "app_p3": "Ele tem visualizações de mês, semana, dia, agenda e ano, categorias de cor que você mesmo define e importação e exportação de iCalendar para que tudo o que você colocar possa sair de volta. Catorze temas, 22 idiomas e um atalho de teclado para tudo, porque uma ferramenta que você precisa procurar com o mouse custa exatamente o tempo que deveria economizar.",
- "b3d": "Catorze temas, 22 idiomas, atalhos de uma tecla só.",
- "f6h": "Catorze temas, 22 idiomas"
+ "app_p3": "Ele tem visualizações de mês, semana, dia, agenda e ano, categorias de cor que você mesmo define e importação e exportação de iCalendar para que tudo o que você colocar possa sair de volta. Quinze temas, 22 idiomas e um atalho de teclado para tudo, porque uma ferramenta que você precisa procurar com o mouse custa exatamente o tempo que deveria economizar.",
+ "b3d": "Quinze temas, 22 idiomas, atalhos de uma tecla só.",
+ "f6h": "Quinze temas, 22 idiomas"
 });
 
 // Current release site facts.
@@ -3592,133 +3592,133 @@ Object.assign(I18N["en"], {
   "b2c": "Unencrypted .kcal files can be opened with SQLite tools. Encrypted files require SQLCipher and the password.",
   "tk_4": "Unencrypted .kcal files can be opened with SQLite tools. Encrypted files require SQLCipher and the password.",
   "app_p2": "Unencrypted .kcal files can be opened with SQLite tools. Encrypted files require SQLCipher and the password. App data is processed locally. Update checks, downloads and network features you choose to use make external connections.",
-  "f6p": "Every theme switchable while it runs. Dark, Light, Black, 98SE and Trash Polka each take eight accent hues, so there are 49 looks in all. Single-key\nshortcuts that stand down while you are typing in a field. The theme menu can turn Film Grain on or off."
+  "f6p": "Every theme switchable while it runs. Dark, Light, Black, 98SE, Trash Polka and Exposure each take eight accent hues, so there are 57 looks in all. Single-key\nshortcuts that stand down while you are typing in a field. The theme menu can turn Film Grain on or off."
 });
 Object.assign(I18N["vi"], {
   "tag": "Lịch có mã hóa tùy chọn, không cần tài khoản hay đồng bộ hóa.",
   "b2c": "Tệp .kcal không mã hóa có thể mở bằng công cụ SQLite. Tệp mã hóa cần SQLCipher và mật khẩu.",
   "tk_4": "Tệp .kcal không mã hóa có thể mở bằng công cụ SQLite. Tệp mã hóa cần SQLCipher và mật khẩu.",
   "app_p2": "Tệp .kcal không mã hóa có thể mở bằng công cụ SQLite. Tệp mã hóa cần SQLCipher và mật khẩu. Dữ liệu được xử lý cục bộ, không có đo từ xa hay tự động tải lên. Kiểm tra cập nhật, tải xuống và các tính năng mạng bạn chọn sử dụng sẽ kết nối ra bên ngoài.",
-  "f6p": "Có thể chuyển đổi mọi giao diện ngay khi ứng dụng đang chạy. Dark, Light, Black, 98SE và Trash Polka đều có tám màu nhấn, tạo nên tổng cộng 49 diện mạo. Các phím tắt\nmột phím sẽ tự vô hiệu hóa khi bạn đang nhập vào một trường. Menu chủ đề cho phép bật hoặc tắt hạt phim."
+  "f6p": "Có thể chuyển đổi mọi giao diện ngay khi ứng dụng đang chạy. Dark, Light, Black, 98SE, Trash Polka và Exposure đều có tám màu nhấn, tạo nên tổng cộng 57 diện mạo. Các phím tắt\nmột phím sẽ tự vô hiệu hóa khi bạn đang nhập vào một trường. Menu chủ đề cho phép bật hoặc tắt hạt phim."
 });
 Object.assign(I18N["hu"], {
   "tag": "Naptár választható titkosítással, fiók és szinkronizálás nélkül.",
   "b2c": "A titkosítatlan .kcal fájlokat SQLite-eszközökkel lehet megnyitni. A titkosított fájlokhoz SQLCipher és a jelszó szükséges.",
   "tk_4": "A titkosítatlan .kcal fájlokat SQLite-eszközökkel lehet megnyitni. A titkosított fájlokhoz SQLCipher és a jelszó szükséges.",
   "app_p2": "A titkosítatlan .kcal fájlokat SQLite-eszközökkel lehet megnyitni. A titkosított fájlokhoz SQLCipher és a jelszó szükséges. Az adatok helyben dolgozódnak fel, telemetria és automatikus feltöltés nélkül. A frissítéskeresés, letöltés és választott hálózati funkciók külső kapcsolatokat létesítenek.",
-  "f6p": "Minden téma váltható futás közben. A Sötét, Világos, Fekete, a 98SE és a Trash Polka mindegyik nyolc hangsúlyos árnyalattal rendelkezik, így összesen 49 megjelenés érhető el. Egygombos\nparancsikonok, amelyek leállnak a mezőbe való beírás közben. A témamenüben be- és kikapcsolható a filmszemcsézettség."
+  "f6p": "Minden téma váltható futás közben. A Sötét, Világos, Fekete, a 98SE, a Trash Polka és az Exposure mindegyik nyolc hangsúlyos árnyalattal rendelkezik, így összesen 57 megjelenés érhető el. Egygombos\nparancsikonok, amelyek leállnak a mezőbe való beírás közben. A témamenüben be- és kikapcsolható a filmszemcsézettség."
 });
 Object.assign(I18N["es"], {
   "tag": "Un calendario con cifrado opcional, sin cuenta ni sincronización.",
   "b2c": "Los archivos .kcal sin cifrar se pueden abrir con herramientas SQLite. Los cifrados requieren SQLCipher y la contraseña.",
   "tk_4": "Los archivos .kcal sin cifrar se pueden abrir con herramientas SQLite. Los cifrados requieren SQLCipher y la contraseña.",
   "app_p2": "Los archivos .kcal sin cifrar se pueden abrir con herramientas SQLite. Los cifrados requieren SQLCipher y la contraseña. Los datos se procesan localmente, sin telemetría ni subidas automáticas. Las comprobaciones de actualizaciones, las descargas y las funciones de red que elijas usar hacen conexiones externas.",
-  "f6p": "Cada tema se cambia en marcha. Dark, Light, Black, 98SE y Trash Polka admiten ocho acentos cada uno, 49 aspectos en total. Atajos de una tecla que se apartan mientras escribes en un campo. El menú de temas permite activar o desactivar Grano de película."
+  "f6p": "Cada tema se cambia en marcha. Dark, Light, Black, 98SE, Trash Polka y Exposure admiten ocho acentos cada uno, 57 aspectos en total. Atajos de una tecla que se apartan mientras escribes en un campo. El menú de temas permite activar o desactivar Grano de película."
 });
 Object.assign(I18N["fr"], {
   "tag": "Un calendrier avec chiffrement facultatif, sans compte ni synchronisation.",
   "b2c": "Les fichiers .kcal non chiffrés s'ouvrent avec des outils SQLite. Les fichiers chiffrés nécessitent SQLCipher et le mot de passe.",
   "tk_4": "Les fichiers .kcal non chiffrés s'ouvrent avec des outils SQLite. Les fichiers chiffrés nécessitent SQLCipher et le mot de passe.",
   "app_p2": "Les fichiers .kcal non chiffrés s'ouvrent avec des outils SQLite. Les fichiers chiffrés nécessitent SQLCipher et le mot de passe. Les données sont traitées localement, sans télémétrie ni envoi automatique. Les recherches de mises à jour, téléchargements et fonctions réseau choisies établissent des connexions externes.",
-  "f6p": "Chaque thème se change en cours d'exécution. Dark, Light, Black, 98SE et Trash Polka prennent chacun huit accents, soit 49 apparences en tout. Des raccourcis à une touche qui s'effacent pendant que vous tapez dans un champ. Le menu des thèmes permet d'activer ou de désactiver le grain de film."
+  "f6p": "Chaque thème se change en cours d'exécution. Dark, Light, Black, 98SE, Trash Polka et Exposure prennent chacun huit accents, soit 57 apparences en tout. Des raccourcis à une touche qui s'effacent pendant que vous tapez dans un champ. Le menu des thèmes permet d'activer ou de désactiver le grain de film."
 });
 Object.assign(I18N["de"], {
   "tag": "Ein Kalender mit optionaler Verschlüsselung, ohne Konto und Synchronisierung.",
   "b2c": "Unverschlüsselte .kcal-Dateien lassen sich mit SQLite-Werkzeugen öffnen. Verschlüsselte Dateien erfordern SQLCipher und das Passwort.",
   "tk_4": "Unverschlüsselte .kcal-Dateien lassen sich mit SQLite-Werkzeugen öffnen. Verschlüsselte Dateien erfordern SQLCipher und das Passwort.",
   "app_p2": "Unverschlüsselte .kcal-Dateien lassen sich mit SQLite-Werkzeugen öffnen. Verschlüsselte Dateien erfordern SQLCipher und das Passwort. App-Daten werden lokal verarbeitet, ohne Telemetrie oder automatische Uploads. Updateprüfungen, Downloads und gewählte Netzwerkfunktionen stellen externe Verbindungen her.",
-  "f6p": "Jedes Design zur Laufzeit wechselbar. Dark, Light, Black, 98SE und Trash Polka tragen je acht Akzentfarben, also 49 Looks insgesamt. Einzeltasten-Kürzel, die pausieren, während Sie in ein Feld tippen. Im Themenmenü lässt sich Filmkorn ein- oder ausschalten."
+  "f6p": "Jedes Design zur Laufzeit wechselbar. Dark, Light, Black, 98SE, Trash Polka und Exposure tragen je acht Akzentfarben, also 57 Looks insgesamt. Einzeltasten-Kürzel, die pausieren, während Sie in ein Feld tippen. Im Themenmenü lässt sich Filmkorn ein- oder ausschalten."
 });
 Object.assign(I18N["cs"], {
   "tag": "Kalendář s volitelným šifrováním, bez účtu a synchronizace.",
   "b2c": "Nešifrované soubory .kcal lze otevřít nástroji SQLite. Šifrované soubory vyžadují SQLCipher a heslo.",
   "tk_4": "Nešifrované soubory .kcal lze otevřít nástroji SQLite. Šifrované soubory vyžadují SQLCipher a heslo.",
   "app_p2": "Nešifrované soubory .kcal lze otevřít nástroji SQLite. Šifrované soubory vyžadují SQLCipher a heslo. Data aplikace se zpracovávají místně, bez telemetrie a automatického odesílání. Kontroly aktualizací, stahování a zvolené síťové funkce navazují externí spojení.",
-  "f6p": "Každý motiv lze přepnout za běhu. Dark, Light, Black, 98SE a Trash Polka mají po osmi akcentových barvách, celkem 49 vzhledů. Jednoklávesové zkratky, které se odmlčí, když píšete do pole. Nabídka motivů umožňuje zapnout nebo vypnout filmové zrno."
+  "f6p": "Každý motiv lze přepnout za běhu. Dark, Light, Black, 98SE, Trash Polka a Exposure mají po osmi akcentových barvách, celkem 57 vzhledů. Jednoklávesové zkratky, které se odmlčí, když píšete do pole. Nabídka motivů umožňuje zapnout nebo vypnout filmové zrno."
 });
 Object.assign(I18N["tr"], {
   "tag": "İsteğe bağlı şifrelemeli, hesap ve eşitleme gerektirmeyen bir takvim.",
   "b2c": "Şifrelenmemiş .kcal dosyaları SQLite araçlarıyla açılabilir. Şifreli dosyalar SQLCipher ve parola gerektirir.",
   "tk_4": "Şifrelenmemiş .kcal dosyaları SQLite araçlarıyla açılabilir. Şifreli dosyalar SQLCipher ve parola gerektirir.",
   "app_p2": "Şifrelenmemiş .kcal dosyaları SQLite araçlarıyla açılabilir. Şifreli dosyalar SQLCipher ve parola gerektirir. Uygulama verileri telemetri ve otomatik yükleme olmadan yerel olarak işlenir. Güncelleme kontrolleri, indirmeler ve seçtiğiniz ağ özellikleri dış bağlantılar kurar.",
-  "f6p": "Her tema çalışırken değiştirilebilir; Dark, Light, Black, 98SE ve Trash Polka sekizer vurgu rengi taşır, toplam 49 görünüm. Bir alana yazarken kenara çekilen tek tuşlu kısayollar. Tema menüsünden Film Tanesi açılıp kapatılabilir."
+  "f6p": "Her tema çalışırken değiştirilebilir; Dark, Light, Black, 98SE, Trash Polka ve Exposure sekizer vurgu rengi taşır, toplam 57 görünüm. Bir alana yazarken kenara çekilen tek tuşlu kısayollar. Tema menüsünden Film Tanesi açılıp kapatılabilir."
 });
 Object.assign(I18N["ja"], {
   "tag": "暗号化を選べるカレンダー。アカウントや同期は不要です。",
   "b2c": "暗号化していない .kcal ファイルは SQLite ツールで開けます。暗号化したファイルには SQLCipher とパスワードが必要です。",
   "tk_4": "暗号化していない .kcal ファイルは SQLite ツールで開けます。暗号化したファイルには SQLCipher とパスワードが必要です。",
   "app_p2": "暗号化していない .kcal ファイルは SQLite ツールで開けます。暗号化したファイルには SQLCipher とパスワードが必要です。 データはローカルで処理し、テレメトリや自動アップロードは行いません。更新確認、ダウンロード、選択したネットワーク機能は外部と接続します。",
-  "f6p": "どのテーマも実行中に切り替え可能。Dark、Light、Black、98SE、Trash Polka はそれぞれ八色のアクセントを持ち、合計 49 通り。入力中は遠慮するワンキーショートカット。 テーマメニューでフィルムグレインをオンまたはオフにできます。"
+  "f6p": "どのテーマも実行中に切り替え可能。Dark、Light、Black、98SE、Trash Polka、Exposure はそれぞれ八色のアクセントを持ち、合計 57 通り。入力中は遠慮するワンキーショートカット。 テーマメニューでフィルムグレインをオンまたはオフにできます。"
 });
 Object.assign(I18N["pl"], {
   "tag": "Kalendarz z opcjonalnym szyfrowaniem, bez konta i synchronizacji.",
   "b2c": "Niezaszyfrowane pliki .kcal można otworzyć narzędziami SQLite. Zaszyfrowane wymagają SQLCipher i hasła.",
   "tk_4": "Niezaszyfrowane pliki .kcal można otworzyć narzędziami SQLite. Zaszyfrowane wymagają SQLCipher i hasła.",
   "app_p2": "Niezaszyfrowane pliki .kcal można otworzyć narzędziami SQLite. Zaszyfrowane wymagają SQLCipher i hasła. Dane są przetwarzane lokalnie, bez telemetrii i automatycznego wysyłania. Sprawdzanie aktualizacji, pobieranie i wybrane funkcje sieciowe nawiązują połączenia zewnętrzne.",
-  "f6p": "Każdy motyw przełączysz w trakcie działania. Dark, Light, Black, 98SE i Trash Polka mają po osiem kolorów akcentu, łącznie 49 wyglądów. Skróty jednym klawiszem, które ustępują, gdy piszesz w polu. Menu motywów pozwala włączyć lub wyłączyć ziarno filmowe."
+  "f6p": "Każdy motyw przełączysz w trakcie działania. Dark, Light, Black, 98SE, Trash Polka i Exposure mają po osiem kolorów akcentu, łącznie 57 wyglądów. Skróty jednym klawiszem, które ustępują, gdy piszesz w polu. Menu motywów pozwala włączyć lub wyłączyć ziarno filmowe."
 });
 Object.assign(I18N["bn"], {
   "tag": "ঐচ্ছিক এনক্রিপশনসহ ক্যালেন্ডার, অ্যাকাউন্ট বা সিঙ্ক ছাড়াই।",
   "b2c": "এনক্রিপ্ট না করা .kcal ফাইল SQLite টুল দিয়ে খোলা যায়। এনক্রিপ্ট করা ফাইলে SQLCipher ও পাসওয়ার্ড প্রয়োজন।",
   "tk_4": "এনক্রিপ্ট না করা .kcal ফাইল SQLite টুল দিয়ে খোলা যায়। এনক্রিপ্ট করা ফাইলে SQLCipher ও পাসওয়ার্ড প্রয়োজন।",
   "app_p2": "এনক্রিপ্ট না করা .kcal ফাইল SQLite টুল দিয়ে খোলা যায়। এনক্রিপ্ট করা ফাইলে SQLCipher ও পাসওয়ার্ড প্রয়োজন। অ্যাপের ডেটা স্থানীয়ভাবে প্রক্রিয়াকৃত হয়, টেলিমেট্রি বা স্বয়ংক্রিয় আপলোড নেই। আপডেট পরীক্ষা, ডাউনলোড ও আপনার নির্বাচিত নেটওয়ার্ক সুবিধা বাইরের সংযোগ করে।",
-  "f6p": "প্রতিটি থিম চলন্ত অবস্থায় বদলানো যায়, পাঁচটিতে (Dark, Light, Black, 98SE ও Trash Polka) আটটি করে অ্যাকসেন্ট রঙ, তাই মোট 49টি চেহারা। এক-কী শর্টকাট, যা ফিল্ডে টাইপ করার সময় সরে দাঁড়ায়। থিম মেনু থেকে ফিল্ম গ্রেইন চালু বা বন্ধ করা যায়।"
+  "f6p": "প্রতিটি থিম চলন্ত অবস্থায় বদলানো যায়, ছয়টিতে (Dark, Light, Black, 98SE, Trash Polka ও Exposure) আটটি করে অ্যাকসেন্ট রঙ, তাই মোট 57টি চেহারা। এক-কী শর্টকাট, যা ফিল্ডে টাইপ করার সময় সরে দাঁড়ায়। থিম মেনু থেকে ফিল্ম গ্রেইন চালু বা বন্ধ করা যায়।"
 });
 Object.assign(I18N["zh-CN"], {
   "tag": "可选择加密的日历，不需要账户或同步。",
   "b2c": "未加密的 .kcal 文件可用 SQLite 工具打开。加密文件需要 SQLCipher 和密码。",
   "tk_4": "未加密的 .kcal 文件可用 SQLite 工具打开。加密文件需要 SQLCipher 和密码。",
   "app_p2": "未加密的 .kcal 文件可用 SQLite 工具打开。加密文件需要 SQLCipher 和密码。 数据在本地处理，不发送遥测数据，也不会自动上传。更新检查、下载和您选用的网络功能会建立外部连接。",
-  "f6p": "每套主题运行中即可切换。Dark、Light、Black、98SE 和 Trash Polka 各有八种强调色，共 49 种外观。单键快捷键在你输入时自动避让。 主题菜单可开启或关闭胶片颗粒。"
+  "f6p": "每套主题运行中即可切换。Dark、Light、Black、98SE、Trash Polka 和 Exposure 各有八种强调色，共 57 种外观。单键快捷键在你输入时自动避让。 主题菜单可开启或关闭胶片颗粒。"
 });
 Object.assign(I18N["zh-TW"], {
   "tag": "可選擇加密的行事曆，不需要帳戶或同步。",
   "b2c": "未加密的 .kcal 檔案可用 SQLite 工具開啟。加密檔案需要 SQLCipher 和密碼。",
   "tk_4": "未加密的 .kcal 檔案可用 SQLite 工具開啟。加密檔案需要 SQLCipher 和密碼。",
   "app_p2": "未加密的 .kcal 檔案可用 SQLite 工具開啟。加密檔案需要 SQLCipher 和密碼。 資料在本機處理，不傳送遙測資料，也不會自動上傳。更新檢查、下載和您選用的網路功能會建立外部連線。",
-  "f6p": "每套主題執行中即可切換。Dark、Light、Black、98SE 和 Trash Polka 各有八種強調色，共 49 種外觀。單鍵快速鍵在你輸入時自動讓開。 主題選單可開啟或關閉膠片顆粒。"
+  "f6p": "每套主題執行中即可切換。Dark、Light、Black、98SE、Trash Polka 和 Exposure 各有八種強調色，共 57 種外觀。單鍵快速鍵在你輸入時自動讓開。 主題選單可開啟或關閉膠片顆粒。"
 });
 Object.assign(I18N["it"], {
   "tag": "Un calendario con cifratura facoltativa, senza account né sincronizzazione.",
   "b2c": "I file .kcal non cifrati si aprono con strumenti SQLite. I file cifrati richiedono SQLCipher e la password.",
   "tk_4": "I file .kcal non cifrati si aprono con strumenti SQLite. I file cifrati richiedono SQLCipher e la password.",
   "app_p2": "I file .kcal non cifrati si aprono con strumenti SQLite. I file cifrati richiedono SQLCipher e la password. I dati sono elaborati localmente, senza telemetria o caricamenti automatici. I controlli degli aggiornamenti, i download e le funzioni di rete scelte effettuano connessioni esterne.",
-  "f6p": "Ogni tema si cambia mentre l'app è in esecuzione. Scuro, Chiaro, Nero, 98SE e Trash Polka prendono ciascuno otto tinte di accento, quindi 49 aspetti in tutto. Scorciatoie\na tasto singolo che si fermano mentre scrivi in un campo. Il menu dei temi permette di attivare o disattivare la grana della pellicola."
+  "f6p": "Ogni tema si cambia mentre l'app è in esecuzione. Scuro, Chiaro, Nero, 98SE, Trash Polka ed Exposure prendono ciascuno otto tinte di accento, quindi 57 aspetti in tutto. Scorciatoie\na tasto singolo che si fermano mentre scrivi in un campo. Il menu dei temi permette di attivare o disattivare la grana della pellicola."
 });
 Object.assign(I18N["ru"], {
   "tag": "Календарь с необязательным шифрованием, без аккаунта и синхронизации.",
   "b2c": "Незашифрованные файлы .kcal можно открыть инструментами SQLite. Зашифрованные требуют SQLCipher и пароль.",
   "tk_4": "Незашифрованные файлы .kcal можно открыть инструментами SQLite. Зашифрованные требуют SQLCipher и пароль.",
   "app_p2": "Незашифрованные файлы .kcal можно открыть инструментами SQLite. Зашифрованные требуют SQLCipher и пароль. Данные обрабатываются локально, без телеметрии и автоматической отправки. Проверки обновлений, загрузки и выбранные сетевые функции создают внешние соединения.",
-  "f6p": "Любую тему можно сменить на ходу. Тёмная, Светлая, Чёрная, 98SE и Trash Polka берут по восемь оттенков акцента, так что всего получается 49 видов. Сочетания\nиз одной клавиши, которые отступают, пока вы печатаете в поле. В меню тем можно включить или выключить зернистость плёнки."
+  "f6p": "Любую тему можно сменить на ходу. Тёмная, Светлая, Чёрная, 98SE, Trash Polka и Exposure берут по восемь оттенков акцента, так что всего получается 57 видов. Сочетания\nиз одной клавиши, которые отступают, пока вы печатаете в поле. В меню тем можно включить или выключить зернистость плёнки."
 });
 Object.assign(I18N["kk"], {
   "tag": "Қосымша шифрлауы бар, тіркелгісіз және синхрондаусыз күнтізбе.",
   "b2c": "Шифрланбаған .kcal файлдарын SQLite құралдарымен ашуға болады. Шифрланған файлдарға SQLCipher және құпиясөз қажет.",
   "tk_4": "Шифрланбаған .kcal файлдарын SQLite құралдарымен ашуға болады. Шифрланған файлдарға SQLCipher және құпиясөз қажет.",
   "app_p2": "Шифрланбаған .kcal файлдарын SQLite құралдарымен ашуға болады. Шифрланған файлдарға SQLCipher және құпиясөз қажет. Қолданба деректері телеметриясыз және автоматты жүктеп жіберусіз жергілікті өңделеді. Жаңарту тексерулері, жүктеп алулар және таңдалған желілік мүмкіндіктер сыртқы байланыстар орнатады.",
-  "f6p": "Әр тақырыпты жұмыс кезінде ауыстыруға болады. Қараңғы, Ашық, Қара, 98SE және Trash Polka сегіз акцент реңкінен алады, сондықтан барлығы 49 түр шығады. Өрісте теріп\nотырғанда әрекет етпейтін жалғыз пернелік тіркесімдер. Тақырыптар мәзірінде пленка түйіршігін қосуға немесе өшіруге болады."
+  "f6p": "Әр тақырыпты жұмыс кезінде ауыстыруға болады. Қараңғы, Ашық, Қара, 98SE, Trash Polka және Exposure сегіз акцент реңкінен алады, сондықтан барлығы 57 түр шығады. Өрісте теріп\nотырғанда әрекет етпейтін жалғыз пернелік тіркесімдер. Тақырыптар мәзірінде пленка түйіршігін қосуға немесе өшіруге болады."
 });
 Object.assign(I18N["uk"], {
   "tag": "Календар із необов'язковим шифруванням, без облікового запису й синхронізації.",
   "b2c": "Незашифровані файли .kcal можна відкрити інструментами SQLite. Зашифровані потребують SQLCipher і пароля.",
   "tk_4": "Незашифровані файли .kcal можна відкрити інструментами SQLite. Зашифровані потребують SQLCipher і пароля.",
   "app_p2": "Незашифровані файли .kcal можна відкрити інструментами SQLite. Зашифровані потребують SQLCipher і пароля. Дані обробляються локально, без телеметрії й автоматичного надсилання. Перевірки оновлень, завантаження й вибрані мережеві функції створюють зовнішні з'єднання.",
-  "f6p": "Будь-яку тему можна змінити на ходу. Темна, Світла, Чорна, 98SE та Trash Polka беруть по вісім відтінків акценту, тож загалом виходить 49 виглядів. Комбінації\nз однієї клавіші, які відступають, поки ви друкуєте в полі. У меню тем можна ввімкнути або вимкнути зернистість плівки."
+  "f6p": "Будь-яку тему можна змінити на ходу. Темна, Світла, Чорна, 98SE, Trash Polka та Exposure беруть по вісім відтінків акценту, тож загалом виходить 57 виглядів. Комбінації\nз однієї клавіші, які відступають, поки ви друкуєте в полі. У меню тем можна ввімкнути або вимкнути зернистість плівки."
 });
 Object.assign(I18N["nb"], {
   "tag": "En kalender med valgfri kryptering, uten konto eller synkronisering.",
   "b2c": "Ukrypterte .kcal-filer kan åpnes med SQLite-verktøy. Krypterte filer krever SQLCipher og passordet.",
   "tk_4": "Ukrypterte .kcal-filer kan åpnes med SQLite-verktøy. Krypterte filer krever SQLCipher og passordet.",
   "app_p2": "Ukrypterte .kcal-filer kan åpnes med SQLite-verktøy. Krypterte filer krever SQLCipher og passordet. Appdata behandles lokalt, uten telemetri eller automatisk opplasting. Oppdateringssjekker, nedlastinger og nettverksfunksjoner du velger å bruke, oppretter eksterne forbindelser.",
-  "f6p": "Hvert tema kan byttes mens appen kjører. Mørk, Lys, Svart, 98SE og Trash Polka tar hver åtte aksentfarger, så det blir 49 utseender til sammen. Hurtigtaster med én tast som holder seg unna mens du skriver i et felt. Temamenyen kan slå filmkorn av eller på."
+  "f6p": "Hvert tema kan byttes mens appen kjører. Mørk, Lys, Svart, 98SE, Trash Polka og Exposure tar hver åtte aksentfarger, så det blir 57 utseender til sammen. Hurtigtaster med én tast som holder seg unna mens du skriver i et felt. Temamenyen kan slå filmkorn av eller på."
 });
 Object.assign(I18N["pt"], {
   "tag": "Um calendário com criptografia opcional, sem conta nem sincronização.",
   "b2c": "Arquivos .kcal sem criptografia podem ser abertos com ferramentas SQLite. Os criptografados exigem SQLCipher e a senha.",
   "tk_4": "Arquivos .kcal sem criptografia podem ser abertos com ferramentas SQLite. Os criptografados exigem SQLCipher e a senha.",
   "app_p2": "Arquivos .kcal sem criptografia podem ser abertos com ferramentas SQLite. Os criptografados exigem SQLCipher e a senha. Os dados são processados localmente, sem telemetria nem envios automáticos. Verificações de atualização, downloads e funções de rede escolhidas fazem conexões externas.",
-  "f6p": "Todos os temas podem ser trocados com o aplicativo em uso. Escuro, Claro, Preto, 98SE e Trash Polka aceitam oito tons de destaque cada, somando 49 visuais. Atalhos de tecla única\nque se desativam enquanto você digita em um campo. O menu de temas permite ativar ou desativar o grão de filme."
+  "f6p": "Todos os temas podem ser trocados com o aplicativo em uso. Escuro, Claro, Preto, 98SE, Trash Polka e Exposure aceitam oito tons de destaque cada, somando 57 visuais. Atalhos de tecla única\nque se desativam enquanto você digita em um campo. O menu de temas permite ativar ou desativar o grão de filme."
 });
 if (I18N["en"]) Object.assign(I18N["en"], { "tk_film_grain": "Film Grain" });
 if (I18N["vi"]) Object.assign(I18N["vi"], { "tk_film_grain": "Hạt phim" });
@@ -3862,7 +3862,7 @@ Object.assign(I18N["vi"], {
   "kd_shot_8": "Đã xóa gần đây, giao diện Greed: mọi thứ đã xóa trong 30 ngày qua, khôi phục bằng một cú nhấp",
   "kd_shot_9": "Killendars, giao diện Sepulchre: mọi tệp lịch trong thư mục, kèm bản sao lưu tự động gần nhất",
   "kd_shot_10": "Cài đặt ngày, giao diện Malaise: ngày và giờ làm việc, lịch ngày lễ và múi giờ thứ hai",
-  "kd_shot_11": "Giao diện, Black với màu nhấn xanh ngọc: mười bốn giao diện, màu nhấn và Film Grain",
+  "kd_shot_11": "Giao diện, Black với màu nhấn xanh ngọc: mười lăm giao diện, màu nhấn và Film Grain",
   "kd_shot_12": "Một tháng được in: cuộc hẹn theo màu danh mục, chú giải màu ở trên cùng",
   "ui_theme": "Giao diện",
   "ui_choose_theme": "Chọn giao diện",
@@ -3957,7 +3957,7 @@ Object.assign(I18N["hu"], {
   "kd_shot_8": "Nemrég törölt, Greed téma: minden, ami az elmúlt 30 napban törlődött, egy kattintással visszaállítható",
   "kd_shot_9": "Killendars, Sepulchre téma: a mappa minden naptárfájlja a legutóbbi automatikus biztonsági mentésével",
   "kd_shot_10": "Dátumbeállítások, Malaise téma: munkanapok és munkaidő, az ünnepnaptár és egy második időzóna",
-  "kd_shot_11": "Témák, Black téma kékeszöld kiemeléssel: tizennégy téma, kiemelőszínek és Film Grain",
+  "kd_shot_11": "Témák, Black téma kékeszöld kiemeléssel: tizenöt téma, kiemelőszínek és Film Grain",
   "kd_shot_12": "Egy kinyomtatott hónap: a találkozók a kategóriájuk színében, felül a színmagyarázattal",
   "ui_theme": "Téma",
   "ui_choose_theme": "Téma kiválasztása",
@@ -4052,7 +4052,7 @@ Object.assign(I18N["es"], {
   "kd_shot_8": "Eliminados recientemente, tema Greed: todo lo eliminado en los últimos 30 días, con un clic para restaurarlo",
   "kd_shot_9": "Killendars, tema Sepulchre: cada archivo de calendario de la carpeta, con su última copia de seguridad automática",
   "kd_shot_10": "Ajustes de fecha, tema Malaise: días y horas de trabajo, el calendario de festivos y una segunda zona horaria",
-  "kd_shot_11": "Temas, tema Black con acento verde azulado: catorce temas, acentos y Film Grain",
+  "kd_shot_11": "Temas, tema Black con acento verde azulado: quince temas, acentos y Film Grain",
   "kd_shot_12": "Un mes impreso: las citas en los colores de su categoría, con la leyenda de colores arriba",
   "ui_theme": "Tema",
   "ui_choose_theme": "Elegir tema",
@@ -4147,7 +4147,7 @@ Object.assign(I18N["fr"], {
   "kd_shot_8": "Supprimés récemment, thème Greed : tout ce qui a été supprimé ces 30 derniers jours, restauré en un clic",
   "kd_shot_9": "Killendars, thème Sepulchre : chaque fichier de calendrier du dossier, avec sa dernière sauvegarde automatique",
   "kd_shot_10": "Réglages de date, thème Malaise : jours et heures de travail, le calendrier des jours fériés et un second fuseau horaire",
-  "kd_shot_11": "Thèmes, thème Black avec accent sarcelle : quatorze thèmes, des accents et Film Grain",
+  "kd_shot_11": "Thèmes, thème Black avec accent sarcelle : quinze thèmes, des accents et Film Grain",
   "kd_shot_12": "Un mois imprimé : les rendez-vous aux couleurs de leur catégorie, avec la légende en haut",
   "ui_theme": "Thème",
   "ui_choose_theme": "Choisir un thème",
@@ -4242,7 +4242,7 @@ Object.assign(I18N["de"], {
   "kd_shot_8": "Zuletzt gelöscht, Design Greed: alles, was in den letzten 30 Tagen gelöscht wurde, mit einem Klick wiederhergestellt",
   "kd_shot_9": "Killendars, Design Sepulchre: jede Kalenderdatei im Ordner mit ihrer letzten automatischen Sicherung",
   "kd_shot_10": "Datumseinstellungen, Design Malaise: Arbeitstage und -zeiten, der Feiertagskalender und eine zweite Zeitzone",
-  "kd_shot_11": "Designs, Design Black mit blaugrünem Akzent: vierzehn Designs, Akzente und Film Grain",
+  "kd_shot_11": "Designs, Design Black mit blaugrünem Akzent: fünfzehn Designs, Akzente und Film Grain",
   "kd_shot_12": "Ein gedruckter Monat: Termine in ihren Kategoriefarben mit der Farblegende oben",
   "ui_theme": "Design",
   "ui_choose_theme": "Design wählen",
@@ -4337,7 +4337,7 @@ Object.assign(I18N["cs"], {
   "kd_shot_8": "Nedávno smazané, motiv Greed: vše smazané za posledních 30 dní, obnovení jedním kliknutím",
   "kd_shot_9": "Killendars, motiv Sepulchre: každý soubor kalendáře ve složce s poslední automatickou zálohou",
   "kd_shot_10": "Nastavení data, motiv Malaise: pracovní dny a hodiny, kalendář svátků a druhé časové pásmo",
-  "kd_shot_11": "Motivy, motiv Black s modrozeleným akcentem: čtrnáct motivů, akcenty a Film Grain",
+  "kd_shot_11": "Motivy, motiv Black s modrozeleným akcentem: patnáct motivů, akcenty a Film Grain",
   "kd_shot_12": "Vytištěný měsíc: schůzky v barvách svých kategorií s legendou barev nahoře",
   "ui_theme": "Motiv",
   "ui_choose_theme": "Vybrat motiv",
@@ -4432,7 +4432,7 @@ Object.assign(I18N["tr"], {
   "kd_shot_8": "Son silinenler, Greed teması: son 30 günde silinen her şey, tek tıkla geri yüklenir",
   "kd_shot_9": "Killendars, Sepulchre teması: klasördeki her takvim dosyası ve son otomatik yedeği",
   "kd_shot_10": "Tarih ayarları, Malaise teması: çalışma günleri ve saatleri, tatil takvimi ve ikinci bir saat dilimi",
-  "kd_shot_11": "Temalar, deniz mavisi vurgulu Black teması: on dört tema, vurgu renkleri ve Film Grain",
+  "kd_shot_11": "Temalar, deniz mavisi vurgulu Black teması: on beş tema, vurgu renkleri ve Film Grain",
   "kd_shot_12": "Yazdırılmış bir ay: randevular kategori renklerinde, renk açıklaması üstte",
   "ui_theme": "Tema",
   "ui_choose_theme": "Tema seç",
@@ -4527,7 +4527,7 @@ Object.assign(I18N["ja"], {
   "kd_shot_8": "最近削除した項目、Greed テーマ：過去 30 日間に削除したものを 1 クリックで復元",
   "kd_shot_9": "Killendars、Sepulchre テーマ：フォルダー内のすべてのカレンダーファイルと最新の自動バックアップ",
   "kd_shot_10": "日付の設定、Malaise テーマ：勤務日と勤務時間、祝日カレンダー、2 つ目のタイムゾーン",
-  "kd_shot_11": "テーマ、ティールアクセントの Black テーマ：14 のテーマ、アクセント、Film Grain",
+  "kd_shot_11": "テーマ、ティールアクセントの Black テーマ：15 のテーマ、アクセント、Film Grain",
   "kd_shot_12": "印刷した月：予定はカテゴリの色で、上部に色の凡例",
   "ui_theme": "テーマ",
   "ui_choose_theme": "テーマを選択",
@@ -4622,7 +4622,7 @@ Object.assign(I18N["pl"], {
   "kd_shot_8": "Ostatnio usunięte, motyw Greed: wszystko usunięte w ciągu ostatnich 30 dni, przywracane jednym kliknięciem",
   "kd_shot_9": "Killendars, motyw Sepulchre: każdy plik kalendarza w folderze z jego ostatnią automatyczną kopią zapasową",
   "kd_shot_10": "Ustawienia daty, motyw Malaise: dni i godziny pracy, kalendarz świąt i druga strefa czasowa",
-  "kd_shot_11": "Motywy, motyw Black z morskim akcentem: czternaście motywów, akcenty i Film Grain",
+  "kd_shot_11": "Motywy, motyw Black z morskim akcentem: piętnaście motywów, akcenty i Film Grain",
   "kd_shot_12": "Wydrukowany miesiąc: spotkania w kolorach swoich kategorii, z legendą kolorów u góry",
   "ui_theme": "Motyw",
   "ui_choose_theme": "Wybierz motyw",
@@ -4717,7 +4717,7 @@ Object.assign(I18N["bn"], {
   "kd_shot_8": "সম্প্রতি মুছে ফেলা, Greed থিম: গত ৩০ দিনে মোছা সবকিছু, এক ক্লিকে ফিরিয়ে আনুন",
   "kd_shot_9": "Killendars, Sepulchre থিম: ফোল্ডারের প্রতিটি ক্যালেন্ডার ফাইল, তার সর্বশেষ স্বয়ংক্রিয় ব্যাকআপসহ",
   "kd_shot_10": "তারিখ সেটিংস, Malaise থিম: কাজের দিন ও সময়, ছুটির ক্যালেন্ডার এবং দ্বিতীয় সময় অঞ্চল",
-  "kd_shot_11": "থিম, টিল অ্যাকসেন্টসহ Black থিম: চোদ্দটি থিম, অ্যাকসেন্ট এবং Film Grain",
+  "kd_shot_11": "থিম, টিল অ্যাকসেন্টসহ Black থিম: পনেরোটি থিম, অ্যাকসেন্ট এবং Film Grain",
   "kd_shot_12": "একটি মুদ্রিত মাস: অ্যাপয়েন্টমেন্ট তাদের বিভাগের রঙে, উপরে রঙের ব্যাখ্যা",
   "ui_theme": "থিম",
   "ui_choose_theme": "থিম বাছুন",
@@ -4812,7 +4812,7 @@ Object.assign(I18N["zh-CN"], {
   "kd_shot_8": "最近删除，Greed 主题：过去 30 天内删除的内容，单击即可恢复",
   "kd_shot_9": "Killendars，Sepulchre 主题：文件夹中的每个日历文件及其最近一次自动备份",
   "kd_shot_10": "日期设置，Malaise 主题：工作日和工作时间、节假日日历以及第二时区",
-  "kd_shot_11": "主题，带青色强调色的 Black 主题：十四种主题、强调色和 Film Grain",
+  "kd_shot_11": "主题，带青色强调色的 Black 主题：十五种主题、强调色和 Film Grain",
   "kd_shot_12": "打印的月份：约会以其类别颜色显示，顶部有颜色图例",
   "ui_theme": "主题",
   "ui_choose_theme": "选择主题",
@@ -4907,7 +4907,7 @@ Object.assign(I18N["zh-TW"], {
   "kd_shot_8": "最近刪除，Greed 主題：過去 30 天內刪除的項目，按一下即可還原",
   "kd_shot_9": "Killendars，Sepulchre 主題：資料夾中的每個行事曆檔案及其最近一次自動備份",
   "kd_shot_10": "日期設定，Malaise 主題：工作日與工作時間、假日行事曆以及第二時區",
-  "kd_shot_11": "主題，搭配藍綠色強調色的 Black 主題：十四種主題、強調色與 Film Grain",
+  "kd_shot_11": "主題，搭配藍綠色強調色的 Black 主題：十五種主題、強調色與 Film Grain",
   "kd_shot_12": "列印的月份：約會以其類別顏色顯示，頂端附有顏色圖例",
   "ui_theme": "主題",
   "ui_choose_theme": "選擇主題",
@@ -5002,7 +5002,7 @@ Object.assign(I18N["it"], {
   "kd_shot_8": "Eliminati di recente, tema Greed: tutto ciò che è stato eliminato negli ultimi 30 giorni, ripristinabile con un clic",
   "kd_shot_9": "Killendars, tema Sepulchre: ogni file di calendario nella cartella, con il suo ultimo backup automatico",
   "kd_shot_10": "Impostazioni data, tema Malaise: giorni e orari di lavoro, il calendario delle festività e un secondo fuso orario",
-  "kd_shot_11": "Temi, tema Black con accento verde acqua: quattordici temi, accenti e Film Grain",
+  "kd_shot_11": "Temi, tema Black con accento verde acqua: quindici temi, accenti e Film Grain",
   "kd_shot_12": "Un mese stampato: appuntamenti nei colori della loro categoria, con la legenda dei colori in alto",
   "ui_theme": "Tema",
   "ui_choose_theme": "Scegli tema",
@@ -5097,7 +5097,7 @@ Object.assign(I18N["ru"], {
   "kd_shot_8": "Недавно удалённые, тема Greed: всё, что удалено за последние 30 дней, восстанавливается одним щелчком",
   "kd_shot_9": "Killendars, тема Sepulchre: каждый файл календаря в папке с его последней автоматической резервной копией",
   "kd_shot_10": "Настройки даты, тема Malaise: рабочие дни и часы, календарь праздников и второй часовой пояс",
-  "kd_shot_11": "Темы, тема Black с бирюзовым акцентом: четырнадцать тем, акценты и Film Grain",
+  "kd_shot_11": "Темы, тема Black с бирюзовым акцентом: пятнадцать тем, акценты и Film Grain",
   "kd_shot_12": "Напечатанный месяц: встречи в цветах своих категорий, вверху легенда цветов",
   "ui_theme": "Тема",
   "ui_choose_theme": "Выбрать тему",
@@ -5192,7 +5192,7 @@ Object.assign(I18N["kk"], {
   "kd_shot_8": "Жақында жойылғандар, Greed тақырыбы: соңғы 30 күнде жойылғанның бәрі, бір шертумен қалпына келеді",
   "kd_shot_9": "Killendars, Sepulchre тақырыбы: қалтадағы әр күнтізбе файлы және оның соңғы автоматты сақтық көшірмесі",
   "kd_shot_10": "Күн параметрлері, Malaise тақырыбы: жұмыс күндері мен сағаттары, мереке күнтізбесі және екінші уақыт белдеуі",
-  "kd_shot_11": "Тақырыптар, көгілдір-жасыл екпінді Black тақырыбы: он төрт тақырып, екпін түстері және Film Grain",
+  "kd_shot_11": "Тақырыптар, көгілдір-жасыл екпінді Black тақырыбы: он бес тақырып, екпін түстері және Film Grain",
   "kd_shot_12": "Басып шығарылған ай: кездесулер санат түстерімен, жоғарыда түс түсіндірмесі",
   "ui_theme": "Тақырып",
   "ui_choose_theme": "Тақырып таңдау",
@@ -5287,7 +5287,7 @@ Object.assign(I18N["uk"], {
   "kd_shot_8": "Нещодавно видалені, тема Greed: усе, що видалено за останні 30 днів, відновлюється одним клацанням",
   "kd_shot_9": "Killendars, тема Sepulchre: кожен файл календаря в папці з його останньою автоматичною резервною копією",
   "kd_shot_10": "Налаштування дати, тема Malaise: робочі дні та години, календар свят і другий часовий пояс",
-  "kd_shot_11": "Теми, тема Black з бірюзовим акцентом: чотирнадцять тем, акценти та Film Grain",
+  "kd_shot_11": "Теми, тема Black з бірюзовим акцентом: п'ятнадцять тем, акценти та Film Grain",
   "kd_shot_12": "Надрукований місяць: зустрічі в кольорах своїх категорій, угорі легенда кольорів",
   "ui_theme": "Тема",
   "ui_choose_theme": "Обрати тему",
@@ -5382,7 +5382,7 @@ Object.assign(I18N["nb"], {
   "kd_shot_8": "Nylig slettet, Greed-tema: alt som er slettet de siste 30 dagene, gjenopprettes med ett klikk",
   "kd_shot_9": "Killendars, Sepulchre-tema: hver kalenderfil i mappen, med siste automatiske sikkerhetskopi",
   "kd_shot_10": "Datoinnstillinger, Malaise-tema: arbeidsdager og arbeidstid, helligdagskalenderen og en ekstra tidssone",
-  "kd_shot_11": "Temaer, Black-tema med blågrønn aksent: fjorten temaer, aksenter og Film Grain",
+  "kd_shot_11": "Temaer, Black-tema med blågrønn aksent: femten temaer, aksenter og Film Grain",
   "kd_shot_12": "En utskrevet måned: avtaler i kategorifargene sine, med fargeforklaringen øverst",
   "ui_theme": "Tema",
   "ui_choose_theme": "Velg tema",
@@ -5477,7 +5477,7 @@ Object.assign(I18N["pt"], {
   "kd_shot_8": "Excluídos recentemente, tema Greed: tudo o que foi excluído nos últimos 30 dias, restaurado com um clique",
   "kd_shot_9": "Killendars, tema Sepulchre: cada arquivo de calendário da pasta, com seu último backup automático",
   "kd_shot_10": "Configurações de data, tema Malaise: dias e horários de trabalho, o calendário de feriados e um segundo fuso horário",
-  "kd_shot_11": "Temas, tema Black com destaque azul-petróleo: catorze temas, destaques e Film Grain",
+  "kd_shot_11": "Temas, tema Black com destaque azul-petróleo: quinze temas, destaques e Film Grain",
   "kd_shot_12": "Um mês impresso: compromissos nas cores de suas categorias, com a legenda de cores no topo",
   "ui_theme": "Tema",
   "ui_choose_theme": "Escolher tema",
@@ -5550,7 +5550,7 @@ I18N.sl = {
   "b3a": "Mesec, teden, dan in dnevni red s skupnimi gumbi za prejšnje obdobje, naslednje obdobje in danes.",
   "b3b": "Prekrivajoči se dogodki so prikazani drug ob drugem in nikoli skriti.",
   "b3c": "Lastne <b>barvne kategorije</b> obarvajo dogodke v vseh pogledih.",
-  "b3d": "Štirinajst tem, dvaindvajset jezikov in bližnjice z eno tipko.",
+  "b3d": "Petnajst tem, dvaindvajset jezikov in bližnjice z eno tipko.",
   "dlwin": "Prenesi za Windows",
   "note": "Namesti ali zaženi v prenosnem načinu. Brezplačno, odprtokodno, GPLv3.<br/>Brez računa, naročnine in storitve za sinhronizacijo.<br/>Brez pošiljanja telemetrije in brez oglasov. Za vedno.",
   "f1h": "Mesec, teden, dan, dnevni red",
@@ -5563,8 +5563,8 @@ I18N.sl = {
   "f4p": "SQLCipher šifrira shranjene podatke z AES-256, HMAC-SHA512 za vsako stran in lastno izpeljavo ključa.\nŠifriranje je izbirno; brez gesla datoteka ostane navadna zbirka SQLite.",
   "f5h": "Uvoz in izvoz iCalendar",
   "f5p": "Uvoz in izvoz sta napisana neposredno po RFC 5545 z Killendarjevim lastnim razčlenjevalnikom. Kategorije se\nv obeh smereh prenašajo skupaj z dogodkom. Uvoz in izvoz <code>.ics</code>",
-  "f6h": "Štirinajst tem, dvaindvajset jezikov",
-  "f6p": "Vse teme lahko zamenjaš med delovanjem. Temna, Svetla, Črna, 98SE in Trash Polka ponujajo po osem poudarjenih barv, skupaj torej 49 videzov. Bližnjice z eno tipko\nmed vnosom besedila ne delujejo. V meniju tem lahko vklopiš ali izklopiš filmsko zrnatost.",
+  "f6h": "Petnajst tem, dvaindvajset jezikov",
+  "f6p": "Vse teme lahko zamenjaš med delovanjem. Temna, Svetla, Črna, 98SE, Trash Polka in Exposure ponujajo po osem poudarjenih barv, skupaj torej 57 videzov. Bližnjice z eno tipko\nmed vnosom besedila ne delujejo. V meniju tem lahko vklopiš ali izklopiš filmsko zrnatost.",
   "f7h": "Prenosen ali nameščen",
   "f7p": "Zaženi ga s ključka USB ali ga namesti za svoj račun oziroma vse uporabnike računalnika.\nKoledar lahko hraniš ob izvršljivi datoteki za samostojno prenosno kopijo. Podprta je tiha namestitev za winget, Chocolatey in RMM.",
   "f8h": "Podpisan in preverljiv",
@@ -5578,7 +5578,7 @@ I18N.sl = {
   "app_h": "Program",
   "app_p1": "<b>Killendar</b> je koledar za Windows, ki je na voljo kot ena samostojna izvršljiva datoteka. Namesti ga ali zaženi v prenosnem načinu. Brez registracije storitve, računa in naročnine. Nekomu predaš datoteko .exe in že ima koledar.",
   "app_p2": "Nešifrirane datoteke .kcal lahko odpreš z orodji SQLite. Šifrirane datoteke zahtevajo SQLCipher in geslo. Program podatke obdeluje lokalno, brez telemetrije in samodejnega nalaganja. Preverjanje posodobitev, prenosi in omrežne funkcije, ki jih sam izbereš, vzpostavljajo zunanje povezave.",
-  "app_p3": "Ponuja mesečni, tedenski, dnevni in letni pogled ter dnevni red, lastne barvne kategorije in uvoz ter izvoz iCalendar, zato lahko vse vnesene podatke tudi izvoziš. Štirinajst tem, dvaindvajset jezikov in bližnjica za vsako dejanje. Iskanje orodja z miško ti namreč jemlje čas, ki naj bi ti ga prihranilo.",
+  "app_p3": "Ponuja mesečni, tedenski, dnevni in letni pogled ter dnevni red, lastne barvne kategorije in uvoz ter izvoz iCalendar, zato lahko vse vnesene podatke tudi izvoziš. Petnajst tem, dvaindvajset jezikov in bližnjica za vsako dejanje. Iskanje orodja z miško ti namreč jemlje čas, ki naj bi ti ga prihranilo.",
   "app_p4": "Nadaljnji razvoj bo v veliki meri odvisen od želja uporabnikov. Stran <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" rel=\"noopener\" target=\"_blank\">GitHub issues</a> je odprta za vse in predlogi vplivajo na smer razvoja. Killendar je brezplačna programska oprema z licenco <b>GPL-3.0</b>. Podrobnosti najdeš na strani <a href=\"technical.html\">Tehnične podrobnosti</a>.",
   "contact_h": "Stik in povezave",
   "contact_p": "Poišči me, prijavi napako ali samo pozdravi:",
@@ -5689,7 +5689,7 @@ I18N.sl = {
   "tk_112": "V Program Files. Zahteva skrbniške pravice in program je na voljo vsem računom\nv računalniku. Vsak račun še vedno uporablja svoj ločeni Killendar.",
   "tk_113": "Microsoftov podpis programske kode. Dokazuje, da datoteka exe izvira od podpisnika\nin od podpisa ni bila spremenjena.",
   "tk_114": "Poudarjena barva",
-  "tk_115": "Barva za poudarke teme. Temna, Svetla, Črna, 98SE in Trash Polka ponujajo po osem\nbarv. Štirinajst tem tako ponuja 49 videzov; preostalih devet ima lastne barve.",
+  "tk_115": "Barva za poudarke teme. Temna, Svetla, Črna, 98SE, Trash Polka in Exposure ponujajo po osem\nbarv. Petnajst tem tako ponuja 57 videzov; preostalih devet ima lastne barve.",
   "tk_116": "Brez obnovitve gesla",
   "tk_117": "Česa ne ščiti",
   "tk_film_grain": "Filmska zrnatost",
@@ -5819,7 +5819,7 @@ I18N.sl = {
   "kd_shot_8": "Nedavno izbrisano, tema Greed: vse, kar je bilo izbrisano v zadnjih 30 dneh, obnovljeno z enim klikom",
   "kd_shot_9": "Killendars, tema Sepulchre: vsaka datoteka koledarja v mapi z njeno zadnjo samodejno varnostno kopijo",
   "kd_shot_10": "Nastavitve datuma, tema Malaise: delovni dnevi in ure, koledar praznikov in drugi časovni pas",
-  "kd_shot_11": "Teme, tema Black s turkiznim poudarkom: štirinajst tem, poudarki in Film Grain",
+  "kd_shot_11": "Teme, tema Black s turkiznim poudarkom: petnajst tem, poudarki in Film Grain",
   "kd_shot_12": "Natisnjen mesec: dogodki v barvah svojih kategorij z legendo barv na vrhu",
   "ui_store": "Prenesi Killendar iz trgovine Microsoft Store",
   "ui_screenshot_expanded": "Povečan posnetek zaslona Killendar",
@@ -5913,7 +5913,7 @@ Object.assign(I18N["sv"] || (I18N["sv"] = {}), {
  "b3a": "Månad, vecka, dag och agenda, med gemensam föregående / nästa / idag.",
  "b3b": "Överlappande händelser läggs sida vid sida och döljs aldrig.",
  "b3c": "<b>Färgkategorier</b> som du själv definierar och som färgar varje vy.",
- "b3d": "Fjorton teman, tjugotvå språk och kortkommandon med en enda tangent.",
+ "b3d": "Femton teman, tjugotvå språk och kortkommandon med en enda tangent.",
  "dl": "Hämta",
  "dlwin": "Hämta för Windows",
  "gh": "Källkod på GitHub",
@@ -5931,8 +5931,8 @@ Object.assign(I18N["sv"] || (I18N["sv"] = {}), {
  "f4p": "SQLCipher i vila: AES-256, HMAC-SHA512 per sida, egen nyckelhärledning. Valfritt, så utan\r\nlösenord förblir filen vanlig SQLite.",
  "f5h": "iCalendar in och ut",
  "f5p": "Import och export skrivna mot RFC 5545 med Killendars egen tolk. Kategorier följer\r\nmed en händelse i båda riktningarna.<code>.ics</code>-import / export",
- "f6h": "Fjorton teman, tjugotvå språk",
- "f6p": "Alla teman kan bytas medan appen körs. Dark, Light, Black, 98SE och Trash Polka har åtta accentnyanser var, så det blir 49 utseenden totalt. Kortkommandon med en enda tangent\r\nsom viker undan medan du skriver i ett fält. Temamenyn kan slå på eller av Filmkorn.",
+ "f6h": "Femton teman, tjugotvå språk",
+ "f6p": "Alla teman kan bytas medan appen körs. Dark, Light, Black, 98SE, Trash Polka och Exposure har åtta accentnyanser var, så det blir 57 utseenden totalt. Kortkommandon med en enda tangent\r\nsom viker undan medan du skriver i ett fält. Temamenyn kan slå på eller av Filmkorn.",
  "f7h": "Portabel eller installerad",
  "f7p": "Kör den från ett USB-minne, eller låt den installera sig själv per användare eller för alla på datorn.\r\nHåll kalendern bredvid den körbara filen för en fristående kopia. Det finns en tyst installationsväg för winget, Chocolatey och RMM.",
  "f8h": "Signerad och kontrollerbar",
@@ -5947,7 +5947,7 @@ Object.assign(I18N["sv"] || (I18N["sv"] = {}), {
  "app_h": "Appen",
  "app_p1": "<b>Killendar</b> är en inbyggd Windows-kalender som levereras som en enda fristående körbar fil. Installera den eller kör den portabelt. Det finns ingen tjänst att registrera, inget konto och ingen prenumeration. Ge någon .exe-filen så har de en kalender.",
  "app_p2": "Okrypterade .kcal-filer kan öppnas med SQLite-verktyg. Krypterade filer kräver SQLCipher och lösenordet. Appdata behandlas lokalt, utan telemetri eller automatiska uppladdningar. Uppdateringskontroller, hämtningar och nätverksfunktioner som du väljer att använda gör externa anslutningar.",
- "app_p3": "Den har månads-, vecko-, dags-, agenda- och årsvyer, färgkategorier som du definierar själv samt import och export av iCalendar så att allt du lägger in kan komma ut igen. Fjorton teman, tjugotvå språk och ett kortkommando för allt, eftersom ett verktyg man måste leta efter med musen kostar den tid det skulle spara.",
+ "app_p3": "Den har månads-, vecko-, dags-, agenda- och årsvyer, färgkategorier som du definierar själv samt import och export av iCalendar så att allt du lägger in kan komma ut igen. Femton teman, tjugotvå språk och ett kortkommando för allt, eftersom ett verktyg man måste leta efter med musen kostar den tid det skulle spara.",
  "app_p4": "Mycket av det som kommer härnäst styrs av vad folk ber om. Sidan med <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub-ärenden</a> är öppen för alla, och förslag påverkar på riktigt vart den tar vägen. Killendar är fri programvara under licensen <b>GPL-3.0</b>, och sidan <a href=\"technical.html\">Teknik</a> har de djupa detaljerna.",
  "contact_h": "Kontakt &amp; länkar",
  "contact_p": "Hitta mig, rapportera ett fel eller säg bara hej:",
@@ -6077,7 +6077,7 @@ Object.assign(I18N["sv"] || (I18N["sv"] = {}), {
  "tk_112": "I Program Files. Kräver en administratör, och alla konton\r\npå datorn får appen - även om var och en ändå får sin egen separata Killendar-fil.",
  "tk_113": "Microsofts kodsignering. Den visar att exe-filen kommer från undertecknaren\r\noch inte har ändrats sedan dess.",
  "tk_114": "Accent",
- "tk_115": "Ett temas markeringsfärg. Dark, Light, Black, 98SE och Trash Polka erbjuder var och en\r\nåtta, så de fjorton temana blir 49 utseenden totalt; de andra nio har sina egna.",
+ "tk_115": "Ett temas markeringsfärg. Dark, Light, Black, 98SE, Trash Polka och Exposure erbjuder var och en\r\nåtta, så de femton temana blir 57 utseenden totalt; de andra nio har sina egna.",
  "tk_116": "Ingen lösenordsåterställning",
  "tk_117": "Vad den inte skyddar",
  "egg": "Inget konto. Ingen synkronisering. Ingen server. Dina händelser lämnar aldrig den här datorn.",
@@ -6148,7 +6148,7 @@ Object.assign(I18N["sv"] || (I18N["sv"] = {}), {
  "kd_shot_8": "Nyligen borttagna, temat Greed: allt som tagits bort de senaste 30 dagarna, återställs med ett klick",
  "kd_shot_9": "Killendar-filer, temat Sepulchre: varje kalenderfil i mappen, med den senaste automatiska säkerhetskopian",
  "kd_shot_10": "Datuminställningar, temat Malaise: arbetsdagar och arbetstid, helgdagskalendern och en extra tidszon",
- "kd_shot_11": "Teman, temat Black med blågrön accent: fjorton teman, accenter och Filmkorn",
+ "kd_shot_11": "Teman, temat Black med blågrön accent: femton teman, accenter och Filmkorn",
  "kd_shot_12": "En utskriven månad: händelser i sina kategorifärger, med färgförklaringen överst",
  "ui_theme": "Tema",
  "ui_choose_theme": "Välj tema",
@@ -6223,7 +6223,7 @@ Object.assign(I18N["ko"] || (I18N["ko"] = {}), {
  "b3a": "월, 주, 일, 일정 목록이 이전 / 다음 / 오늘을 함께 사용합니다.",
  "b3b": "겹치는 일정은 나란히 배치되며 가려지지 않습니다.",
  "b3c": "직접 정의하는 <b>색 범주</b>가 모든 보기를 물들입니다.",
- "b3d": "테마 14가지, 22개 언어, 한 키 단축키.",
+ "b3d": "테마 15가지, 22개 언어, 한 키 단축키.",
  "dl": "다운로드",
  "dlwin": "Windows용 다운로드",
  "gh": "GitHub의 소스",
@@ -6241,8 +6241,8 @@ Object.assign(I18N["ko"] || (I18N["ko"] = {}), {
  "f4p": "저장 시 SQLCipher: AES-256, 페이지별 HMAC-SHA512, 자체 키 파생. 선택 사항이므로 암호가 없으면 파일은 일반 SQLite 그대로입니다.",
  "f5h": "iCalendar 가져오기와 내보내기",
  "f5p": "가져오기와 내보내기는 Killendar 자체 파서가 RFC 5545에 맞춰 구현했습니다. 범주는 양쪽 모두에서 일정과 함께 이동합니다.<code>.ics</code> 가져오기 / 내보내기",
- "f6h": "테마 14가지, 22개 언어",
- "f6p": "모든 테마는 실행 중에도 전환할 수 있습니다. 어둡게, 밝게, 블랙, 98SE, Trash Polka는 각각 여덟 가지 강조색을 가지므로 모두 49가지 모양이 됩니다. 필드에 입력하는 동안에는 물러나 있는 한 키 단축키. 테마 메뉴에서 필름 그레인을 켜거나 끌 수 있습니다.",
+ "f6h": "테마 15가지, 22개 언어",
+ "f6p": "모든 테마는 실행 중에도 전환할 수 있습니다. 어둡게, 밝게, 블랙, 98SE, Trash Polka, Exposure은 각각 여덟 가지 강조색을 가지므로 모두 57가지 모양이 됩니다. 필드에 입력하는 동안에는 물러나 있는 한 키 단축키. 테마 메뉴에서 필름 그레인을 켜거나 끌 수 있습니다.",
  "f7h": "포터블 또는 설치",
  "f7p": "USB 메모리에서 실행하거나, 사용자별 또는 컴퓨터의 모든 사용자용으로 스스로 설치하게 할 수 있습니다. 실행 파일 옆에 캘린더를 두면 독립적으로 완결된 사본이 됩니다. winget, Chocolatey, RMM용 자동 설치 경로도 있습니다.",
  "f8h": "서명되어 있고, 확인할 수 있습니다",
@@ -6257,7 +6257,7 @@ Object.assign(I18N["ko"] || (I18N["ko"] = {}), {
  "app_h": "앱 소개",
  "app_p1": "<b>Killendar</b>는 독립적으로 완결된 실행 파일 하나로 배포되는 Windows 네이티브 캘린더입니다. 설치해서 쓰거나 포터블로 실행하세요. 등록할 서비스도, 계정도, 구독도 없습니다. .exe를 건네 주면 상대방도 바로 캘린더를 갖게 됩니다.",
  "app_p2": "암호화하지 않은 .kcal 파일은 SQLite 도구로 열 수 있습니다. 암호화한 파일에는 SQLCipher와 암호가 필요합니다. 앱 데이터는 로컬에서 처리되며 원격 분석이나 자동 업로드는 없습니다. 업데이트 확인, 다운로드, 직접 선택해 사용하는 네트워크 기능은 외부에 연결합니다.",
- "app_p3": "월, 주, 일, 일정 목록, 연 보기, 직접 정의하는 색 범주, 그리고 넣은 것을 그대로 꺼낼 수 있는 iCalendar 가져오기와 내보내기를 제공합니다. 테마 14가지, 22개 언어, 모든 기능의 키보드 단축키까지. 마우스로 찾아다녀야 하는 도구는 아끼려던 시간을 도리어 빼앗기 때문입니다.",
+ "app_p3": "월, 주, 일, 일정 목록, 연 보기, 직접 정의하는 색 범주, 그리고 넣은 것을 그대로 꺼낼 수 있는 iCalendar 가져오기와 내보내기를 제공합니다. 테마 15가지, 22개 언어, 모든 기능의 키보드 단축키까지. 마우스로 찾아다녀야 하는 도구는 아끼려던 시간을 도리어 빼앗기 때문입니다.",
  "app_p4": "앞으로 무엇을 할지는 대부분 사용자의 요청이 정합니다. <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> 페이지는 누구에게나 열려 있고, 제안은 앞으로의 방향을 실제로 좌우합니다. Killendar는 <b>GPL-3.0</b> 라이선스의 자유 소프트웨어이며, 자세한 내용은 <a href=\"technical.html\">기술 정보</a> 페이지에 있습니다.",
  "contact_h": "연락처 &amp; 링크",
  "contact_p": "저를 찾아보고, 버그를 신고하고, 그냥 인사를 건네도 좋습니다.",
@@ -6385,7 +6385,7 @@ Object.assign(I18N["ko"] || (I18N["ko"] = {}), {
  "tk_112": "Program Files에 설치합니다. 관리자 권한이 필요하며 컴퓨터의 모든 계정이 앱을 쓸 수 있게 됩니다. 다만 Killendar 자체는 계정마다 따로 갖습니다.",
  "tk_113": "Microsoft의 코드 서명. exe가 서명자에게서 나왔고 그 이후 변경되지 않았음을 증명합니다.",
  "tk_114": "강조색",
- "tk_115": "테마의 강조 색. 어둡게, 밝게, 블랙, 98SE, Trash Polka가 각각 여덟 가지를 제공하므로 14가지 테마를 합쳐 49가지 모양이 됩니다. 나머지 아홉 가지는 각자 고유한 색을 가집니다.",
+ "tk_115": "테마의 강조 색. 어둡게, 밝게, 블랙, 98SE, Trash Polka, Exposure이 각각 여덟 가지를 제공하므로 15가지 테마를 합쳐 57가지 모양이 됩니다. 나머지 아홉 가지는 각자 고유한 색을 가집니다.",
  "tk_116": "암호 복구 불가",
  "tk_117": "지켜 주지 않는 것"
 });
@@ -6456,7 +6456,7 @@ Object.assign(I18N["ko"] || (I18N["ko"] = {}), {
  "kd_shot_8": "삭제됨, 탐욕 테마: 최근 30일 동안 삭제한 모든 항목을 클릭 한 번으로 복원",
  "kd_shot_9": "Killendar, 무덤 테마: 폴더 안의 모든 캘린더 파일과 최근 자동 백업",
  "kd_shot_10": "날짜 설정, 권태 테마: 근무일과 근무 시간, 공휴일 캘린더, 두 번째 표준 시간대",
- "kd_shot_11": "테마, 청록 강조색의 블랙 테마: 테마 14가지, 강조색, 필름 그레인",
+ "kd_shot_11": "테마, 청록 강조색의 블랙 테마: 테마 15가지, 강조색, 필름 그레인",
  "kd_shot_12": "인쇄한 월: 일정은 범주 색으로, 위쪽에 색 범례",
  "ui_theme": "테마",
  "ui_choose_theme": "테마 선택",
@@ -6570,28 +6570,28 @@ if (I18N["ko"]) Object.assign(I18N["ko"], {"tk_kd_settings": "앱 설정"});
 })(); /* end landing feature tabs */
 
 // Twenty-eight languages: the count in every locale.
-if (I18N["en"]) Object.assign(I18N["en"], {"b3d":"Fourteen themes, 30 languages, single-key shortcuts.","f6h":"Fourteen themes, 30 languages","app_p3":"It does month, week, day, agenda and year views, color categories you define yourself, and iCalendar import and export so whatever you put in can come back out. Fourteen themes, 30 languages, and a keyboard shortcut for everything, because a tool you have to go looking for with the mouse costs you the time it was meant to save."});
-if (I18N["vi"]) Object.assign(I18N["vi"], {"b3d":"Mười bốn giao diện, hai mươi tám ngôn ngữ và các phím tắt một phím.","f6h":"Mười bốn giao diện, hai mươi tám ngôn ngữ","app_p3":"Ứng dụng có các chế độ xem theo tháng, tuần, ngày, lịch trình và năm, các danh mục màu do bạn tự xác định, cùng tính năng nhập và xuất iCalendar để mọi dữ liệu bạn đưa vào đều có thể được lấy ra. Mười bốn giao diện, hai mươi tám ngôn ngữ và phím tắt cho mọi thao tác, bởi một công cụ khiến bạn phải dùng chuột để tìm kiếm sẽ làm mất chính khoảng thời gian mà nó được tạo ra để tiết kiệm."});
-if (I18N["hu"]) Object.assign(I18N["hu"], {"b3d":"Tizennégy téma, 28 nyelv, egygombos gyorsbillentyűk.","f6h":"Tizennégy téma, 28 nyelv","app_p3":"Havi, heti, napi, napirend és éves nézetet ad, saját maga által meghatározott színkategóriákat, valamint iCalendar importálást és exportálást, hogy amit betesz, ki is jöhessen. Tizennégy téma, 28 nyelv, és billentyűparancs mindenre, mert az az eszköz, amelyet egérrel kell megkeresni, pontosan azt az időt veszi el, amelyet meg kellett volna spórolnia."});
-if (I18N["es"]) Object.assign(I18N["es"], {"b3d":"Catorce temas, 28 idiomas, atajos de una sola tecla.","f6h":"Catorce temas, 28 idiomas","app_p3":"Tiene vistas de mes, semana, día, agenda y año, categorías de color que defines tú mismo, e importación y exportación de iCalendar para que todo lo que metas pueda volver a salir. Catorce temas, 28 idiomas y un atajo de teclado para todo, porque una herramienta que tienes que ir a buscar con el ratón te cuesta el tiempo que venía a ahorrarte."});
-if (I18N["fr"]) Object.assign(I18N["fr"], {"b3d":"Quatorze thèmes, 28 langues, raccourcis à une seule touche.","f6h":"Quatorze thèmes, 28 langues","app_p3":"Il propose les vues mois, semaine, jour, agenda et année, des catégories de couleur que vous définissez vous-même, et l'import et l'export iCalendar pour que tout ce que vous y mettez puisse en ressortir. Quatorze thèmes, 28 langues et un raccourci clavier pour tout, parce qu'un outil qu'il faut aller chercher à la souris vous coûte le temps qu'il devait vous faire gagner."});
-if (I18N["de"]) Object.assign(I18N["de"], {"b3d":"Vierzehn Designs, 28 Sprachen, Einzeltasten-Kürzel.","f6h":"Vierzehn Designs, 28 Sprachen","app_p3":"Er kann Monats-, Wochen-, Tages-, Agenda- und Jahresansicht, selbst angelegte Farbkategorien sowie iCalendar-Import und -Export, damit alles, was Sie hineingeben, auch wieder herauskommt. Vierzehn Designs, 28 Sprachen und ein Tastenkürzel für alles, denn ein Werkzeug, das Sie mit der Maus erst suchen müssen, kostet Sie genau die Zeit, die es sparen sollte."});
-if (I18N["cs"]) Object.assign(I18N["cs"], {"b3d":"Čtrnáct motivů, 28 jazyků, jednoklávesové zkratky.","f6h":"Čtrnáct motivů, 28 jazyků","app_p3":"Umí zobrazení měsíce, týdne, dne, agendy a roku, barevné kategorie, které si definujete sami, a import i export iCalendaru, aby všechno, co do něj vložíte, mohlo zase ven. Čtrnáct motivů, 28 jazyků a klávesová zkratka na všechno, protože nástroj, který musíte hledat myší, vás stojí přesně ten čas, který měl ušetřit."});
-if (I18N["tr"]) Object.assign(I18N["tr"], {"b3d":"On dört tema, 28 dil, tek tuşlu kısayollar.","f6h":"On dört tema, 28 dil","app_p3":"Ay, hafta, gün, ajanda ve yıl görünümleri, kendi tanımladığınız renk kategorileri ve koyduğunuz her şeyin geri çıkabilmesi için iCalendar içe ve dışa aktarma sunar. On dört tema, 28 dil ve her şey için bir klavye kısayolu; çünkü fareyle aramanız gereken bir araç, size kazandırması gereken zamana mal olur."});
-if (I18N["ja"]) Object.assign(I18N["ja"], {"b3d":"テーマ十四種、28 か国語、ワンキーのショートカット。","f6h":"テーマ十四種、28 か国語","app_p3":"月・週・日・予定一覧・年の表示、自分で決めるカラーカテゴリ、そして入れたものがそのまま取り出せる iCalendar の読み込みと書き出しを備えています。テーマ十四種、28 か国語、そしてすべての操作にキーボードショートカット。マウスで探しに行かなければならない道具は、節約するはずだった時間をかえって奪ってしまうからです。"});
-if (I18N["pl"]) Object.assign(I18N["pl"], {"b3d":"Czternaście motywów, 28 języków, skróty jednym klawiszem.","f6h":"Czternaście motywów, 28 języków","app_p3":"Ma widoki miesiąca, tygodnia, dnia, agendy i roku, kolorowe kategorie definiowane przez ciebie oraz import i eksport iCalendar, żeby to, co włożysz, mogło wyjść z powrotem. Czternaście motywów, 28 języków i skrót klawiaturowy do wszystkiego, bo narzędzie, którego trzeba szukać myszą, kosztuje cię dokładnie ten czas, który miało oszczędzić."});
-if (I18N["bn"]) Object.assign(I18N["bn"], {"b3d":"চোদ্দটি থিম, ২৮টি ভাষা, এক-কী শর্টকাট।","f6h":"চোদ্দটি থিম, ২৮টি ভাষা","app_p3":"এতে আছে মাস, সপ্তাহ, দিন, সূচি ও বছর ভিউ, নিজের সংজ্ঞা দেওয়া রঙের বিভাগ, আর iCalendar ইমপোর্ট ও এক্সপোর্ট - যা ঢোকান, তা আবার বেরিয়েও আসতে পারে। চোদ্দটি থিম, ২৮টি ভাষা, আর সবকিছুর জন্য কীবোর্ড শর্টকাট; কারণ যে টুল মাউস দিয়ে খুঁজে বের করতে হয়, সেটি যে সময় বাঁচানোর কথা ছিল সেই সময়ই কেড়ে নেয়।"});
-if (I18N["zh-CN"]) Object.assign(I18N["zh-CN"], {"b3d":"十四套主题、28 种语言、单键快捷键。","f6h":"十四套主题，28 种语言","app_p3":"它有月、周、日、日程和年视图，有你自己定义的颜色类别，还有 iCalendar 导入导出，放进去的东西都能再拿出来。十四套主题、28 种语言，每件事都有键盘快捷键 - 因为一个还得用鼠标去找的工具，会把它本该替你省下的时间又花掉。"});
-if (I18N["zh-TW"]) Object.assign(I18N["zh-TW"], {"b3d":"十四套佈景主題、28 種語言、單鍵快速鍵。","f6h":"十四套主題，28 種語言","app_p3":"它有月、週、日、行程和年檢視，有你自己定義的顏色類別，還有 iCalendar 匯入匯出，放進去的東西都能再拿出來。十四套主題、28 種語言，每件事都有鍵盤快速鍵 - 因為一個還得用滑鼠去找的工具，會把它本該替你省下的時間又花掉。"});
-if (I18N["it"]) Object.assign(I18N["it"], {"b3d":"Quattordici temi, 28 lingue, scorciatoie a tasto singolo.","f6h":"Quattordici temi, 28 lingue","app_p3":"Offre le viste mese, settimana, giorno, agenda e anno, categorie di colore che definisci tu stesso, e importazione ed esportazione iCalendar così quello che metti dentro può tornare fuori. Quattordici temi, 28 lingue e una scorciatoia da tastiera per tutto, perché uno strumento che devi andare a cercare con il mouse ti costa il tempo che doveva farti risparmiare."});
-if (I18N["ru"]) Object.assign(I18N["ru"], {"b3d":"Четырнадцать тем, 28 языков, сочетания из одной клавиши.","f6h":"Четырнадцать тем, 28 языков","app_p3":"Он умеет виды месяца, недели, дня, расписания и года, цветовые категории, которые вы задаёте сами, и импорт и экспорт iCalendar, чтобы всё, что вы в него положили, могло выйти обратно. Четырнадцать тем, 28 языков и сочетание клавиш для всего, потому что инструмент, который приходится искать мышью, отнимает то самое время, которое должен был сэкономить."});
-if (I18N["kk"]) Object.assign(I18N["kk"], {"b3d":"Он төрт тақырып, 28 тіл, жалғыз пернелік тіркесімдер.","f6h":"Он төрт тақырып, 28 тіл","app_p3":"Ол ай, апта, күн, күн тәртібі және жыл көріністерін, өзіңіз белгілейтін түсті санаттарды және iCalendar импорты мен экспортын жасайды, сондықтан ішіне салғаныңыз қайтып шыға алады. Он төрт тақырып, 28 тіл және бәріне пернелік тіркесім, өйткені тінтуірмен іздеуге тура келетін құрал үнемдеуге тиіс уақытыңызды алып кетеді."});
-if (I18N["uk"]) Object.assign(I18N["uk"], {"b3d":"Чотирнадцять тем, 28 мов, комбінації з однієї клавіші.","f6h":"Чотирнадцять тем, 28 мов","app_p3":"Він уміє подання місяця, тижня, дня, розкладу та року, кольорові категорії, які ви задаєте самі, й імпорт та експорт iCalendar, щоб усе, що ви в нього поклали, могло вийти назад. Чотирнадцять тем, 28 мов і комбінація клавіш для всього, бо інструмент, який доводиться шукати мишею, забирає той самий час, який мав заощадити."});
-if (I18N["nb"]) Object.assign(I18N["nb"], {"b3d":"Fjorten temaer, 28 språk, snarveier med én tast.","f6h":"Fjorten temaer, 28 språk","app_p3":"Den har måneds-, uke-, dags-, agenda- og årsvisning, fargekategorier du definerer selv, og iCalendar-import og -eksport slik at alt du legger inn også kan komme ut igjen. Fjorten temaer, 28 språk og en hurtigtast for alt, for et verktøy du må lete etter med musen koster deg akkurat den tiden det skulle spare."});
-if (I18N["pt"]) Object.assign(I18N["pt"], {"b3d":"Catorze temas, 28 idiomas, atalhos de uma tecla só.","f6h":"Catorze temas, 28 idiomas","app_p3":"Ele tem visualizações de mês, semana, dia, agenda e ano, categorias de cor que você mesmo define e importação e exportação de iCalendar para que tudo o que você colocar possa sair de volta. Catorze temas, 28 idiomas e um atalho de teclado para tudo, porque uma ferramenta que você precisa procurar com o mouse custa exatamente o tempo que deveria economizar."});
-if (I18N["sl"]) Object.assign(I18N["sl"], {"b3d":"Štirinajst tem, osemindvajset jezikov in bližnjice z eno tipko.","f6h":"Štirinajst tem, osemindvajset jezikov","app_p3":"Ponuja mesečni, tedenski, dnevni in letni pogled ter dnevni red, lastne barvne kategorije in uvoz ter izvoz iCalendar, zato lahko vse vnesene podatke tudi izvoziš. Štirinajst tem, osemindvajset jezikov in bližnjica za vsako dejanje. Iskanje orodja z miško ti namreč jemlje čas, ki naj bi ti ga prihranilo."});
-if (I18N["sv"]) Object.assign(I18N["sv"], {"b3d":"Fjorton teman, tjugoåtta språk och kortkommandon med en enda tangent.","f6h":"Fjorton teman, tjugoåtta språk","app_p3":"Den har månads-, vecko-, dags-, agenda- och årsvyer, färgkategorier som du definierar själv samt import och export av iCalendar så att allt du lägger in kan komma ut igen. Fjorton teman, tjugoåtta språk och ett kortkommando för allt, eftersom ett verktyg man måste leta efter med musen kostar den tid det skulle spara."});
-if (I18N["ko"]) Object.assign(I18N["ko"], {"b3d":"테마 14가지, 28개 언어, 한 키 단축키.","f6h":"테마 14가지, 28개 언어","app_p3":"월, 주, 일, 일정 목록, 연 보기, 직접 정의하는 색 범주, 그리고 넣은 것을 그대로 꺼낼 수 있는 iCalendar 가져오기와 내보내기를 제공합니다. 테마 14가지, 28개 언어, 모든 기능의 키보드 단축키까지. 마우스로 찾아다녀야 하는 도구는 아끼려던 시간을 도리어 빼앗기 때문입니다."});
+if (I18N["en"]) Object.assign(I18N["en"], {"b3d":"Fifteen themes, 30 languages, single-key shortcuts.","f6h":"Fifteen themes, 30 languages","app_p3":"It does month, week, day, agenda and year views, color categories you define yourself, and iCalendar import and export so whatever you put in can come back out. Fifteen themes, 30 languages, and a keyboard shortcut for everything, because a tool you have to go looking for with the mouse costs you the time it was meant to save."});
+if (I18N["vi"]) Object.assign(I18N["vi"], {"b3d":"Mười lăm giao diện, hai mươi tám ngôn ngữ và các phím tắt một phím.","f6h":"Mười lăm giao diện, hai mươi tám ngôn ngữ","app_p3":"Ứng dụng có các chế độ xem theo tháng, tuần, ngày, lịch trình và năm, các danh mục màu do bạn tự xác định, cùng tính năng nhập và xuất iCalendar để mọi dữ liệu bạn đưa vào đều có thể được lấy ra. Mười lăm giao diện, hai mươi tám ngôn ngữ và phím tắt cho mọi thao tác, bởi một công cụ khiến bạn phải dùng chuột để tìm kiếm sẽ làm mất chính khoảng thời gian mà nó được tạo ra để tiết kiệm."});
+if (I18N["hu"]) Object.assign(I18N["hu"], {"b3d":"Tizenöt téma, 28 nyelv, egygombos gyorsbillentyűk.","f6h":"Tizenöt téma, 28 nyelv","app_p3":"Havi, heti, napi, napirend és éves nézetet ad, saját maga által meghatározott színkategóriákat, valamint iCalendar importálást és exportálást, hogy amit betesz, ki is jöhessen. Tizenöt téma, 28 nyelv, és billentyűparancs mindenre, mert az az eszköz, amelyet egérrel kell megkeresni, pontosan azt az időt veszi el, amelyet meg kellett volna spórolnia."});
+if (I18N["es"]) Object.assign(I18N["es"], {"b3d":"Quince temas, 28 idiomas, atajos de una sola tecla.","f6h":"Quince temas, 28 idiomas","app_p3":"Tiene vistas de mes, semana, día, agenda y año, categorías de color que defines tú mismo, e importación y exportación de iCalendar para que todo lo que metas pueda volver a salir. Quince temas, 28 idiomas y un atajo de teclado para todo, porque una herramienta que tienes que ir a buscar con el ratón te cuesta el tiempo que venía a ahorrarte."});
+if (I18N["fr"]) Object.assign(I18N["fr"], {"b3d":"Quinze thèmes, 28 langues, raccourcis à une seule touche.","f6h":"Quinze thèmes, 28 langues","app_p3":"Il propose les vues mois, semaine, jour, agenda et année, des catégories de couleur que vous définissez vous-même, et l'import et l'export iCalendar pour que tout ce que vous y mettez puisse en ressortir. Quinze thèmes, 28 langues et un raccourci clavier pour tout, parce qu'un outil qu'il faut aller chercher à la souris vous coûte le temps qu'il devait vous faire gagner."});
+if (I18N["de"]) Object.assign(I18N["de"], {"b3d":"Fünfzehn Designs, 28 Sprachen, Einzeltasten-Kürzel.","f6h":"Fünfzehn Designs, 28 Sprachen","app_p3":"Er kann Monats-, Wochen-, Tages-, Agenda- und Jahresansicht, selbst angelegte Farbkategorien sowie iCalendar-Import und -Export, damit alles, was Sie hineingeben, auch wieder herauskommt. Fünfzehn Designs, 28 Sprachen und ein Tastenkürzel für alles, denn ein Werkzeug, das Sie mit der Maus erst suchen müssen, kostet Sie genau die Zeit, die es sparen sollte."});
+if (I18N["cs"]) Object.assign(I18N["cs"], {"b3d":"Patnáct motivů, 28 jazyků, jednoklávesové zkratky.","f6h":"Patnáct motivů, 28 jazyků","app_p3":"Umí zobrazení měsíce, týdne, dne, agendy a roku, barevné kategorie, které si definujete sami, a import i export iCalendaru, aby všechno, co do něj vložíte, mohlo zase ven. Patnáct motivů, 28 jazyků a klávesová zkratka na všechno, protože nástroj, který musíte hledat myší, vás stojí přesně ten čas, který měl ušetřit."});
+if (I18N["tr"]) Object.assign(I18N["tr"], {"b3d":"On beş tema, 28 dil, tek tuşlu kısayollar.","f6h":"On beş tema, 28 dil","app_p3":"Ay, hafta, gün, ajanda ve yıl görünümleri, kendi tanımladığınız renk kategorileri ve koyduğunuz her şeyin geri çıkabilmesi için iCalendar içe ve dışa aktarma sunar. On beş tema, 28 dil ve her şey için bir klavye kısayolu; çünkü fareyle aramanız gereken bir araç, size kazandırması gereken zamana mal olur."});
+if (I18N["ja"]) Object.assign(I18N["ja"], {"b3d":"テーマ十五種、28 か国語、ワンキーのショートカット。","f6h":"テーマ十五種、28 か国語","app_p3":"月・週・日・予定一覧・年の表示、自分で決めるカラーカテゴリ、そして入れたものがそのまま取り出せる iCalendar の読み込みと書き出しを備えています。テーマ十五種、28 か国語、そしてすべての操作にキーボードショートカット。マウスで探しに行かなければならない道具は、節約するはずだった時間をかえって奪ってしまうからです。"});
+if (I18N["pl"]) Object.assign(I18N["pl"], {"b3d":"Piętnaście motywów, 28 języków, skróty jednym klawiszem.","f6h":"Piętnaście motywów, 28 języków","app_p3":"Ma widoki miesiąca, tygodnia, dnia, agendy i roku, kolorowe kategorie definiowane przez ciebie oraz import i eksport iCalendar, żeby to, co włożysz, mogło wyjść z powrotem. Piętnaście motywów, 28 języków i skrót klawiaturowy do wszystkiego, bo narzędzie, którego trzeba szukać myszą, kosztuje cię dokładnie ten czas, który miało oszczędzić."});
+if (I18N["bn"]) Object.assign(I18N["bn"], {"b3d":"পনেরোটি থিম, ২৮টি ভাষা, এক-কী শর্টকাট।","f6h":"পনেরোটি থিম, ২৮টি ভাষা","app_p3":"এতে আছে মাস, সপ্তাহ, দিন, সূচি ও বছর ভিউ, নিজের সংজ্ঞা দেওয়া রঙের বিভাগ, আর iCalendar ইমপোর্ট ও এক্সপোর্ট - যা ঢোকান, তা আবার বেরিয়েও আসতে পারে। পনেরোটি থিম, ২৮টি ভাষা, আর সবকিছুর জন্য কীবোর্ড শর্টকাট; কারণ যে টুল মাউস দিয়ে খুঁজে বের করতে হয়, সেটি যে সময় বাঁচানোর কথা ছিল সেই সময়ই কেড়ে নেয়।"});
+if (I18N["zh-CN"]) Object.assign(I18N["zh-CN"], {"b3d":"十五套主题、28 种语言、单键快捷键。","f6h":"十五套主题，28 种语言","app_p3":"它有月、周、日、日程和年视图，有你自己定义的颜色类别，还有 iCalendar 导入导出，放进去的东西都能再拿出来。十五套主题、28 种语言，每件事都有键盘快捷键 - 因为一个还得用鼠标去找的工具，会把它本该替你省下的时间又花掉。"});
+if (I18N["zh-TW"]) Object.assign(I18N["zh-TW"], {"b3d":"十五套佈景主題、28 種語言、單鍵快速鍵。","f6h":"十五套主題，28 種語言","app_p3":"它有月、週、日、行程和年檢視，有你自己定義的顏色類別，還有 iCalendar 匯入匯出，放進去的東西都能再拿出來。十五套主題、28 種語言，每件事都有鍵盤快速鍵 - 因為一個還得用滑鼠去找的工具，會把它本該替你省下的時間又花掉。"});
+if (I18N["it"]) Object.assign(I18N["it"], {"b3d":"Quindici temi, 28 lingue, scorciatoie a tasto singolo.","f6h":"Quindici temi, 28 lingue","app_p3":"Offre le viste mese, settimana, giorno, agenda e anno, categorie di colore che definisci tu stesso, e importazione ed esportazione iCalendar così quello che metti dentro può tornare fuori. Quindici temi, 28 lingue e una scorciatoia da tastiera per tutto, perché uno strumento che devi andare a cercare con il mouse ti costa il tempo che doveva farti risparmiare."});
+if (I18N["ru"]) Object.assign(I18N["ru"], {"b3d":"Пятнадцать тем, 28 языков, сочетания из одной клавиши.","f6h":"Пятнадцать тем, 28 языков","app_p3":"Он умеет виды месяца, недели, дня, расписания и года, цветовые категории, которые вы задаёте сами, и импорт и экспорт iCalendar, чтобы всё, что вы в него положили, могло выйти обратно. Пятнадцать тем, 28 языков и сочетание клавиш для всего, потому что инструмент, который приходится искать мышью, отнимает то самое время, которое должен был сэкономить."});
+if (I18N["kk"]) Object.assign(I18N["kk"], {"b3d":"Он бес тақырып, 28 тіл, жалғыз пернелік тіркесімдер.","f6h":"Он бес тақырып, 28 тіл","app_p3":"Ол ай, апта, күн, күн тәртібі және жыл көріністерін, өзіңіз белгілейтін түсті санаттарды және iCalendar импорты мен экспортын жасайды, сондықтан ішіне салғаныңыз қайтып шыға алады. Он бес тақырып, 28 тіл және бәріне пернелік тіркесім, өйткені тінтуірмен іздеуге тура келетін құрал үнемдеуге тиіс уақытыңызды алып кетеді."});
+if (I18N["uk"]) Object.assign(I18N["uk"], {"b3d":"П'ятнадцять тем, 28 мов, комбінації з однієї клавіші.","f6h":"П'ятнадцять тем, 28 мов","app_p3":"Він уміє подання місяця, тижня, дня, розкладу та року, кольорові категорії, які ви задаєте самі, й імпорт та експорт iCalendar, щоб усе, що ви в нього поклали, могло вийти назад. П'ятнадцять тем, 28 мов і комбінація клавіш для всього, бо інструмент, який доводиться шукати мишею, забирає той самий час, який мав заощадити."});
+if (I18N["nb"]) Object.assign(I18N["nb"], {"b3d":"Femten temaer, 28 språk, snarveier med én tast.","f6h":"Femten temaer, 28 språk","app_p3":"Den har måneds-, uke-, dags-, agenda- og årsvisning, fargekategorier du definerer selv, og iCalendar-import og -eksport slik at alt du legger inn også kan komme ut igjen. Femten temaer, 28 språk og en hurtigtast for alt, for et verktøy du må lete etter med musen koster deg akkurat den tiden det skulle spare."});
+if (I18N["pt"]) Object.assign(I18N["pt"], {"b3d":"Quinze temas, 28 idiomas, atalhos de uma tecla só.","f6h":"Quinze temas, 28 idiomas","app_p3":"Ele tem visualizações de mês, semana, dia, agenda e ano, categorias de cor que você mesmo define e importação e exportação de iCalendar para que tudo o que você colocar possa sair de volta. Quinze temas, 28 idiomas e um atalho de teclado para tudo, porque uma ferramenta que você precisa procurar com o mouse custa exatamente o tempo que deveria economizar."});
+if (I18N["sl"]) Object.assign(I18N["sl"], {"b3d":"Petnajst tem, osemindvajset jezikov in bližnjice z eno tipko.","f6h":"Petnajst tem, osemindvajset jezikov","app_p3":"Ponuja mesečni, tedenski, dnevni in letni pogled ter dnevni red, lastne barvne kategorije in uvoz ter izvoz iCalendar, zato lahko vse vnesene podatke tudi izvoziš. Petnajst tem, osemindvajset jezikov in bližnjica za vsako dejanje. Iskanje orodja z miško ti namreč jemlje čas, ki naj bi ti ga prihranilo."});
+if (I18N["sv"]) Object.assign(I18N["sv"], {"b3d":"Femton teman, tjugoåtta språk och kortkommandon med en enda tangent.","f6h":"Femton teman, tjugoåtta språk","app_p3":"Den har månads-, vecko-, dags-, agenda- och årsvyer, färgkategorier som du definierar själv samt import och export av iCalendar så att allt du lägger in kan komma ut igen. Femton teman, tjugoåtta språk och ett kortkommando för allt, eftersom ett verktyg man måste leta efter med musen kostar den tid det skulle spara."});
+if (I18N["ko"]) Object.assign(I18N["ko"], {"b3d":"테마 15가지, 28개 언어, 한 키 단축키.","f6h":"테마 15가지, 28개 언어","app_p3":"월, 주, 일, 일정 목록, 연 보기, 직접 정의하는 색 범주, 그리고 넣은 것을 그대로 꺼낼 수 있는 iCalendar 가져오기와 내보내기를 제공합니다. 테마 15가지, 28개 언어, 모든 기능의 키보드 단축키까지. 마우스로 찾아다녀야 하는 도구는 아끼려던 시간을 도리어 빼앗기 때문입니다."});
 
 // Swedish and Korean: the Alt-drag rows of the technical page.
 if (I18N["sv"]) Object.assign(I18N["sv"], {"tk_alt_move": "Flytta fönstret", "tk_alt_resize": "Ändra fönstrets storlek från närmaste kant eller hörn"});
@@ -6619,7 +6619,7 @@ Object.assign(I18N["ar"] || (I18N["ar"] = {}), {
  "b3a": "شهر وأسبوع ويوم وجدول أعمال، تشترك في زر سابق / تالي / اليوم واحد.",
  "b3b": "المواعيد المتداخلة تُعرض جنبًا إلى جنب ولا تُخفى أبدًا.",
  "b3c": "<b>فئات ملوّنة</b> تحددها بنفسك، تلوّن كل العروض.",
- "b3d": "14 سمة، و28 لغة، واختصارات بمفتاح واحد.",
+ "b3d": "15 سمة، و28 لغة، واختصارات بمفتاح واحد.",
  "dl": "تنزيل",
  "dlwin": "تنزيل لنظام Windows",
  "gh": "المصدر على GitHub",
@@ -6637,8 +6637,8 @@ Object.assign(I18N["ar"] || (I18N["ar"] = {}), {
  "f4p": "SQLCipher أثناء التخزين: AES-256 وHMAC-SHA512 لكل صفحة واشتقاق مفاتيح خاص به. هو اختياري، فبلا كلمة مرور يبقى الملف SQLite عاديًا.",
  "f5h": "iCalendar استيرادًا وتصديرًا",
  "f5p": "الاستيراد والتصدير مكتوبان وفق RFC 5545 بمحلل Killendar الخاص. تنتقل الفئات مع الموعد في الاتجاهين. <code>.ics</code> استيراد / تصدير",
- "f6h": "14 سمة، و28 لغة",
- "f6p": "كل سمة قابلة للتبديل أثناء التشغيل. لكل من Dark وLight وBlack و98SE وTrash Polka ثمانية ألوان مميزة، فيصبح المجموع 49 مظهرًا. اختصارات بمفتاح واحد تتوقف أثناء الكتابة في أي حقل. ويمكن لقائمة السمات تشغيل حبيبات الفيلم أو إيقافها.",
+ "f6h": "15 سمة، و28 لغة",
+ "f6p": "كل سمة قابلة للتبديل أثناء التشغيل. لكل من Dark وLight وBlack و98SE وTrash Polka وExposure ثمانية ألوان مميزة، فيصبح المجموع 57 مظهرًا. اختصارات بمفتاح واحد تتوقف أثناء الكتابة في أي حقل. ويمكن لقائمة السمات تشغيل حبيبات الفيلم أو إيقافها.",
  "f7h": "محمول أو مثبّت",
  "f7p": "شغّله من ذاكرة USB، أو دعه يثبّت نفسه لمستخدم واحد أو لجميع مستخدمي الجهاز. احتفظ بالتقويم بجانب الملف التنفيذي للحصول على نسخة قائمة بذاتها. ويوجد مسار تثبيت صامت لـ winget وChocolatey وRMM.",
  "f8h": "موقّع ويمكن التحقق منه",
@@ -6653,7 +6653,7 @@ Object.assign(I18N["ar"] || (I18N["ar"] = {}), {
  "app_h": "التطبيق",
  "app_p1": "<b>Killendar</b> تقويم أصلي لنظام Windows يأتي في ملف تنفيذي واحد قائم بذاته. ثبّته أو شغّله محمولًا. لا توجد خدمة لتسجيلها، ولا حساب، ولا اشتراك. أعطِ أحدًا ملف exe فيصبح لديه تقويم.",
  "app_p2": "يمكن فتح ملفات .kcal غير المشفّرة بأدوات SQLite. أما الملفات المشفّرة فتتطلب SQLCipher وكلمة المرور. تُعالج بيانات التطبيق محليًا، بلا بيانات تتبع ولا عمليات رفع تلقائية. أما التحقق من التحديثات والتنزيلات وميزات الشبكة التي تختار استخدامها فتجري اتصالات خارجية.",
- "app_p3": "يعرض الشهر والأسبوع واليوم وجدول الأعمال والسنة، وفئات ملوّنة تحددها بنفسك، واستيراد iCalendar وتصديره ليعود إليك كل ما أدخلته. 14 سمة، و28 لغة، واختصار لوحة مفاتيح لكل شيء، لأن أداة تبحث عنها بالفأرة تكلفك الوقت الذي صُنعت لتوفيره.",
+ "app_p3": "يعرض الشهر والأسبوع واليوم وجدول الأعمال والسنة، وفئات ملوّنة تحددها بنفسك، واستيراد iCalendar وتصديره ليعود إليك كل ما أدخلته. 15 سمة، و28 لغة، واختصار لوحة مفاتيح لكل شيء، لأن أداة تبحث عنها بالفأرة تكلفك الوقت الذي صُنعت لتوفيره.",
  "app_p4": "الكثير مما سيفعله لاحقًا سيحدده ما يطلبه الناس. صفحة <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">مشكلات GitHub</a> مفتوحة للجميع، والاقتراحات ترسم فعلًا وجهته. Killendar برنامج حر بترخيص <b>GPL-3.0</b>، وفي صفحة <a href=\"technical.html\">تقني</a> التفاصيل المعمّقة.",
  "contact_h": "التواصل &amp; الروابط",
  "contact_p": "تواصل معي، أو أبلغ عن خلل، أو قل مرحبًا فحسب:",
@@ -6779,7 +6779,7 @@ Object.assign(I18N["ar"] || (I18N["ar"] = {}), {
  "tk_112": "في Program Files. يحتاج إلى مسؤول، ويحصل كل حساب على الجهاز على التطبيق، مع أن لكل حساب Killendar الخاص به.",
  "tk_113": "توقيع الأكواد البرمجية من Microsoft. يثبت أن الملف التنفيذي جاء من الموقّع وأنه لم يُعدَّل منذ ذلك الحين.",
  "tk_114": "اللون المميز",
- "tk_115": "لون التمييز في السمة. لكل من Dark وLight وBlack و98SE وTrash Polka ثمانية ألوان، فتبلغ السمات الأربع عشرة 49 مظهرًا في المجموع؛ وللتسع الأخرى ألوانها الخاصة.",
+ "tk_115": "لون التمييز في السمة. لكل من Dark وLight وBlack و98SE وTrash Polka وExposure ثمانية ألوان، فتبلغ السمات الخمس عشرة 57 مظهرًا في المجموع؛ وللتسع الأخرى ألوانها الخاصة.",
  "tk_116": "لا استعادة لكلمة المرور",
  "tk_117": "ما لا يحميه",
  "tk_film_grain": "حبيبات الفيلم",
@@ -6867,7 +6867,7 @@ Object.assign(I18N["ar"] || (I18N["ar"] = {}), {
  "kd_shot_8": "المحذوفة مؤخرًا بسمة الجشع: كل ما حُذف خلال آخر 30 يومًا، يُستعاد بنقرة",
  "kd_shot_9": "ملفات Killendar بسمة الضريح: كل ملف تقويم في المجلد مع آخر نسخة احتياطية تلقائية له",
  "kd_shot_10": "إعدادات التاريخ بسمة الوعكة: أيام العمل وساعاته، وتقويم العطلات، ومنطقة زمنية ثانية",
- "kd_shot_11": "السمات، سمة Black بلون مميز تركوازي: 14 سمة، وألوان مميزة، وحبيبات الفيلم",
+ "kd_shot_11": "السمات، سمة Black بلون مميز تركوازي: 15 سمة، وألوان مميزة، وحبيبات الفيلم",
  "kd_shot_12": "شهر مطبوع: المواعيد بألوان فئاتها مع دليل الألوان في الأعلى",
  "ui_theme": "السمة",
  "ui_choose_theme": "اختيار السمة",
@@ -6931,7 +6931,7 @@ Object.assign(I18N["he"] || (I18N["he"] = {}), {
  "b3a": "חודש, שבוע, יום ויומן פגישות, עם מעבר אחד להקודם / הבא / היום.",
  "b3b": "פגישות חופפות מסודרות זו לצד זו, ואף פעם לא מוסתרות.",
  "b3c": "<b>קטגוריות צבע</b> שאתם מגדירים וצובעות כל תצוגה.",
- "b3d": "ארבע עשרה ערכות נושא, עשרים ושמונה שפות וקיצורי מקש בודד.",
+ "b3d": "חמש עשרה ערכות נושא, עשרים ושמונה שפות וקיצורי מקש בודד.",
  "dl": "הורדה",
  "dlwin": "הורדה ל-Windows",
  "gh": "קוד המקור ב-GitHub",
@@ -6949,8 +6949,8 @@ Object.assign(I18N["he"] || (I18N["he"] = {}), {
  "f4p": "SQLCipher במנוחה: AES-256, HMAC-SHA512 לכל עמוד, והפקת מפתח משלו. בהסכמה בלבד, ולכן בלי\nסיסמה הקובץ נשאר SQLite רגיל.",
  "f5h": "iCalendar פנימה והחוצה",
  "f5p": "ייבוא וייצוא שנכתבו מול RFC 5545 על ידי המנתח של Killendar עצמו. קטגוריות עוברות\nעם הפגישה לשני הכיוונים.<code>.ics</code> import / export",
- "f6h": "ארבע עשרה ערכות נושא, עשרים ושמונה שפות",
- "f6p": "כל ערכת נושא ניתנת להחלפה בזמן שהיישום פועל. Dark, Light, Black, 98SE ו-Trash Polka מציעות כל אחת שמונה גווני הדגשה, כך שיש 49 מראות בסך הכול. קיצורי מקש בודד\nשנחבאים בזמן שמקלידים בשדה. בתפריט ערכת הנושא אפשר להפעיל או לכבות גרגר פילם.",
+ "f6h": "חמש עשרה ערכות נושא, עשרים ושמונה שפות",
+ "f6p": "כל ערכת נושא ניתנת להחלפה בזמן שהיישום פועל. Dark, Light, Black, 98SE, Trash Polka ו-Exposure מציעות כל אחת שמונה גווני הדגשה, כך שיש 57 מראות בסך הכול. קיצורי מקש בודד\nשנחבאים בזמן שמקלידים בשדה. בתפריט ערכת הנושא אפשר להפעיל או לכבות גרגר פילם.",
  "f7h": "נייד או מותקן",
  "f7p": "הריצו אותו מהתקן USB, או תנו לו להתקין את עצמו למשתמש הנוכחי או לכל המשתמשים במחשב.\nשמרו את לוח השנה לצד קובץ ההפעלה לעותק עצמאי. קיימת התקנה שקטה עבור winget, Chocolatey ו-RMM.",
  "f8h": "חתום וניתן לבדיקה",
@@ -6965,7 +6965,7 @@ Object.assign(I18N["he"] || (I18N["he"] = {}), {
  "app_h": "האפליקציה",
  "app_p1": "<b>Killendar</b> הוא לוח שנה מקורי ל-Windows שמגיע כקובץ הפעלה עצמאי אחד. התקינו אותו או הריצו אותו כנייד. אין שירות לרשום, אין חשבון ואין מנוי. תנו למישהו את קובץ ה-exe ויש לו לוח שנה.",
  "app_p2": "קבצי .kcal לא מוצפנים ניתנים לפתיחה בכלי SQLite. קבצים מוצפנים דורשים SQLCipher ואת הסיסמה. נתוני היישום מעובדים במקום, ללא טלמטריה וללא העלאות אוטומטיות. בדיקות עדכון, הורדות ותכונות רשת שבחרתם להשתמש בהן יוצרות חיבורים חיצוניים.",
- "app_p3": "יש בו תצוגות חודש, שבוע, יום, יומן פגישות ושנה, קטגוריות צבע שאתם מגדירים בעצמכם, וייבוא וייצוא של iCalendar כדי שכל מה שהכנסתם יוכל לצאת בחזרה. ארבע עשרה ערכות נושא, עשרים ושמונה שפות וקיצור מקלדת לכל דבר, כי כלי שצריך לחפש בעכבר עולה לכם בזמן שהוא נועד לחסוך.",
+ "app_p3": "יש בו תצוגות חודש, שבוע, יום, יומן פגישות ושנה, קטגוריות צבע שאתם מגדירים בעצמכם, וייבוא וייצוא של iCalendar כדי שכל מה שהכנסתם יוכל לצאת בחזרה. חמש עשרה ערכות נושא, עשרים ושמונה שפות וקיצור מקלדת לכל דבר, כי כלי שצריך לחפש בעכבר עולה לכם בזמן שהוא נועד לחסוך.",
  "app_p4": "חלק גדול ממה שיבוא הלאה יוכתב על ידי מה שאנשים מבקשים. עמוד ה-<a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> פתוח לכולם, וההצעות באמת מעצבות את הכיוון. Killendar הוא תוכנה חופשית ברישיון <b>GPL-3.0</b>, ובעמוד ה<a href=\"technical.html\">טכני</a> יש את הפרטים לעומק.",
  "contact_h": "יצירת קשר &amp; קישורים",
  "contact_p": "מצאו אותי, דווחו על באג, או פשוט אמרו שלום:",
@@ -7091,7 +7091,7 @@ Object.assign(I18N["he"] || (I18N["he"] = {}), {
  "tk_112": "אל Program Files. דורשת מנהל מערכת, וכל חשבון\nבמחשב מקבל את היישום - אם כי לכל אחד עדיין יש Killendar נפרד משלו.",
  "tk_113": "חתימת הקוד של Microsoft. היא מוכיחה שה-exe הגיע מהחותם\nולא שונה מאז.",
  "tk_114": "הדגשה",
- "tk_115": "צבע ההדגשה של ערכת נושא. Dark, Light, Black, 98SE ו-Trash Polka מציעות כל אחת\nשמונה, כך שארבע עשרה ערכות הנושא מגיעות ל-49 מראות בסך הכול; תשע האחרות נושאות את משלהן.",
+ "tk_115": "צבע ההדגשה של ערכת נושא. Dark, Light, Black, 98SE, Trash Polka ו-Exposure מציעות כל אחת\nשמונה, כך שחמש עשרה ערכות הנושא מגיעות ל-57 מראות בסך הכול; תשע האחרות נושאות את משלהן.",
  "tk_116": "אין שחזור סיסמה",
  "tk_117": "מה היא לא מגנה עליו",
  "tk_film_grain": "גרגר פילם",
@@ -7179,7 +7179,7 @@ Object.assign(I18N["he"] || (I18N["he"] = {}), {
  "kd_shot_8": "נמחקו לאחרונה, ערכת נושא חמדנות: כל מה שנמחק ב-30 הימים האחרונים, משוחזר בלחיצה אחת",
  "kd_shot_9": "Killendars, ערכת נושא קבר: כל קובץ לוח שנה בתיקייה עם הגיבוי האוטומטי האחרון שלו",
  "kd_shot_10": "הגדרות תאריך, ערכת נושא חוסר נוחות: ימי ושעות עבודה, לוח החגים ואזור זמן שני",
- "kd_shot_11": "ערכות נושא, ערכת נושא שחורה עם הדגשה טורקיז: ארבע עשרה ערכות נושא, הדגשות וגרגר פילם",
+ "kd_shot_11": "ערכות נושא, ערכת נושא שחורה עם הדגשה טורקיז: חמש עשרה ערכות נושא, הדגשות וגרגר פילם",
  "kd_shot_12": "חודש מודפס: פגישות בצבעי הקטגוריות שלהן, עם מקרא הצבעים למעלה",
  "ui_theme": "ערכת נושא",
  "ui_choose_theme": "בחירת ערכת נושא",
@@ -7243,7 +7243,7 @@ Object.assign(I18N["fa"] || (I18N["fa"] = {}), {
  "b3a": "ماه، هفته، روز و دستور کار، با یک دکمه مشترک قبلی / بعدی / امروز.",
  "b3b": "قرارهای هم‌پوشان کنار هم چیده می‌شوند و هیچ‌وقت پنهان نمی‌مانند.",
  "b3c": "<b>دسته‌های رنگی</b> که خودتان تعریف می‌کنید و همه نماها را رنگ می‌زنند.",
- "b3d": "چهارده طرح زمینه، بیست و هشت زبان، میان‌برهای تک‌کلیدی.",
+ "b3d": "پانزده طرح زمینه، بیست و هشت زبان، میان‌برهای تک‌کلیدی.",
  "dl": "دانلود",
  "dlwin": "دانلود برای Windows",
  "gh": "کد منبع در GitHub",
@@ -7261,8 +7261,8 @@ Object.assign(I18N["fa"] || (I18N["fa"] = {}), {
  "f4p": "SQLCipher در حالت ذخیره: AES-256، HMAC-SHA512 برای هر صفحه و مشتق‌سازی کلید خودش. اختیاری است، پس بدون\nگذرواژه فایل SQLite ساده می‌ماند.",
  "f5h": "ورود و خروج iCalendar",
  "f5p": "درون‌ریزی و برون‌بری بر اساس RFC 5545 و با تجزیه‌گر خود Killendar. دسته‌ها در هر دو مسیر\nهمراه قرار منتقل می‌شوند.<code>.ics</code> درون‌ریزی / برون‌بری",
- "f6h": "چهارده طرح زمینه، بیست و هشت زبان",
- "f6p": "هر طرح زمینه هنگام اجرا قابل تعویض است. Dark، Light، Black، 98SE و Trash Polka هرکدام هشت رنگ تاکیدی دارند، پس در مجموع 49 ظاهر داریم. میان‌برهای تک‌کلیدی\nوقتی در یک فیلد تایپ می‌کنید کنار می‌کشند. منوی طرح زمینه می‌تواند Film Grain را روشن یا خاموش کند.",
+ "f6h": "پانزده طرح زمینه، بیست و هشت زبان",
+ "f6p": "هر طرح زمینه هنگام اجرا قابل تعویض است. Dark، Light، Black، 98SE، Trash Polka و Exposure هرکدام هشت رنگ تاکیدی دارند، پس در مجموع 57 ظاهر داریم. میان‌برهای تک‌کلیدی\nوقتی در یک فیلد تایپ می‌کنید کنار می‌کشند. منوی طرح زمینه می‌تواند Film Grain را روشن یا خاموش کند.",
  "f7h": "قابل حمل یا نصب‌شده",
  "f7p": "آن را از روی فلش اجرا کنید، یا بگذارید خودش را برای کاربر فعلی یا برای همه کاربران رایانه نصب کند.\nتقویم را کنار فایل اجرایی نگه دارید تا نسخه‌ای مستقل داشته باشید. برای winget، Chocolatey و RMM مسیر نصب بی‌صدا وجود دارد.",
  "f8h": "امضاشده و قابل بررسی",
@@ -7277,7 +7277,7 @@ Object.assign(I18N["fa"] || (I18N["fa"] = {}), {
  "app_h": "برنامه",
  "app_p1": "<b>Killendar</b> یک تقویم بومی Windows است که به‌صورت یک فایل اجرایی مستقل عرضه می‌شود. آن را نصب کنید یا قابل حمل اجرا کنید. سرویسی برای ثبت نیست، حساب کاربری نیست و اشتراکی نیست. فایل exe را به کسی بدهید، او تقویم دارد.",
  "app_p2": "فایل‌های .kcal رمزگذاری‌نشده را می‌توان با ابزارهای SQLite باز کرد. فایل‌های رمزگذاری‌شده به SQLCipher و گذرواژه نیاز دارند. داده‌های برنامه به‌صورت محلی پردازش می‌شوند، بدون تله‌متری و بدون بارگذاری خودکار. بررسی به‌روزرسانی، دانلودها و قابلیت‌های شبکه‌ای که خودتان استفاده می‌کنید اتصال خارجی برقرار می‌کنند.",
- "app_p3": "نمای ماه، هفته، روز، دستور کار و سال دارد، دسته‌های رنگی که خودتان تعریف می‌کنید، و درون‌ریزی و برون‌بری iCalendar تا هرچه وارد می‌کنید بتواند بیرون هم بیاید. چهارده طرح زمینه، بیست و هشت زبان، و برای هر کاری یک میان‌بر صفحه‌کلید، چون ابزاری که باید با ماوس دنبالش بگردید همان وقتی را می‌گیرد که قرار بود صرفه‌جویی کند.",
+ "app_p3": "نمای ماه، هفته، روز، دستور کار و سال دارد، دسته‌های رنگی که خودتان تعریف می‌کنید، و درون‌ریزی و برون‌بری iCalendar تا هرچه وارد می‌کنید بتواند بیرون هم بیاید. پانزده طرح زمینه، بیست و هشت زبان، و برای هر کاری یک میان‌بر صفحه‌کلید، چون ابزاری که باید با ماوس دنبالش بگردید همان وقتی را می‌گیرد که قرار بود صرفه‌جویی کند.",
  "app_p4": "بخش بزرگی از کارهای بعدی آن را درخواست‌های مردم تعیین می‌کند. صفحه <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">مسائل GitHub</a> برای همه باز است و پیشنهادها واقعاً مسیر برنامه را شکل می‌دهند. Killendar نرم‌افزار آزاد با مجوز <b>GPL-3.0</b> است و صفحه <a href=\"technical.html\">فنی</a> جزئیات عمیق را دارد.",
  "contact_h": "تماس &amp; پیوندها",
  "contact_p": "مرا پیدا کنید، باگ گزارش دهید، یا فقط سلام کنید:",
@@ -7403,7 +7403,7 @@ Object.assign(I18N["fa"] || (I18N["fa"] = {}), {
  "tk_112": "در Program Files. به مدیر نیاز دارد و هر حساب\nروی رایانه برنامه را دارد - هرچند هرکس همچنان Killendar جداگانه خودش را دارد.",
  "tk_113": "امضای کد مایکروسافت. ثابت می‌کند exe از امضاکننده آمده\nو از آن زمان تغییر نکرده است.",
  "tk_114": "رنگ تاکیدی",
- "tk_115": "رنگ برجسته یک طرح زمینه. Dark، Light، Black، 98SE و Trash Polka هرکدام\nهشت رنگ دارند، پس چهارده طرح زمینه روی هم 49 ظاهر می‌شوند؛ نه طرح دیگر رنگ خودشان را دارند.",
+ "tk_115": "رنگ برجسته یک طرح زمینه. Dark، Light، Black، 98SE، Trash Polka و Exposure هرکدام\nهشت رنگ دارند، پس پانزده طرح زمینه روی هم 57 ظاهر می‌شوند؛ نه طرح دیگر رنگ خودشان را دارند.",
  "tk_116": "بدون بازیابی گذرواژه",
  "tk_117": "از چه چیزی محافظت نمی‌کند",
  "tk_film_grain": "دانه فیلم",
@@ -7491,7 +7491,7 @@ Object.assign(I18N["fa"] || (I18N["fa"] = {}), {
  "kd_shot_8": "حذف‌شده‌های اخیر، طرح زمینه Greed: هر چیزی که در 30 روز گذشته حذف شده با یک کلیک بازیابی می‌شود",
  "kd_shot_9": "Killendarها، طرح زمینه Sepulchre: هر فایل تقویم در پوشه با آخرین پشتیبان خودکارش",
  "kd_shot_10": "تنظیمات تاریخ، طرح زمینه Malaise: روزها و ساعت‌های کاری، تقویم تعطیلات و منطقه زمانی دوم",
- "kd_shot_11": "طرح‌های زمینه، طرح سیاه با رنگ تاکیدی آبی‌سبز: چهارده طرح زمینه، رنگ‌های تاکیدی و Film Grain",
+ "kd_shot_11": "طرح‌های زمینه، طرح سیاه با رنگ تاکیدی آبی‌سبز: پانزده طرح زمینه، رنگ‌های تاکیدی و Film Grain",
  "kd_shot_12": "یک ماه چاپ‌شده: قرارها با رنگ دسته‌هایشان و راهنمای رنگ‌ها در بالا",
  "ui_theme": "طرح زمینه",
  "ui_choose_theme": "انتخاب طرح زمینه",
@@ -7555,7 +7555,7 @@ Object.assign(I18N["ur"] || (I18N["ur"] = {}), {
  "b3a": "ماہانہ، ہفتہ وار، روزانہ اور ایجنڈا، سب ایک ہی پچھلا / اگلا / آج کے بٹنوں کے ساتھ۔",
  "b3b": "آپس میں ٹکراتی اپائنٹمنٹس پہلو بہ پہلو نظر آتی ہیں، کوئی چھپتی نہیں۔",
  "b3c": "<b>رنگین زمرے</b> جو آپ خود طے کرتے ہیں اور ہر منظر میں نظر آتے ہیں۔",
- "b3d": "چودہ تھیمز، اٹھائیس زبانیں، اور ایک کلید والے شارٹ کٹس۔",
+ "b3d": "پندرہ تھیمز، اٹھائیس زبانیں، اور ایک کلید والے شارٹ کٹس۔",
  "dl": "ڈاؤن لوڈ",
  "dlwin": "Windows کے لیے ڈاؤن لوڈ کریں",
  "gh": "GitHub پر سورس",
@@ -7573,8 +7573,8 @@ Object.assign(I18N["ur"] || (I18N["ur"] = {}), {
  "f4p": "SQLCipher ساکن حالت میں: AES-256، ہر صفحے کا الگ HMAC-SHA512، اور اس کی اپنی کلید اخذ کرنے کی ترکیب۔ یہ اختیاری ہے، اس لیے پاس ورڈ کے بغیر فائل سادہ SQLite رہتی ہے۔",
  "f5h": "iCalendar درآمد اور برآمد",
  "f5p": "درآمد اور برآمد RFC 5545 کے مطابق Killendar کے اپنے پارسر سے لکھی گئی ہے۔ زمرے اپائنٹمنٹ کے ساتھ دونوں طرف جاتے ہیں۔<code>.ics</code> درآمد / برآمد",
- "f6h": "چودہ تھیمز، اٹھائیس زبانیں",
- "f6p": "ہر تھیم چلتے چلتے بدلا جا سکتا ہے۔ گہرا، ہلکا، سیاہ، 98SE اور Trash Polka میں سے ہر ایک آٹھ نمایاں رنگ لیتا ہے، یوں کل 49 انداز بنتے ہیں۔ ایک کلید والے شارٹ کٹس جو کسی خانے میں ٹائپ کرتے وقت بند رہتے ہیں۔ تھیم مینو سے فلمی دانے آن یا آف کیے جا سکتے ہیں۔",
+ "f6h": "پندرہ تھیمز، اٹھائیس زبانیں",
+ "f6p": "ہر تھیم چلتے چلتے بدلا جا سکتا ہے۔ گہرا، ہلکا، سیاہ، 98SE، Trash Polka اور Exposure میں سے ہر ایک آٹھ نمایاں رنگ لیتا ہے، یوں کل 57 انداز بنتے ہیں۔ ایک کلید والے شارٹ کٹس جو کسی خانے میں ٹائپ کرتے وقت بند رہتے ہیں۔ تھیم مینو سے فلمی دانے آن یا آف کیے جا سکتے ہیں۔",
  "f7h": "پورٹیبل یا انسٹال شدہ",
  "f7p": "اسے USB اسٹک سے چلائیں، یا اسے صرف اپنے لیے یا مشین کے تمام صارفین کے لیے خود کو انسٹال کرنے دیں۔ کیلنڈر کو ایگزیکیوٹیبل کے ساتھ رکھیں تو ایک مکمل خود کفیل کاپی بن جاتی ہے۔ winget، Chocolatey اور RMM کے لیے خاموش انسٹال کا راستہ موجود ہے۔",
  "f8h": "دستخط شدہ، اور جانچنے کے قابل",
@@ -7589,7 +7589,7 @@ Object.assign(I18N["ur"] || (I18N["ur"] = {}), {
  "app_h": "ایپ",
  "app_p1": "<b>Killendar</b> ایک نیٹو Windows کیلنڈر ہے جو ایک ہی خود کفیل ایگزیکیوٹیبل کی صورت میں آتا ہے۔ اسے انسٹال کریں یا پورٹیبل چلائیں۔ نہ کوئی سروس رجسٹر کرنی ہے، نہ اکاؤنٹ، نہ سبسکرپشن۔ کسی کو .exe تھما دیں اور اس کے پاس کیلنڈر آ گیا۔",
  "app_p2": "غیر انکرپٹڈ .kcal فائلیں SQLite کے ٹولز سے کھل سکتی ہیں۔ انکرپٹڈ فائلوں کے لیے SQLCipher اور پاس ورڈ درکار ہیں۔ ایپ کا ڈیٹا مقامی طور پر پراسیس ہوتا ہے، نہ ٹیلی میٹری ہے اور نہ خودکار اپ لوڈ۔ اپ ڈیٹ کی جانچ، ڈاؤن لوڈز اور وہ نیٹ ورک فیچرز جو آپ خود استعمال کریں، بیرونی کنکشن بناتے ہیں۔",
- "app_p3": "یہ ماہانہ، ہفتہ وار، روزانہ، ایجنڈا اور سالانہ منظر دیتا ہے، آپ کے اپنے طے کیے ہوئے رنگین زمرے، اور iCalendar درآمد اور برآمد، تاکہ جو کچھ آپ ڈالیں وہ واپس بھی نکل سکے۔ چودہ تھیمز، اٹھائیس زبانیں، اور ہر کام کے لیے کی بورڈ شارٹ کٹ، کیونکہ جس ٹول کو ماؤس سے ڈھونڈنا پڑے وہ وہی وقت کھا جاتا ہے جو اسے بچانا تھا۔",
+ "app_p3": "یہ ماہانہ، ہفتہ وار، روزانہ، ایجنڈا اور سالانہ منظر دیتا ہے، آپ کے اپنے طے کیے ہوئے رنگین زمرے، اور iCalendar درآمد اور برآمد، تاکہ جو کچھ آپ ڈالیں وہ واپس بھی نکل سکے۔ پندرہ تھیمز، اٹھائیس زبانیں، اور ہر کام کے لیے کی بورڈ شارٹ کٹ، کیونکہ جس ٹول کو ماؤس سے ڈھونڈنا پڑے وہ وہی وقت کھا جاتا ہے جو اسے بچانا تھا۔",
  "app_p4": "آگے یہ جو کچھ کرے گا اس کا بڑا حصہ لوگوں کی فرمائشوں سے طے ہوگا۔ <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> کا صفحہ سب کے لیے کھلا ہے، اور تجاویز واقعی اس کی سمت طے کرتی ہیں۔ Killendar <b>GPL-3.0</b> لائسنس کے تحت مفت سافٹ ویئر ہے، اور گہری تفصیلات <a href=\"technical.html\">تکنیکی</a> صفحے پر ہیں۔",
  "contact_h": "رابطہ &amp; لنکس",
  "contact_p": "مجھے ڈھونڈیں، کوئی بگ درج کریں، یا بس سلام کہیں:",
@@ -7715,7 +7715,7 @@ Object.assign(I18N["ur"] || (I18N["ur"] = {}), {
  "tk_112": "Program Files میں۔ ایڈمنسٹریٹر درکار ہے، اور مشین کے ہر اکاؤنٹ کو ایپ مل جاتی ہے - اگرچہ ہر ایک کو اپنا الگ Killendar ہی ملتا ہے۔",
  "tk_113": "Microsoft کے کوڈ پر دستخط۔ یہ ثابت کرتے ہیں کہ exe دستخط کنندہ کی طرف سے آئی ہے اور اس کے بعد بدلی نہیں گئی۔",
  "tk_114": "نمایاں رنگ",
- "tk_115": "تھیم کا نمایاں رنگ۔ گہرا، ہلکا، سیاہ، 98SE اور Trash Polka میں سے ہر ایک آٹھ پیش کرتا ہے، اس لیے چودہ تھیمز مل کر کل 49 انداز بناتے ہیں؛ باقی نو کے اپنے اپنے رنگ ہیں۔",
+ "tk_115": "تھیم کا نمایاں رنگ۔ گہرا، ہلکا، سیاہ، 98SE، Trash Polka اور Exposure میں سے ہر ایک آٹھ پیش کرتا ہے، اس لیے پندرہ تھیمز مل کر کل 57 انداز بناتے ہیں؛ باقی نو کے اپنے اپنے رنگ ہیں۔",
  "tk_116": "پاس ورڈ کی بحالی ممکن نہیں",
  "tk_117": "یہ کیا نہیں بچاتی",
  "tk_film_grain": "فلمی دانے",
@@ -7803,7 +7803,7 @@ Object.assign(I18N["ur"] || (I18N["ur"] = {}), {
  "kd_shot_8": "حال ہی میں حذف شدہ، لالچ تھیم: پچھلے 30 دنوں میں حذف ہونے والی ہر چیز ایک کلک سے بحال",
  "kd_shot_9": "Killendar، مقبرہ تھیم: فولڈر میں ہر کیلنڈر فائل اپنے آخری خودکار بیک اپ کے ساتھ",
  "kd_shot_10": "تاریخ کی ترتیبات، بے چینی تھیم: کام کے دن اور اوقات، چھٹیوں کا کیلنڈر اور دوسرا ٹائم زون",
- "kd_shot_11": "تھیمز، سیاہ تھیم ٹیل نمایاں رنگ کے ساتھ: چودہ تھیمز، نمایاں رنگ اور فلمی دانے",
+ "kd_shot_11": "تھیمز، سیاہ تھیم ٹیل نمایاں رنگ کے ساتھ: پندرہ تھیمز، نمایاں رنگ اور فلمی دانے",
  "kd_shot_12": "چھپا ہوا ایک مہینہ: اپائنٹمنٹس اپنے زمرے کے رنگوں میں، رنگوں کی کلید اوپر",
  "ui_theme": "تھیم",
  "ui_choose_theme": "تھیم منتخب کریں",
@@ -7867,7 +7867,7 @@ Object.assign(I18N["hi"] || (I18N["hi"] = {}), {
  "b3a": "माह, सप्ताह, दिन और एजेंडा, सब एक ही पिछला / अगला / आज के साथ।",
  "b3b": "एक-दूसरे पर चढ़े अपॉइंटमेंट अगल-बगल दिखते हैं, कभी छिपते नहीं।",
  "b3c": "आपकी तय की हुई <b>रंग श्रेणियाँ</b>, जो हर दृश्य को रंगती हैं।",
- "b3d": "चौदह थीम, अट्ठाईस भाषाएँ, एकल-कुंजी शॉर्टकट।",
+ "b3d": "पंद्रह थीम, अट्ठाईस भाषाएँ, एकल-कुंजी शॉर्टकट।",
  "dl": "डाउनलोड",
  "dlwin": "Windows के लिए डाउनलोड",
  "gh": "GitHub पर सोर्स",
@@ -7885,8 +7885,8 @@ Object.assign(I18N["hi"] || (I18N["hi"] = {}), {
  "f4p": "SQLCipher से सहेजे जाने पर एन्क्रिप्शन: AES-256, प्रति-पेज HMAC-SHA512, अपनी की-डेरिवेशन। यह अपनी मर्ज़ी से है, इसलिए\nपासवर्ड न हो तो फ़ाइल सादा SQLite रहती है।",
  "f5h": "iCalendar आयात और निर्यात",
  "f5p": "आयात और निर्यात Killendar के अपने पार्सर से RFC 5545 के अनुसार लिखे गए हैं। श्रेणियाँ\nअपॉइंटमेंट के साथ दोनों दिशाओं में जाती हैं।<code>.ics</code> आयात / निर्यात",
- "f6h": "चौदह थीम, अट्ठाईस भाषाएँ",
- "f6p": "हर थीम चलते समय बदली जा सकती है। Dark, Light, Black, 98SE और Trash Polka में से हर एक के आठ एक्सेंट रंग हैं, यानी कुल 49 रूप। एकल-कुंजी\nशॉर्टकट, जो किसी फ़ील्ड में टाइप करते समय बंद रहते हैं। थीम मेन्यू से Film Grain चालू या बंद की जा सकती है।",
+ "f6h": "पंद्रह थीम, अट्ठाईस भाषाएँ",
+ "f6p": "हर थीम चलते समय बदली जा सकती है। Dark, Light, Black, 98SE, Trash Polka और Exposure में से हर एक के आठ एक्सेंट रंग हैं, यानी कुल 57 रूप। एकल-कुंजी\nशॉर्टकट, जो किसी फ़ील्ड में टाइप करते समय बंद रहते हैं। थीम मेन्यू से Film Grain चालू या बंद की जा सकती है।",
  "f7h": "पोर्टेबल या इंस्टॉल किया हुआ",
  "f7p": "इसे USB स्टिक से चलाएँ, या इसे प्रति-उपयोगकर्ता या मशीन के सभी उपयोगकर्ताओं के लिए खुद को इंस्टॉल करने दें।\nआत्मनिर्भर प्रति के लिए कैलेंडर को एक्ज़ीक्यूटेबल के बगल में रखें। winget, Chocolatey और RMM के लिए साइलेंट इंस्टॉल का रास्ता मौजूद है।",
  "f8h": "हस्ताक्षरित और जाँचने योग्य",
@@ -7901,7 +7901,7 @@ Object.assign(I18N["hi"] || (I18N["hi"] = {}), {
  "app_h": "ऐप",
  "app_p1": "<b>Killendar</b> एक नेटिव Windows कैलेंडर है जो एक ही आत्मनिर्भर एक्ज़ीक्यूटेबल के रूप में आता है। इसे इंस्टॉल करें या पोर्टेबल चलाएँ। रजिस्टर करने के लिए कोई सेवा नहीं, कोई अकाउंट नहीं और कोई सदस्यता नहीं। किसी को .exe थमा दें और उसके पास कैलेंडर है।",
  "app_p2": "बिना एन्क्रिप्शन वाली .kcal फ़ाइलें SQLite टूल से खोली जा सकती हैं। एन्क्रिप्टेड फ़ाइलों के लिए SQLCipher और पासवर्ड चाहिए। ऐप का डेटा स्थानीय रूप से प्रोसेस होता है, कोई टेलीमेट्री या स्वचालित अपलोड नहीं है। अपडेट जाँच, डाउनलोड और आपके चुने नेटवर्क फ़ीचर बाहरी कनेक्शन बनाते हैं।",
- "app_p3": "इसमें माह, सप्ताह, दिन, एजेंडा और वर्ष दृश्य हैं, आपकी खुद तय की हुई रंग श्रेणियाँ हैं, और iCalendar आयात-निर्यात है ताकि जो भी आप डालें वह बाहर भी आ सके। चौदह थीम, अट्ठाईस भाषाएँ, और हर काम के लिए कीबोर्ड शॉर्टकट, क्योंकि जिस टूल को माउस से ढूँढना पड़े वह वही समय खा जाता है जो उसे बचाना था।",
+ "app_p3": "इसमें माह, सप्ताह, दिन, एजेंडा और वर्ष दृश्य हैं, आपकी खुद तय की हुई रंग श्रेणियाँ हैं, और iCalendar आयात-निर्यात है ताकि जो भी आप डालें वह बाहर भी आ सके। पंद्रह थीम, अट्ठाईस भाषाएँ, और हर काम के लिए कीबोर्ड शॉर्टकट, क्योंकि जिस टूल को माउस से ढूँढना पड़े वह वही समय खा जाता है जो उसे बचाना था।",
  "app_p4": "आगे यह क्या करेगा, इसका बड़ा हिस्सा इस पर निर्भर होगा कि लोग क्या माँगते हैं। <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> पेज हर किसी के लिए खुला है, और सुझाव सचमुच इसकी दिशा तय करते हैं। Killendar <b>GPL-3.0</b> लाइसेंस के तहत मुफ़्त सॉफ़्टवेयर है, और <a href=\"technical.html\">तकनीकी</a> पेज पर गहरी जानकारी है।",
  "contact_h": "संपर्क &amp; लिंक",
  "contact_p": "मुझे ढूँढें, बग दर्ज करें, या बस नमस्ते कहें:",
@@ -8027,7 +8027,7 @@ Object.assign(I18N["hi"] || (I18N["hi"] = {}), {
  "tk_112": "Program Files में। प्रशासक चाहिए, और मशीन के हर अकाउंट\nको ऐप मिलता है - हालाँकि हर किसी का अपना अलग Killendar रहता है।",
  "tk_113": "Microsoft की कोड साइनिंग। यह साबित करती है कि exe हस्ताक्षरकर्ता से आई है\nऔर उसके बाद बदली नहीं गई।",
  "tk_114": "एक्सेंट",
- "tk_115": "थीम का हाइलाइट रंग। Dark, Light, Black, 98SE और Trash Polka में से हर एक में\nआठ हैं, इसलिए चौदह थीम मिलाकर कुल 49 रूप बनते हैं; बाकी नौ के अपने रंग हैं।",
+ "tk_115": "थीम का हाइलाइट रंग। Dark, Light, Black, 98SE, Trash Polka और Exposure में से हर एक में\nआठ हैं, इसलिए पंद्रह थीम मिलाकर कुल 57 रूप बनते हैं; बाकी नौ के अपने रंग हैं।",
  "tk_116": "पासवर्ड वापस पाने का कोई तरीका नहीं",
  "tk_117": "किसकी रक्षा नहीं करता",
  "tk_film_grain": "फ़िल्म ग्रेन",
@@ -8115,7 +8115,7 @@ Object.assign(I18N["hi"] || (I18N["hi"] = {}), {
  "kd_shot_8": "हाल में हटाए गए, Greed थीम: पिछले 30 दिनों में हटाई गई हर चीज़, एक क्लिक में पुनर्स्थापित",
  "kd_shot_9": "Killendar, Sepulchre थीम: फ़ोल्डर की हर कैलेंडर फ़ाइल अपने अंतिम स्वचालित बैकअप के साथ",
  "kd_shot_10": "तारीख सेटिंग, Malaise थीम: कार्य दिवस और कार्य समय, छुट्टियों का कैलेंडर और दूसरा समय क्षेत्र",
- "kd_shot_11": "थीम, हरा-नीला एक्सेंट वाली Black थीम: चौदह थीम, एक्सेंट और Film Grain",
+ "kd_shot_11": "थीम, हरा-नीला एक्सेंट वाली Black थीम: पंद्रह थीम, एक्सेंट और Film Grain",
  "kd_shot_12": "छपा हुआ एक माह: अपॉइंटमेंट अपनी श्रेणी के रंगों में, ऊपर रंग-सूची के साथ",
  "ui_theme": "थीम",
  "ui_choose_theme": "थीम चुनें",
@@ -8179,7 +8179,7 @@ Object.assign(I18N["id"] || (I18N["id"] = {}), {
  "b3a": "Bulan, minggu, hari, dan agenda, berbagi satu tombol sebelumnya / berikutnya / hari ini.",
  "b3b": "Janji temu yang tumpang tindih tersusun berdampingan, tidak pernah tersembunyi.",
  "b3c": "<b>Kategori warna</b> yang Anda tentukan, mewarnai setiap tampilan.",
- "b3d": "Empat belas tema, dua puluh delapan bahasa, pintasan satu tombol.",
+ "b3d": "Lima belas tema, dua puluh delapan bahasa, pintasan satu tombol.",
  "dl": "Unduh",
  "dlwin": "Unduh untuk Windows",
  "gh": "Kode sumber di GitHub",
@@ -8197,8 +8197,8 @@ Object.assign(I18N["id"] || (I18N["id"] = {}), {
  "f4p": "SQLCipher saat disimpan: AES-256, HMAC-SHA512 per halaman, derivasi kunci bawaannya. Bersifat opsional, jadi tanpa kata sandi berkas tetap SQLite biasa.",
  "f5h": "iCalendar masuk dan keluar",
  "f5p": "Impor dan ekspor ditulis berdasarkan RFC 5545 oleh parser milik Killendar sendiri. Kategori ikut terbawa bersama janji temu di kedua arah.<code>.ics</code> impor / ekspor",
- "f6h": "Empat belas tema, dua puluh delapan bahasa",
- "f6p": "Setiap tema dapat diganti saat aplikasi berjalan. Dark, Light, Black, 98SE, dan Trash Polka masing-masing memiliki delapan warna aksen, sehingga ada 49 tampilan secara keseluruhan. Pintasan satu tombol yang mengalah saat Anda mengetik di sebuah kolom. Menu tema dapat menyalakan atau mematikan Film Grain.",
+ "f6h": "Lima belas tema, dua puluh delapan bahasa",
+ "f6p": "Setiap tema dapat diganti saat aplikasi berjalan. Dark, Light, Black, 98SE, Trash Polka, dan Exposure masing-masing memiliki delapan warna aksen, sehingga ada 57 tampilan secara keseluruhan. Pintasan satu tombol yang mengalah saat Anda mengetik di sebuah kolom. Menu tema dapat menyalakan atau mematikan Film Grain.",
  "f7h": "Portabel atau terpasang",
  "f7p": "Jalankan dari flash disk, atau biarkan aplikasi memasang dirinya per pengguna atau untuk semua orang di komputer. Simpan kalender di samping berkas eksekusi untuk salinan mandiri. Tersedia jalur pemasangan senyap untuk winget, Chocolatey, dan RMM.",
  "f8h": "Bertanda tangan, dan dapat diperiksa",
@@ -8213,7 +8213,7 @@ Object.assign(I18N["id"] || (I18N["id"] = {}), {
  "app_h": "Aplikasinya",
  "app_p1": "<b>Killendar</b> adalah kalender Windows native yang dikirim sebagai satu berkas eksekusi mandiri. Pasang atau jalankan secara portabel. Tidak ada layanan yang perlu didaftarkan, tidak ada akun, dan tidak ada langganan. Berikan .exe kepada seseorang dan mereka sudah punya kalender.",
  "app_p2": "Berkas .kcal yang tidak terenkripsi dapat dibuka dengan alat SQLite. Berkas terenkripsi memerlukan SQLCipher dan kata sandinya. Data aplikasi diproses secara lokal, tanpa telemetri atau unggahan otomatis. Pemeriksaan pembaruan, unduhan, dan fitur jaringan yang Anda pilih untuk dipakai membuat koneksi eksternal.",
- "app_p3": "Aplikasi ini menyediakan tampilan bulan, minggu, hari, agenda, dan tahun, kategori warna yang Anda tentukan sendiri, serta impor dan ekspor iCalendar agar apa pun yang Anda masukkan bisa keluar lagi. Empat belas tema, dua puluh delapan bahasa, dan pintasan keyboard untuk segalanya, karena alat yang harus dicari dengan mouse menghabiskan waktu yang seharusnya dihemat.",
+ "app_p3": "Aplikasi ini menyediakan tampilan bulan, minggu, hari, agenda, dan tahun, kategori warna yang Anda tentukan sendiri, serta impor dan ekspor iCalendar agar apa pun yang Anda masukkan bisa keluar lagi. Lima belas tema, dua puluh delapan bahasa, dan pintasan keyboard untuk segalanya, karena alat yang harus dicari dengan mouse menghabiskan waktu yang seharusnya dihemat.",
  "app_p4": "Sebagian besar langkah berikutnya akan ditentukan oleh permintaan pengguna. Halaman <a href=\"https://github.com/SteveTheKiller/Killendar/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> terbuka untuk siapa saja, dan saran benar-benar membentuk arah pengembangannya. Killendar adalah perangkat lunak bebas berlisensi <b>GPL-3.0</b>, dan halaman <a href=\"technical.html\">Teknis</a> memuat detail mendalamnya.",
  "contact_h": "Kontak &amp; tautan",
  "contact_p": "Temukan saya, laporkan bug, atau sekadar menyapa:",
@@ -8339,7 +8339,7 @@ Object.assign(I18N["id"] || (I18N["id"] = {}), {
  "tk_112": "Ke dalam Program Files. Perlu administrator, dan setiap akun di mesin mendapatkan aplikasinya - meski masing-masing tetap punya Killendar terpisah sendiri.",
  "tk_113": "Penandatanganan kode dari Microsoft. Membuktikan exe berasal dari penanda tangannya dan tidak diubah sejak itu.",
  "tk_114": "Aksen",
- "tk_115": "Warna sorotan sebuah tema. Dark, Light, Black, 98SE, dan Trash Polka masing-masing menawarkan delapan, sehingga empat belas tema menjadi 49 tampilan secara keseluruhan; sembilan lainnya membawa warna sendiri.",
+ "tk_115": "Warna sorotan sebuah tema. Dark, Light, Black, 98SE, Trash Polka, dan Exposure masing-masing menawarkan delapan, sehingga lima belas tema menjadi 57 tampilan secara keseluruhan; sembilan lainnya membawa warna sendiri.",
  "tk_116": "Tidak ada pemulihan kata sandi",
  "tk_117": "Yang tidak dilindungi",
  "tk_film_grain": "Butiran Film",
@@ -8427,7 +8427,7 @@ Object.assign(I18N["id"] || (I18N["id"] = {}), {
  "kd_shot_8": "Baru dihapus, tema Greed: semua yang dihapus dalam 30 hari terakhir, dipulihkan dengan satu klik",
  "kd_shot_9": "Killendar, tema Sepulchre: setiap berkas kalender di folder, dengan cadangan otomatis terakhirnya",
  "kd_shot_10": "Pengaturan tanggal, tema Malaise: hari dan jam kerja, kalender hari libur, dan zona waktu kedua",
- "kd_shot_11": "Tema, tema Black dengan aksen hijau kebiruan: empat belas tema, aksen, dan Film Grain",
+ "kd_shot_11": "Tema, tema Black dengan aksen hijau kebiruan: lima belas tema, aksen, dan Film Grain",
  "kd_shot_12": "Satu bulan tercetak: janji temu dalam warna kategorinya, dengan legenda warna di bagian atas",
  "ui_theme": "Tema",
  "ui_choose_theme": "Pilih tema",
@@ -8646,31 +8646,31 @@ Object.entries({
 // The themes' names as the app's own menu has them (Strings/*.xaml), in the order of THEMES in kd.js. 98SE is 98SE everywhere.
 // Some texts above and in kd-i18n-android.js name themes in English, and kd.js puts these names in.
 Object.entries({
-  "vi": "Tối|Sáng|Đen|Máu|Tham lam|Tím tái|Ngoại chất|Mục rữa|Uể oải|Hầm mộ|Mê sảng|Tang tóc|Polka rác",
-  "hu": "Sötét|Világos|Fekete|Vér|Kapzsiság|Cianotikus|Ektoplazma|Bomlás|Rosszullét|Sír|Delírium|Gyász|Szemétpolka",
-  "es": "Oscuro|Claro|Negro|Sangre|Codicia|Cianótico|Ectoplasma|Descomposición|Malestar|Sepulcro|Delirio|Luto|Polca basura",
-  "fr": "Sombre|Clair|Noir|Sang|Avarice|Cyanotique|Ectoplasme|Décomposition|Malaise|Sépulcre|Délire|Deuil|Polka poubelle",
-  "de": "Dunkel|Hell|Schwarz|Blut|Gier|Zyanotisch|Ektoplasma|Verfall|Unwohlsein|Grabmal|Delirium|Trauer|Müllpolka",
-  "cs": "Tmavý|Světlý|Černý|Krvavý|Chamtivost|Cyanotický|Ektoplazma|Rozklad|Malátnost|Hrobka|Delirium|Smutek|Odpadková polka",
-  "tr": "Koyu|Açık|Siyah|Kan|Hırs|Siyanotik|Ektoplazma|Çürüme|Halsizlik|Kabir|Hezeyan|Yas|Çöp Polka",
-  "ja": "ダーク|ライト|ブラック|ブラッド|グリード|シアノティック|エクトプラズム|ディケイ|マレーズ|セパルカー|デリリウム|モーニング|トラッシュポルカ",
-  "pl": "Ciemny|Jasny|Czarny|Krew|Chciwość|Sinica|Ektoplazma|Rozkład|Marazm|Grobowiec|Delirium|Żałoba|Śmieciowa polka",
-  "bn": "গাঢ়|হালকা|কালো|রক্ত|লোভ|নীলাভ|এক্টোপ্লাজম|ক্ষয়|অস্বস্তি|সমাধি|প্রলাপ|শোক|আবর্জনা পোলকা",
-  "zh-CN": "深色|浅色|黑色|血色|贪婪|发绀|灵质|腐朽|倦怠|陵墓|谵妄|哀悼|垃圾波尔卡",
-  "zh-TW": "深色|淺色|黑色|血紅|貪婪綠|藍紫|靈質|腐朽|倦怠|陵墓|譫妄|哀悼|垃圾波爾卡",
-  "it": "Scuro|Chiaro|Nero|Sangue|Avidità|Cianotico|Ectoplasma|Decadenza|Malessere|Sepolcro|Delirio|Lutto|Polka spazzatura",
-  "ru": "Тёмная|Светлая|Чёрная|Кровь|Алчность|Цианоз|Эктоплазма|Распад|Недомогание|Склеп|Бред|Траур|Треш-полька",
-  "kk": "Қараңғы|Ашық|Қара|Қан|Ашкөздік|Цианоз|Эктоплазма|Ыдырау|Науқастық|Кесене|Сандырақ|Аза|Треш-полька",
-  "uk": "Темна|Світла|Чорна|Кров|Жадоба|Ціаноз|Ектоплазма|Тлін|Нездужання|Гробниця|Марення|Жалоба|Треш-полька",
-  "nb": "Mørk|Lys|Svart|Blod|Grådighet|Cyanotisk|Ektoplasma|Forfall|Ubehag|Gravkammer|Delirium|Sorg|Søppelpolka",
-  "pt": "Escuro|Claro|Preto|Sangue|Ganância|Cianótico|Ectoplasma|Decadência|Mal-estar|Sepulcro|Delírio|Luto|Polca lixo",
-  "sl": "Temna|Svetla|Črna|Kri|Pohlep|Modrikasta|Ektoplazma|Razkroj|Nelagodje|Grobnica|Blodnja|Žalovanje|Smetna polka",
-  "sv": "Mörkt|Ljust|Svart|Blod|Girighet|Cyanotisk|Ektoplasma|Förfall|Olust|Gravkammare|Delirium|Sorg|Skräppolka",
-  "ko": "어둡게|밝게|블랙|블러드|탐욕|청색증|엑토플라즘|부패|권태|무덤|섬망|애도|트래시 폴카",
-  "ar": "داكن|فاتح|أسود|الدم|الجشع|الزرقة|الإكتوبلازم|التعفن|الوعكة|الضريح|الهذيان|الحداد|بولكا القمامة",
-  "he": "כהה|בהיר|שחור|דם|חמדנות|כחלון|אקטופלזמה|ריקבון|חוסר נוחות|קבר|הזיה|אבל|פולקת אשפה",
-  "fa": "تیره|روشن|سیاه|خون|طمع|کبودی|اکتوپلاسم|پوسیدگی|کسالت|آرامگاه|هذیان|سوگواری|پولکای زباله",
-  "ur": "گہرا|ہلکا|سیاہ|خون|لالچ|نیلگوں|ایکٹوپلازم|زوال|بے چینی|مقبرہ|ہذیان|سوگ|کچرا پولکا",
-  "hi": "गहरा|हल्का|काला|रक्त|लालच|नीलाभ|एक्टोप्लाज़्म|क्षय|बेचैनी|समाधि|प्रलाप|शोक|कचरा पोल्का",
-  "id": "Gelap|Terang|Hitam|Darah|Keserakahan|Sianotik|Ektoplasma|Pembusukan|Malaise|Makam|Delirium|Berkabung|Polka Sampah"
+  "vi": "Tối|Sáng|Đen|Máu|Tham lam|Tím tái|Ngoại chất|Mục rữa|Uể oải|Hầm mộ|Mê sảng|Tang tóc|Polka rác|Phơi sáng",
+  "hu": "Sötét|Világos|Fekete|Vér|Kapzsiság|Cianotikus|Ektoplazma|Bomlás|Rosszullét|Sír|Delírium|Gyász|Szemétpolka|Expozíció",
+  "es": "Oscuro|Claro|Negro|Sangre|Codicia|Cianótico|Ectoplasma|Descomposición|Malestar|Sepulcro|Delirio|Luto|Polca basura|Exposición",
+  "fr": "Sombre|Clair|Noir|Sang|Avarice|Cyanotique|Ectoplasme|Décomposition|Malaise|Sépulcre|Délire|Deuil|Polka poubelle|Exposition",
+  "de": "Dunkel|Hell|Schwarz|Blut|Gier|Zyanotisch|Ektoplasma|Verfall|Unwohlsein|Grabmal|Delirium|Trauer|Müllpolka|Belichtung",
+  "cs": "Tmavý|Světlý|Černý|Krvavý|Chamtivost|Cyanotický|Ektoplazma|Rozklad|Malátnost|Hrobka|Delirium|Smutek|Odpadková polka|Expozice",
+  "tr": "Koyu|Açık|Siyah|Kan|Hırs|Siyanotik|Ektoplazma|Çürüme|Halsizlik|Kabir|Hezeyan|Yas|Çöp Polka|Pozlama",
+  "ja": "ダーク|ライト|ブラック|ブラッド|グリード|シアノティック|エクトプラズム|ディケイ|マレーズ|セパルカー|デリリウム|モーニング|トラッシュポルカ|露出",
+  "pl": "Ciemny|Jasny|Czarny|Krew|Chciwość|Sinica|Ektoplazma|Rozkład|Marazm|Grobowiec|Delirium|Żałoba|Śmieciowa polka|Ekspozycja",
+  "bn": "গাঢ়|হালকা|কালো|রক্ত|লোভ|নীলাভ|এক্টোপ্লাজম|ক্ষয়|অস্বস্তি|সমাধি|প্রলাপ|শোক|আবর্জনা পোলকা|এক্সপোজার",
+  "zh-CN": "深色|浅色|黑色|血色|贪婪|发绀|灵质|腐朽|倦怠|陵墓|谵妄|哀悼|垃圾波尔卡|曝光",
+  "zh-TW": "深色|淺色|黑色|血紅|貪婪綠|藍紫|靈質|腐朽|倦怠|陵墓|譫妄|哀悼|垃圾波爾卡|曝光",
+  "it": "Scuro|Chiaro|Nero|Sangue|Avidità|Cianotico|Ectoplasma|Decadenza|Malessere|Sepolcro|Delirio|Lutto|Polka spazzatura|Esposizione",
+  "ru": "Тёмная|Светлая|Чёрная|Кровь|Алчность|Цианоз|Эктоплазма|Распад|Недомогание|Склеп|Бред|Траур|Треш-полька|Экспозиция",
+  "kk": "Қараңғы|Ашық|Қара|Қан|Ашкөздік|Цианоз|Эктоплазма|Ыдырау|Науқастық|Кесене|Сандырақ|Аза|Треш-полька|Экспозиция",
+  "uk": "Темна|Світла|Чорна|Кров|Жадоба|Ціаноз|Ектоплазма|Тлін|Нездужання|Гробниця|Марення|Жалоба|Треш-полька|Експозиція",
+  "nb": "Mørk|Lys|Svart|Blod|Grådighet|Cyanotisk|Ektoplasma|Forfall|Ubehag|Gravkammer|Delirium|Sorg|Søppelpolka|Eksponering",
+  "pt": "Escuro|Claro|Preto|Sangue|Ganância|Cianótico|Ectoplasma|Decadência|Mal-estar|Sepulcro|Delírio|Luto|Polca lixo|Exposição",
+  "sl": "Temna|Svetla|Črna|Kri|Pohlep|Modrikasta|Ektoplazma|Razkroj|Nelagodje|Grobnica|Blodnja|Žalovanje|Smetna polka|Osvetlitev",
+  "sv": "Mörkt|Ljust|Svart|Blod|Girighet|Cyanotisk|Ektoplasma|Förfall|Olust|Gravkammare|Delirium|Sorg|Skräppolka|Exponering",
+  "ko": "어둡게|밝게|블랙|블러드|탐욕|청색증|엑토플라즘|부패|권태|무덤|섬망|애도|트래시 폴카|노출",
+  "ar": "داكن|فاتح|أسود|الدم|الجشع|الزرقة|الإكتوبلازم|التعفن|الوعكة|الضريح|الهذيان|الحداد|بولكا القمامة|التعريض",
+  "he": "כהה|בהיר|שחור|דם|חמדנות|כחלון|אקטופלזמה|ריקבון|חוסר נוחות|קבר|הזיה|אבל|פולקת אשפה|חשיפה",
+  "fa": "تیره|روشن|سیاه|خون|طمع|کبودی|اکتوپلاسم|پوسیدگی|کسالت|آرامگاه|هذیان|سوگواری|پولکای زباله|نوردهی",
+  "ur": "گہرا|ہلکا|سیاہ|خون|لالچ|نیلگوں|ایکٹوپلازم|زوال|بے چینی|مقبرہ|ہذیان|سوگ|کچرا پولکا|ایکسپوژر",
+  "hi": "गहरा|हल्का|काला|रक्त|लालच|नीलाभ|एक्टोप्लाज़्म|क्षय|बेचैनी|समाधि|प्रलाप|शोक|कचरा पोल्का|एक्सपोज़र",
+  "id": "Gelap|Terang|Hitam|Darah|Keserakahan|Sianotik|Ektoplasma|Pembusukan|Malaise|Makam|Delirium|Berkabung|Polka Sampah|Eksposur"
 }).forEach(([lang, names]) => { if (I18N[lang]) I18N[lang].ui_theme_names = names.split("|"); });
