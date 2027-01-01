@@ -44,9 +44,10 @@ public partial class App : Application
         ThemeManager.Initialize();
         if (Option("theme") is { } name)
         {
-            var theme = name == "98SE" ? Theme.SE98 : Enum.Parse<Theme>(name);
+            // The names of the three old themes still open their color of Bruised.
+            var theme = name == "98SE" ? Theme.SE98 : Enum.Parse<Theme>(ThemeAccentRules.NameOf(name)!);
             ThemeManager.Apply(theme);
-            if (Option("accent") is { } accent) ThemeManager.ApplyAccent(theme, Enum.Parse<Accent>(accent));
+            if ((Option("accent") ?? ThemeAccentRules.OldColor(name)) is { } accent) ThemeManager.ApplyAccent(theme, Enum.Parse<Accent>(accent));
         }
         Shell.RailSizes.Init();
         FollowThemeVariant();

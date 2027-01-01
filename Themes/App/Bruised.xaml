@@ -1,6 +1,6 @@
 <!-- Killendar's own theme values: keys only Killendar's views use, or Killendar's layout of a
-     family key it reads directly. ThemeManager.AppTokens (Services/AppTheme.cs) merges the Cyanotic values
-     over the family palette. -->
+     family key it reads directly. ThemeManager.AppTokens (Services/AppTheme.cs) merges the Bruised values
+     over the family palette, in all eight colors. -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"

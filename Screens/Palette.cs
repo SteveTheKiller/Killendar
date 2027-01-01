@@ -12,7 +12,7 @@ namespace Killendar.Screens
     {
         /// <summary>In the order of the Windows app's list.</summary>
         internal static readonly string[] Themes =
-            ["Dark", "Light", "Black", "98SE", "TrashPolka", "Exposure", "Blood", "Greed", "Cyanotic", "Ectoplasm", "Decay", "Malaise", "Sepulchre", "Delirium", "Mourning"];
+            ["Dark", "Light", "Black", "98SE", "TrashPolka", "Exposure", "Bruised", "Ectoplasm", "Decay", "Malaise", "Sepulchre", "Delirium", "Mourning"];
 
         internal static readonly string[] Accents = ["Red", "Orange", "Yellow", "Green", "Teal", "Blue", "Purple", "Magenta"];
 
@@ -76,15 +76,35 @@ namespace Killendar.Screens
         internal double GrainOpacity { get; private set; }
         internal bool GrainHighlightsOnly { get; private set; }
 
-        internal static bool HasAccents(string theme) => theme is "Dark" or "Light" or "Black" or "98SE" or "TrashPolka" or "Exposure";
+        internal static bool HasAccents(string theme) => theme is "Dark" or "Light" or "Black" or "98SE" or "TrashPolka" or "Exposure" or "Bruised";
 
-        private static string BuiltInAccent(string theme) => theme switch { "TrashPolka" => "Red", "Exposure" => "Orange", _ => "Green" };
+        private static string BuiltInAccent(string theme) => theme switch { "TrashPolka" or "Bruised" => "Red", "Exposure" => "Orange", _ => "Green" };
 
         /// <summary>What the Windows app starts with before anything is chosen (Services/AppTheme.cs).</summary>
         internal static string FirstAccent(string theme) => theme switch { "Dark" or "Black" => "Red", "98SE" => "Blue", _ => BuiltInAccent(theme) };
 
         /// <summary>Where the accent of a theme is kept: each family of themes remembers its own.</summary>
         internal static string AccentSetting(string theme) => theme + "Accent";
+
+        // Three colors of Bruised were themes of their own once.
+        private static string? OldColor(string? theme) => theme switch { "Blood" => "Red", "Greed" => "Green", "Cyanotic" => "Blue", _ => null };
+
+        /// <summary>A saved theme or accent. One of the three old themes is Bruised in its color, each time it's read.</summary>
+        internal static string? Saved(string setting)
+        {
+            string? theme = Settings.Get("Theme"), color = OldColor(theme);
+            if (setting == "Theme") return color != null ? "Bruised" : theme;
+            return setting == AccentSetting("Bruised") && color != null ? color : Settings.Get(setting);
+        }
+
+        /// <summary>Saves a theme or accent. Before an old theme's name is gone, its color is saved as Bruised's.</summary>
+        internal static void Save(string setting, string value)
+        {
+            string? color = OldColor(Settings.Get("Theme"));
+            if (setting == "Theme" && color != null) Settings.Set(AccentSetting("Bruised"), color);
+            Settings.Set(setting, value);
+            if (setting == AccentSetting("Bruised") && color != null) Settings.Set("Theme", "Bruised");
+        }
 
         internal IBrush this[string name] => Brush(name);
 

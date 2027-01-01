@@ -112,7 +112,7 @@ namespace Killendar.Tests
                 var series = s.Store.Events.First(e => e.Title == BoardReview);
                 Field<AppointmentEditor>(s.Window, "_appointments").Load(series);
             }, Labels: "Under"),
-            new("04", "agenda-blood", Theme.Blood, null, 1366, 840, s =>
+            new("04", "agenda-bruised-red", Theme.Bruised, Accent.Red, 1366, 840, s =>
             {
                 s.Calendar.SelectView("Agenda");
                 s.Calendar.GoTo(Today);
@@ -136,7 +136,7 @@ namespace Killendar.Tests
                 reminders.ShowReminders(due, describe);
                 s.Overlays.Add((ShowAside(reminders), size => new Point(s.Width - size.Width - 8, s.Height - size.Height - 8)));
             }),
-            new("07", "search-cyanotic", Theme.Cyanotic, null, 1366, 860, s =>
+            new("07", "search-bruised-blue", Theme.Bruised, Accent.Blue, 1366, 860, s =>
             {
                 s.Calendar.SelectView("Month");
                 s.Calendar.GoTo(Today);
@@ -144,7 +144,7 @@ namespace Killendar.Tests
                 ((TextBox)search.FindName("QueryBox")).Text = "Northgate";
                 s.Overlays.Add((ShowAside(search), size => Centered(s, size)));
             }, Icons: "Small"),
-            new("08", "recently-deleted-greed", Theme.Greed, null, 1180, 780, s =>
+            new("08", "recently-deleted-bruised-green", Theme.Bruised, Accent.Green, 1180, 780, s =>
             {
                 s.Calendar.SelectView("Week");
                 s.Calendar.GoTo(Today);

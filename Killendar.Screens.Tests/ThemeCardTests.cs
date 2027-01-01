@@ -13,7 +13,7 @@ namespace Killendar.Screens.Tests
         // The width of a Pixel 8a with its text a step smaller, and of the test phone.
         [Theory]
         [InlineData("Dark", "EnUS", 485, 1078), InlineData("Dark", "EnUS", 360, 720), InlineData("98SE", "EnUS", 485, 1078)]
-        [InlineData("Blood", "EnUS", 485, 1078), InlineData("TrashPolka", "EnUS", 485, 1078)]
+        [InlineData("Bruised", "EnUS", 485, 1078), InlineData("TrashPolka", "EnUS", 485, 1078)]
         [InlineData("Light", "HeIL", 485, 1078), InlineData("Dark", "De", 360, 720), InlineData("Dark", "EnUS", 720, 360)]
         public Task TheCardIsAsWideAsEveryOther(string theme, string language, double width, double height) => Phone.Run(phone =>
         {
@@ -40,7 +40,7 @@ namespace Killendar.Screens.Tests
             var themes = Regex.Matches(Regex.Match(picker, @"Theme\[\] Themes =\s*\[(.*?)\];", RegexOptions.Singleline).Groups[1].Value, @"Theme\.(\w+)")
                 .Select(m => m.Groups[1].Value.ToLowerInvariant()).ToList();
             var accents = Regex.Matches(picker, @"\(Accent\.(\w+), ").Select(m => m.Groups[1].Value).Take(8).ToList();
-            Assert.Equal((15, 8), (themes.Count, accents.Distinct().Count()));
+            Assert.Equal((13, 8), (themes.Count, accents.Distinct().Count()));
 
             Assert.Equal(themes, Palette.Themes.Select(t => t == "98SE" ? "se98" : t.ToLowerInvariant()));
             Assert.Equal(accents, Palette.Accents);

@@ -14,10 +14,10 @@ namespace Killendar.Services
     /// rule exists so THEME colors follow a theme switch; a category color is user data and must
     /// not change when the palette does.
     ///
-    /// The one refinement to that rule (2026-07-31): on the three single-hue themes, a
-    /// SEEDED tag color that shares the theme's hue drowns in it - the green tag vanished into
-    /// Greed. The stored color still never changes; the DISPLAYED color swaps to a same-family
-    /// neighbor while such a theme is up. Same pattern and the same replacement hexes as
+    /// The one refinement to that rule (2026-07-31): in Bruised, where the panes have the accent's hue, a
+    /// SEEDED tag color of that hue drowns in it - the green tag vanished into the green
+    /// pane. The stored color still never changes; the DISPLAYED color swaps to a same-family
+    /// neighbor while that accent is up. Same pattern and the same replacement hexes as
     /// KillerScan's per-theme device-type overrides. Only the seeded hexes are mapped: a custom
     /// color is the user's exact pick and stays exact.
     /// </summary>
@@ -63,23 +63,21 @@ namespace Killendar.Services
         }
 
         // ── Theme-aware display (see the header) ────────────────────────────────
-        // Lime on Greed, salmon on Blood, pale blue on Cyanotic - KillerScan's picks, proven on
-        // the same panes. The neutral themes need no map: their surfaces are gray.
-        private static readonly Dictionary<Theme, (string From, string To)[]> ThemeOverrides = new()
+        // Salmon on red, lime on green and pale blue on blue are KillerScan's picks, proven on the same panes. Apricot on
+        // orange and lilac on purple do the same there. Yellow is bright enough on its own pane, and no seeded tag is teal or
+        // magenta. The neutral themes need no map: their surfaces are gray.
+        private static readonly Dictionary<Accent, (string From, string To)> OnBruised = new()
         {
-            [Theme.Greed]    = [("#1EA54C", "#7BE06A")],
-            [Theme.Blood]    = [("#DD504B", "#F08A5A")],
-            [Theme.Cyanotic] = [("#50AEE8", "#8FC4FF")],
+            [Accent.Red]    = ("#DD504B", "#F08A5A"),
+            [Accent.Orange] = ("#E8962C", "#FFC07A"),
+            [Accent.Green]  = ("#1EA54C", "#7BE06A"),
+            [Accent.Blue]   = ("#50AEE8", "#8FC4FF"),
+            [Accent.Purple] = ("#B982E3", "#D9B8F7"),
         };
 
-        private static string Displayed(string hex)
-        {
-            if (ThemeOverrides.TryGetValue(ThemeManager.Current, out var map))
-                foreach (var (from, to) in map)
-                    if (string.Equals(hex, from, StringComparison.OrdinalIgnoreCase))
-                        return to;
-            return hex;
-        }
+        private static string Displayed(string hex) =>
+            ThemeManager.Current == Theme.Bruised && OnBruised.TryGetValue(ThemeManager.AccentChoiceFor(Theme.Bruised), out var swap)
+            && string.Equals(hex, swap.From, StringComparison.OrdinalIgnoreCase) ? swap.To : hex;
 
         /// <summary>Theme switched: the display overrides just changed, so cached brushes are
         /// stale. The caller repaints the views afterwards (CalendarHost owns that order).</summary>

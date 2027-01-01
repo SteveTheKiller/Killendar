@@ -11,16 +11,39 @@ namespace Killendar.Tests
     public sealed class HtmlThemeRegressionTests
     {
         [Fact]
-        public void BuildIncludesAllFifteenThemesAndTheClassicThemeSelection()
+        public void BuildIncludesAllThirteenThemesAndTheClassicThemeSelection()
         {
             string html = BuildCalendar();
 
             Assert.Contains("html.theme-se98{", html);
             Assert.Contains("['se98','98SE'", html);
             Assert.Contains("html.theme-trashpolka{", html);
-            Assert.Equal(15, Regex.Matches(html, @"html\.theme-[a-z0-9]+\{").Count);
+            Assert.Equal(13, Regex.Matches(html, @"html\.theme-[a-z0-9]+\{").Count);
             foreach (Theme theme in Enum.GetValues(typeof(Theme)))
                 Assert.Contains("['" + theme.ToString().ToLowerInvariant() + "','", html);
+        }
+
+        // Bruised has a palette for each of its colors, and three of them are the old themes as they were.
+        [Theory]
+        [InlineData("Red", "bruised", "--bg:#240c0d;--surface:#2c1012;--accent:#e8485a;--text:#fffde8;--muted:#f8c99e;--dim:#c99f83;--border:#401d1d;--out:#1d090a;")]
+        [InlineData("Green", "bruised-green", "--bg:#002115;--surface:#002e1c;--accent:#3fbf6f;--text:#fffde8;--muted:#e0d49a;--dim:#a89f74;--border:#0f4a30;--out:#001a10;")]
+        [InlineData("Blue", "bruised-blue", "--bg:#001a28;--surface:#00263a;--accent:#3aa0d8;--text:#fffde8;--muted:#e0d49a;--dim:#a89f74;--border:#183450;--out:#001420;")]
+        public void AnOldThemesColorsAreBruisedsNow(string accent, string key, string colors)
+        {
+            Assert.Equal(key, HtmlExport.KeyOf("Bruised", accent));
+            Assert.Contains("html.theme-" + key + "{" + colors + "}", BuildCalendar());
+        }
+
+        [Fact]
+        public void EachColorOfBruisedHasAPaletteAndOldChoicesFindTheirs()
+        {
+            string html = BuildCalendar();
+            foreach (string accent in Enum.GetNames(typeof(Accent)))
+            {
+                Assert.Contains("html.theme-" + HtmlExport.KeyOf("Bruised", accent) + "{", html);
+                Assert.Contains(":'" + HtmlExport.KeyOf("Bruised", accent) + "'", html);
+            }
+            Assert.Contains("var OLD={blood:'bruised',greed:'bruised-green',cyanotic:'bruised-blue'};", html);
         }
 
         // The names are the buttons' tooltips and what a screen reader says.
@@ -34,7 +57,7 @@ namespace Killendar.Tests
                 string html = BuildCalendar();
                 Assert.Contains("['trashpolka','Polka d\\'ordures','#121212']", html);
                 Assert.Contains("['#EAD900','Jaune']", html);
-                Assert.Contains("['blood','Blood',", html);
+                Assert.Contains("['bruised','Bruised',", html);
             }
             finally { UiText.Lookup = before; }
         }

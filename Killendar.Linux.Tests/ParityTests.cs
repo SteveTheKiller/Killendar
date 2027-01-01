@@ -133,8 +133,8 @@ namespace Killendar.Linux.Tests
         [InlineData(Theme.Dark, "EnUS", 1.25)]
         [InlineData(Theme.SE98, "EnUS", 1.0)]
         [InlineData(Theme.SE98, "HuHU", 1.25)]
-        [InlineData(Theme.Greed, "De", 1.0)]
-        [InlineData(Theme.Greed, "Ar", 1.25)]
+        [InlineData(Theme.Bruised, "De", 1.0)]
+        [InlineData(Theme.Bruised, "Ar", 1.25)]
         public Task TheViewTabsShareTheTitleBar(Theme theme, string locale, double size) => RealWindow.Run(async real =>
         {
             var language = Enum.Parse<Locale>(locale);

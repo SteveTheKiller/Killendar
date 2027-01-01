@@ -12,9 +12,9 @@ using Killendar.Shell;
 namespace Killendar.Controls
 {
     /// <summary>
-    /// Canonical KillerPDF-style theme picker: a radio-row ContextMenu listing all fifteen themes,
+    /// Canonical KillerPDF-style theme picker: a radio-row ContextMenu listing all thirteen themes,
     /// with ONE vertical accent strip beside the list, repainted for whichever accent-capable
-    /// family (Dark, Light, Black, 98SE) is selected, and the switches for Film Grain and the Killer
+    /// family (Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised) is selected, and the switches for Film Grain and the Killer
     /// icons under both columns.
     /// Each accent is a radio option with a screen reader name, reachable by Tab and the arrow
     /// keys.
@@ -30,8 +30,7 @@ namespace Killendar.Controls
     {
         private static readonly Theme[] Themes =
         [
-            Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Exposure, Theme.Blood, Theme.Greed,
-            Theme.Cyanotic, Theme.Ectoplasm, Theme.Decay, Theme.Malaise, Theme.Sepulchre,
+            Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Exposure, Theme.Bruised, Theme.Ectoplasm, Theme.Decay, Theme.Malaise, Theme.Sepulchre,
             Theme.Delirium, Theme.Mourning
         ];
 
@@ -378,7 +377,19 @@ namespace Killendar.Controls
                 try
                 {
                     var palette = new ResourceDictionary { Source = new Uri($"pack://application:,,,/{path}") };
-                    if (palette["SelectionBg"] is Brush selection) brush = selection.CloneCurrentValue();
+                    // Bruised selects in a cream that is the same in most of its colors, so there a pill shows the color itself,
+                    // shaded as a selection is.
+                    if (family == Theme.Bruised && palette["SelectionAccent"] is SolidColorBrush own)
+                        brush = new LinearGradientBrush
+                        {
+                            StartPoint = Killendar.Services.GradientPoint.At(0, 0), EndPoint = Killendar.Services.GradientPoint.At(0, 1),
+                            GradientStops =
+                            {
+                                new GradientStop(own.Color, 0),
+                                new GradientStop(Color.FromRgb((byte)(own.Color.R * 0.84), (byte)(own.Color.G * 0.84), (byte)(own.Color.B * 0.84)), 1),
+                            },
+                        };
+                    else if (palette["SelectionBg"] is Brush selection) brush = selection.CloneCurrentValue();
                 }
                 catch { /* accent file not present: the flat swatch color stands */ }
             }
@@ -411,6 +422,11 @@ namespace Killendar.Controls
             [
                 (Accent.Red, "#57070A"), (Accent.Orange, "#662108"), (Accent.Yellow, "#5C3605"), (Accent.Green, "#0B381A"),
                 (Accent.Teal, "#053C40"), (Accent.Blue, "#082852"), (Accent.Purple, "#3C154C"), (Accent.Magenta, "#540A2D")
+            ],
+            Theme.Bruised =>
+            [
+                (Accent.Red, "#CC1A2B"), (Accent.Orange, "#E3701D"), (Accent.Yellow, "#EDD22E"), (Accent.Green, "#138A42"),
+                (Accent.Teal, "#1A8888"), (Accent.Blue, "#1A7DB0"), (Accent.Purple, "#991FE8"), (Accent.Magenta, "#C63288")
             ],
             Theme.SE98 =>
             [

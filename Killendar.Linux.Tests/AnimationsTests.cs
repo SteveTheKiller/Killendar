@@ -69,7 +69,7 @@ namespace Killendar.Linux.Tests
             try
             {
                 bool applied = false;
-                picker.ThemeChangeTransition!(() => { ThemeManager.Apply(Theme.Blood); applied = true; });
+                picker.ThemeChangeTransition!(() => { ThemeManager.Apply(Theme.Bruised); applied = true; });
                 Assert.True(applied);
                 Assert.Equal(on, Fading());
                 await RealWindow.Until(() => !Fading(), "the end of the fade");

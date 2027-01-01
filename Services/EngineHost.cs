@@ -14,7 +14,7 @@ namespace Killendar.Services
         internal static void Connect()
         {
             UiText.Lookup = key => Application.Current?.TryFindResource(key) as string;
-            HtmlExport.ThemeKey = () => ThemeManager.Current.ToString().ToLowerInvariant();
+            HtmlExport.ThemeKey = () => HtmlExport.KeyOf(ThemeManager.Current.ToString(), ThemeManager.AccentChoiceFor(ThemeManager.Current).ToString());
             DateFormatManager.InterfaceIsRightToLeft = () => LayoutDirection.Current == FlowDirection.RightToLeft;
         }
     }

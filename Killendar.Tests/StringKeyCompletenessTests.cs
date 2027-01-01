@@ -57,7 +57,7 @@ namespace Killendar.Tests
         [Fact]
         public void ThemeNamesAreInTheLanguageOfTheFile()
         {
-            string[] themes = ["Dark", "Light", "Black", "Blood", "Greed", "Decay", "Mourning", "TrashPolka", "Exposure"];
+            string[] themes = ["Dark", "Light", "Black", "Bruised","Decay", "Mourning", "TrashPolka", "Exposure"];
             var names = Texts("Strings").Where(t => themes.Any(theme => Key(t.Text) == "Str_Theme_" + theme)).ToArray();
             Assert.Equal(30 * themes.Length, names.Length);
             var english = names.Where(t => t.File == "en-US.xaml").ToDictionary(t => Key(t.Text)!, t => t.Text.Value);

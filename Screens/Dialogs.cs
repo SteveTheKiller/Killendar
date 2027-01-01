@@ -112,7 +112,7 @@ namespace Killendar.Screens
         }
 
         // Where the kit's theme card reads and keeps what was chosen.
-        private static string? Kept(AppView app, string setting) => Settings.Get(setting);
-        private static void Keep(AppView app, string setting, string value) => Settings.Set(setting, value);
+        private static string? Kept(AppView app, string setting) => Palette.Saved(setting);
+        private static void Keep(AppView app, string setting, string value) => Palette.Save(setting, value);
     }
 }

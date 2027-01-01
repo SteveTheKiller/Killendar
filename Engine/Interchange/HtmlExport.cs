@@ -31,6 +31,10 @@ namespace Killendar.Services
         /// <summary>The key of the theme the host is wearing, "dark" when it has none.</summary>
         internal static Func<string> ThemeKey { get; set; } = () => "dark";
 
+        /// <summary>The page's key for a theme and its accent. Bruised has one for each of its colors, and the plain one is red.</summary>
+        internal static string KeyOf(string theme, string accent) =>
+            theme is "98SE" or "SE98" ? "se98" : theme == "Bruised" && accent != "Red" ? "bruised-" + accent.ToLowerInvariant() : theme.ToLowerInvariant();
+
         public static void ExportToFile(List<CalendarEvent> events, DateTime from, DateTime toExclusive, string path,
                                         HtmlOptions? options = null)
         {
@@ -337,11 +341,17 @@ namespace Killendar.Services
             new("dark",     "#1c1c1c", "#333333", "#DD504B", "#e0e0e0", "#a0a0a0", "#6a6a6a", "#2e2e2e", "#191919"),
             new("light",    "#dcdcdc", "#f0f0f0", "#931A1A", "#1a1a1a", "#555555", "#8a8a8a", "#b0b0b0", "#d2d2d2"),
             new("black",    "#000000", "#0d0d0d", "#FF2929", "#ffffff", "#cccccc", "#8a8a8a", "#2a2a2a", "#0a0a0a"),
-            new("blood",    "#240c0d", "#2c1012", "#e8485a", "#fffde8", "#f8c99e", "#c99f83", "#401d1d", "#1d090a"),
-            new("greed",    "#002115", "#002e1c", "#3fbf6f", "#fffde8", "#e0d49a", "#a89f74", "#0f4a30", "#001a10"),
-            new("cyanotic", "#001a28", "#00263a", "#3aa0d8", "#fffde8", "#e0d49a", "#a89f74", "#183450", "#001420"),
+            // In Bruised the color is the whole page's, so each has a palette. The plain one is red.
+            new("bruised",         "#240c0d", "#2c1012", "#e8485a", "#fffde8", "#f8c99e", "#c99f83", "#401d1d", "#1d090a"),
+            new("bruised-orange",  "#310e00", "#421600", "#f7873f", "#fffde8", "#f8c99e", "#c99f83", "#662907", "#270b00"),
+            new("bruised-yellow",  "#211a00", "#2e2500", "#f3d83f", "#fffde8", "#f0dc78", "#b4a55a", "#4b3d00", "#1a1500"),
+            new("bruised-green",   "#002115", "#002e1c", "#3fbf6f", "#fffde8", "#e0d49a", "#a89f74", "#0f4a30", "#001a10"),
+            new("bruised-teal",    "#001e1f", "#002a2c", "#35baba", "#fffde8", "#e0d49a", "#a89f74", "#004144", "#001819"),
+            new("bruised-blue",    "#001a28", "#00263a", "#3aa0d8", "#fffde8", "#e0d49a", "#a89f74", "#183450", "#001420"),
+            new("bruised-purple",  "#200f31", "#2d1744", "#b267f5", "#fffde8", "#e0d49a", "#a89f74", "#442861", "#1a0c27"),
+            new("bruised-magenta", "#2d091f", "#3e0f2c", "#ed58a9", "#fffde8", "#f8c99e", "#c99f83", "#5a1f43", "#240719"),
             new("se98", "#c0c0c0", "#c0c0c0", "#004f00", "#000000", "#404040", "#4f4f4f", "#808080", "#ffffff"),
-            // Trash Polka: Dark's neutrals on an ink-black window with the Blood accent. The tattoo
+            // Trash Polka: Dark's neutrals on an ink-black window with its red accent. The tattoo
             // ink is an app-only paint and is not part of the export.
             new("trashpolka", "#000000", "#333333", "#D7263D", "#e0e0e0", "#a3a3a3", "#858585", "#2e2e2e", "#161616"),
             // Exposure without its film, which is an app-only paint as well.
@@ -387,19 +397,25 @@ namespace Killendar.Services
             string Accent(string color, string english) => $"['{color}','{Name("Str_Color_" + english, english)}']";
             b.Append("var THEMES=[").Append(string.Join(",", Theme("dark", "Dark", "#3a3a3a"), Theme("light", "Light", "#e8e8e8"),
                 Theme("black", "Black", "#000000"), Theme("se98", "98SE", "#c0c0c0"), Theme("trashpolka", "Trash Polka", "#121212"), Theme("exposure", "Exposure", "#42291F"),
-                Theme("blood", "Blood", "#4a1f20"), Theme("greed", "Greed", "#0a5234"), Theme("cyanotic", "Cyanotic", "#0a4a6e"),
+                Theme("bruised", "Bruised", "#4a1f20"),
                 Theme("ectoplasm", "Ectoplasm", "#314548"), Theme("decay", "Decay", "#514e48"), Theme("malaise", "Malaise", "#3f4947"),
                 Theme("sepulchre", "Sepulchre", "#454039"), Theme("delirium", "Delirium", "#3e3c50"), Theme("mourning", "Mourning", "#34373e"))).AppendLine("];");
-            b.AppendLine("var sw=document.getElementById('themesw');");
-            b.AppendLine("function setTheme(t){if(!THEMES.some(function(a){return a[0]===t}))t=DEFAULT_THEME;document.documentElement.className='theme-'+t;try{localStorage.setItem('kdTheme',t)}catch(e){}var k=sw.children;for(var i=0;i<k.length;i++){var active=k[i].getAttribute('data-t')===t;k[i].className=active?'active':'';k[i].setAttribute('aria-pressed',String(active));}}");
-            b.AppendLine("THEMES.forEach(function(a){var x=document.createElement('button');x.type='button';x.title=a[1];x.setAttribute('aria-label',a[1]);x.setAttribute('aria-pressed','false');x.setAttribute('data-t',a[0]);x.style.background=a[2];x.onclick=function(){setTheme(a[0])};sw.appendChild(x);});");
+            b.AppendLine("var BRUISED={'#DD504B':'bruised','#E8962C':'bruised-orange','#EAD900':'bruised-yellow','#1ea54c':'bruised-green','#1FB8A8':'bruised-teal','#50AEE8':'bruised-blue','#B982E3':'bruised-purple','#FF6CD1':'bruised-magenta'};");
+            b.AppendLine("var OLD={blood:'bruised',greed:'bruised-green',cyanotic:'bruised-blue'};");   // what a reader saved in an older page
+            b.AppendLine("function bruisedColor(t){for(var c in BRUISED)if(BRUISED[c]===t)return c;return null}");
+            b.AppendLine("var theme=DEFAULT_THEME,accent=null,bruise=bruisedColor(DEFAULT_THEME)?DEFAULT_THEME:'bruised';");
+            b.AppendLine("var sw=document.getElementById('themesw'),asw=document.getElementById('accentsw');");
+            b.AppendLine("function mark(k,name,value){for(var i=0;i<k.length;i++){var active=k[i].getAttribute(name)===value;k[i].className=active?'active':'';k[i].setAttribute('aria-pressed',String(active));}}");
+            // Bruised has its own color, and the accent picked for the other themes waits.
+            b.AppendLine("function showAccent(){var own=bruisedColor(theme),s=document.documentElement.style;if(accent&&!own)s.setProperty('--accent',accent);else s.removeProperty('--accent');mark(asw.children,'data-c',own||accent);}");
+            b.AppendLine("function setTheme(t){t=OLD[t]||t;if(!bruisedColor(t)&&!THEMES.some(function(a){return a[0]===t}))t=DEFAULT_THEME;theme=t;var own=bruisedColor(t);if(own)bruise=t;document.documentElement.className='theme-'+t;try{localStorage.setItem('kdTheme',t)}catch(e){}mark(sw.children,'data-t',own?'bruised':t);showAccent();}");
+            b.AppendLine("THEMES.forEach(function(a){var x=document.createElement('button');x.type='button';x.title=a[1];x.setAttribute('aria-label',a[1]);x.setAttribute('aria-pressed','false');x.setAttribute('data-t',a[0]);x.style.background=a[2];x.onclick=function(){setTheme(a[0]==='bruised'?bruise:a[0])};sw.appendChild(x);});");
             b.AppendLine("var saved=null;try{saved=localStorage.getItem('kdTheme')}catch(e){}");
             b.AppendLine("setTheme(saved);");
             b.Append("var ACCENTS=[").Append(string.Join(",", Accent("#DD504B", "Red"), Accent("#E8962C", "Orange"), Accent("#EAD900", "Yellow"),
                 Accent("#1ea54c", "Green"), Accent("#1FB8A8", "Teal"), Accent("#50AEE8", "Blue"), Accent("#B982E3", "Purple"), Accent("#FF6CD1", "Magenta"))).AppendLine("];");
-            b.AppendLine("var asw=document.getElementById('accentsw');");
-            b.AppendLine("function setAccent(c){if(!ACCENTS.some(function(a){return a[0]===c}))c=null;if(c){document.documentElement.style.setProperty('--accent',c);try{localStorage.setItem('kdAccent',c)}catch(e){}}else{document.documentElement.style.removeProperty('--accent');try{localStorage.removeItem('kdAccent')}catch(e){}}var k=asw.children;for(var i=0;i<k.length;i++){var active=k[i].getAttribute('data-c')===c;k[i].className=active?'active':'';k[i].setAttribute('aria-pressed',String(active));}}");
-            b.AppendLine("ACCENTS.forEach(function(a){var x=document.createElement('button');x.type='button';x.title=a[1];x.setAttribute('aria-label',a[1]);x.setAttribute('aria-pressed','false');x.setAttribute('data-c',a[0]);x.style.background=a[0];x.onclick=function(){setAccent(a[0])};asw.appendChild(x);});");
+            b.AppendLine("function setAccent(c){if(!ACCENTS.some(function(a){return a[0]===c}))c=null;accent=c;try{if(c)localStorage.setItem('kdAccent',c);else localStorage.removeItem('kdAccent')}catch(e){}showAccent();}");
+            b.AppendLine("ACCENTS.forEach(function(a){var x=document.createElement('button');x.type='button';x.title=a[1];x.setAttribute('aria-label',a[1]);x.setAttribute('aria-pressed','false');x.setAttribute('data-c',a[0]);x.style.background=a[0];x.onclick=function(){if(bruisedColor(theme))setTheme(BRUISED[a[0]]);else setAccent(a[0])};asw.appendChild(x);});");
             b.AppendLine("var savedA=null;try{savedA=localStorage.getItem('kdAccent')}catch(e){}");
             b.AppendLine("setAccent(savedA);");
             return b.ToString();

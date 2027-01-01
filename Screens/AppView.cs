@@ -49,7 +49,7 @@ namespace Killendar.Screens
             Kit = MakeKit();
             _mayOpen = Checks.Open(this);
             Serving.Start(() => Kit.W, host);
-            HtmlExport.ThemeKey = () => Kit.P.Theme == "98SE" ? "se98" : Kit.P.Theme.ToLowerInvariant();
+            HtmlExport.ThemeKey = () => HtmlExport.KeyOf(Kit.P.Theme, Kit.P.Accent);
             Calendar = new CalendarPane(this);
             Side = new SidePanel(this);
             Store.Changed += PlanChanged;
@@ -84,8 +84,8 @@ namespace Killendar.Screens
 
         private Kit MakeKit()
         {
-            string theme = Settings.Get("Theme") ?? "Dark";
-            var palette = new Palette(theme, Settings.Get(Palette.AccentSetting(theme)) ?? Palette.FirstAccent(theme));
+            string theme = Palette.Saved("Theme") ?? "Dark";
+            var palette = new Palette(theme, Palette.Saved(Palette.AccentSetting(theme)) ?? Palette.FirstAccent(theme));
             if (_ink?.IsFor(palette) != true)
             {
                 _ink?.Stop();
