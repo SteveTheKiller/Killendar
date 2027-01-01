@@ -79,6 +79,9 @@ namespace Killendar.Controls
         // Brush, not SolidColorBrush: eight themes paint surfaces or panes with gradients, and the
         // old hard cast threw the moment the picker opened under them.
         private static Brush R(string key) => Application.Current.TryFindResource(key) as Brush ?? Brushes.Transparent;
+        /// <summary>98SE, whose dialogs have a blue caption, sunken fields and square corners.</summary>
+        private static bool Classic => Application.Current.TryFindResource("UseDialogCaption") is true;
+        private static CornerRadius Corners => new(Classic ? 0 : 3);
         private static string L(string key, string fallback) =>
             Application.Current.TryFindResource(key) as string ?? fallback;
 
@@ -143,7 +146,9 @@ namespace Killendar.Controls
 
             // A real caption band across the top of the card, draggable like the family dialog
             // title bars, carrying the ColorPicker wordmark and the family close X.
-            var titleBand = new Border { Padding = new Thickness(14, 0, 0, 0), Cursor = DragCursors.Open };
+            // 98SE's icon stands at the left edge and fills the band, as in every other dialog there.
+            var bandPadding = Classic && Application.Current.TryFindResource("DialogTitleBarPadding") is Thickness dialogs ? dialogs : new Thickness(14, 0, 0, 0);
+            var titleBand = new Border { Padding = bandPadding, Cursor = DragCursors.Open };
             titleBand.SetResourceReference(Border.BackgroundProperty, "DialogTitleBarBrush");
             titleBand.SetResourceReference(FrameworkElement.HeightProperty, "DialogTitleBarHeight");
             titleBand.MouseLeftButtonDown += (_, e) =>
@@ -186,8 +191,7 @@ namespace Killendar.Controls
             svGrid.Children.Add(_svHue); svGrid.Children.Add(svWhite); svGrid.Children.Add(svBlack); svGrid.Children.Add(_svThumb);
             svGrid.SizeChanged += (_, _) => SyncFromHsv();
             // ClipToBounds off so the indicator dot shows fully when it sits at an edge/corner.
-            var corners = new CornerRadius(Services.ThemeManager.Current == Services.Theme.SE98 ? 3 : 0);
-            _svArea = new Border { Height = SvH + 2, CornerRadius = corners, ClipToBounds = false,
+            _svArea = new Border { Height = SvH + 2, ClipToBounds = false,
                 BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1), Child = svGrid, Cursor = Cursors.Cross };
             _svArea.MouseLeftButtonDown += (s, e) => { _svArea.Focus(); _svArea.CaptureMouse(); SvPick(e.GetPosition(svGrid)); };
             _svArea.MouseMove += (s, e) => { if (e.LeftButton == MouseButtonState.Pressed) SvPick(e.GetPosition(svGrid)); };
@@ -211,7 +215,7 @@ namespace Killendar.Controls
             var hueGrid = new Grid();
             hueGrid.Children.Add(hueRect); hueGrid.Children.Add(hueCanvas);
             // The gap sits outside the border so the outline hugs the strip.
-            var hueArea = new Border { Child = hueGrid, Cursor = Cursors.SizeNS, CornerRadius = corners,
+            var hueArea = new Border { Child = hueGrid, Cursor = Cursors.SizeNS,
                 BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1), Margin = new Thickness(8, 0, 0, 0) };
             hueArea.MouseLeftButtonDown += (s, e) => { hueArea.Focus(); hueArea.CaptureMouse(); HuePick(e.GetPosition(hueRect)); };
             hueArea.MouseMove += (s, e) => { if (e.LeftButton == MouseButtonState.Pressed) HuePick(e.GetPosition(hueRect)); };
@@ -235,7 +239,7 @@ namespace Killendar.Controls
             topRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             topRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(InputGap) });
             topRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            _newSwatch = new CutFace { Height = SwatchRowHeight, CornerRadius = new CornerRadius(3),
+            _newSwatch = new CutFace { Height = SwatchRowHeight, CornerRadius = Corners,
                 BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1) };
             topRow.Children.Add(_newSwatch);
             var eyedrop = new Button
@@ -425,7 +429,7 @@ namespace Killendar.Controls
                 var c = saved[i];
                 int idx = i;
                 // Each swatch fills its ninth of the row, as KillerPDF's do.
-                var sw = new CutFace { Height = 22, CornerRadius = new CornerRadius(3), Margin = new Thickness(SwatchGap / 2, 0, SwatchGap / 2, 0),
+                var sw = new CutFace { Height = 22, CornerRadius = Corners, Margin = new Thickness(SwatchGap / 2, 0, SwatchGap / 2, 0),
                     Background = new SolidColorBrush(c), BorderThickness = new Thickness(_replaceArmed ? 2 : 1), Cursor = Cursors.Hand,
                     ToolTip = _replaceArmed
                         ? L("Str_TT_SwatchReplace", "Click to set this swatch to the current color")
@@ -478,8 +482,8 @@ namespace Killendar.Controls
         {
             Width = width, HorizontalAlignment = double.IsNaN(width) ? HorizontalAlignment.Stretch : HorizontalAlignment.Left,
             Height = FieldHeight, VerticalContentAlignment = VerticalAlignment.Center,
-            Background = R("BackgroundBrush"), Foreground = R("TextBrush"),
-            BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1),
+            Background = R(Classic ? "TextFieldBrush" : "BackgroundBrush"), Foreground = R("TextBrush"),
+            BorderBrush = R(Classic ? "InputEdgeBrush" : "InputBorderBrush"), BorderThickness = new Thickness(1),
             CaretBrush = R("TextBrush"),
             Padding = new Thickness(4, 0, 4, 0),
 #if NET48
@@ -581,11 +585,29 @@ namespace Killendar.Controls
             var b = new FrameworkElementFactory(typeof(CutFace));
             foreach (var pair in new[] { (Border.BackgroundProperty, "Background"), (Border.BorderBrushProperty, "BorderBrush"), (Border.BorderThicknessProperty, "BorderThickness") })
                 b.SetBinding(pair.Item1, new Binding(pair.Item2) { RelativeSource = new RelativeSource(RelativeSourceMode.TemplatedParent) });
-            b.SetValue(Border.CornerRadiusProperty, new CornerRadius(3));
+            b.SetValue(Border.CornerRadiusProperty, Corners);
             var sv = new FrameworkElementFactory(typeof(ScrollViewer)) { Name = "PART_ContentHost" };
             sv.SetValue(ScrollViewer.VerticalAlignmentProperty, VerticalAlignment.Center);
             b.AppendChild(sv);
-            return new ControlTemplate(typeof(TextBox)) { VisualTree = b };
+            if (!Classic) return new ControlTemplate(typeof(TextBox)) { VisualTree = b };
+
+            // 98SE's sunken edge, two lines deep, as the app's other fields have it (DarkTextBox).
+            var root = new FrameworkElementFactory(typeof(Grid));
+            root.AppendChild(b);
+            foreach (var (brush, thickness, inner) in new[]
+                     {
+                         ("PaneBevelDarkBrush", "InputBevelLightThickness", false), ("PaneBevelLightBrush", "InputBevelDarkThickness", false),
+                         ("PaneBevelDark2Brush", "InputBevel2LightThickness", true), ("PaneBevelLight2Brush", "InputBevel2DarkThickness", true),
+                     })
+            {
+                var edge = new FrameworkElementFactory(typeof(Border));
+                edge.SetResourceReference(Border.BorderBrushProperty, brush);
+                edge.SetResourceReference(Border.BorderThicknessProperty, thickness);
+                if (inner) edge.SetResourceReference(FrameworkElement.MarginProperty, "PaneBevelInnerMargin");
+                edge.SetValue(UIElement.IsHitTestVisibleProperty, false);
+                root.AppendChild(edge);
+            }
+            return new ControlTemplate(typeof(TextBox)) { VisualTree = root };
         }
 #endif
 
