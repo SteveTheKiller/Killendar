@@ -344,6 +344,37 @@ namespace Killendar.Linux.Tests
             }
         });
 
+        /// <summary>The icon beside an entry is wider with the Killer icons than in 98SE, and its two lines keep their room in both.</summary>
+        [Fact]
+        public Task ADeletedAppointmentsTitleIsntCutOffAtTheCardsEdge() => RealWindow.Run(async real =>
+        {
+            const BindingFlags hidden = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+            var before = ThemeManager.Current;
+            var store = (EventStore)typeof(MainWindow).GetField("_store", hidden)!.GetValue(real.Window)!;
+            var gone = new Killendar.Models.CalendarEvent { Title = "Vendor demo (old time)", Start = DateTime.Today.AddHours(15), End = DateTime.Today.AddHours(16) };
+            store.Add(gone);
+            store.Delete(gone.Id);
+            ContextMenu? menu = null;
+            try
+            {
+                foreach (var theme in new[] { Theme.Dark, Theme.SE98 })
+                {
+                    ThemeManager.Apply(theme);
+                    RealWindow.Settle();
+                    typeof(MainWindow).GetMethod("DeletedBtn_Click", hidden)!.Invoke(real.Window, [real.Window, null]);
+                    menu = (ContextMenu)typeof(MainWindow).GetField("_deletedMenu", hidden)!.GetValue(real.Window)!;
+                    await RealWindow.Until(() => menu.IsOpen && menu.Bounds.Width > 0 && menu.Opacity == 1, "the Deleted menu");
+                    real.Shoot("deleted-" + theme);
+                    var entry = menu.Items.OfType<MenuItem>().Last();
+                    var lines = (Control)entry.Header!;
+                    double end = Avalonia.VisualExtensions.TranslatePoint(lines, new(lines.Bounds.Width, 0), entry)!.Value.X;
+                    Assert.True(end <= entry.Bounds.Width, $"{theme}: the lines end at {end}, and the entry at {entry.Bounds.Width}.");
+                    menu.Close();
+                }
+            }
+            finally { menu?.Close(); ThemeManager.Apply(before); }
+        });
+
         [Fact]
         public void AFolderIsOpenedAndAFileIsSelectedInItsFolder()
         {

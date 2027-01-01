@@ -15,14 +15,16 @@ namespace Killendar.Shell
 {
     public partial class MainWindow
     {
-        /// <summary>The Deleted card's width, and what is left of it for an entry's two lines beside the icon.</summary>
-        private const double DeletedCardWidth = 230, DeletedTextWidth = 176;
+        /// <summary>The Deleted card's width without an entry's icon, and what is left of it for the entry's two lines.</summary>
+        private const double DeletedCardWidth = 214, DeletedTextWidth = 176;
 
         private ContextMenu? _deletedMenu;
 
         private void DeletedBtn_Click(object sender, RoutedEventArgs e)
         {
             _deletedMenu ??= CardBuilder.Menu(DeletedCardWidth);
+            // The Killer icons take more room than 98SE's, and 44 is the shadow around the card.
+            _deletedMenu.MinWidth = _deletedMenu.MaxWidth = DeletedCardWidth + (TryFindResource("MenuIconColumn") is GridLength icon ? icon.Value : 16) + 44;
             _deletedMenu.Items.Clear();
             var items = _store.ListDeleted();
             var (since, how) = items.Count == 0 ? (Loc("Str_Del_Empty"), null) : TwoLines(Loc("Str_Del_Header"));
