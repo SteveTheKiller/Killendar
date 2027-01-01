@@ -19,38 +19,38 @@
     hi: "Linux पर माह दृश्य, Ectoplasm थीम", id: "Tampilan bulan di Linux, tema Ectoplasm", ur: "Linux پر ماہانہ منظر، Ectoplasm تھیم",
     nl: "Maandweergave op Linux, thema Ectoplasm", th: "มุมมองเดือนบน Linux ธีม Ectoplasm"
   };
-  // Fifteen themes are thirteen, two more take accents, and the other nine are five. The themes have their English names here, and kd.js puts in the translated ones.
+  // Fifteen themes are thirteen, three more take accents, and the other nine are four. The themes have their English names here, and kd.js puts in the translated ones.
   var themes = {
-    en: [["Fifteen", "Thirteen"], ["fifteen", "thirteen"], ["Polka and Exposure", "Polka, Exposure, Bruised and Sepulchre"], ["other nine", "other five"]],
-    vi: [["Mười lăm", "Mười ba"], ["mười lăm", "mười ba"], ["Polka và Exposure", "Polka, Exposure, Bruised và Sepulchre"], ["chín giao diện", "năm giao diện"]],
-    hu: [["Tizenöt", "Tizenhárom"], ["tizenöt", "tizenhárom"], ["Polka és az Exposure", "Polka, az Exposure, a Bruised és a Sepulchre"], ["másik kilenc", "másik öt"]],
-    es: [["Quince", "Trece"], ["quince", "trece"], ["Polka y Exposure", "Polka, Exposure, Bruised y Sepulchre"], ["otros nueve", "otros cinco"]],
-    fr: [["Quinze", "Treize"], ["quinze", "treize"], ["Polka et Exposure", "Polka, Exposure, Bruised et Sepulchre"], ["neuf autres", "cinq autres"]],
-    de: [["Fünfzehn", "Dreizehn"], ["fünfzehn", "dreizehn"], ["Polka und Exposure", "Polka, Exposure, Bruised und Sepulchre"], ["anderen neun", "anderen fünf"]],
-    cs: [["Patnáct", "Třináct"], ["patnáct", "třináct"], ["Polka a Exposure", "Polka, Exposure, Bruised a Sepulchre"], ["zbylých devět", "zbylých pět"]],
-    tr: [["On beş", "On üç"], ["on beş", "on üç"], ["Polka ve Exposure", "Polka, Exposure, Bruised ve Sepulchre"], ["diğer dokuzu", "diğer beşi"]],
-    ja: [["十五", "十三"], ["Polka、Exposure", "Polka、Exposure、Bruised、Sepulchre"], ["残る九つ", "残る五つ"]],
-    pl: [["Piętnaście", "Trzynaście"], ["piętnaście", "trzynaście"], ["Polka i Exposure", "Polka, Exposure, Bruised i Sepulchre"], ["pozostałe dziewięć", "pozostałe pięć"]],
-    bn: [["পনেরোটি", "তেরোটি"], ["১৫টি", "১৩টি"], ["ছয়টিতে", "আটটিতে"], ["Polka ও Exposure", "Polka, Exposure, Bruised ও Sepulchre"], ["বাকি ন\u09DFটি", "বাকি পাঁচটি"]],
-    "zh-CN": [["十五", "十三"], ["Polka 和 Exposure", "Polka、Exposure、Bruised 和 Sepulchre"], ["其余九套", "其余五套"]],
-    "zh-TW": [["十五", "十三"], ["Polka 和 Exposure", "Polka、Exposure、Bruised 和 Sepulchre"], ["其餘九套", "其餘五套"]],
-    it: [["Quindici", "Tredici"], ["quindici", "tredici"], ["Polka ed Exposure", "Polka, Exposure, Bruised e Sepulchre"], ["altri nove", "altri cinque"]],
-    ru: [["Пятнадцать", "Тринадцать"], ["пятнадцать", "тринадцать"], ["Polka и Exposure", "Polka, Exposure, Bruised и Sepulchre"], ["остальные девять", "остальные пять"]],
-    kk: [["Он бес", "Он үш"], ["он бес", "он үш"], ["Polka және Exposure", "Polka, Exposure, Bruised және Sepulchre"], ["қалған тоғызы", "қалған бесеуі"]],
-    uk: [["П'ятнадцять", "Тринадцять"], ["п'ятнадцять", "тринадцять"], ["Polka та Exposure", "Polka, Exposure, Bruised та Sepulchre"], ["решта дев'ять", "решта п'ять"]],
-    nb: [["Femten", "Tretten"], ["femten", "tretten"], ["Polka og Exposure", "Polka, Exposure, Bruised og Sepulchre"], ["de ni andre", "de fem andre"]],
-    pt: [["Quinze", "Treze"], ["quinze", "treze"], ["Polka e Exposure", "Polka, Exposure, Bruised e Sepulchre"], ["outros nove", "outros cinco"]],
-    sl: [["Petnajst", "Trinajst"], ["petnajst", "trinajst"], ["Polka in Exposure", "Polka, Exposure, Bruised in Sepulchre"], ["preostalih devet", "preostalih pet"]],
-    sv: [["Femton", "Tretton"], ["femton", "tretton"], ["Polka och Exposure", "Polka, Exposure, Bruised och Sepulchre"], ["andra nio", "andra fem"]],
-    ko: [["Exposure은", "Exposure, Bruised, Sepulchre은"], ["Exposure이", "Exposure, Bruised, Sepulchre이"], ["나머지 아홉", "나머지 다섯"], ["블러드 테마", "Bruised 테마"], ["청색증 테마", "Bruised 테마"], ["탐욕 테마", "Bruised 테마"]],
-    ar: [["الخمس عشرة", "الثلاث عشرة"], ["وExposure", "وExposure وBruised وSepulchre"], ["وللتسع الأخرى", "وللخمس الأخرى"], ["بسمة الدم", "بسمة Bruised"], ["بسمة الزرقة", "بسمة Bruised"], ["بسمة الجشع", "بسمة Bruised"]],
-    fa: [["پانزده", "سیزده"], ["۱۵", "۱۳"], ["Polka و Exposure", "Polka، Exposure، Bruised و Sepulchre"], ["نه طرح دیگر", "پنج طرح دیگر"]],
-    he: [["חמש עשרה", "שלוש עשרה"], ["Polka ו-Exposure", "Polka, Exposure, Bruised ו-Sepulchre"], ["תשע האחרות", "חמש האחרות"], ["נושא דם", "נושא Bruised"], ["נושא כחלון", "נושא Bruised"], ["נושא חמדנות", "נושא Bruised"]],
-    hi: [["पंद्रह", "तेरह"], ["Polka और Exposure", "Polka, Exposure, Bruised और Sepulchre"], ["बाकी नौ", "बाकी पाँच"]],
-    id: [["Lima belas", "Tiga belas"], ["lima belas", "tiga belas"], ["Polka, dan Exposure", "Polka, Exposure, Bruised, dan Sepulchre"], ["sembilan lainnya", "lima lainnya"]],
-    ur: [["پندرہ", "تیرہ"], ["Polka اور Exposure", "Polka، Exposure، Bruised اور Sepulchre"], ["باقی نو", "باقی پانچ"], ["خون تھیم", "Bruised تھیم"], ["نیلگوں تھیم", "Bruised تھیم"], ["لالچ تھیم", "Bruised تھیم"]],
-    nl: [["Vijftien", "Dertien"], ["vijftien", "dertien"], ["Polka en Exposure", "Polka, Exposure, Bruised en Sepulchre"], ["andere negen", "andere vijf"]],
-    th: [["สิบห้า", "สิบสาม"], ["Polka และ Exposure", "Polka, Exposure, Bruised และ Sepulchre"], ["อีกเก้าธีม", "อีกห้าธีม"]]
+    en: [["Fifteen", "Thirteen"], ["fifteen", "thirteen"], ["Polka and Exposure", "Polka, Exposure, Bruised, Mourning and Sepulchre"], ["other nine", "other four"]],
+    vi: [["Mười lăm", "Mười ba"], ["mười lăm", "mười ba"], ["Polka và Exposure", "Polka, Exposure, Bruised, Mourning và Sepulchre"], ["chín giao diện", "bốn giao diện"]],
+    hu: [["Tizenöt", "Tizenhárom"], ["tizenöt", "tizenhárom"], ["Polka és az Exposure", "Polka, az Exposure, a Bruised, a Mourning és a Sepulchre"], ["másik kilenc", "másik négy"]],
+    es: [["Quince", "Trece"], ["quince", "trece"], ["Polka y Exposure", "Polka, Exposure, Bruised, Mourning y Sepulchre"], ["otros nueve", "otros cuatro"]],
+    fr: [["Quinze", "Treize"], ["quinze", "treize"], ["Polka et Exposure", "Polka, Exposure, Bruised, Mourning et Sepulchre"], ["neuf autres", "quatre autres"]],
+    de: [["Fünfzehn", "Dreizehn"], ["fünfzehn", "dreizehn"], ["Polka und Exposure", "Polka, Exposure, Bruised, Mourning und Sepulchre"], ["anderen neun", "anderen vier"]],
+    cs: [["Patnáct", "Třináct"], ["patnáct", "třináct"], ["Polka a Exposure", "Polka, Exposure, Bruised, Mourning a Sepulchre"], ["zbylých devět si nese", "zbylé čtyři si nesou"]],
+    tr: [["On beş", "On üç"], ["on beş", "on üç"], ["Polka ve Exposure", "Polka, Exposure, Bruised, Mourning ve Sepulchre"], ["diğer dokuzu", "diğer dördü"]],
+    ja: [["十五", "十三"], ["Polka、Exposure", "Polka、Exposure、Bruised、Mourning、Sepulchre"], ["残る九つ", "残る四つ"]],
+    pl: [["Piętnaście", "Trzynaście"], ["piętnaście", "trzynaście"], ["Polka i Exposure", "Polka, Exposure, Bruised, Mourning i Sepulchre"], ["pozostałe dziewięć niesie", "pozostałe cztery niosą"]],
+    bn: [["পনেরোটি", "তেরোটি"], ["১৫টি", "১৩টি"], ["ছয়টিতে", "ন\u09DFটিতে"], ["Polka ও Exposure", "Polka, Exposure, Bruised, Mourning ও Sepulchre"], ["বাকি ন\u09DFটি", "বাকি চারটি"]],
+    "zh-CN": [["十五", "十三"], ["Polka 和 Exposure", "Polka、Exposure、Bruised、Mourning 和 Sepulchre"], ["其余九套", "其余四套"]],
+    "zh-TW": [["十五", "十三"], ["Polka 和 Exposure", "Polka、Exposure、Bruised、Mourning 和 Sepulchre"], ["其餘九套", "其餘四套"]],
+    it: [["Quindici", "Tredici"], ["quindici", "tredici"], ["Polka ed Exposure", "Polka, Exposure, Bruised, Mourning e Sepulchre"], ["altri nove", "altri quattro"]],
+    ru: [["Пятнадцать", "Тринадцать"], ["пятнадцать", "тринадцать"], ["Polka и Exposure", "Polka, Exposure, Bruised, Mourning и Sepulchre"], ["остальные девять", "остальные четыре"]],
+    kk: [["Он бес", "Он үш"], ["он бес", "он үш"], ["Polka және Exposure", "Polka, Exposure, Bruised, Mourning және Sepulchre"], ["қалған тоғызы", "қалған төртеуі"]],
+    uk: [["П'ятнадцять", "Тринадцять"], ["п'ятнадцять", "тринадцять"], ["Polka та Exposure", "Polka, Exposure, Bruised, Mourning та Sepulchre"], ["решта дев'ять", "решта чотири"]],
+    nb: [["Femten", "Tretten"], ["femten", "tretten"], ["Polka og Exposure", "Polka, Exposure, Bruised, Mourning og Sepulchre"], ["de ni andre", "de fire andre"]],
+    pt: [["Quinze", "Treze"], ["quinze", "treze"], ["Polka e Exposure", "Polka, Exposure, Bruised, Mourning e Sepulchre"], ["outros nove", "outros quatro"]],
+    sl: [["Petnajst", "Trinajst"], ["petnajst", "trinajst"], ["Polka in Exposure", "Polka, Exposure, Bruised, Mourning in Sepulchre"], ["preostalih devet ima", "preostale štiri imajo"]],
+    sv: [["Femton", "Tretton"], ["femton", "tretton"], ["Polka och Exposure", "Polka, Exposure, Bruised, Mourning och Sepulchre"], ["andra nio", "andra fyra"]],
+    ko: [["Exposure은", "Exposure, Bruised, Mourning, Sepulchre은"], ["Exposure이", "Exposure, Bruised, Mourning, Sepulchre이"], ["나머지 아홉", "나머지 네"], ["블러드 테마", "Bruised 테마"], ["청색증 테마", "Bruised 테마"], ["탐욕 테마", "Bruised 테마"]],
+    ar: [["الخمس عشرة", "الثلاث عشرة"], ["وExposure", "وExposure وBruised وMourning وSepulchre"], ["وللتسع الأخرى", "وللأربع الأخرى"], ["بسمة الدم", "بسمة Bruised"], ["بسمة الزرقة", "بسمة Bruised"], ["بسمة الجشع", "بسمة Bruised"]],
+    fa: [["پانزده", "سیزده"], ["۱۵", "۱۳"], ["Polka و Exposure", "Polka، Exposure، Bruised، Mourning و Sepulchre"], ["نه طرح دیگر", "چهار طرح دیگر"]],
+    he: [["חמש עשרה", "שלוש עשרה"], ["Polka ו-Exposure", "Polka, Exposure, Bruised, Mourning ו-Sepulchre"], ["תשע האחרות", "ארבע האחרות"], ["נושא דם", "נושא Bruised"], ["נושא כחלון", "נושא Bruised"], ["נושא חמדנות", "נושא Bruised"]],
+    hi: [["पंद्रह", "तेरह"], ["Polka और Exposure", "Polka, Exposure, Bruised, Mourning और Sepulchre"], ["बाकी नौ", "बाकी चार"]],
+    id: [["Lima belas", "Tiga belas"], ["lima belas", "tiga belas"], ["Polka, dan Exposure", "Polka, Exposure, Bruised, Mourning, dan Sepulchre"], ["sembilan lainnya", "empat lainnya"]],
+    ur: [["پندرہ", "تیرہ"], ["Polka اور Exposure", "Polka، Exposure، Bruised، Mourning اور Sepulchre"], ["باقی نو", "باقی چار"], ["خون تھیم", "Bruised تھیم"], ["نیلگوں تھیم", "Bruised تھیم"], ["لالچ تھیم", "Bruised تھیم"]],
+    nl: [["Vijftien", "Dertien"], ["vijftien", "dertien"], ["Polka en Exposure", "Polka, Exposure, Bruised, Mourning en Sepulchre"], ["andere negen", "andere vier"]],
+    th: [["สิบห้า", "สิบสาม"], ["Polka และ Exposure", "Polka, Exposure, Bruised, Mourning และ Sepulchre"], ["อีกเก้าธีม", "อีกสี่ธีม"]]
   };
   Object.keys(I18N).forEach(function (locale) {
     if (linux[locale]) I18N[locale].kd_shot_21 = linux[locale];
@@ -63,7 +63,7 @@
       var text = I18N[locale][key];
       if (!text) return;
       themes[locale].forEach(function (change) { text = text.split(change[0]).join(change[1]); });
-      I18N[locale][key] = text.replace(/\b57\b|57(?=[^\d])/g, "69").replace(/\b15\b|15(?=[^\d])/g, "13").replace(/\b(Blood|Greed|Cyanotic)\b/g, "Bruised");
+      I18N[locale][key] = text.replace(/\b57\b|57(?=[^\d])/g, "76").replace(/\b15\b|15(?=[^\d])/g, "13").replace(/\b(Blood|Greed|Cyanotic)\b/g, "Bruised");
     });
   });
 }());
