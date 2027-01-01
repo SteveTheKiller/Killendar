@@ -10,12 +10,12 @@ using System.Windows.Threading;
 // tucked into the calendar card's top edge, and the toolbar (New, the file buttons, the date, and the
 // arrows at its right end) sits in the card's own top row under them, so the open view's tab
 // runs down through the toolbar and on into its view. They share the bar's room, all one width up to
-// ViewTabMaxWidth, and leave TitleTabGrab of it empty. Month, Week and Day paint their own surface and the
-// card turns clear for them (CalendarHost.cs), so the toolbar's row then wears ToolbarBand, the same
-// surface, ink and grain.
-// When the bar has no room for the tabs and TitleTabGrab of empty caption to drag the window by, they move
-// to their own row over the card instead (ToolbarOverflow.cs), and come back once the window is wide
-// enough again.
+// ViewTabMaxWidth, and keep none of it empty: the app's icon and name are there to drag the window by.
+// Month, Week and Day paint their own surface and the card turns clear for them (CalendarHost.cs), so the
+// toolbar's row then wears ToolbarBand, the same surface, ink and grain.
+// As the bar gets narrower they shrink together and fill it. When an equal share no longer holds the longest
+// name, they move to their own row over the card instead (ToolbarOverflow.cs), and come back once the window
+// is wide enough again.
 // A tab is 27px tall in the 29px bar at 100%, 2px clear of its top, as KillerScan's is, and as tall in its
 // own row; both grow with the app size. On 98SE the bar is 27px and the tab 25px. Everything in the bar grows
 // with it in every theme, its icon, its name and its buttons too (KillerUI TitleTabs.BarScale).
@@ -24,8 +24,8 @@ namespace Killendar.Shell
 {
     public partial class MainWindow
     {
-        /// <summary>Empty title bar left to drag the window by while the tabs ride in it, as KillerScan keeps.</summary>
-        private const double TitleTabGrab = 120;
+        /// <summary>The space between the app's name and the tabs in the title bar.</summary>
+        private const double TitleTabGrab = KillerFamily.Windowing.TitleTabs.Grab;
 
         /// <summary>Title bar left clear over a tab, as KillerScan's TitleTabClear.</summary>
         private const double TitleTabClear = 2;
@@ -354,31 +354,33 @@ namespace Killendar.Shell
             return tab.DesiredSize.Width;
         }
 
-        /// <summary>What the tabs take on the bar for their names alone: all of them, the widest one, and Month. Kept until a language,
-        /// a theme or the app size changes them (InvalidateToolbarOverflow), so a window that is being resized measures nothing.</summary>
-        private (double All, double Widest, double Month)? _tabNames;
+        /// <summary>What the widest tab takes on the bar for its name alone, and what Month does. Kept until a language, a theme or the
+        /// app size changes them (InvalidateToolbarOverflow), so a window that is being resized measures nothing.</summary>
+        private (double Widest, double Month)? _tabNames;
 
-        private (double All, double Widest, double Month) TabNames()
+        private (double Widest, double Month) TabNames()
         {
             if (_tabNames is { } known) return known;
             PlaceMonthArrow();
-            double all = 0, widest = 0, month = 0;
+            double widest = 0, month = 0;
             foreach (var child in ViewTabs.Children)
             {
                 if (child is not Button tab) continue;
                 ShowViewTabName(tab, show: true, evenMargins: false);
                 double own = OwnWidth(tab);
-                all += own;
                 widest = Math.Max(widest, own);
                 if (ReferenceEquals(tab, TabMonth)) month = own;
             }
-            _tabNames = (all, widest, month);
-            return (all, widest, month);
+            _tabNames = (widest, month);
+            return (widest, month);
         }
 
+        /// <summary>The least room the tabs need to stay on the bar: all as wide as the longest name asks for.</summary>
+        private double BarNeeds() => ViewTabs.Children.Count * Math.Ceiling(TabNames().Widest + ViewTabNameSlack) + TitleTabGrab / BarScale;
+
         /// <summary>
-        /// Each tab's equal share of the bar, less the TitleTabGrab that stays to drag by. Zero when that is too narrow for
-        /// the longest name, and then every tab is as wide as its own name.
+        /// Each tab's equal share of the bar after the app's name. Zero when that is too narrow for the longest name, and then
+        /// the tabs are about to move to their row (BarNeeds).
         /// </summary>
         private double BarShare(out bool evenMargins)
         {

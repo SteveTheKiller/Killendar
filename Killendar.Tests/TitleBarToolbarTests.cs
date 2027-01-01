@@ -226,8 +226,8 @@ namespace Killendar.Tests
                 Settle();
                 AssertNames(window, shown: true);
 
-                // Wide again: back on the bar, where the tabs share its room, all one width, and 120px stay to drag by.
-                foreach (double wide in new[] { 1800.0, 1200.0 })
+                // Wide again: back on the bar, where the tabs share its room, all one width, and nothing of it stays empty.
+                foreach (double wide in new[] { 1800.0, 1200.0, 1100.0 })
                 {
                     window.Width = wide;
                     Settle();
@@ -236,8 +236,8 @@ namespace Killendar.Tests
                     foreach (var view in Views)
                         Assert.True(Math.Abs(one - Named<FrameworkElement>(window, "Tab" + view).ActualWidth) < 0.6,
                             $"{view} is {Named<FrameworkElement>(window, "Tab" + view).ActualWidth} wide on the bar, Month {one}");
-                    Assert.True(free > 119, $"at {wide} only {free} is left to drag by");
-                    Assert.True(one >= 199 || free < 126, $"at {wide} the tabs are {one} wide and leave {free} unused");
+                    Assert.True(free > 7, $"at {wide} only {free} is left after the title");
+                    Assert.True(one >= 199 || free < 14,$"at {wide} the tabs are {one} wide and leave {free} unused");
                     AssertNames(window, shown: true);
                 }
 

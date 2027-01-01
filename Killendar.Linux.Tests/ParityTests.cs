@@ -90,7 +90,44 @@ namespace Killendar.Linux.Tests
             }
         }
 
-        /// <summary>The view tabs share the title bar's room, all one width, as KillerScan's do. 120 pixels stay to drag the window by.</summary>
+        /// <summary>As a window gets narrower the view tabs shrink together and fill the bar, and then move to a row of their own. They are
+        /// never pressed down to their names beside empty room.</summary>
+        [Theory]
+        [InlineData(Theme.Dark, "EnUS", 1.0)]
+        [InlineData(Theme.Dark, "De", 1.25)]
+        [InlineData(Theme.SE98, "EnUS", 1.0)]
+        public Task TheViewTabsShrinkTogetherAndThenMoveToTheirRow(Theme theme, string locale, double size) => RealWindow.Run(async real =>
+        {
+            const BindingFlags inside = BindingFlags.Instance | BindingFlags.NonPublic;
+            var before = (ThemeManager.Current, LocaleManager.Current); double scale = (double)typeof(MainWindow).GetField("_appScale", inside)!.GetValue(real.Window)!;
+            void Size(double to) => typeof(MainWindow).GetMethod("ApplyAppScale", inside)!.Invoke(real.Window, [to, false]);
+            void Speak(Locale to) { LocaleManager.Apply(to); typeof(MainWindow).GetMethod("RelocalizeDynamicUi", inside)!.Invoke(real.Window, null); }
+            var tabs = new[] { "Month", "Week", "Day", "Agenda", "Year" }.Select(v => real.Named<Button>("Tab" + v)).ToArray();
+            var host = real.Named<Grid>("TitleToolbarHost"); var band = real.Named<Control>("ViewTabBand");
+            try
+            {
+                ThemeManager.Apply(theme); Speak(Enum.Parse<Locale>(locale)); Size(size);
+                var seen = new List<string>();
+                for (double wide = 1500; wide >= 660; wide -= 40)
+                {
+                    real.Window.Width = wide * size;
+                    for (int i = 0; i < 5; i++) { await Task.Delay(20); RealWindow.Settle(); }
+                    bool onBar = ReferenceEquals(host, band.Parent);
+                    double[] widths = [.. tabs.Select(t => t.Bounds.Width)]; string all = $"{wide}: {string.Join(", ", widths)} in {host.Bounds.Width}";
+                    string now = !onBar ? "row" : widths[0] >= 199 ? "long" : "medium";
+                    if (seen.LastOrDefault() != now) seen.Add(now);
+                    if (!onBar) { Assert.Same(real.Named<Grid>("ViewTabRow"), band.Parent); continue; }
+                    Assert.True(widths.Max() - widths.Min() < 0.6, $"{all}: not all one width");
+                    double free = (host.Bounds.Width - widths.Sum()) * size;
+                    Assert.True(widths[0] >= 199 || free < 8 + 6 * size, $"{all} leaves {free} unused");
+                }
+                Assert.Equal(["long", "medium", "row"], seen);
+            }
+            finally { Size(scale); real.Window.Width = 1200; Speak(before.Item2); ThemeManager.Apply(before.Item1); for (int i = 0; i < 10; i++) { await Task.Delay(30); RealWindow.Settle(); } }
+        });
+
+        /// <summary>The view tabs share the title bar's room, all one width, as KillerScan's do. None of it is kept empty: the app's icon
+        /// and name are there to drag the window by.</summary>
         [Theory]
         [InlineData(Theme.Dark, "EnUS", 1.0)]
         [InlineData(Theme.Dark, "EnUS", 1.25)]
@@ -122,9 +159,9 @@ namespace Killendar.Linux.Tests
                     Assert.True(widths.Max() - widths.Min() < 0.6, all);
                     // Both widths are in the bar's own units, which carry the app size.
                     double free = (host.Bounds.Width - widths.Sum()) * size;
-                    Assert.True(free > 119, $"{all} leaves {free} to drag by");
+                    Assert.True(free > 7, $"{all} leaves {free} after the title");
                     // All the room there is, until each is as wide as it gets in a row of its own.
-                    Assert.True(widths[0] >= 199 || free < 120 + 6 * size, $"{all} leaves {free} unused");
+                    Assert.True(widths[0] >= 199 || free < 8 + 6 * size, $"{all} leaves {free} unused");
                     foreach (var tab in tabs)
                     {
                         var label = (TextBlock)((Grid)tab.Content!).Children[1]; Assert.True(label.IsVisible);

@@ -18,7 +18,7 @@ using KillerFamily.Controls;
 // nothing is ever merely hidden.
 //
 // The view tabs ride the title bar, not the toolbar, and move to their own row over the card when the bar
-// has no room for them and TitleTabGrab (TitleBarToolbar.cs); the toolbar's own items never wait on them.
+// has no room for them at one width (BarNeeds, TitleBarToolbar.cs); the toolbar's own items never wait on them.
 //
 // SHED ORDER (first to go, last to go):
 //   1. Export .ics
@@ -163,13 +163,11 @@ namespace Killendar.Shell
             // Cache each visible item's width. A collapsed element reports 0, so only ever record
             // from a frame where it is actually showing.
             // In the title bar the tabs and the bar's room are in the tab host's own units, which carry the app size.
-            double scale = BarScale;
             foreach (var s in _shed)
             {
                 if (s.Shed || s.Element.ActualWidth <= 0) continue;
-                // The tabs on the title bar share its room, so what counts is their names, and TitleTabGrab of empty
-                // caption to drag the window by.
-                s.Width = s.MovesOut ? TabNames().All + TitleTabGrab / scale : s.Element.ActualWidth;
+                // The tabs on the title bar share its room, so what counts is the longest name, in all of them.
+                s.Width = s.MovesOut ? BarNeeds() : s.Element.ActualWidth;
             }
 
             // The part that never sheds: whatever the left group and the arrows still hold beyond the shed
@@ -230,7 +228,7 @@ namespace Killendar.Shell
         }
 
         /// <summary>
-        /// The tabs stay in the title bar while it holds them and TitleTabGrab, and move to their row
+        /// The tabs stay in the title bar while it holds them all at one width, and move to their row
         /// over the card when it doesn't, with hysteresis on the way back. True when they moved.
         /// </summary>
         private bool PlaceTitleTabs()
