@@ -234,18 +234,18 @@
       { src: 'screenshots/07.png', desc: 'Search, Bruised theme with the blue accent - every appointment that matches a word, past and upcoming' },
       { src: 'screenshots/08.png', desc: 'Recently deleted, Bruised theme with the green accent - anything deleted in the last 30 days, one click to restore it' },
       { src: 'screenshots/09.png', desc: 'Killendars, Sepulchre theme - every calendar file in the folder, with its last automatic backup' },
-      { src: 'screenshots/10.png', desc: 'Date settings, Malaise theme - work days and hours, the holiday calendar and a second time zone' },
-      { src: 'screenshots/11.png', desc: 'Themes, Exposure theme with the teal accent - thirteen themes, accents and Film Grain' },
+      { src: 'screenshots/10.png', desc: 'Date settings, Delirium theme - work days and hours, the holiday calendar and a second time zone' },
+      { src: 'screenshots/11.png', desc: 'Themes, Exposure theme with the teal accent - eleven themes, accents and Film Grain' },
       { src: 'screenshots/12.png', desc: 'A printed month - appointments in their category colors, with the color key at the top' },
       { src: 'screenshots/13.png', desc: 'Year view, Trash Polka theme - the busier the day, the deeper its color' },
       { src: 'screenshots/14.png', desc: 'App Settings, Delirium theme - startup, tray and menu choices in one window' },
-      { src: 'screenshots/15.png', desc: 'An appointment\'s right-click card, Ectoplasm theme - every action is a tile, with its shortcut where it has one' },
+      { src: 'screenshots/15.png', desc: 'An appointment\'s right-click card, Delirium theme - every action is a tile, with its shortcut where it has one' },
       { src: 'screenshots/16.png', desc: 'Week view in Arabic, Trash Polka theme with the blue accent - the whole window reads right to left' },
       { src: 'screenshots/android-1.jpg', desc: 'Month view on the phone, Black theme with the blue accent - the day\'s appointments filled with their category colors' },
       { src: 'screenshots/android-2.jpg', desc: 'The sidebar on the phone, Trash Polka theme - every view, plus import, export, categories, language, theme and settings' },
       { src: 'screenshots/android-3.jpg', desc: 'Editing an appointment on the phone, Bruised theme with the blue accent - date, time, place and categories' },
       { src: 'screenshots/sync.webp', desc: 'The same calendar on the computer and on three phones - month, agenda and sync' },
-      { src: 'screenshots/linux.webp', desc: 'Month view on Linux, Ectoplasm theme' }
+      { src: 'screenshots/linux.webp', desc: 'Month view on Linux, Delirium theme' }
     ];
     all('.shotfade img[data-idx], .fx-shot img[data-idx]').forEach(function (img) {
       var shot = SHOTS[+img.getAttribute('data-idx') - 1];
