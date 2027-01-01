@@ -567,7 +567,8 @@
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
-                                <Viewbox Grid.Column="0" Margin="14,12,10,10"
+                                <!-- The stroke behind the date reaches past it, and a Viewbox clips on Linux. -->
+                                <Viewbox Grid.Column="0" Margin="14,12,10,10" ClipToBounds="False"
                                          HorizontalAlignment="Left" Stretch="Uniform"
                                          StretchDirection="DownOnly">
                                     <Grid>
