@@ -27,8 +27,7 @@ namespace Killendar.Screens
         {
             if (!P.IsCut) return new() { Text = text, FontFamily = Lacquer, FontSize = size, Foreground = P.Flat("PeriodLabelBrush"), VerticalAlignment = VerticalAlignment.Center };
             var name = new StrokedName(P, text, size);
-            double over = P.HasPencil ? name.Reach.Edge : 0;   // a ring goes over and under the words, where the Viewbox around them would cut it off
-            name.Margin = new(name.Reach.Left, over, name.Reach.Right, over);
+            name.Margin = new(name.Reach.Left, 0, name.Reach.Right, 0);
             return name;
         }
 

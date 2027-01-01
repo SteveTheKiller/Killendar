@@ -179,7 +179,7 @@ namespace Killendar.Screens.Tests
         }, Busy);
 
         // The period's name over every view, and the month's in the card where a day is chosen, are in the interface font on a brush
-        // stroke that has room for all of it. Exposure has a ring of pencil around it instead, and 98SE has neither.
+        // stroke that has room for all of it. 98SE has none.
         [Theory]
         [InlineData("Exposure", "EnUS")]
         [InlineData("Dark", "EnUS")]
@@ -196,15 +196,9 @@ namespace Killendar.Screens.Tests
                 Assert.Equal(theme != "98SE", name is StrokedName);
                 if (name is not StrokedName stroked) return;
                 var (left, _, right) = stroked.Reach;
-                Assert.Equal(theme == "Exposure" ? MarkerStroke.RingReach(size) : MarkerStroke.HeadingReach(size), stroked.Reach);
-                // Inside a ring the words keep the color of text.
-                if (theme == "Exposure")
-                {
-                    Assert.Equal(phone.App.Kit.P.Color("TextBrush"), ((Avalonia.Media.ISolidColorBrush)name.Foreground!).Color);
-                    var around = name.GetVisualAncestors().OfType<Viewbox>().First();
-                    double ring = Seen(name, new Rect(0, -stroked.Reach.Edge, 1, name.Bounds.Height + 2 * stroked.Reach.Edge)).Height;
-                    Assert.True(Seen(around, new Rect(around.Bounds.Size)).Height >= ring - 0.5, $"{what}: the ring is {ring} high and cut off at {around.Bounds.Height}");
-                }
+                Assert.Equal(MarkerStroke.HeadingReach(size), stroked.Reach);
+                // Exposure's stroke is dark, and the words on it have the color of the app's name.
+                if (theme == "Exposure") Assert.Equal(phone.App.Kit.P.Color("WordmarkNameBrush"), ((Avalonia.Media.ISolidColorBrush)name.Foreground!).Color);
                 Rect Seen(Visual v, Rect r) => r.TransformToAABB(v.TransformToVisual(phone.Window)!.Value);
                 var stroke = Seen(name, new Rect(-left, 0, name.Bounds.Width + left + right, name.Bounds.Height)).Deflate(0.5);
                 Assert.True(new Rect(phone.Window.Bounds.Size).Contains(stroke), $"{what}: the stroke {stroke} is cut off");

@@ -52,21 +52,20 @@ namespace Killendar.Screens
     }
 
     /// <summary>The current month's name and the period's, on the brush stroke the Windows app's headings have (Controls/Marker.cs).
-    /// The stroke takes no room of its own, so nothing moves for it. Exposure has a ring of pencil around the name instead.</summary>
+    /// The stroke takes no room of its own, so nothing moves for it.</summary>
     internal sealed class StrokedName : TextBlock
     {
         private readonly IBrush _ink;
-        private readonly bool _ring;
 
         internal StrokedName(Palette palette, string text, double size)
         {
-            (_ink, _ring) = (palette["TabMarkerBrush"], palette.HasPencil);
+            _ink = palette["TabMarkerBrush"];
             (Text, FontSize, Foreground, ClipToBounds) = (text, size, palette["TabMarkerTextBrush"], false);
             VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center;
         }
 
-        /// <summary>How far the stroke or the ring goes past the name.</summary>
-        internal (double Left, double Edge, double Right) Reach => _ring ? MarkerStroke.RingReach(FontSize) : MarkerStroke.HeadingReach(FontSize);
+        /// <summary>How far the stroke goes past the name.</summary>
+        internal (double Left, double Edge, double Right) Reach => MarkerStroke.HeadingReach(FontSize);
 
         protected override void RenderTextLayout(DrawingContext context, Point origin)
         {
@@ -82,7 +81,7 @@ namespace Killendar.Screens
                     pen.SetFillRule(FillRule.NonZero);
                     double wide = line.Width + left + right;
                     high += 2 * edge;
-                    foreach (double[] p in _ring ? MarkerStroke.Ring(wide, high, text) : MarkerStroke.Behind(wide, high, text))
+                    foreach (double[] p in MarkerStroke.Behind(wide, high, text))
                     {
                         pen.BeginFigure(from + new Point(p[0], p[1]), true);
                         for (int i = 2; i < p.Length; i += 2) pen.LineTo(from + new Point(p[i], p[i + 1]));

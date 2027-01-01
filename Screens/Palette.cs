@@ -60,11 +60,10 @@ namespace Killendar.Screens
             Color accent = Color("PrimaryBrush"), today = accent, piece = Color("DayHeadBrush");
             for (double part = 0.05; Contrast(today, piece) < Math.Min(3, Contrast(accent, page)) && part < 1; part += 0.05) today = Mix(accent, On(piece), part);
             Set("DayHeadTodayBrush", today);
-            // A ring around the words leaves them their own color.
-            if (HasPencil) { Set("TabMarkerBrush", Color("PencilBrush")); Set("TabMarkerTextBrush", Color("TextBrush")); return; }
             var stroke = Color(HasInk ? "MarkerBrush" : _brushes.ContainsKey("HeadingMarkerBrush") ? "HeadingMarkerBrush" : "PrimaryBrush");
             Set("TabMarkerBrush", stroke);
-            Set("TabMarkerTextBrush", HasInk ? Color("TextBrush") : Contrast(Colors.Black, stroke) >= Contrast(Colors.White, stroke) ? Colors.Black : Colors.White);
+            // Exposure's strokes are dark, and what is on one has the color of the app's name.
+            Set("TabMarkerTextBrush", HasInk ? Color("TextBrush") : _brushes.ContainsKey("WordmarkNameBrush") ? Color("WordmarkNameBrush") : Contrast(Colors.Black, stroke) >= Contrast(Colors.White, stroke) ? Colors.Black : Colors.White);
         }
 
         /// <summary>Whether what lies on the page is cut from paper: in every theme but 98SE.</summary>
@@ -102,9 +101,6 @@ namespace Killendar.Screens
         /// <summary>Whether the theme writes its accents in highlighter ink, as Light does: things are filled with the ink, and
         /// thin things and words are dark.</summary>
         internal bool HasInk => _brushes.ContainsKey("MarkerBrush");
-
-        /// <summary>Whether the theme rings its headings in grease pencil instead of putting a stroke behind them, as Exposure does.</summary>
-        internal bool HasPencil => _brushes.ContainsKey("PencilBrush");
 
         /// <summary>The accent where it fills something, and what is behind OnPrimaryBrush.</summary>
         internal IBrush Fill => Brush(HasInk ? "AccentFillBrush" : "PrimaryBrush");

@@ -47,7 +47,7 @@
             </Border.Background>
         </Border>
         <!-- ZIndex 1 so the wordmark's drips can hang into the top of the content row below. -->
-        <Grid x:Name="TitleBarGrid" Grid.Row="0" Background="Transparent" Panel.ZIndex="1">
+        <Grid x:Name="TitleBarGrid" Grid.Row="0" Background="Transparent" Panel.ZIndex="1" icons:ThemeMotif.EdgePrint="True">
             <!-- The wordmark, the view tabs, then the file actions and window buttons. The tabs ride in the
                  title bar, and all of this grid grows with the app (Shell/TitleBarToolbar.cs). -->
             <Grid x:Name="TitleBarParts">
