@@ -248,9 +248,10 @@ namespace Killendar.Tests
                 double Tall(string name)
                 {
                     var part = Named<FrameworkElement>(window, name);
+                    if (part is Killendar.Controls.AppMark whole) part = (FrameworkElement)whole.Children[0];   // the icon and the name in one piece
                     return part.TransformToAncestor(window).TransformBounds(new Rect(part.RenderSize)).Height;
                 }
-                string mark = se98 ? "PlainTitleIcon" : "WordmarkTitleIcon";
+                string mark = se98 ? "PlainTitleIcon" : "LogoMark";
                 string gripName = se98 ? "ResizeGripLines" : "ResizeGripDots";
                 double caption = Tall("CloseBtn"), icon = Tall(mark), status = Tall("StatusText"), grip = Tall(gripName);
                 foreach (double size in new[] { 1.25, 1.5 })
@@ -263,7 +264,7 @@ namespace Killendar.Tests
                     // 98SE's fill the bar, with 2 pixels over and under them at 100% and 3 at 125% and 150%.
                     if (se98) Assert.Equal(barRow.ActualHeight - 2 * Math.Floor(2 * size + 0.5), Tall("CloseBtn"), 1);
                     else Assert.Equal(caption * size, Tall("CloseBtn"), 1);
-                    Assert.Equal(icon * size, Tall(mark), 1);
+                    Assert.InRange(Tall(mark), icon * size - 1, icon * size + 1);   // on whole pixels
                     // The footer grows as much.
                     Assert.Equal(24 * size, rootGrid.RowDefinitions[2].ActualHeight, 1);
                     Assert.InRange(Tall("StatusText"), status * size - 0.8, status * size + 0.8);

@@ -41,7 +41,7 @@ namespace Killendar.Shell
         private bool IsInLogoBar(DependencyObject? d)
         {
             for (; d != null; d = d is Visual ? VisualTreeHelper.GetParent(d) : LogicalTreeHelper.GetParent(d))
-                if (ReferenceEquals(d, LogoBar)) return true;
+                if (ReferenceEquals(d, LogoMark)) return true;
             return false;
         }
 

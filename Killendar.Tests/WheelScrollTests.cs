@@ -142,7 +142,7 @@ namespace Killendar.Tests
             Assert.Equal(density - 1, CalendarChrome.Density);
 
             Assert.Equal(1.0, (double)Field(window, "_appScale")!);
-            Over("LogoBar", 120);
+            Over("LogoMark", 120);
             Assert.Equal(1.02, (double)Field(window, "_appScale")!, 6);
             Assert.Equal(0, week.VerticalOffset);
 

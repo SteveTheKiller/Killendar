@@ -28,6 +28,8 @@ namespace Killendar.Services
             // FileDialog and DialogTitleBar all hid their icon.
             Controls.DialogChrome.AppName = AppInfo.DisplayName;
             Controls.DialogChrome.IconUri = new Uri("pack://application:,,,/Resources/kd-icon.ico");
+            // The icon and the name in one piece, for the title bars and the cards (Controls/AppMark.cs).
+            Controls.AppMark.Art = KillerFamily.Controls.WordmarkArt.Own;
             ThemeManager.AppDerivedTokens = AppDerivedTokens;
         }
 

@@ -138,29 +138,20 @@ namespace Killendar.Tests
                 return;
             }
             if (caption.IsVisible) failures.Add($"{when}: the 98SE caption band shows.");
-            if (!logo.IsVisible) { failures.Add($"{when}: the header has no logo."); return; }
-            // The card's icon and wordmark sit where the title bar's do, measured from each row's top-left.
-            var logoBar = (Panel)window.FindName("LogoBar");
-            var titleRow = (FrameworkElement)logoBar.Parent;
-            var titleIcon = (FrameworkElement)window.FindName("WordmarkTitleIcon");
-            var titleWord = (FrameworkElement)logoBar.Children[1];
-            var cardIcon = (FrameworkElement)((Panel)logo).Children[0];
-            var cardWord = (FrameworkElement)((Panel)logo).Children[1];
-            Rect t = Bounds(titleRow, window);
-            foreach (var (mine, theirs, name) in new[] { (cardIcon, titleIcon, "icon"), (cardWord, titleWord, "wordmark") })
-            {
-                Rect m = Bounds(mine, window), r = Bounds(theirs, window);
-                Vector d = (m.TopLeft - h.TopLeft) - (r.TopLeft - t.TopLeft);
-                if (Math.Abs(d.X) > 0.5 || Math.Abs(d.Y) > 0.5) failures.Add($"{when}: the card's {name} sits {d.X:0.#},{d.Y:0.#} off the title bar's.");
-                if (Math.Abs(m.Width - r.Width) > 0.5 || Math.Abs(m.Height - r.Height) > 0.5)
-                    failures.Add($"{when}: the card's {name} is {m.Width:0.#}x{m.Height:0.#}, the title bar's {r.Width:0.#}x{r.Height:0.#}.");
-            }
-            if (cardIcon is Killendar.Controls.AppIcon icon && icon.Source == null)
-                failures.Add($"{when}: the card's icon has no image.");
-            // The gap under the icon down to the notes matches the gap over it.
-            Rect ic = Bounds(cardIcon, window);
-            double over = ic.Top - h.Top, under = n.Top - ic.Bottom;
-            if (Math.Abs(over - under) > 1) failures.Add($"{when}: {over:0.#} over the icon and {under:0.#} under it to the notes.");
+            if (logo.IsVisible) failures.Add($"{when}: the header has the icon and name in letters beside the piece.");
+            // The card's icon and name in one piece sit where the title bar's do, measured from each row's top-left.
+            var titleRow = (FrameworkElement)window.FindName("TitleBarParts");
+            var card = (Killendar.Controls.AppMark)logo.Parent;
+            var title = (Killendar.Controls.AppMark)window.FindName("LogoMark");
+            if (!card.IsVisible || !card.HasPiece) { failures.Add($"{when}: the header has no icon and name."); return; }
+            Rect t = Bounds(titleRow, window), m = Bounds((FrameworkElement)card.Children[0], window), r = Bounds((FrameworkElement)title.Children[0], window);
+            Vector d = (m.TopLeft - h.TopLeft) - (r.TopLeft - t.TopLeft);
+            if (Math.Abs(d.X) > 0.5 || Math.Abs(d.Y) > 0.5) failures.Add($"{when}: the card's icon and name sit {d.X:0.#},{d.Y:0.#} off the title bar's.");
+            if (Math.Abs(m.Width - r.Width) > 0.5 || Math.Abs(m.Height - r.Height) > 0.5)
+                failures.Add($"{when}: the card's icon and name are {m.Width:0.#}x{m.Height:0.#}, the title bar's {r.Width:0.#}x{r.Height:0.#}.");
+            // The notes stay clear of its border and shadow.
+            double under = n.Top - m.Bottom;
+            if (under < 3 || under > 7) failures.Add($"{when}: {under:0.#} between the icon and name and the notes, want 3 to 7.");
         }
 
         private static Rect Bounds(FrameworkElement element, Visual root) =>

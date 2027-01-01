@@ -170,6 +170,7 @@ namespace Killendar.Linux.Tests
             Size Drawn(string name)
             {
                 var of = real.Named<Control>(name);
+                if (of is AppMark whole) of = whole.Children[0];   // the icon and the name in one piece
                 Point At(double x, double y) => Avalonia.VisualExtensions.TranslatePoint(of, new Point(x, y), real.Window)!.Value;
                 return new Size(Math.Abs(At(of.Bounds.Width, 0).X - At(0, 0).X), At(0, of.Bounds.Height).Y - At(0, 0).Y);
             }
@@ -182,16 +183,16 @@ namespace Killendar.Linux.Tests
                 {
                     // A tab fits the bar, which is a whole number of pixels tall, and 98SE's buttons are too, with whole pixels around them.
                     bool whole = bar == 27 && name.EndsWith("Btn") || bar == 27 && name.EndsWith("Button");
-                    Assert.Equal(was.Height * size, Drawn(name).Height, name == "TabMonth" ? 0.6 : whole ? 0.8 : 0.1);
+                    Assert.Equal(was.Height * size, Drawn(name).Height, name == "TabMonth" ? 0.6 : name == "LogoMark" ? 1 : whole ? 0.8 : 0.1);
                     // The tabs share the room, and a name's letters don't grow to the exact pixel.
-                    if (name != "TabMonth") Assert.Equal(was.Width * size, Drawn(name).Width, name is "KillendarsButton" or "LogoBar" ? 2 : whole ? 0.8 : 0.1);
+                    if (name != "TabMonth") Assert.Equal(was.Width * size, Drawn(name).Width, name is "KillendarsButton" or "LogoMark" ? 2 : whole ? 0.8 : 0.1);
                 }
             }
             try
             {
                 real.Window.Width = 1700;
                 await Pick(Theme.Light); await Size(1);
-                var light = parts.Concat(["WordmarkTitleIcon", "LogoBar"]).ToDictionary(name => name, Drawn);
+                var light = parts.Append("LogoMark").ToDictionary(name => name, Drawn);
                 Grown(1, light, 29);
                 await Pick(Theme.SE98);
                 var at100 = parts.Append("PlainTitleIcon").ToDictionary(name => name, Drawn); double page = Drawn("NewEventBtn").Height;
