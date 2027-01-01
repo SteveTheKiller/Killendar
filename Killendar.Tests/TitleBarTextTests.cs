@@ -86,7 +86,7 @@ namespace Killendar.Tests
             Assert.Contains("? combined[\"TitleBarPadding\"] : new Thickness(4, 0, 0, 0));", manager);
             Assert.Contains("new TranslateTransform(0, captionLogo ? 0 : 3);", manager);
             Assert.Contains("new TranslateTransform(0, flatTitle ? 0 : 1);", manager);
-            Assert.Contains("SetIfAbsent(\"FileNameMargin\", new Thickness(16, flatTitle ? 0 : 3, 12, 0));", manager);
+            Assert.Contains("SetIfAbsent(\"FileNameMargin\", new Thickness(flatTitle ? 16 : 8, flatTitle ? 0 : 3, 12, 0));", manager);
 
             var window = XDocument.Load(Path.Combine(root, "Shell", "MainWindow.xaml"));
             Assert.Equal("{DynamicResource TitleLogoTransform}", (string?)Named(window, "LogoBar").Attribute("RenderTransform"));
