@@ -1,5 +1,5 @@
-// Killendar 2.1.0 has 30 languages. This changes the number in the older translations, whose texts say 28,
-// and names the Linux picture in every language.
+// Killendar 2.1.0 has 30 languages and 13 themes. This changes the numbers in the older translations, whose texts say 28
+// and 15, puts Bruised in place of Blood, Greed and Cyanotic, and names the Linux picture in every language.
 // Load after the other kd-i18n files and before kd.js.
 (function () {
   var words = {
@@ -19,11 +19,52 @@
     hi: "Linux पर माह दृश्य, Ectoplasm थीम", id: "Tampilan bulan di Linux, tema Ectoplasm", ur: "Linux پر ماہانہ منظر، Ectoplasm تھیم",
     nl: "Maandweergave op Linux, thema Ectoplasm", th: "มุมมองเดือนบน Linux ธีม Ectoplasm"
   };
+  // Fifteen themes are thirteen, one more takes accents, the other nine are six, and where a number changes the word after
+  // it, the 57 looks. The themes have their English names here, and kd.js puts in the translated ones.
+  var themes = {
+    en: [["Fifteen", "Thirteen"], ["fifteen", "thirteen"], ["Polka and Exposure", "Polka, Exposure and Bruised"], ["other nine", "other six"]],
+    vi: [["Mười lăm", "Mười ba"], ["mười lăm", "mười ba"], ["Polka và Exposure", "Polka, Exposure và Bruised"], ["chín giao diện", "sáu giao diện"]],
+    hu: [["Tizenöt", "Tizenhárom"], ["tizenöt", "tizenhárom"], ["Polka és az Exposure", "Polka, az Exposure és a Bruised"], ["másik kilenc", "másik hat"]],
+    es: [["Quince", "Trece"], ["quince", "trece"], ["Polka y Exposure", "Polka, Exposure y Bruised"], ["otros nueve", "otros seis"]],
+    fr: [["Quinze", "Treize"], ["quinze", "treize"], ["Polka et Exposure", "Polka, Exposure et Bruised"], ["neuf autres", "six autres"]],
+    de: [["Fünfzehn", "Dreizehn"], ["fünfzehn", "dreizehn"], ["Polka und Exposure", "Polka, Exposure und Bruised"], ["anderen neun", "anderen sechs"]],
+    cs: [["Patnáct", "Třináct"], ["patnáct", "třináct"], ["Polka a Exposure", "Polka, Exposure a Bruised"], ["zbylých devět", "zbylých šest"]],
+    tr: [["On beş", "On üç"], ["on beş", "on üç"], ["Polka ve Exposure", "Polka, Exposure ve Bruised"], ["diğer dokuzu", "diğer altısı"]],
+    ja: [["十五", "十三"], ["Polka、Exposure", "Polka、Exposure、Bruised"], ["残る九つ", "残る六つ"]],
+    pl: [["Piętnaście", "Trzynaście"], ["piętnaście", "trzynaście"], ["Polka i Exposure", "Polka, Exposure i Bruised"], ["pozostałe dziewięć", "pozostałe sześć"], ["57 wyglądów", "62 wyglądy"]],
+    bn: [["পনেরোটি", "তেরোটি"], ["১৫টি", "১৩টি"], ["ছয়টিতে", "সাতটিতে"], ["Polka ও Exposure", "Polka, Exposure ও Bruised"], ["বাকি ন\u09DFটি", "বাকি ছ\u09DFটি"]],
+    "zh-CN": [["十五", "十三"], ["Polka 和 Exposure", "Polka、Exposure 和 Bruised"], ["其余九套", "其余六套"]],
+    "zh-TW": [["十五", "十三"], ["Polka 和 Exposure", "Polka、Exposure 和 Bruised"], ["其餘九套", "其餘六套"]],
+    it: [["Quindici", "Tredici"], ["quindici", "tredici"], ["Polka ed Exposure", "Polka, Exposure e Bruised"], ["altri nove", "altri sei"]],
+    ru: [["Пятнадцать", "Тринадцать"], ["пятнадцать", "тринадцать"], ["Polka и Exposure", "Polka, Exposure и Bruised"], ["остальные девять", "остальные шесть"], ["57 видов", "62 вида"]],
+    kk: [["Он бес", "Он үш"], ["он бес", "он үш"], ["Polka және Exposure", "Polka, Exposure және Bruised"], ["қалған тоғызы", "қалған алтауы"]],
+    uk: [["П'ятнадцять", "Тринадцять"], ["п'ятнадцять", "тринадцять"], ["Polka та Exposure", "Polka, Exposure та Bruised"], ["решта дев'ять", "решта шість"], ["57 виглядів", "62 вигляди"]],
+    nb: [["Femten", "Tretten"], ["femten", "tretten"], ["Polka og Exposure", "Polka, Exposure og Bruised"], ["de ni andre", "de seks andre"]],
+    pt: [["Quinze", "Treze"], ["quinze", "treze"], ["Polka e Exposure", "Polka, Exposure e Bruised"], ["outros nove", "outros seis"]],
+    sl: [["Petnajst", "Trinajst"], ["petnajst", "trinajst"], ["Polka in Exposure", "Polka, Exposure in Bruised"], ["preostalih devet", "preostalih šest"]],
+    sv: [["Femton", "Tretton"], ["femton", "tretton"], ["Polka och Exposure", "Polka, Exposure och Bruised"], ["andra nio", "andra sex"]],
+    ko: [["Exposure은", "Exposure, Bruised은"], ["Exposure이", "Exposure, Bruised이"], ["나머지 아홉", "나머지 여섯"], ["블러드 테마", "Bruised 테마"], ["청색증 테마", "Bruised 테마"], ["탐욕 테마", "Bruised 테마"]],
+    ar: [["الخمس عشرة", "الثلاث عشرة"], ["وExposure", "وExposure وBruised"], ["وللتسع الأخرى", "وللست الأخرى"], ["بسمة الدم", "بسمة Bruised"], ["بسمة الزرقة", "بسمة Bruised"], ["بسمة الجشع", "بسمة Bruised"]],
+    fa: [["پانزده", "سیزده"], ["۱۵", "۱۳"], ["Polka و Exposure", "Polka، Exposure و Bruised"], ["نه طرح دیگر", "شش طرح دیگر"]],
+    he: [["חמש עשרה", "שלוש עשרה"], ["Polka ו-Exposure", "Polka, Exposure ו-Bruised"], ["תשע האחרות", "שש האחרות"], ["נושא דם", "נושא Bruised"], ["נושא כחלון", "נושא Bruised"], ["נושא חמדנות", "נושא Bruised"]],
+    hi: [["पंद्रह", "तेरह"], ["Polka और Exposure", "Polka, Exposure और Bruised"], ["बाकी नौ", "बाकी छह"]],
+    id: [["Lima belas", "Tiga belas"], ["lima belas", "tiga belas"], ["Polka, dan Exposure", "Polka, Exposure, dan Bruised"], ["sembilan lainnya", "enam lainnya"]],
+    ur: [["پندرہ", "تیرہ"], ["Polka اور Exposure", "Polka، Exposure اور Bruised"], ["باقی نو", "باقی چھ"], ["خون تھیم", "Bruised تھیم"], ["نیلگوں تھیم", "Bruised تھیم"], ["لالچ تھیم", "Bruised تھیم"]],
+    nl: [["Vijftien", "Dertien"], ["vijftien", "dertien"], ["Polka en Exposure", "Polka, Exposure en Bruised"], ["andere negen", "andere zes"]],
+    th: [["สิบห้า", "สิบสาม"], ["Polka และ Exposure", "Polka, Exposure และ Bruised"], ["อีกเก้าธีม", "อีกหกธีม"]]
+  };
   Object.keys(I18N).forEach(function (locale) {
     if (linux[locale]) I18N[locale].kd_shot_21 = linux[locale];
     var count = words[locale] || [/28/g, "30"];
     ["f6h", "app_p3"].forEach(function (key) {
       if (I18N[locale][key]) I18N[locale][key] = I18N[locale][key].replace(count[0], count[1]);
+    });
+    if (!themes[locale]) return;
+    ["f6h", "app_p3", "f6p", "tk_115", "and_look_d", "kd_shot_4", "kd_shot_7", "kd_shot_8", "kd_shot_11", "kd_shot_19"].forEach(function (key) {
+      var text = I18N[locale][key];
+      if (!text) return;
+      themes[locale].forEach(function (change) { text = text.split(change[0]).join(change[1]); });
+      I18N[locale][key] = text.replace(/\b57\b|57(?=[^\d])/g, "62").replace(/\b15\b|15(?=[^\d])/g, "13").replace(/\b(Blood|Greed|Cyanotic)\b/g, "Bruised");
     });
   });
 }());

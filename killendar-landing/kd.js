@@ -13,10 +13,12 @@
   document.head.appendChild(document.createElement('script')).src = new URL('landing-ink.js?v=3', document.currentScript.src).href;
   // The names of the top bar's icons, also the same file on every site.
   document.head.appendChild(document.createElement('script')).src = new URL('landing-bar.js?v=2', document.currentScript.src).href;
-  var THEMES = ['dark', 'light', 'black', 'blood', 'greed', 'cyanotic', 'ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning', 'trashpolka', 'exposure'];
-  // Trash Polka and Exposure take an accent too, but each keeps its own, stored apart from the neutral families.
-  var OWN = { trashpolka: { key: 'kcal-tp-accent', first: 'Red' }, exposure: { key: 'kcal-ex-accent', first: 'Orange' } };
-  var THEMED = ['blood', 'greed', 'cyanotic', 'ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning'];  // fixed-color wordmark art
+  var THEMES = ['dark', 'light', 'black', 'bruised', 'ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning', 'trashpolka', 'exposure'];
+  // Trash Polka, Exposure and Bruised take an accent too, but each keeps its own, stored apart from the neutral families.
+  var OWN = { trashpolka: { key: 'kcal-tp-accent', first: 'Red' }, exposure: { key: 'kcal-ex-accent', first: 'Orange' }, bruised: { key: 'kcal-br-accent', first: 'Red' } };
+  // Three colors of Bruised were themes. A saved old name is read as its color, and stays saved until somebody picks something.
+  var OLD = { blood: 'Red', greed: 'Green', cyanotic: 'Blue' };
+  var THEMED = ['ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning'];  // fixed-color wordmark art
 
   // Per-family accents. Each neutral defines its own red, and Dark's #DD504B is the one the
   // wordmark and the og-image are built on, which is why Red is the default.
@@ -27,7 +29,9 @@
     // Trash Polka: hover and pressed stay on the base color, like the app.
     trashpolka: { Red: '#D7263D', Orange: '#EE7B22', Yellow: '#EED500', Green: '#7A9A3A', Teal: '#1E9A96', Blue: '#3A6FD0', Purple: '#8A4CC2', Magenta: '#E4588E' },
     // Exposure: the bright tone is for what is thin, and what is filled is dark. Red and magenta are a little lighter than the app's #E64843 and #EB50A2, for small text.
-    exposure: { Red: '#F06661', Orange: '#F26727', Yellow: '#F2A218', Green: '#46B855', Teal: '#39BDB8', Blue: '#50A2EB', Purple: '#B770E0', Magenta: '#F068B0' }
+    exposure: { Red: '#F06661', Orange: '#F26727', Yellow: '#F2A218', Green: '#46B855', Teal: '#39BDB8', Blue: '#50A2EB', Purple: '#B770E0', Magenta: '#F068B0' },
+    // Bruised: only the circles to pick from have these. The page's own colors are in landing-paper.css, by data-bruised.
+    bruised: { Red: '#CC1A2B', Orange: '#E3701D', Yellow: '#EDD22E', Green: '#138A42', Teal: '#1A8888', Blue: '#1A7DB0', Purple: '#991FE8', Magenta: '#C63288' }
   };
   var DEFAULT_ACCENT = 'Red';
 
@@ -41,7 +45,9 @@
   function theme() { return root.getAttribute('data-theme') || 'dark'; }
   function hasAccents(t) { return Object.prototype.hasOwnProperty.call(ACCENTS, t); }
   function accentKey(t) { return OWN[t] ? OWN[t].key : 'kcal-accent-name'; }
-  function accentName() { var t = theme(); return read(accentKey(t)) || (OWN[t] ? OWN[t].first : DEFAULT_ACCENT); }
+  function oldColor() { return OLD[read('kcal-theme')]; }
+  function accentOf(t) { return (t === 'bruised' && oldColor()) || read(accentKey(t)) || (OWN[t] ? OWN[t].first : DEFAULT_ACCENT); }
+  function accentName() { return accentOf(theme()); }
 
   function buildThemeFlyout() {
     var group = document.querySelector('.topbar .tgrp');
@@ -104,6 +110,8 @@
 
   function applyAccent(name) {
     var t = theme(), sw = $('accentSwitch');
+    // Also while another theme is on, for the piece in the theme menu.
+    root.setAttribute('data-bruised', (t === 'bruised' ? name : accentOf('bruised')).toLowerCase());
     root.toggleAttribute('data-yellow-outline', t === 'light' && hasAccents(t));
     ['dark', 'light', 'black', 'trashpolka', 'exposure'].forEach(function (neutralTheme) {
       if (accentKey(neutralTheme) !== accentKey(t)) return;
@@ -112,14 +120,15 @@
         dot.style.setProperty('--sw-accent', fillOf(preview));
       });
     });
-    if (!hasAccents(t)) {
+    if (!hasAccents(t) || t === 'bruised') {
       root.style.removeProperty('--accent');
       root.style.removeProperty('--btn');
       root.style.removeProperty('--btn-text');
       root.style.removeProperty('--accent-text');
-      if (sw) sw.hidden = true;    // .accent-switch[hidden] keeps the layout slot, so nothing shifts
+      if (sw) sw.hidden = !hasAccents(t);    // .accent-switch[hidden] keeps the layout slot, so nothing shifts
       if (window.TrashPolka) window.TrashPolka.clear();
       if (window.Exposure) window.Exposure.clear();
+      paintAccents();
       updateLogos();
       return;
     }
@@ -153,8 +162,10 @@
       // #FF2929, not dark's #DD504B), so using the dark art there would put a wordmark on the
       // page whose accent disagreed with every other accent on it.
       // Trash Polka has no wordmark art of its own yet, so it uses the Black one in its accent. Exposure's has light letters.
-      var variant = (t === 'light' || t === 'exposure') ? t : (t === 'black' || t === 'trashpolka') ? 'black' : 'dark';
+      var variant = (t === 'light' || t === 'exposure' || t === 'bruised') ? t : (t === 'black' || t === 'trashpolka') ? 'black' : 'dark';
       var color = hasAccents(t) ? accentName().toLowerCase() : DEFAULT_ACCENT.toLowerCase();
+      // Bruised's eight colors have three creams: the one of red, the one of green, and yellow's.
+      if (t === 'bruised') color = { red: 'red', orange: 'red', magenta: 'red', yellow: 'yellow' }[color] || 'green';
       src = 'brand/killendar-whole-' + variant + '-' + color + '.svg';
     }
     // The icon and the name in one piece. Only a place without the icon (wm-words) has the name alone.
@@ -180,13 +191,24 @@
 
   function applyTheme(id) {
     root.setAttribute('data-theme', id);
-    store('kcal-theme', id);
-    // Re-resolve the accent: the same name is a different hex in each family, and the three
-    // non-neutral themes have none at all.
+    // Re-resolve the accent: the same name is a different hex in each family, and some themes have none at all.
     applyAccent(accentName());
     all('.swatch[data-theme]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-theme') === id ? 'true' : 'false');
     });
+  }
+
+  // Saves what somebody picks. An old theme's color becomes Bruised's own first, so that it's there when they come back to it.
+  function pickTheme(id) {
+    if (oldColor()) store('kcal-br-accent', oldColor());
+    store('kcal-theme', id);
+    applyTheme(id);
+  }
+  function pickAccent(name) {
+    var t = theme();
+    store(accentKey(t), name);
+    if (oldColor()) store('kcal-theme', t);
+    applyAccent(name);
   }
 
   // ---- Screenshot strip: populate the sidebar thumbnails, then fade the top/bottom edge
@@ -200,14 +222,14 @@
       { src: 'screenshots/01.png', desc: 'Month view, Dark theme with the red accent - holidays named on their day, and a Family calendar shown beside the open one' },
       { src: 'screenshots/02.png', desc: 'Week view, Decay theme - Tokyo hours beside your own, and Thanksgiving named in the day header' },
       { src: 'screenshots/03.png', desc: 'Day view, 98SE theme - a monthly repeat on the second Tuesday that moves to the next workday, plus one extra date' },
-      { src: 'screenshots/04.png', desc: 'Agenda view, Blood theme - the days ahead as a list, labels under the toolbar icons' },
+      { src: 'screenshots/04.png', desc: 'Agenda view, Bruised theme - the days ahead as a list, labels under the toolbar icons' },
       { src: 'screenshots/05.png', desc: 'Month view, Light theme - the day panel docked on the right' },
       { src: 'screenshots/06.png', desc: 'Reminders, Mourning theme - snooze or dismiss each one as it comes due' },
-      { src: 'screenshots/07.png', desc: 'Search, Cyanotic theme - every appointment that matches a word, past and upcoming' },
-      { src: 'screenshots/08.png', desc: 'Recently deleted, Greed theme - anything deleted in the last 30 days, one click to restore it' },
+      { src: 'screenshots/07.png', desc: 'Search, Bruised theme with the blue accent - every appointment that matches a word, past and upcoming' },
+      { src: 'screenshots/08.png', desc: 'Recently deleted, Bruised theme with the green accent - anything deleted in the last 30 days, one click to restore it' },
       { src: 'screenshots/09.png', desc: 'Killendars, Sepulchre theme - every calendar file in the folder, with its last automatic backup' },
       { src: 'screenshots/10.png', desc: 'Date settings, Malaise theme - work days and hours, the holiday calendar and a second time zone' },
-      { src: 'screenshots/11.png', desc: 'Themes, Exposure theme with the teal accent - fifteen themes, accents and Film Grain' },
+      { src: 'screenshots/11.png', desc: 'Themes, Exposure theme with the teal accent - thirteen themes, accents and Film Grain' },
       { src: 'screenshots/12.png', desc: 'A printed month - appointments in their category colors, with the color key at the top' },
       { src: 'screenshots/13.png', desc: 'Year view, Trash Polka theme - the busier the day, the deeper its color' },
       { src: 'screenshots/14.png', desc: 'App Settings, Delirium theme - startup, tray and menu choices in one window' },
@@ -215,7 +237,7 @@
       { src: 'screenshots/16.png', desc: 'Week view in Arabic, Trash Polka theme with the blue accent - the whole window reads right to left' },
       { src: 'screenshots/android-1.jpg', desc: 'Month view on the phone, Black theme with the blue accent - the day\'s appointments filled with their category colors' },
       { src: 'screenshots/android-2.jpg', desc: 'The sidebar on the phone, Trash Polka theme - every view, plus import, export, categories, language, theme and settings' },
-      { src: 'screenshots/android-3.jpg', desc: 'Editing an appointment on the phone, Cyanotic theme - date, time, place and categories' },
+      { src: 'screenshots/android-3.jpg', desc: 'Editing an appointment on the phone, Bruised theme with the blue accent - date, time, place and categories' },
       { src: 'screenshots/sync.webp', desc: 'The same calendar on the computer and on three phones - month, agenda and sync' },
       { src: 'screenshots/linux.webp', desc: 'Month view on Linux, Ectoplasm theme' }
     ];
@@ -466,7 +488,7 @@
 
   // The themes in the order of THEMES. Every language has the app's own names for them (ui_theme_names in kd-i18n.js),
   // which take the place of the English ones in the feature text, the word list and the screenshot captions.
-  I18N.en.ui_theme_names = ['Dark', 'Light', 'Black', 'Blood', 'Greed', 'Cyanotic', 'Ectoplasm', 'Decay', 'Malaise', 'Sepulchre', 'Delirium', 'Mourning', 'Trash Polka', 'Exposure'];
+  I18N.en.ui_theme_names = ['Dark', 'Light', 'Black', 'Bruised', 'Ectoplasm', 'Decay', 'Malaise', 'Sepulchre', 'Delirium', 'Mourning', 'Trash Polka', 'Exposure'];
   LANGS.forEach(function (l) {
     var dict = I18N[l], names = dict && dict.ui_theme_names;
     if (!names || l === 'en') return;
@@ -600,10 +622,10 @@
   // ---- Boot ----
 
   all('.swatch[data-theme]').forEach(function (b) {
-    b.addEventListener('click', function () { applyTheme(b.getAttribute('data-theme')); });
+    b.addEventListener('click', function () { pickTheme(b.getAttribute('data-theme')); });
   });
   all('.acc').forEach(function (b) {
-    b.addEventListener('click', function () { applyAccent(b.getAttribute('data-accent')); });
+    b.addEventListener('click', function () { pickAccent(b.getAttribute('data-accent')); });
   });
 
   var tog = $('accentToggle'), pop = $('accentPop');

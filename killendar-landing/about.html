@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('kcal-theme');if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,black:1,trashpolka:1,exposure:1}[t]){var v=localStorage.getItem('kcal-accent');if(v)d.style.setProperty('--accent',v);}}}catch(e){}
-var bg={dark:'#1c1c1c',light:'#cccccc',black:'#000000',blood:'#240c0d',greed:'#002115',cyanotic:'#001a28',ectoplasm:'#314548',decay:'#514e48',malaise:'#3f4947',sepulchre:'#454039',delirium:'#3e3c50',mourning:'#3b3642',trashpolka:'#000000',exposure:'#150D0A'};d.style.backgroundColor=bg[t]||bg.dark;})();</script>
+<script>(function(){var d=document.documentElement,t=null,b='red';try{t=localStorage.getItem('kcal-theme');var o={blood:'red',greed:'green',cyanotic:'blue'}[t];b=o||(localStorage.getItem('kcal-br-accent')||b).toLowerCase();if(o)t='bruised';d.setAttribute('data-bruised',b);if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,black:1,trashpolka:1,exposure:1}[t]){var v=localStorage.getItem('kcal-accent');if(v)d.style.setProperty('--accent',v);}}}catch(e){}
+var bg={dark:'#1c1c1c',light:'#cccccc',black:'#000000',bruised:{red:'#240c0d',orange:'#310e00',yellow:'#211a00',green:'#002115',teal:'#001e1f',blue:'#001a28',purple:'#200f31',magenta:'#2d091f'}[b],ectoplasm:'#314548',decay:'#514e48',malaise:'#3f4947',sepulchre:'#454039',delirium:'#3e3c50',mourning:'#3b3642',trashpolka:'#000000',exposure:'#150D0A'};d.style.backgroundColor=bg[t]||bg.dark;})();</script>
 <link rel="preload" href="brand/KillerSans-Regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Punktype.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Lacquer-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="darkreader-lock">
@@ -92,9 +92,7 @@ html[data-theme="light"] .also-wm.light { display: block; }
 <button class="swatch sw-dark"     data-theme="dark"     title="Dark"></button>
 <button class="swatch sw-light"    data-theme="light"    title="Light"></button>
 <button class="swatch sw-black"    data-theme="black"    title="Black"></button>
-<button class="swatch sw-blood"    data-theme="blood"    title="Blood"></button>
-<button class="swatch sw-greed"    data-theme="greed"    title="Greed"></button>
-<button class="swatch sw-cyanotic" data-theme="cyanotic" title="Cyanotic"></button>
+<button class="swatch sw-bruised"  data-theme="bruised"  title="Bruised"></button>
 <button class="swatch sw-ectoplasm" data-theme="ectoplasm" title="Ectoplasm"></button>
 <button class="swatch sw-decay" data-theme="decay" title="Decay"></button>
 <button class="swatch sw-malaise" data-theme="malaise" title="Malaise"></button>
@@ -176,7 +174,7 @@ html[data-theme="light"] .also-wm.light { display: block; }
 </div>
 <div>
 <a class="fx-shot" href="screenshots/16.png" target="_blank"><img src="screenshots/16.png" data-idx="16" alt="" width="1100" height="720" loading="lazy"></a>
-<p data-i18n="app_p3">It does month, week, day, agenda and year views, color categories you define yourself, and iCalendar import and export so whatever you put in can come back out. Fifteen themes, 30 languages, and a keyboard shortcut for everything, because a tool you have to go looking for with the mouse costs you the time it was meant to save.</p>
+<p data-i18n="app_p3">It does month, week, day, agenda and year views, color categories you define yourself, and iCalendar import and export so whatever you put in can come back out. Thirteen themes, 30 languages, and a keyboard shortcut for everything, because a tool you have to go looking for with the mouse costs you the time it was meant to save.</p>
 </div>
 <div>
 <a class="fx-shot" href="screenshots/05.png" target="_blank"><img src="screenshots/05.png" data-idx="5" alt="" width="1320" height="860" loading="lazy"></a>

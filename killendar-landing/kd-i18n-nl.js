@@ -26,7 +26,7 @@ I18N["nl"] = {
   "ui_blue": "Blauw",
   "ui_purple": "Paars",
   "ui_magenta": "Magenta",
-  "ui_theme_names": ["Donker", "Licht", "Zwart", "Bloed", "Hebzucht", "Cyanotisch", "Ectoplasma", "Verval", "Malaise", "Graftombe", "Delirium", "Rouw", "Trashpolka", "Belichting"],
+  "ui_theme_names": ["Donker", "Licht", "Zwart", "Gekneusd", "Ectoplasma", "Verval", "Malaise", "Graftombe", "Delirium", "Rouw", "Trashpolka", "Belichting"],
   "accent_label": "accent:",
   "dl": "Downloaden",
   "gh": "Broncode op GitHub",
