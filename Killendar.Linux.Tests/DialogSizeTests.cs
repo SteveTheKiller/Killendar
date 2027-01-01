@@ -141,7 +141,9 @@ namespace Killendar.Linux.Tests
             object? kept = ToolTip.GetTip(owner);
             var monitors = WorkAreaFit.Monitors;
             ToolTip? shown = null;
-            using var seen = Control.LoadedEvent.AddClassHandler<ToolTip>((tip, _) => shown = tip);
+            // The pointer is still where the test before left it, and what is under it can show a tooltip too.
+            string asked = "";
+            using var seen = Control.LoadedEvent.AddClassHandler<ToolTip>((tip, _) => { if ((tip.Content as string ?? (tip.Content as TextBlock)?.Text) == asked) shown = tip; });
             try
             {
                 WorkAreaFit.Monitors = _ => [new(new PixelRect(0, 0, 1920, 1080), new PixelRect(0, 0, 1920, 1040), 1)];
@@ -165,7 +167,7 @@ namespace Killendar.Linux.Tests
 
             async Task<Size> Tip(string text)
             {
-                shown = null;
+                (shown, asked) = (null, text);
                 ToolTip.SetTip(owner, text);
                 ToolTip.SetIsOpen(owner, true);
                 await RealWindow.Until(() => shown != null, "the tooltip");

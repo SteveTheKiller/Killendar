@@ -100,6 +100,9 @@
                            Foreground="{DynamicResource ChromeTextBrush}"/>
             </StackPanel>
 
+            <!-- The app's name fills the bar and takes the pointer, so this keeps the window's top edge over it for sizing. -->
+            <Border x:Name="NameTopEdge" Grid.Column="0" Height="4" VerticalAlignment="Top" Background="Transparent"/>
+
             <!-- ViewTabBand moves in here (Shell/TitleBarToolbar.cs). -->
             <Grid x:Name="TitleToolbarHost" Grid.Column="1"/>
 

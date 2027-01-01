@@ -218,8 +218,8 @@ namespace Killendar.Linux.Tests
                 Assert.InRange(Bar(), bar * size - 0.6, bar * size + 1);
                 foreach (var (name, was) in from)
                 {
-                    // The tabs and the buttons fit the bar, which is a whole number of pixels tall, and 98SE's buttons are too, with whole pixels around them.
-                    bool whole = bar == 27 && name.EndsWith("Btn") || bar == 27 && name.EndsWith("Button");
+                    // The tabs and the buttons fit the bar, which is a whole number of pixels tall, and 98SE's buttons and its icon are too, with whole pixels around them.
+                    bool whole = bar == 27 && (name.EndsWith("Btn") || name.EndsWith("Button") || name == "PlainTitleIcon");
                     Assert.Equal(was.Height * size, Drawn(name).Height, name == "LogoMark" ? 1.4 : whole ? 0.8 : bar == 27 && name != "TabMonth" ? 0.1 : 0.6);
                     // The tabs share the room, and a name's letters don't grow to the exact pixel.
                     if (name != "TabMonth") Assert.Equal(was.Width * size, Drawn(name).Width, name is "KillendarsButton" or "LogoMark" ? 2 : whole ? 0.8 : 0.1);
@@ -810,11 +810,11 @@ namespace Killendar.Linux.Tests
             finally { timer.Stop(); LinuxUpdate.AppImage = before; LinuxUpdate.FailedSwapTold = false; Directory.Delete(folder, true); }
         });
 
-        /// <summary>The Killer icons are drawn for 20 pixels and 98SE's for 16, and blur at any size below it. The name keeps its 6 px
-        /// from them, after a change of theme too.</summary>
+        /// <summary>The Killer icons are drawn for 20 pixels, and blur at any size below it. 98SE's symbols are 18 in its title bar. The name
+        /// keeps its 6 px from them, after a change of theme too.</summary>
         [Theory]
         [InlineData(Theme.Dark, 20)]
-        [InlineData(Theme.SE98, 16)]
+        [InlineData(Theme.SE98, 18)]
         public Task TheViewTabsIconsHaveTheSizeTheyAreDrawnFor(Theme theme, int size) => RealWindow.Run(async real =>
         {
             var before = ThemeManager.Current;

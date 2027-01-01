@@ -101,8 +101,8 @@ namespace Killendar.Linux.Tests
             void Toggle() => typeof(MainWindow).GetMethod("ToggleShortcutsOverlay", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(real.Window, null);
         });
 
-        /// <summary>The shortcut list scrolls right to the card's edge on both sides and at the foot, and its shadow there is the
-        /// soft one that cards have on Windows: darkest on the last row, and none in 98SE.</summary>
+        /// <summary>The shortcut list scrolls right to the card's edge on both sides and at the foot. It fades out at an end with more
+        /// behind it, and not at all in 98SE.</summary>
         [Theory]
         [InlineData(Theme.Dark, 1)]
         [InlineData(Theme.Light, 1)]
@@ -123,15 +123,15 @@ namespace Killendar.Linux.Tests
                 RealWindow.Settle();
                 real.Shoot("shortcut-list-" + theme);
                 Avalonia.Point At(Avalonia.Visual part, double x, double y) => Avalonia.VisualExtensions.TranslatePoint(part, new Avalonia.Point(x, y), card)!.Value;
-                var foot = Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(list).OfType<Border>()
-                    .Single(b => b is { Height: 28, VerticalAlignment: Avalonia.Layout.VerticalAlignment.Bottom, IsVisible: true });
-                Assert.Equal(1, At(foot, 0, 0).X, 0.6);
-                Assert.Equal(card.Bounds.Width - 1, At(foot, foot.Bounds.Width, 0).X, 0.6);
-                Assert.Equal(card.Bounds.Height - 1, At(foot, 0, foot.Bounds.Height).Y, 0.6);
-                Assert.Equal(strength, foot.Opacity);
-                Assert.Equal(0x50, Assert.IsAssignableFrom<Avalonia.Media.IGradientBrush>(foot.Background).GradientStops[^1].Color.A);
-                Assert.Equal(default, foot.CornerRadius);
+                Assert.Equal(1, At(list, 0, 0).X, 0.6);
+                Assert.Equal(card.Bounds.Width - 1, At(list, list.Bounds.Width, 0).X, 0.6);
+                Assert.Equal(card.Bounds.Height - 1, At(list, 0, list.Bounds.Height).Y, 0.6);
+                var seen = Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(list).OfType<Avalonia.Controls.Presenters.ScrollContentPresenter>().First(p => p.TemplatedParent == list);
+                double[] Left() => seen.OpacityMask is Avalonia.Media.IGradientBrush mask ? [mask.GradientStops[0].Color.A / 255.0, mask.GradientStops[^1].Color.A / 255.0] : [1, 1];
+                Assert.Equal([1 - strength, 1 - strength], Left());
                 list.ScrollToEnd();
+                RealWindow.Settle();
+                Assert.Equal([1 - strength, 1], Left());
                 RealWindow.Settle();
                 var rows = real.Named<StackPanel>("KsListHost");
                 Assert.Equal(18, card.Bounds.Height - 1 - At(rows, 0, rows.Bounds.Height).Y, 1.0);
