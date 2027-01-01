@@ -94,7 +94,7 @@ namespace Killendar.Tests
                     for (int i = _dice.Next(14); i > 0; i--) { var pc = pcs[_dice.Next(3)]; pc.Enter(); if (_dice.Next(5) == 0) Answer(pc, now); else Do(pc); if (_dice.Next(3) == 0) { pc.Sync(); _done.Add(pc.Name + " syncs"); } }
                     phone.Sync();
                     if (_dice.Next(2) == 0) { them.Unreachable = true; for (int i = _dice.Next(4); i > 0; i--) { Do(phone); phone.Sync(); } them.Unreachable = false; _done.Add("that was without a connection"); }
-                    if (_dice.Next(2) == 0) { phone.Enter(); if (_dice.Next(3) == 0) Answer(phone, now); else Do(phone); }   // sync hasn't seen that one
+                    for (int i = _dice.Next(4); i > 0; i--) { phone.Enter(); if (_dice.Next(3) == 0) Answer(phone, now); else Do(phone); }   // sync hasn't seen those
                     phone.Enter(); phone.Lock(now.ToLocalTime()); _done.Add("the phone locks");
 
                     for (int i = _dice.Next(12); i > 0; i--)
@@ -105,10 +105,9 @@ namespace Killendar.Tests
                     }
                     if (_dice.Next(2) == 0)
                     {
-                        // Somebody unlocks it in between, without a connection. Only one thing at a time that sync hasn't seen: two would have one mark
-                        // on the page and get one each later, and that can decide it if somebody else has changed the same.
+                        // Somebody unlocks it in between, without a connection, and adds to what sync hasn't seen.
                         var some = phone.Look(); phone.Planned(some, now.ToLocalTime()); them.Unreachable = true; phone.Restart(); if (_dice.Next(2) == 0) phone.Sync(); if (_dice.Next(2) == 0) phone.Plan(now.ToLocalTime());
-                        now = now.AddMinutes(_dice.Next(2000)); if (_dice.Next(3) > 0 && phone.In(() => phone.App.NotReported()) == 0) { if (_dice.Next(3) == 0) Answer(phone, now); else Do(phone); }
+                        now = now.AddMinutes(_dice.Next(2000)); if (_dice.Next(3) > 0) { if (_dice.Next(3) == 0) Answer(phone, now); else Do(phone); }
                         phone.Enter(); phone.Lock(now.ToLocalTime()); them.Unreachable = false; _done.Add("the phone was unlocked without a connection");
                         for (int i = _dice.Next(3); i > 0; i--) { var pc = others[_dice.Next(2)]; pc.Enter(); Do(pc); pc.Sync(); _done.Add(pc.Name + " syncs"); }
                     }
@@ -118,9 +117,11 @@ namespace Killendar.Tests
                     phone.Restart(); phone.Sync(); phone.IsQuiet(); _done.Add("the phone is unlocked");
 
                     var arrived = new HashSet<ItemName>(page.All.Select(o => o.Times.Name)); var later = Later(phone, arrived);
+                    // One that came while it was locked can have another row in the calendar. An answer about it finds that the same way.
+                    IEnumerable<(DueReminder Reminder, bool Snoozed)> Rows(IEnumerable<(DueReminder Reminder, bool Snoozed)> plan) => plan.Select(p => (phone.Store.GetById(p.Reminder.Id) != null ? p.Reminder : p.Reminder with { Id = phone.Store.RowOfItem(p.Reminder.Id) }, p.Snoozed));
                     // An older plan doesn't reach as far as a new one.
                     var open = Said(phone.Store.PlannedReminders(now.ToLocalTime(), TimeSpan.FromDays(400)), later, now.AddDays(300));
-                    foreach (var (what, closed) in new[] { ("everything it knows", Said(all, later, now.AddDays(300))), ("what it has planned", Said(kept, later, now.AddDays(300))) })
+                    foreach (var (what, closed) in new[] { ("everything it knows", Said(Rows(all), later, now.AddDays(300))), ("what it has planned", Said(Rows(kept), later, now.AddDays(300))) })
                         Assert.True(open.SequenceEqual(closed), "locked, by " + what + ", it says\n" + string.Join("\n", closed.Except(open)) + "\nand then the calendar says\n" + string.Join("\n", open.Except(closed)));
                     Assert.All(all, p => Assert.Equal("", p.Reminder.Title + p.Reminder.Location));
                 }

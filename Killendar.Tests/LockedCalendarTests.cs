@@ -141,6 +141,30 @@ namespace Killendar.Tests
             phone.Restart(); phone.Sync(); Assert.Equal(all, Open(phone).Take(3)); Assert.Contains("Dr. Jones", phone.Titles);
         }
 
+        /// <summary>
+        /// Several changes wait when the phone is locked, and the PC has changed the last of them too. Every step counts one more, also
+        /// a category, which has no time, so the phone's own time is the later one here. It has to ring at the one that counts in the end.
+        /// </summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void TheLastOfSeveralWaitingChangesRingsAtTheTimeThatCounts(bool categories)
+        {
+            string[] titles = ["Breakfast", "Dentist", "Lunch", "Tea", "Dinner"];
+            var (pc, phone) = _them.Two(s => { for (int i = 0; i < titles.Length; i++) s.Add(At(titles[i], Monday.AddHours(2 * i))); });
+            static void Later(SyncedCalendars.Pc on, int hours, params string[] which) { foreach (string title in which) Change(on, title, e => { e.Start = e.Start.AddHours(hours); e.End = e.End.AddHours(hours); }); }
+            if (categories) { phone.Store.AddCategory("Doctors", "#FF010203"); phone.Store.AddCategory("Friends", "#FF040506"); Later(phone, 24, "Dinner"); }
+            else Later(phone, 24, "Breakfast", "Dentist", "Dinner");
+            phone.Lock(Now);
+            Later(pc, 72, "Tea", "Dinner"); pc.Sync();
+
+            var page = phone.Look(); phone.Restart(); phone.Sync();
+            // The time that didn't count is in a copy, which the phone itself makes only now.
+            var open = Said(phone.Store.PlannedReminders(Now, TimeSpan.FromDays(60)).Where(p => titles.Contains(p.Reminder.Title)));
+            Assert.Contains("01-13 16:45", open);   // the phone's: its third step, and only the PC's second
+            Assert.Equal(open, Locked(page));
+        }
+
         /// <summary>Somebody has answered on the locked phone. The calendar takes that in after the password, and until then the plan has to know it.</summary>
         [Fact]
         public void AnAnswerOnTheLockedPhoneCounts()

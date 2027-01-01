@@ -45,8 +45,10 @@ namespace Killendar.Services
             public IReadOnlyList<SyncTime> ForLocked(IReadOnlyList<ItemName> also)
             {
                 var now = Clock().ToUniversalTime();
-                var changed = new Dictionary<ItemName, PartChange[]>();
-                foreach (var change in EventChanges(int.MaxValue).Concat(ReminderChanges()).SelectMany(s => s)) changed[change.Name] = change.Parts;
+                // Every step that waits counts one more, in the order of Changes(), and that decides whose time counts. Categories and
+                // templates have none, but they go first.
+                var changed = new Dictionary<ItemName, (PartChange[] Parts, int Step)>(); int step = CategoryChanges().Count + TemplateChanges().Count;
+                foreach (var together in EventChanges(int.MaxValue).Concat(ReminderChanges())) { step++; foreach (var change in together) changed[change.Name] = (change.Parts, step); }
                 var names = new HashSet<ItemName>(also.Concat(changed.Keys));
                 foreach (var row in Places)
                 {
@@ -54,7 +56,7 @@ namespace Killendar.Services
                     if (CanRing(row.Key, now)) names.Add(name);
                     if (names.Contains(name) && LastRung.ContainsKey(row.Key.Id)) names.Add(new ItemName(Reminder, name.Id));
                 }
-                return [.. names.Select(n => !changed.TryGetValue(n, out var parts) ? new SyncTime(n, [], Own(n)) : parts.Length == 0 ? SyncTime.Gone(n) : new SyncTime(n, parts, Own(n)))];
+                return [.. names.Select(n => !changed.TryGetValue(n, out var its) ? new SyncTime(n, [], Own(n)) : its.Parts.Length == 0 ? SyncTime.Gone(n, its.Step) : new SyncTime(n, its.Parts, Own(n), its.Step))];
 
                 // Only where the row's number isn't its item's.
                 byte[] Own(ItemName name) => name.Kind == Event && RowOf(name.Id) is var row && row != RowId(name.Id) ? row.ToByteArray() : [];
