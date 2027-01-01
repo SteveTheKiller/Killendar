@@ -19,49 +19,20 @@ namespace Killendar.Screens
         private static readonly HashSet<string> Dots = ["more"];
         private static readonly HashSet<string> Directions = ["left", "right", "back"];
 
-        /// <summary>The app's name as its sign, without the icon: the words on their border, and in 98SE in letters.</summary>
-        internal Control Wordmark(double size) => !IsClassic ? new AppName(P, "The Killendar", whole: false, size) : Letters(size);
+        /// <summary>The app's name as its sign, without the icon: the words on their border.</summary>
+        internal Control Wordmark(double size) => new AppName(P, "The Killendar", whole: false, size);
 
-        // One line of two runs, so both words stand on the same baseline. Two blocks centered on each other
-        // drop the bigger word below the smaller one.
-        private TextBlock Letters(double size)
-        {
-            var sign = new TextBlock
-            {
-                FlowDirection = FlowDirection.LeftToRight, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.NoWrap, ClipToBounds = false,
-                Inlines = new()
-                {
-                    new Avalonia.Controls.Documents.Run("The ") { FontFamily = Punktype, FontSize = size, Foreground = P.Flat("TextBrush") },
-                    new Avalonia.Controls.Documents.Run("Killendar") { FontFamily = Lacquer, FontSize = size * 1.3, Foreground = P.Flat("AccentLogo") },
-                },
-            };
-            AutomationProperties.SetName(sign, "The Killendar");
-            return sign;
-        }
+        /// <summary>The icon and the name in one piece.</summary>
+        internal Control Brand(double size) => new AppName(P, "The Killendar", whole: true, size);
 
-        /// <summary>The icon and the name in one piece. 98SE has the name in letters beside the icon, the middle of the letters
-        /// level with the middle of the icon. Both typefaces keep more room above their letters than below, so a centered line looks low.</summary>
-        internal Control Brand(double icon, double size, double gap)
-        {
-            if (!IsClassic) return new AppName(P, "The Killendar", whole: true, size);
-            var line = new FormattedText("The Killendar", System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight, new Typeface(Punktype), size, Brushes.Black);   // without a brush there is no outline
-            line.SetFontFamily(Lacquer, 4, 9);
-            line.SetFontSize(size * 1.3, 4, 9);
-            var mark = Letters(size);
-            mark.Measure(Size.Infinity);
-            var shown = mark.TextLayout.TextLines[0];
-            double low = line.BuildGeometry(default)!.Bounds.Center.Y - line.Baseline + shown.Baseline - shown.Height / 2;
-            low += icon * 1.75 / 128;   // kd-icon.png is drawn 1.75 of its 128 pixels above its own middle, because of its shadow
-            mark.Margin = new(0, -low, 0, low);
-            return new StackPanel { Orientation = Orientation.Horizontal, Spacing = gap, Children = { AppIcon(icon), mark } };
-        }
-
-        /// <summary>The name of the month and the like, on a brush stroke with room for all of it. 98SE has it in the sign's typeface.</summary>
+        /// <summary>The name of the month and the like, on a brush stroke with room for all of it. 98SE has it in Lacquer.</summary>
         internal TextBlock PeriodName(string text, double size)
         {
             if (!P.IsCut) return new() { Text = text, FontFamily = Lacquer, FontSize = size, Foreground = P.Flat("PeriodLabelBrush"), VerticalAlignment = VerticalAlignment.Center };
-            var (left, _, right) = MarkerStroke.HeadingReach(size);
-            return new StrokedName { Text = text, FontSize = size, Ink = P["TabMarkerBrush"], Foreground = P["TabMarkerTextBrush"], Margin = new(left, 0, right, 0), VerticalAlignment = VerticalAlignment.Center };
+            var name = new StrokedName(P, text, size);
+            double over = P.HasPencil ? name.Reach.Edge : 0;   // a ring goes over and under the words, where the Viewbox around them would cut it off
+            name.Margin = new(name.Reach.Left, over, name.Reach.Right, over);
+            return name;
         }
 
         private static Bitmap? _icon;

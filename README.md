@@ -47,7 +47,7 @@ Killendar is a free, open-source calendar for Windows, Linux, and Android. Each 
 - Add and list appointments from the command line
 - Check the app's signature and look for updates from the app
 - Copy a support report without your appointments in it
-- 14 themes with accent colors, Killer file icons, and animations you can turn off
+- 15 themes with accent colors, Killer file icons, and animations you can turn off
 - 30 languages, including right-to-left ones
 
 ## Screenshots

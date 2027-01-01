@@ -50,7 +50,7 @@ namespace Killendar.Screens
                 bool isCurrent = (month.Year, month.Month) == (Pane.Today.Year, Pane.Today.Month), isCut = K.P.IsCut;
                 string called = month.ToString("MMMM", CultureInfo.CurrentCulture);
                 var name = isCurrent && isCut
-                    ? new StrokedName { Text = called, FontSize = 13, Ink = K.P["TabMarkerBrush"], Foreground = K.P["TabMarkerTextBrush"], VerticalAlignment = VerticalAlignment.Center }
+                    ? new StrokedName(K.P, called, 13)
                     : K.Text(called, 13, isCurrent ? "PrimaryBrush" : "TextBrush", TextWrapping.NoWrap);
                 name.Margin = isCut ? new(6, 4, 3, 2) : new(3, 2, 3, 0);
                 DockPanel.SetDock(name, Dock.Top);

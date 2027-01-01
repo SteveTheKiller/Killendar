@@ -52,18 +52,27 @@ namespace Killendar.Screens
     }
 
     /// <summary>The current month's name and the period's, on the brush stroke the Windows app's headings have (Controls/Marker.cs).
-    /// The stroke takes no room of its own, so nothing moves for it.</summary>
+    /// The stroke takes no room of its own, so nothing moves for it. Exposure has a ring of pencil around the name instead.</summary>
     internal sealed class StrokedName : TextBlock
     {
-        internal IBrush? Ink { get; init; }
+        private readonly IBrush _ink;
+        private readonly bool _ring;
 
-        internal StrokedName() => ClipToBounds = false;
+        internal StrokedName(Palette palette, string text, double size)
+        {
+            (_ink, _ring) = (palette["TabMarkerBrush"], palette.HasPencil);
+            (Text, FontSize, Foreground, ClipToBounds) = (text, size, palette["TabMarkerTextBrush"], false);
+            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center;
+        }
+
+        /// <summary>How far the stroke or the ring goes past the name.</summary>
+        internal (double Left, double Edge, double Right) Reach => _ring ? MarkerStroke.RingReach(FontSize) : MarkerStroke.HeadingReach(FontSize);
 
         protected override void RenderTextLayout(DrawingContext context, Point origin)
         {
-            if (Ink != null && Text is { Length: > 0 } text)
+            if (Text is { Length: > 0 } text)
             {
-                var (left, edge, right) = MarkerStroke.HeadingReach(FontSize);
+                var (left, edge, right) = Reach;
                 var line = TextLayout.TextLines[0];
                 double high = Math.Min(line.Height, FontSize * 1.3);
                 var from = new Point(origin.X + line.Start - left, origin.Y + (line.Height - high) / 2 - edge);
@@ -71,14 +80,16 @@ namespace Killendar.Screens
                 using (var pen = pieces.Open())
                 {
                     pen.SetFillRule(FillRule.NonZero);
-                    foreach (double[] p in MarkerStroke.Behind(line.Width + left + right, high + 2 * edge, text))
+                    double wide = line.Width + left + right;
+                    high += 2 * edge;
+                    foreach (double[] p in _ring ? MarkerStroke.Ring(wide, high, text) : MarkerStroke.Behind(wide, high, text))
                     {
                         pen.BeginFigure(from + new Point(p[0], p[1]), true);
                         for (int i = 2; i < p.Length; i += 2) pen.LineTo(from + new Point(p[i], p[i + 1]));
                         pen.EndFigure(true);
                     }
                 }
-                context.DrawGeometry(Ink, null, pieces);
+                context.DrawGeometry(_ink, null, pieces);
             }
             base.RenderTextLayout(context, origin);
         }

@@ -41,7 +41,7 @@ namespace Killendar.Screens
             {
                 StretchDirection = StretchDirection.DownOnly,
                 HorizontalAlignment = HorizontalAlignment.Left,
-                Child = K.Brand(48, 20, 9),
+                Child = K.Brand(20),
             };
             var about = _about = K.Button(brand, W["TT_About"], () => app.Show(new AboutPage(app)));
             (about.HorizontalAlignment, about.HorizontalContentAlignment) = (HorizontalAlignment.Left, HorizontalAlignment.Left);

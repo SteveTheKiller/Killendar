@@ -17,7 +17,7 @@ namespace Killendar.Services
     /// finish the job without Killendar owning a PDF layout engine.
     ///
     /// The page carries its own theme and accent switchers, KillerScan's report pattern
-    /// (Export.cs there is the reference): all fourteen family palettes are embedded as CSS variable
+    /// (Export.cs there is the reference): all fifteen family palettes are embedded as CSS variable
     /// blocks, the page opens in whatever theme the app was in when it exported, and the reader's
     /// choice persists in localStorage. No network, no dependencies - the file stays a single
     /// self-contained page.
@@ -344,6 +344,8 @@ namespace Killendar.Services
             // Trash Polka: Dark's neutrals on an ink-black window with the Blood accent. The tattoo
             // ink is an app-only paint and is not part of the export.
             new("trashpolka", "#000000", "#333333", "#D7263D", "#e0e0e0", "#a3a3a3", "#858585", "#2e2e2e", "#161616"),
+            // Exposure without its film, which is an app-only paint as well.
+            new("exposure", "#110E0C", "#201A15", "#F0641E", "#F6EAD8", "#C9B698", "#A08F76", "#372D25", "#0D0A08"),
             new("ectoplasm", "linear-gradient(90deg,#5e1764 0%,#25232b 100%)", "#314548", "#ead900", "#f4f4f0", "#d7d7cf", "#b4b6b1", "#109fa3", "#293c3f"),
             new("decay", "linear-gradient(90deg,#3b3f46 0%,#50564b 100%)", "#514e48", "#d1c8aa", "#f2f4f3", "#d8cfb5", "#cdc7bd", "#6b705c", "#403f3b"),
             new("mourning", "#3b3642", "#34373e", "#ffa9bd", "#f4f4f0", "#d7d7cf", "#b4b6b1", "#756b79", "#554c5d"),
@@ -384,7 +386,7 @@ namespace Killendar.Services
             string Theme(string id, string english, string color) => $"['{id}','{Name("Str_Theme_" + english.Replace(" ", ""), english)}','{color}']";
             string Accent(string color, string english) => $"['{color}','{Name("Str_Color_" + english, english)}']";
             b.Append("var THEMES=[").Append(string.Join(",", Theme("dark", "Dark", "#3a3a3a"), Theme("light", "Light", "#e8e8e8"),
-                Theme("black", "Black", "#000000"), Theme("se98", "98SE", "#c0c0c0"), Theme("trashpolka", "Trash Polka", "#121212"),
+                Theme("black", "Black", "#000000"), Theme("se98", "98SE", "#c0c0c0"), Theme("trashpolka", "Trash Polka", "#121212"), Theme("exposure", "Exposure", "#372D25"),
                 Theme("blood", "Blood", "#4a1f20"), Theme("greed", "Greed", "#0a5234"), Theme("cyanotic", "Cyanotic", "#0a4a6e"),
                 Theme("ectoplasm", "Ectoplasm", "#314548"), Theme("decay", "Decay", "#514e48"), Theme("malaise", "Malaise", "#3f4947"),
                 Theme("sepulchre", "Sepulchre", "#454039"), Theme("delirium", "Delirium", "#3e3c50"), Theme("mourning", "Mourning", "#34373e"))).AppendLine("];");

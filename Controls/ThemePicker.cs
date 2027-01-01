@@ -12,7 +12,7 @@ using Killendar.Shell;
 namespace Killendar.Controls
 {
     /// <summary>
-    /// Canonical KillerPDF-style theme picker: a radio-row ContextMenu listing all fourteen themes,
+    /// Canonical KillerPDF-style theme picker: a radio-row ContextMenu listing all fifteen themes,
     /// with ONE vertical accent strip beside the list, repainted for whichever accent-capable
     /// family (Dark, Light, Black, 98SE) is selected, and the switches for Film Grain and the Killer
     /// icons under both columns.
@@ -30,7 +30,7 @@ namespace Killendar.Controls
     {
         private static readonly Theme[] Themes =
         [
-            Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Blood, Theme.Greed,
+            Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Exposure, Theme.Blood, Theme.Greed,
             Theme.Cyanotic, Theme.Ectoplasm, Theme.Decay, Theme.Malaise, Theme.Sepulchre,
             Theme.Delirium, Theme.Mourning
         ];

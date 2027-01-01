@@ -40,7 +40,7 @@ namespace Killendar.Screens.Tests
             var themes = Regex.Matches(Regex.Match(picker, @"Theme\[\] Themes =\s*\[(.*?)\];", RegexOptions.Singleline).Groups[1].Value, @"Theme\.(\w+)")
                 .Select(m => m.Groups[1].Value.ToLowerInvariant()).ToList();
             var accents = Regex.Matches(picker, @"\(Accent\.(\w+), ").Select(m => m.Groups[1].Value).Take(8).ToList();
-            Assert.Equal((14, 8), (themes.Count, accents.Distinct().Count()));
+            Assert.Equal((15, 8), (themes.Count, accents.Distinct().Count()));
 
             Assert.Equal(themes, Palette.Themes.Select(t => t == "98SE" ? "se98" : t.ToLowerInvariant()));
             Assert.Equal(accents, Palette.Accents);

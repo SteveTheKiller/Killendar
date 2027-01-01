@@ -561,7 +561,7 @@ namespace Killendar.Screens
             var brand = new Viewbox
             {
                 StretchDirection = StretchDirection.DownOnly, HorizontalAlignment = HorizontalAlignment.Left,
-                Child = K.Brand(58, 26, 15),
+                Child = K.Brand(26),
             };
             var about = Titled(W["TT_About"], new StackPanel
             {

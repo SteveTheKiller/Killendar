@@ -58,7 +58,7 @@ namespace Killendar.Screens.Tests
         {
             Open(phone, held);
             phone.Picture($"head-{held}-{language}");
-            var full = phone.App.Kit.Brand(48, 20, 9);
+            var full = phone.App.Kit.Brand(20);
             full.Measure(Size.Infinity);
             var name = Name(phone);
             if (held == Held.UprightWithCamera) Assert.True(name.Right < phone.Host.Hole!.Value.Left && name.Width > full.DesiredSize.Width * 0.75, $"{name} of {full.DesiredSize}");
