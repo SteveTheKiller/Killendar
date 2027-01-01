@@ -330,17 +330,6 @@ namespace Killendar.Shell
         /// stepping through the views never turns them on and off.</summary>
         private const double ViewTabNameSlack = 4;
 
-        /// <summary>True when the widest tab, name and all, fits in an equal share of the row. Wider than its share, a tab
-        /// pushes the strip past the card's edge and the last one is cut off.</summary>
-        private bool ViewTabNamesFit(double share)
-        {
-            foreach (var child in ViewTabs.Children)
-            {
-                if (child is Button tab && OwnWidth(tab) + ViewTabNameSlack > share) return false;
-            }
-            return true;
-        }
-
         /// <summary>The width a tab takes for its icon and name alone.</summary>
         private static double OwnWidth(Button tab)
         {
@@ -437,13 +426,17 @@ namespace Killendar.Shell
             PlaceMonthArrow();
             double height = ViewTabHeight();
             int count = ViewTabs.Children.Count;
-            bool even = share > 0;
+            bool even = false, show = true;
             if (_tabsOnBar) share = BarShare(out even);
+            else if (share > 0)
+            {
+                // Wider than its share, a tab pushes the strip past the card's edge and the last one is cut off.
+                double widest = TabNames().Widest + ViewTabNameSlack;
+                show = share >= widest;
+                even = !show || share >= widest + ViewTabLabelInset;
+            }
             foreach (var child in ViewTabs.Children)
-                if (child is Button named) ShowViewTabName(named, show: true, evenMargins: even, monthSpare: _tabsOnBar && share > 0 ? share - TabNames().Month : 0);
-            if (!_tabsOnBar && share > 0 && !ViewTabNamesFit(share))
-                foreach (var child in ViewTabs.Children)
-                    if (child is Button bare) ShowViewTabName(bare, show: false, evenMargins: true);
+                if (child is Button named) ShowViewTabName(named, show, evenMargins: even, monthSpare: share > 0 ? share - TabNames().Month : 0);
             for (int i = 0; i < count; i++)
             {
                 if (ViewTabs.Children[i] is not Button tab) continue;

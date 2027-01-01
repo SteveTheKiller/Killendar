@@ -197,6 +197,16 @@ namespace Killendar.Tests
                 double radius = window.TryFindResource("PanelCornerRadius") is CornerRadius pr ? pr.TopLeft : 0;
                 Assert.Equal(radius, corners.TopLeft);
                 AssertNames(window, shown: true);
+                // Tighter, where a name has room but no icon's width to spare on its other side: it still shows, and is whole.
+                window.Width = 600;
+                Settle();
+                Assert.InRange(month.ActualWidth, 100, 119);
+                AssertNames(window, shown: true);
+                foreach (var view in Views)
+                {
+                    var label = (FrameworkElement)((Grid)Named<Button>(window, "Tab" + view).Content).Children[1];
+                    Assert.True(System.Windows.Controls.Primitives.LayoutInformation.GetLayoutClip(label) == null, $"{view}: its name is cut off");
+                }
 
                 // As narrow as the window goes: the names no longer fit equal shares, so every tab drops to its icon.
                 // The strip still ends on the card's edge, and the corner under an open Year tab is square.
@@ -263,8 +273,8 @@ namespace Killendar.Tests
                     Assert.Equal(se98 ? Math.Ceiling(27 * size) : Math.Round(34 * size), barRow.ActualHeight, 1);
                     // 98SE's fill the bar, with 2 pixels over and under them at 100% and 3 at 125% and 150%.
                     if (se98) Assert.Equal(barRow.ActualHeight - 2 * Math.Floor(2 * size + 0.5), Tall("CloseBtn"), 1);
-                    else Assert.Equal(caption * size, Tall("CloseBtn"), 1);
-                    Assert.InRange(Tall(mark), icon * size - 1, icon * size + 1);   // on whole pixels
+                    else Assert.InRange(Tall("CloseBtn"), caption * size - 0.5, caption * size + 0.5);   // it fills the bar, which is whole pixels tall
+                    Assert.InRange(Tall(mark), icon * size - size, icon * size + size);   // on whole pixels, at 100% already
                     // The footer grows as much.
                     Assert.Equal(24 * size, rootGrid.RowDefinitions[2].ActualHeight, 1);
                     Assert.InRange(Tall("StatusText"), status * size - 0.8, status * size + 0.8);
