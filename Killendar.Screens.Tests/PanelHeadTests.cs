@@ -41,7 +41,7 @@ namespace Killendar.Screens.Tests
 
         private static Rect In(Phone phone, Control control) => new Rect(control.Bounds.Size).TransformToAABB(control.TransformToVisual(phone.Window)!.Value);
         private static Control Button(Phone phone, string name) => phone.App.Side.GetVisualDescendants().OfType<Tap>().Single(b => AutomationProperties.GetName(b) == phone.App.Kit.W[name]);
-        private static Rect Name(Phone phone) => In(phone, Button(phone, "TT_About").GetVisualDescendants().OfType<Image>().Single().GetVisualParent<StackPanel>()!);
+        private static Rect Name(Phone phone) => In(phone, Button(phone, "TT_About").GetVisualDescendants().OfType<AppName>().Single());
 
         /// <summary>The same place seen from where the text begins.</summary>
         private static double FromStart(Phone phone, Rect place) => phone.App.FlowDirection == Avalonia.Media.FlowDirection.RightToLeft ? phone.Window.Width - place.Right : place.Left;

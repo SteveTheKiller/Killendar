@@ -11,6 +11,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Killendar.Screens</RootNamespace>
     <AssemblyName>Killendar.Screens</AssemblyName>
+    <DefineConstants>$(DefineConstants);PHONE</DefineConstants>   <!-- Controls/AppMark.cs gives the phones its artwork and nothing else -->
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 
@@ -38,9 +39,11 @@
     <Compile Include="..\Controls\GrainTexture.cs" Link="GrainTexture.cs" />
   </ItemGroup>
 
-  <!-- The brush stroke behind the app's name, the same way (AppName.cs), the Killer icons (Kit/KillerIcon.cs), and the shape of
-       an appointment (Pieces.cs). -->
+  <!-- The app's icon and name in one piece, the same way (AppName.cs), the brush stroke of a heading, the Killer icons
+       (Kit/KillerIcon.cs), and the shape of an appointment (Pieces.cs). -->
   <ItemGroup>
+    <Compile Include="..\Controls\AppMark.cs" Link="AppMark.cs" />
+    <Compile Include="..\Resources\WordmarkArt.cs" Link="WordmarkArt.cs" />
     <Compile Include="..\Controls\KillerIconShapes.cs" Link="KillerIconShapes.cs" />
     <Compile Include="..\Controls\KillerIconFit.cs" Link="KillerIconFit.cs" />
     <Compile Include="..\Controls\MarkerStroke.cs" Link="MarkerStroke.cs" />
