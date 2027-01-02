@@ -134,8 +134,8 @@ namespace Killendar.Tests
         {
             ((Button)window.FindName("LangButton")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             var menu = (ContextMenu)window.FindName("LangMenu");
-            var columns = (StackPanel)((MenuItem)menu.Items[0]).Header;
-            var radio = columns.Children.OfType<StackPanel>().SelectMany(column => column.Children.OfType<RadioButton>())
+            var columns = (Panel)((MenuItem)menu.Items[0]).Header;
+            var radio = columns.Children.OfType<RadioButton>()
                 .Single(button => Equals(button.Tag, locale));   // the family language menu tags items with the Locale itself
             radio.IsChecked = true;
             Assert.Equal(locale, LocaleManager.Current);

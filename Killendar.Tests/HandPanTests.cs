@@ -280,7 +280,7 @@ namespace Killendar.Tests
             Assert.Equal(tall, room > 1);
 
             // Up by half a view past the foot of the year: the next one follows it, and the title names it.
-            if (tall) scroller.ScrollToVerticalOffset(room / 2);
+            if (tall) scroller.ScrollToVerticalOffset(Math.Floor(room / 2));   // a whole pixel, or every place below is one off
             Settle();
             double top = scroller.VerticalOffset;
             view.Hand.Grab(new Point(0, 0));

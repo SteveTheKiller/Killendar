@@ -80,8 +80,7 @@ namespace Killendar.Tests
                 root.UpdateLayout();
                 var label = Descendants(chip).OfType<TextBlock>().Single(t => t.Text == "Sa");
                 var foreground = Assert.IsType<SolidColorBrush>(label.Foreground).Color;
-                // Measured midpoint of the approved Dark/Red chip fill in the release captures.
-                double ratio = Contrast(foreground, Color.FromRgb(0xD7, 0x4B, 0x45));
+                double ratio = Contrast(foreground, Drawn(chip, Theme.Dark));
                 Assert.True(ratio >= 4.5, "Selected chip contrast is " + ratio.ToString("0.00") + ":1.");
                 if (scenario == "matrix")
                 {
@@ -105,13 +104,11 @@ namespace Killendar.Tests
                             Pump();
                             root.UpdateLayout();
                             var face = (Border)chip.Template.FindName("border", chip);
-                            var fill = (Brush)app.FindResource("PrimaryFillBrush");
-                            Assert.Equal(Describe(fill), Describe(face.Background));
-                            var average = fill is SolidColorBrush flat ? flat.Color : Average((GradientBrush)fill);
-                            var preferred = ((SolidColorBrush)app.FindResource("OnPrimaryBrush")).Color;
+                            Assert.Equal(Describe((Brush)app.FindResource("PrimaryFillBrush")), Describe(face.Background));
                             var ink = ((SolidColorBrush)label.Foreground).Color;
-                            Assert.True(Contrast(ink, average) >= 4.5, theme + "/" + accent + " selected text needs more contrast.");
-                            if (Contrast(preferred, average) >= 4.5) Assert.Equal(preferred, ink);
+                            Assert.Equal(((SolidColorBrush)app.FindResource("SwitchOnTextBrush")).Color, ink);
+                            double on = Contrast(ink, Drawn(chip, theme));
+                            Assert.True(on >= 4.5, theme + "/" + accent + " selected text needs more contrast than " + on.ToString("0.00") + ":1.");
                             Assert.Equal(60, root.ActualWidth);
                             Assert.Equal(30, root.ActualHeight);
                             chip.IsChecked = false;
@@ -121,8 +118,8 @@ namespace Killendar.Tests
                             Assert.Equal(((SolidColorBrush)app.FindResource("SecondaryTextBrush")).Color, off);
                             var gray = (Brush)app.FindResource("SecondaryFaceBrush");
                             Assert.Equal(Describe(gray), Describe(face.Background));
-                            Assert.True(Contrast(off, gray is SolidColorBrush plain ? plain.Color : Average((GradientBrush)gray)) >= 4.5,
-                                theme + "/" + accent + " text that isn't selected needs more contrast.");
+                            double rest = Contrast(off, Drawn(chip, theme));
+                            Assert.True(rest >= 4.5, theme + "/" + accent + " text that isn't selected needs more contrast than " + rest.ToString("0.00") + ":1.");
                             chip.IsChecked = true;
                             root.UpdateLayout();
                             checkedStates++;
@@ -145,6 +142,15 @@ namespace Killendar.Tests
             yield return root;
             for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
                 foreach (var child in Descendants(VisualTreeHelper.GetChild(root, i))) yield return child;
+        }
+
+        // The middle of the color the chip is painted in. Cut from paper it has a fill of its own, and 98SE paints the Background.
+        private static Color Drawn(ToggleButton chip, Theme theme)
+        {
+            var face = (Killendar.Controls.CutFace)chip.Template.FindName("border", chip);
+            object? fill = theme == Theme.SE98 ? face.Background : typeof(Killendar.Controls.CutFace)
+                .GetProperty("Fill", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.GetValue(face);
+            return fill is SolidColorBrush flat ? flat.Color : Average(Assert.IsAssignableFrom<GradientBrush>(fill));
         }
 
         private static Color Average(GradientBrush brush) => Color.FromRgb(

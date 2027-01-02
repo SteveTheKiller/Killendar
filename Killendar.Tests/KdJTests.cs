@@ -97,10 +97,10 @@ namespace Killendar.Tests
             Assert.Equal(new DateTime(9999, 12, 31), result);
         }
 
-        // ---- GD-007: the hover grain brush is built once per cell position ----
+        // ---- The day under the pointer is one clean color: what can be clicked has no film grain ----
 
         [Fact]
-        public void HoveringACellTwiceReusesItsGrainBrush() => OnSta(() =>
+        public void TheDayUnderThePointerHasNoGrain() => OnSta(() =>
         {
             string path = Path.Combine(TestScratch.Root, "kdj-grain-" + Guid.NewGuid().ToString("N"), "t.kcal");
             string? mode = Settings.Get("MonthViewMode");
@@ -121,19 +121,10 @@ namespace Killendar.Tests
                 var cells = (IDictionary)typeof(MonthView).GetField("_cells", Flags)!.GetValue(view)!;
                 var cell = (Border)cells[new DateTime(2026, 11, 10)]!.GetType().GetField("Item1")!.GetValue(cells[new DateTime(2026, 11, 10)])!;
 
-                Brush? Hover()
-                {
-                    cell.RaiseEvent(new MouseEventArgs(Mouse.PrimaryDevice, Environment.TickCount) { RoutedEvent = Mouse.MouseEnterEvent });
-                    var grain = Descendants(cell).OfType<Border>().Single(b => b.Background is TileBrush);
-                    var brush = grain.Background;
-                    cell.RaiseEvent(new MouseEventArgs(Mouse.PrimaryDevice, Environment.TickCount) { RoutedEvent = Mouse.MouseLeaveEvent });
-                    return brush;
-                }
-
-                var first = Hover();
-                var second = Hover();
-                Assert.NotNull(first);
-                Assert.Same(first, second);
+                object rest = cell.ReadLocalValue(Border.BackgroundProperty);
+                cell.RaiseEvent(new MouseEventArgs(Mouse.PrimaryDevice, Environment.TickCount) { RoutedEvent = Mouse.MouseEnterEvent });
+                Assert.NotEqual(rest, cell.ReadLocalValue(Border.BackgroundProperty));
+                Assert.DoesNotContain(Descendants(cell).OfType<Border>().Append(cell), b => b.Background is TileBrush);
             }
             finally
             {
