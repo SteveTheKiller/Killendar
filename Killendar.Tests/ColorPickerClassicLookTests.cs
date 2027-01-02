@@ -10,7 +10,7 @@ using Xunit;
 namespace Killendar.Tests
 {
     /// <summary>98SE's color picker: the icon at the left edge of the blue band, sunken white fields and square corners, as in the
-    /// other dialogs. The other themes keep the picker's own room beside its name. It runs in a process of its own, because a test
+    /// other dialogs. In the other themes the name is as far in as the main window's. It runs in a process of its own, because a test
     /// host never ends once a whole theme was loaded in it. No window is shown.</summary>
     [Collection("Calendar settings")]
     public sealed class ColorPickerClassicLookTests
@@ -25,8 +25,8 @@ namespace Killendar.Tests
 
         private static void Check()
         {
-            Assert.Equal(new Thickness(14, 0, 0, 0), Band(Look(Theme.Dark)).Padding);
-            Assert.Equal(new Thickness(14, 0, 0, 0), Band(Look(Theme.Exposure)).Padding);
+            Assert.Equal(new Thickness(4, 0, 0, 0), Band(Look(Theme.Dark)).Padding);
+            Assert.Equal(new Thickness(4, 0, 0, 0), Band(Look(Theme.Exposure)).Padding);
 
             var classic = Look(Theme.SE98);
             Assert.Equal(new Thickness(1, 0, 2, 0), Band(classic).Padding);

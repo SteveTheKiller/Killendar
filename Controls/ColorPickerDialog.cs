@@ -146,8 +146,9 @@ namespace Killendar.Controls
 
             // A real caption band across the top of the card, draggable like the family dialog
             // title bars, carrying the ColorPicker wordmark and the family close X.
-            // 98SE's icon stands at the left edge and fills the band, as in every other dialog there.
-            var bandPadding = Classic && Application.Current.TryFindResource("DialogTitleBarPadding") is Thickness dialogs ? dialogs : new Thickness(14, 0, 0, 0);
+            // The name stands where it does in every other dialog.
+            var dialogs = Application.Current.TryFindResource("DialogTitleBarPadding") is Thickness stated ? stated : new Thickness(4, 0, 2, 0);
+            var bandPadding = Classic ? dialogs : new Thickness(dialogs.Left, 0, 0, 0);
             var titleBand = new Border { Padding = bandPadding, Cursor = DragCursors.Open };
             titleBand.SetResourceReference(Border.BackgroundProperty, "DialogTitleBarBrush");
             titleBand.SetResourceReference(FrameworkElement.HeightProperty, "DialogTitleBarHeight");
