@@ -19,8 +19,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, long text in an appointment's description wraps onto the next line.
 - In the Killendars window, F2, Enter and Delete work on the highlighted calendar right away. On Linux, Copy file says when it fails.
 - In Arabic, Hebrew, Persian and Urdu, dates, times and device names stand in the right order in the Sync window and on Android.
+- On Windows, the language menu no longer covers the sidebar when a narrow window is at the edge of the screen.
 - On Windows, Chinese, Arabic, Hindi and other scripts no longer look oversized in the toolbar and footer.
 - On Windows, a window that opens maximized shows the Restore button right away, and lines stay sharp when the display scaling changes.
+- On Windows and Linux, the file window has room between its title bar and the address bar.
 
 ### Changed
 
