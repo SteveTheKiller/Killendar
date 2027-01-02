@@ -424,10 +424,10 @@ namespace Killendar.Controls
                 (Accent.Red, "#D7263D"), (Accent.Orange, "#EE7B22"), (Accent.Yellow, "#EED500"), (Accent.Green, "#7A9A3A"),
                 (Accent.Teal, "#1E9A96"), (Accent.Blue, "#3A6FD0"), (Accent.Purple, "#8A4CC2"), (Accent.Magenta, "#E4588E")
             ],
-            // Oxblood, Rust, Dark amber, Bottle green, Deep teal, Prussian blue, Aubergine, Wine.
+            // Oxblood, Rust, Yellow, Bottle green, Deep teal, Prussian blue, Aubergine, Wine.
             Theme.Exposure =>
             [
-                (Accent.Red, "#57070A"), (Accent.Orange, "#662108"), (Accent.Yellow, "#5C3605"), (Accent.Green, "#0B381A"),
+                (Accent.Red, "#57070A"), (Accent.Orange, "#662108"), (Accent.Yellow, "#B09F00"), (Accent.Green, "#0B381A"),
                 (Accent.Teal, "#053C40"), (Accent.Blue, "#082852"), (Accent.Purple, "#3C154C"), (Accent.Magenta, "#540A2D")
             ],
             Theme.Bruised =>
