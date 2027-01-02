@@ -46,6 +46,18 @@ namespace Killendar.Screens.Tests
             Assert.True(Palette.Contrast(palette.Color("OutsideMonthTextBrush"), palette.Color("CalendarOutsideMonthBrush")) >= 3, "a date of the month before or after");
         }
 
+        // In Exposure a heading stands on paper in dark letters in every color, and a month's card is nearly black with a hint of the color.
+        [Theory]
+        [InlineData("Orange", "#080504")]
+        [InlineData("Teal", "#040808")]
+        public void ExposuresHeadingsStandOnPaperAndItsMonthsOnNearlyBlackCards(string accent, string card)
+        {
+            var palette = new Palette("Exposure", accent);
+            Assert.Equal(Color.Parse("#C2B397"), palette.Color("TabMarkerBrush"));
+            Assert.Equal(Color.Parse("#150D0A"), palette.Color("TabMarkerTextBrush"));
+            Assert.Equal(Color.Parse(card), palette.Color("MonthCardBrush"));
+        }
+
         // The colors are the ones in the Windows app's theme files, and for the calendar what Services/AppTheme.cs makes of them.
         [Theory]
         [InlineData("Dark", "Red", "PrimaryBrush", "#E25A55")]

@@ -56,16 +56,21 @@ namespace Killendar.Screens
             // The card behind a month, and the stroke behind the current one's name (TabStroke in Controls/ButtonColors.cs).
             var page = Color("PaneBrush");
             double luma = 0.299 * page.R + 0.587 * page.G + 0.114 * page.B;
-            Set("MonthCardBrush", luma > 128 ? Mix(page, Colors.White, 0.75) : Each(page, v => v * (luma < 32 ? 0 : 0.62)));
+            // Exposure's card is the kit's: nearly black with a hint of the accent (FilmMotif in Services/ThemeManager.cs).
+            Set("MonthCardBrush", luma > 128 ? Mix(page, Colors.White, 0.75) : Theme == "Exposure" ? Mix(Colors.Black, Color("SurfaceBrush"), 0.22) : Each(page, v => v * (luma < 32 ? 0 : 0.62)));
             Set("DayHeadBrush", Mix(page, Colors.White, luma > 128 ? 0.75 : 0.12));   // the piece behind a day's name
             // Today's number is the accent, lighter only where it would read worse on the piece than on the page.
             Color accent = Color("PrimaryBrush"), today = accent, piece = Color("DayHeadBrush");
             for (double part = 0.05; Contrast(today, piece) < Math.Min(3, Contrast(accent, page)) && part < 1; part += 0.05) today = Mix(accent, On(piece), part);
             Set("DayHeadTodayBrush", today);
+            if (_brushes.ContainsKey("TabMarkerBrush"))   // Exposure names its paper and the letters on it
+            {
+                Set("TabMarkerTextBrush", Color("TabMarkerLetterBrush"));
+                return;
+            }
             var stroke = Color(HasInk ? "MarkerBrush" : _brushes.ContainsKey("HeadingMarkerBrush") ? "HeadingMarkerBrush" : "PrimaryBrush");
             Set("TabMarkerBrush", stroke);
-            // Exposure's strokes are dark, and what is on one has the color of the app's name.
-            Set("TabMarkerTextBrush", HasInk ? Color("TextBrush") : _brushes.ContainsKey("WordmarkNameBrush") ? Color("WordmarkNameBrush") : Contrast(Colors.Black, stroke) >= Contrast(Colors.White, stroke) ? Colors.Black : Colors.White);
+            Set("TabMarkerTextBrush", HasInk ? Color("TextBrush") : Contrast(Colors.Black, stroke) >= Contrast(Colors.White, stroke) ? Colors.Black : Colors.White);
         }
 
         /// <summary>Whether what lies on the page is cut from paper: in every theme but 98SE.</summary>

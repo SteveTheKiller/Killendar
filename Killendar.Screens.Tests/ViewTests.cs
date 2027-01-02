@@ -197,8 +197,8 @@ namespace Killendar.Screens.Tests
                 if (name is not StrokedName stroked) return;
                 var (left, _, right) = stroked.Reach;
                 Assert.Equal(MarkerStroke.HeadingReach(size), stroked.Reach);
-                // Exposure's stroke is dark, and the words on it have the color of the app's name.
-                if (theme == "Exposure") Assert.Equal(phone.App.Kit.P.Color("WordmarkNameBrush"), ((Avalonia.Media.ISolidColorBrush)name.Foreground!).Color);
+                // Exposure's stroke is paper, and the words on it are dark.
+                if (theme == "Exposure") Assert.Equal(Avalonia.Media.Color.Parse("#150D0A"), ((Avalonia.Media.ISolidColorBrush)name.Foreground!).Color);
                 Rect Seen(Visual v, Rect r) => r.TransformToAABB(v.TransformToVisual(phone.Window)!.Value);
                 var stroke = Seen(name, new Rect(-left, 0, name.Bounds.Width + left + right, name.Bounds.Height)).Deflate(0.5);
                 Assert.True(new Rect(phone.Window.Bounds.Size).Contains(stroke), $"{what}: the stroke {stroke} is cut off");
