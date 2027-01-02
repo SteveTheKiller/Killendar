@@ -11,14 +11,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Fixed
 
 - After a PC's disk was copied, sync no longer loses one of two changes without a word. One of the two PCs asks or stops first, and can be added as a new device.
+- On Linux, the sync keys stay protected when the key ring isn't available for a moment.
+- On Windows, Killendar starts without the graphics card when its driver hangs, instead of staying invisible.
 - Damaged data from one device no longer stops sync on the others, and the Sync window names that device.
 - On Android, a locked phone rings at the right time when it has several changes to send and another device has changed the same appointment. A reminder answered there no longer rings again when two devices have split the same repeating appointment.
-- On Windows, Killendar starts without the graphics card when its driver hangs, instead of staying invisible.
-- On Linux, the sync keys stay protected when the key ring isn't available for a moment.
+- On a PC set to Thailand, Iran or Saudi Arabia, Quick Add reads dates in that country's calendar as well as ordinary ones, and the year view shows the same Thai year as the month.
 - On Linux, long text in an appointment's description wraps onto the next line.
 - In the Killendars window, F2, Enter and Delete work on the highlighted calendar right away. On Linux, Copy file says when it fails.
 - In Arabic, Hebrew, Persian and Urdu, dates, times and device names stand in the right order in the Sync window and on Android.
-- On a PC set to Thailand, Iran or Saudi Arabia, Quick Add reads dates in that country's calendar as well as ordinary ones, and the year view shows the same Thai year as the month.
 - On Windows, Chinese, Arabic, Hindi and other scripts no longer look oversized in the toolbar and footer.
 - On Windows, a window that opens maximized shows the Restore button right away, and lines stay sharp when the display scaling changes.
 
@@ -27,13 +27,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In every theme but 98SE, buttons, tabs, icons, appointments and the months of the year view look cut from paper by hand, and headings stand on a brush stroke. 98SE keeps its look, with a larger icon and name in the title bar.
 - Blood, Greed and Cyanotic are one theme now, Bruised, with five new colors. Whoever used one of them keeps its color.
 - Mourning, Delirium and Sepulchre come in eight colors. Malaise and Ectoplasm are Delirium's teal and purple now, and whoever used one of them keeps its color. Mourning opens in lavender, and its other seven colors have a light window around a dark calendar.
-- The app's icon and name are one piece, and the app and file icons have a wider white border.
 - On Windows and Linux, the icons beside the calendar are larger and come in three sizes, with a right-click or Alt+Shift+Plus and Minus. A click above them opens or closes the panel.
 - On Windows and Linux, the view tabs use the whole title bar. In a narrower window they shrink together, and then move to a row of their own. While the side panel is open they lean over to the calendar, and the panel starts out narrower.
 - On Android, the side panel's icons are about twice as large, and the lock and the list of calendars are among them.
 - The Sync window says in short lines what went wrong and which button helps.
 - On Windows and Linux, the keyboard under F1 says on each key what it does.
 - On Windows and Linux, right-click cards and menus grow with the app size.
+- The app's icon and name are one piece, and the app and file icons have a wider white border.
 
 ### Added
 
