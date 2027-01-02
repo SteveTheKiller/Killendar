@@ -31,8 +31,8 @@
     black: { Red: '#FF3131', Orange: '#FF910A', Yellow: '#FFEB00', Green: '#00FF66', Teal: '#0AFFE7', Blue: '#298DFF', Purple: '#C34AFF', Magenta: '#FF2BBD' },
     // Trash Polka: hover and pressed stay on the base color, like the app.
     trashpolka: { Red: '#D7263D', Orange: '#EE7B22', Yellow: '#EED500', Green: '#7A9A3A', Teal: '#1E9A96', Blue: '#3A6FD0', Purple: '#8A4CC2', Magenta: '#E4588E' },
-    // Exposure: the bright tone is for what is thin, and what is filled is dark. Red and magenta are a little lighter than the app's #E64843 and #EB50A2, for small text.
-    exposure: { Red: '#F06661', Orange: '#F26727', Yellow: '#F2A218', Green: '#46B855', Teal: '#39BDB8', Blue: '#50A2EB', Purple: '#B770E0', Magenta: '#F068B0' },
+    // Exposure: the bright tone is for what is thin, and what is filled is dark, except in yellow. Red and magenta are a little lighter than the app's #E64843 and #EB50A2, for small text.
+    exposure: { Red: '#F06661', Orange: '#F26727', Yellow: '#EAD900', Green: '#46B855', Teal: '#39BDB8', Blue: '#50A2EB', Purple: '#B770E0', Magenta: '#F068B0' },
     // Bruised, Mourning, Delirium and Sepulchre: only the circles to pick from have these. Mourning's and Delirium's are their windows'
     // colors, and Delirium's second one comes from landing-paper.css.
     delirium: { Red: '#641D25', Orange: '#6E3A0C', Yellow: '#73510A', Green: '#0E4B31', Teal: '#563343', Blue: '#17326F', Purple: '#5E1764', Magenta: '#6E144C' },
@@ -107,8 +107,9 @@
   // Text on an accent fill uses white or near-black, whichever contrasts more with that fill.
   // Three accents are drawn lighter as text, for contrast. Swatches and filled buttons use the app's own color.
   var FILL = { '#FF7C77': '#EA524C', '#FF3131': '#FF2929', '#C34AFF': '#BD37FF',
-    '#F06661': '#57070A', '#F26727': '#662108', '#F2A218': '#5C3605', '#46B855': '#0B381A', '#39BDB8': '#053C40', '#50A2EB': '#082852', '#B770E0': '#3C154C', '#F068B0': '#540A2D' };
-  function fillOf(hex) { return FILL[String(hex).toUpperCase()] || hex; }
+    '#F06661': '#57070A', '#F26727': '#662108', '#46B855': '#0B381A', '#39BDB8': '#053C40', '#50A2EB': '#082852', '#B770E0': '#3C154C', '#F068B0': '#540A2D' };
+  // Exposure's yellow is Dark's too, and only Exposure fills with a darker one.
+  function fillOf(hex) { return hex === '#EAD900' && root.getAttribute('data-theme') === 'exposure' ? '#B09F00' : FILL[String(hex).toUpperCase()] || hex; }
   function readableOn(hex) {
     var lum = function (h) { var c = [1, 3, 5].map(function (i) { var v = parseInt(h.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
     var l = lum(hex), dark = lum('#1e1f22');
@@ -142,7 +143,7 @@
     if (sw) sw.hidden = false;
     var hex = ACCENTS[t][name] || ACCENTS[t][DEFAULT_ACCENT];
     root.style.setProperty('--accent', hex);
-    if (FILL[hex]) root.style.setProperty('--btn', FILL[hex]); else root.style.removeProperty('--btn');
+    if (fillOf(hex) !== hex) root.style.setProperty('--btn', fillOf(hex)); else root.style.removeProperty('--btn');
     root.style.setProperty('--btn-text', readableOn(fillOf(hex)));
     root.style.setProperty('--accent-text', readableOn(hex));
     store('kcal-accent', hex);
